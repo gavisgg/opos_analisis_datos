@@ -1,0 +1,249 @@
+### 26
+Q: Se quiere preguntar el grado de acuerdo, de 1 a 5, con doce afirmaciones presentadas juntas. El tipo de pregunta más adecuado es:
+A) texto largo.
+B) clasificación.
+C) lista desplegable.
+D) matriz.
+ANS: D
+EXP: La matriz presenta las afirmaciones como filas (subpreguntas) y los grados de acuerdo como columnas (D).
+La A no da respuestas cuantificables. La B pide ordenar, no valorar. La C solo permite una respuesta para un único enunciado.
+
+### 27
+Q: En una pregunta de opción múltiple con 7 casillas y sin opción «Otro», ¿cuántas columnas se generan en la tabla de respuestas?
+A) 1.
+B) 7.
+C) 14.
+D) 2.
+ANS: B
+EXP: Cada casilla es una subpregunta y ocupa una columna, que guarda Y si está marcada (B).
+La A corresponde a una lista radio. La C, a una opción múltiple con comentarios, que añade un texto por casilla. La D, a una lista con comentario.
+
+### 28
+Q: Una matriz con 9 filas y 5 opciones de respuesta genera en los datos:
+A) 5 columnas.
+B) 45 columnas.
+C) 9 columnas.
+D) 14 columnas.
+ANS: C
+EXP: Hay una columna por subpregunta o fila; las 5 opciones son los valores que puede tomar (C).
+La A cuenta las opciones. La B multiplica filas por opciones, lo que solo ocurre en las matrices de números o de textos. La D suma ambas cantidades.
+
+### 29
+Q: Para pedir a la vez la importancia y la satisfacción de seis aspectos de un servicio conviene usar una:
+A) matriz de escala dual.
+B) matriz por columna.
+C) lista con comentario.
+D) opción múltiple.
+ANS: A
+EXP: La escala dual ofrece dos conjuntos de opciones por cada fila (A); genera dos columnas de datos por aspecto.
+La B solo intercambia la posición de los ejes. La C admite una opción y un texto para una sola cuestión. La D indica qué se elige, pero no mide grados.
+
+### 30
+Q: ¿Qué tipo de pregunta permite calcular un valor a partir de otras respuestas y guardarlo, aunque no se muestre?
+A) Mostrar texto.
+B) Entrada numérica.
+C) Texto enorme.
+D) Ecuación.
+ANS: D
+EXP: La pregunta ecuación evalúa una expresión y almacena el resultado en la base de datos, incluso estando oculta (D).
+La A puede mostrar un cálculo, pero no lo guarda. La B y la C esperan que escriba la persona encuestada.
+
+### 31
+Q: Se pide repartir el 100 % del tiempo semanal entre cinco actividades. ¿Qué tipo de pregunta facilita exigir que la suma sea 100?
+A) Clasificación.
+B) Entrada numérica múltiple.
+C) Opción múltiple.
+D) Lista radio.
+ANS: B
+EXP: Cada actividad es un campo numérico, y un atributo permite exigir el total (B).
+La A ordena sin cantidades. La C solo indica qué actividades se realizan. La D admite una única elección.
+
+### 32
+Q: En una pregunta de clasificación con código PREF, ¿qué significa que <code>PREF_1</code> contenga <code>SQ004</code>?
+A) Que el elemento SQ004 ocupa el primer puesto.
+B) Que el primer elemento ocupa el cuarto puesto.
+C) Que cuatro personas eligieron la opción 1.
+D) Que la pregunta quedó sin responder.
+ANS: A
+EXP: Se guarda una columna por posición, con el código del elemento situado en ella (A).
+La B invierte la lectura. La C confunde una respuesta individual con un recuento. La D correspondería a una columna vacía.
+
+### 33
+Q: ¿Qué guarda una pregunta de tipo Sí/No cuando se responde afirmativamente?
+A) 1.
+B) S.
+C) Y.
+D) A1.
+ANS: C
+EXP: Los códigos fijos son Y y N, y son los que hay que usar en las condiciones (C).
+La A puede obtenerse al exportar, si se pide la conversión, pero no es lo que se almacena. La B sería la inicial en castellano, que no se usa. La D es un código típico de las opciones de una lista.
+
+### 34
+Q: El «desplegable Bootstrap» o la «lista con imágenes» son en LimeSurvey:
+A) temas de pregunta que cambian el aspecto de un tipo base.
+B) complementos de pago.
+C) formatos de exportación.
+D) tipos que guardan los datos en ficheros externos.
+ANS: A
+EXP: Son variantes visuales: las respuestas se guardan y se analizan como las del tipo del que proceden (A).
+La B es falsa: vienen incluidos. La C confunde la presentación con la salida de datos. La D también es falsa, porque usan la misma tabla de respuestas.
+
+### 35
+Q: Una pregunta con obligatoriedad «blanda» (soft):
+A) impide avanzar si no se contesta.
+B) no se muestra nunca.
+C) solo puede ser de tipo texto.
+D) avisa de que falta la respuesta, pero permite continuar.
+ANS: D
+EXP: La persona recibe una advertencia y decide si contesta o sigue adelante (D).
+La A describe la obligatoriedad estricta. La B, el ajuste de ocultar siempre. La C es falsa, pues se aplica a los distintos tipos de pregunta.
+
+### 36
+Q: Una pregunta obligatoria está oculta porque su condición no se cumple. ¿Qué sucede al pulsar «Siguiente»?
+A) Aparece un error y no se puede continuar.
+B) Se avanza con normalidad, porque solo se exige lo que se muestra.
+C) La encuesta se marca como completa.
+D) Se guarda automáticamente la primera opción.
+ANS: B
+EXP: La obligatoriedad afecta únicamente a las preguntas relevantes (B); la oculta queda como NULL.
+La A haría imposible cualquier ramificación. La C solo ocurre al enviar la encuesta. La D falsearía los datos, y el programa no lo hace.
+
+### 37
+Q: ¿Qué exige la expresión regular <code>/^[0-9]{5}$/</code>?
+A) Que la respuesta tenga exactamente cinco cifras.
+B) Que contenga al menos cinco caracteres cualesquiera.
+C) Que sea un número entre 0 y 5.
+D) Que empiece por 5.
+ANS: A
+EXP: ^ y $ marcan el principio y el final, y [0-9]{5}, cinco cifras seguidas: un código postal, por ejemplo (A).
+La B correspondería a otro patrón, como .{5,}. La C interpreta mal las llaves, que indican repeticiones. La D se escribiría ^5.
+
+### 38
+Q: Se quiere que en una matriz aparezcan solo los servicios que la persona marcó antes en una pregunta de opción múltiple. ¿Qué atributo se usa?
+A) <code>array_filter_exclude</code>.
+B) <code>em_validation_q</code>.
+C) <code>array_filter</code>.
+D) El orden aleatorio.
+ANS: C
+EXP: El filtro de matriz muestra las subpreguntas cuyo código coincide con las casillas marcadas en la pregunta de origen (C).
+La A hace lo contrario: muestra las no marcadas. La B valida la respuesta, no filtra filas. La D solo altera el orden en que aparecen.
+
+### 39
+Q: El filtro de una matriz por una pregunta anterior no funciona. ¿Cuál es la causa más probable?
+A) Las preguntas están en grupos distintos.
+B) La matriz tiene más de cinco filas.
+C) La encuesta está en dos idiomas.
+D) Los códigos de las subpreguntas de ambas preguntas no coinciden.
+ANS: D
+EXP: El filtro empareja las subpreguntas por su código; si son distintos, no puede relacionarlas (D).
+La A es habitual y correcta, siempre que la de origen sea anterior. La B y la C no influyen en el filtrado.
+
+### 40
+Q: En LimeSurvey, una pregunta sin ninguna condición:
+A) no se muestra nunca.
+B) se muestra siempre, si su grupo se muestra.
+C) se muestra solo a los participantes con código de acceso.
+D) provoca un error al activar.
+ANS: B
+EXP: Una condición vacía equivale a 1, es decir, a verdadero (B); solo quedaría oculta si lo estuviera el grupo.
+La A ocurre con el ajuste «ocultar siempre». La C requeriría una condición expresa. La D es falsa: la mayoría de las preguntas no tiene condición.
+
+### 41
+Q: ¿Qué enfoque de ramificación utiliza LimeSurvey?
+A) Salto a una pregunta de destino.
+B) Salto a una página web.
+C) Elección manual del entrevistador.
+D) Mostrar u ocultar cada pregunta según su condición.
+ANS: D
+EXP: No hay instrucción de salto: para «saltar» varias preguntas se les pone a todas la misma condición (D).
+La A es el modelo de otros programas. La B solo se da en la URL final o en una cuota. La C es ajena a una encuesta autoadministrada.
+
+### 42
+Q: En el diseñador de condiciones, dos condiciones sobre preguntas distintas dentro del mismo escenario se combinan con:
+A) Y: deben cumplirse las dos.
+B) O: basta con una.
+C) el operador de asignación.
+D) ninguna: solo se aplica la última.
+ANS: A
+EXP: Dentro de un escenario, las condiciones sobre preguntas diferentes se unen con «and» (A).
+La B se aplica entre escenarios distintos y entre varias opciones de la misma pregunta. La C cambia valores, no combina condiciones. La D es falsa: se aplican todas.
+
+### 43
+Q: Se quiere mostrar una pregunta a quienes son de doctorado o a quienes son de máster y estudian a tiempo parcial. En el diseñador de condiciones hacen falta:
+A) un escenario con tres condiciones.
+B) tres escenarios con una condición cada uno.
+C) dos escenarios: uno con una condición y otro con dos.
+D) una cuota con límite 0.
+ANS: C
+EXP: Escenario 1: doctorado. Escenario 2: máster y tiempo parcial. Los escenarios se unen con «o» (C).
+La A exigiría cumplir a la vez nivel y dedicación. La B mostraría la pregunta a todos los de máster y a todos los de tiempo parcial. La D sirve para terminar la encuesta, no para mostrar preguntas.
+
+### 44
+Q: Un grupo de preguntas tiene la condición <code>PRAC == "Y"</code>, y una de sus preguntas, <code>EDAD &gt; 25</code>. La pregunta se muestra si:
+A) se cumple cualquiera de las dos.
+B) se cumplen ambas.
+C) solo se cumple la de la pregunta.
+D) la persona tiene 25 años y ha hecho prácticas.
+ANS: B
+EXP: La relevancia del grupo y la de la pregunta se combinan con «and» (B).
+La A usa la conjunción equivocada. La C no basta, porque si el grupo no es relevante se omite entero. La D incumple la segunda condición: con 25 años, EDAD > 25 es falso.
+
+### 45
+Q: ¿Qué se guarda en la base de datos para una pregunta que no se mostró por no cumplirse su condición?
+A) El valor 0.
+B) Una cadena vacía.
+C) El valor NULL.
+D) La respuesta por defecto «Sin respuesta».
+ANS: C
+EXP: NULL indica que no procedía preguntarla (C), lo que permite distinguirla de la que se mostró y quedó en blanco.
+La A podría confundirse con una respuesta numérica real. La B es lo que se guarda cuando se mostró y no se contestó. La D es una opción visible para la persona, no el registro de una pregunta oculta.
+
+### 46
+Q: ¿Qué expresión muestra una pregunta a mujeres de 18 años o más?
+A) <code>EDAD.NAOK &gt;= 18 or SEXO.NAOK == "F"</code>
+B) <code>EDAD.NAOK &gt;= 18 and SEXO.NAOK == "F"</code>
+C) <code>EDAD.NAOK &gt; 18 and SEXO.NAOK == "F"</code>
+D) <code>EDAD.NAOK &gt;= 18 and SEXO.NAOK = "F"</code>
+ANS: B
+EXP: Deben cumplirse las dos condiciones, con 18 incluido y con el operador de comparación == (B).
+La A incluye a cualquier mujer y a cualquier mayor de edad. La C excluye a quienes tienen justo 18. La D usa =, que asigna en lugar de comparar.
+
+### 47
+Q: ¿Qué devuelve <code>{TITU.shown}</code>?
+A) El código de la respuesta elegida.
+B) Los puntos de evaluación de la respuesta.
+C) El texto de la pregunta.
+D) El texto visible de la respuesta elegida.
+ANS: D
+EXP: El sufijo .shown da el texto que vio la persona, útil para personalizar enunciados (D).
+La A se obtiene sin sufijo o con .code. La B, con .value. La C, con .question.
+
+### 48
+Q: P1 vale 6, P2 vale 4 y P3 está oculta por su condición. ¿Qué muestra <code>{sum(P1.NAOK, P2.NAOK, P3.NAOK)}</code>?
+A) 10.
+B) Nada, porque P3 no es relevante.
+C) Un mensaje de error.
+D) 3.
+ANS: A
+EXP: Con .NAOK la variable oculta cuenta como vacía y se suman las demás: 6 + 4 = 10 (A).
+La B ocurriría sin el sufijo: una variable no relevante anula la expresión. La C es falsa, ya que la sintaxis es correcta. La D es el número de argumentos, no la suma.
+
+### 49
+Q: En el texto de una pregunta se ha escrito <code>{ NOMBRE }</code> y aparece literalmente, sin sustituirse. ¿Por qué?
+A) Porque debería usarse paréntesis.
+B) Porque hay espacios junto a las llaves.
+C) Porque falta el signo igual.
+D) Porque los textos no admiten expresiones.
+ANS: B
+EXP: La expresión solo se evalúa si no hay espacio tras la llave de apertura ni antes de la de cierre (B).
+La A no es la sintaxis de ExpressionScript en los textos. La C introduciría una asignación. La D es falsa: la personalización de textos es uno de sus usos principales.
+
+### 50
+Q: ¿Qué diferencia hay entre <code>=</code> y <code>==</code> en ExpressionScript?
+A) Ninguna.
+B) El primero compara números y el segundo, textos.
+C) El primero asigna un valor y el segundo compara.
+D) El primero solo se usa en cuotas.
+ANS: C
+EXP: Un solo signo igual modifica el valor de la pregunta; el doble comprueba la igualdad (C). Confundirlos puede alterar los datos.
+La A es el error que se quiere evitar. La B es falsa, porque == compara ambos tipos. La D también: la asignación no está ligada a las cuotas.

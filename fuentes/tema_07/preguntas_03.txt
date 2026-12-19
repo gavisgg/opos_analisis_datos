@@ -1,0 +1,249 @@
+### 51
+Q: ¿Cuál es la varianza (divisor \(n\)) de las notas 4, 6, 7, 8 y 10?
+A) 2
+B) 5
+C) 20
+D) 4
+ANS: D
+EXP: Media 7; desviaciones −3, −1, 0, 1, 3; cuadrados 9, 1, 0, 1, 9, que suman 20; \(20/5 = 4\) (D). Con la fórmula abreviada: \(53 - 49 = 4\).
+La A es la desviación típica, \(\sqrt{4}\). La B es la cuasivarianza, que divide por \(n - 1 = 4\). La C es la suma de cuadrados sin dividir.
+
+### 52
+Q: De un conjunto de 10 datos se sabe que \(\sum x_i = 60\) y \(\sum x_i^2 = 400\). ¿Cuál es su desviación típica?
+A) 4
+B) 2
+C) 34
+D) 6
+ANS: B
+EXP: \(\bar{x} = 6\); \(s^2 = \frac{400}{10} - 6^2 = 40 - 36 = 4\); \(s = \sqrt{4} = 2\) (B).
+La A es la varianza: el enunciado pide la desviación típica. La C resta la media sin elevarla al cuadrado (40 − 6). La D es la propia media, una medida de posición.
+
+### 53
+Q: Si a todos los datos de una variable se les suma 5, ¿qué ocurre con la varianza?
+A) No cambia.
+B) Aumenta en 5 unidades.
+C) Aumenta en 25 unidades.
+D) Se multiplica por 5.
+ANS: A
+EXP: Los datos y la media se desplazan lo mismo, de modo que las desviaciones \(x_i - \bar{x}\) quedan intactas y la varianza no cambia (A).
+La B describe lo que le ocurre a la media. La C aplica el cuadrado a la constante sumada, cuando esta se cancela. La D confunde sumar con multiplicar: y aun multiplicando por 5, la varianza se multiplicaría por 25.
+
+### 54
+Q: Una variable tiene desviación típica 4. Si todos sus valores se multiplican por 3, la nueva varianza es:
+A) 12
+B) 48
+C) 144
+D) 16
+ANS: C
+EXP: La varianza original es \(4^2 = 16\), y al multiplicar por 3 queda multiplicada por \(3^2 = 9\): \(16\cdot 9 = 144\) (C). También: nueva desviación típica 12, y \(12^2 = 144\).
+La A es la nueva desviación típica. La B multiplica la varianza por 3 en lugar de por 9. La D es la varianza original, sin transformar.
+
+### 55
+Q: La cuasivarianza de una muestra de 5 datos es 10. ¿Cuánto vale la varianza con divisor \(n\)?
+A) 12,5
+B) 10
+C) 2
+D) 8
+ANS: D
+EXP: \(n s^2 = (n-1)\hat{s}^2\), luego \(s^2 = \frac{4}{5}\cdot 10 = 8\) (D). La suma de cuadrados es 40 en ambos casos.
+La A aplica el factor al revés (\(\frac54\cdot10\)): daría una varianza mayor que la cuasivarianza, lo que es imposible. La B supone que son iguales. La C divide 10 por 5, como si la cuasivarianza fuera la suma de cuadrados.
+
+### 56
+Q: ¿Por qué se utiliza \(n-1\) en el denominador de la cuasivarianza muestral?
+A) Porque así el estimador de la varianza poblacional es insesgado.
+B) Porque uno de los datos se descarta por ser atípico.
+C) Para que el resultado quede en las unidades originales.
+D) Para que la varianza no pueda ser negativa.
+ANS: A
+EXP: Las desviaciones se miden respecto de \(\bar{x}\), calculada con los mismos datos, y eso reduce la suma de cuadrados; dividir por \(n-1\) corrige exactamente el sesgo (A).
+La B es falsa: se usan todos los datos; lo que se pierde es un grado de libertad. La C se consigue con la raíz cuadrada, no cambiando el divisor. La D carece de base: una suma de cuadrados nunca es negativa.
+
+### 57
+Q: La edad de una plantilla tiene media 40 y desviación típica 8; su antigüedad, media 10 y desviación típica 4. ¿Qué variable es relativamente más dispersa?
+A) La edad, porque su desviación típica es mayor.
+B) La antigüedad, con un coeficiente de variación del 40 % frente al 20 %.
+C) Son igual de dispersas.
+D) La edad, con un coeficiente de variación del 500 % frente al 250 %.
+ANS: B
+EXP: \(CV = s/\bar{x}\): edad \(8/40 = 0{,}20\); antigüedad \(4/10 = 0{,}40\). La antigüedad es relativamente más dispersa (B).
+La A compara dispersiones absolutas en variables con medias muy distintas. La C no se sostiene: los coeficientes son diferentes. La D invierte el cociente y calcula media entre desviación típica (5 y 2,5).
+
+### 58
+Q: ¿Qué propiedad tiene el coeficiente de variación?
+A) No cambia si se suma una constante a todos los datos.
+B) Se expresa en las mismas unidades que la variable.
+C) No cambia si se multiplican todos los datos por una constante positiva.
+D) Siempre está comprendido entre 0 y 1.
+ANS: C
+EXP: Al multiplicar por \(b > 0\), tanto \(s\) como \(\bar{x}\) se multiplican por \(b\) y el cociente queda igual (C).
+La A es falsa: sumar una constante altera la media pero no \(s\), y el cociente cambia. La B también, porque las unidades se cancelan: es adimensional. La D es falsa: si \(s\) supera a la media, el coeficiente es mayor que 1.
+
+### 59
+Q: ¿Cuál es el recorrido intercuartílico si \(Q_1 = 6{,}4\), \(Me = 9{,}7\) y \(Q_3 = 13\)?
+A) 3,3
+B) 19,4
+C) 9,7
+D) 6,6
+ANS: D
+EXP: \(RIC = Q_3 - Q_1 = 13 - 6{,}4 = 6{,}6\) (D): amplitud de la zona que contiene el 50 % central de los datos.
+La A es el semirrecorrido intercuartílico, la mitad, o la distancia de la mediana a uno de los cuartiles. La B suma los cuartiles en lugar de restarlos. La C repite la mediana, que no interviene en el cálculo.
+
+### 60
+Q: ¿Cuál de estas medidas de dispersión es más resistente a los valores atípicos?
+A) La varianza.
+B) El rango.
+C) El recorrido intercuartílico.
+D) La desviación típica.
+ANS: C
+EXP: El recorrido intercuartílico prescinde del 25 % inferior y del 25 % superior, donde se sitúan los atípicos (C).
+La A es la más sensible, porque eleva al cuadrado las desviaciones. La B depende justamente del máximo y del mínimo, los datos más expuestos. La D hereda la sensibilidad de la varianza, aunque se exprese en las unidades originales.
+
+### 61
+Q: ¿Cuál es la desviación media respecto de la media de los datos 4, 6, 7, 8 y 10?
+A) 1,6
+B) 0
+C) 2
+D) 8
+ANS: A
+EXP: Media 7; valores absolutos de las desviaciones 3, 1, 0, 1, 3, que suman 8; \(8/5 = 1{,}6\) (A).
+La B es el promedio de las desviaciones con signo, que siempre es cero y por eso no sirve. La C es la desviación típica, que nunca es menor que la desviación media. La D es la suma sin dividir por el número de datos.
+
+### 62
+Q: ¿Cuándo vale cero la desviación típica de un conjunto de datos?
+A) Cuando la media es cero.
+B) Cuando todos los datos son iguales.
+C) Cuando la distribución es simétrica.
+D) Nunca, porque siempre es positiva.
+ANS: B
+EXP: Es la raíz de una media de cuadrados: solo se anula si todas las desviaciones son cero, es decir, si todos los datos coinciden con la media (B).
+La A es falsa: −1 y 1 tienen media 0 y desviación típica 1. La C confunde dispersión con forma: 1, 2, 3 es simétrica y tiene dispersión. La D olvida que el valor cero sí es posible; lo imposible es que sea negativa.
+
+### 63
+Q: Una persona obtiene 75 puntos en una prueba con media 60 y desviación típica 10. Su puntuación típica z es:
+A) 15
+B) 0,15
+C) 1,25
+D) 1,5
+ANS: D
+EXP: \(z = \frac{75 - 60}{10} = 1{,}5\) (D): está una desviación típica y media por encima de la media.
+La A es la desviación sin dividir por la desviación típica. La B divide por 100, como si se usara la varianza. La C divide la puntuación por la media (75/60), sin restar ni tipificar.
+
+### 64
+Q: Ana obtiene 7 en una prueba con media 5 y desviación típica 1; Luis, 8 en otra con media 7 y desviación típica 2. En relación con su grupo, ¿quién ha obtenido mejor resultado?
+A) Ana, con \(z = 2\) frente a \(z = 0{,}5\).
+B) Luis, porque 8 es mayor que 7.
+C) Los dos igual, porque ambos superan la media.
+D) Luis, con \(z = 2\) frente a \(z = 1\).
+ANS: A
+EXP: Ana: \((7-5)/1 = 2\). Luis: \((8-7)/2 = 0{,}5\). Ana está a dos desviaciones típicas por encima de su grupo (A).
+La B compara notas brutas de pruebas con medias y dispersiones distintas. La C se queda en el signo de z e ignora su magnitud. La D atribuye a Luis la puntuación típica de Ana, y a Ana, una que no le corresponde.
+
+### 65
+Q: Tras tipificar una variable, las puntuaciones z tienen:
+A) Media 1 y desviación típica 0.
+B) Media 0 y desviación típica 1, y distribución normal en todo caso.
+C) Media 0 y desviación típica 1, conservando la forma original.
+D) La misma media y la misma desviación típica que los datos originales.
+ANS: C
+EXP: Es una transformación lineal: centra en 0 y reduce la dispersión a 1, sin alterar la forma (C). Si los datos eran asimétricos, las z también.
+La A intercambia los valores. La B contiene el error más extendido: tipificar no convierte los datos en normales. La D negaría el sentido de la tipificación, que es llevar variables distintas a una escala común.
+
+### 66
+Q: En una escala T, con media 50 y desviación típica 10, ¿qué puntuación corresponde a \(z = -0{,}8\)?
+A) 58
+B) 42
+C) 49,2
+D) −8
+ANS: B
+EXP: \(T = 50 + 10z = 50 + 10\cdot(-0{,}8) = 42\) (B). Al ser z negativa, el resultado debe quedar por debajo de 50.
+La A ignora el signo negativo. La C suma −0,8 directamente a la media, sin multiplicar por la desviación típica de la escala. La D olvida sumar la media.
+
+### 67
+Q: Según la desigualdad de Chebyshev, ¿qué proporción de datos hay, como mínimo, a menos de 3 desviaciones típicas de la media, sea cual sea la distribución?
+A) 75 %
+B) 99,7 %
+C) 66,7 %
+D) 88,9 %
+ANS: D
+EXP: \(1 - \frac{1}{k^2} = 1 - \frac19 = 0{,}889\) (D).
+La A corresponde a \(k = 2\): \(1 - 1/4\). La B es el porcentaje de la regla empírica, que solo vale para distribuciones con forma de campana. La C olvida elevar al cuadrado: \(1 - 1/3\).
+
+### 68
+Q: Las puntuaciones de una prueba tienen distribución normal con media 60 y desviación típica 8. ¿Qué porcentaje aproximado supera los 76 puntos?
+A) 2,5 %
+B) 5 %
+C) 16 %
+D) 95 %
+ANS: A
+EXP: \(76 = 60 + 2\cdot 8\), es decir, \(z = 2\). Entre \(z = -2\) y \(z = 2\) está el 95 %; el 5 % restante se reparte por igual entre las dos colas: 2,5 % (A).
+La B cuenta las dos colas juntas. La C corresponde a superar una sola desviación típica (68 puntos). La D es el porcentaje central, el de quienes están entre 44 y 76.
+
+### 69
+Q: Una distribución cualquiera tiene media 100 y desviación típica 10. ¿Entre qué valores se encuentra, con seguridad, al menos el 75 % de los datos?
+A) 90 y 110
+B) 70 y 130
+C) 80 y 120
+D) 75 y 125
+ANS: C
+EXP: Por Chebyshev, \(1 - 1/k^2 = 0{,}75\) exige \(k^2 = 4\), \(k = 2\): \(100 \pm 2\cdot 10\), de 80 a 120 (C).
+La A es \(k = 1\), para el que la desigualdad no garantiza nada. La B es \(k = 3\), que asegura el 88,9 %: es un intervalo correcto pero más ancho del necesario para el 75 %. La D interpreta el 75 % como un valor de la variable.
+
+### 70
+Q: El grupo 1 (2 datos) tiene media 5 y varianza 1; el grupo 2 (2 datos) tiene media 9 y varianza 3. ¿Cuál es la varianza del conjunto de los cuatro datos?
+A) 2
+B) 6
+C) 4
+D) 8
+ANS: B
+EXP: Media general 7. Dentro: \((2\cdot1 + 2\cdot3)/4 = 2\). Entre: \((2(5-7)^2 + 2(9-7)^2)/4 = 16/4 = 4\). Total \(2 + 4 = 6\) (B).
+La A es solo la media de las varianzas, e ignora que los grupos tienen medias diferentes. La C es solo la parte «entre» o la suma de las varianzas. La D no corresponde a la descomposición correcta.
+
+### 71
+Q: ¿Qué función de Excel calcula la varianza dividiendo por \(n\)?
+A) <code>VAR.S</code>
+B) <code>DESVEST.P</code>
+C) <code>DESVEST.M</code>
+D) <code>VAR.P</code>
+ANS: D
+EXP: La P indica población: <code>VAR.P</code> divide por \(n\) (D).
+La A divide por \(n-1\): la S procede de <i>sample</i>, muestra. La B usa el divisor \(n\), pero devuelve la desviación típica, la raíz de la varianza. La C es la desviación típica muestral, con divisor \(n-1\).
+
+### 72
+Q: En R, la orden <code>var(c(4, 6, 7, 8, 10))</code> devuelve:
+A) 4
+B) 2
+C) 5
+D) 2,236
+ANS: C
+EXP: <code>var()</code> calcula la cuasivarianza: suma de cuadrados 20, dividida por \(n - 1 = 4\), da 5 (C).
+La A sería la varianza con divisor \(n\), que R no calcula directamente. La B es la raíz de esa varianza. La D es lo que devuelve <code>sd()</code>, la raíz de 5.
+
+### 73
+Q: Para resumir los ingresos anuales de una población, muy asimétricos y con valores extremos, la pareja de medidas más adecuada es:
+A) Mediana y recorrido intercuartílico.
+B) Media y desviación típica.
+C) Moda y varianza.
+D) Media y rango.
+ANS: A
+EXP: Con asimetría fuerte y atípicos se usan medidas robustas basadas en el orden: mediana y recorrido intercuartílico (A).
+La B es la pareja adecuada para distribuciones aproximadamente simétricas; aquí ambas estarían infladas por los ingresos más altos. La C combina una medida poco informativa en variables continuas con otra muy sensible. La D emplea dos medidas sensibles a los extremos, la segunda más que ninguna.
+
+### 74
+Q: Al calcular la varianza de unos datos, un compañero obtiene −3,2. ¿Qué se puede afirmar?
+A) Los datos son mayoritariamente negativos.
+B) Hay un error de cálculo, porque la varianza nunca es negativa.
+C) La distribución es asimétrica a la izquierda.
+D) La desviación típica es −1,79.
+ANS: B
+EXP: La varianza es una media de cuadrados y no puede ser negativa (B). El error típico al usar \(\overline{x^2} - \bar{x}^2\) es redondear demasiado la media o invertir los términos.
+La A es falsa: unos datos negativos también tienen desviaciones al cuadrado positivas. La C confunde dispersión con asimetría, que sí puede tener signo. La D propone una raíz de un número negativo, que no existe, y una desviación típica negativa, imposible.
+
+### 75
+Q: Un ítem de 1 a 5 tiene desviación típica 1,1. Si se invierte la escala mediante \(y = 6 - x\), la desviación típica de \(y\) es:
+A) 4,9
+B) −1,1
+C) 7,1
+D) 1,1
+ANS: D
+EXP: Con \(y = a + bx\), \(s_y = |b|\,s_x = |-1|\cdot 1{,}1 = 1{,}1\) (D). Se invierte el sentido, no la dispersión.
+La A aplica la transformación a la propia desviación típica (6 − 1,1), como si fuera una media. La B olvida el valor absoluto: una desviación típica no puede ser negativa. La C suma la constante, que no influye en la dispersión.

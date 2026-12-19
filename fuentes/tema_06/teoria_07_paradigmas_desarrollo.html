@@ -1,0 +1,500 @@
+<h2>Paradigmas de programación</h2>
+
+<p>Un <span class="term">paradigma</span> es un estilo o modelo de programación: una manera de concebir y estructurar los programas. Un lenguaje que admite varios se llama <b>multiparadigma</b>, como Python, R, C++ o JavaScript.</p>
+
+<figure>
+<svg viewBox="0 0 700 220" font-family="inherit" font-size="12">
+  <g stroke="#4a5a6a" fill="none"><path d="M350,44 V60 M180,76 V60 H520 V76"/><path d="M180,112 V128 M70,142 V128 H290 V142 M180,128 V142"/><path d="M520,112 V128 M410,142 V128 H630 V142 M520,128 V142"/></g>
+  <g stroke-width="1.5"><rect x="260" y="14" width="180" height="30" rx="5" fill="#1f3a5f" stroke="#1f3a5f"/><rect x="80" y="76" width="200" height="36" rx="5" fill="#e8f0f8" stroke="#2f5d8a"/><rect x="420" y="76" width="200" height="36" rx="5" fill="#e3f4f1" stroke="#0f766e"/>
+  <g fill="#fff" stroke="#2f5d8a"><rect x="15" y="142" width="105" height="56" rx="4"/><rect x="128" y="142" width="105" height="56" rx="4"/><rect x="240" y="142" width="105" height="56" rx="4"/></g><g fill="#fff" stroke="#0f766e"><rect x="357" y="142" width="105" height="56" rx="4"/><rect x="468" y="142" width="105" height="56" rx="4"/><rect x="580" y="142" width="105" height="56" rx="4"/></g></g>
+  <g text-anchor="middle"><text x="350" y="34" fill="#fff" font-weight="700">Paradigmas</text><text x="180" y="92" font-weight="700" fill="#1f3a5f">Imperativo</text><text x="180" y="106" font-size="11">CÓMO se resuelve</text><text x="520" y="92" font-weight="700" fill="#0f766e">Declarativo</text><text x="520" y="106" font-size="11">QUÉ se quiere obtener</text>
+  <g font-weight="700"><text x="67" y="162">Estructurado</text><text x="180" y="162">Procedimental</text><text x="292" y="162">Objetos</text><text x="409" y="162">Funcional</text><text x="520" y="162">Lógico</text><text x="632" y="162">De consulta</text></g>
+  <g font-size="11" fill="#4a5a6a"><text x="67" y="182">Pascal, C</text><text x="180" y="182">C, Fortran</text><text x="292" y="182">Java, C#</text><text x="409" y="182">Haskell, Lisp</text><text x="520" y="182">Prolog</text><text x="632" y="182">SQL</text></g></g>
+</svg>
+<figcaption>Clasificación habitual de los paradigmas, con lenguajes representativos.</figcaption>
+</figure>
+
+<h3>Imperativo y declarativo</h3>
+
+<p>En el <b>imperativo</b>, el programa es una secuencia de instrucciones que modifican el <b>estado</b> (los valores de las variables): describe <b>cómo</b> se obtiene el resultado. En el <b>declarativo</b> se describe <b>qué</b> se quiere, y el sistema decide los pasos. La misma tarea, sumar las notas de los aprobados:</p>
+
+<pre><code>notas = [4, 7, 5, 9, 3]
+total = 0                              # imperativo
+for n in notas:
+    if n >= 5:
+        total = total + n
+print(total)
+print(sum(filter(lambda n: n >= 5, notas)))   # estilo funcional
+# SQL:  SELECT SUM(nota) FROM notas WHERE nota >= 5;</code></pre>
+<pre class="salida">21
+21</pre>
+
+<h3>Programación estructurada, procedimental y modular</h3>
+
+<ul>
+<li><b>Estructurada</b>: usa solo secuencia, selección e iteración, sin <code>GOTO</code>, con un diseño descendente.</li>
+<li><b>Procedimental</b>: organiza el programa en procedimientos y funciones que se llaman entre sí.</li>
+<li><b>Modular</b>: agrupa los subprogramas en módulos con una interfaz definida.</li>
+</ul>
+
+<h3>Programación orientada a objetos</h3>
+
+<p>La <span class="term">programación orientada a objetos</span> (POO) organiza el programa como un conjunto de objetos que reúnen <b>datos y operaciones</b>. Nació con Simula 67 y se consolidó con Smalltalk.</p>
+
+<table class="compacta">
+<thead><tr><th>Concepto</th><th>Definición</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>Clase</b></td><td>Plantilla o molde que define los atributos y los métodos comunes</td><td>Encuesta</td></tr>
+<tr><td><b>Objeto</b></td><td><b>Instancia</b> concreta de una clase, con identidad y estado propios</td><td>La encuesta de MAT101 de 2025-26</td></tr>
+<tr><td><b>Atributo</b></td><td>Dato que describe el estado</td><td>título, estado</td></tr>
+<tr><td><b>Método</b></td><td>Operación que el objeto puede realizar</td><td>abrir(), cerrar()</td></tr>
+<tr><td><b>Mensaje</b></td><td>Petición a un objeto para que ejecute un método</td><td>enc.abrir()</td></tr>
+<tr><td><b>Constructor</b></td><td>Método que se ejecuta al crear el objeto y lo inicializa</td><td><code>__init__</code> en Python</td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="Los cuatro pilares de la POO">
+<ul>
+<li><b>Abstracción</b>: quedarse con las características esenciales y prescindir de los detalles.</li>
+<li><b>Encapsulamiento</b>: reunir datos y métodos en una unidad y <b>ocultar</b> el interior; se accede mediante una interfaz pública. Modificadores: público, protegido y privado.</li>
+<li><b>Herencia</b>: una clase (hija o derivada) adquiere los atributos y métodos de otra (padre o base) y puede añadir o cambiar. Es una relación «<b>es un</b>».</li>
+<li><b>Polimorfismo</b>: un mismo mensaje produce comportamientos distintos según el objeto que lo recibe.</li>
+</ul>
+</div>
+
+<pre><code>class Pregunta:
+    def __init__(self, texto):          # constructor
+        self.texto = texto              # atributo
+    def resumen(self, datos):           # método
+        return "sin resumen"
+
+class PreguntaLikert(Pregunta):         # herencia
+    def resumen(self, datos):           # sobrescritura
+        return "media = " + str(sum(datos) / len(datos))
+
+class PreguntaSiNo(Pregunta):
+    def resumen(self, datos):
+        return "síes = " + str(datos.count("S"))
+
+for p, d in [(PreguntaLikert("Claridad"), [4, 5, 3]), (PreguntaSiNo("¿Repetiría?"), ["S", "N", "S"])]:
+    print(p.texto, "->", p.resumen(d))  # polimorfismo: el mismo mensaje</code></pre>
+<pre class="salida">Claridad -> media = 4.0
+¿Repetiría? -> síes = 2</pre>
+
+<figure>
+<!--FIG:clases-->
+<svg viewBox="0 0 680 340" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<rect x="0" y="0" width="680" height="340" fill="#ffffff"/>
+<rect x="240" y="12" width="220" height="40" rx="0" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="350" y="27" font-size="10.5" fill="#ffffff" text-anchor="middle">«abstracta»</text>
+<text x="350" y="44" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700" font-style="italic">Persona</text>
+<rect x="240" y="52" width="220" height="42" rx="0" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="248" y="69" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace"># nombre: cadena</text>
+<text x="248" y="86" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace"># dni: cadena</text>
+<rect x="240" y="94" width="220" height="42" rx="0" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="248" y="111" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">+ saludar(): cadena</text>
+<text x="248" y="128" font-size="11" fill="#1c2733" text-anchor="start" font-style="italic" style="font-family:Consolas,'Courier New',monospace">+ describir(): cadena</text>
+<rect x="14" y="22" width="190" height="40" rx="0" fill="#5b3f8c" stroke="#5b3f8c" stroke-width="1.4"/>
+<text x="109" y="37" font-size="10.5" fill="#ffffff" text-anchor="middle">«interfaz»</text>
+<text x="109" y="54" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">Evaluable</text>
+<rect x="14" y="62" width="190" height="8" rx="0" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.4"/>
+<rect x="14" y="70" width="190" height="25" rx="0" fill="#ffffff" stroke="#5b3f8c" stroke-width="1.4"/>
+<text x="22" y="87" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">+ calcular_media(): real</text>
+<rect x="30" y="196" width="250" height="26" rx="0" fill="#0f766e" stroke="#0f766e" stroke-width="1.4"/>
+<text x="155" y="214" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">Estudiante</text>
+<rect x="30" y="222" width="250" height="42" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="38" y="239" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">- titulacion: cadena</text>
+<text x="38" y="256" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">- notas: lista de reales</text>
+<rect x="30" y="264" width="250" height="42" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+<text x="38" y="281" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">+ describir(): cadena</text>
+<text x="38" y="298" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">+ calcular_media(): real</text>
+<rect x="410" y="196" width="230" height="26" rx="0" fill="#b45309" stroke="#b45309" stroke-width="1.4"/>
+<text x="525" y="214" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700">Profesor</text>
+<rect x="410" y="222" width="230" height="25" rx="0" fill="#fdf1dc" stroke="#b45309" stroke-width="1.4"/>
+<text x="418" y="239" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">- departamento: cadena</text>
+<rect x="410" y="247" width="230" height="25" rx="0" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+<text x="418" y="264" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">+ describir(): cadena</text>
+<polyline points="230,196 230,166 350,166 350,149" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<polyline points="525,196 525,166 350,166" fill="none" stroke="#1f3a5f" stroke-width="1.5"/>
+<polygon points="350,136 342,149 358,149" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.5"/>
+<text x="440" y="160" font-size="10.5" fill="#1f3a5f" text-anchor="middle" font-style="italic">herencia («es un»)</text>
+<polyline points="110,196 110,108" fill="none" stroke="#5b3f8c" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="110,95 102,108 118,108" fill="#ffffff" stroke="#5b3f8c" stroke-width="1.5"/>
+<text x="118" y="150" font-size="10.5" fill="#5b3f8c" text-anchor="start" font-style="italic">implementa</text>
+<text x="110" y="164" font-size="10" fill="#1c2733" text-anchor="middle"></text>
+<text x="476" y="36" font-size="11" fill="#4a5a6a" text-anchor="start" font-weight="700">Visibilidad:</text>
+<text x="476" y="54" font-size="11" fill="#4a5a6a" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">+ público</text>
+<text x="476" y="70" font-size="11" fill="#4a5a6a" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">- privado</text>
+<text x="476" y="86" font-size="11" fill="#4a5a6a" text-anchor="start" style="font-family:Consolas,'Courier New',monospace"># protegido</text>
+<text x="476" y="108" font-size="10.5" fill="#4a5a6a" text-anchor="start" font-style="italic">cursiva = abstracto</text>
+<text x="340" y="330" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">describir() se redefine (sobrescribe) en cada subclase: una misma llamada, comportamientos distintos (polimorfismo).</text>
+</svg>
+<!--/FIG:clases-->
+<figcaption>Diagrama de clases con herencia.</figcaption>
+</figure>
+
+<table class="compacta">
+<thead><tr><th>Se confunden</th><th>Diferencia</th></tr></thead>
+<tbody>
+<tr><td><b>Sobrecarga</b> / <b>sobrescritura</b></td><td>Sobrecarga (<i>overloading</i>): varios métodos con el mismo nombre y <b>distintos parámetros</b>. Sobrescritura (<i>overriding</i>): la clase hija <b>redefine</b> un método heredado con los mismos parámetros.</td></tr>
+<tr><td>Clase <b>abstracta</b> / <b>interfaz</b></td><td>La abstracta no puede instanciarse y puede tener métodos ya implementados. La interfaz es un contrato: enumera los métodos que deben implementarse.</td></tr>
+<tr><td><b>Herencia</b> / <b>composición</b></td><td>«Es un» (un Likert es una pregunta) frente a «tiene un» (un cuestionario tiene preguntas).</td></tr>
+<tr><td>Herencia <b>simple</b> / <b>múltiple</b></td><td>Una sola clase padre (Java, C#) o varias (C++, Python).</td></tr>
+</tbody>
+</table>
+
+<p>El <span class="term">UML</span> (lenguaje unificado de modelado) es la notación gráfica para diseñar estos sistemas: diagramas de clases, de casos de uso, de secuencia, de actividades… Es un lenguaje de <b>modelado</b>, no de programación ni una metodología.</p>
+
+<h3>Programación funcional</h3>
+
+<p>El programa es una composición de <b>funciones matemáticas</b>. Se basa en el cálculo lambda. Sus ideas:</p>
+
+<ul>
+<li><b>Función pura</b>: con los mismos argumentos da siempre el mismo resultado y no tiene efectos laterales.</li>
+<li><b>Inmutabilidad</b>: los datos no se modifican; se crean otros nuevos.</li>
+<li><b>Funciones de orden superior</b>: reciben o devuelven funciones, como <code>map</code>, <code>filter</code> y <code>reduce</code>, o <code>sapply</code> en R.</li>
+<li>La repetición se expresa con <b>recursividad</b>.</li>
+</ul>
+
+<p>Lenguajes: Lisp, Haskell, ML, Scala, Erlang. R tiene una base funcional fuerte.</p>
+
+<h3>Programación lógica y otros paradigmas</h3>
+
+<p>En la <b>lógica</b>, el programa se compone de <b>hechos</b> y <b>reglas</b>, y el sistema responde a las consultas por <b>inferencia</b>. El lenguaje representativo es Prolog: <code>abuelo(X, Z) :- padre(X, Y), padre(Y, Z).</code></p>
+
+<ul>
+<li><b>Dirigida por eventos</b>: el flujo depende de sucesos como un clic (VBA en formularios, JavaScript en páginas web).</li>
+<li><b>Concurrente y paralela</b>: varias tareas a la vez.</li>
+<li><b>Orientada a aspectos</b>: separa funciones transversales, como el registro o la seguridad.</li>
+</ul>
+
+<h2>Desarrollo de programas: el ciclo de vida del software</h2>
+
+<p>La <span class="term">ingeniería del software</span> aplica un enfoque sistemático, disciplinado y cuantificable al desarrollo, la operación y el mantenimiento del software. El <b>ciclo de vida</b> es el conjunto de fases por las que pasa un producto desde que se concibe hasta que se retira. La norma ISO/IEC/IEEE 12207 define sus procesos.</p>
+
+<h3>Las fases</h3>
+
+<table class="compacta">
+<thead><tr><th>Fase</th><th>Pregunta</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>1. Análisis</td><td><b>Qué</b> debe hacer el sistema</td><td>Especificación de requisitos</td></tr>
+<tr><td>2. Diseño</td><td><b>Cómo</b> lo hará</td><td>Arquitectura, módulos, datos e interfaces; algoritmos</td></tr>
+<tr><td>3. Codificación o implementación</td><td>Escribirlo en un lenguaje</td><td>Código fuente</td></tr>
+<tr><td>4. Pruebas</td><td>¿Funciona?</td><td>Informe de pruebas, errores corregidos</td></tr>
+<tr><td>5. Implantación</td><td>Ponerlo en uso</td><td>Sistema instalado, usuarios formados, datos migrados</td></tr>
+<tr><td>6. Mantenimiento</td><td>Conservarlo útil</td><td>Versiones nuevas</td></tr>
+</tbody>
+</table>
+
+<p>Los <b>requisitos funcionales</b> describen lo que el sistema hace («exportar las respuestas a CSV»); los <b>no funcionales</b>, cómo debe ser («responder en menos de dos segundos», «cumplir el RGPD»). Un error de análisis descubierto en el mantenimiento cuesta mucho más que si se hubiera detectado en su fase.</p>
+
+<h4>Tipos de mantenimiento</h4>
+
+<table class="compacta">
+<thead><tr><th>Tipo</th><th>Motivo</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>Correctivo</b></td><td>Corregir errores</td><td>El informe calcula mal una media</td></tr>
+<tr><td><b>Adaptativo</b></td><td>Adaptarse a un cambio del <b>entorno</b></td><td>Nueva versión de Windows, cambio de una ley</td></tr>
+<tr><td><b>Perfectivo</b> (o evolutivo)</td><td>Añadir o mejorar funciones a petición de los usuarios</td><td>Un gráfico nuevo</td></tr>
+<tr><td><b>Preventivo</b></td><td>Evitar problemas futuros</td><td>Reorganizar el código para que sea más claro</td></tr>
+</tbody>
+</table>
+
+<h3>Modelos de ciclo de vida</h3>
+
+<ul>
+<li><b>En cascada</b> (clásico; asociado a W. Royce, 1970): las fases son <b>secuenciales</b> y cada una empieza cuando termina la anterior. Claro y documentado, pero rígido: el usuario no ve nada hasta el final. Adecuado si los requisitos son estables.</li>
+<li><b>En V</b>: variante de la cascada en la que a cada fase de desarrollo le corresponde un nivel de <b>prueba</b>.</li>
+<li><b>Prototipos</b>: se construye pronto una versión parcial para aclarar los requisitos. Puede ser desechable o evolutivo.</li>
+<li><b>Incremental</b>: el producto se entrega por partes que funcionan, cada una con más funciones.</li>
+<li><b>En espiral</b> (Barry Boehm, 1986): ciclos sucesivos con una fase explícita de <b>análisis de riesgos</b>.</li>
+<li><b>Ágil</b>: iteraciones cortas con entregas frecuentes y colaboración continua con el cliente.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 700 250" font-family="inherit" font-size="11.5">
+  <defs><marker id="t6v1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5a6a"/></marker></defs>
+  <g fill="#e8f0f8" stroke="#2f5d8a"><rect x="20" y="20" width="150" height="32" rx="4"/><rect x="70" y="74" width="150" height="32" rx="4"/><rect x="120" y="128" width="150" height="32" rx="4"/></g>
+  <rect x="275" y="190" width="150" height="34" rx="4" fill="#fdf1dc" stroke="#b45309"/>
+  <g fill="#e3f4f1" stroke="#0f766e"><rect x="530" y="20" width="150" height="32" rx="4"/><rect x="480" y="74" width="150" height="32" rx="4"/><rect x="430" y="128" width="150" height="32" rx="4"/></g>
+  <g text-anchor="middle" font-weight="700" fill="#1f2933"><text x="95" y="40">Requisitos</text><text x="145" y="94">Diseño del sistema</text><text x="195" y="148">Diseño detallado</text><text x="350" y="211">Codificación</text><text x="605" y="40">Aceptación y sistema</text><text x="555" y="94">Integración</text><text x="505" y="148">Unitarias</text></g>
+  <g stroke="#b3261e" stroke-dasharray="5 4"><line x1="170" y1="36" x2="530" y2="36"/><line x1="220" y1="90" x2="480" y2="90"/><line x1="270" y1="144" x2="430" y2="144"/></g>
+  <g stroke="#4a5a6a" marker-end="url(#t6v1)"><line x1="100" y1="52" x2="120" y2="72"/><line x1="150" y1="106" x2="170" y2="126"/><line x1="220" y1="160" x2="272" y2="198"/><line x1="428" y1="198" x2="480" y2="162"/><line x1="530" y1="128" x2="548" y2="108"/><line x1="582" y1="74" x2="600" y2="54"/></g>
+  <g text-anchor="middle" font-size="11" fill="#b3261e"><text x="350" y="30">se comprueban con</text><text x="350" y="84">se comprueba con</text><text x="350" y="138">se comprueba con</text></g>
+</svg>
+<figcaption>Modelo en V: cada fase de la rama izquierda define las pruebas de la derecha.</figcaption>
+</figure>
+
+<h4>Métodos ágiles</h4>
+
+<p>El <b>Manifiesto Ágil</b> (2001) valora más los individuos y sus interacciones que los procesos y herramientas; el software que funciona que la documentación exhaustiva; la colaboración con el cliente que la negociación de contratos; y la respuesta al cambio que el seguimiento de un plan. No desprecia lo segundo: valora más lo primero.</p>
+
+<p><b>Scrum</b> es el marco más extendido. Trabaja en <b>sprints</b> de un mes como máximo:</p>
+
+<table class="compacta">
+<thead><tr><th>Responsabilidades</th><th>Eventos</th><th>Artefactos</th></tr></thead>
+<tbody>
+<tr><td><i>Product Owner</i> (define y prioriza), <i>Scrum Master</i> (vela por el método), <i>Developers</i> (construyen)</td><td><i>Sprint</i>, planificación, <i>Daily Scrum</i> (15 minutos), revisión y retrospectiva</td><td><i>Product Backlog</i>, <i>Sprint Backlog</i> e incremento</td></tr>
+</tbody>
+</table>
+
+<figure>
+<!--FIG:iterativos-->
+<svg viewBox="0 0 680 330" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m0f766e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="m2f5d8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="330" fill="#ffffff"/>
+<text x="168" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">Modelo en espiral (Boehm)</text>
+<line x1="18" y1="178" x2="318" y2="178" stroke="#d5dce4" stroke-width="1.2"/>
+<line x1="168" y1="40" x2="168" y2="316" stroke="#d5dce4" stroke-width="1.2"/>
+<polyline points="156,178 155.706,177.356 155.447,176.681 155.226,175.977 155.045,175.246 154.906,174.492 154.812,173.715 154.764,172.919 154.764,172.107 154.813,171.281 154.913,170.444 155.066,169.6 155.271,168.752 155.531,167.903 155.845,167.056 156.215,166.215 156.64,165.383 157.12,164.564 157.655,163.761 158.245,162.978 158.889,162.219 159.586,161.487 160.335,160.785 161.135,160.117 161.984,159.486 162.881,158.896 163.823,158.35 164.809,157.851 165.835,157.402 166.9,157.007 168,156.667 169.133,156.385 170.295,156.165 171.483,156.007 172.694,155.916 173.924,155.891 175.169,155.935 176.426,156.05 177.689,156.237 178.956,156.497 180.222,156.83 181.483,157.238 182.734,157.721 183.971,158.278 185.189,158.909 186.385,159.615 187.553,160.394 188.689,161.246 189.79,162.169 190.849,163.162 191.864,164.222 192.829,165.349 193.742,166.539 194.597,167.79 195.39,169.1 196.119,170.465 196.779,171.883 197.367,173.349 197.88,174.86 198.314,176.411 198.667,178 198.935,179.621 199.117,181.271 199.211,182.943 199.214,184.635 199.124,186.34 198.941,188.053 198.663,189.77 198.289,191.486 197.819,193.194 197.252,194.889 196.589,196.566 195.83,198.22 194.976,199.844 194.027,201.434 192.984,202.984 191.851,204.489 190.628,205.943 189.317,207.34 187.922,208.677 186.444,209.947 184.888,211.145 183.257,212.268 181.554,213.31 179.784,214.267 177.95,215.134 176.058,215.909 174.111,216.586 172.116,217.162 170.077,217.634 168,218 165.89,218.256 163.754,218.4 161.597,218.429 159.425,218.343 157.245,218.14 155.062,217.818 152.885,217.376 150.718,216.816 148.569,216.135 146.444,215.335 144.351,214.417 142.294,213.381 140.282,212.229 138.32,210.963 136.416,209.584 134.575,208.096 132.804,206.501 131.109,204.803 129.496,203.005 127.97,201.111 126.538,199.126 125.205,197.053 123.976,194.899 122.857,192.668 121.85,190.366 120.962,187.998 120.196,185.571 119.556,183.092 119.045,180.566 118.667,178 118.424,175.402 118.318,172.778 118.352,170.137 118.527,167.484 118.845,164.829 119.306,162.178 119.91,159.54 120.658,156.922 121.549,154.332 122.582,151.778 123.755,149.267 125.068,146.808 126.518,144.408 128.101,142.075 129.816,139.816 131.659,137.639 133.625,135.551 135.711,133.558 137.912,131.668 140.222,129.887 142.637,128.222 145.15,126.679 147.756,125.263 150.448,123.98 153.219,122.835 156.061,121.833 158.969,120.977 161.933,120.274 164.946,119.724 168,119.333 171.087,119.103 174.197,119.036 177.323,119.134 180.456,119.398 183.587,119.83 186.706,120.429 189.805,121.197 192.874,122.132 195.905,123.233 198.889,124.499 201.816,125.928 204.678,127.517 207.465,129.264 210.17,131.165 212.783,133.217 215.297,135.414 217.703,137.751 219.993,140.225 222.159,142.828 224.195,145.556 226.094,148.4 227.847,151.354 229.45,154.411 230.897,157.564 232.18,160.803 233.297,164.121 234.241,167.508 235.009,170.957 235.596,174.457 236,178 236.217,181.575 236.246,185.173 236.085,188.784 235.731,192.397 235.186,196.002 234.447,199.59 233.517,203.149 232.395,206.67 231.083,210.143 229.584,213.556 227.9,216.899 226.033,220.164 223.989,223.339 221.771,226.415 219.383,229.383 216.832,232.233 214.122,234.956 211.261,237.544 208.255,239.987 205.111,242.278 201.837,244.41 198.442,246.374 194.933,248.164 191.32,249.773 187.613,251.196 183.82,252.426 179.952,253.459 176.018,254.291 172.031,254.917 168,255.333 163.936,255.538 159.851,255.529 155.756,255.303 151.663,254.861 147.582,254.201 143.526,253.324 139.506,252.23 135.533,250.921 131.62,249.399 127.778,247.667 124.017,245.727 120.35,243.584 116.787,241.242 113.339,238.707 110.017,235.983 106.831,233.077 103.79,229.996 100.906,226.747 98.1853,223.338 95.6388,219.778 93.2743,216.075 91.0998,212.238 89.1228,208.278 87.3504,204.205 85.789,200.028 84.4445,195.76 83.3222,191.412 82.4269,186.994 81.7628,182.52 81.3333,178 81.1414,173.448 81.1893,168.876 81.4785,164.296 82.01,159.722 82.7839,155.166 83.7998,150.642 85.0566,146.161 86.5523,141.737 88.2846,137.383 90.2502,133.111 92.4451,128.934 94.8649,124.864 97.5042,120.914 100.357,117.094 103.418,113.418 106.678,109.895 110.13,106.537 113.767,103.355 117.579,100.358 121.556,97.5559 125.688,94.9582 129.966,92.5733 134.377,90.4094 138.911,88.4739 143.556,86.7737 148.299,85.3151 153.128,84.1038 158.03,83.1447 162.992,82.4422 168,82 173.041,81.8209 178.1,81.9071 183.164,82.2601 188.218,82.8806 193.249,83.7686 198.242,84.9233 203.184,86.3431 208.059,88.0259 212.854,89.9686 217.556,92.1673 222.149,94.6175 226.622,97.314 230.96,100.251 235.151,103.421 239.182,106.818 243.041,110.433 246.716,114.257 250.196,118.281 253.47,122.495 256.527,126.889 259.358,131.451 261.953,136.169 264.304,141.032 266.403,146.027 268.242,151.14 269.814,156.359 271.115,161.668 272.137,167.055 272.878,172.504 273.333,178 273.5,183.529 273.375,189.075 272.958,194.624 272.249,200.159 271.247,205.665 269.953,211.127 268.37,216.529 266.501,221.855 264.348,227.092 261.916,232.222 259.21,237.233 256.237,242.108 253.002,246.834 249.515,251.396 245.782,255.782 241.813,259.977 237.617,263.97 233.205,267.747 228.588,271.297 223.778,274.61 218.786,277.674 213.627,280.479 208.312,283.017 202.857,285.279 197.275,287.257 191.582,288.944 185.792,290.333 179.921,291.42 173.985,292.199 168,292.667 161.983,292.82 155.949,292.657 149.916,292.177 143.901,291.378 137.919,290.262 131.989,288.83 126.127,287.084 120.349,285.027 114.671,282.664 109.111,279.999 103.684,277.038 98.4062,273.788 93.2927,270.256 88.3586,266.451 83.6186,262.381 79.0869,258.058 74.777,253.49 70.7022,248.691 66.875,243.671 63.3072,238.444 60.01,233.024 56.9941,227.423 54.2692,221.657 51.8443,215.741 49.7277,209.691 47.9269,203.522 46.4485,197.252 45.2981,190.896 44.4806,184.473 44,178" fill="none" stroke="#2f5d8a" stroke-width="2" marker-end="url(#m2f5d8a)"/>
+<text x="90" y="56.975" font-size="11" fill="#1f3a5f" text-anchor="middle" font-weight="700">1. Determinar</text>
+<text x="90" y="70.725" font-size="11" fill="#1f3a5f" text-anchor="middle" font-weight="700">objetivos</text>
+<text x="248" y="56.975" font-size="11" fill="#b3261e" text-anchor="middle" font-weight="700">2. Analizar</text>
+<text x="248" y="70.725" font-size="11" fill="#b3261e" text-anchor="middle" font-weight="700">RIESGOS</text>
+<text x="250" y="296.975" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700">3. Desarrollar</text>
+<text x="250" y="310.725" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700">y probar</text>
+<text x="88" y="296.975" font-size="11" fill="#b45309" text-anchor="middle" font-weight="700">4. Planificar la</text>
+<text x="88" y="310.725" font-size="11" fill="#b45309" text-anchor="middle" font-weight="700">siguiente vuelta</text>
+<text x="168" y="322" font-size="10.2" fill="#4a5a6a" text-anchor="middle" font-style="italic">cada vuelta = una versión más completa; el radio = coste acumulado</text>
+<line x1="340" y1="10" x2="340" y2="320" stroke="#d5dce4" stroke-width="1"/>
+<text x="510" y="18" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">Ciclo de Scrum</text>
+<rect x="356" y="40" width="136" height="42" rx="4" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="424" y="57.975" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">Pila del producto</text>
+<text x="424" y="71.725" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">(Product Backlog)</text>
+<rect x="532" y="40" width="136" height="42" rx="4" fill="#ffffff" stroke="#4a5a6a" stroke-width="1.4"/>
+<text x="600" y="57.975" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">Planificación</text>
+<text x="600" y="71.725" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">del sprint</text>
+<rect x="532" y="116" width="136" height="42" rx="4" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="600" y="133.975" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">Pila del sprint</text>
+<text x="600" y="147.725" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">(Sprint Backlog)</text>
+<rect x="532" y="192" width="136" height="56" rx="4" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="600" y="216.975" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="700">SPRINT (máx. 1 mes)</text>
+<text x="600" y="230.725" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="700">Scrum diario: 15 min</text>
+<rect x="356" y="199" width="136" height="42" rx="4" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="424" y="216.975" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">Incremento</text>
+<text x="424" y="230.725" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">(producto terminado)</text>
+<rect x="356" y="116" width="136" height="42" rx="4" fill="#ffffff" stroke="#4a5a6a" stroke-width="1.4"/>
+<text x="424" y="133.975" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">Revisión y</text>
+<text x="424" y="147.725" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">retrospectiva</text>
+<line x1="492" y1="61" x2="531" y2="61" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<line x1="600" y1="82" x2="600" y2="115" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<line x1="600" y1="158" x2="600" y2="191" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<line x1="532" y1="220" x2="493" y2="220" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<line x1="424" y1="199" x2="424" y2="159" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<line x1="424" y1="116" x2="424" y2="83" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<rect x="356" y="266" width="312" height="44" rx="4" fill="#f4f6f8" stroke="#d5dce4" stroke-width="1"/>
+<text x="512" y="284" font-size="10.5" fill="#1c2733" text-anchor="middle">Equipo Scrum: Product Owner (dueño del producto),</text>
+<text x="512" y="300" font-size="10.5" fill="#1c2733" text-anchor="middle">Scrum Master y Developers (desarrolladores)</text>
+</svg>
+<!--/FIG:iterativos-->
+<figcaption>Modelo en espiral, guiado por los riesgos, y ciclo de trabajo de Scrum.</figcaption>
+</figure>
+
+<p>Otros: <b>XP</b> (programación extrema: programación en parejas, pruebas antes que código) y <b>Kanban</b> (tablero visual con límite al trabajo en curso).</p>
+
+<h4>Métrica v3</h4>
+
+<p><b>MÉTRICA versión 3</b> es la metodología de planificación, desarrollo y mantenimiento de sistemas de información promovida por la Administración española. Aparece con frecuencia en los ejercicios de las administraciones. Tiene tres procesos principales:</p>
+
+<table class="compacta">
+<thead><tr><th>Proceso</th><th>Contenido</th></tr></thead>
+<tbody>
+<tr><td><b>PSI</b>: Planificación de Sistemas de Información</td><td>Marco estratégico</td></tr>
+<tr><td><b>Desarrollo</b> de Sistemas de Información</td><td><b>EVS</b>, estudio de viabilidad · <b>ASI</b>, análisis · <b>DSI</b>, diseño · <b>CSI</b>, construcción · <b>IAS</b>, implantación y aceptación</td></tr>
+<tr><td><b>MSI</b>: Mantenimiento de Sistemas de Información</td><td>Peticiones de cambio</td></tr>
+</tbody>
+</table>
+
+<p>Incluye cuatro <b>interfaces</b> de apoyo: gestión de proyectos, seguridad, aseguramiento de la calidad y gestión de la configuración.</p>
+
+<h2>Errores, pruebas, documentación y calidad</h2>
+
+<h3>Tipos de errores</h3>
+
+<table class="compacta">
+<thead><tr><th>Error</th><th>Cuándo se detecta</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>De sintaxis</b> (o de compilación)</td><td>Al compilar o interpretar, antes de ejecutar esa parte</td><td>Paréntesis sin cerrar</td></tr>
+<tr><td><b>De ejecución</b></td><td>Durante la ejecución: el programa se interrumpe</td><td>División por cero, archivo inexistente</td></tr>
+<tr><td><b>Lógico</b></td><td>No da aviso: el resultado es <b>incorrecto</b></td><td>Dividir entre <i>n</i> − 1 en lugar de <i>n</i></td></tr>
+</tbody>
+</table>
+
+<p>Los lógicos son los más difíciles de encontrar, porque el programa «funciona». La <span class="term">depuración</span> (<i>debugging</i>) consiste en <b>localizar y corregir</b> los errores, con puntos de interrupción, ejecución paso a paso e inspección de variables. Probar y depurar no es lo mismo: la prueba <b>descubre</b> que hay un error; la depuración encuentra la causa y lo arregla.</p>
+
+<h3>Verificación y validación</h3>
+
+<ul>
+<li><b>Verificación</b>: ¿estamos construyendo el producto <b>correctamente</b>? Comprueba que cumple la especificación.</li>
+<li><b>Validación</b>: ¿estamos construyendo el producto <b>correcto</b>? Comprueba que satisface las necesidades del usuario.</li>
+</ul>
+
+<h3>Pruebas según el conocimiento del código</h3>
+
+<table class="compacta">
+<thead><tr><th></th><th>Caja blanca (estructural)</th><th>Caja negra (funcional)</th></tr></thead>
+<tbody>
+<tr><td>Qué se conoce</td><td>El <b>código interno</b></td><td>Solo las entradas y salidas previstas</td></tr>
+<tr><td>Qué se comprueba</td><td>Caminos, condiciones, bucles</td><td>Que la función hace lo especificado</td></tr>
+<tr><td>Técnicas</td><td>Cobertura de sentencias, de decisiones y de caminos; complejidad ciclomática</td><td><b>Clases de equivalencia</b>, <b>valores límite</b>, tablas de decisión</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Casos de prueba de caja negra para una nota de 0 a 10">
+<ol class="pasos">
+<li>Clases de equivalencia: menor que 0 (no válida), de 0 a 10 (válida), mayor que 10 (no válida). Basta un valor de cada una: −3, 6 y 15.</li>
+<li>Valores límite: los errores se concentran en las fronteras: −0,1; 0; 0,1; 9,9; 10; 10,1.</li>
+<li>Otros no válidos: texto, vacío.</li>
+</ol>
+</div>
+
+<figure>
+<!--FIG:equivalencia-->
+<svg viewBox="0 0 680 176" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<rect x="0" y="0" width="680" height="176" fill="#ffffff"/>
+<text x="340" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">Prueba de caja negra de una función que valida una nota (válida si 0 ≤ nota ≤ 10)</text>
+<rect x="60" y="64" width="105" height="28" rx="0" fill="#fbe9e7" stroke="#b3261e" stroke-width="1"/>
+<rect x="165" y="64" width="350" height="28" rx="0" fill="#e7f4e8" stroke="#2e7d32" stroke-width="1"/>
+<rect x="515" y="64" width="105" height="28" rx="0" fill="#fbe9e7" stroke="#b3261e" stroke-width="1"/>
+<text x="112.5" y="56" font-size="11" fill="#b3261e" text-anchor="middle" font-weight="600">clase inválida: nota &lt; 0</text>
+<text x="340" y="56" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="600">clase válida: 0 ≤ nota ≤ 10</text>
+<text x="567.5" y="56" font-size="11" fill="#b3261e" text-anchor="middle" font-weight="600">clase inválida: nota &gt; 10</text>
+<circle cx="112.5" cy="78" r="5" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="112.5" y="108" font-size="11" fill="#1f3a5f" text-anchor="middle" font-weight="700">−1,5</text>
+<circle cx="340" cy="78" r="5" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="340" y="108" font-size="11" fill="#1f3a5f" text-anchor="middle" font-weight="700">5</text>
+<circle cx="567.5" cy="78" r="5" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="567.5" y="108" font-size="11" fill="#1f3a5f" text-anchor="middle" font-weight="700">11,5</text>
+<path d="M150.5,74 L158.5,82 M150.5,82 L158.5,74" stroke="#b45309" stroke-width="2.2"/>
+<text x="154.5" y="108" font-size="10.5" fill="#b45309" text-anchor="middle" font-weight="700">−0,1</text>
+<path d="M161,74 L169,82 M161,82 L169,74" stroke="#b45309" stroke-width="2.2"/>
+<text x="165" y="124" font-size="10.5" fill="#b45309" text-anchor="middle" font-weight="700">0</text>
+<path d="M171.5,74 L179.5,82 M171.5,82 L179.5,74" stroke="#b45309" stroke-width="2.2"/>
+<text x="175.5" y="108" font-size="10.5" fill="#b45309" text-anchor="middle" font-weight="700">0,1</text>
+<path d="M500.5,74 L508.5,82 M500.5,82 L508.5,74" stroke="#b45309" stroke-width="2.2"/>
+<text x="504.5" y="108" font-size="10.5" fill="#b45309" text-anchor="middle" font-weight="700">9,9</text>
+<path d="M511,74 L519,82 M511,82 L519,74" stroke="#b45309" stroke-width="2.2"/>
+<text x="515" y="124" font-size="10.5" fill="#b45309" text-anchor="middle" font-weight="700">10</text>
+<path d="M521.5,74 L529.5,82 M521.5,82 L529.5,74" stroke="#b45309" stroke-width="2.2"/>
+<text x="525.5" y="108" font-size="10.5" fill="#b45309" text-anchor="middle" font-weight="700">10,1</text>
+<circle cx="150" cy="152" r="5" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="162" y="156" font-size="11" fill="#1c2733" text-anchor="start">un representante por clase de equivalencia (3 casos)</text>
+<path d="M476,148 L484,156 M476,156 L484,148" stroke="#b45309" stroke-width="2.2"/>
+<text x="492" y="156" font-size="11" fill="#1c2733" text-anchor="start">valores límite (fronteras)</text>
+</svg>
+<!--/FIG:equivalencia-->
+<figcaption>Clases de equivalencia y valores límite para una nota entre 0 y 10.</figcaption>
+</figure>
+
+<h4>Complejidad ciclomática</h4>
+
+<p>Propuesta por Thomas McCabe en 1976, mide el número de <b>caminos independientes</b> del código, y por tanto las pruebas mínimas para recorrerlos. Si el diagrama de flujo se ve como un grafo con <i>A</i> aristas y <i>N</i> nodos:</p>
+
+<p>\[V(G)=A-N+2=P+1\]</p>
+
+<p>donde <i>P</i> es el número de decisiones simples. Una función con dos <code>if</code> y un <code>while</code> tiene 3 + 1 = 4. Por encima de 10 se suele recomendar dividirla.</p>
+
+<h3>Pruebas según el nivel</h3>
+
+<table class="compacta">
+<thead><tr><th>Nivel</th><th>Qué prueba</th></tr></thead>
+<tbody>
+<tr><td><b>Unitarias</b></td><td>Cada módulo por separado</td></tr>
+<tr><td><b>De integración</b></td><td>Que los módulos funcionan <b>juntos</b>; ascendente o descendente</td></tr>
+<tr><td><b>De sistema</b></td><td>El sistema completo, incluidos rendimiento y seguridad</td></tr>
+<tr><td><b>De aceptación</b></td><td>El usuario comprueba que cumple lo que necesita. <b>Alfa</b>: en el entorno del desarrollador. <b>Beta</b>: usuarios reales en su propio entorno</td></tr>
+</tbody>
+</table>
+
+<p>Además, las pruebas de <b>regresión</b> repiten pruebas anteriores después de un cambio para comprobar que no ha estropeado lo que funcionaba; las de <b>carga</b> y <b>estrés</b> miden el comportamiento con el volumen previsto y por encima de él; las de <b>humo</b> son una comprobación rápida de lo básico. Como señaló Dijkstra, las pruebas demuestran la presencia de errores, <b>no su ausencia</b>.</p>
+
+<h3>Documentación</h3>
+
+<ul>
+<li><b>Interna</b>: comentarios, nombres significativos y sangrado, dentro del código.</li>
+<li><b>Externa</b>: especificaciones, diseño, manual <b>técnico</b> (para quien mantiene) y manual de <b>usuario</b>.</li>
+</ul>
+
+<p>Los comentarios deben explicar <b>por qué</b> se hace algo. El compilador los ignora: no hacen más lento el programa.</p>
+
+<h3>Control de versiones y entornos</h3>
+
+<ul>
+<li>Un <b>sistema de control de versiones</b> guarda el historial de cambios, permite volver atrás y trabajar en paralelo en <b>ramas</b>. Centralizado: Subversion. Distribuido: <b>Git</b>, en el que cada persona tiene una copia completa del repositorio. GitHub y GitLab son plataformas que alojan repositorios Git.</li>
+<li>Un <b>entorno de desarrollo integrado</b> (IDE) reúne editor, compilador o intérprete y depurador: RStudio, Visual Studio Code, Eclipse, el editor de VBA.</li>
+<li><b>Integración continua</b>: cada cambio se incorpora con frecuencia y se prueba automáticamente.</li>
+<li><b>Refactorizar</b>: mejorar la estructura interna del código <b>sin cambiar su comportamiento</b>.</li>
+</ul>
+
+<h3>Calidad del software</h3>
+
+<p>La norma <b>ISO/IEC 25010</b> define el modelo de calidad del producto. La versión de 2011 tenía <b>ocho</b> características: adecuación funcional, eficiencia de desempeño, compatibilidad, usabilidad, fiabilidad, seguridad, mantenibilidad y portabilidad. La de <b>2023</b> tiene <b>nueve</b>: añade la <i>safety</i> (protección frente a daños a personas o bienes) y cambia dos nombres: la usabilidad pasa a ser capacidad de interacción y la portabilidad, flexibilidad.</p>
+
+<p>Cualidades de un buen programa: corrección, robustez (responde bien ante datos anómalos), legibilidad, eficiencia, facilidad de mantenimiento, reutilización y portabilidad.</p>
+
+<h2>Síntesis final y autoevaluación</h2>
+
+<h3>Los datos que hay que saber de memoria</h3>
+
+<table class="compacta">
+<thead><tr><th>Dato</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Fases del compilador</td><td>Léxico, sintáctico, semántico; código intermedio, optimización, código objeto</td></tr>
+<tr><td>Valores con <i>n</i> bits</td><td>2ⁿ; complemento a dos: de −2ⁿ⁻¹ a 2ⁿ⁻¹ − 1</td></tr>
+<tr><td>Precedencia</td><td>Paréntesis, potencia, signo, * / div mod, + −, relacionales, NO, Y, O</td></tr>
+<tr><td>Estructuras básicas</td><td>Secuencia, selección e iteración (Böhm y Jacopini, 1966)</td></tr>
+<tr><td>Pila / cola</td><td>LIFO / FIFO</td></tr>
+<tr><td>Recorridos</td><td>Preorden R-I-D; inorden I-R-D; postorden I-D-R</td></tr>
+<tr><td>Pasos de la búsqueda binaria</td><td>⌊log₂ n⌋ + 1 como máximo</td></tr>
+<tr><td>Comparaciones de la burbuja</td><td>n(n − 1)/2</td></tr>
+<tr><td>Órdenes</td><td>1, log n, n, n log n, n², n³, 2ⁿ, n!</td></tr>
+<tr><td>Pilares de la POO</td><td>Abstracción, encapsulamiento, herencia y polimorfismo</td></tr>
+<tr><td>Ciclo de vida</td><td>Análisis, diseño, codificación, pruebas, implantación, mantenimiento</td></tr>
+<tr><td>Mantenimiento</td><td>Correctivo, adaptativo, perfectivo, preventivo</td></tr>
+<tr><td>Métrica v3</td><td>PSI; EVS, ASI, DSI, CSI, IAS; MSI</td></tr>
+</tbody>
+</table>
+
+<h3>Parejas que se confunden</h3>
+
+<table class="compacta">
+<thead><tr><th>Pareja</th><th>Diferencia</th></tr></thead>
+<tbody>
+<tr><td>Algoritmo / programa</td><td>Independiente del lenguaje / escrito en uno.</td></tr>
+<tr><td>Compilador / intérprete</td><td>Traduce todo antes / traduce y ejecuta línea a línea.</td></tr>
+<tr><td>Mientras / repetir</td><td>Comprueba antes (0 vueltas posibles) / después (1 como mínimo).</td></tr>
+<tr><td>Función / procedimiento</td><td>Devuelve un valor / no.</td></tr>
+<tr><td>Valor / referencia</td><td>Copia / dirección del original.</td></tr>
+<tr><td>Cohesión / acoplamiento</td><td>Dentro del módulo, alta / entre módulos, bajo.</td></tr>
+<tr><td>Clase / objeto</td><td>Molde / instancia.</td></tr>
+<tr><td>Sobrecarga / sobrescritura</td><td>Distintos parámetros / redefinir lo heredado.</td></tr>
+<tr><td>Verificación / validación</td><td>Construir bien el producto / construir el producto adecuado.</td></tr>
+<tr><td>Caja blanca / negra</td><td>Se mira el código / solo entradas y salidas.</td></tr>
+<tr><td>Prueba / depuración</td><td>Descubre el error / lo localiza y corrige.</td></tr>
+<tr><td>Alfa / beta</td><td>En casa del desarrollador / en casa del usuario.</td></tr>
+</tbody>
+</table>
+
+<h3>Autoevaluación</h3>
+
+<ol>
+<li>Pase 10110110₂ a decimal y a hexadecimal.</li>
+<li>¿Cuánto vale <code>2 + 3 * 4 mod 5</code>, si * y mod tienen la misma prioridad?</li>
+<li>¿Cuántas vueltas da un bucle «para i de 2 a 20 con paso 4»?</li>
+<li>¿Cuántas comparaciones hace, como máximo, la búsqueda binaria en 500 elementos?</li>
+<li>Se apilan A, B, C; se desapila una vez; se apila D. ¿En qué orden salen los que quedan?</li>
+<li>¿Qué complejidad tienen dos bucles seguidos de 1 a n?</li>
+</ol>
+
+<div class="caja ejemplo" data-titulo="Respuestas">
+<ol>
+<li>128 + 32 + 16 + 4 + 2 = <b>182</b>; 1011 0110 = <b>B6</b>.</li>
+<li>3 · 4 = 12; 12 mod 5 = 2; 2 + 2 = <b>4</b>.</li>
+<li>⌊18/4⌋ + 1 = 4 + 1 = <b>5</b>: 2, 6, 10, 14, 18.</li>
+<li>2⁸ = 256 y 2⁹ = 512: ⌊log₂ 500⌋ + 1 = 8 + 1 = <b>9</b>.</li>
+<li>Sale C; quedan A y B, y encima D. Salen <b>D, B, A</b>.</li>
+<li><b>O(n)</b>: se suman, no se multiplican.</li>
+</ol>
+</div>

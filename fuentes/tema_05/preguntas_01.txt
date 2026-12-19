@@ -1,0 +1,274 @@
+### 1
+Q: SQL es:
+A) Un sistema gestor de bases de datos relacionales.
+B) Un lenguaje normalizado para definir, consultar, manipular y controlar datos relacionales.
+C) Un lenguaje de programación de propósito general.
+D) Un modelo de datos.
+ANS: B
+EXP: SQL es un lenguaje de datos que abarca definición, consulta, manipulación y control (B).
+
+La A confunde el lenguaje con los productos que lo entienden, como Oracle o PostgreSQL. La C no se ajusta: el núcleo de SQL no tiene bucles ni variables, que aportan extensiones como PL/SQL. La D corresponde al modelo relacional, en el que SQL se basa.
+
+### 2
+Q: ¿Quiénes diseñaron SEQUEL, el antecesor de SQL?
+A) Codd y Date.
+B) Chen y Bachman.
+C) Inmon y Kimball.
+D) Chamberlin y Boyce.
+ANS: D
+EXP: Donald Chamberlin y Raymond Boyce lo diseñaron en IBM en 1974 (D).
+
+La A incluye a Codd, autor del modelo relacional en 1970, no del lenguaje. La B une el modelo entidad-relación con las bases en red. La C son autores de referencia en almacenes de datos. El error habitual es atribuir el lenguaje a Codd.
+
+### 3
+Q: ¿Con qué número se identifica la norma internacional de SQL?
+A) ISO/IEC 9075.
+B) ISO/IEC 27001.
+C) ISO 9001.
+D) ISO 8601.
+ANS: A
+EXP: El estándar de SQL es la norma ISO/IEC 9075 (A).
+
+La B trata de los sistemas de gestión de la seguridad de la información. La C, de los sistemas de gestión de la calidad. La D, de la representación de fechas y horas, cuyo formato año-mes-día usan los literales de fecha de SQL.
+
+### 4
+Q: ¿Qué versión del estándar introdujo las funciones de ventana y la sentencia MERGE?
+A) SQL-92.
+B) SQL:1999.
+C) SQL:2003.
+D) SQL:2016.
+ANS: C
+EXP: SQL:2003 incorporó las funciones de ventana, MERGE y las secuencias (C).
+
+La A aportó la sintaxis explícita de JOIN, CASE y COALESCE. La B, las consultas recursivas, los disparadores y los roles. La D, las funciones para JSON. Conviene asociar cada versión con dos o tres novedades.
+
+### 5
+Q: Decir que SQL es un lenguaje declarativo significa que:
+A) Hay que declarar las variables antes de usarlas.
+B) Se indica qué resultado se quiere y no cómo obtenerlo.
+C) Solo sirve para declarar tablas.
+D) Se ejecuta línea a línea en el orden en que se escribe.
+ANS: B
+EXP: El usuario describe el resultado y el optimizador decide el plan de ejecución (B).
+
+La A confunde «declarativo» con la declaración de variables de otros lenguajes. La C lo reduciría al DDL. La D describe un lenguaje imperativo; en SQL, el orden lógico de evaluación ni siquiera coincide con el de escritura.
+
+### 6
+Q: ¿Qué cláusula de SQL corresponde a la selección (σ) del álgebra relacional?
+A) SELECT.
+B) FROM.
+C) GROUP BY.
+D) WHERE.
+ANS: D
+EXP: La selección elige filas según una condición, como WHERE (D).
+
+La A es la trampa: la lista del SELECT elige columnas y corresponde a la proyección (π). La B indica las tablas de origen; con varias, da el producto cartesiano. La C forma grupos, operación que no existe en el álgebra básica.
+
+### 7
+Q: ¿Cuál de las siguientes sentencias pertenece al DDL?
+A) ALTER TABLE.
+B) UPDATE.
+C) INSERT.
+D) GRANT.
+ANS: A
+EXP: ALTER TABLE modifica la estructura de una tabla: es definición de datos (A).
+
+La B y la C pertenecen al DML, porque cambian filas. La D es DCL, porque concede permisos. La pareja ALTER-UPDATE es la más confundida: la primera cambia el diseño y la segunda, los valores.
+
+### 8
+Q: ¿Cuál de las siguientes listas contiene SOLO sentencias DML?
+A) SELECT, CREATE, UPDATE.
+B) INSERT, DROP, DELETE.
+C) INSERT, UPDATE, DELETE.
+D) UPDATE, COMMIT, DELETE.
+ANS: C
+EXP: INSERT, UPDATE y DELETE modifican las filas: son DML (C).
+
+La A incluye CREATE, que es DDL. La B, DROP, también DDL. La D, COMMIT, que es TCL. Basta con una sentencia ajena para descartar la lista entera.
+
+### 9
+Q: COMMIT y ROLLBACK son sentencias:
+A) DDL.
+B) DCL, en la clasificación de cinco sublenguajes.
+C) DQL.
+D) TCL.
+ANS: D
+EXP: Controlan transacciones: confirman o deshacen los cambios (D).
+
+La A define objetos. La B, en la clasificación de cinco, se reserva a GRANT y REVOKE; solo en la clásica de tres se incluyen ahí las de transacciones. La C contiene únicamente SELECT.
+
+### 10
+Q: ¿Qué tipo de dato es el más adecuado para guardar importes exactos con dos decimales?
+A) FLOAT.
+B) DECIMAL(10,2).
+C) REAL.
+D) VARCHAR(10).
+ANS: B
+EXP: DECIMAL es exacto y permite fijar dos decimales (B).
+
+La A y la C son de coma flotante: aproximadas, con posibles errores de redondeo. La D guarda texto, con el que no se puede operar correctamente y cuya ordenación es alfabética.
+
+### 11
+Q: ¿Cuál es el mayor valor que cabe en una columna DECIMAL(5,2)?
+A) 999,99.
+B) 99999,99.
+C) 99,999.
+D) 9999,9.
+ANS: A
+EXP: El 5 es el total de dígitos y el 2, los decimales: quedan 3 enteros, 999,99 (A).
+
+La B interpreta el 5 como el número de dígitos enteros, que es el error típico. La C intercambia las dos cifras. La D tiene 5 dígitos, pero un solo decimal en lugar de dos.
+
+### 12
+Q: ¿Qué diferencia hay entre CHAR(10) y VARCHAR(10)?
+A) CHAR admite números y VARCHAR, no.
+B) CHAR tiene longitud variable y VARCHAR, fija.
+C) CHAR tiene longitud fija y VARCHAR, variable con un máximo de 10.
+D) Ninguna.
+ANS: C
+EXP: CHAR ocupa siempre la longitud declarada, rellenando con espacios; VARCHAR, solo la necesaria (C).
+
+La A es falsa: ambos guardan cadenas, que pueden contener dígitos. La B intercambia las definiciones; ayuda recordar que VAR viene de variable. La D ignora la diferencia de almacenamiento.
+
+### 13
+Q: ¿Cuántas restricciones PRIMARY KEY puede tener una tabla?
+A) Tantas como columnas.
+B) Como máximo una, aunque puede abarcar varias columnas.
+C) Una por cada clave ajena.
+D) Dos: la natural y la subrogada.
+ANS: B
+EXP: Solo hay una clave primaria, que puede ser compuesta (B).
+
+La A confunde las columnas de la clave con el número de claves. La C no tiene base: las claves ajenas son independientes. La D describe dos tipos de clave, pero solo una puede ser la primaria; la otra se declara UNIQUE.
+
+### 14
+Q: ¿Qué diferencia hay entre PRIMARY KEY y UNIQUE?
+A) UNIQUE no impide duplicados.
+B) Una clave ajena no puede referenciar una columna UNIQUE.
+C) PRIMARY KEY admite nulos y UNIQUE, no.
+D) UNIQUE admite nulos y puede haber varias por tabla.
+ANS: D
+EXP: La clave primaria es única por tabla y no admite nulos; las restricciones UNIQUE pueden ser varias y admiten nulos (D).
+
+La A contradice su nombre. La B es falsa: una clave ajena puede apuntar a una clave primaria o a una columna UNIQUE. La C invierte la regla sobre los nulos.
+
+### 15
+Q: Una columna tiene la restricción <code>CHECK (nota BETWEEN 0 AND 10)</code> y admite nulos. Se inserta una fila con nota nula. ¿Qué ocurre?
+A) Se acepta, porque la condición es desconocida y no falsa.
+B) Se rechaza, porque la condición no es verdadera.
+C) Se guarda un 0.
+D) Se elimina la restricción.
+ANS: A
+EXP: CHECK solo rechaza las filas con condición falsa; con un nulo, la condición es desconocida y la fila se acepta (A).
+
+La B aplica la regla del WHERE, que sí exige que la condición sea verdadera. La C inventa una conversión. La D es imposible: una inserción no cambia el diseño.
+
+### 16
+Q: Si una clave ajena se define sin indicar la acción ON DELETE, al borrar una fila padre con filas hijas:
+A) Se borran las hijas.
+B) Las hijas quedan con la clave ajena nula.
+C) Se rechaza el borrado.
+D) Las hijas quedan huérfanas.
+ANS: C
+EXP: La acción por defecto es NO ACTION, que rechaza el borrado (C).
+
+La A exige ON DELETE CASCADE. La B, ON DELETE SET NULL. La D es lo que la integridad referencial impide siempre, sea cual sea la acción elegida.
+
+### 17
+Q: <code>matricula.nia</code> es clave ajena hacia <code>estudiante</code> con ON DELETE CASCADE. ¿Qué ocurre al borrar una matrícula?
+A) Se borra también el estudiante.
+B) Se borra solo la matrícula.
+C) Se rechaza la operación.
+D) Se borran todas las matrículas del estudiante.
+ANS: B
+EXP: La cascada va de la tabla padre a la hija, nunca al revés: solo se borra la matrícula (B).
+
+La A invierte el sentido de la propagación. La C no procede, porque borrar una fila hija nunca rompe la integridad. La D ocurriría al borrar al estudiante, que es la fila padre.
+
+### 18
+Q: Se quiere añadir la columna «telefono» a la tabla estudiante, que ya tiene filas. ¿Qué sentencia es correcta?
+A) <code>UPDATE estudiante ADD telefono VARCHAR(15);</code>
+B) <code>INSERT INTO estudiante (telefono) VALUES (VARCHAR(15));</code>
+C) <code>CREATE COLUMN telefono ON estudiante;</code>
+D) <code>ALTER TABLE estudiante ADD COLUMN telefono VARCHAR(15);</code>
+ANS: D
+EXP: Para cambiar la estructura de una tabla existente se usa ALTER TABLE (D). Las filas anteriores quedan con la columna nula.
+
+La A usa UPDATE, que modifica valores. La B inserta una fila y emplea un tipo como si fuera un valor. La C no existe en SQL.
+
+### 19
+Q: ¿Qué afirmación sobre TRUNCATE TABLE es correcta?
+A) Admite una cláusula WHERE.
+B) Elimina la tabla y su estructura.
+C) Elimina todas las filas y conserva la estructura.
+D) Es una sentencia DML.
+ANS: C
+EXP: TRUNCATE vacía la tabla, que sigue existiendo (C).
+
+La A es propia de DELETE: TRUNCATE no permite elegir filas. La B corresponde a DROP TABLE. La D es falsa: se clasifica como DDL, aunque su efecto recuerde al de un DELETE sin condición.
+
+### 20
+Q: ¿Cuál es un inconveniente de crear un índice?
+A) Ralentiza las inserciones, modificaciones y borrados.
+B) Ralentiza las consultas con WHERE sobre esa columna.
+C) Obliga a reescribir las consultas.
+D) Impide crear claves ajenas.
+ANS: A
+EXP: El índice debe actualizarse en cada cambio de datos y ocupa espacio (A).
+
+La B es lo contrario de su finalidad. La C es falsa: el índice es transparente y lo usa el optimizador. La D no tiene fundamento; de hecho, se recomienda indexar las claves ajenas.
+
+### 21
+Q: ¿Qué almacena una vista ordinaria (no materializada)?
+A) Una copia de los datos en el momento de crearla.
+B) Solo la definición de la consulta.
+C) Los datos y la consulta.
+D) Un índice de las tablas base.
+ANS: B
+EXP: La vista guarda el SELECT y lo ejecuta cada vez que se usa; por eso muestra datos actuales (B).
+
+La A y la C describen, con matices, una vista materializada, que conserva el resultado y hay que refrescar. La D confunde la vista con una estructura de acceso. Al eliminar una vista no se pierden datos.
+
+### 22
+Q: ¿Para qué sirve WITH CHECK OPTION en una vista?
+A) Para comprobar la sintaxis de la consulta.
+B) Para conceder permisos a otros usuarios.
+C) Para que la vista almacene los datos.
+D) Para rechazar las modificaciones que harían que la fila dejara de verse en la vista.
+ANS: D
+EXP: Impide insertar o modificar a través de la vista filas que no cumplan su condición (D).
+
+La A la hace siempre el gestor. La B recuerda a WITH GRANT OPTION, de la sentencia GRANT. La C corresponde a las vistas materializadas. No hay que confundirla con la restricción CHECK de una tabla.
+
+### 23
+Q: ¿Cuál de estas vistas es, en general, actualizable?
+A) <code>SELECT cod, AVG(nota) FROM matricula GROUP BY cod</code>
+B) <code>SELECT DISTINCT departamento FROM profesor</code>
+C) <code>SELECT nia, nombre FROM estudiante WHERE id_tit = 1</code>
+D) <code>SELECT nombre FROM profesor UNION SELECT nombre FROM estudiante</code>
+ANS: C
+EXP: Se basa en una sola tabla, con columnas directas y sin agrupar: cada fila de la vista es una fila de la tabla (C).
+
+La A usa agregación: no se sabe qué fila cambiar. La B usa DISTINCT, que funde varias filas. La D usa un operador de conjuntos, y no siempre se sabe de qué tabla procede la fila.
+
+### 24
+Q: ¿Qué mecanismo genera valores numéricos automáticos para una clave primaria?
+A) Un dominio.
+B) Una secuencia o una columna de identidad.
+C) Una aserción.
+D) Un índice agrupado.
+ANS: B
+EXP: Las secuencias (CREATE SEQUENCE) y las columnas IDENTITY generan números correlativos (B).
+
+La A es un tipo de dato con restricciones propias. La C, una condición general que puede afectar a varias tablas. La D determina el orden físico de las filas, pero no crea valores. En Access, el equivalente es la Autonumeración.
+
+### 25
+Q: En SQL embebido, un cursor sirve para:
+A) Recorrer fila a fila el resultado de una consulta.
+B) Marcar la posición del ratón en un formulario.
+C) Ordenar una tabla.
+D) Evitar la inyección SQL.
+ANS: A
+EXP: El cursor permite que un lenguaje que trata los datos de uno en uno recorra un conjunto de filas (A), con DECLARE, OPEN, FETCH y CLOSE.
+
+La B toma la palabra en otro sentido. La C corresponde a ORDER BY. La D se consigue con consultas parametrizadas. El cursor resuelve el llamado desajuste de impedancia.

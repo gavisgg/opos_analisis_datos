@@ -1,0 +1,249 @@
+### 76
+Q: El coeficiente de asimetría de Fisher de una distribución es \(g_1 = -0{,}74\). Esto indica:
+A) Cola larga hacia los valores bajos (asimetría negativa).
+B) Cola larga hacia los valores altos.
+C) Una distribución más aplanada que la normal.
+D) Una relación inversa entre dos variables.
+ANS: A
+EXP: El signo negativo señala la cola larga a la izquierda, hacia los valores bajos (A). Es habitual en encuestas de satisfacción, donde predominan las puntuaciones altas.
+La B corresponde a un coeficiente positivo. La C se refiere a la curtosis, que mide el apuntamiento y no la simetría. La D confunde la asimetría, que es de una sola variable, con la correlación.
+
+### 77
+Q: Una distribución tiene media 12, moda 9 y desviación típica 4. Su coeficiente de asimetría de Pearson (con la moda) es:
+A) −0,75
+B) 3
+C) 0,75
+D) 5,25
+ANS: C
+EXP: \(A_P = \frac{\bar{x} - Mo}{s} = \frac{12 - 9}{4} = 0{,}75\) (C): positivo, cola a la derecha.
+La A invierte la resta y cambia el sentido de la asimetría. La B no divide por la desviación típica, y el resultado conservaría las unidades. La D suma y divide (21/4), operación que no mide ninguna asimetría.
+
+### 78
+Q: Una distribución con \(m_4/s^4 - 3 = 1{,}8\) se denomina:
+A) Platicúrtica.
+B) Leptocúrtica.
+C) Mesocúrtica.
+D) Bimodal.
+ANS: B
+EXP: La expresión es el coeficiente de curtosis \(g_2\). Si es positivo, la distribución es más apuntada y con colas más pesadas que la normal: leptocúrtica (B).
+La A corresponde a \(g_2 < 0\), más plana que la normal. La C, a \(g_2 = 0\), la propia normal. La D se refiere al número de modas, que no se deduce de este coeficiente.
+
+### 79
+Q: ¿Cuánto vale siempre el momento central de orden 1, \(m_1\)?
+A) La media.
+B) 1
+C) La varianza.
+D) 0
+ANS: D
+EXP: \(m_1 = \frac{\sum (x_i - \bar{x})}{n}\), y la suma de las desviaciones respecto de la media es siempre cero (D).
+La A es el momento de orden 1 respecto al origen, \(a_1\). La B es el valor del momento de orden 0, en los dos tipos. La C es el momento central de orden 2, \(m_2\).
+
+### 80
+Q: Con \(Q_1 = 10\), \(Me = 12\) y \(Q_3 = 18\), el coeficiente de asimetría de Bowley es:
+A) 0,5
+B) −0,5
+C) 4
+D) 0,25
+ANS: A
+EXP: \(A_B = \frac{Q_3 + Q_1 - 2Me}{Q_3 - Q_1} = \frac{18 + 10 - 24}{8} = \frac48 = 0{,}5\) (A). La mitad derecha de la caja (6) es más larga que la izquierda (2): cola a la derecha.
+La B invierte el signo. La C deja el numerador sin dividir por el recorrido intercuartílico. La D divide por 16, el doble de lo debido.
+
+### 81
+Q: Un índice de Gini igual a 0 significa que:
+A) Una sola persona acumula el total.
+B) La distribución es simétrica.
+C) Todos los individuos tienen la misma cantidad de la variable.
+D) No existe ninguna relación lineal entre dos variables.
+ANS: C
+EXP: Gini 0 es la equidistribución: la curva de Lorenz coincide con la diagonal y el área entre ambas es nula (C).
+La A es el extremo opuesto, próximo a 1. La B confunde concentración con forma: una distribución simétrica puede repartir el total de manera desigual. La D describe un coeficiente de correlación igual a 0.
+
+### 82
+Q: Cinco departamentos tienen presupuestos de 10, 20, 30, 40 y 100. En la curva de Lorenz, al 80 % de los departamentos (de menor a mayor) le corresponde:
+A) El 80 % del presupuesto.
+B) El 50 % del presupuesto.
+C) El 40 % del presupuesto.
+D) El 20 % del presupuesto.
+ANS: B
+EXP: El total es 200. Los cuatro menores (80 %) suman \(10+20+30+40 = 100\), el 50 % (B).
+La A sería el punto de la diagonal, propio de un reparto igualitario. La C toma el presupuesto del cuarto departamento (40) como porcentaje acumulado. La D es el porcentaje de departamentos que falta, no el de presupuesto.
+
+### 83
+Q: Los valores acumulados (en %) de una distribución son \(p\): 20, 40, 60, 80, 100 y \(q\): 5, 15, 30, 50, 100. Con la fórmula \(I_G = \frac{\sum_{i=1}^{k-1}(p_i - q_i)}{\sum_{i=1}^{k-1} p_i}\), el índice de Gini es:
+A) 0,33
+B) 1
+C) 0,20
+D) 0,50
+ANS: D
+EXP: Numerador, sin contar la última fila: \(15 + 25 + 30 + 30 = 100\). Denominador: \(20 + 40 + 60 + 80 = 200\). \(I_G = 0{,}50\) (D).
+La A incluye el último \(p\) en el denominador (100/300), cuando la suma llega solo hasta \(k-1\). La B correspondería a la concentración máxima, con todas las \(q\) intermedias nulas. La C divide por 500 o toma un único tramo.
+
+### 84
+Q: En una encuesta a 200 personas, 120 están satisfechas y 60 son de máster; hay 45 de máster satisfechas. ¿Qué porcentaje del estudiantado de máster está satisfecho?
+A) 22,5 %
+B) 37,5 %
+C) 75 %
+D) 60 %
+ANS: C
+EXP: La condición es «de máster»: el denominador son las 60 personas de máster. \(45/60 = 75\,\%\) (C).
+La A es la proporción conjunta, sobre las 200. La B divide por las 120 satisfechas: responde a qué porcentaje de las satisfechas es de máster. La D es la proporción marginal de satisfechas en el total (120/200).
+
+### 85
+Q: En una tabla de contingencia con \(n = 200\), el total de una fila es 60 y el de una columna, 120. Si las variables fueran independientes, la frecuencia esperada de la celda común sería:
+A) 45
+B) 36
+C) 30
+D) 90
+ANS: B
+EXP: \(e = \frac{60\cdot 120}{200} = 36\) (B): el 60 % marginal aplicado a las 60 personas de la fila.
+La A no se obtiene de los totales: ese valor podría ser la frecuencia observada, pero la esperada depende solo de los totales de fila y columna. La C reparte la fila por la mitad, como si las columnas fueran iguales. La D es la media de los dos totales, sin significado en este contexto.
+
+### 86
+Q: Para cinco pares de datos, \(\sum x_i y_i = 192\), \(\bar{x} = 6\) e \(\bar{y} = 6\). ¿Cuánto vale la covarianza?
+A) 2,4
+B) 156
+C) 38,4
+D) 12
+ANS: A
+EXP: \(s_{xy} = \frac{\sum x_i y_i}{n} - \bar{x}\bar{y} = \frac{192}{5} - 36 = 38{,}4 - 36 = 2{,}4\) (A).
+La B resta el producto de las medias a la suma, sin dividir antes por 5 (192 − 36). La C es la media de los productos, y falta restar 36. La D es la suma de productos de desviaciones (192 − 180), sin dividir por \(n\).
+
+### 87
+Q: Si \(s_{xy} = -6\), \(s_x = 2\) y \(s_y = 4\), el coeficiente de correlación de Pearson es:
+A) −1,5
+B) 0,75
+C) −0,375
+D) −0,75
+ANS: D
+EXP: \(r = \frac{s_{xy}}{s_x s_y} = \frac{-6}{8} = -0{,}75\) (D): relación lineal inversa bastante fuerte.
+La A es la pendiente de la recta de \(y\) sobre \(x\) (−6/4); además, un coeficiente de correlación no puede ser inferior a −1. La B pierde el signo de la covarianza. La C divide por 16, la varianza de \(y\).
+
+### 88
+Q: ¿Cuál de estos coeficientes de correlación indica la relación lineal más fuerte?
+A) 0,70
+B) 0,15
+C) −0,85
+D) 0,00
+ANS: C
+EXP: La fuerza la mide el valor absoluto: \(|-0{,}85| = 0{,}85\) es el mayor (C). El signo solo indica el sentido, aquí inverso.
+La A es la opción que se elige si se cree que un coeficiente negativo es «menor» y, por tanto, más débil. La B señala una relación directa muy débil. La D indica ausencia de relación lineal.
+
+### 89
+Q: Un coeficiente de correlación de Pearson igual a 0 permite afirmar que:
+A) Las variables son independientes.
+B) No hay relación lineal, aunque puede haber otra de distinto tipo.
+C) Se ha cometido un error de cálculo.
+D) La covarianza es igual a 1.
+ANS: B
+EXP: Pearson solo detecta relaciones rectilíneas: una parábola perfecta puede dar \(r = 0\) (B).
+La A invierte la implicación: la independencia implica \(r = 0\), pero no al revés. La C es falsa, porque 0 es un valor posible. La D también: si \(r = 0\), la covarianza es 0, ya que es el numerador de la fórmula.
+
+### 90
+Q: Con \(\bar{x} = 6\), \(\bar{y} = 6\), \(s_{xy} = 2{,}4\) y \(s_x^2 = 8\), la recta de regresión de \(y\) sobre \(x\) es:
+A) \(\hat{y} = 4{,}2 + 0{,}3x\)
+B) \(\hat{y} = 0{,}3 + 4{,}2x\)
+C) \(\hat{y} = 6 + 0{,}3x\)
+D) \(\hat{y} = -14 + 3{,}33x\)
+ANS: A
+EXP: \(b = s_{xy}/s_x^2 = 2{,}4/8 = 0{,}3\); \(a = \bar{y} - b\bar{x} = 6 - 1{,}8 = 4{,}2\) (A). Comprobación: en \(x = 6\) da 6, el punto de medias.
+La B intercambia pendiente y ordenada. La C toma la media de \(y\) como ordenada en el origen: en \(x = 6\) daría 7,8. La D invierte el cociente de la pendiente (8/2,4), aunque la recta pase por el punto de medias.
+
+### 91
+Q: La recta de regresión de la nota sobre las horas de estudio es \(\hat{y} = 4{,}2 + 0{,}3x\). Una persona que estudia 4 horas obtiene un 6. ¿Cuál es su residuo?
+A) −0,6
+B) 5,4
+C) 1,8
+D) 0,6
+ANS: D
+EXP: Predicción: \(4{,}2 + 0{,}3\cdot 4 = 5{,}4\). Residuo = observado − predicho = \(6 - 5{,}4 = 0{,}6\) (D): ha superado lo previsto.
+La A resta en orden contrario. La B es la predicción, no el residuo. La C resta solo la ordenada en el origen (6 − 4,2) y olvida el efecto de las horas.
+
+### 92
+Q: En la recta \(\hat{y} = 35 - 1{,}5x\), la pendiente se interpreta así:
+A) Cuando \(x = 0\), \(y\) vale −1,5.
+B) Por cada unidad que aumenta \(y\), \(x\) disminuye 1,5.
+C) Por cada unidad que aumenta \(x\), el valor predicho de \(y\) disminuye 1,5.
+D) La recta explica el 1,5 % de la variabilidad de \(y\).
+ANS: C
+EXP: La pendiente es la variación de la predicción cuando \(x\) aumenta una unidad: aquí baja 1,5 (C).
+La A describe la ordenada en el origen, que además vale 35. La B intercambia los papeles de las variables. La D confunde la pendiente con el coeficiente de determinación, que no puede ser negativo ni se lee en la ecuación.
+
+### 93
+Q: Si el coeficiente de correlación entre dos variables es \(r = -0{,}6\), la recta de regresión explica:
+A) El 60 % de la variabilidad.
+B) El 36 % de la variabilidad.
+C) El −36 % de la variabilidad.
+D) El 64 % de la variabilidad.
+ANS: B
+EXP: En regresión lineal simple, \(R^2 = r^2 = (-0{,}6)^2 = 0{,}36\) (B).
+La A olvida elevar al cuadrado. La C conserva el signo negativo, imposible en un cuadrado y en una proporción de varianza. La D es la parte no explicada, la residual: \(1 - 0{,}36\).
+
+### 94
+Q: Dos evaluadores ordenan cinco proyectos. La suma de los cuadrados de las diferencias de rangos es \(\sum d_i^2 = 4\). El coeficiente de Spearman es:
+A) 0,8
+B) 0,2
+C) 0,97
+D) −0,8
+ANS: A
+EXP: \(r_s = 1 - \frac{6\sum d_i^2}{n(n^2-1)} = 1 - \frac{24}{5\cdot 24} = 1 - 0{,}2 = 0{,}8\) (A): ordenaciones muy parecidas.
+La B olvida restar de 1. La C omite el factor 6 y redondea (1 − 4/120 = 0,967). La D tiene el signo equivocado: una suma de diferencias pequeña indica concordancia, no órdenes inversos.
+
+### 95
+Q: ¿Cuándo es preferible el coeficiente de Spearman al de Pearson?
+A) Cuando las dos variables son nominales.
+B) Cuando la relación es lineal y no hay atípicos.
+C) Cuando se quiere predecir \(y\) a partir de \(x\).
+D) Cuando las variables son ordinales o la relación es monótona pero no lineal.
+ANS: D
+EXP: Spearman trabaja con rangos: basta con poder ordenar, y capta cualquier relación creciente o decreciente (D).
+La A es falsa: las categorías nominales no se pueden ordenar; se usa, por ejemplo, la V de Cramer. La B describe la situación ideal para Pearson. La C corresponde a la regresión, no a un coeficiente de correlación.
+
+### 96
+Q: Un informe constata que los estudiantes que más usan la biblioteca obtienen mejores notas (\(r = 0{,}7\)). ¿Qué conclusión es correcta?
+A) Usar más la biblioteca causa mejores notas.
+B) El 70 % de las notas altas se debe a la biblioteca.
+C) Hay asociación, pero no prueba que una cosa cause la otra.
+D) Las buenas notas causan un mayor uso de la biblioteca.
+ANS: C
+EXP: La correlación indica variación conjunta; una tercera variable, como la motivación, podría explicar ambas (C).
+La A y la D eligen, sin pruebas, uno de los dos sentidos causales posibles. La B interpreta mal el coeficiente: la proporción de variabilidad explicada sería \(0{,}7^2 = 0{,}49\), y «explicada» en sentido estadístico tampoco significa causada.
+
+### 97
+Q: Si las horas de estudio se expresan en minutos (se multiplican por 60), ¿qué ocurre con la covarianza y con la correlación entre horas y nota?
+A) Ninguna de las dos cambia.
+B) La covarianza se multiplica por 60 y la correlación no cambia.
+C) Las dos se multiplican por 60.
+D) La covarianza no cambia y la correlación se divide por 60.
+ANS: B
+EXP: La covarianza depende de las unidades: \(s_{bx,y} = b\,s_{xy}\). En la correlación, el 60 aparece también en \(s_x\) y se cancela (B).
+La A olvida que la covarianza no es adimensional. La C es imposible: la correlación no puede superar 1. La D invierte el comportamiento de las dos medidas.
+
+### 98
+Q: En una tabla de frecuencias de SPSS con 42 cuestionarios, 2 sin respuesta, hay 16 personas que eligen la opción 4. El «porcentaje válido» de esa opción es:
+A) 38,1 %
+B) 16 %
+C) 75 %
+D) 40 %
+ANS: D
+EXP: El porcentaje válido excluye los valores perdidos: \(16/40 = 40\,\%\) (D).
+La A es el «porcentaje», calculado sobre los 42 casos, perdidos incluidos. La B presenta la frecuencia absoluta como porcentaje. La C sería el «porcentaje acumulado» hasta la opción 4 en el ejemplo del tema, que suma también las anteriores.
+
+### 99
+Q: En una escala de 1 a 5, las respuestas en blanco se grabaron con el código 99 y no se declararon como valores perdidos. Con los datos 4, 5, 3, 4 y 99, el programa dará como media:
+A) 23, y hay que declarar el 99 como perdido y repetir el cálculo.
+B) 4, porque el programa descarta solo los valores imposibles.
+C) 3,2, porque cuenta el 99 como 0.
+D) 4, porque la media es robusta frente a atípicos.
+ANS: A
+EXP: El programa no sabe que 99 significa «sin respuesta»: \((16 + 99)/5 = 23\), imposible en una escala 1–5 (A). Declarado como perdido, la media es \(16/4 = 4\).
+La B es falsa: los valores perdidos deben definirse expresamente. La C supone una recodificación a cero que nadie ha hecho (16/5). La D atribuye a la media una robustez que no tiene; es propia de la mediana.
+
+### 100
+Q: ¿Qué procedimiento de SPSS permite guardar las puntuaciones típicas (z) como variables nuevas?
+A) Frecuencias.
+B) Tablas cruzadas.
+C) Descriptivos.
+D) Explorar.
+ANS: C
+EXP: En Analizar → Estadísticos descriptivos → Descriptivos hay una casilla para guardar los valores tipificados como variables (C); en sintaxis, <code>/SAVE</code>.
+La A produce tablas de frecuencias, cuartiles y gráficos, pero no guarda z. La B cruza dos variables y calcula porcentajes y ji cuadrado. La D ofrece descriptivos por grupos, diagramas de caja y detección de atípicos.

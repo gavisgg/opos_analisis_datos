@@ -1,0 +1,87 @@
+<!-- EJEMPLO DE FORMATO de un fichero fuentes/tema_XX/teoria_NN_loquesea.html
+     Es un FRAGMENTO HTML (sin <html>/<head>/<body>). La portada, el índice, la numeración
+     de secciones (h2 = 1, 2, 3…; h3 = 1.1, 1.2…) y los rótulos de las cajas los pone build.mjs. -->
+
+<h2>La media aritmética</h2>
+
+<p>Texto normal del tema. Los términos técnicos que se definen por primera vez van con
+<span class="term">término técnico</span>; el nombre oficial en valenciano, cuando interese, con
+<span class="val">terme en valencià</span>. Fórmula en línea: \( \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \).</p>
+
+<h3>Definición y cálculo</h3>
+
+<div class="caja intuicion">
+<p>Antes de cada fórmula, la idea en lenguaje llano: la media es el valor que tendría cada dato si
+repartiéramos el total a partes iguales.</p>
+</div>
+
+<div class="formula">
+\[ \bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n} = \frac{1}{n}\sum_{i=1}^{n} x_i \]
+</div>
+
+<p>Fórmula destacada sin recuadro:</p>
+\[ s^2 = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})^2 \]
+
+<div class="caja clave" data-titulo="Media aritmética">
+<p>Caja «Concepto clave». El atributo <code>data-titulo</code> es opcional.</p>
+</div>
+
+<div class="caja demo" data-titulo="La suma de las desviaciones respecto a la media es cero">
+<ol class="pasos">
+<li>Partimos de la definición: \( \sum (x_i - \bar{x}) \).</li>
+<li>Separamos la suma: \( \sum x_i - \sum \bar{x} = \sum x_i - n\bar{x} \).</li>
+<li>Como \( \bar{x} = \frac{1}{n}\sum x_i \), queda \( \sum x_i - \sum x_i = 0 \). ∎</li>
+</ol>
+</div>
+
+<div class="caja ejemplo" data-titulo="Notas de 5 estudiantes">
+<p>Datos: 4, 6, 7, 8, 10. Suma = 35. Media = 35 / 5 = <b>7</b>.</p>
+<table class="num compacta">
+<thead><tr><th>\(x_i\)</th><th>\(x_i-\bar{x}\)</th><th>\((x_i-\bar{x})^2\)</th></tr></thead>
+<tbody>
+<tr><td>4</td><td>−3</td><td>9</td></tr>
+<tr><td>6</td><td>−1</td><td>1</td></tr>
+<tr class="total"><td>Suma</td><td>0</td><td>…</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="caja examen">
+<p>Caja «Ojo en el examen»: trampas típicas del test.</p>
+</div>
+
+<div class="caja error">
+<p>Caja «Error frecuente».</p>
+</div>
+
+<div class="caja ley" data-titulo="Art. 5.1 LOPDGDD">
+<p>Caja para citas literales de normas.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 640 260" width="640" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="640" height="260" fill="#ffffff"/>
+  <line x1="60" y1="210" x2="600" y2="210" stroke="#4a5a6a" stroke-width="1.5"/>
+  <g fill="#2f5d8a">
+    <rect x="100" y="150" width="60" height="60"/><rect x="200" y="110" width="60" height="100"/>
+    <rect x="300" y="60" width="60" height="150"/><rect x="400" y="120" width="60" height="90"/>
+  </g>
+  <line x1="318" y1="30" x2="318" y2="210" stroke="#b45309" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="326" y="42" font-size="13" fill="#b45309" font-weight="600">media = 7</text>
+  <g font-size="12" fill="#1c2733" text-anchor="middle">
+    <text x="130" y="228">4–6</text><text x="230" y="228">6–7</text><text x="330" y="228">7–8</text><text x="430" y="228">8–10</text>
+  </g>
+</svg>
+<figcaption>Pie de figura (la numeración «Figura N.» se añade sola). Dentro del SVG no se usa LaTeX: texto Unicode (x̄, σ², Σ, ≤).</figcaption>
+</figure>
+
+<pre><code><span class="k">SELECT</span> titulacion, <span class="k">AVG</span>(nota) <span class="k">AS</span> media   <span class="c">-- comentario</span>
+<span class="k">FROM</span> encuestas <span class="k">WHERE</span> curso = <span class="s">'2025-26'</span> <span class="k">AND</span> nota &gt;= <span class="n">5</span>;</code></pre>
+
+<pre class="salida">titulacion      media
+--------------  -----
+Grado en Física  7.42</pre>
+
+<div class="caja resumen" data-titulo="Lo imprescindible de esta sección">
+<ul><li>Punto 1.</li><li>Punto 2.</li></ul>
+</div>

@@ -1,0 +1,418 @@
+<h2>Representación de la información</h2>
+
+<p>Los circuitos de un ordenador solo distinguen dos estados (pasa corriente o no pasa, tensión alta o baja). Por eso toda la información —números, textos, imágenes, programas— se guarda como secuencias de dos símbolos, 0 y 1. Este apartado explica cómo, y enseña a convertir números entre los sistemas binario, octal, decimal y hexadecimal, que es una de las fuentes más seguras de preguntas de cálculo.</p>
+
+<h3>Bit, byte y sus múltiplos</h3>
+
+<div class="caja clave" data-titulo="Unidades de información">
+<ul>
+<li><span class="term">Bit</span> (<i>binary digit</i>, dígito binario): la unidad mínima de información. Vale 0 o 1.</li>
+<li><span class="term">Nibble</span> o cuarteto: 4 bits (equivale a una cifra hexadecimal).</li>
+<li><span class="term">Byte</span> u octeto: <b>8 bits</b>. Es la unidad básica de almacenamiento y de direccionamiento de la memoria.</li>
+<li><span class="term">Palabra</span>: número de bits que el procesador maneja de una vez (hoy, 64 en los ordenadores personales).</li>
+</ul>
+</div>
+
+<p><b>¿Cuántos valores distintos caben en n bits?</b> Con 1 bit hay 2 posibilidades (0, 1). Cada bit que se añade duplica las posibilidades, porque cada combinación anterior puede continuarse con un 0 o con un 1: con 2 bits hay 2 × 2 = 4 (00, 01, 10, 11); con 3 bits, 2 × 2 × 2 = 8; y, en general:</p>
+<div class="formula">
+\[ \text{con } n \text{ bits se pueden representar } 2^n \text{ valores distintos} \]
+</div>
+<p>(\(2^n\) significa «2 multiplicado por sí mismo n veces»). Así, 1 byte = 8 bits permite \(2^8 = 256\) valores (los números del 0 al 255); 16 bits, \(2^{16} = 65\,536\); 32 bits, \(2^{32} = 4\,294\,967\,296\).</p>
+
+<p>Para los múltiplos conviven dos sistemas. El Sistema Internacional usa prefijos <b>decimales</b> (potencias de 10); la norma internacional IEC creó en 1998 prefijos <b>binarios</b> (potencias de 2) para evitar la ambigüedad:</p>
+<table class="num">
+<thead><tr><th>Prefijo decimal (SI)</th><th>Equivale a</th><th>Prefijo binario (IEC)</th><th>Equivale a</th></tr></thead>
+<tbody>
+<tr><td>1 kilobyte (kB)</td><td>10³ = 1000 bytes</td><td>1 kibibyte (KiB)</td><td>2¹⁰ = 1024 bytes</td></tr>
+<tr><td>1 megabyte (MB)</td><td>10⁶ bytes</td><td>1 mebibyte (MiB)</td><td>2²⁰ = 1 048 576 bytes</td></tr>
+<tr><td>1 gigabyte (GB)</td><td>10⁹ bytes</td><td>1 gibibyte (GiB)</td><td>2³⁰ = 1 073 741 824 bytes</td></tr>
+<tr><td>1 terabyte (TB)</td><td>10¹² bytes</td><td>1 tebibyte (TiB)</td><td>2⁴⁰ bytes</td></tr>
+</tbody>
+</table>
+<p>En el uso tradicional (y en muchos test) «1 KB = 1024 bytes» y «1 MB = 1024 KB». Si las opciones de una pregunta distinguen kB de KiB, la respuesta rigurosa es la de la tabla. El orden de los prefijos es: kilo, mega, giga, tera, peta, exa, zetta, yotta.</p>
+
+<h3>Sistemas de numeración posicionales</h3>
+
+<div class="caja intuicion">
+<p>En el número decimal 156, el 1 no vale «uno», sino «cien», porque está en la tercera posición. Un sistema es <b>posicional</b> cuando el valor de cada cifra depende del lugar que ocupa. En base 10, cada posición vale 10 veces más que la que tiene a su derecha: unidades (1), decenas (10), centenas (100)… En base 2 ocurre lo mismo, pero cada posición vale el <b>doble</b> que la anterior: 1, 2, 4, 8, 16…</p>
+</div>
+
+<p>La <span class="term">base</span> de un sistema es el número de símbolos distintos que utiliza. Un número de cifras \(d_{k} \dots d_2\, d_1\, d_0\) escrito en base \(b\) vale:</p>
+<div class="formula">
+\[ N = d_k \cdot b^k + \dots + d_2 \cdot b^2 + d_1 \cdot b^1 + d_0 \cdot b^0 \]
+</div>
+<p>donde \(d_0\) es la cifra de más a la derecha, el subíndice indica la posición contando desde 0, y \(b^0 = 1\) (cualquier número elevado a 0 vale 1). Esta fórmula se llama <b>teorema fundamental de la numeración</b>. Ejemplo en base 10: \(156 = 1\cdot 10^2 + 5\cdot 10^1 + 6\cdot 10^0 = 100 + 50 + 6\).</p>
+
+<table>
+<thead><tr><th>Sistema</th><th>Base</th><th>Símbolos</th><th>Uso</th><th>Prefijo habitual en programación</th></tr></thead>
+<tbody>
+<tr><td><b>Binario</b></td><td>2</td><td>0, 1</td><td>Representación interna del ordenador</td><td><code>0b</code> (<code>0b1010</code>)</td></tr>
+<tr><td><b>Octal</b></td><td>8</td><td>0 a 7</td><td>Forma compacta: cada cifra octal = 3 bits (permisos de Unix)</td><td><code>0o</code> (<code>0o17</code>)</td></tr>
+<tr><td><b>Decimal</b></td><td>10</td><td>0 a 9</td><td>El de uso humano</td><td>ninguno</td></tr>
+<tr><td><b>Hexadecimal</b></td><td>16</td><td>0 a 9 y A, B, C, D, E, F</td><td>Forma compacta: cada cifra hexadecimal = 4 bits (direcciones de memoria, colores <code>#1F3A5F</code>, direcciones MAC)</td><td><code>0x</code> (<code>0xFF</code>)</td></tr>
+</tbody>
+</table>
+
+<p>La base se indica con un subíndice: \(1010_2\), \(17_8\), \(\text{FF}_{16}\). La siguiente tabla de equivalencias de los dieciséis primeros números <b>hay que saberla de memoria</b>, porque con ella se hacen todas las conversiones entre binario, octal y hexadecimal:</p>
+
+<table class="num compacta">
+<thead><tr><th>Decimal</th><th>Binario (4 bits)</th><th>Octal</th><th>Hexadecimal</th><th>&nbsp;&nbsp;</th><th>Decimal</th><th>Binario (4 bits)</th><th>Octal</th><th>Hexadecimal</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0000</td><td>0</td><td>0</td><td></td><td>8</td><td>1000</td><td>10</td><td>8</td></tr>
+<tr><td>1</td><td>0001</td><td>1</td><td>1</td><td></td><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+<tr><td>2</td><td>0010</td><td>2</td><td>2</td><td></td><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+<tr><td>3</td><td>0011</td><td>3</td><td>3</td><td></td><td>11</td><td>1011</td><td>13</td><td>B</td></tr>
+<tr><td>4</td><td>0100</td><td>4</td><td>4</td><td></td><td>12</td><td>1100</td><td>14</td><td>C</td></tr>
+<tr><td>5</td><td>0101</td><td>5</td><td>5</td><td></td><td>13</td><td>1101</td><td>15</td><td>D</td></tr>
+<tr><td>6</td><td>0110</td><td>6</td><td>6</td><td></td><td>14</td><td>1110</td><td>16</td><td>E</td></tr>
+<tr><td>7</td><td>0111</td><td>7</td><td>7</td><td></td><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+</tbody>
+</table>
+
+<h3>Conversiones entre bases, paso a paso</h3>
+
+<h4>De cualquier base a decimal: sumar cifra × peso</h4>
+<p>Se aplica directamente la fórmula: se multiplica cada cifra por el peso de su posición (potencia de la base) y se suma.</p>
+
+<div class="caja ejemplo" data-titulo="Pasar 10011100₂, 234₈ y 9C₁₆ a decimal">
+<p><b>Binario.</b> Se escriben los pesos de derecha a izquierda (1, 2, 4, 8, 16, 32, 64, 128) y se suman los que tienen un 1 debajo:</p>
+<table class="num compacta">
+<thead><tr><th>Peso</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr></thead>
+<tbody>
+<tr><td>Bit</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr class="total"><td>Aporta</td><td>128</td><td>0</td><td>0</td><td>16</td><td>8</td><td>4</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+<p>\(128 + 16 + 8 + 4 = \mathbf{156}\).</p>
+<p><b>Octal.</b> Los pesos son potencias de 8 (1, 8, 64): \(234_8 = 2\cdot 64 + 3\cdot 8 + 4\cdot 1 = 128 + 24 + 4 = \mathbf{156}\).</p>
+<p><b>Hexadecimal.</b> Los pesos son potencias de 16 (1, 16, 256) y las letras valen A=10, B=11, C=12, D=13, E=14, F=15: \(\text{9C}_{16} = 9\cdot 16 + 12\cdot 1 = 144 + 12 = \mathbf{156}\).</p>
+<p>Las tres escrituras representan el mismo número.</p>
+</div>
+
+<h4>De decimal a otra base: divisiones sucesivas</h4>
+<ol class="pasos">
+<li>Se divide el número entre la base (2, 8 o 16) con división entera y se anota el <b>resto</b>.</li>
+<li>Se repite con el <b>cociente</b> obtenido, hasta que el cociente sea 0.</li>
+<li>El resultado son los restos leídos <b>del último al primero</b> (de abajo arriba).</li>
+</ol>
+
+<div class="caja ejemplo" data-titulo="Pasar 156 a binario, a octal y a hexadecimal">
+<div class="dos-col">
+<table class="num compacta">
+<thead><tr><th>División entre 2</th><th>Cociente</th><th>Resto</th></tr></thead>
+<tbody>
+<tr><td>156 : 2</td><td>78</td><td>0</td></tr>
+<tr><td>78 : 2</td><td>39</td><td>0</td></tr>
+<tr><td>39 : 2</td><td>19</td><td>1</td></tr>
+<tr><td>19 : 2</td><td>9</td><td>1</td></tr>
+<tr><td>9 : 2</td><td>4</td><td>1</td></tr>
+<tr><td>4 : 2</td><td>2</td><td>0</td></tr>
+<tr><td>2 : 2</td><td>1</td><td>0</td></tr>
+<tr><td>1 : 2</td><td>0</td><td>1</td></tr>
+</tbody>
+</table>
+<div>
+<p>Restos de abajo arriba: <b>1 0 0 1 1 1 0 0</b> → \(156 = 10011100_2\).</p>
+<table class="num compacta">
+<thead><tr><th>División entre 8</th><th>Cociente</th><th>Resto</th></tr></thead>
+<tbody>
+<tr><td>156 : 8</td><td>19</td><td>4</td></tr>
+<tr><td>19 : 8</td><td>2</td><td>3</td></tr>
+<tr><td>2 : 8</td><td>0</td><td>2</td></tr>
+</tbody>
+</table>
+<p>→ \(156 = 234_8\).</p>
+<table class="num compacta">
+<thead><tr><th>División entre 16</th><th>Cociente</th><th>Resto</th></tr></thead>
+<tbody>
+<tr><td>156 : 16</td><td>9</td><td>12 = C</td></tr>
+<tr><td>9 : 16</td><td>0</td><td>9</td></tr>
+</tbody>
+</table>
+<p>→ \(156 = \text{9C}_{16}\).</p>
+</div>
+</div>
+</div>
+
+<div class="caja demo" data-titulo="Por qué funcionan las divisiones sucesivas">
+<ol class="pasos">
+<li>Cualquier número se escribe en base 2 como \(N = d_k 2^k + \dots + d_2 \cdot 4 + d_1 \cdot 2 + d_0\).</li>
+<li>Todos los sumandos menos el último son múltiplos de 2. Sacando factor común: \(N = 2\cdot(d_k 2^{k-1} + \dots + d_2\cdot 2 + d_1) + d_0\).</li>
+<li>Esa es justo la forma «dividendo = divisor × cociente + resto». Por tanto, al dividir \(N\) entre 2, el <b>resto es \(d_0\)</b> (la cifra de la derecha) y el cociente es el número formado por las demás cifras.</li>
+<li>Repitiendo con el cociente se obtiene \(d_1\), luego \(d_2\)… Las cifras salen de derecha a izquierda; por eso hay que leer los restos al revés. ∎</li>
+</ol>
+</div>
+
+<h4>Entre binario, octal y hexadecimal: agrupar bits</h4>
+<p>Como \(8 = 2^3\) y \(16 = 2^4\), cada cifra octal equivale exactamente a <b>3 bits</b> y cada cifra hexadecimal a <b>4 bits</b>. No hace falta pasar por decimal:</p>
+<ul>
+<li><b>Binario → hexadecimal:</b> se agrupan los bits de <b>4 en 4 empezando por la derecha</b> (se completa con ceros a la izquierda si hace falta) y se sustituye cada grupo por su cifra. <b>Binario → octal:</b> igual, de 3 en 3.</li>
+<li><b>Hexadecimal → binario:</b> cada cifra se sustituye por sus 4 bits. <b>Octal → binario:</b> cada cifra, por sus 3 bits.</li>
+<li><b>Octal ↔ hexadecimal:</b> se pasa por binario.</li>
+</ul>
+
+<figure>
+<!--FIG:pesos-->
+<svg viewBox="0 0 680 262" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<rect x="0" y="0" width="680" height="262" fill="#ffffff"/>
+<text x="138" y="40" font-size="11.5" fill="#4a5a6a" text-anchor="end">potencia</text>
+<text x="138" y="58" font-size="11.5" fill="#4a5a6a" text-anchor="end">peso</text>
+<text x="138" y="98" font-size="11.5" fill="#4a5a6a" text-anchor="end">bit</text>
+<text x="138" y="138" font-size="11.5" fill="#4a5a6a" text-anchor="end">peso × bit</text>
+<text x="176" y="40" font-size="12" fill="#2f5d8a" text-anchor="middle">2⁷</text>
+<text x="176" y="58" font-size="12" fill="#2f5d8a" text-anchor="middle" font-weight="600">128</text>
+<rect x="150" y="70" width="52" height="44" rx="0" fill="#fdf1dc" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="176" y="100" font-size="22" fill="#b45309" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">1</text>
+<text x="176" y="138" font-size="12" fill="#1c2733" text-anchor="middle">128</text>
+<text x="228" y="40" font-size="12" fill="#2f5d8a" text-anchor="middle">2⁶</text>
+<text x="228" y="58" font-size="12" fill="#2f5d8a" text-anchor="middle" font-weight="600">64</text>
+<rect x="202" y="70" width="52" height="44" rx="0" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="228" y="100" font-size="22" fill="#4a5a6a" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">0</text>
+<text x="228" y="138" font-size="12" fill="#9aa6b2" text-anchor="middle">0</text>
+<text x="280" y="40" font-size="12" fill="#2f5d8a" text-anchor="middle">2⁵</text>
+<text x="280" y="58" font-size="12" fill="#2f5d8a" text-anchor="middle" font-weight="600">32</text>
+<rect x="254" y="70" width="52" height="44" rx="0" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="280" y="100" font-size="22" fill="#4a5a6a" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">0</text>
+<text x="280" y="138" font-size="12" fill="#9aa6b2" text-anchor="middle">0</text>
+<text x="332" y="40" font-size="12" fill="#2f5d8a" text-anchor="middle">2⁴</text>
+<text x="332" y="58" font-size="12" fill="#2f5d8a" text-anchor="middle" font-weight="600">16</text>
+<rect x="306" y="70" width="52" height="44" rx="0" fill="#fdf1dc" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="332" y="100" font-size="22" fill="#b45309" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">1</text>
+<text x="332" y="138" font-size="12" fill="#1c2733" text-anchor="middle">16</text>
+<text x="384" y="40" font-size="12" fill="#2f5d8a" text-anchor="middle">2³</text>
+<text x="384" y="58" font-size="12" fill="#2f5d8a" text-anchor="middle" font-weight="600">8</text>
+<rect x="358" y="70" width="52" height="44" rx="0" fill="#fdf1dc" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="384" y="100" font-size="22" fill="#b45309" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">1</text>
+<text x="384" y="138" font-size="12" fill="#1c2733" text-anchor="middle">8</text>
+<text x="436" y="40" font-size="12" fill="#2f5d8a" text-anchor="middle">2²</text>
+<text x="436" y="58" font-size="12" fill="#2f5d8a" text-anchor="middle" font-weight="600">4</text>
+<rect x="410" y="70" width="52" height="44" rx="0" fill="#fdf1dc" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="436" y="100" font-size="22" fill="#b45309" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">1</text>
+<text x="436" y="138" font-size="12" fill="#1c2733" text-anchor="middle">4</text>
+<text x="488" y="40" font-size="12" fill="#2f5d8a" text-anchor="middle">2¹</text>
+<text x="488" y="58" font-size="12" fill="#2f5d8a" text-anchor="middle" font-weight="600">2</text>
+<rect x="462" y="70" width="52" height="44" rx="0" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="488" y="100" font-size="22" fill="#4a5a6a" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">0</text>
+<text x="488" y="138" font-size="12" fill="#9aa6b2" text-anchor="middle">0</text>
+<text x="540" y="40" font-size="12" fill="#2f5d8a" text-anchor="middle">2⁰</text>
+<text x="540" y="58" font-size="12" fill="#2f5d8a" text-anchor="middle" font-weight="600">1</text>
+<rect x="514" y="70" width="52" height="44" rx="0" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="540" y="100" font-size="22" fill="#4a5a6a" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">0</text>
+<text x="540" y="138" font-size="12" fill="#9aa6b2" text-anchor="middle">0</text>
+<text x="576" y="98" font-size="14" fill="#4a5a6a" text-anchor="start">₂</text>
+<text x="340" y="164" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">128 + 16 + 8 + 4 = 156 en decimal</text>
+<polyline points="154,178 154,186 354,186 354,178" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+<text x="254" y="202" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="600">1001₂ = 9</text>
+<polyline points="362,178 362,186 562,186 562,178" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+<text x="462" y="202" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="600">1100₂ = 12 = C</text>
+<text x="138" y="202" font-size="11.5" fill="#4a5a6a" text-anchor="end">grupos de 4</text>
+<text x="576" y="202" font-size="13" fill="#0f766e" text-anchor="start" font-weight="700">→ 9C₁₆</text>
+<polyline points="154,218 154,226 250,226 250,218" fill="none" stroke="#5b3f8c" stroke-width="1.5"/>
+<text x="202" y="242" font-size="12" fill="#5b3f8c" text-anchor="middle" font-weight="600">10₂ = 2</text>
+<polyline points="258,218 258,226 406,226 406,218" fill="none" stroke="#5b3f8c" stroke-width="1.5"/>
+<text x="332" y="242" font-size="12" fill="#5b3f8c" text-anchor="middle" font-weight="600">011₂ = 3</text>
+<polyline points="414,218 414,226 562,226 562,218" fill="none" stroke="#5b3f8c" stroke-width="1.5"/>
+<text x="488" y="242" font-size="12" fill="#5b3f8c" text-anchor="middle" font-weight="600">100₂ = 4</text>
+<text x="138" y="242" font-size="11.5" fill="#4a5a6a" text-anchor="end">grupos de 3</text>
+<text x="576" y="242" font-size="13" fill="#5b3f8c" text-anchor="start" font-weight="700">→ 234₈</text>
+<text x="340" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">El número binario 10011100 leído de tres maneras</text>
+</svg>
+<!--/FIG:pesos-->
+<figcaption>El mismo byte interpretado en decimal (suma de pesos), en hexadecimal (grupos de 4 bits) y en octal (grupos de 3 bits, desde la derecha).</figcaption>
+</figure>
+
+<div class="caja ejemplo" data-titulo="Más conversiones resueltas">
+<ul>
+<li>\(\text{2F}_{16}\) a binario: 2 → 0010, F → 1111 → \(00101111_2 = 101111_2\). A decimal: \(2\cdot 16 + 15 = 47\).</li>
+<li>\(101101_2\) a decimal: \(32 + 8 + 4 + 1 = 45\). A hexadecimal: 0010 1101 → 2D. A octal: 101 101 → 55.</li>
+<li>\(\text{FF}_{16} = 15\cdot 16 + 15 = 255 = 11111111_2\): el mayor valor de un byte. \(777_8 = 7\cdot 64 + 7\cdot 8 + 7 = 511\).</li>
+<li>100 en decimal: \(100 = 64 + 32 + 4 = 1100100_2 = 144_8 = 64_{16}\). 1000 en decimal es \(\text{3E8}_{16}\).</li>
+<li>Parte fraccionaria: a la derecha de la coma los pesos son \(2^{-1} = 0{,}5\); \(2^{-2} = 0{,}25\); \(2^{-3} = 0{,}125\)… Así, \(0{,}101_2 = 0{,}5 + 0{,}125 = 0{,}625\). En sentido contrario se <b>multiplica</b> sucesivamente por 2 y se toman las partes enteras: \(0{,}625 \times 2 = 1{,}25\) (1); \(0{,}25 \times 2 = 0{,}5\) (0); \(0{,}5 \times 2 = 1{,}0\) (1) → \(0{,}101_2\).</li>
+</ul>
+</div>
+
+<div class="caja examen">
+<p>Atajos para el test: (1) un binario que acaba en 0 es <b>par</b> y el que acaba en 1, impar; (2) un 1 seguido de <i>n</i> ceros vale \(2^n\) (\(10000_2 = 16\)), y <i>n</i> unos seguidos valen \(2^n - 1\) (\(1111_2 = 15\), \(11111111_2 = 255\)); (3) añadir un 0 a la derecha <b>multiplica por 2</b>; (4) al agrupar, siempre <b>desde la derecha</b>: agrupar desde la izquierda es el error que buscan los distractores; (5) en hexadecimal <b>no existe la cifra G</b> ni en octal las cifras 8 y 9: un «número octal» como 289 es imposible.</p>
+</div>
+
+<h4>Suma binaria</h4>
+<p>Se suma columna a columna como en decimal, con cuatro reglas: 0+0 = 0; 0+1 = 1; 1+0 = 1; <b>1+1 = 10</b> (se escribe 0 y «me llevo 1»); y 1+1+1 = 11 (se escribe 1 y me llevo 1). Ejemplo: \(1011_2 + 0110_2\) (11 + 6):</p>
+<pre class="salida">acarreos   1 1 1
+             1 0 1 1     (11)
+           + 0 1 1 0     ( 6)
+           ---------
+           1 0 0 0 1     (17)</pre>
+
+<h3>Números enteros negativos: el complemento a dos</h3>
+
+<p>Con <i>n</i> bits <b>sin signo</b> se representan los enteros de 0 a \(2^n - 1\) (con 8 bits, de 0 a 255). Para representar negativos hay que dedicar parte de las combinaciones a ellos. Existen tres convenios:</p>
+
+<table>
+<thead><tr><th>Convenio</th><th>Cómo se obtiene el negativo</th><th>−37 en 8 bits</th><th>Rango con 8 bits</th><th>Inconveniente</th></tr></thead>
+<tbody>
+<tr><td><b>Signo y magnitud</b></td><td>El bit de la izquierda es el signo (0 = +, 1 = −); el resto, el valor absoluto</td><td>1 0100101</td><td>−127 a +127</td><td>Dos ceros (+0 y −0); la suma no funciona directamente</td></tr>
+<tr><td><b>Complemento a uno</b></td><td>Se invierten todos los bits del positivo</td><td>11011010</td><td>−127 a +127</td><td>Dos ceros</td></tr>
+<tr><td><b>Complemento a dos</b></td><td>Se invierten todos los bits y <b>se suma 1</b></td><td>11011011</td><td><b>−128 a +127</b></td><td>Ninguno relevante: es el que usan los ordenadores</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Representar −37 en complemento a dos con 8 bits">
+<ol class="pasos">
+<li>Se escribe +37 en binario con 8 bits: \(37 = 32 + 4 + 1\) → <code>00100101</code>.</li>
+<li>Se invierten todos los bits (complemento a uno): <code>11011010</code>.</li>
+<li>Se suma 1: <code>11011010 + 1 = 11011011</code>. Ese es −37.</li>
+</ol>
+<p><b>Lectura inversa.</b> En complemento a dos el bit de la izquierda tiene <b>peso negativo</b> (−128 en 8 bits) y los demás, sus pesos normales: \(11011011 → -128 + 64 + 16 + 8 + 2 + 1 = -128 + 91 = -37\). ✔</p>
+<p><b>La resta se convierte en suma.</b> 50 − 37 = 50 + (−37): <code>00110010 + 11011011 = 1 00001101</code>. El acarreo que sale por la izquierda (el noveno bit) se descarta y queda <code>00001101</code> = 13. ✔</p>
+</div>
+
+<div class="caja demo" data-titulo="Por qué «invertir y sumar 1» da el opuesto">
+<ol class="pasos">
+<li>Sea \(x\) un número de \(n\) bits y \(\bar{x}\) el resultado de invertir todos sus bits. En cada columna hay un 0 y un 1, así que \(x + \bar{x} = 111\dots1_2\) (n unos), que vale \(2^n - 1\).</li>
+<li>Sumando 1 a ambos lados: \(x + (\bar{x} + 1) = 2^n\).</li>
+<li>\(2^n\) es un 1 seguido de \(n\) ceros: no cabe en \(n\) bits, y el 1 de la izquierda se pierde. Dentro de los \(n\) bits, el resultado es <b>0</b>.</li>
+<li>Luego \(\bar{x} + 1\) es el número que sumado a \(x\) da 0: es \(-x\). ∎</li>
+</ol>
+</div>
+
+<div class="caja clave" data-titulo="Rangos en complemento a dos">
+<p>Con \(n\) bits se representan los enteros desde \(-2^{n-1}\) hasta \(2^{n-1} - 1\). Hay un negativo más que positivos porque el cero ocupa una de las combinaciones «positivas».</p>
+<table class="num compacta">
+<thead><tr><th>Bits</th><th>Sin signo</th><th>Complemento a dos</th></tr></thead>
+<tbody>
+<tr><td>8</td><td>0 a 255</td><td>−128 a 127</td></tr>
+<tr><td>16</td><td>0 a 65 535</td><td>−32 768 a 32 767</td></tr>
+<tr><td>32</td><td>0 a 4 294 967 295</td><td>−2 147 483 648 a 2 147 483 647</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Si el resultado de una operación no cabe en el número de bits disponible se produce un <span class="term">desbordamiento</span> (<i>overflow</i>): en 8 bits con signo, 127 + 1 da <code>10000000</code>, que se lee como −128. Lenguajes como C o VBA tienen enteros de tamaño fijo y pueden desbordarse (en VBA, un <code>Integer</code> es de 16 bits y asignarle 40 000 produce el error «Desbordamiento»); los enteros de Python, en cambio, crecen sin límite.</p>
+
+<h3>Números reales: coma flotante IEEE 754</h3>
+
+<div class="caja intuicion">
+<p>La <b>coma flotante</b> es la notación científica en binario. Igual que 6 750 000 se escribe \(6{,}75 \times 10^6\) (una mantisa y un exponente), el ordenador guarda cada número real como «signo, mantisa y exponente de 2». Así, con un número fijo de bits se cubren desde valores diminutos hasta enormes, a costa de una precisión limitada.</p>
+</div>
+
+<p>La norma <span class="term">IEEE 754</span> (1985) define los formatos que usan prácticamente todos los procesadores y lenguajes:</p>
+<table class="num">
+<thead><tr><th>Formato</th><th>Bits totales</th><th>Signo</th><th>Exponente</th><th>Mantisa (fracción)</th><th>Sesgo del exponente</th><th>Cifras decimales fiables</th></tr></thead>
+<tbody>
+<tr><td>Simple precisión (<code>float</code>, <code>Single</code> en VBA)</td><td>32</td><td>1</td><td>8</td><td>23</td><td>127</td><td>≈ 7</td></tr>
+<tr><td>Doble precisión (<code>double</code>; <code>float</code> de Python; <code>numeric</code> de R)</td><td>64</td><td>1</td><td>11</td><td>52</td><td>1023</td><td>≈ 15–16</td></tr>
+</tbody>
+</table>
+<p>El valor representado es \((-1)^{s} \times 1{,}m \times 2^{\,e - \text{sesgo}}\), donde \(s\) es el bit de signo, \(m\) los bits de la mantisa y \(e\) el exponente almacenado. Dos detalles: el exponente se guarda <b>sumándole un sesgo</b> (127 o 1023) para no necesitar signo, y el «1,» inicial de la mantisa <b>no se almacena</b> porque, en binario normalizado, siempre es 1.</p>
+
+<div class="caja ejemplo" data-titulo="−6,75 en simple precisión">
+<ol class="pasos">
+<li><b>Signo:</b> negativo → bit de signo = 1.</li>
+<li><b>A binario:</b> \(6 = 110_2\); \(0{,}75 = 0{,}5 + 0{,}25 = 0{,}11_2\) → \(6{,}75 = 110{,}11_2\).</li>
+<li><b>Normalizar</b> (dejar un solo 1 delante de la coma): \(110{,}11_2 = 1{,}1011_2 \times 2^2\). Exponente real = 2.</li>
+<li><b>Exponente almacenado:</b> \(2 + 127 = 129 = 10000001_2\).</li>
+<li><b>Mantisa:</b> lo que sigue a la coma, 1011, completado con ceros hasta 23 bits.</li>
+</ol>
+<p>Resultado: <code>1 10000001 10110000000000000000000</code>, que en hexadecimal es <code>C0D80000</code>.</p>
+</div>
+
+<figure>
+<!--FIG:ieee-->
+<svg viewBox="0 0 680 215" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs></defs>
+<rect x="0" y="0" width="680" height="215" fill="#ffffff"/>
+<text x="340" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">El número −6,75 en IEEE 754 de simple precisión (32 bits)</text>
+<rect x="30" y="62" width="56" height="40" rx="0" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.4"/>
+<text x="58" y="87.25" font-size="15" fill="#1c2733" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">1</text>
+<rect x="86" y="62" width="190" height="40" rx="0" fill="#fdf1dc" stroke="#b45309" stroke-width="1.4"/>
+<text x="181" y="87.25" font-size="15" fill="#1c2733" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">1 0 0 0 0 0 0 1</text>
+<rect x="276" y="62" width="374" height="40" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="463" y="86.55" font-size="13" fill="#1c2733" text-anchor="middle" font-weight="700" style="font-family:Consolas,'Courier New',monospace">1 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0</text>
+<text x="58" y="52" font-size="10.5" fill="#b3261e" text-anchor="middle">signo (1 bit)</text>
+<text x="181" y="52" font-size="11.5" fill="#b45309" text-anchor="middle" font-weight="600">exponente (8 bits)</text>
+<text x="463" y="52" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="600">mantisa o fracción (23 bits)</text>
+<text x="30" y="116" font-size="10" fill="#4a5a6a" text-anchor="start">bit 31</text>
+<text x="90" y="116" font-size="10" fill="#4a5a6a" text-anchor="start">bit 30</text>
+<text x="272" y="116" font-size="10" fill="#4a5a6a" text-anchor="end">bit 23</text>
+<text x="280" y="116" font-size="10" fill="#4a5a6a" text-anchor="start">bit 22</text>
+<text x="650" y="116" font-size="10" fill="#4a5a6a" text-anchor="end">bit 0</text>
+<text x="58" y="140" font-size="11" fill="#b3261e" text-anchor="middle">1 → negativo</text>
+<text x="181" y="140" font-size="11" fill="#b45309" text-anchor="middle">10000001₂ = 129</text>
+<text x="181" y="156" font-size="11" fill="#b45309" text-anchor="middle">129 − 127 (sesgo) = 2</text>
+<text x="463" y="140" font-size="11" fill="#0f766e" text-anchor="middle">se guarda lo que va tras la coma de 1,1011₂</text>
+<text x="463" y="156" font-size="11" fill="#0f766e" text-anchor="middle">(el «1,» inicial no se almacena: es implícito)</text>
+<rect x="120" y="172" width="440" height="32" rx="4" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="340" y="193" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">(−1)¹ × 1,1011₂ × 2² = −110,11₂ = −(4 + 2 + 0,5 + 0,25) = −6,75</text>
+</svg>
+<!--/FIG:ieee-->
+<figcaption>Los tres campos de un número en coma flotante IEEE 754 de 32 bits, con el ejemplo −6,75.</figcaption>
+</figure>
+
+<div class="caja error" data-titulo="0,1 + 0,2 no es exactamente 0,3">
+<p>Igual que 1/3 no puede escribirse con un número finito de decimales (0,3333…), <b>0,1 no puede escribirse con un número finito de bits</b>: en binario es periódico (0,000110011001100…). El ordenador guarda una aproximación, y los pequeños errores afloran:</p>
+<pre><code>&gt;&gt;&gt; <span class="n">0.1</span> + <span class="n">0.2</span>
+<span class="n">0.30000000000000004</span>
+&gt;&gt;&gt; <span class="n">0.1</span> + <span class="n">0.2</span> == <span class="n">0.3</span>
+<span class="k">False</span></code></pre>
+<p>Ocurre igual en R (<code>0.1 + 0.2 == 0.3</code> devuelve <code>FALSE</code>), en Excel y en cualquier lenguaje. Consecuencia práctica: <b>nunca se comparan números reales con igualdad exacta</b>; se comprueba que la diferencia sea menor que una tolerancia (<code>math.isclose</code> en Python, <code>all.equal</code> en R). Sí son exactas las fracciones cuyo denominador es potencia de 2 (0,5; 0,25; 0,75; 0,625).</p>
+</div>
+
+<p>IEEE 754 reserva algunas combinaciones para <b>valores especiales</b>: <code>+∞</code> y <code>−∞</code> (por ejemplo, al dividir un real entre cero), <code>NaN</code> (<i>Not a Number</i>, «no es un número»: resultado de operaciones indefinidas como 0/0 o ∞ − ∞) y dos ceros (+0 y −0). No hay que confundir <code>NaN</code> con el valor ausente (<code>NA</code> en R, <code>NULL</code> en SQL), que es un concepto estadístico o de base de datos, no de la norma.</p>
+
+<h3>Caracteres: ASCII, Unicode y UTF-8</h3>
+
+<p>Para guardar texto se asigna un número a cada carácter (<span class="term">código de caracteres</span>) y se decide cómo escribir ese número en bytes (<span class="term">codificación</span>).</p>
+
+<table>
+<thead><tr><th>Código</th><th>Bits por carácter</th><th>Caracteres</th><th>Observaciones</th></tr></thead>
+<tbody>
+<tr><td><b>ASCII</b> (1963–67)</td><td><b>7</b></td><td>\(2^7 = 128\) (códigos 0 a 127)</td><td>Alfabeto inglés, cifras, signos y 33 caracteres de control. <b>Sin ñ ni tildes.</b></td></tr>
+<tr><td><b>ASCII extendido</b> / ISO 8859</td><td>8</td><td>\(2^8 = 256\)</td><td>Los 128 de ASCII más 128 propios de cada región. <b>ISO 8859-1 (Latin-1)</b>: lenguas de Europa occidental (ñ, ç, tildes); <b>ISO 8859-15</b> añade el €. <b>Windows-1252</b> es la variante de Microsoft.</td></tr>
+<tr><td><b>EBCDIC</b></td><td>8</td><td>256</td><td>Código de los grandes ordenadores (<i>mainframes</i>) de IBM.</td></tr>
+<tr><td><b>Unicode</b> (1991)</td><td>—</td><td>1 114 112 posiciones posibles (de U+0000 a U+10FFFF)</td><td>Estándar universal: asigna un número (<span class="term">punto de código</span>) a cada carácter de todas las escrituras, símbolos y emojis. Sus 128 primeros coinciden con ASCII y los 256 primeros con Latin-1.</td></tr>
+</tbody>
+</table>
+
+<p>Valores ASCII que conviene recordar: <code>'0'</code> = 48, <code>'A'</code> = 65, <code>'a'</code> = 97 y el espacio = 32. Las mayúsculas van antes que las minúsculas (por eso, al ordenar alfabéticamente por código, «Zaragoza» queda antes que «alicante») y entre una mayúscula y su minúscula hay una diferencia de 32.</p>
+
+<p>Unicode es el catálogo; para guardarlo en bytes existen tres codificaciones (<i>Unicode Transformation Format</i>):</p>
+<table>
+<thead><tr><th>Codificación</th><th>Bytes por carácter</th><th>Características</th></tr></thead>
+<tbody>
+<tr><td><b>UTF-8</b></td><td><b>Variable: de 1 a 4</b></td><td>Los caracteres ASCII ocupan 1 byte, idéntico al de ASCII (<b>compatible hacia atrás</b>). Es la codificación dominante en la web y en los ficheros de datos.</td></tr>
+<tr><td><b>UTF-16</b></td><td>Variable: 2 o 4</td><td>La usan internamente Windows, Java y JavaScript.</td></tr>
+<tr><td><b>UTF-32</b></td><td>Fijo: 4</td><td>Sencilla pero derrochadora de espacio.</td></tr>
+</tbody>
+</table>
+
+<table class="num compacta">
+<caption>Cuántos bytes ocupa un carácter en UTF-8</caption>
+<thead><tr><th>Punto de código</th><th>Bytes</th><th>Ejemplos</th></tr></thead>
+<tbody>
+<tr><td>U+0000 a U+007F</td><td>1</td><td>A, z, 7, espacio (ASCII)</td></tr>
+<tr><td>U+0080 a U+07FF</td><td>2</td><td>ñ, á, ç, ü, letras griegas y cirílicas</td></tr>
+<tr><td>U+0800 a U+FFFF</td><td>3</td><td>€, caracteres chinos y japoneses</td></tr>
+<tr><td>U+10000 a U+10FFFF</td><td>4</td><td>emojis, escrituras históricas</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="La «ñ» y el «€» en UTF-8">
+<p>La ñ es el punto de código U+00F1 (241 en decimal). En Latin-1 ocupa un byte, <code>F1</code>. En UTF-8 ocupa <b>dos</b>: <code>C3 B1</code>. El € (U+20AC) ocupa <b>tres</b>: <code>E2 82 AC</code>. Por eso la palabra «año» tiene 3 caracteres pero ocupa 4 bytes en UTF-8:</p>
+<pre><code>&gt;&gt;&gt; <span class="k">len</span>(<span class="s">'año'</span>), <span class="k">len</span>(<span class="s">'año'</span>.encode(<span class="s">'utf-8'</span>))
+(<span class="n">3</span>, <span class="n">4</span>)
+&gt;&gt;&gt; <span class="s">'ñ'</span>.encode(<span class="s">'utf-8'</span>).hex(), <span class="s">'€'</span>.encode(<span class="s">'utf-8'</span>).hex(), <span class="k">ord</span>(<span class="s">'A'</span>)
+(<span class="s">'c3b1'</span>, <span class="s">'e282ac'</span>, <span class="n">65</span>)</code></pre>
+<p><b>Caso práctico.</b> Si un fichero CSV de respuestas de una encuesta guardado en UTF-8 se abre como si fuera Latin-1, cada byte se muestra como un carácter y «año» aparece como «aÃ±o». Ese síntoma (Ã seguido de otro signo donde debería haber una tilde o una ñ) indica siempre el mismo error: se ha leído UTF-8 con una codificación de un byte. La solución es indicar la codificación correcta al importar.</p>
+</div>
+
+<div class="caja resumen" data-titulo="Representación de la información">
+<ul>
+<li>1 byte = 8 bits = 256 valores; con <i>n</i> bits, \(2^n\) valores. 1 KiB = 1024 bytes.</li>
+<li>A decimal: cifra × peso. Desde decimal: divisiones sucesivas, restos de abajo arriba.</li>
+<li>Binario ↔ hexadecimal: grupos de 4 bits; binario ↔ octal: grupos de 3; siempre desde la derecha.</li>
+<li>Complemento a dos: invertir y sumar 1; rango \(-2^{n-1}\) a \(2^{n-1}-1\) (8 bits: −128 a 127); un solo cero.</li>
+<li>IEEE 754: signo + exponente sesgado + mantisa; 32 bits (1+8+23, sesgo 127) y 64 bits (1+11+52, sesgo 1023). 0,1 no es exacto.</li>
+<li>ASCII: 7 bits, 128 caracteres. Unicode: catálogo universal. UTF-8: 1 a 4 bytes, compatible con ASCII.</li>
+</ul>
+</div>

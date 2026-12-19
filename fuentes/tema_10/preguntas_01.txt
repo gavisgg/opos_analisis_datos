@@ -1,0 +1,249 @@
+### 1
+Q: LimeSurvey, utilizado para una encuesta web que contesta la propia persona sin entrevistador, es una herramienta de tipo:
+A) CATI.
+B) CAPI.
+C) CAWI.
+D) PAPI.
+ANS: C
+EXP: CAWI (Computer Assisted Web Interviewing) designa el cuestionario web autoadministrado (C).
+La A es la entrevista telefónica asistida por ordenador. La B, la presencial con ordenador o tableta. La D, el cuestionario en papel.
+
+### 2
+Q: ¿Bajo qué licencia se distribuye LimeSurvey Community Edition?
+A) GNU GPL versión 2 o posterior.
+B) MIT.
+C) Licencia propietaria con código visible.
+D) Apache 2.0.
+ANS: A
+EXP: LimeSurvey se publica con la GNU General Public License, versión 2 o posterior, una licencia libre con copyleft (A).
+Las opciones B y D son licencias permisivas, sin copyleft, que LimeSurvey no utiliza. La C es incorrecta, porque se trata de software libre.
+
+### 3
+Q: En una licencia con copyleft como la GPL, quien distribuye una versión modificada del programa debe:
+A) pagar un canon al autor.
+B) cerrar el código fuente.
+C) solicitar autorización por escrito.
+D) hacerlo con la misma licencia y facilitar el código fuente.
+ANS: D
+EXP: El copyleft obliga a mantener la licencia en las obras derivadas que se distribuyen y a ofrecer su código (D).
+La A no existe en la licencia. La B es precisamente lo que el copyleft impide. La C es innecesaria: la propia licencia ya concede el permiso.
+
+### 4
+Q: ¿Cuál de las cuatro libertades del software libre es la «libertad 0»?
+A) Estudiar y modificar el programa.
+B) Ejecutar el programa con cualquier propósito.
+C) Redistribuir copias.
+D) Distribuir versiones modificadas.
+ANS: B
+EXP: La numeración empieza en 0, que es la libertad de uso (B).
+La A es la libertad 1, que exige disponer del código fuente. La C es la libertad 2. La D es la libertad 3.
+
+### 5
+Q: ¿Cuál de estas herramientas de encuestas es software propietario?
+A) LimeSurvey.
+B) KoboToolbox.
+C) ODK.
+D) Qualtrics.
+ANS: D
+EXP: Qualtrics es un servicio comercial de suscripción (D).
+La A se distribuye con licencia GPL. La B y la C son libres y están orientadas a la recogida de datos en campo con dispositivos móviles.
+
+### 6
+Q: ¿En qué lenguaje está programado LimeSurvey y sobre qué framework se apoya?
+A) Java y Spring.
+B) Python y Django.
+C) PHP y Yii.
+D) C# y .NET.
+ANS: C
+EXP: Es una aplicación web escrita en PHP sobre el framework Yii, con base de datos relacional (C).
+Las combinaciones de las opciones A, B y D son habituales en otras aplicaciones web, pero no son las de LimeSurvey.
+
+### 7
+Q: La principal diferencia entre LimeSurvey Community Edition y LimeSurvey Cloud es que:
+A) la primera la aloja y mantiene la propia organización en su servidor.
+B) la primera no permite exportar los resultados.
+C) la segunda es la única que tiene lógica condicional.
+D) la segunda carece de gestión de participantes.
+ANS: A
+EXP: El programa es esencialmente el mismo; cambia quién lo aloja, lo actualiza y responde de las copias de seguridad (A).
+La B es falsa: la edición Community exporta en todos los formatos. La C y la D también lo son, porque ambas ediciones incluyen lógica condicional y participantes.
+
+### 8
+Q: En una instalación propia de LimeSurvey, ¿qué componente es un servicio de pago?
+A) El módulo de cuotas.
+B) ComfortUpdate.
+C) La exportación a SPSS.
+D) La API RemoteControl 2.
+ANS: B
+EXP: ComfortUpdate es el actualizador integrado que comercializa LimeSurvey GmbH; la actualización manual es gratuita (B).
+Las opciones A, C y D forman parte de la edición Community sin coste.
+
+### 9
+Q: ¿Dónde se guardan los datos de conexión a la base de datos de una instalación de LimeSurvey?
+A) En el fichero .lss de cada encuesta.
+B) En la carpeta tmp.
+C) En application/config/config.php.
+D) En el navegador del administrador.
+ANS: C
+EXP: El fichero config.php contiene la conexión a la base de datos y los ajustes opcionales (C).
+La A contiene la estructura de una encuesta. La B es para ficheros temporales. La D guarda cookies de sesión, no la configuración del servidor.
+
+### 10
+Q: Un rol de usuario en LimeSurvey es:
+A) una lista de personas sin permisos propios.
+B) el conjunto de participantes de una encuesta.
+C) el idioma de la interfaz de administración.
+D) un conjunto guardado de permisos globales que se asigna a usuarios.
+ANS: D
+EXP: El rol agrupa permisos globales para concederlos de una vez (D).
+La A describe un grupo de usuarios. La B, la lista de participantes. La C es una preferencia personal.
+
+### 11
+Q: Una persona debe poder consultar las estadísticas y exportar las respuestas de una sola encuesta, sin modificar nada más. Lo adecuado es concederle:
+A) el permiso de superadministrador.
+B) permisos de esa encuesta sobre respuestas y estadísticas.
+C) la propiedad de la encuesta.
+D) el permiso global de crear encuestas.
+ANS: B
+EXP: Los permisos de encuesta se conceden sobre una encuesta concreta y por áreas; es la opción de mínimo privilegio (B).
+La A da acceso a toda la aplicación. La C, todos los permisos sobre la encuesta, incluido borrarla. La D no le permitiría ver las respuestas de una encuesta ajena.
+
+### 12
+Q: ¿Cuál es la jerarquía correcta de una encuesta en LimeSurvey?
+A) Encuesta, grupo de preguntas, pregunta, subpregunta u opción de respuesta.
+B) Grupo de preguntas, encuesta, opción de respuesta, pregunta.
+C) Encuesta, pregunta, grupo de preguntas, subpregunta.
+D) Pregunta, encuesta, grupo de preguntas, participante.
+ANS: A
+EXP: Toda pregunta pertenece a un grupo, y todo grupo, a una encuesta; algunas preguntas tienen además subpreguntas y opciones (A).
+La B coloca el grupo por encima de la encuesta. La C pone el grupo dentro de la pregunta. La D invierte los niveles e incluye al participante, que no forma parte de la estructura.
+
+### 13
+Q: ¿Cuál es el formato de presentación por defecto de una encuesta?
+A) Pregunta a pregunta.
+B) Todo en uno.
+C) Grupo a grupo.
+D) Aleatorio.
+ANS: C
+EXP: Por defecto, cada grupo de preguntas ocupa una página (C).
+La A presenta una pregunta por página. La B, todas en una sola. Ambas pueden elegirse, pero no son el valor inicial. La D no es un formato de presentación.
+
+### 14
+Q: Al activar una encuesta, LimeSurvey:
+A) envía automáticamente las invitaciones.
+B) crea la tabla de respuestas y bloquea los cambios de estructura.
+C) borra las respuestas de las pruebas de otras encuestas.
+D) publica los resultados.
+ANS: B
+EXP: Se crea una tabla con una columna por cada pregunta o subpregunta, y por eso la estructura queda bloqueada (B).
+La A requiere una acción expresa desde la lista de participantes. La C no ocurre: cada encuesta tiene su tabla. La D depende de que se activen las estadísticas públicas.
+
+### 15
+Q: Con una encuesta activa, ¿qué se puede hacer?
+A) Añadir una pregunta nueva.
+B) Cambiar una lista radio por una opción múltiple.
+C) Eliminar una subpregunta de una matriz.
+D) Corregir una errata en el texto de una pregunta.
+ANS: D
+EXP: Los textos no afectan a las columnas de la tabla de respuestas, por lo que pueden corregirse (D).
+Las opciones A, B y C alteran el número o la naturaleza de las columnas y no están permitidas mientras la encuesta esté activa.
+
+### 16
+Q: ¿Por qué en una encuesta activa se puede añadir una opción de respuesta a una lista, pero no una subpregunta a una matriz?
+A) Porque las opciones no se exportan.
+B) Porque las subpreguntas exigen otra licencia.
+C) Porque la opción es un valor posible de una columna, mientras que la subpregunta necesita una columna nueva.
+D) Porque las matrices no admiten cambios una vez creadas.
+ANS: C
+EXP: Cada subpregunta ocupa una columna de la tabla de respuestas; la opción solo es un código que se guarda en ella (C).
+La A es falsa: se exportan los códigos o los textos. La B carece de fundamento. La D también es falsa: con la encuesta inactiva, la matriz puede modificarse.
+
+### 17
+Q: Para cerrar la recogida de respuestas conservándolas visibles en la interfaz, lo recomendable es:
+A) caducar la encuesta.
+B) desactivar la encuesta.
+C) borrar la lista de participantes.
+D) cambiar el tipo de las preguntas.
+ANS: A
+EXP: Al caducar, nadie más puede responder, y las respuestas y los participantes permanecen intactos (A).
+La B archiva las respuestas, que dejan de verse hasta que se importan de nuevo. La C no cierra la encuesta: la devuelve al acceso con enlace abierto. La D no es posible con la encuesta activa.
+
+### 18
+Q: ¿Qué ocurre con las respuestas cuando se desactiva una encuesta?
+A) Se borran definitivamente.
+B) Se envían por correo al administrador.
+C) Se convierten en anónimas.
+D) Se trasladan a una tabla de archivo y pueden importarse tras reactivarla.
+ANS: D
+EXP: La tabla se renombra como archivo; las respuestas no se pierden, pero dejan de verse en la interfaz (D).
+La A es el temor habitual, pero es falsa. La B no sucede. La C depende de un ajuste fijado antes de la activación.
+
+### 19
+Q: Si se contesta la vista previa de una encuesta que aún no está activa, las respuestas:
+A) se guardan como completas.
+B) no se guardan.
+C) se guardan como incompletas.
+D) sustituyen a las de otros participantes.
+ANS: B
+EXP: Antes de activar no existe tabla de respuestas, de modo que no hay dónde guardarlas (B).
+La A y la C solo son posibles con la encuesta activa. La D no ocurre en ningún caso.
+
+### 20
+Q: ¿Qué ajuste queda bloqueado una vez activada la encuesta?
+A) La fecha de caducidad.
+B) El texto de bienvenida.
+C) Las respuestas anonimizadas.
+D) El tema visual.
+ANS: C
+EXP: El anonimato afecta a cómo se almacenan los datos, así que debe decidirse antes de activar (C).
+Las opciones A, B y D pueden modificarse con la encuesta en marcha, porque no cambian la tabla de respuestas.
+
+### 21
+Q: La cookie que evita la participación repetida es una medida débil porque:
+A) se elude con otro navegador o borrando las cookies.
+B) solo funciona en encuestas con lista de participantes.
+C) guarda el nombre de la persona.
+D) impide usar el móvil.
+ANS: A
+EXP: La cookie está en el navegador: con otro dispositivo o tras borrarla se puede volver a responder (A).
+La B es al revés: tiene sentido en encuestas abiertas, porque con código de acceso ya hay control. La C es falsa. La D también: funciona en cualquier navegador.
+
+### 22
+Q: ¿Qué identifica el SID en LimeSurvey?
+A) Al servidor.
+B) A la encuesta.
+C) A la sesión del administrador.
+D) A la subpregunta.
+ANS: B
+EXP: SID es survey ID, el número de la encuesta que aparece en su dirección (B).
+La A no tiene identificador propio en la URL. La C se gestiona con cookies o, en la API, con una clave de sesión. La D se identifica con un código como SQ001.
+
+### 23
+Q: ¿Qué requisito debe cumplir el código de una pregunta?
+A) Tener exactamente cinco cifras.
+B) Ser igual al texto de la pregunta.
+C) Contener al menos un espacio.
+D) Ser único en la encuesta y empezar por una letra.
+ANS: D
+EXP: El código es el nombre de la variable en las expresiones y exportaciones, por lo que debe ser único y empezar por letra (D).
+La A no se exige. La B sería inviable: el texto es largo y lleva espacios. La C está prohibida, porque solo se admiten letras y cifras.
+
+### 24
+Q: La herencia de ajustes en LimeSurvey sigue el orden:
+A) encuesta, participante, respuesta.
+B) grupo de preguntas, pregunta, subpregunta.
+C) configuración global de encuestas, grupo de encuestas, encuesta.
+D) usuario, grupo de usuarios, rol.
+ANS: C
+EXP: La encuesta hereda de su grupo de encuestas, y este, de la configuración global (C).
+La A mezcla elementos sin relación de herencia. La B es la estructura interna del cuestionario. La D se refiere a la gestión de permisos.
+
+### 25
+Q: ¿Para qué sirve la herramienta «Traducción rápida»?
+A) Para traducir cómodamente los textos de la encuesta a los idiomas adicionales.
+B) Para traducir automáticamente las respuestas abiertas.
+C) Para cambiar el idioma del servidor.
+D) Para convertir códigos de respuesta en números.
+ANS: A
+EXP: Presenta los textos del idioma base junto a los huecos de los idiomas adicionales; además, es un permiso independiente (A).
+La B no es su función. La C es un ajuste del sistema. La D es una recodificación de datos.

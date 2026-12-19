@@ -1,0 +1,22 @@
+### 1
+Q: Las notas de cinco estudiantes son 4, 6, 7, 8 y 10. ¿Cuál es su media aritmética \( \bar{x} \)?
+A) 6
+B) 7
+C) 7,5
+D) 8
+ANS: B
+EXP: La media aritmética es \( \bar{x} = \frac{1}{n}\sum x_i = \frac{4+6+7+8+10}{5} = \frac{35}{5} = 7 \), luego la correcta es la B.
+
+La A (6) sale de dividir por 6 en lugar de por 5 o de confundir con un dato de la serie. La C (7,5) es la media de los dos valores centrales superiores (7 y 8), un cálculo que no corresponde a ninguna medida de esta serie. La D (8) confunde la media con el cuarto dato ordenado.
+
+### 2
+Q: Dada la tabla <code>ALUMNO(dni, nombre, nota)</code>, ¿qué devuelve la siguiente consulta?
+<pre><code>SELECT COUNT(nota) FROM ALUMNO;</code></pre>
+A) El número total de filas de la tabla, incluidas las que tienen <code>nota</code> a NULL.
+B) El número de filas cuya <code>nota</code> no es NULL.
+C) La suma de las notas.
+D) Un error, porque <code>COUNT</code> solo admite <code>*</code>.
+ANS: B
+EXP: <code>COUNT(columna)</code> cuenta únicamente las filas en las que la columna no es NULL; por eso la correcta es la B.
+
+La A describe <code>COUNT(*)</code>, que sí cuenta todas las filas. La C describe <code>SUM(nota)</code>. La D es falsa: <code>COUNT</code> admite <code>*</code>, una columna o una expresión, con <code>DISTINCT</code> opcional.

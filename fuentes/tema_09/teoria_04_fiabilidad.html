@@ -1,0 +1,499 @@
+<h2>Fiabilidad: concepto y teoría clásica de los tests</h2>
+
+<h3>El modelo X = V + E</h3>
+
+<p>Si una persona se pesa tres veces seguidas y la báscula marca 70,1; 69,8 y 70,2, nadie piensa que su peso haya cambiado: hay un <b>error de medida</b>. Con las escalas de satisfacción ocurre lo mismo, y con más motivo. La <span class="term">teoría clásica de los tests</span> (Spearman; formalizada por Gulliksen y por Lord y Novick) lo expresa con el modelo más sencillo posible:</p>
+
+<div class="formula">\[ X = V + E \]</div>
+<ul>
+<li>\(X\): puntuación <b>observada</b> o empírica, la que se obtiene.</li>
+<li>\(V\): puntuación <b>verdadera</b>, la media que tendría la persona si se la midiera infinitas veces en las mismas condiciones.</li>
+<li>\(E\): <b>error aleatorio</b> de medida.</li>
+</ul>
+<p>Supuestos: la media de los errores es 0; los errores no están correlacionados con las puntuaciones verdaderas; los errores de dos aplicaciones distintas no están correlacionados entre sí. Como V y E no están correlacionadas, sus varianzas se suman:</p>
+
+<div class="formula">\[ s_X^2 = s_V^2 + s_E^2 \]</div>
+
+<h3>El coeficiente de fiabilidad</h3>
+
+<p>La <span class="term">fiabilidad</span> es la <b>consistencia o precisión</b> de las puntuaciones: el grado en que están libres de error aleatorio. Su medida es la <b>proporción de la varianza observada que es varianza verdadera</b>:</p>
+
+<div class="formula">\[ r_{xx'} = \frac{s_V^2}{s_X^2} = 1 - \frac{s_E^2}{s_X^2} \qquad 0 \le r_{xx'} \le 1 \]</div>
+
+<figure>
+<!--F14--><svg viewBox="0 0 680 290" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="f14_m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="f14_m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs><rect x="0" y="0" width="680" height="290" fill="#ffffff"/>
+<text x="340" y="22" font-size="11.8" text-anchor="middle" fill="#1c2733" font-weight="600">Descomposición de la varianza de las puntuaciones observadas (ejemplo: s²ₓ = 36, fiabilidad 0,84)</text>
+<rect x="60" y="40" width="560" height="44" rx="4" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2" />
+<text x="340" y="67" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">Varianza OBSERVADA  s²ₓ = 36  (100 %)</text>
+<rect x="60" y="110" width="470.4" height="44" rx="4" fill="#0f766e" stroke="#0f766e" stroke-width="1.2" />
+<text x="295.2" y="137" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">Varianza VERDADERA  s²ᵥ = 30,24  (84 %)</text>
+<rect x="530.4" y="110" width="89.6" height="44" rx="4" fill="#b3261e" stroke="#b3261e" stroke-width="1.2" />
+<text x="575.2" y="129" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">s²ₑ = 5,76</text>
+<text x="575.2" y="145" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">(16 %)</text>
+<line x1="60" y1="84" x2="60" y2="110" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="620" y1="84" x2="620" y2="110" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="530.4" y1="84" x2="530.4" y2="110" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<rect x="60" y="182" width="265" height="84" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2" />
+<text x="192.5" y="202.6" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="700">Coeficiente de fiabilidad</text>
+<text x="192.5" y="219.6" font-size="11.5" text-anchor="middle" fill="#1c2733">rₓₓ′ = s²ᵥ / s²ₓ = 30,24 / 36 = 0,84</text>
+<text x="192.5" y="236.6" font-size="11.5" text-anchor="middle" fill="#1c2733">proporción de varianza que es</text>
+<text x="192.5" y="253.6" font-size="11.5" text-anchor="middle" fill="#1c2733">«señal» (diferencias reales)</text>
+<rect x="355" y="182" width="265" height="84" rx="6" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.2" />
+<text x="487.5" y="202.6" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="700">Error típico de medida</text>
+<text x="487.5" y="219.6" font-size="11.5" text-anchor="middle" fill="#1c2733">sₑ = √5,76 = 2,4  =  sₓ · √(1 − rₓₓ′)</text>
+<text x="487.5" y="236.6" font-size="11.5" text-anchor="middle" fill="#1c2733">desviación típica del «ruido»,</text>
+<text x="487.5" y="253.6" font-size="11.5" text-anchor="middle" fill="#1c2733">en las unidades de la escala</text>
+<line x1="295.2" y1="154" x2="192" y2="181" stroke="#0f766e" stroke-width="1.5" marker-end="url(#f14_m0)"/>
+<line x1="575.2" y1="154" x2="488" y2="181" stroke="#b3261e" stroke-width="1.5" marker-end="url(#f14_m1)"/>
+</svg><!--/F14-->
+<figcaption>Con una varianza observada de 36 y una fiabilidad de 0,84, el 84 % de las diferencias entre personas es real y el 16 %, error.</figcaption>
+</figure>
+
+<p>Se denota \(r_{xx'}\) porque teóricamente equivale a la <b>correlación entre dos formas paralelas</b> del mismo test. El <span class="term">índice de fiabilidad</span> es otra cosa: la correlación entre las puntuaciones observadas y las verdaderas, y es su raíz cuadrada, \(r_{xv} = \sqrt{r_{xx'}}\). Con un coeficiente de 0,81, el índice es 0,90.</p>
+
+<table class="num compacta">
+<thead><tr><th>Coeficiente</th><th>&lt; 0,60</th><th>0,60–0,70</th><th>0,70–0,80</th><th>0,80–0,90</th><th>≥ 0,90</th></tr></thead>
+<tbody><tr><td>Valoración orientativa</td><td>Insuficiente</td><td>Cuestionable</td><td>Aceptable</td><td>Buena</td><td>Excelente</td></tr></tbody>
+</table>
+<p>La exigencia depende del uso: 0,70 basta para investigación y resultados de <b>grupo</b> (criterio difundido por Nunnally); para decisiones <b>individuales</b> importantes se pide 0,90 o más. Por encima de 0,95 conviene sospechar que hay ítems <b>redundantes</b>.</p>
+
+<h3>El error típico de medida</h3>
+
+<p>La fiabilidad es una proporción; para saber cuántos puntos puede equivocarse una puntuación concreta se usa el <span class="term">error típico de medida</span>, la desviación típica de los errores. De \(r_{xx'} = 1 - s_E^2/s_X^2\) se despeja:</p>
+
+<div class="formula">\[ s_E = s_X\sqrt{1 - r_{xx'}} \]</div>
+
+<div class="caja ejemplo" data-titulo="Intervalo para la puntuación de una persona">
+<p>Escala con desviación típica 6 y fiabilidad 0,84: \(s_E = 6\sqrt{0{,}16} = 6\cdot0{,}4 = 2{,}4\). Para una persona con 30 puntos, con el 95 % de confianza: \(30 \pm 1{,}96\cdot2{,}4 = 30 \pm 4{,}7\), es decir, entre 25,3 y 34,7.</p>
+</div>
+
+<figure>
+<!--F15--><svg viewBox="0 0 680 220" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="f15_m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="f15_m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs><rect x="0" y="0" width="680" height="220" fill="#ffffff"/>
+<path d="M203.6,130 L203.6,117.5 L203.7,117.5 L206.6,116.5 L209.5,115.3 L212.4,114.2 L215.3,112.9 L218.2,111.6 L221.1,110.2 L224,108.8 L226.9,107.3 L229.8,105.7 L232.7,104.1 L235.6,102.4 L238.5,100.7 L241.4,98.8 L244.3,97 L247.2,95.1 L250.1,93.1 L253,91.1 L255.9,89 L258.8,87 L261.7,84.9 L264.6,82.7 L267.5,80.6 L270.4,78.4 L273.3,76.3 L276.2,74.2 L279.1,72 L282,69.9 L284.9,67.9 L287.8,65.8 L290.7,63.9 L293.6,61.9 L296.5,60.1 L299.4,58.3 L302.3,56.6 L305.2,55 L308.1,53.5 L311,52.1 L313.9,50.8 L316.8,49.6 L319.7,48.5 L322.6,47.6 L325.5,46.8 L328.4,46.2 L331.3,45.7 L334.2,45.3 L337.1,45.1 L340,45 L342.9,45.1 L345.8,45.3 L348.7,45.7 L351.6,46.2 L354.5,46.8 L357.4,47.6 L360.3,48.5 L363.2,49.6 L366.1,50.8 L369,52.1 L371.9,53.5 L374.8,55 L377.7,56.6 L380.6,58.3 L383.5,60.1 L386.4,61.9 L389.3,63.9 L392.2,65.8 L395.1,67.9 L398,69.9 L400.9,72 L403.8,74.2 L406.7,76.3 L409.6,78.4 L412.5,80.6 L415.4,82.7 L418.3,84.9 L421.2,87 L424.1,89 L427,91.1 L429.9,93.1 L432.8,95.1 L435.7,97 L438.6,98.8 L441.5,100.7 L444.4,102.4 L447.3,104.1 L450.2,105.7 L453.1,107.3 L456,108.8 L458.9,110.2 L461.8,111.6 L464.7,112.9 L467.6,114.2 L470.5,115.3 L473.4,116.5 L476.3,117.5 L476.4,117.5 L476.4,130 Z" stroke="none" fill="#e8f0f8" stroke-width="0"/>
+<path d="M108,129.7 L110.9,129.6 L113.8,129.6 L116.7,129.5 L119.6,129.4 L122.5,129.4 L125.4,129.3 L128.3,129.2 L131.2,129.1 L134.1,128.9 L137,128.8 L139.9,128.6 L142.8,128.5 L145.7,128.3 L148.6,128.1 L151.5,127.8 L154.4,127.6 L157.3,127.3 L160.2,127 L163.1,126.6 L166,126.3 L168.9,125.9 L171.8,125.4 L174.7,124.9 L177.6,124.4 L180.5,123.8 L183.4,123.2 L186.3,122.6 L189.2,121.9 L192.1,121.1 L195,120.3 L197.9,119.4 L200.8,118.5 L203.7,117.5 L206.6,116.5 L209.5,115.3 L212.4,114.2 L215.3,112.9 L218.2,111.6 L221.1,110.2 L224,108.8 L226.9,107.3 L229.8,105.7 L232.7,104.1 L235.6,102.4 L238.5,100.7 L241.4,98.8 L244.3,97 L247.2,95.1 L250.1,93.1 L253,91.1 L255.9,89 L258.8,87 L261.7,84.9 L264.6,82.7 L267.5,80.6 L270.4,78.4 L273.3,76.3 L276.2,74.2 L279.1,72 L282,69.9 L284.9,67.9 L287.8,65.8 L290.7,63.9 L293.6,61.9 L296.5,60.1 L299.4,58.3 L302.3,56.6 L305.2,55 L308.1,53.5 L311,52.1 L313.9,50.8 L316.8,49.6 L319.7,48.5 L322.6,47.6 L325.5,46.8 L328.4,46.2 L331.3,45.7 L334.2,45.3 L337.1,45.1 L340,45 L342.9,45.1 L345.8,45.3 L348.7,45.7 L351.6,46.2 L354.5,46.8 L357.4,47.6 L360.3,48.5 L363.2,49.6 L366.1,50.8 L369,52.1 L371.9,53.5 L374.8,55 L377.7,56.6 L380.6,58.3 L383.5,60.1 L386.4,61.9 L389.3,63.9 L392.2,65.8 L395.1,67.9 L398,69.9 L400.9,72 L403.8,74.2 L406.7,76.3 L409.6,78.4 L412.5,80.6 L415.4,82.7 L418.3,84.9 L421.2,87 L424.1,89 L427,91.1 L429.9,93.1 L432.8,95.1 L435.7,97 L438.6,98.8 L441.5,100.7 L444.4,102.4 L447.3,104.1 L450.2,105.7 L453.1,107.3 L456,108.8 L458.9,110.2 L461.8,111.6 L464.7,112.9 L467.6,114.2 L470.5,115.3 L473.4,116.5 L476.3,117.5 L479.2,118.5 L482.1,119.4 L485,120.3 L487.9,121.1 L490.8,121.9 L493.7,122.6 L496.6,123.2 L499.5,123.8 L502.4,124.4 L505.3,124.9 L508.2,125.4 L511.1,125.9 L514,126.3 L516.9,126.6 L519.8,127 L522.7,127.3 L525.6,127.6 L528.5,127.8 L531.4,128.1 L534.3,128.3 L537.2,128.5 L540.1,128.6 L543,128.8 L545.9,128.9 L548.8,129.1 L551.7,129.2 L554.6,129.3 L557.5,129.4 L560.4,129.4 L563.3,129.5 L566.2,129.6 L569.1,129.6 L572,129.7" stroke="#1f3a5f" fill="none" stroke-width="2"/>
+<line x1="50" y1="130" x2="630" y2="130" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="50" y1="130" x2="50" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="50" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">20</text>
+<line x1="108" y1="130" x2="108" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="108" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">22</text>
+<line x1="166" y1="130" x2="166" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="166" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">24</text>
+<line x1="224" y1="130" x2="224" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="224" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">26</text>
+<line x1="282" y1="130" x2="282" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="282" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">28</text>
+<line x1="340" y1="130" x2="340" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="340" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">30</text>
+<line x1="398" y1="130" x2="398" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="398" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">32</text>
+<line x1="456" y1="130" x2="456" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="456" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">34</text>
+<line x1="514" y1="130" x2="514" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="514" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">36</text>
+<line x1="572" y1="130" x2="572" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="572" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">38</text>
+<line x1="630" y1="130" x2="630" y2="135" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="630" y="149" font-size="11" text-anchor="middle" fill="#4a5a6a">40</text>
+<line x1="340" y1="130" x2="340" y2="40" stroke="#1f3a5f" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="340" y="28" font-size="12" text-anchor="middle" fill="#1f3a5f" font-weight="700">X = 30 (puntuación observada)</text>
+<line x1="203.7" y1="156" x2="203.7" y2="116" stroke="#b3261e" stroke-width="1.5"/>
+<text x="203.7" y="170" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="700">25,3</text>
+<line x1="476.3" y1="156" x2="476.3" y2="116" stroke="#b3261e" stroke-width="1.5"/>
+<text x="476.3" y="170" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="700">34,7</text>
+<line x1="203.7" y1="182" x2="476.3" y2="182" stroke="#b3261e" stroke-width="1.6" marker-end="url(#f15_m0)" marker-start="url(#f15_m0)"/>
+<text x="340" y="200" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="700">IC 95 %:  30 ± 1,96 · 2,4 = 30 ± 4,7  →  [25,3 ; 34,7]</text>
+<line x1="340" y1="78" x2="409.6" y2="78" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f15_m1)" marker-start="url(#f15_m1)"/>
+<text x="415.4" y="70" font-size="11.5" text-anchor="start" fill="#0f766e" font-weight="700">sₑ = 2,4</text>
+<text x="108" y="80" font-size="11.5" text-anchor="middle" fill="#4a5a6a">sₓ = 6</text>
+<text x="108" y="96" font-size="11.5" text-anchor="middle" fill="#4a5a6a">rₓₓ′ = 0,84</text>
+</svg><!--/F15-->
+<figcaption>Intervalo de confianza alrededor de una puntuación observada.</figcaption>
+</figure>
+
+<p>Casos extremos: si la fiabilidad es 1, \(s_E = 0\); si es 0, \(s_E = s_X\) (todo es error). <b>No hay que confundir</b> el error típico de <b>medida</b> (imprecisión de una puntuación individual; depende de la fiabilidad) con el error típico de la <b>media</b> \(s/\sqrt{n}\) (imprecisión por muestreo; depende de n).</p>
+
+<h3>De qué depende la fiabilidad</h3>
+
+<table class="compacta">
+<thead><tr><th>Factor</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td><b>Longitud</b></td><td>Más ítems (equivalentes), más fiabilidad: los errores aleatorios se compensan</td></tr>
+<tr><td><b>Variabilidad del grupo</b></td><td>Grupo más <b>heterogéneo</b>, más fiabilidad. En un grupo en el que todos opinan igual, casi toda la varianza es error</td></tr>
+<tr><td><b>Calidad de los ítems</b></td><td>Ítems claros y muy relacionados entre sí la aumentan</td></tr>
+<tr><td><b>Número de categorías</b></td><td>Mejora al pasar de 2 a 5–7 puntos</td></tr>
+<tr><td><b>Condiciones de aplicación</b></td><td>La falta de normalización la reduce</td></tr>
+</tbody>
+</table>
+
+<p>Consecuencia: la fiabilidad <b>no es una propiedad del cuestionario</b>, sino de las <b>puntuaciones obtenidas con él en un grupo concreto</b>. Debe calcularse e informarse en cada aplicación. Para trasladarla de un grupo a otro de diferente variabilidad (suponiendo igual error): \(r_2 = 1 - \dfrac{s_1^2}{s_2^2}(1 - r_1)\). Si en un grupo con varianza 25 es 0,80, en otro con varianza 100 sería \(1 - \frac{25}{100}\cdot0{,}20 = 0{,}95\).</p>
+
+<div class="caja resumen" data-titulo="Teoría clásica">
+<ul>
+<li>\(X = V + E\); \(s_X^2 = s_V^2 + s_E^2\); coeficiente = \(s_V^2/s_X^2\).</li>
+<li>Índice de fiabilidad = raíz del coeficiente.</li>
+<li>\(s_E = s_X\sqrt{1-r}\): error en los puntos de la escala.</li>
+<li>0,70 para grupos; 0,90 para decisiones individuales. Es de las puntuaciones, no del test.</li>
+</ul>
+</div>
+
+<h2>Métodos para estimar la fiabilidad</h2>
+
+<p>Como la puntuación verdadera no se conoce, la fiabilidad se <b>estima</b>. Cada procedimiento detecta una fuente de error distinta, por lo que no son intercambiables.</p>
+
+<figure>
+<!--F17--><svg viewBox="0 0 680 380" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="f17_m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/></marker><marker id="f17_m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="f17_m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f17_m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b3f8c"/></marker></defs><rect x="0" y="0" width="680" height="380" fill="#ffffff"/>
+<rect x="215" y="8" width="250" height="36" rx="6" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2" />
+<text x="340" y="30.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">FIABILIDAD · ¿qué fuente de error?</text>
+<rect x="12" y="78" width="155" height="238" rx="8" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.5" />
+<text x="89.5" y="102" font-size="12.5" text-anchor="middle" fill="#2f5d8a" font-weight="700">ESTABILIDAD</text>
+<text x="89.5" y="118" font-size="11.5" text-anchor="middle" fill="#2f5d8a" font-weight="600">temporal</text>
+<line x1="26" y1="128" x2="153" y2="128" stroke="#2f5d8a" stroke-width="0.8"/>
+<text x="89.5" y="150" font-size="10.8" text-anchor="middle" fill="#1c2733" font-weight="600">Test-retest</text>
+<text x="89.5" y="174" font-size="10.8" text-anchor="middle" fill="#1c2733"></text>
+<text x="89.5" y="198" font-size="10.8" text-anchor="middle" fill="#1c2733">mismo test, 2 momentos</text>
+<text x="89.5" y="222" font-size="10.8" text-anchor="middle" fill="#1c2733">r entre X₁ y X₂</text>
+<text x="89.5" y="246" font-size="10.8" text-anchor="middle" fill="#1c2733"></text>
+<text x="89.5" y="270" font-size="10.8" text-anchor="middle" fill="#2f5d8a" font-weight="600">error: cambios</text>
+<text x="89.5" y="294" font-size="10.8" text-anchor="middle" fill="#2f5d8a" font-weight="600">en el tiempo</text>
+<line x1="280" y1="44" x2="89.5" y2="77" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#f17_m0)"/>
+<rect x="179" y="78" width="155" height="238" rx="8" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.5" />
+<text x="256.5" y="102" font-size="12.5" text-anchor="middle" fill="#0f766e" font-weight="700">EQUIVALENCIA</text>
+<text x="256.5" y="118" font-size="11.5" text-anchor="middle" fill="#0f766e" font-weight="600">entre formas</text>
+<line x1="193" y1="128" x2="320" y2="128" stroke="#0f766e" stroke-width="0.8"/>
+<text x="256.5" y="150" font-size="10.8" text-anchor="middle" fill="#1c2733" font-weight="600">Formas paralelas</text>
+<text x="256.5" y="174" font-size="10.8" text-anchor="middle" fill="#1c2733"></text>
+<text x="256.5" y="198" font-size="10.8" text-anchor="middle" fill="#1c2733">2 versiones del test</text>
+<text x="256.5" y="222" font-size="10.8" text-anchor="middle" fill="#1c2733">r entre forma A y B</text>
+<text x="256.5" y="246" font-size="10.8" text-anchor="middle" fill="#1c2733"></text>
+<text x="256.5" y="270" font-size="10.8" text-anchor="middle" fill="#0f766e" font-weight="600">error: muestreo</text>
+<text x="256.5" y="294" font-size="10.8" text-anchor="middle" fill="#0f766e" font-weight="600">de contenidos</text>
+<line x1="320" y1="44" x2="256.5" y2="77" stroke="#0f766e" stroke-width="1.5" marker-end="url(#f17_m1)"/>
+<rect x="346" y="78" width="155" height="238" rx="8" fill="#fdf1dc" stroke="#b45309" stroke-width="1.5" />
+<text x="423.5" y="102" font-size="12.5" text-anchor="middle" fill="#b45309" font-weight="700">CONSISTENCIA</text>
+<text x="423.5" y="118" font-size="11.5" text-anchor="middle" fill="#b45309" font-weight="600">interna</text>
+<line x1="360" y1="128" x2="487" y2="128" stroke="#b45309" stroke-width="0.8"/>
+<text x="423.5" y="150" font-size="10.8" text-anchor="middle" fill="#1c2733" font-weight="600">Dos mitades + S-B</text>
+<text x="423.5" y="174" font-size="10.8" text-anchor="middle" fill="#1c2733">Rulon · Guttman</text>
+<text x="423.5" y="198" font-size="10.8" text-anchor="middle" fill="#1c2733">α de Cronbach</text>
+<text x="423.5" y="222" font-size="10.8" text-anchor="middle" fill="#1c2733">KR-20 · KR-21</text>
+<text x="423.5" y="246" font-size="10.8" text-anchor="middle" fill="#1c2733">ω de McDonald</text>
+<text x="423.5" y="270" font-size="10.8" text-anchor="middle" fill="#b45309" font-weight="600">error: heterogeneidad</text>
+<text x="423.5" y="294" font-size="10.8" text-anchor="middle" fill="#b45309" font-weight="600">de los ítems</text>
+<line x1="360" y1="44" x2="423.5" y2="77" stroke="#b45309" stroke-width="1.5" marker-end="url(#f17_m2)"/>
+<rect x="513" y="78" width="155" height="238" rx="8" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.5" />
+<text x="590.5" y="102" font-size="12.5" text-anchor="middle" fill="#5b3f8c" font-weight="700">ACUERDO</text>
+<text x="590.5" y="118" font-size="11.5" text-anchor="middle" fill="#5b3f8c" font-weight="600">entre jueces</text>
+<line x1="527" y1="128" x2="654" y2="128" stroke="#5b3f8c" stroke-width="0.8"/>
+<text x="590.5" y="150" font-size="10.8" text-anchor="middle" fill="#1c2733" font-weight="600">κ de Cohen (2 jueces)</text>
+<text x="590.5" y="174" font-size="10.8" text-anchor="middle" fill="#1c2733">κ ponderado (ordinal)</text>
+<text x="590.5" y="198" font-size="10.8" text-anchor="middle" fill="#1c2733">κ de Fleiss (&gt;2 jueces)</text>
+<text x="590.5" y="222" font-size="10.8" text-anchor="middle" fill="#1c2733">CCI (cuantitativas)</text>
+<text x="590.5" y="246" font-size="10.8" text-anchor="middle" fill="#1c2733"></text>
+<text x="590.5" y="270" font-size="10.8" text-anchor="middle" fill="#5b3f8c" font-weight="600">error: subjetividad</text>
+<text x="590.5" y="294" font-size="10.8" text-anchor="middle" fill="#5b3f8c" font-weight="600">del evaluador</text>
+<line x1="400" y1="44" x2="590.5" y2="77" stroke="#5b3f8c" stroke-width="1.5" marker-end="url(#f17_m3)"/>
+<text x="89.5" y="336" font-size="10.5" text-anchor="middle" fill="#4a5a6a" font-weight="600">2 aplicaciones · 1 forma</text>
+<text x="256.5" y="336" font-size="10.5" text-anchor="middle" fill="#4a5a6a" font-weight="600">1 ó 2 aplicaciones · 2 formas</text>
+<text x="423.5" y="336" font-size="10.5" text-anchor="middle" fill="#4a5a6a" font-weight="600">1 aplicación · 1 forma</text>
+<text x="590.5" y="336" font-size="10.5" text-anchor="middle" fill="#4a5a6a" font-weight="600">1 aplicación · varios jueces</text>
+<text x="340" y="364" font-size="10.8" text-anchor="middle" fill="#4a5a6a">Formas paralelas con intervalo temporal → coeficiente de estabilidad y equivalencia</text>
+</svg><!--/F17-->
+<figcaption>Las cuatro familias de métodos y la fuente de error que controla cada una.</figcaption>
+</figure>
+
+<h3>Test-retest: estabilidad</h3>
+<p>Se aplica el <b>mismo</b> cuestionario dos veces a las <b>mismas</b> personas y se calcula la correlación entre ambas puntuaciones (<b>coeficiente de estabilidad</b>). Cuestión clave: el <b>intervalo</b>. Si es corto, se recuerdan las respuestas y la fiabilidad se <b>infla</b>; si es largo, la satisfacción ha podido cambiar de verdad y se <b>subestima</b>. Dos a cuatro semanas es lo habitual. Solo es apropiado para características estables.</p>
+
+<h3>Formas paralelas: equivalencia</h3>
+<p>Se aplican dos versiones equivalentes (mismo contenido, formato, medias y varianzas) y se correlacionan (<b>coeficiente de equivalencia</b>). Evita el recuerdo, pero construir dos versiones es costoso. Si entre ambas hay un intervalo temporal, se obtiene un coeficiente de <b>estabilidad y equivalencia</b>, el más exigente porque acumula ambas fuentes de error.</p>
+
+<h3>Dos mitades y la corrección de Spearman-Brown</h3>
+<p>Con una sola aplicación, se divide el test en dos mitades (habitualmente ítems <b>pares e impares</b>, mejor que primera y segunda mitad, afectada por la fatiga) y se correlacionan. Pero esa correlación es la fiabilidad de un test de <b>la mitad</b> de longitud, y más corto significa menos fiable. Hay que corregirla con la fórmula de <span class="term">Spearman-Brown</span>:</p>
+
+<div class="formula">\[ r_{xx'} = \frac{2\,r_{12}}{1 + r_{12}} \qquad\qquad \text{general, alargando } k \text{ veces: } R = \frac{k\,r}{1 + (k-1)\,r} \]</div>
+
+<div class="caja demo" data-titulo="De dónde sale la fórmula">
+<ol class="pasos">
+<li>Se suman \(k\) partes paralelas, cada una con varianza verdadera \(s_V^2\) y varianza de error \(s_E^2\).</li>
+<li>La parte verdadera es la misma en todas, así que la suma es \(kV\), y su varianza, \(k^2 s_V^2\).</li>
+<li>Los errores son independientes: sus varianzas simplemente se suman, \(k\,s_E^2\).</li>
+<li>Fiabilidad del total: \(R = \dfrac{k^2 s_V^2}{k^2 s_V^2 + k\,s_E^2} = \dfrac{k\,s_V^2}{k\,s_V^2 + s_E^2}\).</li>
+<li>Se divide numerador y denominador por \(s_X^2\), recordando que \(s_V^2/s_X^2 = r\) y \(s_E^2/s_X^2 = 1-r\): \(R = \dfrac{kr}{kr + 1 - r} = \dfrac{kr}{1 + (k-1)r}\).</li>
+</ol>
+<p>La señal crece con \(k^2\) y el ruido solo con \(k\): por eso alargar el test mejora la fiabilidad.</p>
+</div>
+
+<figure>
+<!--F16--><svg viewBox="0 0 680 360" width="680" xmlns="http://www.w3.org/2000/svg"><defs></defs><rect x="0" y="0" width="680" height="360" fill="#ffffff"/>
+<line x1="70" y1="300" x2="640" y2="300" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="70" y1="300" x2="70" y2="30" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="65" y1="300" x2="70" y2="300" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="304" font-size="11" text-anchor="end" fill="#4a5a6a">0,0</text>
+<line x1="65" y1="273" x2="70" y2="273" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="277" font-size="11" text-anchor="end" fill="#4a5a6a">0,1</text>
+<line x1="70" y1="273" x2="640" y2="273" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="246" x2="70" y2="246" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="250" font-size="11" text-anchor="end" fill="#4a5a6a">0,2</text>
+<line x1="70" y1="246" x2="640" y2="246" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="219" x2="70" y2="219" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="223" font-size="11" text-anchor="end" fill="#4a5a6a">0,3</text>
+<line x1="70" y1="219" x2="640" y2="219" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="192" x2="70" y2="192" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="196" font-size="11" text-anchor="end" fill="#4a5a6a">0,4</text>
+<line x1="70" y1="192" x2="640" y2="192" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="165" x2="70" y2="165" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="169" font-size="11" text-anchor="end" fill="#4a5a6a">0,5</text>
+<line x1="70" y1="165" x2="640" y2="165" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="138" x2="70" y2="138" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="142" font-size="11" text-anchor="end" fill="#4a5a6a">0,6</text>
+<line x1="70" y1="138" x2="640" y2="138" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="111" x2="70" y2="111" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="115" font-size="11" text-anchor="end" fill="#4a5a6a">0,7</text>
+<line x1="70" y1="111" x2="640" y2="111" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="84" x2="70" y2="84" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="88" font-size="11" text-anchor="end" fill="#4a5a6a">0,8</text>
+<line x1="70" y1="84" x2="640" y2="84" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="57" x2="70" y2="57" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="61" font-size="11" text-anchor="end" fill="#4a5a6a">0,9</text>
+<line x1="70" y1="57" x2="640" y2="57" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="30" x2="70" y2="30" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="34" font-size="11" text-anchor="end" fill="#4a5a6a">1,0</text>
+<line x1="70" y1="30" x2="640" y2="30" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="117.5" y1="300" x2="117.5" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="117.5" y="319" font-size="11" text-anchor="middle" fill="#4a5a6a">0,5</text>
+<line x1="165" y1="300" x2="165" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="165" y="319" font-size="11" text-anchor="middle" fill="#4a5a6a">1</text>
+<line x1="260" y1="300" x2="260" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="260" y="319" font-size="11" text-anchor="middle" fill="#4a5a6a">2</text>
+<line x1="355" y1="300" x2="355" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="355" y="319" font-size="11" text-anchor="middle" fill="#4a5a6a">3</text>
+<line x1="450" y1="300" x2="450" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="450" y="319" font-size="11" text-anchor="middle" fill="#4a5a6a">4</text>
+<line x1="545" y1="300" x2="545" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="545" y="319" font-size="11" text-anchor="middle" fill="#4a5a6a">5</text>
+<line x1="640" y1="300" x2="640" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="640" y="319" font-size="11" text-anchor="middle" fill="#4a5a6a">6</text>
+<line x1="70" y1="111" x2="640" y2="111" stroke="#b45309" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="535.5" y="106" font-size="10.5" text-anchor="end" fill="#b45309" font-weight="600">umbral orientativo 0,70</text>
+<line x1="165" y1="300" x2="165" y2="30" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="169" y="40" font-size="10.5" text-anchor="start" fill="#4a5a6a">test original (n = 1)</text>
+<path d="M93.8,273.9 L98.5,269.2 L103.2,264.8 L108,260.5 L112.8,256.3 L117.5,252.4 L122.2,248.5 L127,244.8 L131.8,241.2 L136.5,237.7 L141.2,234.3 L146,231.1 L150.8,227.9 L155.5,224.8 L160.2,221.9 L165,219 L169.8,216.2 L174.5,213.5 L179.2,210.9 L184,208.3 L188.8,205.8 L193.5,203.4 L198.2,201 L203,198.8 L207.8,196.5 L212.5,194.3 L217.3,192.2 L222,190.2 L226.8,188.2 L231.5,186.2 L236.2,184.3 L241,182.4 L245.8,180.6 L250.5,178.8 L255.2,177.1 L260,175.4 L264.8,173.7 L269.5,172.1 L274.2,170.5 L279,169 L283.8,167.5 L288.5,166 L293.2,164.5 L298,163.1 L302.8,161.7 L307.5,160.3 L312.2,159 L317,157.7 L321.8,156.4 L326.5,155.2 L331.2,153.9 L336,152.7 L340.8,151.5 L345.5,150.4 L350.2,149.2 L355,148.1 L359.8,147 L364.5,146 L369.2,144.9 L374,143.9 L378.8,142.8 L383.5,141.8 L388.2,140.9 L393,139.9 L397.8,138.9 L402.5,138 L407.2,137.1 L412,136.2 L416.8,135.3 L421.5,134.4 L426.2,133.6 L431,132.7 L435.8,131.9 L440.5,131.1 L445.2,130.3 L450,129.5 L454.8,128.7 L459.5,127.9 L464.3,127.2 L469,126.4 L473.8,125.7 L478.5,125 L483.3,124.3 L488,123.6 L492.8,122.9 L497.5,122.2 L502.2,121.5 L507,120.9 L511.8,120.2 L516.5,119.6 L521.2,118.9 L526,118.3 L530.8,117.7 L535.5,117.1 L540.2,116.5 L545,115.9 L549.8,115.3 L554.5,114.8 L559.2,114.2 L564,113.6 L568.8,113.1 L573.5,112.5 L578.2,112 L583,111.5 L587.8,110.9 L592.5,110.4 L597.3,109.9 L602,109.4 L606.8,108.9 L611.5,108.4 L616.2,107.9 L621,107.5 L625.8,107 L630.5,106.5 L635.2,106.1 L640,105.6" stroke="#5b3f8c" fill="none" stroke-width="2.2"/>
+<circle cx="165" cy="219" r="4.5" fill="#5b3f8c" stroke="#fff" stroke-width="1.2"/>
+<text x="636" y="131.6" font-size="12" text-anchor="end" fill="#5b3f8c" font-weight="700">r = 0,30</text>
+<path d="M93.8,246 L98.5,237.7 L103.2,230 L108,222.9 L112.8,216.2 L117.5,210 L122.2,204.2 L127,198.8 L131.8,193.6 L136.5,188.8 L141.2,184.3 L146,180 L150.8,175.9 L155.5,172.1 L160.2,168.5 L165,165 L169.8,161.7 L174.5,158.6 L179.2,155.6 L184,152.7 L188.8,150 L193.5,147.4 L198.2,144.9 L203,142.5 L207.8,140.2 L212.5,138 L217.3,135.9 L222,133.8 L226.8,131.9 L231.5,130 L236.2,128.2 L241,126.4 L245.8,124.7 L250.5,123.1 L255.2,121.5 L260,120 L264.8,118.5 L269.5,117.1 L274.2,115.7 L279,114.4 L283.8,113.1 L288.5,111.8 L293.2,110.6 L298,109.4 L302.8,108.3 L307.5,107.1 L312.2,106.1 L317,105 L321.8,104 L326.5,103 L331.2,102 L336,101.1 L340.8,100.1 L345.5,99.2 L350.2,98.4 L355,97.5 L359.8,96.7 L364.5,95.9 L369.2,95.1 L374,94.3 L378.8,93.5 L383.5,92.8 L388.2,92.1 L393,91.4 L397.8,90.7 L402.5,90 L407.2,89.3 L412,88.7 L416.8,88.1 L421.5,87.4 L426.2,86.8 L431,86.2 L435.8,85.7 L440.5,85.1 L445.2,84.5 L450,84 L454.8,83.5 L459.5,82.9 L464.3,82.4 L469,81.9 L473.8,81.4 L478.5,80.9 L483.3,80.5 L488,80 L492.8,79.5 L497.5,79.1 L502.2,78.6 L507,78.2 L511.8,77.8 L516.5,77.4 L521.2,77 L526,76.6 L530.8,76.2 L535.5,75.8 L540.2,75.4 L545,75 L549.8,74.6 L554.5,74.3 L559.2,73.9 L564,73.5 L568.8,73.2 L573.5,72.9 L578.2,72.5 L583,72.2 L587.8,71.9 L592.5,71.5 L597.3,71.2 L602,70.9 L606.8,70.6 L611.5,70.3 L616.2,70 L621,69.7 L625.8,69.4 L630.5,69.1 L635.2,68.8 L640,68.6" stroke="#0f766e" fill="none" stroke-width="2.2"/>
+<circle cx="165" cy="165" r="4.5" fill="#0f766e" stroke="#fff" stroke-width="1.2"/>
+<text x="636" y="84.6" font-size="12" text-anchor="end" fill="#0f766e" font-weight="700">r = 0,50</text>
+<path d="M93.8,200.5 L98.5,188.8 L103.2,178.6 L108,169.7 L112.8,161.7 L117.5,154.6 L122.2,148.2 L127,142.5 L131.8,137.3 L136.5,132.5 L141.2,128.2 L146,124.2 L150.8,120.5 L155.5,117.1 L160.2,113.9 L165,111 L169.8,108.3 L174.5,105.7 L179.2,103.3 L184,101.1 L188.8,98.9 L193.5,96.9 L198.2,95.1 L203,93.3 L207.8,91.6 L212.5,90 L217.3,88.5 L222,87 L226.8,85.7 L231.5,84.4 L236.2,83.1 L241,81.9 L245.8,80.8 L250.5,79.7 L255.2,78.6 L260,77.6 L264.8,76.7 L269.5,75.8 L274.2,74.9 L279,74 L283.8,73.2 L288.5,72.4 L293.2,71.6 L298,70.9 L302.8,70.2 L307.5,69.5 L312.2,68.8 L317,68.2 L321.8,67.6 L326.5,67 L331.2,66.4 L336,65.8 L340.8,65.3 L345.5,64.8 L350.2,64.2 L355,63.8 L359.8,63.3 L364.5,62.8 L369.2,62.3 L374,61.9 L378.8,61.5 L383.5,61 L388.2,60.6 L393,60.2 L397.8,59.8 L402.5,59.5 L407.2,59.1 L412,58.7 L416.8,58.4 L421.5,58 L426.2,57.7 L431,57.4 L435.8,57 L440.5,56.7 L445.2,56.4 L450,56.1 L454.8,55.8 L459.5,55.6 L464.3,55.3 L469,55 L473.8,54.7 L478.5,54.5 L483.3,54.2 L488,54 L492.8,53.7 L497.5,53.5 L502.2,53.2 L507,53 L511.8,52.8 L516.5,52.6 L521.2,52.3 L526,52.1 L530.8,51.9 L535.5,51.7 L540.2,51.5 L545,51.3 L549.8,51.1 L554.5,50.9 L559.2,50.7 L564,50.6 L568.8,50.4 L573.5,50.2 L578.2,50 L583,49.9 L587.8,49.7 L592.5,49.5 L597.3,49.4 L602,49.2 L606.8,49 L611.5,48.9 L616.2,48.7 L621,48.6 L625.8,48.4 L630.5,48.3 L635.2,48.1 L640,48" stroke="#1f3a5f" fill="none" stroke-width="2.2"/>
+<circle cx="165" cy="111" r="4.5" fill="#1f3a5f" stroke="#fff" stroke-width="1.2"/>
+<text x="636" y="64" font-size="12" text-anchor="end" fill="#1f3a5f" font-weight="700">r = 0,70</text>
+<circle cx="260" cy="77.6" r="4.5" fill="#b3261e" stroke="#fff" stroke-width="1.2"/>
+<text x="254" y="63.6" font-size="11" text-anchor="end" fill="#b3261e" font-weight="700">0,70 → 0,82</text>
+<circle cx="260" cy="120" r="4.5" fill="#b3261e" stroke="#fff" stroke-width="1.2"/>
+<text x="268" y="136" font-size="11" text-anchor="start" fill="#b3261e" font-weight="700">0,50 → 0,67</text>
+<circle cx="117.5" cy="154.6" r="4.5" fill="#b3261e" stroke="#fff" stroke-width="1.2"/>
+<text x="115.5" y="144.6" font-size="11" text-anchor="middle" fill="#b3261e" font-weight="700">0,54</text>
+<text x="355" y="342" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">n = número de veces que se alarga el test (n &lt; 1: se acorta)</text>
+<text x="22" y="165" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600" transform="rotate(-90 22 165)">Fiabilidad del test resultante R</text>
+<text x="355" y="18" font-size="12" text-anchor="middle" fill="#4a5a6a" font-weight="600">Profecía de Spearman-Brown:  R = n·r / [1 + (n − 1)·r]</text>
+</svg><!--/F16-->
+<figcaption>Efecto de la longitud: la mejora es cada vez menor (rendimientos decrecientes).</figcaption>
+</figure>
+
+<div class="caja ejemplo" data-titulo="Tres usos de la fórmula">
+<ul>
+<li><b>Corregir las dos mitades</b>: \(r_{12} = 0{,}60\): \(\frac{2\cdot0{,}60}{1{,}60} = 0{,}75\).</li>
+<li><b>Predecir</b>: una escala de 10 ítems con 0,70 pasa a 30 ítems (\(k = 3\)): \(\frac{3\cdot0{,}7}{1+2\cdot0{,}7} = \frac{2{,}1}{2{,}4} = 0{,}875\).</li>
+<li><b>Averiguar cuánto alargar</b>, despejando \(k = \dfrac{R(1-r)}{r(1-R)}\): para pasar de 0,60 a 0,80: \(\frac{0{,}8\cdot0{,}4}{0{,}6\cdot0{,}2} = 2{,}67\). Si tenía 12 ítems, necesita \(12\cdot2{,}67 = 32\).</li>
+</ul>
+</div>
+
+<p>Otras fórmulas para dos mitades, que no exigen varianzas iguales: <b>Rulon</b>, \(1 - \frac{s_d^2}{s_X^2}\), con \(s_d^2\) la varianza de la diferencia entre mitades, y <b>Guttman–Flanagan</b>, \(2\left(1 - \frac{s_1^2+s_2^2}{s_X^2}\right)\), que dan el mismo resultado.</p>
+
+<h3>El alfa de Cronbach: consistencia interna</h3>
+
+<p>Las dos mitades se pueden formar de muchas maneras, y cada una da un valor distinto. El <span class="term">alfa de Cronbach</span> (1951) lo resuelve: equivale a la <b>media de todas las posibles divisiones en dos mitades</b> (con la fórmula de Guttman). Es el coeficiente más utilizado. Mide la <span class="term">consistencia interna</span>: hasta qué punto los ítems varían conjuntamente.</p>
+
+<div class="formula">\[ \alpha = \frac{k}{k-1}\left(1 - \frac{\sum s_i^2}{s_T^2}\right) \]</div>
+<p>donde \(k\) es el número de ítems, \(\sum s_i^2\) la suma de las varianzas de los ítems y \(s_T^2\) la varianza de la puntuación total.</p>
+
+<p><b>Por qué funciona.</b> La varianza de una suma es la suma de las varianzas más todas las covarianzas: \(s_T^2 = \sum s_i^2 + \text{covarianzas}\). Si los ítems no tuvieran relación, las covarianzas serían 0, \(s_T^2 = \sum s_i^2\) y \(\alpha = 0\). Cuanto más varíen juntos, mayor es \(s_T^2\) respecto de \(\sum s_i^2\), y más se aproxima alfa a 1.</p>
+
+<div class="caja ejemplo" data-titulo="Alfa de una escala de 4 ítems contestada por 5 personas">
+<table class="num compacta">
+<thead><tr><th>Persona</th><th>Ítem 1</th><th>Ítem 2</th><th>Ítem 3</th><th>Ítem 4</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>5</td><td>5</td><td>4</td><td>4</td><td>18</td></tr>
+<tr><td>2</td><td>1</td><td>5</td><td>2</td><td>1</td><td>9</td></tr>
+<tr><td>3</td><td>3</td><td>4</td><td>3</td><td>2</td><td>12</td></tr>
+<tr><td>4</td><td>1</td><td>2</td><td>1</td><td>2</td><td>6</td></tr>
+<tr><td>5</td><td>2</td><td>3</td><td>1</td><td>4</td><td>10</td></tr>
+<tr><td><b>Varianza (n−1)</b></td><td>2,8</td><td>1,7</td><td>1,7</td><td>1,8</td><td><b>20</b></td></tr>
+</tbody>
+</table>
+<ol class="pasos">
+<li>Varianza del ítem 1: media 2,4; desviaciones 2,6; −1,4; 0,6; −1,4; −0,4; cuadrados que suman 11,2; entre 4, 2,8. Igual con los demás.</li>
+<li>Suma de varianzas: \(2{,}8+1{,}7+1{,}7+1{,}8 = 8\).</li>
+<li>Varianza del total: media 11; cuadrados \(49+4+1+25+1 = 80\); entre 4, 20.</li>
+<li>\(\alpha = \dfrac{4}{3}\left(1 - \dfrac{8}{20}\right) = 1{,}333\cdot0{,}6 = \) <span class="val">0,80</span>: buena consistencia interna.</li>
+</ol>
+<p>(Se obtiene lo mismo dividiendo todas las varianzas por n en vez de por n−1: el factor se cancela.)</p>
+</div>
+
+<p><b>Alfa estandarizada</b>, a partir de la correlación media entre ítems \(\bar{r}\): \(\alpha = \dfrac{k\,\bar{r}}{1+(k-1)\bar{r}}\). Es Spearman-Brown aplicado a ítems. Con 10 ítems y \(\bar{r} = 0{,}3\): \(\frac{3}{3{,}7} = 0{,}81\). Con 20 ítems y \(\bar{r} = 0{,}2\): 0,83.</p>
+
+<div class="caja error" data-titulo="Lo que alfa no demuestra">
+<ul>
+<li><b>Unidimensionalidad.</b> Con muchos ítems alfa puede ser alta aunque la escala mida varias dimensiones. Para comprobarlo hace falta un <b>análisis factorial</b>.</li>
+<li><b>Estabilidad temporal</b>: solo hay una aplicación.</li>
+<li><b>Validez</b>: los ítems pueden medir con gran consistencia algo distinto de lo que se pretende.</li>
+<li>Alfa <b>aumenta con el número de ítems</b>: 0,80 con 4 ítems no es comparable a 0,80 con 40.</li>
+<li>Puede ser <b>negativa</b>: señal casi segura de ítems invertidos sin recodificar.</li>
+</ul>
+<p>Si el cuestionario tiene varias dimensiones, se calcula un alfa <b>para cada una</b>, no uno global.</p>
+</div>
+
+<h3>KR-20 y omega</h3>
+<ul>
+<li><b>KR-20</b> (Kuder y Richardson, 1937): caso particular de alfa para ítems <b>dicotómicos</b> (0/1), en los que la varianza es \(p\,q\): \(KR_{20} = \frac{k}{k-1}\left(1 - \frac{\sum p_iq_i}{s_T^2}\right)\). Aquí las varianzas se calculan con divisor n. Ejemplo: 5 ítems con \(\sum pq = 1{,}0\) y \(s_T^2 = 2{,}5\): \(1{,}25\cdot0{,}6 = 0{,}75\).</li>
+<li><b>KR-21</b>: versión abreviada que supone todos los ítems de igual dificultad; nunca supera a KR-20.</li>
+<li><b>Omega de McDonald</b> (ω): se calcula a partir de las <b>cargas factoriales</b>: \(\omega = \frac{(\sum\lambda_i)^2}{(\sum\lambda_i)^2 + \sum(1-\lambda_i^2)}\). Es preferible a alfa cuando los ítems tienen cargas distintas, porque alfa supone que todos miden el constructo con la misma intensidad (<b>tau-equivalencia</b>); si no se cumple, alfa es un <b>límite inferior</b> de la fiabilidad. Cargas 0,8; 0,8; 0,7; 0,7: suma 3; \(\omega = 9/(9 + 1{,}74) = 0{,}84\).</li>
+</ul>
+
+<h3>Acuerdo entre jueces: kappa</h3>
+
+<p>Dos técnicas clasifican por separado 100 comentarios abiertos como «queja» o «no queja». Coinciden en 85. ¿Es mucho? No del todo: parte de las coincidencias se producirían <b>por puro azar</b>. La <span class="term">kappa de Cohen</span> (1960) las descuenta:</p>
+
+<div class="formula">\[ \kappa = \frac{P_o - P_e}{1 - P_e} \]</div>
+<p>\(P_o\) es la proporción de acuerdo observada y \(P_e\) la esperada por azar, calculada con los totales como en la ji cuadrado.</p>
+
+<figure>
+<!--F18--><svg viewBox="0 0 680 330" width="680" xmlns="http://www.w3.org/2000/svg"><defs></defs><rect x="0" y="0" width="680" height="330" fill="#ffffff"/>
+<text x="175" y="20" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="700">Acuerdo entre dos codificadoras (100 comentarios)</text>
+<text x="220" y="40" font-size="11.5" text-anchor="middle" fill="#1f3a5f" font-weight="700">Codificadora B</text>
+<text x="30" y="118" font-size="11.5" text-anchor="start" fill="#1f3a5f" font-weight="700">Codif. A</text>
+<text x="175" y="54" font-size="11" text-anchor="middle" fill="#4a5a6a" font-weight="600">Queja</text>
+<text x="265" y="54" font-size="11" text-anchor="middle" fill="#4a5a6a" font-weight="600">No queja</text>
+<text x="122" y="91" font-size="11" text-anchor="end" fill="#4a5a6a" font-weight="600">Queja</text>
+<text x="122" y="145" font-size="11" text-anchor="end" fill="#4a5a6a" font-weight="600">No queja</text>
+<rect x="130" y="60" width="90" height="54" rx="0" fill="#e7f4e8" stroke="#2e7d32" stroke-width="1.2" />
+<text x="175" y="94" font-size="20" text-anchor="middle" fill="#2e7d32" font-weight="700">40</text>
+<rect x="220" y="60" width="90" height="54" rx="0" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.2" />
+<text x="265" y="94" font-size="20" text-anchor="middle" fill="#b3261e" font-weight="700">10</text>
+<rect x="130" y="114" width="90" height="54" rx="0" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.2" />
+<text x="175" y="148" font-size="20" text-anchor="middle" fill="#b3261e" font-weight="700">5</text>
+<rect x="220" y="114" width="90" height="54" rx="0" fill="#e7f4e8" stroke="#2e7d32" stroke-width="1.2" />
+<text x="265" y="148" font-size="20" text-anchor="middle" fill="#2e7d32" font-weight="700">45</text>
+<text x="322" y="91" font-size="12" text-anchor="start" fill="#4a5a6a" font-weight="700">50</text>
+<text x="322" y="145" font-size="12" text-anchor="start" fill="#4a5a6a" font-weight="700">50</text>
+<text x="175" y="186" font-size="12" text-anchor="middle" fill="#4a5a6a" font-weight="700">45</text>
+<text x="265" y="186" font-size="12" text-anchor="middle" fill="#4a5a6a" font-weight="700">55</text>
+<text x="322" y="186" font-size="12" text-anchor="start" fill="#1c2733" font-weight="700">100</text>
+<rect x="400" y="34" width="262" height="150" rx="6" fill="#f4f6f8" stroke="#4a5a6a" stroke-width="1.2" />
+<text x="531" y="58.1" font-size="11.3" text-anchor="middle" fill="#1c2733">Acuerdo observado</text>
+<text x="531" y="80.1" font-size="11.3" text-anchor="middle" fill="#1c2733">P₀ = (40 + 45) / 100 = 0,85</text>
+<text x="531" y="102.1" font-size="11.3" text-anchor="middle" fill="#1c2733">Acuerdo esperado por azar</text>
+<text x="531" y="124.1" font-size="11.3" text-anchor="middle" fill="#1c2733">Pₑ = 0,50·0,45 + 0,50·0,55 = 0,50</text>
+<text x="531" y="146.1" font-size="11.3" text-anchor="middle" fill="#1c2733">Kappa</text>
+<text x="531" y="168.1" font-size="11.3" text-anchor="middle" fill="#1c2733">κ = (0,85 − 0,50) / (1 − 0,50) = 0,70</text>
+<text x="340" y="222" font-size="12" text-anchor="middle" fill="#1c2733" font-weight="700">Escala de Landis y Koch (1977) para interpretar κ</text>
+<rect x="20" y="240" width="56" height="34" rx="0" fill="#e9b3ae" stroke="#4a5a6a" stroke-width="0.8" />
+<text x="48" y="255" font-size="10.5" text-anchor="middle" fill="#1c2733" font-weight="600">&lt; 0</text>
+<text x="48" y="268" font-size="10" text-anchor="middle" fill="#1c2733">Pobre</text>
+<rect x="80" y="240" width="112" height="34" rx="0" fill="#f3c9c5" stroke="#4a5a6a" stroke-width="0.8" />
+<text x="136" y="261" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">Leve</text>
+<rect x="192" y="240" width="112" height="34" rx="0" fill="#f8dcc0" stroke="#4a5a6a" stroke-width="0.8" />
+<text x="248" y="261" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">Aceptable</text>
+<rect x="304" y="240" width="112" height="34" rx="0" fill="#fdf1dc" stroke="#4a5a6a" stroke-width="0.8" />
+<text x="360" y="261" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">Moderado</text>
+<rect x="416" y="240" width="112" height="34" rx="0" fill="#cfe8cf" stroke="#4a5a6a" stroke-width="0.8" />
+<text x="472" y="261" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">Considerable</text>
+<rect x="528" y="240" width="112" height="34" rx="0" fill="#a9d6ab" stroke="#4a5a6a" stroke-width="0.8" />
+<text x="584" y="261" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">Casi perfecto</text>
+<text x="80" y="290" font-size="11" text-anchor="middle" fill="#4a5a6a">0</text>
+<text x="192" y="290" font-size="11" text-anchor="middle" fill="#4a5a6a">0,20</text>
+<text x="304" y="290" font-size="11" text-anchor="middle" fill="#4a5a6a">0,40</text>
+<text x="416" y="290" font-size="11" text-anchor="middle" fill="#4a5a6a">0,60</text>
+<text x="528" y="290" font-size="11" text-anchor="middle" fill="#4a5a6a">0,80</text>
+<text x="640" y="290" font-size="11" text-anchor="middle" fill="#4a5a6a">1</text>
+<path d="M472,238 L466,227 L478,227 Z" stroke="#b3261e" fill="#b3261e" stroke-width="1"/>
+<text x="484" y="235" font-size="11" text-anchor="start" fill="#b3261e" font-weight="700">κ = 0,70</text>
+<text x="340" y="318" font-size="10.2" text-anchor="middle" fill="#4a5a6a">(0,00–0,20 leve · 0,21–0,40 aceptable · 0,41–0,60 moderado · 0,61–0,80 considerable · 0,81–1,00 casi perfecto)</text>
+</svg><!--/F18-->
+<figcaption>Cálculo de kappa y escala de interpretación de Landis y Koch.</figcaption>
+</figure>
+
+<p>En el ejemplo: \(P_o = (40+45)/100 = 0{,}85\); \(P_e = 0{,}50\cdot0{,}45 + 0{,}50\cdot0{,}55 = 0{,}50\); \(\kappa = 0{,}35/0{,}50 = 0{,}70\), acuerdo «considerable». Se alcanza el 70 % del acuerdo máximo posible <b>más allá del azar</b>. Kappa vale 1 con acuerdo perfecto, 0 si el acuerdo es el esperable por azar, y negativa si es peor.</p>
+
+<table class="compacta">
+<thead><tr><th>Situación</th><th>Coeficiente</th></tr></thead>
+<tbody>
+<tr><td>2 jueces, categorías nominales</td><td>Kappa de Cohen</td></tr>
+<tr><td>2 jueces, categorías <b>ordinales</b></td><td>Kappa <b>ponderada</b> (los desacuerdos lejanos pesan más)</td></tr>
+<tr><td>3 o más jueces, nominales</td><td>Kappa de <b>Fleiss</b></td></tr>
+<tr><td>Puntuaciones cuantitativas</td><td><b>Coeficiente de correlación intraclase</b> (CCI)</td></tr>
+<tr><td>Varios jueces que ordenan</td><td>W de Kendall</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Métodos de fiabilidad">
+<ul>
+<li>Test-retest = estabilidad; formas paralelas = equivalencia; mitades, alfa, KR-20, omega = consistencia interna; kappa, CCI = acuerdo entre jueces.</li>
+<li>Spearman-Brown: \(2r/(1+r)\); general \(kr/(1+(k-1)r)\).</li>
+<li>\(\alpha = \frac{k}{k-1}(1-\sum s_i^2/s_T^2)\). KR-20: ítems 0/1. Omega: cargas factoriales.</li>
+<li>\(\kappa = (P_o-P_e)/(1-P_e)\).</li>
+</ul>
+</div>
+
+<h2>Análisis de ítems</h2>
+
+<p>Antes de dar por buena una escala se examina cada ítem: cuál conviene conservar, revisar o eliminar.</p>
+
+<h3>Índices</h3>
+<table class="compacta">
+<thead><tr><th>Índice</th><th>Qué indica</th><th>Valores deseables</th></tr></thead>
+<tbody>
+<tr><td><b>Media</b> y distribución</td><td>Posición. Valores extremos delatan <b>efecto techo</b> (casi todos responden el máximo) o <b>suelo</b></td><td>Media cercana al centro y respuestas repartidas</td></tr>
+<tr><td><b>Desviación típica</b></td><td>Si el ítem diferencia a unas personas de otras</td><td>No próxima a 0</td></tr>
+<tr><td><b>Dificultad</b> (tests de aciertos)</td><td>Proporción de aciertos, \(p\)</td><td>0,3 a 0,8; la varianza \(pq\) es máxima en 0,5</td></tr>
+<tr><td><b>Discriminación</b>: correlación elemento-total corregida</td><td>Relación del ítem con la suma <b>de los demás</b></td><td>≥ 0,30; revisar entre 0,20 y 0,30; eliminar si es menor</td></tr>
+<tr><td><b>Alfa si se elimina el elemento</b></td><td>Qué fiabilidad quedaría sin él</td><td>Si es <b>mayor</b> que la global, el ítem perjudica</td></tr>
+<tr><td>Porcentaje de no respuesta</td><td>Ítem confuso, delicado o no aplicable</td><td>Bajo</td></tr>
+</tbody>
+</table>
+<p>La correlación es <b>corregida</b> porque se excluye el propio ítem del total. Si no, se correlacionaría en parte consigo mismo y saldría inflada.</p>
+
+<h3>Lectura de la tabla de SPSS</h3>
+<p>Con la escala de 4 ítems del ejemplo (Analizar → Escala → Análisis de fiabilidad; en sintaxis, <code>RELIABILITY /SUMMARY=TOTAL</code>):</p>
+<pre class="salida">Alfa de Cronbach ,800     N de elementos 4
+
+Estadísticas de total de elemento
+        Media de escala   Varianza de escala   Correlación total    Alfa de Cronbach
+        si el elemento    si el elemento       de elementos         si el elemento
+        se ha suprimido   se ha suprimido      corregida            se ha suprimido
+Ítem 1       8,60              8,300                ,923                 ,560
+Ítem 2       7,20             13,700                ,477                 ,810
+Ítem 3       8,80             11,200                ,814                 ,656
+Ítem 4       8,40             14,800                ,329                 ,872</pre>
+<ul>
+<li><b>Ítem 1</b>: el mejor. Correlación 0,923, y sin él alfa se desploma a 0,560.</li>
+<li><b>Ítem 4</b>: el más débil. Correlación 0,329 y, sin él, alfa <b>subiría</b> de 0,80 a 0,872. Es el candidato a revisión.</li>
+<li><b>Ítem 2</b>: correlación aceptable; al eliminarlo alfa apenas cambia (0,810).</li>
+</ul>
+<p>Eliminar no es automático. Se pregunta primero <b>por qué</b> falla (¿invertido sin recodificar?, ¿mal redactado?, ¿mide otra dimensión?), y se valora si su contenido es imprescindible: quitar ítems para subir alfa puede <b>estrechar el contenido</b> y dañar la validez. En R, <code>psych::alpha(datos)</code> y <code>psych::omega()</code>.</p>
+
+<h3>Qué hacer si la fiabilidad es baja</h3>
+<ol class="pasos">
+<li>Comprobar errores de grabación, códigos de valores perdidos y <b>recodificación de ítems invertidos</b>.</li>
+<li>Ver con un análisis factorial si hay <b>varias dimensiones</b> mezcladas.</li>
+<li>Revisar o suprimir ítems con correlación corregida baja.</li>
+<li>Añadir ítems buenos del mismo contenido (Spearman-Brown orienta sobre cuántos).</li>
+<li>Comprobar si el grupo es demasiado homogéneo.</li>
+</ol>
+
+<div class="caja resumen" data-titulo="Análisis de ítems">
+<ul>
+<li>Correlación elemento-total corregida ≥ 0,30. Negativa → ¿invertido?</li>
+<li>«Alfa si se elimina» mayor que el alfa global → ítem problemático.</li>
+<li>Efecto techo: casi todos en el máximo; el ítem no discrimina.</li>
+</ul>
+</div>

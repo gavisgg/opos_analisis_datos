@@ -1,0 +1,543 @@
+<h2>Análisis de componentes principales (ACP)</h2>
+
+<h3>La idea</h3>
+
+<p>Una encuesta con 20 ítems correlacionados entre sí contiene información <b>repetida</b>. El <span class="term">análisis de componentes principales</span> (Pearson, 1901; Hotelling, 1933) sustituye las \(p\) variables originales por otras nuevas, las <b>componentes</b>, que cumplen tres condiciones:</p>
+<ul>
+<li>Son <b>combinaciones lineales</b> de las originales: \(Z_1 = a_{11}X_1 + a_{12}X_2 + \dots + a_{1p}X_p\).</li>
+<li><b>No están correlacionadas</b> entre sí: cada una aporta información nueva.</li>
+<li>Están <b>ordenadas por varianza</b>: la primera recoge la máxima posible, la segunda la máxima de lo que queda, etc.</li>
+</ul>
+<p>Se obtienen tantas componentes como variables, pero si las originales están muy correlacionadas bastan las dos o tres primeras para conservar casi toda la información. «Información» significa aquí <b>varianza</b>: una variable en la que todos responden lo mismo no distingue a nadie. No hay variable dependiente ni hace falta suponer normalidad: es una técnica descriptiva de <b>reducción de la dimensión</b>.</p>
+
+<figure>
+<!--FIG:acp2-->
+<svg viewBox="0 0 680 345" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="345" fill="#ffffff"/>
+<line x1="60" y1="20" x2="60" y2="305" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="305" x2="60" y2="309" stroke="#4a5a6a" stroke-width="1"/><text x="60" y="321" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text><line x1="123.3" y1="20" x2="123.3" y2="305" stroke="#e3e8ee" stroke-width="0.8"/><line x1="123.3" y1="305" x2="123.3" y2="309" stroke="#4a5a6a" stroke-width="1"/><text x="123.3" y="321" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text><line x1="186.7" y1="20" x2="186.7" y2="305" stroke="#e3e8ee" stroke-width="0.8"/><line x1="186.7" y1="305" x2="186.7" y2="309" stroke="#4a5a6a" stroke-width="1"/><text x="186.7" y="321" font-size="11" fill="#4a5a6a" text-anchor="middle">4</text><line x1="250" y1="20" x2="250" y2="305" stroke="#e3e8ee" stroke-width="0.8"/><line x1="250" y1="305" x2="250" y2="309" stroke="#4a5a6a" stroke-width="1"/><text x="250" y="321" font-size="11" fill="#4a5a6a" text-anchor="middle">6</text><line x1="313.3" y1="20" x2="313.3" y2="305" stroke="#e3e8ee" stroke-width="0.8"/><line x1="313.3" y1="305" x2="313.3" y2="309" stroke="#4a5a6a" stroke-width="1"/><text x="313.3" y="321" font-size="11" fill="#4a5a6a" text-anchor="middle">8</text><line x1="376.7" y1="20" x2="376.7" y2="305" stroke="#e3e8ee" stroke-width="0.8"/><line x1="376.7" y1="305" x2="376.7" y2="309" stroke="#4a5a6a" stroke-width="1"/><text x="376.7" y="321" font-size="11" fill="#4a5a6a" text-anchor="middle">10</text><line x1="440" y1="20" x2="440" y2="305" stroke="#e3e8ee" stroke-width="0.8"/><line x1="440" y1="305" x2="440" y2="309" stroke="#4a5a6a" stroke-width="1"/><text x="440" y="321" font-size="11" fill="#4a5a6a" text-anchor="middle">12</text><line x1="60" y1="305" x2="440" y2="305" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="305" x2="60" y2="305" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="309" font-size="11" fill="#4a5a6a" text-anchor="end">0</text><line x1="60" y1="273.3" x2="440" y2="273.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="273.3" x2="60" y2="273.3" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="277.3" font-size="11" fill="#4a5a6a" text-anchor="end">1</text><line x1="60" y1="241.7" x2="440" y2="241.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="241.7" x2="60" y2="241.7" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="245.7" font-size="11" fill="#4a5a6a" text-anchor="end">2</text><line x1="60" y1="210" x2="440" y2="210" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="210" x2="60" y2="210" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="214" font-size="11" fill="#4a5a6a" text-anchor="end">3</text><line x1="60" y1="178.3" x2="440" y2="178.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="178.3" x2="60" y2="178.3" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="182.3" font-size="11" fill="#4a5a6a" text-anchor="end">4</text><line x1="60" y1="146.7" x2="440" y2="146.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="146.7" x2="60" y2="146.7" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="150.7" font-size="11" fill="#4a5a6a" text-anchor="end">5</text><line x1="60" y1="115" x2="440" y2="115" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="115" x2="60" y2="115" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="119" font-size="11" fill="#4a5a6a" text-anchor="end">6</text><line x1="60" y1="83.3" x2="440" y2="83.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="83.3" x2="60" y2="83.3" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="87.3" font-size="11" fill="#4a5a6a" text-anchor="end">7</text><line x1="60" y1="51.7" x2="440" y2="51.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="51.7" x2="60" y2="51.7" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="55.7" font-size="11" fill="#4a5a6a" text-anchor="end">8</text><line x1="60" y1="20" x2="440" y2="20" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="20" x2="60" y2="20" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="24" font-size="11" fill="#4a5a6a" text-anchor="end">9</text><line x1="60" y1="305" x2="440" y2="305" stroke="#4a5a6a" stroke-width="1.4"/><line x1="60" y1="20" x2="60" y2="305" stroke="#4a5a6a" stroke-width="1.4"/><text x="250" y="339" font-size="12" fill="#1c2733" text-anchor="middle">X₁ = satisfacción con la docencia</text><text x="22" y="162.5" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 22 162.5)">X₂ = satisfacción con los recursos</text>
+<line x1="91.4" y1="226" x2="408.6" y2="67.4" stroke="#0f766e" stroke-width="2" marker-end="url(#fl-teal)"/>
+<text x="414.6" y="61.4" font-size="13" fill="#0f766e" font-weight="700">CP1</text>
+<line x1="203.3" y1="53.2" x2="296.7" y2="240.1" stroke="#b45309" stroke-width="2" marker-end="url(#fl-ambar)"/>
+<text x="304.7" y="252.1" font-size="13" fill="#b45309" font-weight="700">CP2</text>
+<line x1="123.3" y1="178.3" x2="136" y2="203.7" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="136" cy="203.7" r="3" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<line x1="250" y1="146.7" x2="250" y2="146.7" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="250" cy="146.7" r="3" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<line x1="250" y1="178.3" x2="237.3" y2="153" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="237.3" cy="153" r="3" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<line x1="313.3" y1="178.3" x2="288" y2="127.7" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="288" cy="127.7" r="3" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<line x1="313.3" y1="51.7" x2="338.7" y2="102.3" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="338.7" cy="102.3" r="3" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<circle cx="123.3" cy="178.3" r="5.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="131.3" y="170.3" font-size="12" fill="#1f3a5f" font-weight="700">1</text>
+<circle cx="250" cy="146.7" r="5.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="258" y="138.7" font-size="12" fill="#1f3a5f" font-weight="700">2</text>
+<circle cx="250" cy="178.3" r="5.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="258" y="194.3" font-size="12" fill="#1f3a5f" font-weight="700">3</text>
+<circle cx="313.3" cy="178.3" r="5.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="321.3" y="170.3" font-size="12" fill="#1f3a5f" font-weight="700">4</text>
+<circle cx="313.3" cy="51.7" r="5.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="321.3" y="43.7" font-size="12" fill="#1f3a5f" font-weight="700">5</text>
+<circle cx="250" cy="146.7" r="4" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<text x="242" y="137.7" font-size="11.5" fill="#b3261e" text-anchor="end" font-weight="700">x̄ = (6, 5)</text>
+<rect x="458" y="24" width="212" height="262" rx="6" fill="#f4f6f8" stroke="#d5dce4" stroke-width="1"/>
+<text x="468" y="46" font-size="11.3" fill="#0f766e" font-weight="700">CP1 = dirección de máxima varianza</text>
+<text x="468" y="64" font-size="11.3" fill="#1c2733">v₁ = (0,894; 0,447)</text>
+<text x="468" y="82" font-size="11.3" fill="#1c2733">λ₁ = 7  →  77,8 % de la varianza</text>
+<text x="468" y="100" font-size="11.3" fill="#1c2733"></text>
+<text x="468" y="118" font-size="11.3" fill="#b45309" font-weight="700">CP2 = perpendicular a CP1</text>
+<text x="468" y="136" font-size="11.3" fill="#1c2733">v₂ = (0,447; −0,894)</text>
+<text x="468" y="154" font-size="11.3" fill="#1c2733">λ₂ = 2  →  22,2 %</text>
+<text x="468" y="172" font-size="11.3" fill="#1c2733"></text>
+<text x="468" y="190" font-size="11.3" fill="#0f766e">Puntos pequeños: proyección de</text>
+<text x="468" y="208" font-size="11.3" fill="#0f766e">cada caso sobre CP1 (su</text>
+<text x="468" y="226" font-size="11.3" fill="#0f766e">puntuación en la componente).</text>
+<text x="468" y="244" font-size="11.3" fill="#1c2733"></text>
+<text x="468" y="262" font-size="11.3" fill="#1f3a5f" font-weight="700">λ₁ + λ₂ = 9 = 6 + 3 = traza(S)</text>
+</svg>
+<!--/FIG-->
+<figcaption>Geometría del ACP con dos variables: se giran los ejes hasta que el primero sigue la dirección en que la nube está más dispersa. El segundo es perpendicular.</figcaption>
+</figure>
+
+<h3>Por qué la solución son los autovectores</h3>
+
+<div class="caja demo" data-titulo="De «máxima varianza» a «autovalor»">
+<ol class="pasos">
+<li>La varianza de una combinación \(Z = a'X\) es \(\text{Var}(Z) = a'Sa\). Con dos variables: \(a_1^2 s_1^2 + a_2^2 s_2^2 + 2a_1a_2s_{12}\).</li>
+<li>Si no se limita \(a\), la varianza se puede hacer tan grande como se quiera multiplicando por 1.000. Se impone <b>longitud uno</b>: \(a_1^2 + a_2^2 + \dots = 1\), es decir, \(a'a = 1\).</li>
+<li>Todo vector de longitud uno se puede expresar en los ejes de los autovectores \(v_1, v_2, \dots\) de S: \(a = c_1v_1 + c_2v_2 + \dots\), con \(c_1^2 + c_2^2 + \dots = 1\). Como \(Sv_j = \lambda_jv_j\) y los autovectores son perpendiculares:
+\[ a'Sa = c_1^2\lambda_1 + c_2^2\lambda_2 + \dots \]</li>
+<li>Es una <b>media ponderada de los autovalores</b> (los pesos \(c_j^2\) suman 1). El máximo se alcanza dando todo el peso al mayor: \(c_1 = 1\), es decir, \(a = v_1\), y la varianza vale \(\lambda_1\).</li>
+<li>La segunda componente, perpendicular a la primera (\(c_1 = 0\)), alcanza su máximo en \(v_2\), con varianza \(\lambda_2\). Y así sucesivamente.</li>
+</ol>
+</div>
+
+<div class="caja clave" data-titulo="Resultado central">
+<p>Los coeficientes de la componente \(j\) son el <b>autovector</b> \(j\) de la matriz S (o R), y su varianza es el <b>autovalor</b> \(\lambda_j\). Proporción de varianza explicada:</p>
+<p>\[ \frac{\lambda_j}{\sum \lambda_i} \qquad \text{Si se usa la matriz de correlaciones, } \sum\lambda_i = p \;\Rightarrow\; \frac{\lambda_j}{p} \]</p>
+</div>
+
+<h3>Ejemplo completo a mano con dos variables</h3>
+
+<p>Cinco titulaciones, con satisfacción con la docencia (\(X_1\)) y con los recursos (\(X_2\)): (2, 4), (6, 5), (6, 4), (8, 4), (8, 8). Medias (6, 5) y matriz de covarianzas \(S = \begin{pmatrix}6&2\\2&3\end{pmatrix}\).</p>
+
+<ol class="pasos">
+<li><b>Ecuación característica</b>: \((6-\lambda)(3-\lambda) - 4 = \lambda^2 - 9\lambda + 14 = 0\), de donde \(\lambda = \frac{9\pm\sqrt{81-56}}{2} = \frac{9\pm5}{2}\): \(\lambda_1 = 7\), \(\lambda_2 = 2\). Comprobación: suman 9, la traza.</li>
+<li><b>Autovector de 7</b>: \((6-7)a_1 + 2a_2 = 0 \Rightarrow a_1 = 2a_2\): dirección (2, 1). Dividido por \(\sqrt{5}\): \((0{,}894;\ 0{,}447)\). El de 2, perpendicular: \((0{,}447;\ -0{,}894)\).</li>
+<li><b>Componentes</b>: \(Z_1 = 0{,}894(X_1-6) + 0{,}447(X_2-5)\); \(Z_2 = 0{,}447(X_1-6) - 0{,}894(X_2-5)\).</li>
+<li><b>Varianza explicada</b>: \(7/9 = 77{,}8\,\%\) y \(2/9 = 22{,}2\,\%\).</li>
+<li><b>Puntuaciones</b>. Primera titulación: \(Z_1 = 0{,}894(-4) + 0{,}447(-1) = -4{,}02\). Quinta: \(0{,}894\cdot2 + 0{,}447\cdot3 = 3{,}13\). La primera componente ordena las titulaciones por satisfacción general.</li>
+</ol>
+
+<h3>¿Matriz de covarianzas o de correlaciones?</h3>
+
+<p>El ACP <b>no es invariante ante cambios de escala</b>. Si una variable se mide en euros y otra en puntos de 1 a 5, la primera tendrá una varianza miles de veces mayor y acaparará la primera componente por un mero efecto de las unidades. Solución: <b>tipificar</b>, es decir, partir de la <b>matriz de correlaciones</b> (ACP normado).</p>
+<ul>
+<li><b>R</b>: variables con unidades o dispersiones distintas. Es la opción por defecto de SPSS.</li>
+<li><b>S</b>: todas las variables en la misma escala y cuando sus diferencias de varianza son informativas.</li>
+</ul>
+<p>Los resultados <b>no coinciden</b>: en el ejemplo, \(r = 2/\sqrt{18} = 0{,}471\) y los autovalores de R son \(1 + r = 1{,}471\) y \(1 - r = 0{,}529\), de modo que la primera componente explica el 73,6 %, no el 77,8 %.</p>
+
+<h3>Un cuestionario real: seis ítems, 300 encuestas</h3>
+
+<p>Ítems P1 claridad de las explicaciones, P2 organización de la asignatura, P3 atención en tutorías, P4 estado de las aulas, P5 recursos de biblioteca, P6 aula virtual. Matriz de correlaciones:</p>
+
+<table class="num compacta">
+<thead><tr><th></th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th>P6</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td>1</td><td><b>0,71</b></td><td><b>0,63</b></td><td>0,29</td><td>0,24</td><td>0,31</td></tr>
+<tr><td>P2</td><td><b>0,71</b></td><td>1</td><td><b>0,61</b></td><td>0,32</td><td>0,27</td><td>0,33</td></tr>
+<tr><td>P3</td><td><b>0,63</b></td><td><b>0,61</b></td><td>1</td><td>0,34</td><td>0,29</td><td>0,34</td></tr>
+<tr><td>P4</td><td>0,29</td><td>0,32</td><td>0,34</td><td>1</td><td><b>0,63</b></td><td><b>0,57</b></td></tr>
+<tr><td>P5</td><td>0,24</td><td>0,27</td><td>0,29</td><td><b>0,63</b></td><td>1</td><td><b>0,52</b></td></tr>
+<tr><td>P6</td><td>0,31</td><td>0,33</td><td>0,34</td><td><b>0,57</b></td><td><b>0,52</b></td><td>1</td></tr>
+</tbody>
+</table>
+<p>A simple vista se distinguen dos bloques: P1–P3 (docencia) y P4–P6 (recursos). Los autovalores lo confirman:</p>
+
+<table class="num compacta">
+<thead><tr><th>Componente</th><th>Autovalor</th><th>% de varianza</th><th>% acumulado</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>3,138</td><td>52,30</td><td>52,30</td></tr>
+<tr><td>2</td><td>1,321</td><td>22,01</td><td><b>74,31</b></td></tr>
+<tr><td>3</td><td>0,485</td><td>8,08</td><td>82,39</td></tr>
+<tr><td>4</td><td>0,407</td><td>6,79</td><td>89,18</td></tr>
+<tr><td>5</td><td>0,362</td><td>6,03</td><td>95,21</td></tr>
+<tr><td>6</td><td>0,287</td><td>4,79</td><td>100,00</td></tr>
+</tbody>
+</table>
+<p>Cada porcentaje es el autovalor dividido por 6 (número de variables): \(3{,}138/6 = 52{,}3\,\%\).</p>
+
+<h3>Cuántas componentes retener</h3>
+
+<table class="compacta">
+<thead><tr><th>Criterio</th><th>Regla</th><th>En el ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>Kaiser</b> (Kaiser–Guttman)</td><td>Autovalores <b>mayores que 1</b>, con la matriz de correlaciones. Razón: una componente debe explicar más que una variable original, cuya varianza tipificada es 1</td><td>2</td></tr>
+<tr><td><b>Gráfico de sedimentación</b> (<i>scree plot</i>, Cattell)</td><td>Se conservan las anteriores al «codo» en el que la curva se aplana</td><td>2</td></tr>
+<tr><td><b>Porcentaje de varianza</b></td><td>Las necesarias para llegar a un mínimo prefijado (60–80 %)</td><td>2 (74,3 %)</td></tr>
+<tr><td><b>Análisis paralelo</b> (Horn)</td><td>Las que superan a los autovalores de datos aleatorios del mismo tamaño. Es el más recomendado hoy</td><td>2 (1,321 &gt; 1,15; 0,485 &lt; 1,07)</td></tr>
+</tbody>
+</table>
+
+<figure>
+<!--FIG:sediment-->
+<svg viewBox="0 0 680 304" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="304" fill="#ffffff"/>
+<line x1="99" y1="24" x2="99" y2="264" stroke="#e3e8ee" stroke-width="0.8"/><line x1="99" y1="264" x2="99" y2="268" stroke="#4a5a6a" stroke-width="1"/><text x="99" y="280" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text><line x1="169" y1="24" x2="169" y2="264" stroke="#e3e8ee" stroke-width="0.8"/><line x1="169" y1="264" x2="169" y2="268" stroke="#4a5a6a" stroke-width="1"/><text x="169" y="280" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text><line x1="239" y1="24" x2="239" y2="264" stroke="#e3e8ee" stroke-width="0.8"/><line x1="239" y1="264" x2="239" y2="268" stroke="#4a5a6a" stroke-width="1"/><text x="239" y="280" font-size="11" fill="#4a5a6a" text-anchor="middle">3</text><line x1="309" y1="24" x2="309" y2="264" stroke="#e3e8ee" stroke-width="0.8"/><line x1="309" y1="264" x2="309" y2="268" stroke="#4a5a6a" stroke-width="1"/><text x="309" y="280" font-size="11" fill="#4a5a6a" text-anchor="middle">4</text><line x1="379" y1="24" x2="379" y2="264" stroke="#e3e8ee" stroke-width="0.8"/><line x1="379" y1="264" x2="379" y2="268" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="280" font-size="11" fill="#4a5a6a" text-anchor="middle">5</text><line x1="449" y1="24" x2="449" y2="264" stroke="#e3e8ee" stroke-width="0.8"/><line x1="449" y1="264" x2="449" y2="268" stroke="#4a5a6a" stroke-width="1"/><text x="449" y="280" font-size="11" fill="#4a5a6a" text-anchor="middle">6</text><line x1="64" y1="264" x2="484" y2="264" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="264" x2="64" y2="264" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="268" font-size="11" fill="#4a5a6a" text-anchor="end">0</text><line x1="64" y1="229.7" x2="484" y2="229.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="229.7" x2="64" y2="229.7" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="233.7" font-size="11" fill="#4a5a6a" text-anchor="end">0,5</text><line x1="64" y1="195.4" x2="484" y2="195.4" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="195.4" x2="64" y2="195.4" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="199.4" font-size="11" fill="#4a5a6a" text-anchor="end">1</text><line x1="64" y1="161.1" x2="484" y2="161.1" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="161.1" x2="64" y2="161.1" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="165.1" font-size="11" fill="#4a5a6a" text-anchor="end">1,5</text><line x1="64" y1="126.9" x2="484" y2="126.9" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="126.9" x2="64" y2="126.9" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="130.9" font-size="11" fill="#4a5a6a" text-anchor="end">2</text><line x1="64" y1="92.6" x2="484" y2="92.6" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="92.6" x2="64" y2="92.6" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="96.6" font-size="11" fill="#4a5a6a" text-anchor="end">2,5</text><line x1="64" y1="58.3" x2="484" y2="58.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="58.3" x2="64" y2="58.3" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="62.3" font-size="11" fill="#4a5a6a" text-anchor="end">3</text><line x1="64" y1="24" x2="484" y2="24" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="24" x2="64" y2="24" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="28" font-size="11" fill="#4a5a6a" text-anchor="end">3,5</text><line x1="64" y1="264" x2="484" y2="264" stroke="#4a5a6a" stroke-width="1.4"/><line x1="64" y1="24" x2="64" y2="264" stroke="#4a5a6a" stroke-width="1.4"/><text x="274" y="298" font-size="12" fill="#1c2733" text-anchor="middle">Número de componente</text><text x="26" y="144" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 26 144)">Autovalor (λ)</text>
+<line x1="64" y1="195.4" x2="484" y2="195.4" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="480" y="189.4" font-size="11.5" fill="#b3261e" text-anchor="end" font-weight="700">Kaiser: λ = 1</text>
+<path d="M99 182.3 L169 188.6 L239 193.3 L309 197.8 L379 202.5 L449 208" fill="none" stroke="#4a5a6a" stroke-width="1.5" stroke-dasharray="3 3" stroke-linejoin="round"/>
+<rect x="96" y="179.3" width="6" height="6" rx="0" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<rect x="166" y="185.6" width="6" height="6" rx="0" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<rect x="236" y="190.3" width="6" height="6" rx="0" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<rect x="306" y="194.8" width="6" height="6" rx="0" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<rect x="376" y="199.5" width="6" height="6" rx="0" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<rect x="446" y="205" width="6" height="6" rx="0" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<path d="M99 48.8 L169 173.4 L239 230.7 L309 236.1 L379 239.2 L449 244.3" fill="none" stroke="#1f3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="99" cy="48.8" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="108" y="41.8" font-size="11.5" fill="#1f3a5f" font-weight="700">3,138</text>
+<circle cx="169" cy="173.4" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="178" y="166.4" font-size="11.5" fill="#1f3a5f" font-weight="700">1,321</text>
+<circle cx="239" cy="230.7" r="5" fill="#9fb3c8" stroke="#fff" stroke-width="1"/>
+<text x="233" y="248.7" font-size="11.5" fill="#1f3a5f" text-anchor="end">0,485</text>
+<circle cx="309" cy="236.1" r="5" fill="#9fb3c8" stroke="#fff" stroke-width="1"/>
+<text x="309" y="226.1" font-size="11.5" fill="#1f3a5f" text-anchor="middle">0,407</text>
+<circle cx="379" cy="239.2" r="5" fill="#9fb3c8" stroke="#fff" stroke-width="1"/>
+<text x="379" y="229.2" font-size="11.5" fill="#1f3a5f" text-anchor="middle">0,362</text>
+<circle cx="449" cy="244.3" r="5" fill="#9fb3c8" stroke="#fff" stroke-width="1"/>
+<text x="449" y="234.3" font-size="11.5" fill="#1f3a5f" text-anchor="middle">0,287</text>
+<line x1="302" y1="144" x2="244.6" y2="220.1" stroke="#b45309" stroke-width="1.4" marker-end="url(#fl-ambar)"/>
+<text x="305.5" y="140.6" font-size="11.5" fill="#b45309" font-weight="700">«codo»: a partir de aquí</text>
+<text x="305.5" y="154.6" font-size="11.5" fill="#b45309">la curva se aplana (sedimentos)</text>
+<rect x="500" y="30" width="170" height="196" rx="6" fill="#f4f6f8" stroke="#d5dce4" stroke-width="1"/>
+<circle cx="516" cy="50" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="528" y="54" font-size="11.5" fill="#1c2733">Autovalores de R</text>
+<rect x="513" y="69" width="6" height="6" rx="0" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<text x="528" y="76" font-size="11.5" fill="#1c2733">Análisis paralelo</text>
+<text x="528" y="90" font-size="10.5" fill="#4a5a6a">(datos aleatorios)</text>
+<text x="512" y="122" font-size="11.5" fill="#1c2733">Los tres criterios</text>
+<text x="512" y="138" font-size="11.5" fill="#1c2733">coinciden: se retienen</text>
+<text x="512" y="154" font-size="11.5" fill="#1c2733" font-weight="700">2 componentes, que</text>
+<text x="512" y="170" font-size="11.5" fill="#1c2733">explican el 74,31 %</text>
+<text x="512" y="186" font-size="11.5" fill="#1c2733">de la varianza total.</text>
+</svg>
+<!--/FIG-->
+<figcaption>Gráfico de sedimentación con el criterio de Kaiser y el análisis paralelo.</figcaption>
+</figure>
+
+<h3>Cargas, comunalidades y su interpretación</h3>
+
+<p>La <span class="term">carga</span> (o saturación) de una variable en una componente es, con la matriz R, la <b>correlación</b> entre ambas. Se obtiene multiplicando el autovector por la raíz del autovalor:</p>
+<div class="formula">\[ l_{ij} = v_{ij}\sqrt{\lambda_j} \qquad\text{P1 en la componente 1: } 0{,}4215\cdot\sqrt{3{,}138} = 0{,}747 \]</div>
+
+<table class="num compacta">
+<thead><tr><th>Ítem</th><th>Componente 1</th><th>Componente 2</th><th>Comunalidad \(h^2\)</th></tr></thead>
+<tbody>
+<tr><td>P1 Claridad</td><td>0,747</td><td>−0,500</td><td>0,807</td></tr>
+<tr><td>P2 Organización</td><td>0,761</td><td>−0,454</td><td>0,785</td></tr>
+<tr><td>P3 Tutorías</td><td>0,752</td><td>−0,384</td><td>0,712</td></tr>
+<tr><td>P4 Aulas</td><td>0,716</td><td>0,498</td><td>0,760</td></tr>
+<tr><td>P5 Biblioteca</td><td>0,662</td><td>0,546</td><td>0,737</td></tr>
+<tr><td>P6 Aula virtual</td><td>0,697</td><td>0,414</td><td>0,657</td></tr>
+<tr><td><b>Suma de cuadrados</b></td><td><b>3,138</b></td><td><b>1,321</b></td><td><b>4,459</b></td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="La regla de las filas y las columnas">
+<ul>
+<li><b>Por filas</b>: la suma de los cuadrados de las cargas de una variable es su <span class="term">comunalidad</span> \(h^2\), la proporción de su varianza explicada por las componentes retenidas. P1: \(0{,}747^2 + (-0{,}500)^2 = 0{,}807\).</li>
+<li><b>Por columnas</b>: la suma de los cuadrados de las cargas de una componente es su <b>autovalor</b>.</li>
+</ul>
+</div>
+
+<p>La componente 1 tiene todas las cargas altas y positivas: es un factor de <b>satisfacción general</b> («de tamaño»). La 2 opone recursos (positivas) a docencia (negativas): es una componente «de forma» o de contraste.</p>
+
+<h4>El biplot</h4>
+<p>El <span class="term">biplot</span> representa a la vez los individuos (puntos) y las variables (flechas) en las dos primeras componentes. Flechas en la misma dirección: variables con correlación positiva; opuestas, negativa; perpendiculares, incorrelacionadas. Un individuo situado en la dirección de una flecha tiene valores altos en ella.</p>
+
+<figure>
+<!--FIG:biplot-->
+<svg viewBox="0 0 680 366" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="366" fill="#ffffff"/>
+<line x1="115" y1="24" x2="115" y2="324" stroke="#e3e8ee" stroke-width="0.8"/><line x1="115" y1="324" x2="115" y2="328" stroke="#4a5a6a" stroke-width="1"/><text x="115" y="340" font-size="11" fill="#4a5a6a" text-anchor="middle">−3</text><line x1="190" y1="24" x2="190" y2="324" stroke="#e3e8ee" stroke-width="0.8"/><line x1="190" y1="324" x2="190" y2="328" stroke="#4a5a6a" stroke-width="1"/><text x="190" y="340" font-size="11" fill="#4a5a6a" text-anchor="middle">−2</text><line x1="265" y1="24" x2="265" y2="324" stroke="#e3e8ee" stroke-width="0.8"/><line x1="265" y1="324" x2="265" y2="328" stroke="#4a5a6a" stroke-width="1"/><text x="265" y="340" font-size="11" fill="#4a5a6a" text-anchor="middle">−1</text><line x1="340" y1="24" x2="340" y2="324" stroke="#e3e8ee" stroke-width="0.8"/><line x1="340" y1="324" x2="340" y2="328" stroke="#4a5a6a" stroke-width="1"/><text x="340" y="340" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text><line x1="415" y1="24" x2="415" y2="324" stroke="#e3e8ee" stroke-width="0.8"/><line x1="415" y1="324" x2="415" y2="328" stroke="#4a5a6a" stroke-width="1"/><text x="415" y="340" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text><line x1="490" y1="24" x2="490" y2="324" stroke="#e3e8ee" stroke-width="0.8"/><line x1="490" y1="324" x2="490" y2="328" stroke="#4a5a6a" stroke-width="1"/><text x="490" y="340" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text><line x1="565" y1="24" x2="565" y2="324" stroke="#e3e8ee" stroke-width="0.8"/><line x1="565" y1="324" x2="565" y2="328" stroke="#4a5a6a" stroke-width="1"/><text x="565" y="340" font-size="11" fill="#4a5a6a" text-anchor="middle">3</text><line x1="70" y1="324" x2="610" y2="324" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="324" x2="70" y2="324" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="328" font-size="11" fill="#4a5a6a" text-anchor="end">−2</text><line x1="70" y1="249" x2="610" y2="249" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="249" x2="70" y2="249" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="253" font-size="11" fill="#4a5a6a" text-anchor="end">−1</text><line x1="70" y1="174" x2="610" y2="174" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="174" x2="70" y2="174" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="178" font-size="11" fill="#4a5a6a" text-anchor="end">0</text><line x1="70" y1="99" x2="610" y2="99" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="99" x2="70" y2="99" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="103" font-size="11" fill="#4a5a6a" text-anchor="end">1</text><line x1="70" y1="24" x2="610" y2="24" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="24" x2="70" y2="24" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="28" font-size="11" fill="#4a5a6a" text-anchor="end">2</text><line x1="70" y1="324" x2="610" y2="324" stroke="#4a5a6a" stroke-width="1.4"/><line x1="70" y1="24" x2="70" y2="324" stroke="#4a5a6a" stroke-width="1.4"/><text x="340" y="358" font-size="12" fill="#1c2733" text-anchor="middle">Componente 1 (86,0 % de la varianza)</text><text x="32" y="174" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 32 174)">Componente 2 (12,0 %)</text>
+<line x1="70" y1="174" x2="610" y2="174" stroke="#4a5a6a" stroke-width="1"/>
+<line x1="340" y1="324" x2="340" y2="24" stroke="#4a5a6a" stroke-width="1"/>
+<line x1="340" y1="174" x2="532.3" y2="157.6" stroke="#b3261e" stroke-width="2" marker-end="url(#fl-rojo)"/>
+<text x="541.3" y="161.6" font-size="12" fill="#b3261e" font-weight="700">Rendimiento</text>
+<line x1="340" y1="174" x2="509.9" y2="266.1" stroke="#b3261e" stroke-width="2" marker-end="url(#fl-rojo)"/>
+<text x="517.9" y="280.1" font-size="12" fill="#b3261e" font-weight="700">Satisfacción</text>
+<line x1="340" y1="174" x2="148.5" y2="155.1" stroke="#b3261e" stroke-width="2" marker-end="url(#fl-rojo)"/>
+<text x="140.5" y="147.1" font-size="12" fill="#b3261e" text-anchor="end" font-weight="700">Abandono</text>
+<line x1="340" y1="174" x2="508.2" y2="78.1" stroke="#b3261e" stroke-width="2" marker-end="url(#fl-rojo)"/>
+<text x="516.2" y="72.1" font-size="12" fill="#b3261e" font-weight="700">Inserción</text>
+<circle cx="457.5" cy="187.4" r="5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="449.5" y="203.4" font-size="11.5" fill="#1f3a5f" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">Medicina</text>
+<circle cx="321.8" cy="181.9" r="5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="313.8" y="195.9" font-size="11.5" fill="#1f3a5f" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">Derecho</text>
+<circle cx="175" cy="186.3" r="5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="183" y="200.3" font-size="11.5" fill="#1f3a5f" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">Física</text>
+<circle cx="549.8" cy="179.3" r="5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="547.8" y="198.3" font-size="11.5" fill="#1f3a5f" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">Enfermería</text>
+<circle cx="280.1" cy="280.1" r="5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="288.1" y="284.1" font-size="11.5" fill="#1f3a5f" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">Historia</text>
+<circle cx="149.8" cy="115.5" r="5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="157.8" y="107.5" font-size="11.5" fill="#1f3a5f" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">Informática</text>
+<circle cx="441.2" cy="123.6" r="5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="450.2" y="138.6" font-size="11.5" fill="#1f3a5f" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">Farmacia</text>
+<circle cx="344.9" cy="137.9" r="5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="335.9" y="130.9" font-size="11.5" fill="#1f3a5f" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">ADE</text>
+</svg>
+<!--/FIG-->
+<figcaption>Biplot de ocho titulaciones y cuatro indicadores. El abandono apunta en sentido contrario al rendimiento (r = −0,96).</figcaption>
+</figure>
+
+<div class="caja resumen" data-titulo="Componentes principales">
+<ul>
+<li>Nuevas variables: combinaciones lineales, incorrelacionadas y ordenadas por varianza. Coeficientes = autovectores; varianzas = autovalores.</li>
+<li>% explicado = \(\lambda_j/p\) (con R). Kaiser: \(\lambda > 1\).</li>
+<li>Escalas distintas → matriz de correlaciones.</li>
+<li>Comunalidad = suma de cuadrados por fila; autovalor = suma de cuadrados por columna.</li>
+</ul>
+</div>
+
+<h2>Análisis factorial (AF)</h2>
+
+<h3>Un modelo con causas ocultas</h3>
+
+<p>El <span class="term">análisis factorial</span> (Spearman, 1904) parte de otra idea: si los ítems P1, P2 y P3 están correlacionados es <b>porque todos reflejan una misma causa no observable</b>, la calidad docente percibida. Esa causa es un <span class="term">factor latente</span> o constructo. Cada variable se escribe como combinación de unos pocos factores comunes más una parte propia:</p>
+
+<div class="formula">\[ X_i = l_{i1}F_1 + l_{i2}F_2 + \dots + l_{im}F_m + \varepsilon_i \qquad (m < p) \]</div>
+
+<p>donde \(l_{ij}\) son las cargas factoriales, \(F_j\) los <b>factores comunes</b> y \(\varepsilon_i\) el <b>factor único</b> de la variable. De ahí resulta la descomposición de la varianza de cada variable (tipificada, igual a 1):</p>
+
+<div class="formula">\[ 1 = \underbrace{h_i^2}_{\text{comunalidad}} + \underbrace{\psi_i}_{\text{unicidad}} \]</div>
+<p>La <b>comunalidad</b> es la parte compartida con las demás a través de los factores; la <span class="term">unicidad</span> o especificidad, la propia de la variable más el error de medida. Si \(h^2 = 0{,}64\), la unicidad es 0,36.</p>
+
+<div class="caja ejemplo" data-titulo="Un factor explica las correlaciones">
+<p>Si tres ítems tienen cargas 0,9; 0,8 y 0,7 en un único factor, el modelo predice que la correlación entre cada dos es el <b>producto de sus cargas</b>: \(r_{12} = 0{,}72\), \(r_{13} = 0{,}63\), \(r_{23} = 0{,}56\). Con varios factores no correlacionados se suman los productos: \(r_{ij} = \sum_k l_{ik}l_{jk}\). Ajustar el modelo es buscar las cargas que mejor reproducen la matriz R. La diferencia entre R y la reproducida son los <b>residuos</b>, que deben ser pequeños (menores de 0,05 en valor absoluto, como orientación).</p>
+</div>
+
+<h3>ACP y AF: la pareja que más se confunde</h3>
+
+<figure>
+<!--FIG:modelo-->
+<svg viewBox="0 0 680 398" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="398" fill="#ffffff"/>
+<text x="170" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">Análisis factorial (modelo de factores comunes)</text>
+<ellipse cx="60" cy="100" rx="38" ry="26" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.6"/>
+<text x="60" y="98" font-size="15" fill="#0f766e" text-anchor="middle" font-weight="700">F₁</text>
+<text x="60" y="113" font-size="10.5" fill="#0f766e" text-anchor="middle">Docencia</text>
+<ellipse cx="60" cy="250" rx="38" ry="26" fill="#fdf1dc" stroke="#b45309" stroke-width="1.6"/>
+<text x="60" y="248" font-size="15" fill="#b45309" text-anchor="middle" font-weight="700">F₂</text>
+<text x="60" y="263" font-size="10.5" fill="#b45309" text-anchor="middle">Recursos</text>
+<rect x="190" y="40" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="217" y="60" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P1</text>
+<line x1="98" y1="91.9" x2="188" y2="55" stroke="#0f766e" stroke-width="1.8" marker-end="url(#fl-teal)"/>
+<text x="166" y="57.9" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,85</text>
+<circle cx="300" cy="55" r="13" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<text x="300" y="59" font-size="11.5" fill="#4a5a6a" text-anchor="middle">ε₁</text>
+<line x1="286" y1="55" x2="246" y2="55" stroke="#4a5a6a" stroke-width="1.4" marker-end="url(#fl-gris)"/>
+<rect x="190" y="94" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="217" y="114" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P2</text>
+<line x1="98" y1="101.6" x2="188" y2="109" stroke="#0f766e" stroke-width="1.8" marker-end="url(#fl-teal)"/>
+<text x="166" y="100" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,80</text>
+<circle cx="300" cy="109" r="13" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<text x="300" y="113" font-size="11.5" fill="#4a5a6a" text-anchor="middle">ε₂</text>
+<line x1="286" y1="109" x2="246" y2="109" stroke="#4a5a6a" stroke-width="1.4" marker-end="url(#fl-gris)"/>
+<rect x="190" y="148" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="217" y="168" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P3</text>
+<line x1="98" y1="111.3" x2="188" y2="163" stroke="#0f766e" stroke-width="1.8" marker-end="url(#fl-teal)"/>
+<text x="166" y="152.1" font-size="11" fill="#0f766e" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,70</text>
+<circle cx="300" cy="163" r="13" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<text x="300" y="167" font-size="11.5" fill="#4a5a6a" text-anchor="middle">ε₃</text>
+<line x1="286" y1="163" x2="246" y2="163" stroke="#4a5a6a" stroke-width="1.4" marker-end="url(#fl-gris)"/>
+<rect x="190" y="202" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="217" y="222" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P4</text>
+<line x1="98" y1="244.1" x2="188" y2="217" stroke="#b45309" stroke-width="1.8" marker-end="url(#fl-ambar)"/>
+<text x="166" y="217.3" font-size="11" fill="#b45309" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,81</text>
+<circle cx="300" cy="217" r="13" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<text x="300" y="221" font-size="11.5" fill="#4a5a6a" text-anchor="middle">ε₄</text>
+<line x1="286" y1="217" x2="246" y2="217" stroke="#4a5a6a" stroke-width="1.4" marker-end="url(#fl-gris)"/>
+<rect x="190" y="256" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="217" y="276" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P5</text>
+<line x1="98" y1="253.8" x2="188" y2="271" stroke="#b45309" stroke-width="1.8" marker-end="url(#fl-ambar)"/>
+<text x="166" y="269.4" font-size="11" fill="#b45309" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,75</text>
+<circle cx="300" cy="271" r="13" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<text x="300" y="275" font-size="11.5" fill="#4a5a6a" text-anchor="middle">ε₅</text>
+<line x1="286" y1="271" x2="246" y2="271" stroke="#4a5a6a" stroke-width="1.4" marker-end="url(#fl-gris)"/>
+<rect x="190" y="310" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="217" y="330" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P6</text>
+<line x1="98" y1="263.5" x2="188" y2="325" stroke="#b45309" stroke-width="1.8" marker-end="url(#fl-ambar)"/>
+<text x="166" y="311.5" font-size="11" fill="#b45309" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,65</text>
+<circle cx="300" cy="325" r="13" fill="#fff" stroke="#4a5a6a" stroke-width="1.2"/>
+<text x="300" y="329" font-size="11.5" fill="#4a5a6a" text-anchor="middle">ε₆</text>
+<line x1="286" y1="325" x2="246" y2="325" stroke="#4a5a6a" stroke-width="1.4" marker-end="url(#fl-gris)"/>
+<text x="170" y="372" font-size="11" fill="#1c2733" text-anchor="middle">Las flechas van del factor a los ítems: el factor</text>
+<text x="170" y="386" font-size="11" fill="#1c2733" text-anchor="middle">latente CAUSA las respuestas; ε = parte única + error</text>
+<line x1="340" y1="10" x2="340" y2="392" stroke="#d5dce4" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="515" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">Componentes principales</text>
+<rect x="380" y="40" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="407" y="60" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P1</text>
+<line x1="436" y1="55" x2="556" y2="173.8" stroke="#5b3f8c" stroke-width="1.6" marker-end="url(#fl-vio)"/>
+<text x="462" y="95.7" font-size="11" fill="#5b3f8c" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,42</text>
+<rect x="380" y="94" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="407" y="114" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P2</text>
+<line x1="436" y1="109" x2="556" y2="180.3" stroke="#5b3f8c" stroke-width="1.6" marker-end="url(#fl-vio)"/>
+<text x="462" y="139.4" font-size="11" fill="#5b3f8c" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,43</text>
+<rect x="380" y="148" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="407" y="168" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P3</text>
+<line x1="436" y1="163" x2="556" y2="186.8" stroke="#5b3f8c" stroke-width="1.6" marker-end="url(#fl-vio)"/>
+<text x="462" y="162.1" font-size="11" fill="#5b3f8c" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,42</text>
+<rect x="380" y="202" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="407" y="222" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P4</text>
+<line x1="436" y1="217" x2="556" y2="193.2" stroke="#5b3f8c" stroke-width="1.6" marker-end="url(#fl-vio)"/>
+<text x="462" y="205.9" font-size="11" fill="#5b3f8c" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,40</text>
+<rect x="380" y="256" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="407" y="276" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P5</text>
+<line x1="436" y1="271" x2="556" y2="199.7" stroke="#5b3f8c" stroke-width="1.6" marker-end="url(#fl-vio)"/>
+<text x="462" y="249.6" font-size="11" fill="#5b3f8c" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,37</text>
+<rect x="380" y="310" width="54" height="30" rx="4" fill="#fff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="407" y="330" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">P6</text>
+<line x1="436" y1="325" x2="556" y2="206.2" stroke="#5b3f8c" stroke-width="1.6" marker-end="url(#fl-vio)"/>
+<text x="462" y="293.4" font-size="11" fill="#5b3f8c" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">0,39</text>
+<rect x="560" y="164" width="100" height="52" rx="8" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.6"/>
+<text x="610" y="187" font-size="15" fill="#5b3f8c" text-anchor="middle" font-weight="700">CP₁</text>
+<text x="610" y="204" font-size="10.5" fill="#5b3f8c" text-anchor="middle">λ₁ = 3,138</text>
+<text x="515" y="372" font-size="11" fill="#1c2733" text-anchor="middle">Las flechas van de los ítems a la componente: es</text>
+<text x="515" y="386" font-size="11" fill="#1c2733" text-anchor="middle">una SUMA ponderada exacta de variables, sin error</text>
+</svg>
+<!--/FIG-->
+<figcaption>En el análisis factorial los factores causan las respuestas (y hay error); en componentes principales, las componentes son sumas de las variables.</figcaption>
+</figure>
+
+<table class="compacta">
+<thead><tr><th></th><th>Componentes principales</th><th>Análisis factorial</th></tr></thead>
+<tbody>
+<tr><td><b>Objetivo</b></td><td>Resumir: pocas variables con la máxima varianza</td><td>Explicar las <b>correlaciones</b> mediante factores latentes</td></tr>
+<tr><td><b>Varianza que analiza</b></td><td><b>Total</b></td><td>Solo la <b>común</b></td></tr>
+<tr><td><b>Diagonal de R</b></td><td>Unos</td><td><b>Comunalidades</b> estimadas</td></tr>
+<tr><td><b>Modelo</b></td><td>No hay modelo ni error; transformación exacta</td><td>Modelo con término de error</td></tr>
+<tr><td><b>Dirección</b></td><td>Componente = combinación de variables</td><td>Variable = combinación de factores</td></tr>
+<tr><td><b>Puntuaciones</b></td><td>Exactas</td><td>Estimadas (regresión, Bartlett, Anderson–Rubin)</td></tr>
+<tr><td><b>Unicidad de la solución</b></td><td>Única (salvo el signo)</td><td>Infinitas soluciones equivalentes: se puede rotar</td></tr>
+</tbody>
+</table>
+<p>Fuente de confusión: SPSS ofrece el ACP dentro del menú de análisis factorial, como método de extracción por defecto.</p>
+
+<h3>Las fases del análisis factorial</h3>
+
+<h4>1. ¿Tiene sentido? KMO y Bartlett</h4>
+<p>Si las variables no están correlacionadas no hay nada que factorizar. Dos comprobaciones:</p>
+<ul>
+<li><b>Prueba de esfericidad de Bartlett</b>. \(H_0\): la matriz de correlaciones de la población es la <b>identidad</b> (ninguna correlación). Interesa <b>rechazar</b> (\(p < 0{,}05\)).
+\[ \chi^2 = -\left(n - 1 - \frac{2p+5}{6}\right)\ln|R| \qquad gl = \frac{p(p-1)}{2} \]
+En el ejemplo, \(|R| = 0{,}0851\): \(\chi^2 = -(299 - 2{,}833)\cdot(-2{,}464) = 729{,}7\), con 15 grados de libertad, p &lt; 0,001.</li>
+<li><b>Medida KMO</b> (Kaiser–Meyer–Olkin) de adecuación muestral, entre 0 y 1. Compara las correlaciones simples \(r_{ij}\) con las parciales \(a_{ij}\) (las que quedan al descontar las demás variables):
+\[ KMO = \frac{\sum\sum r_{ij}^2}{\sum\sum r_{ij}^2 + \sum\sum a_{ij}^2} \]
+Si hay factores comunes, las parciales son pequeñas y el KMO se acerca a 1. En el ejemplo, 0,786.</li>
+</ul>
+<table class="num compacta">
+<thead><tr><th>KMO</th><th>≥ 0,90</th><th>0,80–0,89</th><th>0,70–0,79</th><th>0,60–0,69</th><th>0,50–0,59</th><th>&lt; 0,50</th></tr></thead>
+<tbody><tr><td>Valoración de Kaiser</td><td>Excelente</td><td>Buena</td><td>Aceptable</td><td>Mediocre</td><td>Mala</td><td><b>Inaceptable</b></td></tr></tbody>
+</table>
+<p>También se piden un tamaño de muestra suficiente (como orientación, al menos 5 o 10 casos por variable, y mejor más de 200) y que cada factor tenga al menos 3 variables.</p>
+
+<h4>2. Extracción de los factores</h4>
+<table class="compacta">
+<thead><tr><th>Método</th><th>Característica</th></tr></thead>
+<tbody>
+<tr><td><b>Componentes principales</b></td><td>Usa unos en la diagonal; en rigor es ACP</td></tr>
+<tr><td><b>Ejes principales</b> (factor principal)</td><td>Pone en la diagonal comunalidades estimadas e itera hasta que se estabilizan. Estimación inicial: correlación múltiple al cuadrado de cada variable con las demás</td></tr>
+<tr><td><b>Máxima verosimilitud</b></td><td>Exige normalidad multivariante; permite <b>contrastar</b> el número de factores</td></tr>
+<tr><td>Mínimos cuadrados no ponderados / generalizados, alfa, imagen</td><td>Otras opciones de SPSS</td></tr>
+</tbody>
+</table>
+<p>Con ejes principales, las comunalidades del ejemplo son 0,74; 0,68; 0,55; 0,69; 0,58 y 0,48: <b>menores</b> que las del ACP, porque se excluye la varianza única.</p>
+
+<h4>3. Número de factores</h4>
+<p>Los mismos criterios del ACP: Kaiser, sedimentación, porcentaje de varianza, análisis paralelo, y sobre todo que sean <b>interpretables</b>.</p>
+
+<h4>4. Rotación</h4>
+<p>La solución inicial suele ser difícil de interpretar: todas las variables cargan en el primer factor. La <span class="term">rotación</span> gira los ejes buscando la <b>estructura simple</b> de Thurstone: que cada variable tenga una carga alta en un factor y próxima a cero en los demás.</p>
+
+<figure>
+<!--FIG:cargas-->
+<svg viewBox="0 0 680 354" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="354" fill="#ffffff"/>
+<line x1="62" y1="36" x2="62" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="62" y1="286" x2="62" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="62" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">−1</text><line x1="124.5" y1="36" x2="124.5" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="124.5" y1="286" x2="124.5" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="124.5" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">−0,5</text><line x1="187" y1="36" x2="187" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="187" y1="286" x2="187" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="187" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text><line x1="249.5" y1="36" x2="249.5" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="249.5" y1="286" x2="249.5" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="249.5" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">0,5</text><line x1="312" y1="36" x2="312" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="312" y1="286" x2="312" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="312" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text><line x1="62" y1="286" x2="312" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="58" y1="286" x2="62" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="55" y="290" font-size="11" fill="#4a5a6a" text-anchor="end">−1</text><line x1="62" y1="223.5" x2="312" y2="223.5" stroke="#e3e8ee" stroke-width="0.8"/><line x1="58" y1="223.5" x2="62" y2="223.5" stroke="#4a5a6a" stroke-width="1"/><text x="55" y="227.5" font-size="11" fill="#4a5a6a" text-anchor="end">−0,5</text><line x1="62" y1="161" x2="312" y2="161" stroke="#e3e8ee" stroke-width="0.8"/><line x1="58" y1="161" x2="62" y2="161" stroke="#4a5a6a" stroke-width="1"/><text x="55" y="165" font-size="11" fill="#4a5a6a" text-anchor="end">0</text><line x1="62" y1="98.5" x2="312" y2="98.5" stroke="#e3e8ee" stroke-width="0.8"/><line x1="58" y1="98.5" x2="62" y2="98.5" stroke="#4a5a6a" stroke-width="1"/><text x="55" y="102.5" font-size="11" fill="#4a5a6a" text-anchor="end">0,5</text><line x1="62" y1="36" x2="312" y2="36" stroke="#e3e8ee" stroke-width="0.8"/><line x1="58" y1="36" x2="62" y2="36" stroke="#4a5a6a" stroke-width="1"/><text x="55" y="40" font-size="11" fill="#4a5a6a" text-anchor="end">1</text><line x1="62" y1="286" x2="312" y2="286" stroke="#4a5a6a" stroke-width="1.4"/><line x1="62" y1="36" x2="62" y2="286" stroke="#4a5a6a" stroke-width="1.4"/><text x="187" y="320" font-size="12" fill="#1c2733" text-anchor="middle">Carga en la componente 1</text><text x="24" y="161" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 24 161)">Carga en la componente 2</text>
+<line x1="62" y1="161" x2="312" y2="161" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="187" y1="286" x2="187" y2="36" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="173.2" y1="148.3" x2="280.7" y2="247.5" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fl-teal)"/>
+<line x1="174.3" y1="174.8" x2="273.5" y2="67.3" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fl-ambar)"/>
+<text x="262" y="268.5" font-size="11" fill="#0f766e" font-weight="700">nuevo eje 1</text>
+<text x="232" y="48.5" font-size="11" fill="#b45309" text-anchor="end" font-weight="700">nuevo eje 2</text>
+<line x1="187" y1="161" x2="280.3" y2="223.5" stroke="#1f3a5f" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="280.3" cy="223.5" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="289.3" y="237.5" font-size="11.5" fill="#1f3a5f" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P1</text>
+<line x1="187" y1="161" x2="282.1" y2="217.7" stroke="#1f3a5f" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="282.1" cy="217.7" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="291.1" y="222.7" font-size="11.5" fill="#1f3a5f" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P2</text>
+<line x1="187" y1="161" x2="280.9" y2="209" stroke="#1f3a5f" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="280.9" cy="209" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="289.9" y="205" font-size="11.5" fill="#1f3a5f" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P3</text>
+<line x1="187" y1="161" x2="276.5" y2="98.8" stroke="#b3261e" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="276.5" cy="98.8" r="5" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<text x="285.5" y="102.8" font-size="11.5" fill="#b3261e" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P4</text>
+<line x1="187" y1="161" x2="269.8" y2="92.7" stroke="#b3261e" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="269.8" cy="92.7" r="5" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<text x="278.8" y="86.7" font-size="11.5" fill="#b3261e" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P5</text>
+<line x1="187" y1="161" x2="274.1" y2="109.2" stroke="#b3261e" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="274.1" cy="109.2" r="5" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<text x="283.1" y="122.2" font-size="11.5" fill="#b3261e" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P6</text>
+<text x="187" y="20" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">Solución sin rotar</text>
+<line x1="392" y1="36" x2="392" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="392" y1="286" x2="392" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="392" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">−1</text><line x1="454.5" y1="36" x2="454.5" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="454.5" y1="286" x2="454.5" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="454.5" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">−0,5</text><line x1="517" y1="36" x2="517" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="517" y1="286" x2="517" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="517" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text><line x1="579.5" y1="36" x2="579.5" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="579.5" y1="286" x2="579.5" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="579.5" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">0,5</text><line x1="642" y1="36" x2="642" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="642" y1="286" x2="642" y2="290" stroke="#4a5a6a" stroke-width="1"/><text x="642" y="302" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text><line x1="392" y1="286" x2="642" y2="286" stroke="#e3e8ee" stroke-width="0.8"/><line x1="388" y1="286" x2="392" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="385" y="290" font-size="11" fill="#4a5a6a" text-anchor="end">−1</text><line x1="392" y1="223.5" x2="642" y2="223.5" stroke="#e3e8ee" stroke-width="0.8"/><line x1="388" y1="223.5" x2="392" y2="223.5" stroke="#4a5a6a" stroke-width="1"/><text x="385" y="227.5" font-size="11" fill="#4a5a6a" text-anchor="end">−0,5</text><line x1="392" y1="161" x2="642" y2="161" stroke="#e3e8ee" stroke-width="0.8"/><line x1="388" y1="161" x2="392" y2="161" stroke="#4a5a6a" stroke-width="1"/><text x="385" y="165" font-size="11" fill="#4a5a6a" text-anchor="end">0</text><line x1="392" y1="98.5" x2="642" y2="98.5" stroke="#e3e8ee" stroke-width="0.8"/><line x1="388" y1="98.5" x2="392" y2="98.5" stroke="#4a5a6a" stroke-width="1"/><text x="385" y="102.5" font-size="11" fill="#4a5a6a" text-anchor="end">0,5</text><line x1="392" y1="36" x2="642" y2="36" stroke="#e3e8ee" stroke-width="0.8"/><line x1="388" y1="36" x2="392" y2="36" stroke="#4a5a6a" stroke-width="1"/><text x="385" y="40" font-size="11" fill="#4a5a6a" text-anchor="end">1</text><line x1="392" y1="286" x2="642" y2="286" stroke="#4a5a6a" stroke-width="1.4"/><line x1="392" y1="36" x2="392" y2="286" stroke="#4a5a6a" stroke-width="1.4"/><text x="517" y="320" font-size="12" fill="#1c2733" text-anchor="middle">Carga en la componente 1</text>
+<line x1="392" y1="161" x2="642" y2="161" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="517" y1="286" x2="517" y2="36" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="517" y1="161" x2="627.9" y2="143.6" stroke="#1f3a5f" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="627.9" cy="143.6" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="635.9" y="156.6" font-size="11.5" fill="#1f3a5f" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P1</text>
+<line x1="517" y1="161" x2="625.3" y2="138.2" stroke="#1f3a5f" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="625.3" cy="138.2" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="634.3" y="142.2" font-size="11.5" fill="#1f3a5f" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P2</text>
+<line x1="517" y1="161" x2="618.6" y2="132.5" stroke="#1f3a5f" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="618.6" cy="132.5" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="626.6" y="126.5" font-size="11.5" fill="#1f3a5f" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P3</text>
+<line x1="517" y1="161" x2="540.5" y2="54.6" stroke="#b3261e" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="540.5" cy="54.6" r="5" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<text x="546.5" y="45.6" font-size="11.5" fill="#b3261e" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P4</text>
+<line x1="517" y1="161" x2="531.5" y2="54.7" stroke="#b3261e" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="531.5" cy="54.7" r="5" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<text x="522.5" y="49.7" font-size="11.5" fill="#b3261e" text-anchor="end" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P5</text>
+<line x1="517" y1="161" x2="545.9" y2="63.9" stroke="#b3261e" stroke-width="1" stroke-opacity="0.5"/>
+<circle cx="545.9" cy="63.9" r="5" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<text x="554.9" y="75.9" font-size="11.5" fill="#b3261e" font-weight="700" paint-order="stroke" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round">P6</text>
+<text x="517" y="20" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">Solución rotada (varimax)</text>
+<circle cx="200" cy="338" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="210" y="342" font-size="11.5" fill="#1c2733">P1–P3: ítems de docencia</text>
+<circle cx="390" cy="338" r="5" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<text x="400" y="342" font-size="11.5" fill="#1c2733">P4–P6: ítems de recursos</text>
+</svg>
+<!--/FIG-->
+<figcaption>Rotación varimax: los puntos no se mueven; giran los ejes hasta atravesar los dos grupos de ítems.</figcaption>
+</figure>
+
+<table class="num compacta">
+<thead><tr><th>Ítem</th><th>Factor 1 (rotado)</th><th>Factor 2 (rotado)</th><th>\(h^2\)</th></tr></thead>
+<tbody>
+<tr><td>P1 Claridad</td><td><b>0,888</b></td><td>0,139</td><td>0,807</td></tr>
+<tr><td>P2 Organización</td><td><b>0,867</b></td><td>0,183</td><td>0,785</td></tr>
+<tr><td>P3 Tutorías</td><td><b>0,813</b></td><td>0,228</td><td>0,712</td></tr>
+<tr><td>P4 Aulas</td><td>0,188</td><td><b>0,851</b></td><td>0,760</td></tr>
+<tr><td>P5 Biblioteca</td><td>0,116</td><td><b>0,851</b></td><td>0,737</td></tr>
+<tr><td>P6 Aula virtual</td><td>0,232</td><td><b>0,777</b></td><td>0,657</td></tr>
+<tr><td><b>Suma de cuadrados</b></td><td><b>2,302</b> (38,4 %)</td><td><b>2,157</b> (35,9 %)</td><td><b>4,459</b> (74,3 %)</td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="Qué cambia y qué no cambia al rotar (ortogonalmente)">
+<ul>
+<li><b>No cambian</b>: las <b>comunalidades</b>, el <b>porcentaje total</b> de varianza explicada (74,3 %) ni las correlaciones reproducidas.</li>
+<li><b>Cambian</b>: las cargas y el <b>reparto</b> de la varianza entre factores (de 52,3 y 22,0 a 38,4 y 35,9).</li>
+</ul>
+</div>
+
+<table class="compacta">
+<thead><tr><th>Rotación</th><th>Ejes</th><th>Métodos</th></tr></thead>
+<tbody>
+<tr><td><b>Ortogonal</b></td><td>Perpendiculares: factores <b>incorrelacionados</b></td><td><b>Varimax</b> (simplifica columnas/factores; la más usada), <b>quartimax</b> (simplifica filas/variables; tiende a un factor general), <b>equamax</b> (compromiso)</td></tr>
+<tr><td><b>Oblicua</b></td><td>No perpendiculares: factores que <b>pueden correlacionarse</b></td><td><b>Oblimin</b> directo, <b>promax</b></td></tr>
+</tbody>
+</table>
+<p>Con rotación oblicua hay dos matrices distintas: la de <b>configuración</b> (<i>pattern</i>, coeficientes) y la de <b>estructura</b> (correlaciones variable-factor). En la ortogonal coinciden. En ciencias sociales las dimensiones de satisfacción suelen estar relacionadas, por lo que la oblicua es a menudo más realista.</p>
+
+<h4>5. Interpretación y puntuaciones</h4>
+<p>Cada factor se <b>nombra</b> a partir de las variables que cargan en él (como orientación, cargas de al menos 0,40 en valor absoluto). En el ejemplo, F1 = «Calidad docente» y F2 = «Recursos e instalaciones». Un ítem con cargas altas en dos factores o en ninguno es candidato a revisarse. Por último se calculan las <span class="term">puntuaciones factoriales</span> de cada persona, que se pueden guardar y usar en otros análisis.</p>
+
+<h3>Factorial exploratorio y confirmatorio</h3>
+<table class="compacta">
+<thead><tr><th></th><th>Exploratorio (AFE)</th><th>Confirmatorio (AFC)</th></tr></thead>
+<tbody>
+<tr><td>Punto de partida</td><td>Sin hipótesis previa sobre la estructura</td><td>Hipótesis previa: qué ítems miden qué factor</td></tr>
+<tr><td>Restricciones</td><td>Todos los ítems cargan en todos los factores</td><td>Cargas fijadas a cero donde la teoría lo dice</td></tr>
+<tr><td>Resultado</td><td>Propone una estructura</td><td>Contrasta su <b>ajuste</b>: CFI y TLI ≥ 0,95 (o 0,90), RMSEA ≤ 0,06 (u 0,08), SRMR ≤ 0,08</td></tr>
+<tr><td>Software</td><td>SPSS, R (<code>psych</code>)</td><td>AMOS, Mplus, LISREL, R (<code>lavaan</code>)</td></tr>
+</tbody>
+</table>
+<p>Uso en una unidad de calidad: el AFE sirve para diseñar el cuestionario y el AFC para validarlo en otra muestra (evidencia de <b>validez de constructo</b>, tema 9).</p>
+
+<div class="caja resumen" data-titulo="Análisis factorial">
+<ul>
+<li>Variable = factores comunes + parte única. \(1 = h^2 + \psi\). Analiza la varianza <b>común</b>.</li>
+<li>Viabilidad: Bartlett con p &lt; 0,05 (R no es la identidad) y KMO &gt; 0,5 (mejor &gt; 0,7).</li>
+<li>Rotar mejora la interpretación, no la varianza total. Varimax = ortogonal; oblimin y promax = oblicuas.</li>
+<li>Comunalidad = suma de cuadrados de las cargas de la fila.</li>
+<li>Exploratorio descubre; confirmatorio contrasta.</li>
+</ul>
+</div>

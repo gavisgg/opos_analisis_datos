@@ -1,0 +1,446 @@
+<h2>Análisis de la varianza (ANOVA)</h2>
+
+<h3>Para qué sirve y por qué no basta la t de Student</h3>
+
+<p>El <span class="term">análisis de la varianza</span>, desarrollado por Ronald A. Fisher en los años veinte del siglo XX, <b>compara las medias de varios grupos</b>. La variable <b>dependiente</b> es cuantitativa (la satisfacción) y la independiente, llamada <span class="term">factor</span>, es categórica (el centro). Las categorías del factor son sus <b>niveles</b> o tratamientos. Con \(k\) grupos, las hipótesis son:</p>
+
+<div class="formula">\[ H_0: \mu_1 = \mu_2 = \dots = \mu_k \qquad\qquad H_1: \text{al menos una media es distinta} \]</div>
+
+<div class="caja error" data-titulo="La hipótesis alternativa no es «todas son distintas»">
+<p>Rechazar \(H_0\) solo permite afirmar que <b>no todas</b> las medias son iguales. Puede que únicamente una se aparte del resto. Para saber <b>cuáles</b> difieren hacen falta las comparaciones múltiples posteriores.</p>
+</div>
+
+<p>Para dos grupos existe la prueba t. ¿Por qué no hacer una t para cada pareja? Porque el riesgo de error se <b>acumula</b>. Con \(k\) grupos hay \(\frac{k(k-1)}{2}\) parejas, y si cada contraste tiene un 5 % de riesgo de falso positivo, la probabilidad de cometer al menos uno en \(c\) contrastes independientes es:</p>
+
+<div class="formula">\[ \alpha_{\text{global}} = 1 - (1 - \alpha)^c \]</div>
+
+<p>(Es uno menos la probabilidad de acertar en todos, \(0{,}95\cdot0{,}95\cdots\).) Con 3 grupos, 3 contrastes: \(1 - 0{,}95^3 = 0{,}143\). Con 5 grupos, 10 contrastes: 0,401. El ANOVA hace <b>un solo contraste global</b> y mantiene el riesgo en el 5 %.</p>
+
+<figure>
+<!--FIG:inflacion-->
+<svg viewBox="0 0 680 292" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="292" fill="#ffffff"/>
+<line x1="90.7" y1="24" x2="90.7" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="90.7" y1="244" x2="90.7" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="90.7" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text><line x1="117.3" y1="24" x2="117.3" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="117.3" y1="244" x2="117.3" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="117.3" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text><line x1="144" y1="24" x2="144" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="144" y1="244" x2="144" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="144" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">3</text><line x1="170.7" y1="24" x2="170.7" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="170.7" y1="244" x2="170.7" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="170.7" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">4</text><line x1="197.3" y1="24" x2="197.3" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="197.3" y1="244" x2="197.3" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="197.3" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">5</text><line x1="224" y1="24" x2="224" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="224" y1="244" x2="224" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="224" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">6</text><line x1="250.7" y1="24" x2="250.7" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="250.7" y1="244" x2="250.7" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="250.7" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">7</text><line x1="277.3" y1="24" x2="277.3" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="277.3" y1="244" x2="277.3" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="277.3" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">8</text><line x1="304" y1="24" x2="304" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="304" y1="244" x2="304" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="304" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">9</text><line x1="330.7" y1="24" x2="330.7" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="330.7" y1="244" x2="330.7" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="330.7" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">10</text><line x1="357.3" y1="24" x2="357.3" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="357.3" y1="244" x2="357.3" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="357.3" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">11</text><line x1="384" y1="24" x2="384" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="384" y1="244" x2="384" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="384" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">12</text><line x1="410.7" y1="24" x2="410.7" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="410.7" y1="244" x2="410.7" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="410.7" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">13</text><line x1="437.3" y1="24" x2="437.3" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="437.3" y1="244" x2="437.3" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="437.3" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">14</text><line x1="464" y1="24" x2="464" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="464" y1="244" x2="464" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="464" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">15</text><line x1="490.7" y1="24" x2="490.7" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="490.7" y1="244" x2="490.7" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="490.7" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">16</text><line x1="517.3" y1="24" x2="517.3" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="517.3" y1="244" x2="517.3" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="517.3" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">17</text><line x1="544" y1="24" x2="544" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="544" y1="244" x2="544" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="544" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">18</text><line x1="570.7" y1="24" x2="570.7" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="570.7" y1="244" x2="570.7" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="570.7" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">19</text><line x1="597.3" y1="24" x2="597.3" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="597.3" y1="244" x2="597.3" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="597.3" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">20</text><line x1="64" y1="244" x2="624" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="244" x2="64" y2="244" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="248" font-size="11" fill="#4a5a6a" text-anchor="end">0,00</text><line x1="64" y1="212.6" x2="624" y2="212.6" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="212.6" x2="64" y2="212.6" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="216.6" font-size="11" fill="#4a5a6a" text-anchor="end">0,10</text><line x1="64" y1="181.1" x2="624" y2="181.1" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="181.1" x2="64" y2="181.1" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="185.1" font-size="11" fill="#4a5a6a" text-anchor="end">0,20</text><line x1="64" y1="149.7" x2="624" y2="149.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="149.7" x2="64" y2="149.7" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="153.7" font-size="11" fill="#4a5a6a" text-anchor="end">0,30</text><line x1="64" y1="118.3" x2="624" y2="118.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="118.3" x2="64" y2="118.3" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="122.3" font-size="11" fill="#4a5a6a" text-anchor="end">0,40</text><line x1="64" y1="86.9" x2="624" y2="86.9" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="86.9" x2="64" y2="86.9" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="90.9" font-size="11" fill="#4a5a6a" text-anchor="end">0,50</text><line x1="64" y1="55.4" x2="624" y2="55.4" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="55.4" x2="64" y2="55.4" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="59.4" font-size="11" fill="#4a5a6a" text-anchor="end">0,60</text><line x1="64" y1="24" x2="624" y2="24" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="24" x2="64" y2="24" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="28" font-size="11" fill="#4a5a6a" text-anchor="end">0,70</text><line x1="64" y1="244" x2="624" y2="244" stroke="#4a5a6a" stroke-width="1.4"/><line x1="64" y1="24" x2="64" y2="244" stroke="#4a5a6a" stroke-width="1.4"/><text x="344" y="278" font-size="12" fill="#1c2733" text-anchor="middle">Número de contrastes independientes realizados (c)</text><text x="26" y="134" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 26 134)">P(al menos un falso positivo)</text>
+<line x1="64" y1="228.3" x2="624" y2="228.3" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="620" y="222.3" font-size="11.5" fill="#0f766e" text-anchor="end" font-weight="700">α nominal = 0,05</text>
+<path d="M90.7 228.3 L117.3 213.4 L144 199.2 L170.7 185.7 L197.3 172.9 L224 160.7 L250.7 149.2 L277.3 138.2 L304 127.8 L330.7 117.9 L357.3 108.5 L384 99.5 L410.7 91.1 L437.3 83 L464 75.3 L490.7 68 L517.3 61.1 L544 54.6 L570.7 48.3 L597.3 42.4" fill="none" stroke="#b3261e" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="90.7" cy="228.3" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="117.3" cy="213.4" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="144" cy="199.2" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="170.7" cy="185.7" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="197.3" cy="172.9" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="224" cy="160.7" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="250.7" cy="149.2" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="277.3" cy="138.2" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="304" cy="127.8" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="330.7" cy="117.9" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="357.3" cy="108.5" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="384" cy="99.5" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="410.7" cy="91.1" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="437.3" cy="83" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="464" cy="75.3" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="490.7" cy="68" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="517.3" cy="61.1" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="544" cy="54.6" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="570.7" cy="48.3" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="597.3" cy="42.4" r="3.6" fill="#b3261e" stroke="#fff" stroke-width="1"/>
+<circle cx="144" cy="199.2" r="5.5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="154" y="216.2" font-size="11.5" fill="#1f3a5f" font-weight="600">3 grupos → 3 pares: 0,143</text>
+<circle cx="224" cy="160.7" r="5.5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="216" y="151.7" font-size="11.5" fill="#1f3a5f" text-anchor="end" font-weight="600">4 grupos → 6 pares: 0,265</text>
+<circle cx="330.7" cy="117.9" r="5.5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="322.7" y="108.9" font-size="11.5" fill="#1f3a5f" text-anchor="end" font-weight="600">5 grupos → 10 pares: 0,401</text>
+<circle cx="464" cy="75.3" r="5.5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="456" y="66.3" font-size="11.5" fill="#1f3a5f" text-anchor="end" font-weight="600">6 grupos → 15 pares: 0,537</text>
+</svg>
+<!--/FIG-->
+<figcaption>Inflación del error de tipo I al multiplicar los contrastes al 5 %.</figcaption>
+</figure>
+
+<h3>La idea: comparar dos varianzas para decidir sobre medias</h3>
+
+<p>Parece una paradoja que se llame «análisis de la varianza» algo que compara medias. La clave está en que las medias de los grupos se consideran distintas si varían <b>más de lo que cabría esperar por la variabilidad natural de los individuos</b>. Se comparan, pues, dos variabilidades:</p>
+<ul>
+<li><b>Entre grupos</b> (<i>intergrupos</i>): cuánto se separan las medias de los grupos de la media global. Refleja el efecto del factor <b>más</b> el azar.</li>
+<li><b>Dentro de los grupos</b> (<i>intragrupos</i>, residual o error): cuánto varían los individuos de un mismo grupo. Refleja <b>solo</b> el azar.</li>
+</ul>
+
+<figure>
+<!--FIG:logica-->
+<svg viewBox="0 0 680 316" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="316" fill="#ffffff"/>
+<line x1="106.6" y1="44" x2="106.6" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="106.6" y1="244" x2="106.6" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="106.6" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro A</text><line x1="191" y1="44" x2="191" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="191" y1="244" x2="191" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="191" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro B</text><line x1="275.4" y1="44" x2="275.4" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="275.4" y1="244" x2="275.4" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="275.4" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro C</text><line x1="56" y1="244" x2="326" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="52" y1="244" x2="56" y2="244" stroke="#4a5a6a" stroke-width="1"/><text x="49" y="248" font-size="11" fill="#4a5a6a" text-anchor="end">0</text><line x1="56" y1="215.4" x2="326" y2="215.4" stroke="#e3e8ee" stroke-width="0.8"/><line x1="52" y1="215.4" x2="56" y2="215.4" stroke="#4a5a6a" stroke-width="1"/><text x="49" y="219.4" font-size="11" fill="#4a5a6a" text-anchor="end">2</text><line x1="56" y1="186.9" x2="326" y2="186.9" stroke="#e3e8ee" stroke-width="0.8"/><line x1="52" y1="186.9" x2="56" y2="186.9" stroke="#4a5a6a" stroke-width="1"/><text x="49" y="190.9" font-size="11" fill="#4a5a6a" text-anchor="end">4</text><line x1="56" y1="158.3" x2="326" y2="158.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="52" y1="158.3" x2="56" y2="158.3" stroke="#4a5a6a" stroke-width="1"/><text x="49" y="162.3" font-size="11" fill="#4a5a6a" text-anchor="end">6</text><line x1="56" y1="129.7" x2="326" y2="129.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="52" y1="129.7" x2="56" y2="129.7" stroke="#4a5a6a" stroke-width="1"/><text x="49" y="133.7" font-size="11" fill="#4a5a6a" text-anchor="end">8</text><line x1="56" y1="101.1" x2="326" y2="101.1" stroke="#e3e8ee" stroke-width="0.8"/><line x1="52" y1="101.1" x2="56" y2="101.1" stroke="#4a5a6a" stroke-width="1"/><text x="49" y="105.1" font-size="11" fill="#4a5a6a" text-anchor="end">10</text><line x1="56" y1="72.6" x2="326" y2="72.6" stroke="#e3e8ee" stroke-width="0.8"/><line x1="52" y1="72.6" x2="56" y2="72.6" stroke="#4a5a6a" stroke-width="1"/><text x="49" y="76.6" font-size="11" fill="#4a5a6a" text-anchor="end">12</text><line x1="56" y1="44" x2="326" y2="44" stroke="#e3e8ee" stroke-width="0.8"/><line x1="52" y1="44" x2="56" y2="44" stroke="#4a5a6a" stroke-width="1"/><text x="49" y="48" font-size="11" fill="#4a5a6a" text-anchor="end">14</text><line x1="56" y1="244" x2="326" y2="244" stroke="#4a5a6a" stroke-width="1.4"/><line x1="56" y1="44" x2="56" y2="244" stroke="#4a5a6a" stroke-width="1.4"/><text x="18" y="144" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 18 144)">Satisfacción (0–10)</text>
+<line x1="56" y1="144" x2="326" y2="144" stroke="#4a5a6a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="96.6" cy="180.4" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="101.6" cy="176.2" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="106.6" cy="172.6" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="111.6" cy="169" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="116.6" cy="164.8" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<line x1="82.6" y1="172.6" x2="130.6" y2="172.6" stroke="#b45309" stroke-width="2.6"/>
+<circle cx="181" cy="151.2" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="186" cy="148.2" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="191" cy="143.4" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="196" cy="141" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="201" cy="136.2" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<line x1="167" y1="144" x2="215" y2="144" stroke="#b45309" stroke-width="2.6"/>
+<circle cx="265.4" cy="122" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="270.4" cy="120.2" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="275.4" cy="115.4" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="280.4" cy="111.2" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="285.4" cy="108.2" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<line x1="251.4" y1="115.4" x2="299.4" y2="115.4" stroke="#b45309" stroke-width="2.6"/>
+<text x="191" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">Escenario 1: poca dispersión dentro</text>
+<text x="191" y="34" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="600">F grande → las medias difieren</text>
+<line x1="436.6" y1="44" x2="436.6" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="436.6" y1="244" x2="436.6" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="436.6" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro A</text><line x1="521" y1="44" x2="521" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="521" y1="244" x2="521" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="521" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro B</text><line x1="605.4" y1="44" x2="605.4" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="605.4" y1="244" x2="605.4" y2="248" stroke="#4a5a6a" stroke-width="1"/><text x="605.4" y="260" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro C</text><line x1="386" y1="244" x2="656" y2="244" stroke="#e3e8ee" stroke-width="0.8"/><line x1="382" y1="244" x2="386" y2="244" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="248" font-size="11" fill="#4a5a6a" text-anchor="end">0</text><line x1="386" y1="215.4" x2="656" y2="215.4" stroke="#e3e8ee" stroke-width="0.8"/><line x1="382" y1="215.4" x2="386" y2="215.4" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="219.4" font-size="11" fill="#4a5a6a" text-anchor="end">2</text><line x1="386" y1="186.9" x2="656" y2="186.9" stroke="#e3e8ee" stroke-width="0.8"/><line x1="382" y1="186.9" x2="386" y2="186.9" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="190.9" font-size="11" fill="#4a5a6a" text-anchor="end">4</text><line x1="386" y1="158.3" x2="656" y2="158.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="382" y1="158.3" x2="386" y2="158.3" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="162.3" font-size="11" fill="#4a5a6a" text-anchor="end">6</text><line x1="386" y1="129.7" x2="656" y2="129.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="382" y1="129.7" x2="386" y2="129.7" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="133.7" font-size="11" fill="#4a5a6a" text-anchor="end">8</text><line x1="386" y1="101.1" x2="656" y2="101.1" stroke="#e3e8ee" stroke-width="0.8"/><line x1="382" y1="101.1" x2="386" y2="101.1" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="105.1" font-size="11" fill="#4a5a6a" text-anchor="end">10</text><line x1="386" y1="72.6" x2="656" y2="72.6" stroke="#e3e8ee" stroke-width="0.8"/><line x1="382" y1="72.6" x2="386" y2="72.6" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="76.6" font-size="11" fill="#4a5a6a" text-anchor="end">12</text><line x1="386" y1="44" x2="656" y2="44" stroke="#e3e8ee" stroke-width="0.8"/><line x1="382" y1="44" x2="386" y2="44" stroke="#4a5a6a" stroke-width="1"/><text x="379" y="48" font-size="11" fill="#4a5a6a" text-anchor="end">14</text><line x1="386" y1="244" x2="656" y2="244" stroke="#4a5a6a" stroke-width="1.4"/><line x1="386" y1="44" x2="386" y2="244" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="386" y1="144" x2="656" y2="144" stroke="#4a5a6a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="426.6" cy="215.3" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="431.6" cy="192.3" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="436.6" cy="172.6" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="441.6" cy="152.9" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="446.6" cy="129.9" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<line x1="412.6" y1="172.6" x2="460.6" y2="172.6" stroke="#b45309" stroke-width="2.6"/>
+<circle cx="511" cy="183.4" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="516" cy="167" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="521" cy="140.7" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="526" cy="127.6" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="531" cy="101.3" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<line x1="497" y1="144" x2="545" y2="144" stroke="#b45309" stroke-width="2.6"/>
+<circle cx="595.4" cy="151.6" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="600.4" cy="141.7" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="605.4" cy="115.4" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="610.4" cy="92.4" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<circle cx="615.4" cy="76" r="4" fill="#2f5d8a" stroke="#fff" stroke-width="0.8" fill-opacity="0.8"/>
+<line x1="581.4" y1="115.4" x2="629.4" y2="115.4" stroke="#b45309" stroke-width="2.6"/>
+<text x="521" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">Escenario 2: mucha dispersión dentro</text>
+<text x="521" y="34" font-size="11.5" fill="#b3261e" text-anchor="middle" font-weight="600">F pequeña → no se puede afirmar</text>
+<line x1="246" y1="286" x2="270" y2="286" stroke="#b45309" stroke-width="2.6"/>
+<text x="276" y="290" font-size="11.5" fill="#1c2733">media del grupo (5, 7 y 9 en los dos escenarios)</text>
+<line x1="246" y1="304" x2="270" y2="304" stroke="#4a5a6a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="276" y="308" font-size="11.5" fill="#1c2733">media global = 7</text>
+</svg>
+<!--/FIG-->
+<figcaption>Las medias de los grupos (5, 7 y 9) son idénticas en los dos escenarios. Solo en el primero se puede afirmar con seguridad que los centros difieren, porque la dispersión interna es pequeña.</figcaption>
+</figure>
+
+<h3>El modelo y la descomposición de la variabilidad</h3>
+
+<p>El modelo del ANOVA de un factor escribe cada observación como suma de tres piezas:</p>
+<div class="formula">\[ y_{ij} = \mu + \alpha_i + \varepsilon_{ij} \]</div>
+<p>donde \(\mu\) es la media general, \(\alpha_i\) el <b>efecto</b> de pertenecer al grupo \(i\) (\(\mu_i - \mu\)) y \(\varepsilon_{ij}\) el <b>error</b> o desviación individual. Con esta notación, \(H_0\) dice que todos los efectos \(\alpha_i\) son cero.</p>
+
+<p><b>Datos del ejemplo</b> (satisfacción de 0 a 10 de cinco estudiantes de cada centro):</p>
+<table class="num compacta">
+<thead><tr><th>Centro</th><th>Puntuaciones</th><th>\(n_i\)</th><th>Media \(\bar{y}_i\)</th><th>Suma de cuadrados dentro</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>3, 4, 5, 6, 7</td><td>5</td><td>5</td><td>4+1+0+1+4 = 10</td></tr>
+<tr><td>B</td><td>5, 7, 7, 8, 8</td><td>5</td><td>7</td><td>4+0+0+1+1 = 6</td></tr>
+<tr><td>C</td><td>8, 8, 9, 10, 10</td><td>5</td><td>9</td><td>1+1+0+1+1 = 4</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>15</b></td><td><b>7</b></td><td><b>20</b></td></tr>
+</tbody>
+</table>
+
+<figure>
+<!--FIG:descomp-->
+<svg viewBox="0 0 680 318" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="318" fill="#ffffff"/>
+<line x1="138.8" y1="20" x2="138.8" y2="280" stroke="#e3e8ee" stroke-width="0.8"/><line x1="138.8" y1="280" x2="138.8" y2="284" stroke="#4a5a6a" stroke-width="1"/><text x="138.8" y="296" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro A (ȳ = 5)</text><line x1="270" y1="20" x2="270" y2="280" stroke="#e3e8ee" stroke-width="0.8"/><line x1="270" y1="280" x2="270" y2="284" stroke="#4a5a6a" stroke-width="1"/><text x="270" y="296" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro B (ȳ = 7)</text><line x1="401.2" y1="20" x2="401.2" y2="280" stroke="#e3e8ee" stroke-width="0.8"/><line x1="401.2" y1="280" x2="401.2" y2="284" stroke="#4a5a6a" stroke-width="1"/><text x="401.2" y="296" font-size="11" fill="#4a5a6a" text-anchor="middle">Centro C (ȳ = 9)</text><line x1="60" y1="280" x2="480" y2="280" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="280" x2="60" y2="280" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="284" font-size="11" fill="#4a5a6a" text-anchor="end">2</text><line x1="60" y1="251.1" x2="480" y2="251.1" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="251.1" x2="60" y2="251.1" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="255.1" font-size="11" fill="#4a5a6a" text-anchor="end">3</text><line x1="60" y1="222.2" x2="480" y2="222.2" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="222.2" x2="60" y2="222.2" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="226.2" font-size="11" fill="#4a5a6a" text-anchor="end">4</text><line x1="60" y1="193.3" x2="480" y2="193.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="193.3" x2="60" y2="193.3" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="197.3" font-size="11" fill="#4a5a6a" text-anchor="end">5</text><line x1="60" y1="164.4" x2="480" y2="164.4" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="164.4" x2="60" y2="164.4" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="168.4" font-size="11" fill="#4a5a6a" text-anchor="end">6</text><line x1="60" y1="135.6" x2="480" y2="135.6" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="135.6" x2="60" y2="135.6" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="139.6" font-size="11" fill="#4a5a6a" text-anchor="end">7</text><line x1="60" y1="106.7" x2="480" y2="106.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="106.7" x2="60" y2="106.7" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="110.7" font-size="11" fill="#4a5a6a" text-anchor="end">8</text><line x1="60" y1="77.8" x2="480" y2="77.8" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="77.8" x2="60" y2="77.8" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="81.8" font-size="11" fill="#4a5a6a" text-anchor="end">9</text><line x1="60" y1="48.9" x2="480" y2="48.9" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="48.9" x2="60" y2="48.9" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="52.9" font-size="11" fill="#4a5a6a" text-anchor="end">10</text><line x1="60" y1="20" x2="480" y2="20" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="20" x2="60" y2="20" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="24" font-size="11" fill="#4a5a6a" text-anchor="end">11</text><line x1="60" y1="280" x2="480" y2="280" stroke="#4a5a6a" stroke-width="1.4"/><line x1="60" y1="20" x2="60" y2="280" stroke="#4a5a6a" stroke-width="1.4"/><text x="22" y="150" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 22 150)">Satisfacción con la docencia</text>
+<line x1="60" y1="135.6" x2="480" y2="135.6" stroke="#4a5a6a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="66" y="129.6" font-size="11.5" fill="#4a5a6a" font-weight="700">media global ȳ.. = 7</text>
+<circle cx="116.8" cy="251.1" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="116.8" cy="222.2" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="116.8" cy="193.3" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="116.8" cy="164.4" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="116.8" cy="135.6" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<line x1="98.8" y1="193.3" x2="178.8" y2="193.3" stroke="#b45309" stroke-width="2.8"/>
+<circle cx="248" cy="193.3" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="248" cy="135.6" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="259" cy="135.6" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="248" cy="106.7" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="259" cy="106.7" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<line x1="230" y1="135.6" x2="310" y2="135.6" stroke="#b45309" stroke-width="2.8"/>
+<circle cx="379.2" cy="106.7" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="390.2" cy="106.7" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="379.2" cy="77.8" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="379.2" cy="48.9" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<circle cx="390.2" cy="48.9" r="4.5" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<line x1="361.2" y1="77.8" x2="441.2" y2="77.8" stroke="#b45309" stroke-width="2.8"/>
+<circle cx="390.2" cy="48.9" r="6.5" fill="none" stroke="#b3261e" stroke-width="2"/>
+<line x1="403.2" y1="48.9" x2="487.2" y2="48.9" stroke="#b3261e" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="453.2" y1="135.6" x2="453.2" y2="78.8" stroke="#0f766e" stroke-width="2.4" marker-end="url(#fl-teal)"/>
+<line x1="453.2" y1="77.8" x2="453.2" y2="49.9" stroke="#5b3f8c" stroke-width="2.4" marker-end="url(#fl-vio)"/>
+<line x1="483.2" y1="135.6" x2="483.2" y2="49.9" stroke="#b3261e" stroke-width="2.4" marker-end="url(#fl-rojo)"/>
+<rect x="498" y="30" width="172" height="220" rx="6" fill="#f4f6f8" stroke="#d5dce4" stroke-width="1"/>
+<text x="508" y="50" font-size="12.5" fill="#b3261e" font-weight="700">Estudiante con y = 10</text>
+<text x="508" y="66" font-size="12.5" fill="#b3261e" font-weight="700">del centro C</text>
+<text x="508" y="96" font-size="11.5" fill="#b3261e" font-weight="700">Desviación total</text>
+<text x="508" y="111" font-size="11.5" fill="#1c2733">10 − 7 = 3</text>
+<text x="508" y="138" font-size="11.5" fill="#0f766e" font-weight="700">= efecto del centro</text>
+<text x="508" y="153" font-size="11.5" fill="#1c2733">   9 − 7 = 2  (ENTRE)</text>
+<text x="508" y="180" font-size="11.5" fill="#5b3f8c" font-weight="700">+ desviación individual</text>
+<text x="508" y="195" font-size="11.5" fill="#1c2733">   10 − 9 = 1  (DENTRO)</text>
+<text x="508" y="226" font-size="13" fill="#1f3a5f" font-weight="700">3 = 2 + 1</text>
+</svg>
+<!--/FIG-->
+<figcaption>La desviación de cada persona respecto de la media global se parte en dos: la de su grupo respecto de la global y la suya respecto de su grupo.</figcaption>
+</figure>
+
+<p>Elevando al cuadrado y sumando para todos los individuos se obtiene la <b>identidad fundamental</b> (demostrada en el tema 7, apartado de la varianza con subgrupos: el doble producto se anula):</p>
+
+<div class="formula">\[ \underbrace{\sum_i\sum_j (y_{ij}-\bar{y})^2}_{SC_{Total}} = \underbrace{\sum_i n_i(\bar{y}_i - \bar{y})^2}_{SC_{Entre}} + \underbrace{\sum_i\sum_j (y_{ij}-\bar{y}_i)^2}_{SC_{Dentro}} \]</div>
+
+<h3>La tabla ANOVA paso a paso</h3>
+
+<div class="caja ejemplo" data-titulo="Resolución completa">
+<ol class="pasos">
+<li><b>Suma de cuadrados entre</b>: \(5(5-7)^2 + 5(7-7)^2 + 5(9-7)^2 = 20 + 0 + 20 = 40\).</li>
+<li><b>Suma de cuadrados dentro</b>: \(10 + 6 + 4 = 20\).</li>
+<li><b>Total</b>: \(40 + 20 = 60\).</li>
+<li><b>Grados de libertad</b>. Entre: \(k - 1 = 3 - 1 = 2\) (las desviaciones de las \(k\) medias suman cero). Dentro: \(n - k = 15 - 3 = 12\) (se pierde uno por grupo). Total: \(n - 1 = 14\).</li>
+<li><b>Medias cuadráticas</b> = suma de cuadrados / grados de libertad: \(40/2 = 20\) y \(20/12 = 1{,}667\).</li>
+<li><b>Estadístico F</b> = media cuadrática entre / media cuadrática dentro: \(20/1{,}667 = 12\).</li>
+<li><b>Decisión</b>: el valor crítico de \(F\) con 2 y 12 grados de libertad al 5 % es 3,89. Como \(12 > 3{,}89\) (p = 0,0014), se <b>rechaza</b> \(H_0\): la satisfacción media no es igual en los tres centros.</li>
+</ol>
+</div>
+
+<table class="num compacta">
+<thead><tr><th>Fuente de variación</th><th>Suma de cuadrados</th><th>gl</th><th>Media cuadrática</th><th>F</th><th>Sig.</th></tr></thead>
+<tbody>
+<tr><td>Entre grupos (factor)</td><td>40</td><td>\(k-1 = 2\)</td><td>20</td><td><b>12</b></td><td>0,001</td></tr>
+<tr><td>Dentro de los grupos (error)</td><td>20</td><td>\(n-k = 12\)</td><td>1,667</td><td></td><td></td></tr>
+<tr><td><b>Total</b></td><td><b>60</b></td><td>\(n-1 = 14\)</td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<figure>
+<!--FIG:fdist-->
+<svg viewBox="0 0 680 300" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="300" fill="#ffffff"/>
+<line x1="60" y1="24" x2="60" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="254" x2="60" y2="258" stroke="#4a5a6a" stroke-width="1"/><text x="60" y="270" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text><line x1="142.9" y1="24" x2="142.9" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="142.9" y1="254" x2="142.9" y2="258" stroke="#4a5a6a" stroke-width="1"/><text x="142.9" y="270" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text><line x1="225.7" y1="24" x2="225.7" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="225.7" y1="254" x2="225.7" y2="258" stroke="#4a5a6a" stroke-width="1"/><text x="225.7" y="270" font-size="11" fill="#4a5a6a" text-anchor="middle">4</text><line x1="308.6" y1="24" x2="308.6" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="308.6" y1="254" x2="308.6" y2="258" stroke="#4a5a6a" stroke-width="1"/><text x="308.6" y="270" font-size="11" fill="#4a5a6a" text-anchor="middle">6</text><line x1="391.4" y1="24" x2="391.4" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="391.4" y1="254" x2="391.4" y2="258" stroke="#4a5a6a" stroke-width="1"/><text x="391.4" y="270" font-size="11" fill="#4a5a6a" text-anchor="middle">8</text><line x1="474.3" y1="24" x2="474.3" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="474.3" y1="254" x2="474.3" y2="258" stroke="#4a5a6a" stroke-width="1"/><text x="474.3" y="270" font-size="11" fill="#4a5a6a" text-anchor="middle">10</text><line x1="557.1" y1="24" x2="557.1" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="557.1" y1="254" x2="557.1" y2="258" stroke="#4a5a6a" stroke-width="1"/><text x="557.1" y="270" font-size="11" fill="#4a5a6a" text-anchor="middle">12</text><line x1="640" y1="24" x2="640" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="640" y1="254" x2="640" y2="258" stroke="#4a5a6a" stroke-width="1"/><text x="640" y="270" font-size="11" fill="#4a5a6a" text-anchor="middle">14</text><line x1="60" y1="254" x2="640" y2="254" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="254" x2="60" y2="254" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="258" font-size="11" fill="#4a5a6a" text-anchor="end">0</text><line x1="60" y1="208" x2="640" y2="208" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="208" x2="60" y2="208" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="212" font-size="11" fill="#4a5a6a" text-anchor="end">0,2</text><line x1="60" y1="162" x2="640" y2="162" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="162" x2="60" y2="162" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="166" font-size="11" fill="#4a5a6a" text-anchor="end">0,4</text><line x1="60" y1="116" x2="640" y2="116" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="116" x2="60" y2="116" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="120" font-size="11" fill="#4a5a6a" text-anchor="end">0,6</text><line x1="60" y1="70" x2="640" y2="70" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="70" x2="60" y2="70" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="74" font-size="11" fill="#4a5a6a" text-anchor="end">0,8</text><line x1="60" y1="24" x2="640" y2="24" stroke="#e3e8ee" stroke-width="0.8"/><line x1="56" y1="24" x2="60" y2="24" stroke="#4a5a6a" stroke-width="1"/><text x="53" y="28" font-size="11" fill="#4a5a6a" text-anchor="end">1</text><line x1="60" y1="254" x2="640" y2="254" stroke="#4a5a6a" stroke-width="1.4"/><line x1="60" y1="24" x2="60" y2="254" stroke="#4a5a6a" stroke-width="1.4"/><text x="350" y="288" font-size="12" fill="#1c2733" text-anchor="middle">Valor del estadístico F</text><text x="22" y="139" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 22 139)">Densidad</text>
+<path d="M221 254 L221.6 247.1 L222.8 247.2 L223.9 247.4 L225.1 247.5 L226.2 247.6 L227.4 247.7 L228.6 247.9 L229.7 248 L230.9 248.1 L232.1 248.2 L233.2 248.3 L234.4 248.4 L235.5 248.5 L236.7 248.6 L237.9 248.7 L239 248.8 L240.2 248.9 L241.4 249 L242.5 249.1 L243.7 249.2 L244.8 249.3 L246 249.4 L247.2 249.5 L248.3 249.6 L249.5 249.6 L250.6 249.7 L251.8 249.8 L253 249.9 L254.1 250 L255.3 250 L256.5 250.1 L257.6 250.2 L258.8 250.2 L259.9 250.3 L261.1 250.4 L262.3 250.4 L263.4 250.5 L264.6 250.6 L265.8 250.6 L266.9 250.7 L268.1 250.7 L269.2 250.8 L270.4 250.9 L271.6 250.9 L272.7 251 L273.9 251 L275.1 251.1 L276.2 251.1 L277.4 251.2 L278.5 251.2 L279.7 251.3 L280.9 251.3 L282 251.4 L283.2 251.4 L284.4 251.5 L285.5 251.5 L286.7 251.5 L287.8 251.6 L289 251.6 L290.2 251.7 L291.3 251.7 L292.5 251.7 L293.7 251.8 L294.8 251.8 L296 251.8 L297.1 251.9 L298.3 251.9 L299.5 252 L300.6 252 L301.8 252 L302.9 252.1 L304.1 252.1 L305.3 252.1 L306.4 252.1 L307.6 252.2 L308.8 252.2 L309.9 252.2 L311.1 252.3 L312.2 252.3 L313.4 252.3 L314.6 252.3 L315.7 252.4 L316.9 252.4 L318.1 252.4 L319.2 252.5 L320.4 252.5 L321.5 252.5 L322.7 252.5 L323.9 252.5 L325 252.6 L326.2 252.6 L327.4 252.6 L328.5 252.6 L329.7 252.7 L330.8 252.7 L332 252.7 L333.2 252.7 L334.3 252.7 L335.5 252.8 L336.7 252.8 L337.8 252.8 L339 252.8 L340.1 252.8 L341.3 252.9 L342.5 252.9 L343.6 252.9 L344.8 252.9 L346 252.9 L347.1 252.9 L348.3 253 L349.4 253 L350.6 253 L351.8 253 L352.9 253 L354.1 253 L355.3 253 L356.4 253.1 L357.6 253.1 L358.7 253.1 L359.9 253.1 L361.1 253.1 L362.2 253.1 L363.4 253.1 L364.5 253.1 L365.7 253.2 L366.9 253.2 L368 253.2 L369.2 253.2 L370.4 253.2 L371.5 253.2 L372.7 253.2 L373.8 253.2 L375 253.3 L376.2 253.3 L377.3 253.3 L378.5 253.3 L379.7 253.3 L380.8 253.3 L382 253.3 L383.1 253.3 L384.3 253.3 L385.5 253.3 L386.6 253.4 L387.8 253.4 L389 253.4 L390.1 253.4 L391.3 253.4 L392.4 253.4 L393.6 253.4 L394.8 253.4 L395.9 253.4 L397.1 253.4 L398.3 253.4 L399.4 253.4 L400.6 253.5 L401.7 253.5 L402.9 253.5 L404.1 253.5 L405.2 253.5 L406.4 253.5 L407.6 253.5 L408.7 253.5 L409.9 253.5 L411 253.5 L412.2 253.5 L413.4 253.5 L414.5 253.5 L415.7 253.5 L416.8 253.5 L418 253.6 L419.2 253.6 L420.3 253.6 L421.5 253.6 L422.7 253.6 L423.8 253.6 L425 253.6 L426.1 253.6 L427.3 253.6 L428.5 253.6 L429.6 253.6 L430.8 253.6 L432 253.6 L433.1 253.6 L434.3 253.6 L435.4 253.6 L436.6 253.6 L437.8 253.6 L438.9 253.6 L440.1 253.7 L441.3 253.7 L442.4 253.7 L443.6 253.7 L444.7 253.7 L445.9 253.7 L447.1 253.7 L448.2 253.7 L449.4 253.7 L450.6 253.7 L451.7 253.7 L452.9 253.7 L454 253.7 L455.2 253.7 L456.4 253.7 L457.5 253.7 L458.7 253.7 L459.9 253.7 L461 253.7 L462.2 253.7 L463.3 253.7 L464.5 253.7 L465.7 253.7 L466.8 253.7 L468 253.7 L469.2 253.7 L470.3 253.7 L471.5 253.8 L472.6 253.8 L473.8 253.8 L475 253.8 L476.1 253.8 L477.3 253.8 L478.4 253.8 L479.6 253.8 L480.8 253.8 L481.9 253.8 L483.1 253.8 L484.3 253.8 L485.4 253.8 L486.6 253.8 L487.7 253.8 L488.9 253.8 L490.1 253.8 L491.2 253.8 L492.4 253.8 L493.6 253.8 L494.7 253.8 L495.9 253.8 L497 253.8 L498.2 253.8 L499.4 253.8 L500.5 253.8 L501.7 253.8 L502.9 253.8 L504 253.8 L505.2 253.8 L506.3 253.8 L507.5 253.8 L508.7 253.8 L509.8 253.8 L511 253.8 L512.2 253.8 L513.3 253.8 L514.5 253.8 L515.6 253.8 L516.8 253.8 L518 253.8 L519.1 253.8 L520.3 253.9 L521.5 253.9 L522.6 253.9 L523.8 253.9 L524.9 253.9 L526.1 253.9 L527.3 253.9 L528.4 253.9 L529.6 253.9 L530.7 253.9 L531.9 253.9 L533.1 253.9 L534.2 253.9 L535.4 253.9 L536.6 253.9 L537.7 253.9 L538.9 253.9 L540 253.9 L541.2 253.9 L542.4 253.9 L543.5 253.9 L544.7 253.9 L545.9 253.9 L547 253.9 L548.2 253.9 L549.3 253.9 L550.5 253.9 L551.7 253.9 L552.8 253.9 L554 253.9 L555.2 253.9 L556.3 253.9 L557.5 253.9 L558.6 253.9 L559.8 253.9 L561 253.9 L562.1 253.9 L563.3 253.9 L564.5 253.9 L565.6 253.9 L566.8 253.9 L567.9 253.9 L569.1 253.9 L570.3 253.9 L571.4 253.9 L572.6 253.9 L573.8 253.9 L574.9 253.9 L576.1 253.9 L577.2 253.9 L578.4 253.9 L579.6 253.9 L580.7 253.9 L581.9 253.9 L583.1 253.9 L584.2 253.9 L585.4 253.9 L586.5 253.9 L587.7 253.9 L588.9 253.9 L590 253.9 L591.2 253.9 L592.3 253.9 L593.5 253.9 L594.7 253.9 L595.8 253.9 L597 253.9 L598.2 253.9 L599.3 253.9 L600.5 253.9 L601.6 253.9 L602.8 253.9 L604 253.9 L605.1 253.9 L606.3 253.9 L607.5 253.9 L608.6 253.9 L609.8 253.9 L610.9 253.9 L612.1 253.9 L613.3 253.9 L614.4 253.9 L615.6 253.9 L616.8 253.9 L617.9 253.9 L619.1 253.9 L620.2 253.9 L621.4 253.9 L622.6 253.9 L623.7 253.9 L624.9 253.9 L626.1 253.9 L627.2 253.9 L628.4 253.9 L629.5 253.9 L630.7 253.9 L631.9 253.9 L633 253.9 L634.2 253.9 L635.4 253.9 L636.5 253.9 L637.7 253.9 L638.8 253.9 L640 253.9 L640 254 Z" fill="#b3261e" stroke="none" stroke-width="0" fill-opacity="0.6" stroke-linejoin="round"/>
+<path d="M60 253.9 L61.2 244.8 L62.4 230.7 L63.5 215.1 L64.7 199.2 L65.9 183.8 L67 169.4 L68.2 156.1 L69.3 144 L70.5 133.3 L71.7 123.8 L72.8 115.7 L74 108.7 L75.2 102.9 L76.3 98.2 L77.5 94.5 L78.6 91.7 L79.8 89.7 L81 88.4 L82.1 87.9 L83.3 87.9 L84.4 88.5 L85.6 89.6 L86.8 91.1 L87.9 92.9 L89.1 95.1 L90.3 97.6 L91.4 100.3 L92.6 103.2 L93.7 106.2 L94.9 109.4 L96.1 112.7 L97.2 116.1 L98.4 119.5 L99.6 123 L100.7 126.5 L101.9 130 L103 133.6 L104.2 137.1 L105.4 140.5 L106.5 144 L107.7 147.3 L108.9 150.7 L110 154 L111.2 157.2 L112.3 160.3 L113.5 163.4 L114.7 166.4 L115.8 169.4 L117 172.2 L118.2 175 L119.3 177.8 L120.5 180.4 L121.6 183 L122.8 185.5 L124 187.9 L125.1 190.2 L126.3 192.5 L127.5 194.7 L128.6 196.8 L129.8 198.9 L130.9 200.9 L132.1 202.8 L133.3 204.6 L134.4 206.4 L135.6 208.2 L136.7 209.8 L137.9 211.5 L139.1 213 L140.2 214.5 L141.4 216 L142.6 217.4 L143.7 218.7 L144.9 220 L146 221.3 L147.2 222.5 L148.4 223.6 L149.5 224.7 L150.7 225.8 L151.9 226.8 L153 227.8 L154.2 228.8 L155.3 229.7 L156.5 230.6 L157.7 231.5 L158.8 232.3 L160 233.1 L161.2 233.9 L162.3 234.6 L163.5 235.3 L164.6 236 L165.8 236.6 L167 237.3 L168.1 237.9 L169.3 238.5 L170.5 239 L171.6 239.6 L172.8 240.1 L173.9 240.6 L175.1 241.1 L176.3 241.5 L177.4 242 L178.6 242.4 L179.8 242.8 L180.9 243.2 L182.1 243.6 L183.2 244 L184.4 244.3 L185.6 244.7 L186.7 245 L187.9 245.3 L189.1 245.6 L190.2 245.9 L191.4 246.2 L192.5 246.5 L193.7 246.7 L194.9 247 L196 247.2 L197.2 247.5 L198.3 247.7 L199.5 247.9 L200.7 248.1 L201.8 248.3 L203 248.5 L204.2 248.7 L205.3 248.9 L206.5 249.1 L207.6 249.2 L208.8 249.4 L210 249.5 L211.1 249.7 L212.3 249.8 L213.5 250 L214.6 250.1 L215.8 250.2 L216.9 250.4 L218.1 250.5 L219.3 250.6 L220.4 250.7 L221.6 250.8 L222.8 250.9 L223.9 251 L225.1 251.1 L226.2 251.2 L227.4 251.3 L228.6 251.4 L229.7 251.5 L230.9 251.6 L232.1 251.6 L233.2 251.7 L234.4 251.8 L235.5 251.9 L236.7 251.9 L237.9 252 L239 252.1 L240.2 252.1 L241.4 252.2 L242.5 252.2 L243.7 252.3 L244.8 252.4 L246 252.4 L247.2 252.5 L248.3 252.5 L249.5 252.6 L250.6 252.6 L251.8 252.6 L253 252.7 L254.1 252.7 L255.3 252.8 L256.5 252.8 L257.6 252.8 L258.8 252.9 L259.9 252.9 L261.1 252.9 L262.3 253 L263.4 253 L264.6 253 L265.8 253.1 L266.9 253.1 L268.1 253.1 L269.2 253.1 L270.4 253.2 L271.6 253.2 L272.7 253.2 L273.9 253.2 L275.1 253.3 L276.2 253.3 L277.4 253.3 L278.5 253.3 L279.7 253.3 L280.9 253.4 L282 253.4 L283.2 253.4 L284.4 253.4 L285.5 253.4 L286.7 253.5 L287.8 253.5 L289 253.5 L290.2 253.5 L291.3 253.5 L292.5 253.5 L293.7 253.5 L294.8 253.6 L296 253.6 L297.1 253.6 L298.3 253.6 L299.5 253.6 L300.6 253.6 L301.8 253.6 L302.9 253.6 L304.1 253.6 L305.3 253.7 L306.4 253.7 L307.6 253.7 L308.8 253.7 L309.9 253.7 L311.1 253.7 L312.2 253.7 L313.4 253.7 L314.6 253.7 L315.7 253.7 L316.9 253.7 L318.1 253.7 L319.2 253.8 L320.4 253.8 L321.5 253.8 L322.7 253.8 L323.9 253.8 L325 253.8 L326.2 253.8 L327.4 253.8 L328.5 253.8 L329.7 253.8 L330.8 253.8 L332 253.8 L333.2 253.8 L334.3 253.8 L335.5 253.8 L336.7 253.8 L337.8 253.8 L339 253.8 L340.1 253.8 L341.3 253.9 L342.5 253.9 L343.6 253.9 L344.8 253.9 L346 253.9 L347.1 253.9 L348.3 253.9 L349.4 253.9 L350.6 253.9 L351.8 253.9 L352.9 253.9 L354.1 253.9 L355.3 253.9 L356.4 253.9 L357.6 253.9 L358.7 253.9 L359.9 253.9 L361.1 253.9 L362.2 253.9 L363.4 253.9 L364.5 253.9 L365.7 253.9 L366.9 253.9 L368 253.9 L369.2 253.9 L370.4 253.9 L371.5 253.9 L372.7 253.9 L373.8 253.9 L375 253.9 L376.2 253.9 L377.3 253.9 L378.5 253.9 L379.7 253.9 L380.8 253.9 L382 253.9 L383.1 253.9 L384.3 253.9 L385.5 253.9 L386.6 253.9 L387.8 253.9 L389 253.9 L390.1 253.9 L391.3 253.9 L392.4 254 L393.6 254 L394.8 254 L395.9 254 L397.1 254 L398.3 254 L399.4 254 L400.6 254 L401.7 254 L402.9 254 L404.1 254 L405.2 254 L406.4 254 L407.6 254 L408.7 254 L409.9 254 L411 254 L412.2 254 L413.4 254 L414.5 254 L415.7 254 L416.8 254 L418 254 L419.2 254 L420.3 254 L421.5 254 L422.7 254 L423.8 254 L425 254 L426.1 254 L427.3 254 L428.5 254 L429.6 254 L430.8 254 L432 254 L433.1 254 L434.3 254 L435.4 254 L436.6 254 L437.8 254 L438.9 254 L440.1 254 L441.3 254 L442.4 254 L443.6 254 L444.7 254 L445.9 254 L447.1 254 L448.2 254 L449.4 254 L450.6 254 L451.7 254 L452.9 254 L454 254 L455.2 254 L456.4 254 L457.5 254 L458.7 254 L459.9 254 L461 254 L462.2 254 L463.3 254 L464.5 254 L465.7 254 L466.8 254 L468 254 L469.2 254 L470.3 254 L471.5 254 L472.6 254 L473.8 254 L475 254 L476.1 254 L477.3 254 L478.4 254 L479.6 254 L480.8 254 L481.9 254 L483.1 254 L484.3 254 L485.4 254 L486.6 254 L487.7 254 L488.9 254 L490.1 254 L491.2 254 L492.4 254 L493.6 254 L494.7 254 L495.9 254 L497 254 L498.2 254 L499.4 254 L500.5 254 L501.7 254 L502.9 254 L504 254 L505.2 254 L506.3 254 L507.5 254 L508.7 254 L509.8 254 L511 254 L512.2 254 L513.3 254 L514.5 254 L515.6 254 L516.8 254 L518 254 L519.1 254 L520.3 254 L521.5 254 L522.6 254 L523.8 254 L524.9 254 L526.1 254 L527.3 254 L528.4 254 L529.6 254 L530.7 254 L531.9 254 L533.1 254 L534.2 254 L535.4 254 L536.6 254 L537.7 254 L538.9 254 L540 254 L541.2 254 L542.4 254 L543.5 254 L544.7 254 L545.9 254 L547 254 L548.2 254 L549.3 254 L550.5 254 L551.7 254 L552.8 254 L554 254 L555.2 254 L556.3 254 L557.5 254 L558.6 254 L559.8 254 L561 254 L562.1 254 L563.3 254 L564.5 254 L565.6 254 L566.8 254 L567.9 254 L569.1 254 L570.3 254 L571.4 254 L572.6 254 L573.8 254 L574.9 254 L576.1 254 L577.2 254 L578.4 254 L579.6 254 L580.7 254 L581.9 254 L583.1 254 L584.2 254 L585.4 254 L586.5 254 L587.7 254 L588.9 254 L590 254 L591.2 254 L592.3 254 L593.5 254 L594.7 254 L595.8 254 L597 254 L598.2 254 L599.3 254 L600.5 254 L601.6 254 L602.8 254 L604 254 L605.1 254 L606.3 254 L607.5 254 L608.6 254 L609.8 254 L610.9 254 L612.1 254 L613.3 254 L614.4 254 L615.6 254 L616.8 254 L617.9 254 L619.1 254 L620.2 254 L621.4 254 L622.6 254 L623.7 254 L624.9 254 L626.1 254 L627.2 254 L628.4 254 L629.5 254 L630.7 254 L631.9 254 L633 254 L634.2 254 L635.4 254 L636.5 254 L637.7 254 L638.8 254 L640 254" fill="none" stroke="#4a5a6a" stroke-width="1.4" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M60 24.3 L61.2 31.6 L62.4 38.8 L63.5 45.6 L64.7 52.2 L65.9 58.6 L67 64.7 L68.2 70.6 L69.3 76.3 L70.5 81.8 L71.7 87.2 L72.8 92.3 L74 97.2 L75.2 102 L76.3 106.6 L77.5 111.1 L78.6 115.3 L79.8 119.5 L81 123.5 L82.1 127.4 L83.3 131.1 L84.4 134.7 L85.6 138.2 L86.8 141.6 L87.9 144.9 L89.1 148 L90.3 151.1 L91.4 154 L92.6 156.9 L93.7 159.7 L94.9 162.3 L96.1 164.9 L97.2 167.4 L98.4 169.8 L99.6 172.2 L100.7 174.5 L101.9 176.7 L103 178.8 L104.2 180.9 L105.4 182.9 L106.5 184.8 L107.7 186.7 L108.9 188.5 L110 190.3 L111.2 192 L112.3 193.6 L113.5 195.2 L114.7 196.8 L115.8 198.3 L117 199.8 L118.2 201.2 L119.3 202.6 L120.5 203.9 L121.6 205.2 L122.8 206.5 L124 207.7 L125.1 208.9 L126.3 210 L127.5 211.2 L128.6 212.2 L129.8 213.3 L130.9 214.3 L132.1 215.3 L133.3 216.3 L134.4 217.2 L135.6 218.1 L136.7 219 L137.9 219.9 L139.1 220.7 L140.2 221.5 L141.4 222.3 L142.6 223.1 L143.7 223.9 L144.9 224.6 L146 225.3 L147.2 226 L148.4 226.6 L149.5 227.3 L150.7 227.9 L151.9 228.5 L153 229.1 L154.2 229.7 L155.3 230.3 L156.5 230.9 L157.7 231.4 L158.8 231.9 L160 232.4 L161.2 232.9 L162.3 233.4 L163.5 233.9 L164.6 234.3 L165.8 234.8 L167 235.2 L168.1 235.6 L169.3 236.1 L170.5 236.5 L171.6 236.9 L172.8 237.2 L173.9 237.6 L175.1 238 L176.3 238.3 L177.4 238.7 L178.6 239 L179.8 239.3 L180.9 239.7 L182.1 240 L183.2 240.3 L184.4 240.6 L185.6 240.9 L186.7 241.1 L187.9 241.4 L189.1 241.7 L190.2 241.9 L191.4 242.2 L192.5 242.5 L193.7 242.7 L194.9 242.9 L196 243.2 L197.2 243.4 L198.3 243.6 L199.5 243.8 L200.7 244 L201.8 244.2 L203 244.4 L204.2 244.6 L205.3 244.8 L206.5 245 L207.6 245.2 L208.8 245.4 L210 245.6 L211.1 245.7 L212.3 245.9 L213.5 246.1 L214.6 246.2 L215.8 246.4 L216.9 246.5 L218.1 246.7 L219.3 246.8 L220.4 247 L221.6 247.1 L222.8 247.2 L223.9 247.4 L225.1 247.5 L226.2 247.6 L227.4 247.7 L228.6 247.9 L229.7 248 L230.9 248.1 L232.1 248.2 L233.2 248.3 L234.4 248.4 L235.5 248.5 L236.7 248.6 L237.9 248.7 L239 248.8 L240.2 248.9 L241.4 249 L242.5 249.1 L243.7 249.2 L244.8 249.3 L246 249.4 L247.2 249.5 L248.3 249.6 L249.5 249.6 L250.6 249.7 L251.8 249.8 L253 249.9 L254.1 250 L255.3 250 L256.5 250.1 L257.6 250.2 L258.8 250.2 L259.9 250.3 L261.1 250.4 L262.3 250.4 L263.4 250.5 L264.6 250.6 L265.8 250.6 L266.9 250.7 L268.1 250.7 L269.2 250.8 L270.4 250.9 L271.6 250.9 L272.7 251 L273.9 251 L275.1 251.1 L276.2 251.1 L277.4 251.2 L278.5 251.2 L279.7 251.3 L280.9 251.3 L282 251.4 L283.2 251.4 L284.4 251.5 L285.5 251.5 L286.7 251.5 L287.8 251.6 L289 251.6 L290.2 251.7 L291.3 251.7 L292.5 251.7 L293.7 251.8 L294.8 251.8 L296 251.8 L297.1 251.9 L298.3 251.9 L299.5 252 L300.6 252 L301.8 252 L302.9 252.1 L304.1 252.1 L305.3 252.1 L306.4 252.1 L307.6 252.2 L308.8 252.2 L309.9 252.2 L311.1 252.3 L312.2 252.3 L313.4 252.3 L314.6 252.3 L315.7 252.4 L316.9 252.4 L318.1 252.4 L319.2 252.5 L320.4 252.5 L321.5 252.5 L322.7 252.5 L323.9 252.5 L325 252.6 L326.2 252.6 L327.4 252.6 L328.5 252.6 L329.7 252.7 L330.8 252.7 L332 252.7 L333.2 252.7 L334.3 252.7 L335.5 252.8 L336.7 252.8 L337.8 252.8 L339 252.8 L340.1 252.8 L341.3 252.9 L342.5 252.9 L343.6 252.9 L344.8 252.9 L346 252.9 L347.1 252.9 L348.3 253 L349.4 253 L350.6 253 L351.8 253 L352.9 253 L354.1 253 L355.3 253 L356.4 253.1 L357.6 253.1 L358.7 253.1 L359.9 253.1 L361.1 253.1 L362.2 253.1 L363.4 253.1 L364.5 253.1 L365.7 253.2 L366.9 253.2 L368 253.2 L369.2 253.2 L370.4 253.2 L371.5 253.2 L372.7 253.2 L373.8 253.2 L375 253.3 L376.2 253.3 L377.3 253.3 L378.5 253.3 L379.7 253.3 L380.8 253.3 L382 253.3 L383.1 253.3 L384.3 253.3 L385.5 253.3 L386.6 253.4 L387.8 253.4 L389 253.4 L390.1 253.4 L391.3 253.4 L392.4 253.4 L393.6 253.4 L394.8 253.4 L395.9 253.4 L397.1 253.4 L398.3 253.4 L399.4 253.4 L400.6 253.5 L401.7 253.5 L402.9 253.5 L404.1 253.5 L405.2 253.5 L406.4 253.5 L407.6 253.5 L408.7 253.5 L409.9 253.5 L411 253.5 L412.2 253.5 L413.4 253.5 L414.5 253.5 L415.7 253.5 L416.8 253.5 L418 253.6 L419.2 253.6 L420.3 253.6 L421.5 253.6 L422.7 253.6 L423.8 253.6 L425 253.6 L426.1 253.6 L427.3 253.6 L428.5 253.6 L429.6 253.6 L430.8 253.6 L432 253.6 L433.1 253.6 L434.3 253.6 L435.4 253.6 L436.6 253.6 L437.8 253.6 L438.9 253.6 L440.1 253.7 L441.3 253.7 L442.4 253.7 L443.6 253.7 L444.7 253.7 L445.9 253.7 L447.1 253.7 L448.2 253.7 L449.4 253.7 L450.6 253.7 L451.7 253.7 L452.9 253.7 L454 253.7 L455.2 253.7 L456.4 253.7 L457.5 253.7 L458.7 253.7 L459.9 253.7 L461 253.7 L462.2 253.7 L463.3 253.7 L464.5 253.7 L465.7 253.7 L466.8 253.7 L468 253.7 L469.2 253.7 L470.3 253.7 L471.5 253.8 L472.6 253.8 L473.8 253.8 L475 253.8 L476.1 253.8 L477.3 253.8 L478.4 253.8 L479.6 253.8 L480.8 253.8 L481.9 253.8 L483.1 253.8 L484.3 253.8 L485.4 253.8 L486.6 253.8 L487.7 253.8 L488.9 253.8 L490.1 253.8 L491.2 253.8 L492.4 253.8 L493.6 253.8 L494.7 253.8 L495.9 253.8 L497 253.8 L498.2 253.8 L499.4 253.8 L500.5 253.8 L501.7 253.8 L502.9 253.8 L504 253.8 L505.2 253.8 L506.3 253.8 L507.5 253.8 L508.7 253.8 L509.8 253.8 L511 253.8 L512.2 253.8 L513.3 253.8 L514.5 253.8 L515.6 253.8 L516.8 253.8 L518 253.8 L519.1 253.8 L520.3 253.9 L521.5 253.9 L522.6 253.9 L523.8 253.9 L524.9 253.9 L526.1 253.9 L527.3 253.9 L528.4 253.9 L529.6 253.9 L530.7 253.9 L531.9 253.9 L533.1 253.9 L534.2 253.9 L535.4 253.9 L536.6 253.9 L537.7 253.9 L538.9 253.9 L540 253.9 L541.2 253.9 L542.4 253.9 L543.5 253.9 L544.7 253.9 L545.9 253.9 L547 253.9 L548.2 253.9 L549.3 253.9 L550.5 253.9 L551.7 253.9 L552.8 253.9 L554 253.9 L555.2 253.9 L556.3 253.9 L557.5 253.9 L558.6 253.9 L559.8 253.9 L561 253.9 L562.1 253.9 L563.3 253.9 L564.5 253.9 L565.6 253.9 L566.8 253.9 L567.9 253.9 L569.1 253.9 L570.3 253.9 L571.4 253.9 L572.6 253.9 L573.8 253.9 L574.9 253.9 L576.1 253.9 L577.2 253.9 L578.4 253.9 L579.6 253.9 L580.7 253.9 L581.9 253.9 L583.1 253.9 L584.2 253.9 L585.4 253.9 L586.5 253.9 L587.7 253.9 L588.9 253.9 L590 253.9 L591.2 253.9 L592.3 253.9 L593.5 253.9 L594.7 253.9 L595.8 253.9 L597 253.9 L598.2 253.9 L599.3 253.9 L600.5 253.9 L601.6 253.9 L602.8 253.9 L604 253.9 L605.1 253.9 L606.3 253.9 L607.5 253.9 L608.6 253.9 L609.8 253.9 L610.9 253.9 L612.1 253.9 L613.3 253.9 L614.4 253.9 L615.6 253.9 L616.8 253.9 L617.9 253.9 L619.1 253.9 L620.2 253.9 L621.4 253.9 L622.6 253.9 L623.7 253.9 L624.9 253.9 L626.1 253.9 L627.2 253.9 L628.4 253.9 L629.5 253.9 L630.7 253.9 L631.9 253.9 L633 253.9 L634.2 253.9 L635.4 253.9 L636.5 253.9 L637.7 253.9 L638.8 253.9 L640 253.9" fill="none" stroke="#1f3a5f" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="221" y1="254" x2="221" y2="127.5" stroke="#b3261e" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="227" y="127.5" font-size="12" fill="#b3261e" font-weight="700">F crítico (0,05; 2; 12) = 3,89</text>
+<text x="227" y="142.5" font-size="11" fill="#b3261e">a su derecha queda el 5 % del área (α)</text>
+<line x1="557.1" y1="194.2" x2="557.1" y2="249.4" stroke="#0f766e" stroke-width="2" marker-end="url(#fl-teal)"/>
+<text x="557.1" y="171.2" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">F observado = 12,00</text>
+<text x="557.1" y="186.2" font-size="11" fill="#0f766e" text-anchor="middle">p-valor = 0,0014</text>
+<text x="101.4" y="42.4" font-size="12.5" fill="#1f3a5f" font-weight="700">F(2, 12)</text>
+<text x="124.2" y="102.2" font-size="11.5" fill="#4a5a6a">F(5, 20)</text>
+<text x="631.7" y="40.1" font-size="11.5" fill="#1f3a5f" text-anchor="end">Área a la izquierda de 3,89: 95 % (no se rechaza H₀)</text>
+<text x="631.7" y="56.1" font-size="11.5" fill="#b3261e" text-anchor="end">Área a la derecha: 5 % (región crítica o de rechazo)</text>
+</svg>
+<!--/FIG-->
+<figcaption>Distribución F con 2 y 12 grados de libertad: el valor observado queda muy dentro de la región de rechazo.</figcaption>
+</figure>
+
+<p><b>¿Por qué F debería rondar 1 si \(H_0\) es cierta?</b> Porque entonces las dos medias cuadráticas estiman lo mismo, la varianza del error \(\sigma^2\). Si el factor influye, la de «entre» crece y F es mayor que 1. Un F menor que 1 nunca lleva a rechazar. F no puede ser negativa.</p>
+
+<div class="caja examen" data-titulo="Completar la tabla">
+<p>Es el cálculo corto más probable. Las sumas de cuadrados <b>se suman</b>; los grados de libertad <b>se suman</b>; las medias cuadráticas <b>no se suman</b>. Ejemplo: 4 grupos, 24 personas, SC entre = 90, SC total = 250. Dentro: \(250 - 90 = 160\). gl: 3 y 20. MC: 30 y 8. \(F = 30/8 = 3{,}75\).</p>
+</div>
+
+<h4>Con dos grupos, F = t²</h4>
+<p>El ANOVA con dos grupos equivale a la prueba t (con varianzas iguales): \(F = t^2\) y el p-valor es el mismo. Comparando solo A y C: \(t = -4{,}781\) y \(F = 22{,}857 = (-4{,}781)^2\).</p>
+
+<h3>Supuestos del ANOVA</h3>
+
+<table class="compacta">
+<thead><tr><th>Supuesto</th><th>Cómo se comprueba</th><th>Si no se cumple</th></tr></thead>
+<tbody>
+<tr><td><b>Independencia</b> de las observaciones</td><td>Por el diseño de la recogida de datos</td><td>Es el más grave: hay que usar otro modelo (medidas repetidas, multinivel)</td></tr>
+<tr><td><b>Normalidad</b> de los errores en cada grupo</td><td>Shapiro–Wilk (muestras pequeñas), Kolmogorov–Smirnov con la corrección de Lilliefors, gráficos Q-Q</td><td>El ANOVA es robusto con grupos grandes; si no, <b>Kruskal–Wallis</b></td></tr>
+<tr><td><b>Homocedasticidad</b>: varianzas iguales</td><td><b>Levene</b> (robusta) o <b>Bartlett</b> (sensible a la falta de normalidad)</td><td><b>Welch</b> o Brown–Forsythe, y comparaciones de Games–Howell</td></tr>
+</tbody>
+</table>
+
+<p>En las pruebas de supuestos, \(H_0\) es que el supuesto <b>se cumple</b>: interesa un p-valor <b>grande</b>. En el ejemplo, Levene da \(F = 0{,}50\), p = 0,619: no se rechaza la igualdad de varianzas y el ANOVA es aplicable. Con tamaños de grupo iguales o parecidos, la F resiste bien diferencias moderadas de varianzas.</p>
+
+<h3>Comparaciones múltiples (post hoc)</h3>
+
+<p>Tras un F significativo se investiga <b>qué parejas</b> difieren, con pruebas que controlan el error global:</p>
+
+<table class="compacta">
+<thead><tr><th>Prueba</th><th>Idea</th><th>Carácter</th></tr></thead>
+<tbody>
+<tr><td><b>LSD</b> (DMS) de Fisher</td><td>Pruebas t sin corregir</td><td>La más liberal: no protege frente a la acumulación de error</td></tr>
+<tr><td><b>Bonferroni</b></td><td>Usa \(\alpha/c\) en cada uno de los \(c\) contrastes (o multiplica cada p por \(c\))</td><td>Sencilla y conservadora; adecuada con pocas comparaciones</td></tr>
+<tr><td><b>Tukey HSD</b></td><td>Todas las parejas, con la distribución del rango estudentizado</td><td>La más habitual para comparar <b>todos los pares</b> con grupos iguales</td></tr>
+<tr><td><b>Scheffé</b></td><td>Válida para cualquier contraste, no solo parejas</td><td>La más conservadora para pares</td></tr>
+<tr><td><b>Dunnett</b></td><td>Compara cada grupo con un <b>control</b></td><td>Más potente para ese fin</td></tr>
+<tr><td><b>Games–Howell</b></td><td>Todas las parejas sin suponer varianzas iguales</td><td>Cuando falla Levene</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Tukey y Bonferroni con los tres centros">
+<p>Diferencias de medias: \(C - A = 4\); \(B - A = 2\); \(C - B = 2\).</p>
+<p><b>Tukey</b>: la diferencia mínima significativa es \(HSD = q\sqrt{MC_{dentro}/n_i} = 3{,}773\cdot\sqrt{1{,}667/5} = 2{,}18\). Solo \(C - A = 4\) la supera.</p>
+<p><b>Bonferroni</b>: 3 contrastes, cada uno a \(0{,}05/3 = 0{,}0167\). El p sin corregir de \(B - A\) es 0,031; corregido, \(3\cdot 0{,}031 = 0{,}092\): no significativo. Sin la corrección (LSD) se habría declarado significativo.</p>
+</div>
+
+<figure>
+<!--FIG:tukey-->
+<svg viewBox="0 0 680 226" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="226" fill="#ffffff"/>
+<line x1="170" y1="30" x2="170" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="170" y1="180" x2="170" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="170" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">−1</text><line x1="225" y1="30" x2="225" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="225" y1="180" x2="225" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="225" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text><line x1="280" y1="30" x2="280" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="280" y1="180" x2="280" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="280" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text><line x1="335" y1="30" x2="335" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="335" y1="180" x2="335" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="335" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text><line x1="390" y1="30" x2="390" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="390" y1="180" x2="390" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="390" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">3</text><line x1="445" y1="30" x2="445" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="445" y1="180" x2="445" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="445" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">4</text><line x1="500" y1="30" x2="500" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="500" y1="180" x2="500" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="500" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">5</text><line x1="555" y1="30" x2="555" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="555" y1="180" x2="555" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="555" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">6</text><line x1="610" y1="30" x2="610" y2="180" stroke="#e3e8ee" stroke-width="0.8"/><line x1="610" y1="180" x2="610" y2="184" stroke="#4a5a6a" stroke-width="1"/><text x="610" y="196" font-size="11" fill="#4a5a6a" text-anchor="middle">7</text><line x1="170" y1="180" x2="610" y2="180" stroke="#4a5a6a" stroke-width="1.4"/><line x1="170" y1="30" x2="170" y2="180" stroke="#4a5a6a" stroke-width="1.4"/><text x="390" y="214" font-size="12" fill="#1c2733" text-anchor="middle">Diferencia de medias e intervalo de confianza simultáneo al 95 % (Tukey)</text>
+<line x1="225" y1="30" x2="225" y2="180" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="225" y="22" font-size="11.5" fill="#b3261e" text-anchor="middle" font-weight="700">diferencia = 0</text>
+<line x1="325.2" y1="55" x2="564.8" y2="55" stroke="#0f766e" stroke-width="3"/>
+<line x1="325.2" y1="49" x2="325.2" y2="61" stroke="#0f766e" stroke-width="2"/>
+<line x1="564.8" y1="49" x2="564.8" y2="61" stroke="#0f766e" stroke-width="2"/>
+<circle cx="445" cy="55" r="5.5" fill="#0f766e" stroke="#fff" stroke-width="1"/>
+<text x="60" y="59" font-size="12.5" fill="#1c2733" font-weight="700">C − A</text>
+<text x="108" y="59" font-size="10.5" fill="#4a5a6a">[1,82; 6,18]</text>
+<text x="572.8" y="59" font-size="11" fill="#0f766e" font-weight="600">significativa</text>
+<line x1="215.2" y1="96.7" x2="454.8" y2="96.7" stroke="#4a5a6a" stroke-width="3"/>
+<line x1="215.2" y1="90.7" x2="215.2" y2="102.7" stroke="#4a5a6a" stroke-width="2"/>
+<line x1="454.8" y1="90.7" x2="454.8" y2="102.7" stroke="#4a5a6a" stroke-width="2"/>
+<circle cx="335" cy="96.7" r="5.5" fill="#4a5a6a" stroke="#fff" stroke-width="1"/>
+<text x="60" y="100.7" font-size="12.5" fill="#1c2733" font-weight="700">C − B</text>
+<text x="108" y="100.7" font-size="10.5" fill="#4a5a6a">[−0,18; 4,18]</text>
+<text x="462.8" y="100.7" font-size="11" fill="#4a5a6a" font-weight="600">no signif.</text>
+<line x1="215.2" y1="138.3" x2="454.8" y2="138.3" stroke="#4a5a6a" stroke-width="3"/>
+<line x1="215.2" y1="132.3" x2="215.2" y2="144.3" stroke="#4a5a6a" stroke-width="2"/>
+<line x1="454.8" y1="132.3" x2="454.8" y2="144.3" stroke="#4a5a6a" stroke-width="2"/>
+<circle cx="335" cy="138.3" r="5.5" fill="#4a5a6a" stroke="#fff" stroke-width="1"/>
+<text x="60" y="142.3" font-size="12.5" fill="#1c2733" font-weight="700">B − A</text>
+<text x="108" y="142.3" font-size="10.5" fill="#4a5a6a">[−0,18; 4,18]</text>
+<text x="462.8" y="142.3" font-size="11" fill="#4a5a6a" font-weight="600">no signif.</text>
+</svg>
+<!--/FIG-->
+<figcaption>Intervalos de confianza de Tukey. Solo es significativa la diferencia cuyo intervalo no contiene el 0.</figcaption>
+</figure>
+
+<p>Cuando las comparaciones de interés se deciden <b>antes</b> de ver los datos se llaman <span class="term">contrastes planificados</span> o <i>a priori</i>; las <i>post hoc</i> se hacen después, explorando.</p>
+
+<h3>Tamaño del efecto</h3>
+
+<p>El p-valor depende del tamaño de la muestra; el tamaño del efecto, no. El más usado es <span class="term">eta cuadrado</span>, la proporción de la variabilidad total explicada por el factor:</p>
+<div class="formula">\[ \eta^2 = \frac{SC_{Entre}}{SC_{Total}} = \frac{40}{60} = 0{,}667 \]</div>
+<p>El centro explica el 66,7 % de la variabilidad de la satisfacción. Es el equivalente del \(R^2\) de la regresión. Orientación de Cohen: 0,01 pequeño, 0,06 medio, 0,14 grande. Como \(\eta^2\) sobrestima el efecto poblacional, se puede corregir con <span class="term">omega cuadrado</span>: \(\omega^2 = \dfrac{SC_E - (k-1)MC_D}{SC_T + MC_D} = \dfrac{40 - 3{,}333}{61{,}667} = 0{,}595\).</p>
+
+<h3>La alternativa no paramétrica: Kruskal–Wallis</h3>
+
+<p>Si la variable es ordinal o no hay normalidad con grupos pequeños, la prueba de <span class="term">Kruskal–Wallis</span> trabaja con <b>rangos</b>: ordena los 15 datos, asigna a cada uno su posición y compara las sumas de rangos \(R_i\).</p>
+<div class="formula">\[ H = \frac{12}{n(n+1)}\sum_i \frac{R_i^2}{n_i} - 3(n+1) \]</div>
+<p>En el ejemplo, las sumas son 18,5; 38,5 y 63. \(H = \frac{12}{15\cdot16}\cdot\frac{18{,}5^2+38{,}5^2+63^2}{5} - 48 = 9{,}935\); corregido por empates, 10,23. Se compara con una χ² de \(k-1 = 2\) grados de libertad (crítico 5,99): se rechaza (p = 0,006).</p>
+<table class="compacta">
+<thead><tr><th>Situación</th><th>Paramétrica</th><th>No paramétrica</th></tr></thead>
+<tbody>
+<tr><td>2 grupos independientes</td><td>t de Student</td><td>U de Mann–Whitney</td></tr>
+<tr><td>2 medidas relacionadas</td><td>t para muestras relacionadas</td><td>Wilcoxon</td></tr>
+<tr><td>3 o más grupos independientes</td><td><b>ANOVA de un factor</b></td><td><b>Kruskal–Wallis</b></td></tr>
+<tr><td>3 o más medidas relacionadas</td><td>ANOVA de medidas repetidas</td><td><b>Friedman</b></td></tr>
+</tbody>
+</table>
+
+<h3>ANOVA de dos factores: efectos principales e interacción</h3>
+
+<p>Se estudia a la vez el efecto del <b>turno</b> (A: mañana o tarde) y el <b>tipo de asignatura</b> (B: teórica o práctica) sobre la satisfacción, con 3 personas en cada una de las \(2\times2 = 4\) combinaciones. Además de ahorrar muestra, este diseño permite detectar la <span class="term">interacción</span>: que el efecto de un factor <b>dependa del nivel del otro</b>.</p>
+
+<div class="formula">\[ y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk} \]</div>
+
+<table class="num compacta">
+<thead><tr><th></th><th>Teórica</th><th>Práctica</th><th>Media del turno</th></tr></thead>
+<tbody>
+<tr><td><b>Mañana</b></td><td>6, 7, 8 (media 7)</td><td>7, 8, 9 (media 8)</td><td>7,5</td></tr>
+<tr><td><b>Tarde</b></td><td>4, 5, 6 (media 5)</td><td>8, 9, 10 (media 9)</td><td>7,0</td></tr>
+<tr><td><b>Media del tipo</b></td><td>6,0</td><td>8,5</td><td><b>7,25</b></td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Sumas de cuadrados del diseño 2 × 2">
+<ol class="pasos">
+<li><b>A (turno)</b>: \(6(7{,}5-7{,}25)^2 + 6(7-7{,}25)^2 = 0{,}375 + 0{,}375 = 0{,}75\).</li>
+<li><b>B (tipo)</b>: \(6(6-7{,}25)^2 + 6(8{,}5-7{,}25)^2 = 9{,}375 + 9{,}375 = 18{,}75\).</li>
+<li><b>Interacción</b>: para cada celda, lo que su media se aparta de lo que predicen los dos efectos sumados, \(\bar{y}_{ij} - \bar{y}_{i\cdot} - \bar{y}_{\cdot j} + \bar{y}\). En mañana-teórica: \(7 - 7{,}5 - 6 + 7{,}25 = 0{,}75\); en las otras, −0,75, −0,75 y 0,75. Suma: \(3\cdot4\cdot0{,}75^2 = 6{,}75\).</li>
+<li><b>Error</b>: en cada celda, \(1+0+1 = 2\); en total, 8.</li>
+<li><b>Grados de libertad</b>: A, \(a-1 = 1\); B, \(b-1 = 1\); AB, \((a-1)(b-1) = 1\); error, \(ab(r-1) = 4\cdot2 = 8\); total, 11.</li>
+</ol>
+</div>
+
+<table class="num compacta">
+<thead><tr><th>Fuente</th><th>SC</th><th>gl</th><th>MC</th><th>F</th><th>Sig.</th><th>η² parcial</th></tr></thead>
+<tbody>
+<tr><td>Turno (A)</td><td>0,75</td><td>1</td><td>0,75</td><td>0,75</td><td>0,412</td><td>0,086</td></tr>
+<tr><td>Tipo (B)</td><td>18,75</td><td>1</td><td>18,75</td><td>18,75</td><td>0,003</td><td>0,701</td></tr>
+<tr><td>Turno × Tipo (AB)</td><td>6,75</td><td>1</td><td>6,75</td><td>6,75</td><td>0,032</td><td>0,458</td></tr>
+<tr><td>Error</td><td>8,00</td><td>8</td><td>1,00</td><td></td><td></td><td></td></tr>
+<tr><td><b>Total</b></td><td><b>34,25</b></td><td><b>11</b></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<figure>
+<!--FIG:interaccion-->
+<svg viewBox="0 0 680 310" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="310" fill="#ffffff"/>
+<line x1="119.6" y1="48" x2="119.6" y2="238" stroke="#e3e8ee" stroke-width="0.8"/><line x1="119.6" y1="238" x2="119.6" y2="242" stroke="#4a5a6a" stroke-width="1"/><text x="119.6" y="254" font-size="11" fill="#4a5a6a" text-anchor="middle">Teórica</text><line x1="258.4" y1="48" x2="258.4" y2="238" stroke="#e3e8ee" stroke-width="0.8"/><line x1="258.4" y1="238" x2="258.4" y2="242" stroke="#4a5a6a" stroke-width="1"/><text x="258.4" y="254" font-size="11" fill="#4a5a6a" text-anchor="middle">Práctica</text><line x1="64" y1="238" x2="314" y2="238" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="238" x2="64" y2="238" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="242" font-size="11" fill="#4a5a6a" text-anchor="end">4</text><line x1="64" y1="206.3" x2="314" y2="206.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="206.3" x2="64" y2="206.3" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="210.3" font-size="11" fill="#4a5a6a" text-anchor="end">5</text><line x1="64" y1="174.7" x2="314" y2="174.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="174.7" x2="64" y2="174.7" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="178.7" font-size="11" fill="#4a5a6a" text-anchor="end">6</text><line x1="64" y1="143" x2="314" y2="143" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="143" x2="64" y2="143" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="147" font-size="11" fill="#4a5a6a" text-anchor="end">7</text><line x1="64" y1="111.3" x2="314" y2="111.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="111.3" x2="64" y2="111.3" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="115.3" font-size="11" fill="#4a5a6a" text-anchor="end">8</text><line x1="64" y1="79.7" x2="314" y2="79.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="79.7" x2="64" y2="79.7" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="83.7" font-size="11" fill="#4a5a6a" text-anchor="end">9</text><line x1="64" y1="48" x2="314" y2="48" stroke="#e3e8ee" stroke-width="0.8"/><line x1="60" y1="48" x2="64" y2="48" stroke="#4a5a6a" stroke-width="1"/><text x="57" y="52" font-size="11" fill="#4a5a6a" text-anchor="end">10</text><line x1="64" y1="238" x2="314" y2="238" stroke="#4a5a6a" stroke-width="1.4"/><line x1="64" y1="48" x2="64" y2="238" stroke="#4a5a6a" stroke-width="1.4"/><text x="189" y="272" font-size="12" fill="#1c2733" text-anchor="middle">Tipo de asignatura (factor B)</text><text x="26" y="143" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 26 143)">Satisfacción media</text>
+<line x1="119.6" y1="143" x2="258.4" y2="111.3" stroke="#1f3a5f" stroke-width="2.4"/>
+<circle cx="119.6" cy="143" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="110.6" y="134" font-size="11.5" fill="#1f3a5f" text-anchor="end" font-weight="700">7,0</text>
+<circle cx="258.4" cy="111.3" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="267.4" y="128.3" font-size="11.5" fill="#1f3a5f" font-weight="700">8,0</text>
+<line x1="119.6" y1="206.3" x2="258.4" y2="79.7" stroke="#b45309" stroke-width="2.4" stroke-dasharray="7 4"/>
+<circle cx="119.6" cy="206.3" r="5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<text x="110.6" y="223.3" font-size="11.5" fill="#b45309" text-anchor="end" font-weight="700">5,0</text>
+<circle cx="258.4" cy="79.7" r="5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<text x="267.4" y="70.7" font-size="11.5" fill="#b45309" font-weight="700">9,0</text>
+<text x="189" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">Datos del ejemplo: HAY interacción</text>
+<text x="189" y="34" font-size="11.5" fill="#4a5a6a" text-anchor="middle">líneas no paralelas (F = 6,75; p = 0,032)</text>
+<line x1="444.6" y1="48" x2="444.6" y2="238" stroke="#e3e8ee" stroke-width="0.8"/><line x1="444.6" y1="238" x2="444.6" y2="242" stroke="#4a5a6a" stroke-width="1"/><text x="444.6" y="254" font-size="11" fill="#4a5a6a" text-anchor="middle">Teórica</text><line x1="583.4" y1="48" x2="583.4" y2="238" stroke="#e3e8ee" stroke-width="0.8"/><line x1="583.4" y1="238" x2="583.4" y2="242" stroke="#4a5a6a" stroke-width="1"/><text x="583.4" y="254" font-size="11" fill="#4a5a6a" text-anchor="middle">Práctica</text><line x1="389" y1="238" x2="639" y2="238" stroke="#e3e8ee" stroke-width="0.8"/><line x1="385" y1="238" x2="389" y2="238" stroke="#4a5a6a" stroke-width="1"/><text x="382" y="242" font-size="11" fill="#4a5a6a" text-anchor="end">4</text><line x1="389" y1="206.3" x2="639" y2="206.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="385" y1="206.3" x2="389" y2="206.3" stroke="#4a5a6a" stroke-width="1"/><text x="382" y="210.3" font-size="11" fill="#4a5a6a" text-anchor="end">5</text><line x1="389" y1="174.7" x2="639" y2="174.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="385" y1="174.7" x2="389" y2="174.7" stroke="#4a5a6a" stroke-width="1"/><text x="382" y="178.7" font-size="11" fill="#4a5a6a" text-anchor="end">6</text><line x1="389" y1="143" x2="639" y2="143" stroke="#e3e8ee" stroke-width="0.8"/><line x1="385" y1="143" x2="389" y2="143" stroke="#4a5a6a" stroke-width="1"/><text x="382" y="147" font-size="11" fill="#4a5a6a" text-anchor="end">7</text><line x1="389" y1="111.3" x2="639" y2="111.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="385" y1="111.3" x2="389" y2="111.3" stroke="#4a5a6a" stroke-width="1"/><text x="382" y="115.3" font-size="11" fill="#4a5a6a" text-anchor="end">8</text><line x1="389" y1="79.7" x2="639" y2="79.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="385" y1="79.7" x2="389" y2="79.7" stroke="#4a5a6a" stroke-width="1"/><text x="382" y="83.7" font-size="11" fill="#4a5a6a" text-anchor="end">9</text><line x1="389" y1="48" x2="639" y2="48" stroke="#e3e8ee" stroke-width="0.8"/><line x1="385" y1="48" x2="389" y2="48" stroke="#4a5a6a" stroke-width="1"/><text x="382" y="52" font-size="11" fill="#4a5a6a" text-anchor="end">10</text><line x1="389" y1="238" x2="639" y2="238" stroke="#4a5a6a" stroke-width="1.4"/><line x1="389" y1="48" x2="389" y2="238" stroke="#4a5a6a" stroke-width="1.4"/><text x="514" y="272" font-size="12" fill="#1c2733" text-anchor="middle">Tipo de asignatura (factor B)</text>
+<line x1="444.6" y1="127.2" x2="583.4" y2="79.7" stroke="#1f3a5f" stroke-width="2.4"/>
+<circle cx="444.6" cy="127.2" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="435.6" y="118.2" font-size="11.5" fill="#1f3a5f" text-anchor="end" font-weight="700">7,5</text>
+<circle cx="583.4" cy="79.7" r="5" fill="#1f3a5f" stroke="#fff" stroke-width="1"/>
+<text x="592.4" y="70.7" font-size="11.5" fill="#1f3a5f" font-weight="700">9,0</text>
+<line x1="444.6" y1="190.5" x2="583.4" y2="143" stroke="#b45309" stroke-width="2.4" stroke-dasharray="7 4"/>
+<circle cx="444.6" cy="190.5" r="5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<text x="435.6" y="207.5" font-size="11.5" fill="#b45309" text-anchor="end" font-weight="700">5,5</text>
+<circle cx="583.4" cy="143" r="5" fill="#b45309" stroke="#fff" stroke-width="1"/>
+<text x="592.4" y="160" font-size="11.5" fill="#b45309" font-weight="700">7,0</text>
+<text x="514" y="18" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">Caso hipotético: SIN interacción</text>
+<text x="514" y="34" font-size="11.5" fill="#4a5a6a" text-anchor="middle">líneas paralelas: efectos aditivos</text>
+<line x1="210" y1="296" x2="240" y2="296" stroke="#1f3a5f" stroke-width="2.4"/>
+<text x="246" y="300" font-size="11.5" fill="#1c2733">Turno de mañana</text>
+<line x1="380" y1="296" x2="410" y2="296" stroke="#b45309" stroke-width="2.4" stroke-dasharray="7 4"/>
+<text x="416" y="300" font-size="11.5" fill="#1c2733">Turno de tarde</text>
+</svg>
+<!--/FIG-->
+<figcaption>Gráfico de medias. Las líneas paralelas indican ausencia de interacción; las que se cruzan o tienen distinta inclinación, interacción.</figcaption>
+</figure>
+
+<p><b>Interpretación.</b> La interacción es significativa, y es lo <b>primero</b> que hay que mirar. El turno «no influye» en promedio (p = 0,412), pero es engañoso: por la tarde la satisfacción es menor en las teóricas (5 frente a 7) y mayor en las prácticas (9 frente a 8), y ambos efectos se compensan. Con interacción significativa, los efectos principales no se interpretan aisladamente, sino los <span class="term">efectos simples</span> (el de un factor en cada nivel del otro).</p>
+<p>El <b>eta cuadrado parcial</b> de cada efecto es \(\dfrac{SC_{efecto}}{SC_{efecto}+SC_{error}}\): para el tipo, \(18{,}75/26{,}75 = 0{,}701\).</p>
+
+<h3>Extensiones del ANOVA</h3>
+
+<table class="compacta">
+<thead><tr><th>Modelo</th><th>Qué añade</th><th>Ejemplo y detalles</th></tr></thead>
+<tbody>
+<tr><td><b>Medidas repetidas</b></td><td>Los <b>mismos sujetos</b> en varias condiciones o momentos</td><td>Satisfacción del mismo grupo en 1.º, 2.º y 3.º. Supuesto propio: <b>esfericidad</b> (prueba de <b>Mauchly</b>); si falla, corrección de <b>Greenhouse–Geisser</b></td></tr>
+<tr><td><b>Bloques aleatorizados</b></td><td>Un factor de control que reduce el error</td><td>Comparar métodos docentes bloqueando por asignatura</td></tr>
+<tr><td><b>ANCOVA</b></td><td>Una o más <b>covariables</b> cuantitativas</td><td>Comparar centros descontando la nota de acceso. Supuesto propio: pendientes de regresión iguales en los grupos</td></tr>
+<tr><td><b>MANOVA</b></td><td><b>Varias variables dependientes</b> a la vez</td><td>Comparar los centros en docencia, recursos y gestión conjuntamente. Contrastes: lambda de Wilks, traza de Pillai, traza de Hotelling–Lawley, raíz mayor de Roy</td></tr>
+<tr><td><b>Efectos aleatorios</b></td><td>Los niveles son una <b>muestra</b> de muchos posibles</td><td>20 profesores elegidos al azar: interesa la varianza entre profesores, no esos 20</td></tr>
+</tbody>
+</table>
+
+<h4>El ANOVA es una regresión</h4>
+<p>Si los centros se codifican con dos variables ficticias (\(D_B = 1\) si es B, \(D_C = 1\) si es C; A es la referencia), la regresión da \(\hat{y} = 5 + 2D_B + 4D_C\): la constante es la media de A y cada coeficiente, la diferencia respecto de A. Su \(R^2\) es 0,667, igual que \(\eta^2\). Por eso ANOVA, ANCOVA y regresión se agrupan bajo el nombre de <span class="term">modelo lineal general</span>.</p>
+
+<div class="caja resumen" data-titulo="ANOVA">
+<ul>
+<li>Y cuantitativa, factor categórico. \(H_0\): todas las medias iguales. \(H_1\): <b>al menos una</b> distinta.</li>
+<li>\(SC_T = SC_E + SC_D\); gl: \(n-1 = (k-1)+(n-k)\); \(F = MC_E/MC_D\), cola derecha.</li>
+<li>Supuestos: independencia, normalidad, homocedasticidad (Levene, p grande = se cumple).</li>
+<li>F significativa → post hoc: Tukey, Bonferroni (\(\alpha/c\)), Scheffé, Games–Howell si las varianzas difieren.</li>
+<li>\(\eta^2 = SC_E/SC_T\). Sin normalidad: Kruskal–Wallis. Mismos sujetos: medidas repetidas (Friedman).</li>
+<li>Dos factores: mirar primero la interacción; líneas no paralelas = interacción.</li>
+</ul>
+</div>

@@ -1,0 +1,365 @@
+<h2>Modelos de datos</h2>
+
+<h3>Concepto y clasificación</h3>
+
+<p>Un <span class="term">modelo de datos</span> es un conjunto de <b>conceptos, reglas y convenciones</b> que permite describir la estructura de una base de datos, las restricciones que deben cumplir los datos y las operaciones que se pueden hacer con ellos. Todo modelo de datos tiene, por tanto, tres componentes:</p>
+<ul>
+<li>una parte <b>estática o estructural</b>: los objetos con los que se construye (entidades, tablas, atributos…) y las <b>restricciones</b> que no se pueden violar;</li>
+<li>una parte <b>dinámica</b>: los <b>operadores</b> para consultar y actualizar los datos (por ejemplo, el álgebra relacional);</li>
+<li>las <b>reglas de integridad</b> que hacen que los datos sean válidos.</li>
+</ul>
+
+<p>Conviene distinguir dos términos: el <span class="term">esquema</span> (o <b>intensión</b>) es la descripción de la estructura, que cambia poco, y la <span class="term">instancia</span>, <b>ejemplar</b> u <b>ocurrencia</b> (o <b>extensión</b>) es el conjunto de datos que hay almacenados en un momento concreto, que cambia continuamente.</p>
+
+<p>Según su nivel de abstracción, los modelos de datos se clasifican en tres grupos, que se corresponden con las tres fases del diseño:</p>
+
+<table>
+<thead><tr><th style="width:22%">Tipo de modelo</th><th>Características</th><th style="width:28%">Ejemplos</th></tr></thead>
+<tbody>
+<tr><td><b>Conceptuales</b> (de alto nivel, semánticos)</td><td>Describen la realidad con conceptos cercanos al usuario, <b>con independencia del SGBD</b> que se vaya a usar. Sirven para comunicarse con los usuarios.</td><td>Modelo entidad-relación (E/R), diagramas de clases UML</td></tr>
+<tr><td><b>Lógicos</b> (de representación, convencionales)</td><td>Describen los datos con las estructuras que entiende un <b>tipo</b> de SGBD, pero sin detalles de almacenamiento.</td><td>Jerárquico, en red, <b>relacional</b>, orientado a objetos</td></tr>
+<tr><td><b>Físicos</b> (de bajo nivel)</td><td>Describen cómo se almacenan los datos en el ordenador: formatos de registro, índices, rutas de acceso. Dependen de <b>un SGBD concreto</b>.</td><td>Organización de ficheros e índices de cada producto</td></tr>
+</tbody>
+</table>
+
+<h3>Los modelos lógicos: evolución histórica</h3>
+
+<figure>
+<svg viewBox="0 0 680 230" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="230" fill="#ffffff"/>
+  <g font-size="12.5" font-weight="700" text-anchor="middle">
+    <text x="110" y="20" fill="#b45309">Jerárquico (árbol)</text>
+    <text x="340" y="20" fill="#5b3f8c">En red (grafo)</text>
+    <text x="565" y="20" fill="#0f766e">Relacional (tablas)</text>
+  </g>
+  <g stroke="#4a5a6a" stroke-width="1.4">
+    <line x1="110" y1="60" x2="60" y2="100"/><line x1="110" y1="60" x2="160" y2="100"/>
+    <line x1="60" y1="128" x2="35" y2="165"/><line x1="60" y1="128" x2="85" y2="165"/><line x1="160" y1="128" x2="160" y2="165"/>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#1c2733">
+    <rect x="72" y="34" width="76" height="26" rx="4" fill="#fdf1dc" stroke="#b45309"/><text x="110" y="51">Facultad</text>
+    <rect x="25" y="100" width="70" height="28" rx="4" fill="#fdf1dc" stroke="#b45309"/><text x="60" y="118">Titulación</text>
+    <rect x="125" y="100" width="70" height="28" rx="4" fill="#fdf1dc" stroke="#b45309"/><text x="160" y="118">Dpto.</text>
+    <rect x="8" y="165" width="54" height="24" rx="4" fill="#fdf1dc" stroke="#b45309"/><text x="35" y="181">Asig.</text>
+    <rect x="66" y="165" width="54" height="24" rx="4" fill="#fdf1dc" stroke="#b45309"/><text x="93" y="181">Asig.</text>
+    <rect x="133" y="165" width="54" height="24" rx="4" fill="#fdf1dc" stroke="#b45309"/><text x="160" y="181">Prof.</text>
+    <text x="110" y="212" fill="#4a5a6a">Cada hijo, un solo padre (1:N)</text>
+  </g>
+  <g stroke="#4a5a6a" stroke-width="1.4">
+    <line x1="290" y1="62" x2="290" y2="150"/><line x1="390" y1="62" x2="390" y2="150"/><line x1="300" y1="62" x2="380" y2="150"/><line x1="380" y1="62" x2="300" y2="150"/>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#1c2733">
+    <rect x="255" y="36" width="70" height="26" rx="4" fill="#efeaf7" stroke="#5b3f8c"/><text x="290" y="53">Titulación</text>
+    <rect x="355" y="36" width="70" height="26" rx="4" fill="#efeaf7" stroke="#5b3f8c"/><text x="390" y="53">Dpto.</text>
+    <rect x="255" y="150" width="70" height="26" rx="4" fill="#efeaf7" stroke="#5b3f8c"/><text x="290" y="167">Asignatura</text>
+    <rect x="355" y="150" width="70" height="26" rx="4" fill="#efeaf7" stroke="#5b3f8c"/><text x="390" y="167">Profesor</text>
+    <text x="340" y="212" fill="#4a5a6a">Un hijo puede tener varios padres</text>
+  </g>
+  <g font-size="10.5" fill="#1c2733">
+    <rect x="470" y="34" width="190" height="18" fill="#0f766e"/><text x="476" y="47" fill="#fff" font-weight="700">ASIGNATURA</text>
+    <rect x="470" y="52" width="190" height="17" fill="#e3f4f1" stroke="#0f766e" stroke-width="0.6"/><text x="476" y="64">cod_asig | nombre | cod_tit</text>
+    <rect x="470" y="69" width="190" height="17" fill="#fff" stroke="#0f766e" stroke-width="0.6"/><text x="476" y="81">34678 | Estadística | GMAT</text>
+    <rect x="470" y="86" width="190" height="17" fill="#fff" stroke="#0f766e" stroke-width="0.6"/><text x="476" y="98">34702 | Álgebra | GMAT</text>
+    <rect x="470" y="124" width="190" height="18" fill="#0f766e"/><text x="476" y="137" fill="#fff" font-weight="700">TITULACION</text>
+    <rect x="470" y="142" width="190" height="17" fill="#e3f4f1" stroke="#0f766e" stroke-width="0.6"/><text x="476" y="154">cod_tit | nombre</text>
+    <rect x="470" y="159" width="190" height="17" fill="#fff" stroke="#0f766e" stroke-width="0.6"/><text x="476" y="171">GMAT | Grado en Matemáticas</text>
+    <text x="565" y="212" font-size="11" fill="#4a5a6a" text-anchor="middle">Relación por valores (claves), no por punteros</text>
+  </g>
+</svg>
+<figcaption>Los tres modelos lógicos clásicos. En el jerárquico y en el de red los registros se enlazan mediante punteros; en el relacional, mediante valores comunes (cod_tit).</figcaption>
+</figure>
+
+<h4>Modelo jerárquico</h4>
+<p>Es el más antiguo (años sesenta; su representante es <b>IMS</b> de IBM). Organiza los datos en forma de <b>árbol</b>: los registros (<b>segmentos</b>) se enlazan mediante relaciones <b>padre-hijo</b> de tipo 1:N. Un padre puede tener muchos hijos, pero <b>cada hijo tiene un único padre</b>; el nodo sin padre es la <b>raíz</b>. Inconvenientes: no representa de forma natural las relaciones N:M (obliga a duplicar datos), el acceso tiene que empezar siempre por la raíz, y borrar un padre borra a sus hijos.</p>
+
+<h4>Modelo en red</h4>
+<p>Normalizado por el grupo <b>CODASYL</b> (subgrupo DBTG, informe de 1971). Generaliza el jerárquico: los registros se organizan en un <b>grafo</b>, de modo que <b>un registro hijo puede tener varios padres</b>. La estructura básica es el <b>conjunto</b> (<i>set</i>), que une un registro <b>propietario</b> con varios registros <b>miembro</b>. Representa mejor las relaciones N:M, pero es complejo: el programador «navega» por los punteros registro a registro (lenguajes <b>procedimentales</b> y <b>navegacionales</b>), y los programas dependen de la estructura.</p>
+
+<h4>Modelo relacional</h4>
+<p>Propuesto por <b>Edgar F. Codd</b> (IBM) en 1970 en el artículo <i>A Relational Model of Data for Large Shared Data Banks</i>. Los datos se organizan en <b>relaciones</b> (tablas) y las asociaciones entre ellas se establecen por <b>valores comunes</b> en sus columnas, no por punteros. Tiene una base matemática sólida (teoría de conjuntos y lógica de predicados), lenguajes <b>declarativos</b> (SQL) y gran independencia de datos. Es el modelo dominante y se estudia a fondo más adelante.</p>
+
+<h4>Modelo orientado a objetos y objeto-relacional</h4>
+<p>Las bases de datos <b>orientadas a objetos</b> (años ochenta y noventa; estándar ODMG, lenguaje OQL) almacenan <b>objetos</b>, que encapsulan datos (atributos) y comportamiento (métodos), organizados en <b>clases</b> con <b>herencia</b> y con <b>identidad de objeto</b> (OID) independiente de sus valores. Son adecuadas para datos complejos (CAD, multimedia). Los SGBD <b>objeto-relacionales</b> (PostgreSQL, Oracle; estándar SQL:1999) añaden al modelo relacional tipos definidos por el usuario, herencia de tablas y tipos complejos.</p>
+
+<h4>Modelos NoSQL</h4>
+<p><span class="term">NoSQL</span> (<i>Not only SQL</i>, «no solo SQL») agrupa los SGBD <b>no relacionales</b> surgidos en la década de 2000 para manejar grandes volúmenes de datos distribuidos en muchos servidores (<i>big data</i>). Sus rasgos comunes: <b>esquema flexible</b> o inexistente, <b>escalabilidad horizontal</b> (añadir máquinas), ausencia de combinaciones entre tablas y, a menudo, renuncia a las garantías ACID completas en favor de la disponibilidad (propiedades <b>BASE</b>: <i>Basically Available, Soft state, Eventual consistency</i>, es decir, coherencia eventual). Hay cuatro familias:</p>
+
+<table>
+<thead><tr><th style="width:22%">Familia</th><th>Cómo guarda los datos</th><th style="width:26%">Ejemplos</th></tr></thead>
+<tbody>
+<tr><td><b>Clave-valor</b></td><td>Pares (clave, valor) en los que el valor es opaco para el sistema; acceso solo por clave.</td><td>Redis, Amazon DynamoDB</td></tr>
+<tr><td><b>Documentales</b></td><td>Documentos semiestructurados (JSON, XML) con estructura propia cada uno, agrupados en colecciones.</td><td>MongoDB, CouchDB</td></tr>
+<tr><td><b>De columnas</b> (o de familias de columnas)</td><td>Los datos se almacenan por columnas, y cada fila puede tener columnas distintas.</td><td>Apache Cassandra, HBase</td></tr>
+<tr><td><b>De grafos</b></td><td>Nodos y aristas con propiedades; adecuadas para datos muy interconectados (redes sociales).</td><td>Neo4j</td></tr>
+</tbody>
+</table>
+
+<p>El <b>teorema CAP</b> (Brewer) afirma que un sistema distribuido no puede garantizar a la vez más de dos de estas tres propiedades: <b>C</b>oherencia (todos los nodos ven los mismos datos), <b>D</b>isponibilidad (<i>Availability</i>: toda petición recibe respuesta) y <b>T</b>olerancia a particiones de la red (<i>Partition tolerance</i>).</p>
+
+<div class="caja examen">
+<p>Asociaciones que hay que tener automáticas: <b>jerárquico → árbol, un solo padre, IMS</b>; <b>en red → grafo, varios padres, CODASYL, conjuntos propietario-miembro</b>; <b>relacional → tablas, Codd, 1970</b>; <b>entidad-relación → Chen, 1976</b> (es un modelo <b>conceptual</b>, no lógico: no existen «SGBD entidad-relación»); <b>NoSQL → BASE, esquema flexible, escalabilidad horizontal</b>.</p>
+</div>
+
+<div class="caja resumen" data-titulo="Modelos de datos">
+<ul>
+<li>Modelo de datos = estructuras + restricciones + operaciones. Esquema (intensión) frente a instancia (extensión).</li>
+<li>Conceptuales (E/R; independientes del SGBD) → lógicos (relacional, jerárquico, en red, OO) → físicos (dependen del producto).</li>
+<li>Jerárquico: árbol, 1:N, un solo padre. En red: grafo, varios padres, CODASYL. Relacional: tablas enlazadas por valores, Codd 1970.</li>
+<li>NoSQL: clave-valor, documental, columnas, grafos; BASE frente a ACID; teorema CAP.</li>
+</ul>
+</div>
+
+<h2>El modelo entidad-relación (E/R)</h2>
+
+<p>El <span class="term">modelo entidad-relación</span> (o entidad-interrelación; en valenciano <span class="val">model entitat-relació</span>) fue propuesto por <b>Peter P. Chen</b> en 1976. Es el modelo <b>conceptual</b> más utilizado: describe la realidad mediante <b>entidades</b>, <b>atributos</b> y <b>relaciones</b>, y se representa gráficamente con <b>diagramas E/R</b>. No depende de ningún SGBD y sirve como paso previo al diseño de las tablas.</p>
+
+<h3>Entidades y atributos</h3>
+
+<p>Una <span class="term">entidad</span> es cualquier <b>objeto</b> real o abstracto, <b>distinguible de los demás</b>, del que se quiere guardar información: un estudiante, una asignatura, un departamento. En rigor se distingue entre el <b>tipo de entidad</b> (ESTUDIANTE: la clase) y la <b>ocurrencia</b> o ejemplar (la estudiante Ana Pérez). En el diagrama de Chen las entidades se dibujan con un <b>rectángulo</b>.</p>
+
+<ul>
+<li><b>Entidad fuerte</b> (o regular): existe por sí misma y tiene clave propia.</li>
+<li><b>Entidad débil</b>: su existencia <b>depende</b> de otra entidad (fuerte o propietaria). Se dibuja con un <b>rectángulo doble</b>. Se estudia más abajo.</li>
+</ul>
+
+<p>Un <span class="term">atributo</span> es cada una de las <b>propiedades</b> que describen a una entidad o a una relación (el nombre, la fecha de nacimiento). Se dibuja con una <b>elipse</b> unida a su entidad. El conjunto de valores que puede tomar un atributo es su <span class="term">dominio</span>.</p>
+
+<table>
+<thead><tr><th style="width:27%">Tipo de atributo</th><th>Definición y ejemplo</th><th style="width:25%">Símbolo (Chen)</th></tr></thead>
+<tbody>
+<tr><td><b>Simple</b> (atómico) / <b>compuesto</b></td><td>Simple: no se puede dividir (<code>créditos</code>). Compuesto: se divide en partes con significado propio (<code>dirección</code> = calle + número + código postal).</td><td>Compuesto: elipse de la que cuelgan otras elipses</td></tr>
+<tr><td><b>Monovaluado</b> / <b>multivaluado</b></td><td>Monovaluado: un solo valor por ocurrencia (<code>fecha_nacimiento</code>). Multivaluado: varios valores (<code>teléfonos</code>, <code>idiomas</code>).</td><td>Multivaluado: <b>elipse doble</b></td></tr>
+<tr><td><b>Almacenado</b> / <b>derivado</b></td><td>Derivado: se calcula a partir de otros (<code>edad</code> a partir de la fecha de nacimiento; <code>nota_media</code>).</td><td>Derivado: <b>elipse discontinua</b></td></tr>
+<tr><td><b>Obligatorio</b> / <b>opcional</b></td><td>Opcional: admite valor nulo (<code>segundo_apellido</code>).</td><td>—</td></tr>
+<tr><td><b>Identificador</b> (clave)</td><td>Identifica de forma única cada ocurrencia (<code>dni</code>, <code>cod_asig</code>).</td><td>Nombre <b>subrayado</b></td></tr>
+</tbody>
+</table>
+
+<h3>Claves</h3>
+
+<p>Los conceptos de clave se definen igual en el modelo E/R y en el relacional, y son de las preguntas más frecuentes del tema:</p>
+
+<div class="caja clave" data-titulo="Tipos de clave">
+<ul>
+<li><b>Superclave</b>: conjunto de uno o más atributos que identifica de forma única cada ocurrencia. Puede tener atributos sobrantes: {dni, nombre} es superclave de PROFESOR.</li>
+<li><b>Clave candidata</b>: superclave <b>mínima</b>, es decir, de la que no se puede quitar ningún atributo sin que deje de identificar. Cumple <b>unicidad</b> y <b>minimalidad</b> (irreducibilidad). Una entidad puede tener varias: {dni} y {email_institucional}.</li>
+<li><b>Clave primaria</b> (o principal): la clave candidata <b>elegida</b> por el diseñador para identificar las ocurrencias. Solo hay <b>una</b> por entidad y no admite nulos.</li>
+<li><b>Claves alternativas</b> (o secundarias): las claves candidatas <b>no elegidas</b> como primaria.</li>
+<li><b>Clave ajena</b> (externa o foránea): atributo o conjunto de atributos de una tabla cuyos valores deben coincidir con los de la clave primaria de otra tabla (o de la misma). Es un concepto del modelo relacional.</li>
+<li>Clave <b>simple</b> (un atributo) o <b>compuesta</b> (varios atributos).</li>
+</ul>
+</div>
+
+<h3>Relaciones: grado, cardinalidad y participación</h3>
+
+<p>Una <span class="term">relación</span> (o <b>interrelación</b>) es una <b>asociación</b> entre dos o más entidades: un profesor <i>imparte</i> asignaturas, un estudiante <i>se matricula</i> en asignaturas. En el diagrama de Chen se dibuja con un <b>rombo</b> unido por líneas a las entidades que participan, y suele nombrarse con un verbo. Una relación también puede tener <b>atributos propios</b> (la <code>nota</code> pertenece a la matrícula de un estudiante en una asignatura, no al estudiante ni a la asignatura).</p>
+
+<p>El <span class="term">grado</span> de una relación es el <b>número de entidades</b> que participan en ella:</p>
+<ul>
+<li><b>Unaria o reflexiva</b> (grado 1): una entidad se relaciona consigo misma (una asignatura <i>es prerrequisito de</i> otra asignatura; un empleado <i>es jefe de</i> otros empleados). Cada extremo desempeña un <b>rol</b> distinto.</li>
+<li><b>Binaria</b> (grado 2): la más frecuente.</li>
+<li><b>Ternaria</b> (grado 3): un profesor imparte una asignatura a un grupo. Y, en general, <b>n-aria</b>.</li>
+</ul>
+
+<p>La <span class="term">cardinalidad</span> (o tipo de correspondencia) de una relación binaria indica el <b>número máximo de ocurrencias</b> de una entidad que pueden asociarse con una ocurrencia de la otra:</p>
+
+<table>
+<thead><tr><th style="width:17%">Tipo</th><th>Significado</th><th style="width:36%">Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>1:1</b> (uno a uno)</td><td>A cada ocurrencia de A le corresponde como máximo una de B, y viceversa.</td><td>Un departamento tiene un director; un profesor dirige como máximo un departamento.</td></tr>
+<tr><td><b>1:N</b> (uno a muchos, o uno a varios)</td><td>A cada ocurrencia de A le pueden corresponder varias de B, pero a cada una de B, como máximo una de A.</td><td>Un departamento tiene muchos profesores; cada profesor está adscrito a un solo departamento.</td></tr>
+<tr><td><b>N:M</b> (muchos a muchos, o varios a varios)</td><td>A cada ocurrencia de A le pueden corresponder varias de B, y a cada una de B, varias de A.</td><td>Un estudiante se matricula en muchas asignaturas; en cada asignatura hay muchos estudiantes.</td></tr>
+</tbody>
+</table>
+
+<p>La <span class="term">participación</span> (o cardinalidad <b>mínima</b>) indica si toda ocurrencia de la entidad está obligada a participar en la relación: es <b>total u obligatoria</b> (mínimo 1) o <b>parcial u opcional</b> (mínimo 0). Las cardinalidades mínima y máxima se escriben juntas con la notación <b>(mín, máx)</b>: <b>(0,1)</b>, <b>(1,1)</b>, <b>(0,N)</b> y <b>(1,N)</b>.</p>
+
+<div class="caja ejemplo" data-titulo="Leer las cardinalidades (mín, máx)">
+<p>«Cada profesor está adscrito a <b>un y solo un</b> departamento; un departamento puede tener <b>ninguno o muchos</b> profesores.»</p>
+<ul>
+<li>Un profesor se relaciona con (1,1) departamentos: mínimo 1 (participación total de PROFESOR), máximo 1.</li>
+<li>Un departamento se relaciona con (0,N) profesores: mínimo 0 (participación parcial de DEPARTAMENTO), máximo N.</li>
+<li>El tipo de correspondencia se obtiene con los dos <b>máximos</b>: 1 y N → relación <b>1:N</b>, con el «uno» en DEPARTAMENTO y el «muchos» en PROFESOR.</li>
+</ul>
+</div>
+
+<figure>
+<svg viewBox="0 0 680 350" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="350" fill="#ffffff"/>
+  <g stroke="#4a5a6a" stroke-width="1.4" fill="none">
+    <line x1="150" y1="110" x2="188" y2="110"/><line x1="312" y1="110" x2="350" y2="110"/>
+    <line x1="470" y1="110" x2="505" y2="110"/><line x1="560" y1="136" x2="560" y2="200"/>
+    <line x1="410" y1="128" x2="410" y2="176"/><line x1="410" y1="224" x2="410" y2="262"/>
+    <line x1="350" y1="280" x2="310" y2="280"/><line x1="190" y1="280" x2="150" y2="280"/>
+    <line x1="60" y1="53" x2="80" y2="92"/><line x1="130" y1="53" x2="105" y2="92"/>
+    <line x1="250" y1="54" x2="250" y2="84" stroke-dasharray="4 3"/>
+    <line x1="375" y1="53" x2="395" y2="92"/><line x1="458" y1="53" x2="430" y2="92"/>
+    <line x1="334" y1="200" x2="355" y2="200" stroke-dasharray="4 3"/>
+    <line x1="410" y1="298" x2="410" y2="316"/><line x1="90" y1="298" x2="90" y2="316"/>
+    <line x1="560" y1="236" x2="560" y2="262"/>
+  </g>
+  <g font-size="12" font-weight="700" text-anchor="middle" fill="#1f3a5f">
+    <rect x="30" y="92" width="120" height="36" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="90" y="115">ESTUDIANTE</text>
+    <rect x="350" y="92" width="120" height="36" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="410" y="115">ASIGNATURA</text>
+    <rect x="500" y="200" width="120" height="36" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="560" y="223">TITULACION</text>
+    <rect x="350" y="262" width="120" height="36" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="410" y="285">PROFESOR</text>
+    <rect x="30" y="262" width="120" height="36" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="90" y="285">DEPARTAMENTO</text>
+  </g>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <polygon points="188,110 250,84 312,110 250,136" fill="#fdf1dc" stroke="#b45309" stroke-width="1.5"/><text x="250" y="114">se matricula</text>
+    <polygon points="505,110 560,84 615,110 560,136" fill="#fdf1dc" stroke="#b45309" stroke-width="1.5"/><text x="560" y="114">pertenece</text>
+    <polygon points="355,200 410,176 465,200 410,224" fill="#fdf1dc" stroke="#b45309" stroke-width="1.5"/><text x="410" y="204">imparte</text>
+    <polygon points="190,280 250,256 310,280 250,304" fill="#fdf1dc" stroke="#b45309" stroke-width="1.5"/><text x="250" y="284">adscrito</text>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#1c2733">
+    <ellipse cx="55" cy="40" rx="32" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="55" y="44" text-decoration="underline">nia</text>
+    <ellipse cx="135" cy="40" rx="36" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="135" y="44">nombre</text>
+    <ellipse cx="250" cy="40" rx="32" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="250" y="44">nota</text>
+    <ellipse cx="368" cy="40" rx="38" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="368" y="44" text-decoration="underline">cod_asig</text>
+    <ellipse cx="465" cy="40" rx="38" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="465" y="44">créditos</text>
+    <ellipse cx="300" cy="200" rx="34" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="300" y="204">horas</text>
+    <ellipse cx="410" cy="329" rx="32" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="410" y="333" text-decoration="underline">dni</text>
+    <ellipse cx="90" cy="329" rx="38" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="90" y="333" text-decoration="underline">cod_dep</text>
+    <ellipse cx="560" cy="275" rx="36" ry="13" fill="#e3f4f1" stroke="#0f766e"/><text x="560" y="279" text-decoration="underline">cod_tit</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#b3261e" text-anchor="middle">
+    <text x="168" y="104">N</text><text x="331" y="104">M</text>
+    <text x="487" y="104">N</text><text x="570" y="190">1</text>
+    <text x="420" y="158">M</text><text x="420" y="250">N</text>
+    <text x="330" y="274">N</text><text x="170" y="274">1</text>
+  </g>
+  <g font-size="10.5" fill="#4a5a6a">
+    <text x="505" y="304">Rectángulo = entidad</text><text x="505" y="317">Rombo = relación</text>
+    <text x="505" y="330">Elipse = atributo</text><text x="505" y="343">Subrayado = clave</text>
+  </g>
+</svg>
+<figcaption>Diagrama E/R (notación de Chen) del caso de las encuestas: dos relaciones N:M (se matricula, imparte), con atributos propios (nota, horas), y dos relaciones 1:N (pertenece, adscrito).</figcaption>
+</figure>
+
+<h3>Entidades débiles</h3>
+
+<p>Una <span class="term">entidad débil</span> es aquella cuya existencia depende de otra entidad, llamada <b>fuerte</b>, <b>propietaria</b> o <b>regular</b>: si desaparece la ocurrencia de la fuerte, desaparecen las de la débil. La relación que las une se llama <b>relación débil</b> o de dependencia, es siempre de tipo <b>1:N</b> (o 1:1) y la participación de la débil es total. Hay dos grados de dependencia:</p>
+<ul>
+<li><b>Dependencia en existencia</b>: la entidad débil no puede existir sin la fuerte, pero tiene una clave propia que la identifica por sí sola (un préstamo depende del estudiante, pero tiene su propio número de préstamo).</li>
+<li><b>Dependencia en identificación</b>: además, la entidad débil <b>no puede identificarse solo con sus atributos</b>; necesita la clave de la fuerte. Sus atributos identificadores forman una <b>clave parcial</b> o <b>discriminante</b>. Ejemplo: el GRUPO «A» de una asignatura; hay un grupo «A» en cada asignatura, así que la clave del grupo es <code>cod_asig</code> + <code>letra</code>.</li>
+</ul>
+<p>En la notación de Chen la entidad débil se dibuja con <b>rectángulo doble</b>, la relación identificadora con <b>rombo doble</b> y el discriminante con <b>subrayado discontinuo</b>.</p>
+
+<h3>El modelo E/R extendido: generalización, especialización y agregación</h3>
+
+<p>El <span class="term">modelo entidad-relación extendido</span> (EER) añade al modelo original de Chen mecanismos de abstracción tomados de la orientación a objetos.</p>
+
+<p>La <span class="term">generalización</span> es el proceso (ascendente, de abajo arriba) de reunir en una entidad de nivel superior, el <b>supertipo</b> o superclase, los atributos comunes de varias entidades, los <b>subtipos</b> o subclases. La <span class="term">especialización</span> es el proceso inverso (descendente): dividir una entidad en subtipos con atributos propios. Ambas dan como resultado una <b>jerarquía de tipos</b>, que se lee como una relación <b>«es un»</b> (<i>is a</i>, ISA) y se dibuja con un <b>triángulo</b>. Los subtipos <b>heredan</b> todos los atributos y relaciones del supertipo. Ejemplo: PERSONAL se especializa en PDI (con atributo <code>categoría</code>) y PTGAS (con atributo <code>escala</code>).</p>
+
+<p>Una jerarquía se caracteriza por dos restricciones independientes, lo que da <b>cuatro combinaciones</b>:</p>
+
+<table>
+<thead><tr><th style="width:20%">Restricción</th><th>Valores</th></tr></thead>
+<tbody>
+<tr><td><b>Cobertura</b> (completitud)</td><td><b>Total</b>: toda ocurrencia del supertipo pertenece obligatoriamente a algún subtipo. <b>Parcial</b>: puede haber ocurrencias del supertipo que no sean de ningún subtipo.</td></tr>
+<tr><td><b>Solapamiento</b> (disyunción)</td><td><b>Exclusiva</b> (o disjunta): una ocurrencia pertenece como máximo a un subtipo. <b>Solapada</b> (o inclusiva): puede pertenecer a varios subtipos a la vez.</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Clasificar una jerarquía">
+<p>En una universidad, una PERSONA puede ser ESTUDIANTE, PROFESOR, ambas cosas a la vez (un profesor matriculado en un máster) o ninguna de las dos (un visitante externo registrado). La jerarquía es <b>parcial</b> (hay personas que no son de ningún subtipo) y <b>solapada</b> (hay personas en los dos subtipos).</p>
+<p>En cambio, si todo el PERSONAL es o bien PDI o bien PTGAS, y nunca ambas cosas, la jerarquía es <b>total y exclusiva</b>.</p>
+</div>
+
+<p>La <span class="term">agregación</span> permite tratar una <b>relación junto con las entidades que une</b> como si fuera una entidad de nivel superior, para poder relacionarla a su vez con otras entidades (por ejemplo, tratar «profesor imparte asignatura» como un todo que se relaciona con ENCUESTA). Otras extensiones son las relaciones <b>exclusivas</b> (una ocurrencia participa en una relación o en otra, pero no en ambas) y la <b>categoría</b> o tipo unión.</p>
+
+<figure>
+<svg viewBox="0 0 680 230" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="230" fill="#ffffff"/>
+  <text x="20" y="20" font-size="12.5" font-weight="700" fill="#1f3a5f">Entidad débil (dependencia en identificación)</text>
+  <text x="470" y="20" font-size="12.5" font-weight="700" fill="#1f3a5f">Generalización / especialización</text>
+  <line x1="440" y1="8" x2="440" y2="222" stroke="#d5dce4" stroke-width="1.5"/>
+  <g stroke="#4a5a6a" stroke-width="1.4"><line x1="140" y1="78" x2="178" y2="78"/><line x1="282" y1="78" x2="312" y2="78"/><line x1="365" y1="98" x2="365" y2="130"/><line x1="80" y1="96" x2="80" y2="130"/></g>
+  <g font-size="12" font-weight="700" text-anchor="middle" fill="#1f3a5f">
+    <rect x="20" y="60" width="120" height="36" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="80" y="83">ASIGNATURA</text>
+    <rect x="312" y="58" width="106" height="40" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.5"/>
+    <rect x="316" y="62" width="98" height="32" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="365" y="83">GRUPO</text>
+  </g>
+  <polygon points="178,78 230,52 282,78 230,104" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <polygon points="188,78 230,57 272,78 230,99" fill="#fdf1dc" stroke="#b45309" stroke-width="1.5"/>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <text x="230" y="82">tiene</text>
+    <ellipse cx="365" cy="144" rx="34" ry="14" fill="#e3f4f1" stroke="#0f766e"/><text x="365" y="148">letra</text>
+    <line x1="350" y1="152" x2="380" y2="152" stroke="#1c2733" stroke-dasharray="3 2"/>
+    <ellipse cx="80" cy="144" rx="40" ry="14" fill="#e3f4f1" stroke="#0f766e"/><text x="80" y="148" text-decoration="underline">cod_asig</text>
+    <text x="160" y="70" font-weight="700" fill="#b3261e">1</text><text x="298" y="70" font-weight="700" fill="#b3261e">N</text>
+  </g>
+  <g font-size="11" fill="#4a5a6a">
+    <text x="20" y="188">Rectángulo doble = entidad débil · Rombo doble = relación identificadora</text>
+    <text x="20" y="204">Clave de GRUPO = cod_asig (de la entidad fuerte) + letra (discriminante)</text>
+  </g>
+  <g stroke="#4a5a6a" stroke-width="1.4"><line x1="560" y1="70" x2="560" y2="92"/><line x1="545" y1="130" x2="505" y2="160"/><line x1="575" y1="130" x2="615" y2="160"/></g>
+  <g font-size="12" font-weight="700" text-anchor="middle" fill="#1f3a5f">
+    <rect x="505" y="36" width="110" height="34" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="560" y="58">PERSONAL</text>
+    <rect x="460" y="160" width="90" height="34" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="505" y="182">PDI</text>
+    <rect x="570" y="160" width="90" height="34" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.5"/><text x="615" y="182">PTGAS</text>
+  </g>
+  <polygon points="560,92 530,130 590,130" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.5"/>
+  <text x="560" y="123" font-size="10.5" text-anchor="middle" fill="#5b3f8c" font-weight="700">es un</text>
+  <text x="560" y="216" font-size="11" text-anchor="middle" fill="#4a5a6a">Supertipo arriba; subtipos (heredan) abajo</text>
+</svg>
+<figcaption>Extensiones del diagrama E/R: entidad débil con su relación identificadora y jerarquía de generalización («es un»).</figcaption>
+</figure>
+
+<h3>Notaciones: Chen y pata de gallo</h3>
+
+<p>Además de la notación original de <b>Chen</b> (rectángulos, rombos y elipses), en las herramientas de diseño es muy habitual la notación de <span class="term">pata de gallo</span> (<i>crow's foot</i>, también llamada de <b>Martin</b> o de ingeniería de la información). En ella:</p>
+<ul>
+<li>las entidades son <b>cajas</b> que llevan dentro la lista de sus atributos;</li>
+<li>las relaciones son <b>líneas</b> entre cajas, <b>sin rombo</b> (por eso una relación N:M con atributos se dibuja como una entidad intermedia);</li>
+<li>la cardinalidad se indica con <b>símbolos en los extremos</b> de la línea: una <b>raya</b> perpendicular significa «uno», un <b>círculo</b> significa «cero» (opcional) y la <b>pata de gallo</b> (tres líneas que se abren) significa «muchos». El símbolo más cercano a la entidad es el máximo, y el más alejado, el mínimo.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 680 280" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="280" fill="#ffffff"/>
+  <g stroke="#1f3a5f" stroke-width="1.8" fill="none">
+    <line x1="40" y1="30" x2="170" y2="30"/><line x1="146" y1="20" x2="146" y2="40"/><line x1="156" y1="20" x2="156" y2="40"/>
+    <line x1="40" y1="70" x2="170" y2="70"/><circle cx="140" cy="70" r="7" fill="#ffffff"/><line x1="156" y1="60" x2="156" y2="80"/>
+    <line x1="40" y1="110" x2="170" y2="110"/><line x1="144" y1="100" x2="144" y2="120"/><line x1="154" y1="110" x2="170" y2="99"/><line x1="154" y1="110" x2="170" y2="121"/>
+    <line x1="40" y1="150" x2="170" y2="150"/><circle cx="140" cy="150" r="7" fill="#ffffff"/><line x1="154" y1="150" x2="170" y2="139"/><line x1="154" y1="150" x2="170" y2="161"/>
+  </g>
+  <g fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4">
+    <rect x="170" y="16" width="50" height="28"/><rect x="170" y="56" width="50" height="28"/><rect x="170" y="96" width="50" height="28"/><rect x="170" y="136" width="50" height="28"/>
+  </g>
+  <g font-size="12" fill="#1c2733">
+    <text x="240" y="34"><tspan font-weight="700">Uno y solo uno</tspan> — (1,1): obligatorio, como máximo uno</text>
+    <text x="240" y="74"><tspan font-weight="700">Cero o uno</tspan> — (0,1): opcional, como máximo uno</text>
+    <text x="240" y="114"><tspan font-weight="700">Uno o muchos</tspan> — (1,N): obligatorio, sin máximo</text>
+    <text x="240" y="154"><tspan font-weight="700">Cero o muchos</tspan> — (0,N): opcional, sin máximo</text>
+  </g>
+  <line x1="20" y1="184" x2="660" y2="184" stroke="#d5dce4" stroke-width="1.5"/>
+  <g stroke="#1f3a5f" stroke-width="1.8" fill="none">
+    <line x1="200" y1="228" x2="440" y2="228"/>
+    <line x1="214" y1="218" x2="214" y2="238"/><line x1="224" y1="218" x2="224" y2="238"/>
+    <circle cx="410" cy="228" r="7" fill="#ffffff"/><line x1="424" y1="228" x2="440" y2="217"/><line x1="424" y1="228" x2="440" y2="239"/>
+  </g>
+  <g font-size="12" font-weight="700" text-anchor="middle" fill="#1f3a5f">
+    <rect x="60" y="208" width="140" height="40" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4"/><text x="130" y="233">DEPARTAMENTO</text>
+    <rect x="440" y="208" width="140" height="40" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4"/><text x="510" y="233">PROFESOR</text>
+  </g>
+  <text x="320" y="208" font-size="11" text-anchor="middle" fill="#4a5a6a">tiene adscritos</text>
+  <text x="340" y="270" font-size="11.5" text-anchor="middle" fill="#1c2733">Cada profesor pertenece a uno y solo un departamento; un departamento tiene cero o muchos profesores (1:N).</text>
+</svg>
+<figcaption>Notación de pata de gallo: los cuatro símbolos de extremo y un ejemplo de relación 1:N. El símbolo dibujado junto a una entidad indica cuántas ocurrencias de esa entidad se asocian con una de la otra.</figcaption>
+</figure>
+
+<div class="caja examen" data-titulo="Símbolos de Chen">
+<p><b>Rectángulo</b> = entidad; <b>rectángulo doble</b> = entidad débil; <b>rombo</b> = relación; <b>rombo doble</b> = relación identificadora de una entidad débil; <b>elipse</b> = atributo; <b>elipse doble</b> = atributo multivaluado; <b>elipse discontinua</b> = atributo derivado; <b>subrayado</b> = clave; <b>triángulo</b> = jerarquía «es un». El rombo <b>no existe</b> en la notación de pata de gallo.</p>
+</div>
+
+<div class="caja resumen" data-titulo="Modelo entidad-relación">
+<ul>
+<li>Chen, 1976. Modelo <b>conceptual</b>: entidades, atributos y relaciones.</li>
+<li>Atributos: simples/compuestos, monovaluados/multivaluados, almacenados/derivados, identificadores.</li>
+<li>Superclave ⊇ clave candidata (mínima) → una se elige como primaria; las demás, alternativas.</li>
+<li>Relación: <b>grado</b> = nº de entidades que participan (unaria, binaria, ternaria); <b>cardinalidad</b> 1:1, 1:N, N:M; participación total o parcial; notación (mín, máx).</li>
+<li>Entidad débil: depende de una fuerte, en existencia o en identificación (clave = clave de la fuerte + discriminante).</li>
+<li>E/R extendido: generalización/especialización (total o parcial; exclusiva o solapada), herencia, agregación.</li>
+</ul>
+</div>

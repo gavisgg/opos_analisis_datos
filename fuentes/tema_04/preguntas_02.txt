@@ -1,0 +1,274 @@
+### 26
+Q: Una clave candidata es:
+A) Cualquier conjunto de atributos que identifica una ocurrencia, aunque le sobren algunos.
+B) Una superclave mínima: no puede perder ningún atributo sin dejar de identificar.
+C) Un atributo de una tabla que apunta a la clave primaria de otra.
+D) La clave elegida por el diseñador.
+ANS: B
+EXP: Cumple unicidad y minimalidad (B). Puede haber varias en la misma entidad.
+
+La A define la superclave, que no exige minimalidad. La C describe la clave ajena. La D es la clave primaria, elegida entre las candidatas; las restantes se llaman alternativas. El orden de inclusión es: superclaves, candidatas y primaria.
+
+### 27
+Q: «Un estudiante puede matricularse en varias asignaturas y en cada asignatura hay varios estudiantes.» ¿Qué cardinalidad tiene la relación?
+A) 1:1.
+B) 1:N.
+C) N:M.
+D) Ternaria.
+ANS: C
+EXP: Cada ocurrencia de un lado puede asociarse con varias del otro, en ambos sentidos: N:M (C).
+
+La A solo admite una en cada lado. La B, varias en un solo sentido. La D no es una cardinalidad, sino un grado: indica que participan tres entidades. Aquí participan dos, por lo que la relación es binaria.
+
+### 28
+Q: El grado de una relación en el modelo entidad-relación es:
+A) El número máximo de ocurrencias que se asocian.
+B) El número de atributos de la relación.
+C) El número de filas.
+D) El número de entidades que participan en ella.
+ANS: D
+EXP: El grado indica cuántas entidades participan: unaria, binaria, ternaria (D).
+
+La A es la cardinalidad en ese mismo modelo. La B es el grado en el modelo relacional, donde «relación» significa tabla. La C es la cardinalidad de una tabla. Las mismas palabras cambian de sentido según el modelo.
+
+### 29
+Q: El grupo «A» de una asignatura solo puede identificarse junto con el código de la asignatura. GRUPO es:
+A) Una entidad débil con dependencia en identificación.
+B) Una entidad fuerte.
+C) Un atributo derivado.
+D) Una clave alternativa.
+ANS: A
+EXP: Su clave necesita la de la entidad fuerte más un discriminante, la letra: dependencia en identificación (A).
+
+La B tendría clave propia. La C es un valor que se calcula a partir de otros, como la edad. La D es una clave candidata no elegida. En Chen se dibuja con un rectángulo doble.
+
+### 30
+Q: En una universidad, todo el PERSONAL es PDI o PTGAS, y nadie es ambas cosas. La jerarquía es:
+A) Parcial y solapada.
+B) Total y solapada.
+C) Parcial y exclusiva.
+D) Total y exclusiva.
+ANS: D
+EXP: Es total, porque todas las ocurrencias pertenecen a algún subtipo, y exclusiva, porque ninguna pertenece a dos (D).
+
+La A describe lo contrario en ambos aspectos. La B permitiría pertenecer a dos subtipos. La C permitiría personal de ningún subtipo. Se trata de dos preguntas independientes: si están todos y si pueden repetirse.
+
+### 31
+Q: En el modelo relacional, una fila de una tabla se llama formalmente:
+A) Atributo.
+B) Tupla.
+C) Dominio.
+D) Esquema.
+ANS: B
+EXP: La fila o registro es una tupla (B).
+
+La A es la columna o campo. La C es el conjunto de valores posibles de un atributo. La D es la descripción de la relación: su nombre y sus atributos. Traducir estos términos entre el vocabulario formal, el de tablas y el de ficheros es una pregunta segura.
+
+### 32
+Q: Una tabla tiene 6 columnas y 250 filas. Su grado y su cardinalidad son:
+A) Grado 250 y cardinalidad 6.
+B) Grado 1.500 y cardinalidad 6.
+C) Grado 6 y cardinalidad 250.
+D) Grado 6 y cardinalidad 1.500.
+ANS: C
+EXP: El grado es el número de columnas, 6, y la cardinalidad, el de filas, 250 (C).
+
+La A intercambia los conceptos, que es el error más habitual. La B y la D usan el producto 6 · 250 = 1.500, que es el número de celdas y no tiene nombre propio en el modelo.
+
+### 33
+Q: ¿Cuál de las siguientes NO es una propiedad de las relaciones en el modelo relacional?
+A) Las tuplas están ordenadas por la clave primaria.
+B) No hay tuplas duplicadas.
+C) Los valores de los atributos son atómicos.
+D) El orden de los atributos no es significativo.
+ANS: A
+EXP: Una relación es un conjunto, y en un conjunto no hay orden entre las tuplas (A no es una propiedad).
+
+La B, la C y la D sí lo son. Que una consulta muestre los datos ordenados es una decisión de presentación, no una característica de la relación. La atomicidad de los valores coincide con la primera forma normal.
+
+### 34
+Q: La regla de integridad de entidad establece que:
+A) La clave ajena debe coincidir con una clave primaria existente o ser nula.
+B) Todos los campos deben tener valor.
+C) Los valores deben pertenecer a su dominio.
+D) Ningún atributo de la clave primaria puede ser nulo.
+ANS: D
+EXP: La clave identifica la tupla, y no se puede identificar con un valor desconocido (D).
+
+La A es la integridad referencial, su pareja inseparable en el examen. La B es excesiva: los demás campos pueden admitir nulos. La C es la integridad de dominio.
+
+### 35
+Q: ¿Puede ser nulo el valor de una clave ajena?
+A) No, nunca.
+B) Sí, si el campo no se ha definido como obligatorio.
+C) Solo si la tabla principal está vacía.
+D) Solo si forma parte de la clave primaria.
+ANS: B
+EXP: La integridad referencial admite que coincida con una clave existente o que sea nula (B).
+
+La A confunde la clave ajena con la primaria. La C introduce una condición sin base. La D dice lo contrario de lo correcto: si forma parte de la clave primaria, la integridad de entidad impide que sea nula.
+
+### 36
+Q: Se intenta borrar un departamento que tiene profesorado adscrito, con la opción restringida (RESTRICT). ¿Qué ocurre?
+A) Se borran el departamento y su profesorado.
+B) Se borra el departamento y la clave ajena pasa a nula.
+C) Se rechaza la operación.
+D) Se borra el departamento y queda profesorado huérfano.
+ANS: C
+EXP: Con la opción restringida no se puede borrar la fila principal mientras existan filas relacionadas (C).
+
+La A es el efecto de CASCADE. La B, el de SET NULL. La D es precisamente la situación que la integridad referencial impide. En Access, la opción restringida es la que queda al exigir integridad sin marcar las cascadas.
+
+### 37
+Q: ¿Qué establece la regla 2 de Codd, del acceso garantizado?
+A) Todo dato es accesible con el nombre de la tabla, el valor de la clave primaria y el nombre de la columna.
+B) Todos los usuarios pueden acceder a todos los datos.
+C) La información se representa solo mediante valores en tablas.
+D) Las vistas deben poder actualizarse.
+ANS: A
+EXP: Esos tres elementos bastan para localizar cualquier valor (A).
+
+La B interpreta «acceso» como permiso, lo que sería contrario a la seguridad. La C es la regla 1, de la información. La D es la regla 6, de actualización de vistas. Las reglas van de la 0 a la 12.
+
+### 38
+Q: En álgebra relacional, ¿qué operador elige filas según una condición?
+A) La proyección (π).
+B) El producto cartesiano (×).
+C) La división (÷).
+D) La selección (σ).
+ANS: D
+EXP: La selección es un corte horizontal que equivale a WHERE en SQL (D).
+
+La A elige columnas y elimina duplicados; equivale a la lista de campos del SELECT. La B combina todas las filas de dos relaciones. La C obtiene los valores relacionados con todos los de otra relación. No hay que confundir la selección con la palabra SELECT.
+
+### 39
+Q: R tiene grado 3 y cardinalidad 20; S tiene grado 4 y cardinalidad 5. El producto cartesiano R × S tiene:
+A) Grado 12 y cardinalidad 25.
+B) Grado 7 y cardinalidad 100.
+C) Grado 7 y cardinalidad 25.
+D) Grado 12 y cardinalidad 100.
+ANS: B
+EXP: Los grados se suman (3 + 4 = 7) y las cardinalidades se multiplican (20 · 5 = 100): opción B.
+
+La A hace lo contrario en ambos casos. La C suma las dos cantidades. La D las multiplica. Se entiende fácilmente: cada fila de R se une a cada una de S, y la fila resultante contiene las columnas de ambas.
+
+### 40
+Q: R(id, nombre) y S(id, curso, nota) se unen con una combinación natural por «id». ¿Qué grado tiene el resultado?
+A) 5.
+B) 6.
+C) 4.
+D) 3.
+ANS: C
+EXP: El grado es 2 + 3 − 1 = 4, porque la columna común aparece una sola vez (C): id, nombre, curso y nota.
+
+La A sería el resultado de una equicombinación, que conserva las dos columnas «id». La B multiplica los grados. La D cuenta solo los atributos de S.
+
+### 41
+Q: ¿Qué operación necesita que las dos relaciones sean compatibles, es decir, con el mismo grado y dominios correspondientes?
+A) La unión.
+B) El producto cartesiano.
+C) La combinación natural.
+D) La proyección.
+ANS: A
+EXP: La unión, la intersección y la diferencia exigen compatibilidad (A).
+
+La B admite relaciones de cualquier estructura. La C necesita atributos comunes, pero no el mismo grado. La D es una operación unaria: actúa sobre una sola relación. Sin compatibilidad, apilar filas de dos tablas distintas no tendría sentido.
+
+### 42
+Q: X = {1, 2, 3, 5} e Y = {2, 5, 7}. ¿Cuál es el resultado de X − Y?
+A) {7}.
+B) {2, 5}.
+C) {1, 2, 3, 5, 7}.
+D) {1, 3}.
+ANS: D
+EXP: La diferencia contiene los elementos de X que no están en Y: 1 y 3 (D).
+
+La A es Y − X, y demuestra que la diferencia no es conmutativa. La B es la intersección. La C es la unión. En SQL, la diferencia se escribe con EXCEPT o MINUS según el producto.
+
+### 43
+Q: ¿Qué operador del álgebra relacional responde a «estudiantes matriculados en TODAS las asignaturas de primero»?
+A) La unión.
+B) La proyección.
+C) La división.
+D) El renombrado.
+ANS: C
+EXP: La división devuelve los valores relacionados con todas las tuplas del divisor (C).
+
+La A reuniría a quienes están en alguna asignatura, pero no en todas. La B solo elige columnas. La D cambia nombres. En SQL no hay un operador directo: se resuelve con dos NOT EXISTS o contando asignaturas distintas.
+
+### 44
+Q: ¿Cuál es el orden correcto de las fases del diseño de una base de datos?
+A) Físico, lógico y conceptual.
+B) Conceptual, lógico y físico.
+C) Lógico, conceptual y físico.
+D) Conceptual, físico y lógico.
+ANS: B
+EXP: Se va de lo abstracto a lo concreto: conceptual, lógico y físico (B).
+
+La A invierte el orden. La C y la D alteran dos fases. El diagrama entidad-relación pertenece al conceptual; el paso a tablas y la normalización, al lógico; los índices y los tipos concretos, al físico.
+
+### 45
+Q: ¿En qué fase del diseño se normalizan las tablas?
+A) En el diseño lógico.
+B) En el análisis de requisitos.
+C) En el diseño físico.
+D) En la explotación.
+ANS: A
+EXP: La normalización se aplica al esquema relacional, en el diseño lógico (A).
+
+La B recoge las necesidades de los usuarios. La C decide índices y almacenamiento, y en ella se plantea la desnormalización: de ahí la confusión. La D empieza cuando la base ya está creada.
+
+### 46
+Q: Al pasar a tablas un diagrama con dos entidades y una relación N:M entre ellas se obtienen:
+A) Una tabla.
+B) Dos tablas.
+C) Tres tablas.
+D) Cuatro tablas.
+ANS: C
+EXP: Una por cada entidad y otra para la relación N:M, con las dos claves (C).
+
+La A mezclaría todo y generaría redundancia. La B sería correcta para una relación 1:N, que se resuelve con una clave ajena. La D añade una tabla sin justificación. Los atributos propios de la relación, como la nota, van en la tabla de unión.
+
+### 47
+Q: Un departamento tiene muchos profesores y cada profesor pertenece a un solo departamento. ¿Dónde se coloca la clave ajena?
+A) En DEPARTAMENTO, con el código del profesor.
+B) En una tabla nueva, con las dos claves.
+C) En ninguna.
+D) En PROFESOR, con el código del departamento.
+ANS: D
+EXP: En una relación 1:N se propaga la clave del lado «uno» a la tabla del lado «muchos» (D).
+
+La A obligaría a guardar varios profesores en cada departamento, lo que incumple la atomicidad. La B es la solución de una relación N:M. La C perdería la asociación entre ambas tablas.
+
+### 48
+Q: En la dependencia funcional dni → nombre, ¿qué afirmación es correcta?
+A) A cada nombre le corresponde un único DNI.
+B) A cada DNI le corresponde un único nombre.
+C) El nombre es clave primaria.
+D) DNI y nombre son siempre iguales.
+ANS: B
+EXP: X → Y significa que cada valor de X tiene asociado un solo valor de Y (B).
+
+La A es la dependencia inversa, que no se cumple: puede haber dos personas con el mismo nombre. La C atribuye al nombre el papel del determinante. La D no tiene que ver con las dependencias. El DNI es el determinante y el nombre, el implicado.
+
+### 49
+Q: RESPUESTA(id_enc, cod_item, puntuacion, fecha), con clave (id_enc, cod_item) e id_enc → fecha. ¿Qué forma normal incumple en primer lugar?
+A) La primera.
+B) La tercera.
+C) La segunda.
+D) La de Boyce-Codd, únicamente.
+ANS: C
+EXP: «fecha» depende de una parte de la clave, id_enc: es una dependencia parcial, que incumple la 2FN (C).
+
+La A se cumple si los valores son atómicos. La B y la D también se incumplen, pero porque exigen cumplir la 2FN; la primera que falla es la segunda. Se corrige llevando la fecha a la tabla ENCUESTA.
+
+### 50
+Q: ASIGNATURA(cod_asig, nombre, cod_tit, nom_tit), con clave cod_asig y cod_tit → nom_tit. ¿En qué forma normal está, como máximo?
+A) En 2FN.
+B) En 1FN.
+C) En 3FN.
+D) En FNBC.
+ANS: A
+EXP: La clave es simple, así que no hay dependencias parciales y está en 2FN; pero cod_asig → cod_tit → nom_tit es transitiva e incumple la 3FN (A).
+
+La B ignora que con una clave simple la 2FN se cumple automáticamente. La C y la D exigirían eliminar la dependencia transitiva, llevando nom_tit a una tabla TITULACION.

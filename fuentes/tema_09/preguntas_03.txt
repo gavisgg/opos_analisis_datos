@@ -1,0 +1,249 @@
+### 51
+Q: ¿Qué significa que un intervalo de confianza sea del 95 %?
+A) Que el 95 % de las personas encuestadas está dentro del intervalo.
+B) Que el 5 % de las respuestas es falso.
+C) Que responde el 95 % de la muestra.
+D) Que, si se repitiera el muestreo muchas veces, el 95 % de los intervalos contendría el valor de la población.
+ANS: D
+EXP: El nivel de confianza se refiere al comportamiento del procedimiento en muestras repetidas (D).
+La A confunde el intervalo de la media o proporción con el reparto de los individuos. La B lo confunde con un error de medida. La C, con la tasa de respuesta.
+
+### 52
+Q: ¿Qué error disminuye al aumentar el tamaño de la muestra, sin cambiar nada más?
+A) El de cobertura.
+B) El de muestreo.
+C) El debido a una pregunta tendenciosa.
+D) El sesgo de no respuesta.
+ANS: B
+EXP: Solo el error de muestreo depende de n (B).
+La A depende del marco. La C se repite en cada cuestionario, por muchos que haya. La D depende de cuántos no responden y de en qué se diferencian; una muestra mayor con el mismo sesgo sigue sesgada.
+
+### 53
+Q: Contesta el 40 % de los invitados, con una media de 4,0. Se sabe que la media de los que no contestaron habría sido 3,5. La media del conjunto es:
+A) 3,70.
+B) 3,75.
+C) 3,80.
+D) 4,00.
+ANS: A
+EXP: 0,4 · 4,0 + 0,6 · 3,5 = 1,6 + 2,1 = 3,70 (A): la media de los respondientes sobrestima en 0,30.
+La B es la media simple de los dos valores, sin ponderar. La C intercambia los pesos. La D es la de los respondientes.
+
+### 54
+Q: ¿De qué depende el sesgo de no respuesta de una media?
+A) Solo de la tasa de respuesta.
+B) Solo del tamaño de la muestra.
+C) De la proporción que no responde y de cuánto difiere de la que responde.
+D) Del número de ítems del cuestionario.
+ANS: C
+EXP: Sesgo = (1 − TR)(media de respondientes − media de no respondientes) (C).
+La A es incompleta: con tasa baja no habría sesgo si ambos grupos opinaran igual. La B afecta al error de muestreo. La D puede influir en que la gente conteste, pero no aparece en la expresión del sesgo.
+
+### 55
+Q: En la población hay un 30 % de estudiantes de máster, pero en la muestra son el 20 %. El peso de postestratificación que les corresponde es:
+A) 0,67.
+B) 0,10.
+C) 1,10.
+D) 1,50.
+ANS: D
+EXP: Peso = 0,30/0,20 = 1,5: el grupo está infrarrepresentado y debe contar más (D).
+La A invierte el cociente. La B resta las proporciones en lugar de dividirlas. La C suma a 1 esa diferencia.
+
+### 56
+Q: El error cuadrático medio de un estimador se descompone en:
+A) varianza más sesgo al cuadrado.
+B) fiabilidad más validez.
+C) media más desviación típica.
+D) sesgo menos varianza.
+ANS: A
+EXP: ECM = varianza + sesgo²: reúne el error aleatorio y el sistemático (A).
+La B mezcla dos propiedades del instrumento. La C combina medidas descriptivas sin relación con el error. La D altera los términos: ni se restan ni el sesgo queda sin elevar al cuadrado.
+
+### 57
+Q: Las personas más insatisfechas dejan en blanco la pregunta de satisfacción precisamente por su insatisfacción. Los datos perdidos son:
+A) MCAR.
+B) MAR.
+C) MNAR.
+D) de sobrecobertura.
+ANS: C
+EXP: La falta depende del propio valor que falta: no es al azar, MNAR (C), el caso más difícil de tratar.
+La A exige que la pérdida no dependa de nada. La B, que dependa solo de otras variables observadas. La D es un defecto del marco muestral.
+
+### 58
+Q: ¿Qué inconveniente tiene sustituir los valores perdidos por la media de la variable?
+A) Cambia la media de los casos observados.
+B) Reduce artificialmente la variabilidad.
+C) Elimina casos de la muestra.
+D) Convierte la variable en nominal.
+ANS: B
+EXP: Todos los valores imputados son iguales a la media, sin dispersión, por lo que disminuyen la varianza y las correlaciones (B).
+La A es falsa: la media no cambia. La C es lo que hace la eliminación por lista. La D carece de sentido: se imputa un número.
+
+### 59
+Q: En la teoría clásica de los tests, la puntuación observada es:
+A) el producto de la puntuación verdadera y el error.
+B) la puntuación verdadera menos la validez.
+C) la media de todas las personas.
+D) la suma de la puntuación verdadera y el error de medida.
+ANS: D
+EXP: El modelo es X = V + E (D).
+La A cambia la suma por un producto. La B mezcla la puntuación con una propiedad distinta. La C describe un estadístico del grupo, no la puntuación de una persona.
+
+### 60
+Q: En una escala, la varianza de las puntuaciones observadas es 40 y la de los errores, 10. El coeficiente de fiabilidad es:
+A) 0,25.
+B) 0,80.
+C) 0,50.
+D) 0,75.
+ANS: D
+EXP: 1 − 10/40 = 0,75 (D): el 75 % de la varianza observada es verdadera.
+La A es la proporción de error, 10/40. La B resulta de 40/(40 + 10), como si 40 fuera la varianza verdadera. La C no se corresponde con los datos: es la raíz de 0,25.
+
+### 61
+Q: Si el coeficiente de fiabilidad es 0,49, el índice de fiabilidad es:
+A) 0,70.
+B) 0,24.
+C) 0,51.
+D) 0,98.
+ANS: A
+EXP: El índice es la raíz cuadrada del coeficiente: √0,49 = 0,70 (A), la correlación entre puntuaciones observadas y verdaderas.
+La B eleva el coeficiente al cuadrado. La C es la proporción de varianza de error. La D multiplica por 2.
+
+### 62
+Q: Una escala tiene desviación típica 8 y fiabilidad 0,75. Su error típico de medida es:
+A) 2.
+B) 6.
+C) 4.
+D) 6,93.
+ANS: C
+EXP: 8 · √(1 − 0,75) = 8 · 0,5 = 4 (C).
+La A multiplica por 0,25 sin extraer la raíz. La B multiplica por 0,75. La D multiplica por √0,75: es la desviación típica de las puntuaciones verdaderas.
+
+### 63
+Q: Con un error típico de medida de 3, el intervalo del 95 % para una persona que obtiene 50 puntos es aproximadamente:
+A) de 47 a 53.
+B) de 44,1 a 55,9.
+C) de 48,0 a 52,0.
+D) de 41 a 59.
+ANS: B
+EXP: 50 ± 1,96 · 3 = 50 ± 5,88 (B).
+La A suma y resta un solo error típico, lo que equivale a un 68 % de confianza. La C suma y resta solo el valor z, sin multiplicar por 3. La D usa tres errores típicos, alrededor del 99,7 %.
+
+### 64
+Q: Si se aplica la misma escala a un grupo mucho más homogéneo, con el mismo error de medida, el coeficiente de fiabilidad:
+A) aumenta.
+B) no cambia, porque es una propiedad del cuestionario.
+C) disminuye.
+D) pasa a ser igual a la validez.
+ANS: C
+EXP: Con menos varianza verdadera e igual error, la proporción de varianza verdadera baja (C).
+La A ocurre en grupos más heterogéneos. La B es el error de fondo: la fiabilidad es de las puntuaciones de un grupo. La D confunde dos conceptos distintos.
+
+### 65
+Q: El procedimiento de test-retest estima principalmente:
+A) la estabilidad temporal de las puntuaciones.
+B) la consistencia interna.
+C) el acuerdo entre jueces.
+D) la validez de contenido.
+ANS: A
+EXP: Se aplica el mismo instrumento en dos momentos y se correlacionan las puntuaciones: coeficiente de estabilidad (A).
+La B se estima con una sola aplicación (alfa, mitades). La C, con kappa o la correlación intraclase. La D no es fiabilidad y se estudia con expertos.
+
+### 66
+Q: ¿Qué ocurre si el intervalo entre test y retest es demasiado corto?
+A) La fiabilidad se subestima porque el rasgo ha cambiado.
+B) La fiabilidad puede sobrestimarse por el recuerdo de las respuestas.
+C) No se puede calcular la correlación.
+D) El coeficiente mide la validez predictiva.
+ANS: B
+EXP: Las personas repiten lo que recuerdan haber contestado, y la correlación se infla (B).
+La A corresponde a un intervalo demasiado largo. La C es falsa: hay dos puntuaciones por persona. La D exigiría un criterio externo futuro.
+
+### 67
+Q: La correlación entre las dos mitades de un cuestionario es 0,70. Con la corrección de Spearman-Brown, la fiabilidad del cuestionario completo es aproximadamente:
+A) 0,70.
+B) 0,49.
+C) 1,40.
+D) 0,82.
+ANS: D
+EXP: 2 · 0,70/(1 + 0,70) = 1,40/1,70 = 0,82 (D).
+La A es la fiabilidad de una mitad, sin corregir. La B es el cuadrado de la correlación. La C es solo el numerador, un valor imposible para una fiabilidad.
+
+### 68
+Q: Una escala de 10 ítems tiene una fiabilidad de 0,50. ¿Qué fiabilidad cabe esperar si se amplía a 40 ítems equivalentes?
+A) 0,67.
+B) 0,80.
+C) 0,90.
+D) 2,00.
+ANS: B
+EXP: k = 4: 4 · 0,5/(1 + 3 · 0,5) = 2/2,5 = 0,80 (B).
+La A es el resultado de duplicarla solamente. La C sobrestima la mejora. La D es el numerador sin dividir, fuera del rango posible.
+
+### 69
+Q: Una escala tiene 5 ítems, la suma de las varianzas de los ítems es 6 y la varianza de la puntuación total es 20. El alfa de Cronbach es:
+A) 0,875.
+B) 0,70.
+C) 0,30.
+D) 0,56.
+ANS: A
+EXP: \(\frac{5}{4}\left(1-\frac{6}{20}\right) = 1{,}25\cdot0{,}70 = 0{,}875\) (A).
+La B olvida el factor k/(k − 1). La C es solo el cociente 6/20. La D multiplica por 4/5, es decir, invierte ese factor.
+
+### 70
+Q: El alfa de Cronbach es una medida de:
+A) validez de criterio.
+B) estabilidad temporal.
+C) consistencia interna.
+D) error de muestreo.
+ANS: C
+EXP: Alfa indica hasta qué punto los ítems de una escala varían conjuntamente en una sola aplicación (C).
+La A exige correlacionar con un criterio externo. La B, dos aplicaciones. La D depende del tamaño y diseño de la muestra.
+
+### 71
+Q: El coeficiente KR-20 es el caso particular del alfa de Cronbach para ítems:
+A) con siete categorías.
+B) dicotómicos.
+C) ordinales con punto medio.
+D) abiertos.
+ANS: B
+EXP: Con ítems puntuados 0 o 1, la varianza de cada uno es pq, y alfa se convierte en KR-20 (B).
+Las opciones A y C se refieren a ítems politómicos, para los que se usa alfa. La D no produce puntuaciones hasta que se codifican las respuestas.
+
+### 72
+Q: Una escala con 30 ítems obtiene un alfa de 0,90. ¿Qué se puede afirmar con seguridad?
+A) Que la escala es unidimensional.
+B) Que la escala es válida.
+C) Que las respuestas serán iguales el año siguiente.
+D) Que no se puede concluir de ello que mida una sola dimensión.
+ANS: D
+EXP: Con muchos ítems alfa puede ser alta aunque haya varias dimensiones; la estructura se comprueba con un análisis factorial (D).
+La A es la conclusión errónea más frecuente. La B confunde consistencia con validez. La C se refiere a la estabilidad, que alfa no mide.
+
+### 73
+Q: ¿Qué ventaja tiene el coeficiente omega de McDonald frente a alfa?
+A) Se calcula sin datos.
+B) No exige que todos los ítems tengan la misma relación con el factor.
+C) Mide la estabilidad temporal.
+D) Solo requiere un ítem.
+ANS: B
+EXP: Omega parte de las cargas factoriales de cada ítem, mientras que alfa supone tau-equivalencia (B).
+La A es absurda: necesita las cargas estimadas. La C corresponde al test-retest. La D es falsa, pues hace falta un conjunto de ítems para estimar el factor.
+
+### 74
+Q: Dos personas clasifican comentarios con un acuerdo observado de 0,80, y el acuerdo esperado por azar es 0,60. La kappa de Cohen es:
+A) 0,20.
+B) 0,50.
+C) 0,75.
+D) 0,80.
+ANS: B
+EXP: (0,80 − 0,60)/(1 − 0,60) = 0,20/0,40 = 0,50 (B), un acuerdo moderado.
+La A es solo el numerador. La C divide 0,60 entre 0,80. La D es el acuerdo observado, sin descontar el azar.
+
+### 75
+Q: Una kappa de Cohen igual a 0 indica que:
+A) los jueces no coinciden en ningún caso.
+B) el acuerdo es perfecto.
+C) el acuerdo es el que cabría esperar por azar.
+D) falta uno de los jueces.
+ANS: C
+EXP: Si el acuerdo observado es igual al esperado, el numerador es 0 (C).
+La A daría un valor negativo, no 0. La B corresponde a kappa igual a 1. La D impediría el cálculo, que requiere dos clasificaciones.

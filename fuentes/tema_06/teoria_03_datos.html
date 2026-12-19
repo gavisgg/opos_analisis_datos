@@ -1,0 +1,321 @@
+<h2>Datos, tipos, operadores y expresiones</h2>
+
+<h3>Identificadores, variables, constantes y asignación</h3>
+
+<div class="caja clave" data-titulo="Los elementos con los que se construye un programa">
+<ul>
+<li><span class="term">Identificador</span>: nombre que el programador da a un elemento (variable, constante, función…). Regla casi universal: empieza por letra o guion bajo, sigue con letras, cifras o guiones bajos, no contiene espacios y no puede coincidir con una <span class="term">palabra reservada</span> del lenguaje (<code>if</code>, <code>while</code>, <code>for</code>…).</li>
+<li><span class="term">Variable</span>: zona de la memoria, identificada por un nombre, que almacena un valor que <b>puede cambiar</b> durante la ejecución. Tiene cuatro atributos: nombre, tipo, valor y dirección de memoria.</li>
+<li><span class="term">Constante</span>: dato con nombre cuyo valor <b>no puede cambiar</b> durante la ejecución (<code>PI = 3.14159</code>, <code>NOTA_CORTE = 5</code>). Mejora la legibilidad y permite modificar el valor en un único lugar.</li>
+<li><span class="term">Literal</span>: valor escrito directamente en el código (<code>5</code>, <code>3.14</code>, <code>"Valencia"</code>, <code>True</code>).</li>
+</ul>
+</div>
+
+<p>Sobre una variable se hacen tres operaciones distintas: la <span class="term">declaración</span> (se anuncia que existe y, en los lenguajes de tipado estático, de qué tipo es), la <span class="term">inicialización</span> (se le da su primer valor) y la <span class="term">asignación</span> (se guarda en ella un valor, que sustituye al anterior).</p>
+
+<p>La asignación es una operación <b>destructiva</b> (el valor anterior se pierde) y <b>no es una igualdad matemática</b>: primero se evalúa la expresión de la derecha y después se guarda el resultado en la variable de la izquierda. Por eso tiene sentido <code>contador ← contador + 1</code> («el nuevo valor de contador es el antiguo más 1»), que como ecuación sería absurda. Esta instrucción recibe nombre propio:</p>
+<ul>
+<li><span class="term">Contador</span>: variable que aumenta (o disminuye) en una cantidad fija cada vez: <code>c ← c + 1</code>.</li>
+<li><span class="term">Acumulador</span>: variable que va sumando cantidades variables: <code>suma ← suma + nota</code>. Se inicializa a 0 (o a 1 si acumula productos).</li>
+<li><span class="term">Interruptor</span> o bandera (<i>flag</i>): variable lógica que recuerda si ha ocurrido algo: <code>encontrado ← verdadero</code>.</li>
+</ul>
+
+<table>
+<thead><tr><th>Operación</th><th>Pseudocódigo</th><th>Python</th><th>R</th><th>VBA</th><th>C / Java</th></tr></thead>
+<tbody>
+<tr><td>Asignación</td><td><code>x ← 5</code></td><td><code>x = 5</code></td><td><code>x &lt;- 5</code></td><td><code>x = 5</code></td><td><code>x = 5;</code></td></tr>
+<tr><td>Comparación de igualdad</td><td><code>x = 5</code></td><td><code>x == 5</code></td><td><code>x == 5</code></td><td><code>x = 5</code></td><td><code>x == 5</code></td></tr>
+<tr><td>Distinto</td><td><code>x &lt;&gt; 5</code> o <code>x ≠ 5</code></td><td><code>x != 5</code></td><td><code>x != 5</code></td><td><code>x &lt;&gt; 5</code></td><td><code>x != 5</code></td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Intercambiar el valor de dos variables">
+<p>Es la traza más clásica. Para intercambiar <code>a</code> y <code>b</code> hace falta una tercera variable, igual que para intercambiar el contenido de dos vasos hace falta un tercero vacío:</p>
+<div class="dos-col">
+<div>
+<pre><code>a ← <span class="n">3</span>
+b ← <span class="n">8</span>
+aux ← a      <span class="c">// aux = 3</span>
+a ← b        <span class="c">// a = 8</span>
+b ← aux      <span class="c">// b = 3</span></code></pre>
+<p>Resultado correcto: a = 8, b = 3.</p>
+</div>
+<div>
+<pre><code>a ← <span class="n">3</span>
+b ← <span class="n">8</span>
+a ← b        <span class="c">// a = 8 (el 3 se pierde)</span>
+b ← a        <span class="c">// b = 8</span></code></pre>
+<p><b>Sin auxiliar es incorrecto:</b> a = 8, b = 8.</p>
+</div>
+</div>
+</div>
+
+<h3>Tipos de datos</h3>
+
+<p>Un <span class="term">tipo de dato</span> define el <b>conjunto de valores</b> que puede tomar un dato y el <b>conjunto de operaciones</b> que se le pueden aplicar. También determina cuánta memoria ocupa y cómo se interpretan sus bits.</p>
+
+<h4>Tipos simples o primitivos</h4>
+<p>Son los que el lenguaje trae predefinidos y cuyos valores son indivisibles:</p>
+<table>
+<thead><tr><th>Tipo</th><th>Valores</th><th>Python</th><th>R</th><th>VBA</th><th>C / Java</th></tr></thead>
+<tbody>
+<tr><td><b>Entero</b></td><td>Números sin decimales: −3, 0, 42</td><td><code>int</code> (sin límite de tamaño)</td><td><code>integer</code> (<code>5L</code>)</td><td><code>Integer</code> (16 bits), <code>Long</code> (32 bits)</td><td><code>short</code>, <code>int</code>, <code>long</code></td></tr>
+<tr><td><b>Real</b> (coma flotante)</td><td>Números con decimales: 3.14, −0.5</td><td><code>float</code> (64 bits)</td><td><code>numeric</code> / <code>double</code></td><td><code>Single</code> (32), <code>Double</code> (64)</td><td><code>float</code>, <code>double</code></td></tr>
+<tr><td><b>Carácter</b></td><td>Un solo símbolo: 'A', '7', '?'</td><td>no existe (cadena de longitud 1)</td><td>no existe</td><td>no existe</td><td><code>char</code></td></tr>
+<tr><td><b>Lógico</b> o booleano</td><td>Solo dos: verdadero y falso</td><td><code>bool</code>: <code>True</code>, <code>False</code></td><td><code>logical</code>: <code>TRUE</code>, <code>FALSE</code></td><td><code>Boolean</code></td><td><code>bool</code> / <code>boolean</code></td></tr>
+<tr><td><b>Cadena</b> (<i>string</i>)</td><td>Secuencia de caracteres: "Valencia"</td><td><code>str</code></td><td><code>character</code></td><td><code>String</code></td><td><code>String</code> en Java; array de <code>char</code> en C</td></tr>
+</tbody>
+</table>
+<p>La cadena es, en rigor, un tipo compuesto (una secuencia de caracteres), pero muchos lenguajes la ofrecen como tipo básico. Los tipos entero, carácter, lógico y enumerado se llaman <span class="term">ordinales</span> porque sus valores tienen un anterior y un siguiente bien definidos; el real no lo es.</p>
+
+<h4>Tipos compuestos o estructurados</h4>
+<p>Se construyen agrupando otros datos (se estudian a fondo en el apartado 7):</p>
+<ul>
+<li><span class="term">Array</span> (vector, matriz, tabla): colección de elementos <b>del mismo tipo</b> (<b>homogénea</b>) a los que se accede por un <b>índice</b>.</li>
+<li><span class="term">Registro</span> (estructura, <i>struct</i>, <i>record</i>): colección de elementos que pueden ser de <b>distinto tipo</b> (<b>heterogénea</b>), llamados <b>campos</b>, a los que se accede por su <b>nombre</b>.</li>
+<li>Otros: <span class="term">conjunto</span>, <span class="term">fichero</span>, <span class="term">enumerado</span> (tipo definido por el usuario listando sus valores: <code>{lunes, martes, …}</code>) y <span class="term">puntero</span> (variable cuyo valor es la <b>dirección de memoria</b> de otro dato).</li>
+</ul>
+<p>Un <span class="term">tipo abstracto de datos</span> (TAD) es un tipo definido por las <b>operaciones</b> que admite, sin decir cómo se implementa por dentro. «Pila» es un TAD (apilar, desapilar, cima) que puede implementarse con un array o con una lista enlazada. Es el antecedente directo de las clases de la programación orientada a objetos.</p>
+
+<h3>Sistemas de tipos: estático o dinámico, fuerte o débil</h3>
+
+<p>Son dos clasificaciones <b>independientes</b>, que el examen suele mezclar a propósito.</p>
+
+<div class="caja clave" data-titulo="Dos preguntas distintas">
+<ul>
+<li><b>¿Cuándo se comprueban los tipos?</b> En el <span class="term">tipado estático</span>, en tiempo de <b>compilación</b>: cada variable se declara con un tipo que ya no cambia, y el compilador rechaza los usos incorrectos antes de ejecutar. En el <span class="term">tipado dinámico</span>, en tiempo de <b>ejecución</b>: las variables no se declaran con tipo, el tipo pertenece al <b>valor</b> y una misma variable puede contener primero un número y después un texto.</li>
+<li><b>¿Con qué rigor se respetan?</b> En el <span class="term">tipado fuerte</span>, el lenguaje no mezcla tipos incompatibles sin una conversión explícita: da error. En el <span class="term">tipado débil</span>, el lenguaje convierte automáticamente los tipos para que la operación «salga», aunque el resultado sorprenda.</li>
+</ul>
+</div>
+
+<table>
+<thead><tr><th></th><th>Tipado fuerte</th><th>Tipado débil</th></tr></thead>
+<tbody>
+<tr><td><b>Tipado estático</b></td><td>Java, C#, Pascal, Ada, Haskell</td><td>C, C++ (permiten conversiones implícitas y reinterpretar la memoria)</td></tr>
+<tr><td><b>Tipado dinámico</b></td><td><b>Python</b>, R (con matices), Ruby</td><td><b>JavaScript</b>, PHP, Perl</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="El mismo cálculo en un lenguaje fuerte y en uno débil">
+<p>Python es dinámico (la variable <code>x</code> cambia de tipo sin problema) pero fuerte (no suma un texto y un número):</p>
+<pre><code>x = <span class="n">5</span>          <span class="c"># x contiene un entero</span>
+x = <span class="s">"cinco"</span>    <span class="c"># ahora contiene una cadena: permitido (tipado dinámico)</span>
+<span class="k">print</span>(<span class="s">"12"</span> + <span class="n">3</span>)  <span class="c"># error (tipado fuerte)</span></code></pre>
+<pre class="salida">TypeError: can only concatenate str (not "int") to str</pre>
+<p>JavaScript es dinámico y débil: <code>"12" + 3</code> da la cadena <code>"123"</code> (convierte el 3 en texto y concatena), mientras que <code>"12" * 3</code> da el número <code>36</code> (convierte el texto en número). No hay error, pero el resultado depende de reglas de conversión que hay que conocer.</p>
+</div>
+
+<p>Ventajas del tipado estático: detecta errores antes de ejecutar, documenta el código y permite generar programas más rápidos. Ventajas del dinámico: código más breve y flexible, ideal para prototipos y análisis exploratorio. VBA es un caso intermedio: si no se declara el tipo, la variable es de tipo <code>Variant</code> (admite cualquier valor); la instrucción <code>Option Explicit</code> al principio del módulo <b>obliga a declarar</b> todas las variables con <code>Dim</code>, lo que evita los errores por nombres mal tecleados.</p>
+
+<h3>Ámbito, visibilidad y tiempo de vida de las variables</h3>
+
+<ul>
+<li>El <span class="term">ámbito</span> (<i>scope</i>) de una variable es la <b>zona del programa</b> en la que puede usarse.
+  <ul>
+  <li><span class="term">Variable local</span>: declarada dentro de un subprograma (o bloque); solo existe y solo es visible dentro de él.</li>
+  <li><span class="term">Variable global</span>: declarada fuera de todos los subprogramas; es visible desde cualquier punto del programa.</li>
+  </ul></li>
+<li>El <span class="term">tiempo de vida</span> es el <b>intervalo de la ejecución</b> durante el cual la variable tiene memoria asignada. Una variable local «nace» al entrar en el subprograma y «muere» al salir; una global vive durante toda la ejecución.</li>
+</ul>
+
+<p>Si una variable local tiene el mismo nombre que una global, dentro del subprograma manda la local: la global queda <b>oculta</b> (enmascarada) y no se modifica.</p>
+
+<pre><code>x = <span class="n">10</span>                 <span class="c"># variable global</span>
+
+<span class="k">def</span> f():
+    x = <span class="n">5</span>              <span class="c"># variable LOCAL distinta, que oculta a la global</span>
+    <span class="k">return</span> x + <span class="n">1</span>
+
+<span class="k">print</span>(f(), x)</code></pre>
+<pre class="salida">6 10</pre>
+<p>La función devuelve 6, pero la <code>x</code> global sigue valiendo 10. (En Python, para modificar la global desde dentro habría que declararlo con <code>global x</code>.)</p>
+
+<p>Según dónde se guardan, los datos de un programa se reparten en tres zonas de memoria:</p>
+<table>
+<thead><tr><th>Zona</th><th>Qué contiene</th><th>Gestión</th></tr></thead>
+<tbody>
+<tr><td><b>Estática</b></td><td>Variables globales y constantes</td><td>Se reserva al empezar el programa y dura toda la ejecución</td></tr>
+<tr><td><b>Pila</b> (<i>stack</i>)</td><td>Variables locales, parámetros y direcciones de retorno de cada llamada a subprograma</td><td>Automática: se reserva al llamar y se libera al volver (orden LIFO)</td></tr>
+<tr><td><b>Montículo</b> (<i>heap</i>)</td><td>Memoria dinámica: datos creados durante la ejecución (objetos, listas que crecen)</td><td>Manual en C (<code>malloc</code>/<code>free</code>) o automática mediante un <span class="term">recolector de basura</span> (<i>garbage collector</i>) en Java, Python y R</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen">
+<p>Se recomienda <b>minimizar las variables globales</b>: cualquier subprograma puede modificarlas, lo que crea dependencias ocultas (<i>efectos laterales</i>) y aumenta el acoplamiento. La comunicación entre subprogramas debe hacerse mediante <b>parámetros</b>. Si una pregunta plantea «buena práctica», la opción que abusa de variables globales es la incorrecta.</p>
+</div>
+
+<h3>Operadores, expresiones y precedencia</h3>
+
+<p>Una <span class="term">expresión</span> es una combinación de operandos (literales, variables, llamadas a funciones) y <span class="term">operadores</span> que, al evaluarse, produce <b>un valor</b>. Según el tipo del resultado son aritméticas, relacionales, lógicas o de cadena. Los operadores son <b>unarios</b> (un operando: <code>−x</code>, <code>NO p</code>) o <b>binarios</b> (dos: <code>a + b</code>).</p>
+
+<table>
+<thead><tr><th>Grupo</th><th>Operación</th><th>Pseudocódigo</th><th>Python</th><th>R</th><th>VBA</th></tr></thead>
+<tbody>
+<tr><td rowspan="5"><b>Aritméticos</b><br>(resultado numérico)</td><td>Suma, resta, producto</td><td><code>+ − *</code></td><td><code>+ - *</code></td><td><code>+ - *</code></td><td><code>+ - *</code></td></tr>
+<tr><td>División real: 7 entre 2 = 3,5</td><td><code>/</code></td><td><code>/</code></td><td><code>/</code></td><td><code>/</code></td></tr>
+<tr><td>División entera (cociente): 7 entre 2 = 3</td><td><code>div</code></td><td><code>//</code></td><td><code>%/%</code></td><td><code>\</code></td></tr>
+<tr><td>Módulo (resto): resto de 7 entre 2 = 1</td><td><code>mod</code></td><td><code>%</code></td><td><code>%%</code></td><td><code>Mod</code></td></tr>
+<tr><td>Potencia: 2³ = 8</td><td><code>^</code> o <code>**</code></td><td><code>**</code></td><td><code>^</code></td><td><code>^</code></td></tr>
+<tr><td><b>Relacionales</b><br>(resultado lógico)</td><td>Igual, distinto, menor, mayor, menor o igual, mayor o igual</td><td><code>= &lt;&gt; &lt; &gt; ≤ ≥</code></td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td></tr>
+<tr><td><b>Lógicos</b><br>(resultado lógico)</td><td>Negación, conjunción, disyunción</td><td><code>NO, Y, O</code></td><td><code>not, and, or</code></td><td><code>!, &amp;, |</code> (<code>&amp;&amp;</code>, <code>||</code>)</td><td><code>Not, And, Or</code></td></tr>
+<tr><td><b>De cadena</b></td><td>Concatenación</td><td><code>+</code> o <code>&amp;</code></td><td><code>+</code></td><td><code>paste()</code></td><td><code>&amp;</code></td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="División entera y módulo">
+<p>Al dividir 17 entre 5, el cociente es 3 y el resto 2, porque \(17 = 5 \cdot 3 + 2\). En pseudocódigo: <code>17 div 5 = 3</code> y <code>17 mod 5 = 2</code>. El módulo es una de las herramientas más usadas en programación:</p>
+<ul>
+<li><code>n mod 2 = 0</code> ⇔ <i>n</i> es <b>par</b>; <code>n mod k = 0</code> ⇔ <i>n</i> es múltiplo de <i>k</i>.</li>
+<li><code>n mod 10</code> da la <b>última cifra</b> de <i>n</i> y <code>n div 10</code> le quita la última cifra (1234 mod 10 = 4; 1234 div 10 = 123).</li>
+<li>El resultado de <code>n mod k</code> (con <i>n</i> ≥ 0) siempre está entre 0 y <i>k</i> − 1.</li>
+</ul>
+</div>
+
+<h4>Precedencia y asociatividad</h4>
+<p>Cuando una expresión tiene varios operadores, el orden de evaluación lo fijan dos reglas. La <span class="term">precedencia</span> (o prioridad) indica qué operador se aplica antes. La <span class="term">asociatividad</span> decide el orden entre operadores de la misma precedencia: casi todos se evalúan de <b>izquierda a derecha</b>, salvo la potencia, que en la mayoría de los lenguajes se evalúa de derecha a izquierda. Los <b>paréntesis</b> alteran el orden y siempre se resuelven primero, de dentro afuera.</p>
+
+<table>
+<thead><tr><th>Prioridad</th><th>Operadores</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>1 (máxima)</td><td>Paréntesis <code>( )</code></td><td><code>(2 + 3) * 4 = 20</code></td></tr>
+<tr><td>2</td><td>Potencia</td><td><code>2 * 3 ** 2 = 2 * 9 = 18</code></td></tr>
+<tr><td>3</td><td>Signo (menos unario)</td><td><code>-3 + 5 = 2</code></td></tr>
+<tr><td>4</td><td>Multiplicación, división, división entera, módulo</td><td><code>2 + 3 * 4 = 14</code></td></tr>
+<tr><td>5</td><td>Suma y resta</td><td><code>10 - 4 - 3 = 3</code> (izquierda a derecha)</td></tr>
+<tr><td>6</td><td>Relacionales (<code>&lt;</code>, <code>&gt;</code>, <code>=</code>, <code>≠</code>…)</td><td><code>2 + 3 &gt; 4</code> es <code>5 &gt; 4</code>: verdadero</td></tr>
+<tr><td>7</td><td><b>NO</b> (negación)</td><td rowspan="3"><code>NO p O q Y r</code> se evalúa como <code>(NO p) O (q Y r)</code></td></tr>
+<tr><td>8</td><td><b>Y</b> (conjunción)</td></tr>
+<tr><td>9 (mínima)</td><td><b>O</b> (disyunción)</td></tr>
+</tbody>
+</table>
+
+<p>Regla de bolsillo: <b>primero lo aritmético, después las comparaciones y al final lo lógico; y entre los lógicos, NO → Y → O</b> (igual que en SQL, tema 5). La tabla corresponde a Python y al pseudocódigo habitual; en C y Java la negación <code>!</code> tiene prioridad superior a los aritméticos, por lo que ante la duda deben usarse paréntesis.</p>
+
+<div class="caja ejemplo" data-titulo="Evaluar expresiones paso a paso">
+<p><b>a)</b> <code>5 + 3 &gt; 6 Y NO (4 = 4) O 2 * 3 = 6</code></p>
+<ol class="pasos">
+<li>Aritméticos: <code>8 &gt; 6 Y NO (4 = 4) O 6 = 6</code>.</li>
+<li>Relacionales: <code>verdadero Y NO verdadero O verdadero</code>.</li>
+<li>NO: <code>verdadero Y falso O verdadero</code>.</li>
+<li>Y: <code>falso O verdadero</code>.</li>
+<li>O: <b>verdadero</b>.</li>
+</ol>
+<p><b>b)</b> En Python: <code>2 ** 3 ** 2</code> = <code>2 ** 9</code> = <b>512</b> (la potencia se asocia por la derecha; no es \(8^2 = 64\)). <code>-2 ** 2</code> = <b>−4</b> (la potencia va antes que el signo; para obtener 4 hay que escribir <code>(-2) ** 2</code>). <code>7 // 2</code> = 3, <code>7 % 2</code> = 1, <code>7 / 2</code> = 3.5.</p>
+<p><b>c)</b> <code>17 mod 5 + 17 div 5 * 2</code> = <code>2 + 3 * 2</code> = <code>2 + 6</code> = <b>8</b> (mod, div y * tienen la misma prioridad y van antes que la suma).</p>
+</div>
+
+<div class="caja error" data-titulo="División entera y módulo con números negativos">
+<p>No todos los lenguajes hacen lo mismo. Python y R redondean el cociente <b>hacia abajo</b> (hacia −∞): <code>-7 // 2</code> vale −4 y <code>-7 % 3</code> vale 2 (el resto toma el signo del divisor). C, Java y VBA <b>truncan hacia cero</b>: <code>-7 / 2</code> vale −3 y <code>-7 % 3</code> (o <code>-7 Mod 3</code>) vale −1. Con operandos positivos todos coinciden.</p>
+</div>
+
+<h3>Álgebra de Boole y expresiones lógicas</h3>
+
+<p>El <span class="term">álgebra de Boole</span> (George Boole, 1854) es el sistema matemático que opera con solo dos valores, <b>verdadero</b> (V, 1, <code>True</code>) y <b>falso</b> (F, 0, <code>False</code>). Es la base de los circuitos digitales y de todas las condiciones de un programa (<code>si</code>, <code>mientras</code>) y de las cláusulas <code>WHERE</code> de SQL. Una <span class="term">tabla de verdad</span> enumera el resultado de una expresión lógica para <b>todas</b> las combinaciones posibles de valores de sus variables: con <i>n</i> variables tiene \(2^n\) filas.</p>
+
+<table class="num compacta">
+<thead><tr><th>p</th><th>q</th><th>NO p</th><th>p Y q (AND)</th><th>p O q (OR)</th><th>p XOR q</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td></tr>
+<tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+<tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td><td>F</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><b>NO</b> (NOT, negación, ¬): invierte el valor.</li>
+<li><b>Y</b> (AND, conjunción, ∧, producto lógico): verdadero <b>solo si los dos</b> lo son. Basta un falso para que sea falso.</li>
+<li><b>O</b> (OR, disyunción inclusiva, ∨, suma lógica): verdadero si <b>al menos uno</b> lo es. Solo es falso si los dos son falsos.</li>
+<li><b>XOR</b> (O exclusiva, ⊕): verdadero si <b>exactamente uno</b> lo es, es decir, si son <b>distintos</b>.</li>
+</ul>
+
+<h4>Leyes del álgebra de Boole</h4>
+<table>
+<thead><tr><th>Ley</th><th>Con Y</th><th>Con O</th></tr></thead>
+<tbody>
+<tr><td>Conmutativa</td><td>p Y q = q Y p</td><td>p O q = q O p</td></tr>
+<tr><td>Asociativa</td><td>(p Y q) Y r = p Y (q Y r)</td><td>(p O q) O r = p O (q O r)</td></tr>
+<tr><td>Distributiva</td><td>p Y (q O r) = (p Y q) O (p Y r)</td><td>p O (q Y r) = (p O q) Y (p O r)</td></tr>
+<tr><td>Elemento neutro</td><td>p Y V = p</td><td>p O F = p</td></tr>
+<tr><td>Elemento absorbente (dominación)</td><td>p Y F = F</td><td>p O V = V</td></tr>
+<tr><td>Idempotencia</td><td>p Y p = p</td><td>p O p = p</td></tr>
+<tr><td>Complemento</td><td>p Y (NO p) = F</td><td>p O (NO p) = V</td></tr>
+<tr><td>Absorción</td><td>p Y (p O q) = p</td><td>p O (p Y q) = p</td></tr>
+<tr><td>Doble negación</td><td colspan="2">NO (NO p) = p</td></tr>
+<tr><td><b>De Morgan</b></td><td><b>NO (p Y q) = (NO p) O (NO q)</b></td><td><b>NO (p O q) = (NO p) Y (NO q)</b></td></tr>
+</tbody>
+</table>
+
+<div class="caja intuicion">
+<p>Las <b>leyes de De Morgan</b> dicen cómo se niega una condición compuesta: <b>se niega cada parte y se cambia Y por O (o al revés)</b>. Lo contrario de «aprobó teoría <b>y</b> aprobó práctica» no es «suspendió teoría y suspendió práctica», sino «suspendió teoría <b>o</b> suspendió práctica»: basta con que falle una.</p>
+</div>
+
+<div class="caja demo" data-titulo="Las dos leyes de De Morgan, por tablas de verdad">
+<p>Dos expresiones lógicas son equivalentes si sus columnas coinciden en <b>todas</b> las filas de la tabla de verdad. Como solo hay 4 combinaciones de p y q, comprobarlas todas es una demostración completa.</p>
+<p><b>Primera ley:</b> NO (p Y q) = (NO p) O (NO q)</p>
+<table class="num compacta">
+<thead><tr><th>p</th><th>q</th><th>p Y q</th><th>NO (p Y q)</th><th>NO p</th><th>NO q</th><th>(NO p) O (NO q)</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>V</td><td>V</td><td class="ok">F</td><td>F</td><td>F</td><td class="ok">F</td></tr>
+<tr><td>V</td><td>F</td><td>F</td><td class="ok">V</td><td>F</td><td>V</td><td class="ok">V</td></tr>
+<tr><td>F</td><td>V</td><td>F</td><td class="ok">V</td><td>V</td><td>F</td><td class="ok">V</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td class="ok">V</td><td>V</td><td>V</td><td class="ok">V</td></tr>
+</tbody>
+</table>
+<p><b>Segunda ley:</b> NO (p O q) = (NO p) Y (NO q)</p>
+<table class="num compacta">
+<thead><tr><th>p</th><th>q</th><th>p O q</th><th>NO (p O q)</th><th>NO p</th><th>NO q</th><th>(NO p) Y (NO q)</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>V</td><td>V</td><td class="ok">F</td><td>F</td><td>F</td><td class="ok">F</td></tr>
+<tr><td>V</td><td>F</td><td>V</td><td class="ok">F</td><td>F</td><td>V</td><td class="ok">F</td></tr>
+<tr><td>F</td><td>V</td><td>V</td><td class="ok">F</td><td>V</td><td>F</td><td class="ok">F</td></tr>
+<tr><td>F</td><td>F</td><td>F</td><td class="ok">V</td><td>V</td><td>V</td><td class="ok">V</td></tr>
+</tbody>
+</table>
+<p>En las dos tablas, las columnas sombreadas son idénticas fila a fila. ∎</p>
+</div>
+
+<div class="caja ejemplo" data-titulo="Negar condiciones en el trabajo diario">
+<p>Para negar una comparación se usa su operador contrario: lo contrario de <code>&gt;=</code> es <code>&lt;</code> (no <code>&lt;=</code>); lo contrario de <code>&gt;</code> es <code>&lt;=</code>; lo contrario de <code>=</code> es <code>&lt;&gt;</code>.</p>
+<ul>
+<li>Un estudiante supera la asignatura si <code>nota &gt;= 5 Y asistencia &gt;= 80</code>. Por De Morgan, <b>no</b> la supera si <code>nota &lt; 5 O asistencia &lt; 80</code>.</li>
+<li>Una respuesta de encuesta se descarta si <code>edad &lt; 18 O edad &gt; 99</code>. Se conserva, por tanto, si <code>edad &gt;= 18 Y edad &lt;= 99</code>.</li>
+<li>Bucle de validación: «repetir la lectura <b>mientras</b> el dato sea incorrecto» → <code>Mientras nota &lt; 0 O nota &gt; 10</code>. Es la negación de «nota entre 0 y 10» (<code>nota &gt;= 0 Y nota &lt;= 10</code>).</li>
+</ul>
+</div>
+
+<h4>Evaluación en cortocircuito</h4>
+<p>La mayoría de los lenguajes evalúan <code>Y</code> y <code>O</code> de izquierda a derecha y <b>se detienen en cuanto el resultado está decidido</b>: en <code>p Y q</code>, si <code>p</code> es falso ya no se evalúa <code>q</code> (el resultado será falso); en <code>p O q</code>, si <code>p</code> es verdadero no se evalúa <code>q</code>. Se llama <span class="term">evaluación en cortocircuito</span> o perezosa, y permite escribir condiciones seguras como <code>n != 0 and total / n &gt; 5</code>: si <code>n</code> es 0, la división no llega a hacerse. Usan cortocircuito <code>and</code>/<code>or</code> de Python y <code>&amp;&amp;</code>/<code>||</code> de C, Java, JavaScript y R; <b>no</b> lo usan <code>And</code>/<code>Or</code> de VBA ni <code>&amp;</code>/<code>|</code> de R (que operan elemento a elemento sobre vectores).</p>
+
+<h3>Conversión de tipos</h3>
+
+<p>Convertir un dato de un tipo a otro puede hacerse de dos maneras:</p>
+<ul>
+<li><span class="term">Conversión implícita</span> o <b>coerción</b>: la hace el lenguaje automáticamente. La más habitual es la <b>promoción numérica</b>: al operar un entero con un real, el entero se convierte en real y el resultado es real (<code>3 + 2.0</code> da <code>5.0</code>). Es segura cuando va del tipo «pequeño» al «grande» (<i>ensanchamiento</i>), porque no se pierde información.</li>
+<li><span class="term">Conversión explícita</span> o <b>casting</b>: la pide el programador con una función o un operador: <code>int("12")</code>, <code>float(x)</code>, <code>str(5)</code> en Python; <code>as.numeric()</code>, <code>as.integer()</code>, <code>as.character()</code> en R; <code>CInt()</code>, <code>CDbl()</code>, <code>CStr()</code> en VBA; <code>(int) x</code> en C y Java. Es obligatoria cuando puede perderse información (<i>estrechamiento</i>), como al pasar de real a entero.</li>
+</ul>
+
+<pre><code><span class="k">print</span>(<span class="k">int</span>(<span class="n">3.9</span>), <span class="k">int</span>(<span class="n">-3.9</span>))        <span class="c"># int() TRUNCA: quita los decimales</span>
+<span class="k">print</span>(<span class="k">round</span>(<span class="n">3.5</span>), <span class="k">round</span>(<span class="n">2.5</span>))     <span class="c"># round() redondea; los empates, al par más cercano</span>
+<span class="k">print</span>(<span class="k">int</span>(<span class="s">"12"</span>) + <span class="n">3</span>, <span class="s">"12"</span> + <span class="s">"3"</span>)    <span class="c"># suma de números frente a concatenación de textos</span>
+<span class="k">print</span>(<span class="n">3</span> + <span class="n">2.0</span>, <span class="n">7</span> / <span class="n">2</span>, <span class="k">str</span>(<span class="n">5</span>) + <span class="s">"5"</span>)  <span class="c"># promoción a real; división real; texto</span></code></pre>
+<pre class="salida">3 -3
+4 2
+15 123
+5.0 3.5 55</pre>
+
+<div class="caja examen">
+<p>Tres detalles muy preguntables: (1) <b>truncar no es redondear</b>: <code>int(3.9)</code> es 3, no 4; (2) Python, R y la función <code>Round</code> de VBA aplican el <b>redondeo «del banquero»</b> (norma IEEE 754): cuando el valor está justo a mitad, se redondea al <b>par</b> más cercano, de modo que <code>round(2.5)</code> es 2 y <code>round(3.5)</code> es 4; en cambio, la función REDONDEAR de la hoja de Excel da 3 para 2,5; (3) los datos leídos del teclado o de un fichero de texto llegan como <b>cadenas</b>: si no se convierten, <code>"12" + "3"</code> es <code>"123"</code>, no 15. Es el motivo de muchas columnas numéricas que «no suman» tras importar un CSV.</p>
+</div>
+
+<div class="caja resumen" data-titulo="Datos, tipos y operadores">
+<ul>
+<li>Variable = nombre + tipo + valor + dirección. La asignación evalúa primero la derecha y destruye el valor anterior.</li>
+<li>Tipos simples: entero, real, carácter, lógico (y cadena). Compuestos: array (homogéneo, por índice) y registro (heterogéneo, por nombre de campo).</li>
+<li>Estático/dinámico = <i>cuándo</i> se comprueban los tipos; fuerte/débil = <i>con qué rigor</i>. Python: dinámico y fuerte. C: estático y débil. Java: estático y fuerte. JavaScript: dinámico y débil.</li>
+<li>Local: vive en la pila mientras dura la llamada. Global: vive todo el programa. Memoria dinámica: montículo.</li>
+<li>Precedencia: paréntesis → potencia → signo → <code>* / div mod</code> → <code>+ −</code> → relacionales → NO → Y → O.</li>
+<li>De Morgan: NO (p Y q) = NO p O NO q; NO (p O q) = NO p Y NO q.</li>
+<li>Coerción = conversión implícita; <i>casting</i> = explícita. Truncar ≠ redondear.</li>
+</ul>
+</div>

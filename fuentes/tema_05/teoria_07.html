@@ -1,0 +1,163 @@
+<h2>Dialectos, rendimiento y seguridad</h2>
+
+<h3>Diferencias entre dialectos</h3>
+
+<table class="compacta">
+<thead><tr><th>Necesidad</th><th>Estándar</th><th>Access</th><th>SQL Server</th><th>MySQL</th><th>PostgreSQL</th><th>Oracle</th></tr></thead>
+<tbody>
+<tr><td>Limitar a <i>n</i> filas</td><td><code>FETCH FIRST n ROWS ONLY</code></td><td><code>TOP n</code></td><td><code>TOP (n)</code></td><td><code>LIMIT n</code></td><td><code>LIMIT n</code></td><td><code>FETCH FIRST</code> (12c); antes, <code>ROWNUM</code></td></tr>
+<tr><td>Concatenar</td><td><code>||</code></td><td><code>&amp;</code></td><td><code>+</code></td><td><code>CONCAT()</code></td><td><code>||</code></td><td><code>||</code></td></tr>
+<tr><td>Nulo por valor</td><td><code>COALESCE</code></td><td><code>Nz</code></td><td><code>ISNULL</code></td><td><code>IFNULL</code></td><td><code>COALESCE</code></td><td><code>NVL</code></td></tr>
+<tr><td>Condicional</td><td><code>CASE</code></td><td><code>IIf</code>, <code>Switch</code></td><td><code>CASE</code>, <code>IIF</code></td><td><code>CASE</code>, <code>IF()</code></td><td><code>CASE</code></td><td><code>CASE</code>, <code>DECODE</code></td></tr>
+<tr><td>Comodines de <code>LIKE</code></td><td><code>%</code> <code>_</code></td><td><code>*</code> <code>?</code> <code>#</code></td><td><code>%</code> <code>_</code></td><td><code>%</code> <code>_</code></td><td><code>%</code> <code>_</code></td><td><code>%</code> <code>_</code></td></tr>
+<tr><td>Literal de fecha</td><td><code>DATE '2026-11-09'</code></td><td><code>#11/09/2026#</code></td><td><code>'20261109'</code></td><td><code>'2026-11-09'</code></td><td><code>DATE '2026-11-09'</code></td><td><code>DATE '2026-11-09'</code></td></tr>
+<tr><td>Fecha actual</td><td><code>CURRENT_DATE</code></td><td><code>Date()</code></td><td><code>GETDATE()</code></td><td><code>CURDATE()</code></td><td><code>CURRENT_DATE</code></td><td><code>SYSDATE</code></td></tr>
+<tr><td>Diferencia de conjuntos</td><td><code>EXCEPT</code></td><td>No tiene</td><td><code>EXCEPT</code></td><td><code>EXCEPT</code> (8.0.31)</td><td><code>EXCEPT</code></td><td><code>MINUS</code></td></tr>
+<tr><td><code>FULL JOIN</code></td><td>Sí</td><td>No</td><td>Sí</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+<tr><td>Lenguaje procedimental</td><td>SQL/PSM</td><td>VBA</td><td>Transact-SQL</td><td>Propio, similar a PSM</td><td>PL/pgSQL</td><td>PL/SQL</td></tr>
+</tbody>
+</table>
+
+<h4>Particularidades del SQL de Access</h4>
+
+<ul>
+<li>La fecha va entre almohadillas y en el orden <b>mes/día/año</b>, aunque Windows esté en español: <code>#11/09/2026#</code> es el 9 de noviembre. En la cuadrícula de diseño, en cambio, se escribe en el formato regional.</li>
+<li>Con tres o más tablas, los <code>JOIN</code> deben anidarse con paréntesis: <code>FROM (a INNER JOIN b ON …) INNER JOIN c ON …</code>. Además hay que escribir <code>INNER JOIN</code>, no solo <code>JOIN</code>.</li>
+<li>No admite <code>COUNT(DISTINCT …)</code>: se cuenta sobre una subconsulta con <code>SELECT DISTINCT</code>.</li>
+<li>No tiene CTE, funciones de ventana ni <code>TRUNCATE</code>.</li>
+<li><code>TOP n</code> incluye los <b>empates</b> del último puesto, por lo que puede devolver más de <i>n</i> filas.</li>
+<li>Tiene una sentencia propia para tablas cruzadas:</li>
+</ul>
+
+<pre><code><span class="k">TRANSFORM</span> Avg(r.valor)
+<span class="k">SELECT</span> e.cod
+<span class="k">FROM</span> encuesta <span class="k">AS</span> e <span class="k">INNER</span> <span class="k">JOIN</span> respuesta <span class="k">AS</span> r <span class="k">ON</span> e.id_enc = r.id_enc
+<span class="k">GROUP</span> <span class="k">BY</span> e.cod
+<span class="k">PIVOT</span> r.item;</code></pre>
+
+<p>En SQL estándar, la misma tabla cruzada se obtiene con agregación condicional:</p>
+
+<pre><code><span class="k">SELECT</span> e.cod,
+       <span class="k">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> r.item = <span class="n">1</span> <span class="k">THEN</span> r.valor <span class="k">END</span>) <span class="k">AS</span> item_1,
+       <span class="k">AVG</span>(<span class="k">CASE</span> <span class="k">WHEN</span> r.item = <span class="n">2</span> <span class="k">THEN</span> r.valor <span class="k">END</span>) <span class="k">AS</span> item_2
+<span class="k">FROM</span> encuesta e <span class="k">JOIN</span> respuesta r <span class="k">ON</span> r.id_enc = e.id_enc
+<span class="k">GROUP</span> <span class="k">BY</span> e.cod
+<span class="k">ORDER</span> <span class="k">BY</span> e.cod;</code></pre>
+<pre class="salida">cod     item_1  item_2
+------  ------  ------
+DER101  3.0     2.0
+MAT101  4.5     3.0
+MAT102  2.5     4.0
+PSI101  5.0     4.0
+(4 filas)</pre>
+
+<p>El <code>CASE</code> sin <code>ELSE</code> devuelve nulo para el otro ítem, y <code>AVG</code> lo ignora.</p>
+
+<h3>Rendimiento y buenas prácticas</h3>
+
+<ul>
+<li><b>No usar <code>SELECT *</code></b> en aplicaciones: transfiere datos innecesarios y se rompe cuando cambia la tabla. Pedir solo las columnas necesarias es también minimización de datos.</li>
+<li><b>Filtrar cuanto antes</b>: las condiciones sobre filas van en <code>WHERE</code>, no en <code>HAVING</code>. El optimizador suele aplicar el filtro antes de combinar, para reducir las filas que entran en el <code>JOIN</code>.</li>
+<li><b>Indexar las claves ajenas</b> y las columnas de filtros frecuentes.</li>
+<li><b>No aplicar funciones a la columna indexada</b>: <code>WHERE EXTRACT(YEAR FROM f_nac) = 2004</code> suele impedir usar el índice; <code>WHERE f_nac BETWEEN DATE '2004-01-01' AND DATE '2004-12-31'</code> lo aprovecha. Una condición así se llama <i>sargable</i>.</li>
+<li><b>Un <code>LIKE</code> que empieza por comodín</b> (<code>'%soler'</code>) no puede aprovechar un índice ordinario; <code>'Soler%'</code>, sí.</li>
+<li><b><code>UNION ALL</code> en lugar de <code>UNION</code></b> si no puede haber duplicados o no importan: evita el trabajo de eliminarlos.</li>
+<li><b>Consultar el plan de ejecución</b> con <code>EXPLAIN</code>, que muestra si se recorre la tabla entera o se usa un índice.</li>
+</ul>
+
+<h3>Inyección SQL</h3>
+
+<p>La <span class="term">inyección SQL</span> es un ataque en el que una persona introduce código SQL en un campo de entrada y la aplicación lo ejecuta, porque construye la sentencia <b>concatenando texto</b>. Supóngase que un programa busca un estudiante así:</p>
+
+<pre><code>"<span class="k">SELECT</span> * <span class="k">FROM</span> estudiante <span class="k">WHERE</span> email = <span class="s">'" + texto_del_usuario + "'</span>"</code></pre>
+
+<p>Si en el campo se escribe <code>' OR '1'='1</code>, la sentencia que llega al gestor es:</p>
+
+<pre><code><span class="k">SELECT</span> nia, nombre <span class="k">FROM</span> estudiante <span class="k">WHERE</span> email = <span class="s">''</span> <span class="k">OR</span> <span class="s">'1'</span>=<span class="s">'1'</span>;</code></pre>
+<pre class="salida">nia   nombre
+----  ------------
+1001  Laura Pons
+1002  Marc Soler
+1003  Núria Vives
+1004  Òscar Blasco
+1005  Paula Martí
+1006  Quim Ferrer
+1007  Rosa Navarro
+(7 filas)</pre>
+
+<p>La condición <code>'1'='1'</code> siempre es verdadera y la consulta devuelve a <b>todos</b> los estudiantes. Las defensas, por orden de importancia:</p>
+
+<ol class="pasos">
+<li><b>Consultas parametrizadas</b> (sentencias preparadas): el texto SQL es fijo y los valores viajan aparte, de modo que se tratan siempre como datos: <code>WHERE email = ?</code>.</li>
+<li><b>Validación de las entradas</b>: tipo, longitud y valores permitidos.</li>
+<li><b>Mínimo privilegio</b>: la cuenta de la aplicación no debe poder borrar tablas.</li>
+<li><b>No mostrar</b> al usuario los mensajes de error internos del gestor.</li>
+</ol>
+
+<p>El cifrado de las comunicaciones o una contraseña robusta no evitan este ataque: la sentencia maliciosa la ejecuta la propia aplicación, ya autenticada.</p>
+
+<h2>Síntesis final y autoevaluación</h2>
+
+<h3>Los datos que hay que saber de memoria</h3>
+
+<table class="compacta">
+<thead><tr><th>Dato</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Modelo relacional / SEQUEL / prototipo</td><td>Codd, 1970 / Chamberlin y Boyce, 1974 / System R</td></tr>
+<tr><td>Norma</td><td>ISO/IEC 9075; ANSI 1986, ISO 1987; vigente, SQL:2023</td></tr>
+<tr><td>Hitos</td><td>SQL-92 (JOIN, CASE); SQL:1999 (recursión, disparadores, roles); SQL:2003 (ventanas, MERGE, secuencias); SQL:2008 (TRUNCATE, FETCH)</td></tr>
+<tr><td>Sublenguajes</td><td>DDL: CREATE, ALTER, DROP, TRUNCATE. DQL: SELECT. DML: INSERT, UPDATE, DELETE, MERGE. DCL: GRANT, REVOKE. TCL: COMMIT, ROLLBACK, SAVEPOINT</td></tr>
+<tr><td>Orden de escritura</td><td>SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY</td></tr>
+<tr><td>Orden lógico</td><td>FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, FETCH</td></tr>
+<tr><td>Precedencia lógica</td><td>NOT, AND, OR</td></tr>
+<tr><td>Acción referencial por defecto</td><td>NO ACTION</td></tr>
+<tr><td>Agregados y nulos</td><td>Se ignoran, salvo en COUNT(*); sobre vacío, NULL (COUNT da 0)</td></tr>
+<tr><td>Filas de un JOIN</td><td>INNER = P; LEFT = P + I; RIGHT = P + D; FULL = P + I + D; CROSS = producto</td></tr>
+</tbody>
+</table>
+
+<h3>Parejas que se confunden</h3>
+
+<table class="compacta">
+<thead><tr><th>Pareja</th><th>Diferencia</th></tr></thead>
+<tbody>
+<tr><td>WHERE / HAVING</td><td>Filas antes de agrupar / grupos después.</td></tr>
+<tr><td>DELETE / TRUNCATE / DROP</td><td>Filas con condición / todas las filas / la tabla.</td></tr>
+<tr><td>ALTER / UPDATE</td><td>Estructura / valores.</td></tr>
+<tr><td>PRIMARY KEY / UNIQUE</td><td>Una y sin nulos / varias y con nulos.</td></tr>
+<tr><td>COUNT(*) / COUNT(col)</td><td>Filas / valores no nulos.</td></tr>
+<tr><td>UNION / UNION ALL</td><td>Sin duplicados / con duplicados.</td></tr>
+<tr><td>UNION / JOIN</td><td>Apila filas / une columnas.</td></tr>
+<tr><td>IN / EXISTS</td><td>Compara con una lista / comprueba si hay filas.</td></tr>
+<tr><td>ANY / ALL</td><td>Alguno / todos.</td></tr>
+<tr><td>RANK / DENSE_RANK</td><td>Con huecos / sin huecos.</td></tr>
+<tr><td>GROUP BY / PARTITION BY</td><td>Reduce a una fila por grupo / conserva las filas.</td></tr>
+<tr><td>Vista / tabla</td><td>Consulta guardada / datos almacenados.</td></tr>
+<tr><td>GRANT / COMMIT</td><td>Permisos (DCL) / transacciones (TCL).</td></tr>
+<tr><td>Procedimiento / disparador</td><td>Se llama / se ejecuta solo.</td></tr>
+</tbody>
+</table>
+
+<h3>Autoevaluación</h3>
+
+<p>Responda sin mirar, con la base de datos de ejemplo del apartado 4.</p>
+
+<ol>
+<li>¿Cuántas filas devuelve <code>SELECT * FROM asignatura a LEFT JOIN profesor p ON p.id_prof = a.id_prof</code>?</li>
+<li>¿Y con <code>RIGHT JOIN</code>? ¿Y con <code>FULL JOIN</code>?</li>
+<li>¿Qué devuelve <code>SELECT COUNT(id_jefe) FROM profesor</code>?</li>
+<li>¿Qué error tiene <code>SELECT cod FROM matricula WHERE COUNT(*) &gt; 2 GROUP BY cod</code>?</li>
+<li>¿Cuántas filas borra <code>DELETE FROM matricula WHERE nota &lt; 5 OR nota &gt;= 5</code>?</li>
+<li>¿Qué devuelve <code>SELECT COUNT(*) FROM estudiante WHERE id_tit &lt;&gt; 1</code>?</li>
+</ol>
+
+<div class="caja ejemplo" data-titulo="Respuestas">
+<ol>
+<li><b>7</b>: 6 asignaturas con profesor y DER102, sin él.</li>
+<li><code>RIGHT</code>: <b>7</b>, las 6 parejas y Jordi Vidal, que no coordina ninguna. <code>FULL</code>: 6 + 1 + 1 = <b>8</b>.</li>
+<li><b>3</b>: los profesores 2, 5 y 6 tienen jefe; los nulos no se cuentan.</li>
+<li>Una función de agregación en el <code>WHERE</code>: debe ser <code>GROUP BY cod HAVING COUNT(*) &gt; 2</code>.</li>
+<li><b>10</b>: las dos notas nulas no cumplen ninguna de las dos condiciones.</li>
+<li><b>4</b>: los de las titulaciones 2 y 3. Rosa, con nulo, no cuenta.</li>
+</ol>
+</div>

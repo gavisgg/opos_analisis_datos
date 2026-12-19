@@ -1,0 +1,502 @@
+<h2>Definición de datos: el DDL</h2>
+
+<p>El <span class="term">lenguaje de definición de datos</span> (DDL) crea, modifica y elimina los <b>objetos</b> de la base de datos. Sus sentencias no actúan sobre las filas, sino sobre la estructura, y sus efectos se anotan en el <span class="term">catálogo</span> o diccionario de datos (los metadatos). Los tres verbos fundamentales son <code>CREATE</code> (crear), <code>ALTER</code> (modificar) y <code>DROP</code> (eliminar), aplicables a cada tipo de objeto: <code>TABLE</code>, <code>VIEW</code>, <code>INDEX</code>, <code>SCHEMA</code>, <code>SEQUENCE</code>, <code>DOMAIN</code>, <code>TRIGGER</code>, <code>PROCEDURE</code>…</p>
+
+<h3>Tipos de datos estándar</h3>
+
+<p>Cada columna tiene un <span class="term">tipo de dato</span> que fija qué valores admite y qué operaciones se pueden hacer con ellos. El estándar define los siguientes:</p>
+
+<table>
+<thead><tr><th style="width:17%">Familia</th><th style="width:30%">Tipos estándar</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td rowspan="3"><b>Cadenas de caracteres</b></td><td><code>CHAR(n)</code> / <code>CHARACTER(n)</code></td><td>Longitud <b>fija</b> de <i>n</i> caracteres: si el valor es más corto, se <b>rellena con espacios</b> a la derecha. Adecuado para códigos de longitud constante (<code>cod CHAR(6)</code>).</td></tr>
+<tr><td><code>VARCHAR(n)</code> / <code>CHARACTER VARYING(n)</code></td><td>Longitud <b>variable</b> con máximo <i>n</i>: solo ocupa lo que mide el valor. Es el tipo habitual para nombres y textos cortos.</td></tr>
+<tr><td><code>CLOB</code></td><td>Objeto grande de caracteres (textos muy largos). Desde SQL:1999.</td></tr>
+<tr><td rowspan="2"><b>Numéricos exactos</b></td><td><code>SMALLINT</code>, <code>INTEGER</code> / <code>INT</code>, <code>BIGINT</code></td><td>Enteros de rango creciente (habitualmente 2, 4 y 8 bytes).</td></tr>
+<tr><td><code>DECIMAL(p,s)</code> / <code>NUMERIC(p,s)</code></td><td>Decimales de <b>coma fija</b>: <i>p</i> = <span class="term">precisión</span> (número <b>total</b> de dígitos) y <i>s</i> = <span class="term">escala</span> (dígitos a la derecha de la coma). <code>DECIMAL(4,2)</code> admite hasta 99,99. Son exactos: el tipo adecuado para notas e importes.</td></tr>
+<tr><td><b>Numéricos aproximados</b></td><td><code>REAL</code>, <code>DOUBLE PRECISION</code>, <code>FLOAT(p)</code></td><td>Coma <b>flotante</b>: mayor rango, pero con errores de redondeo (0,1 + 0,2 puede no dar exactamente 0,3).</td></tr>
+<tr><td><b>Lógico</b></td><td><code>BOOLEAN</code></td><td>Valores <code>TRUE</code>, <code>FALSE</code> y, si admite nulos, <code>UNKNOWN</code>. Desde SQL:1999.</td></tr>
+<tr><td rowspan="4"><b>Fecha y hora</b></td><td><code>DATE</code></td><td>Fecha: año, mes y día.</td></tr>
+<tr><td><code>TIME</code></td><td>Hora: horas, minutos y segundos (con fracción opcional).</td></tr>
+<tr><td><code>TIMESTAMP</code></td><td>Fecha <b>y</b> hora. <code>TIME</code> y <code>TIMESTAMP</code> admiten <code>WITH TIME ZONE</code>.</td></tr>
+<tr><td><code>INTERVAL</code></td><td>Duración (diferencia entre dos fechas u horas).</td></tr>
+<tr><td><b>Binarios</b></td><td><code>BLOB</code> (y <code>BINARY</code>, <code>VARBINARY</code>)</td><td>Objeto binario grande: imágenes, documentos.</td></tr>
+<tr><td><b>Otros</b></td><td><code>XML</code>, <code>JSON</code>, <code>ARRAY</code>, <code>ROW</code>, tipos definidos por el usuario</td><td>Tipos estructurados añadidos a partir de SQL:1999 (XML en 2003; JSON como tipo en 2023).</td></tr>
+</tbody>
+</table>
+
+<p>Los literales de fecha estándar se escriben con la palabra del tipo delante y formato ISO año-mes-día: <code>DATE '2026-01-15'</code>, <code>TIMESTAMP '2026-01-15 09:30:00'</code>. La mayoría de gestores aceptan también la cadena sola <code>'2026-01-15'</code>.</p>
+
+<div class="caja examen">
+<ul>
+<li><code>CHAR(10)</code> ocupa siempre 10 caracteres (rellena con espacios); <code>VARCHAR(10)</code> ocupa <i>hasta</i> 10.</li>
+<li>En <code>DECIMAL(5,2)</code> el 5 es el <b>total</b> de dígitos, no los de la parte entera: caben 3 enteros y 2 decimales (máximo 999,99).</li>
+<li><code>DATE</code> no guarda hora; <code>TIMESTAMP</code> guarda fecha y hora.</li>
+<li>Los nombres cambian con el dialecto: <code>VARCHAR2</code> y <code>NUMBER</code> (Oracle), <code>DATETIME</code> y <code>BIT</code> (SQL Server), <code>TEXT</code>, <code>MEMO</code>, <code>CURRENCY</code>, <code>COUNTER</code> y <code>YESNO</code> (Access), <code>TEXT</code> y <code>SERIAL</code> (PostgreSQL).</li>
+</ul>
+</div>
+
+<h3>CREATE TABLE</h3>
+
+<p>La sentencia <code>CREATE TABLE</code> da nombre a la tabla y enumera sus columnas (nombre, tipo y restricciones) y sus restricciones de tabla. Estas son las sentencias que crean la base de datos de ejemplo:</p>
+
+<pre><code><span class="k">CREATE</span> <span class="k">TABLE</span> titulacion (
+  id_tit   <span class="k">INTEGER</span>      <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  nombre   <span class="k">VARCHAR</span>(<span class="n">60</span>)  <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">UNIQUE</span>,
+  rama     <span class="k">VARCHAR</span>(<span class="n">30</span>)  <span class="k">NOT</span> <span class="k">NULL</span>,
+  creditos <span class="k">INTEGER</span>      <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">CHECK</span> (creditos &gt; <span class="n">0</span>)
+);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> profesor (
+  id_prof      <span class="k">INTEGER</span>     <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  nombre       <span class="k">VARCHAR</span>(<span class="n">60</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  departamento <span class="k">VARCHAR</span>(<span class="n">40</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  categoria    <span class="k">CHAR</span>(<span class="n">3</span>)     <span class="k">NOT</span> <span class="k">NULL</span>,
+  id_jefe      <span class="k">INTEGER</span>     <span class="k">REFERENCES</span> profesor(id_prof)   <span class="c">-- clave ajena reflexiva</span>
+);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> asignatura (
+  cod      <span class="k">CHAR</span>(<span class="n">6</span>)      <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  nombre   <span class="k">VARCHAR</span>(<span class="n">60</span>)  <span class="k">NOT</span> <span class="k">NULL</span>,
+  creditos <span class="k">DECIMAL</span>(<span class="n">3</span>,<span class="n">1</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  curso    <span class="k">SMALLINT</span>     <span class="k">NOT</span> <span class="k">NULL</span>,
+  id_tit   <span class="k">INTEGER</span>      <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> titulacion(id_tit),
+  id_prof  <span class="k">INTEGER</span>      <span class="k">REFERENCES</span> profesor(id_prof) <span class="k">ON</span> <span class="k">DELETE</span> <span class="k">SET</span> <span class="k">NULL</span>
+);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> estudiante (
+  nia    <span class="k">INTEGER</span>     <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  nombre <span class="k">VARCHAR</span>(<span class="n">60</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  f_nac  <span class="k">DATE</span>        <span class="k">NOT</span> <span class="k">NULL</span>,
+  email  <span class="k">VARCHAR</span>(<span class="n">80</span>) <span class="k">UNIQUE</span>,
+  id_tit <span class="k">INTEGER</span>     <span class="k">REFERENCES</span> titulacion(id_tit)
+);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> matricula (
+  nia  <span class="k">INTEGER</span>      <span class="k">NOT</span> <span class="k">NULL</span>,
+  cod  <span class="k">CHAR</span>(<span class="n">6</span>)      <span class="k">NOT</span> <span class="k">NULL</span>,
+  nota <span class="k">DECIMAL</span>(<span class="n">3</span>,<span class="n">1</span>) <span class="k">CHECK</span> (nota <span class="k">BETWEEN</span> <span class="n">0</span> <span class="k">AND</span> <span class="n">10</span>),
+  <span class="k">CONSTRAINT</span> pk_matricula <span class="k">PRIMARY</span> <span class="k">KEY</span> (nia, cod),            <span class="c">-- clave compuesta</span>
+  <span class="k">CONSTRAINT</span> fk_mat_est <span class="k">FOREIGN</span> <span class="k">KEY</span> (nia) <span class="k">REFERENCES</span> estudiante(nia)
+                        <span class="k">ON</span> <span class="k">DELETE</span> <span class="k">CASCADE</span>,
+  <span class="k">CONSTRAINT</span> fk_mat_asi <span class="k">FOREIGN</span> <span class="k">KEY</span> (cod) <span class="k">REFERENCES</span> asignatura(cod)
+);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> encuesta (
+  id_enc     <span class="k">INTEGER</span>     <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  cod        <span class="k">CHAR</span>(<span class="n">6</span>)     <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> asignatura(cod),
+  curso_acad <span class="k">CHAR</span>(<span class="n">7</span>)     <span class="k">NOT</span> <span class="k">NULL</span>,
+  estado     <span class="k">VARCHAR</span>(<span class="n">10</span>) <span class="k">DEFAULT</span> <span class="s">'borrador'</span> <span class="k">NOT</span> <span class="k">NULL</span>
+             <span class="k">CHECK</span> (estado <span class="k">IN</span> (<span class="s">'borrador'</span>, <span class="s">'abierta'</span>, <span class="s">'cerrada'</span>)),
+  <span class="k">UNIQUE</span> (cod, curso_acad)             <span class="c">-- una encuesta por asignatura y curso</span>
+);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> respuesta (
+  id_resp <span class="k">INTEGER</span>  <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  id_enc  <span class="k">INTEGER</span>  <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> encuesta(id_enc) <span class="k">ON</span> <span class="k">DELETE</span> <span class="k">CASCADE</span>,
+  item    <span class="k">SMALLINT</span> <span class="k">NOT</span> <span class="k">NULL</span>,
+  valor   <span class="k">SMALLINT</span> <span class="k">CHECK</span> (valor <span class="k">BETWEEN</span> <span class="n">1</span> <span class="k">AND</span> <span class="n">5</span>)
+);</code></pre>
+
+<p>Observaciones sobre la sintaxis:</p>
+
+<ul>
+<li>Una restricción puede escribirse <b>a nivel de columna</b> (detrás del tipo, afecta solo a esa columna) o <b>a nivel de tabla</b> (como un elemento más de la lista, tras las columnas). Las que afectan a <b>varias columnas</b>, como la clave primaria compuesta de <code>matricula</code> o el <code>UNIQUE (cod, curso_acad)</code> de <code>encuesta</code>, solo pueden escribirse a nivel de tabla.</li>
+<li>Con <code>CONSTRAINT nombre</code> se da <b>nombre</b> a la restricción, lo que permite eliminarla después con <code>ALTER TABLE … DROP CONSTRAINT nombre</code> y hace más legibles los mensajes de error. Si se omite, el gestor asigna un nombre interno.</li>
+<li>El <b>orden de creación importa</b>: una tabla con clave ajena debe crearse después de la tabla a la que referencia (primero <code>titulacion</code> y <code>profesor</code>; después <code>asignatura</code>).</li>
+<li>También puede crearse una tabla a partir de una consulta: <code>CREATE TABLE aprobados AS SELECT …</code> (SQL:2003; en Access y SQL Server, <code>SELECT … INTO aprobados FROM …</code>).</li>
+</ul>
+
+<h3>Restricciones de integridad</h3>
+
+<p>Las <span class="term">restricciones</span> (<i>constraints</i>) son reglas que el SGBD comprueba automáticamente en cada inserción, modificación o borrado; si la operación las incumple, la <b>rechaza</b> con un error. Son la forma de trasladar al gestor las reglas del diseño (tema 4): integridad de entidad, integridad referencial e integridad de dominio.</p>
+
+<table>
+<thead><tr><th style="width:17%">Restricción</th><th>Qué garantiza</th><th style="width:30%">Detalles preguntables</th></tr></thead>
+<tbody>
+<tr><td><code>NOT NULL</code></td><td>La columna no admite el valor nulo: es obligatorio informarla.</td><td>Solo puede declararse a nivel de columna.</td></tr>
+<tr><td><code>DEFAULT valor</code></td><td>Valor que toma la columna si el <code>INSERT</code> no la menciona.</td><td>En rigor no es una restricción (no rechaza nada), sino una cláusula de columna. Sin <code>DEFAULT</code>, el valor por omisión es <code>NULL</code>.</td></tr>
+<tr><td><code>UNIQUE</code></td><td>No puede haber dos filas con el mismo valor (o combinación de valores) en esas columnas. Define una <b>clave alternativa</b>.</td><td>Puede haber <b>varias</b> por tabla. <b>Admite nulos</b>; y, como dos nulos no se consideran iguales, el estándar permite varios (SQL Server solo admite uno).</td></tr>
+<tr><td><code>PRIMARY KEY</code></td><td>Identifica cada fila: valores <b>únicos y no nulos</b>. Implementa la <b>integridad de entidad</b>.</td><td><b>Una sola</b> por tabla (aunque puede ser compuesta). Equivale a <code>UNIQUE</code> + <code>NOT NULL</code>.</td></tr>
+<tr><td><code>FOREIGN KEY … REFERENCES</code></td><td>Los valores de la columna deben existir en la clave de la tabla referenciada (o ser nulos). Implementa la <b>integridad referencial</b>.</td><td>Debe referenciar una <code>PRIMARY KEY</code> o un <code>UNIQUE</code>. Puede haber varias por tabla y pueden apuntar a la misma tabla (reflexiva).</td></tr>
+<tr><td><code>CHECK (condición)</code></td><td>Cada fila debe cumplir la condición. Implementa reglas de <b>dominio</b> o de negocio.</td><td>La fila se rechaza solo si la condición es <b>falsa</b>: si resulta <i>desconocida</i> (por un nulo), <b>se acepta</b>.</td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="PRIMARY KEY frente a UNIQUE">
+<table class="compacta">
+<thead><tr><th></th><th><code>PRIMARY KEY</code></th><th><code>UNIQUE</code></th></tr></thead>
+<tbody>
+<tr><td>¿Cuántas por tabla?</td><td>Una como máximo</td><td>Las que se quiera</td></tr>
+<tr><td>¿Admite <code>NULL</code>?</td><td>No</td><td>Sí</td></tr>
+<tr><td>¿Impide duplicados?</td><td>Sí</td><td>Sí (entre valores no nulos)</td></tr>
+<tr><td>¿Puede ser referenciada por una clave ajena?</td><td>Sí</td><td>Sí</td></tr>
+<tr><td>Concepto del modelo relacional</td><td>Clave primaria</td><td>Clave alternativa</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Veamos cómo reacciona el gestor ante cada violación (el texto exacto del mensaje depende del producto; aquí se muestra el de SQLite):</p>
+
+<pre><code><span class="c">-- Clave primaria duplicada: ya existe la titulación 3</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> titulacion <span class="k">VALUES</span> (<span class="n">3</span>, <span class="s">'Grado en Historia'</span>, <span class="s">'Artes'</span>, <span class="n">240</span>);</code></pre>
+<pre class="salida">Error: UNIQUE constraint failed: titulacion.id_tit</pre>
+
+<pre><code><span class="c">-- UNIQUE: ese correo ya lo tiene la estudiante 1001</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> estudiante <span class="k">VALUES</span> (<span class="n">1008</span>, <span class="s">'Sara Tomàs'</span>, <span class="s">'2005-06-01'</span>, <span class="s">'laura.pons@alumni.uv.es'</span>, <span class="n">1</span>);</code></pre>
+<pre class="salida">Error: UNIQUE constraint failed: estudiante.email</pre>
+
+<pre><code><span class="c">-- CHECK: la nota debe estar entre 0 y 10</span>
+<span class="k">UPDATE</span> matricula <span class="k">SET</span> nota = <span class="n">11</span> <span class="k">WHERE</span> nia = <span class="n">1001</span> <span class="k">AND</span> cod = <span class="s">'MAT101'</span>;</code></pre>
+<pre class="salida">Error: CHECK constraint failed: nota BETWEEN 0 AND 10</pre>
+
+<pre><code><span class="c">-- NOT NULL: el nombre es obligatorio</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> profesor (id_prof, departamento, categoria) <span class="k">VALUES</span> (<span class="n">7</span>, <span class="s">'Estadística'</span>, <span class="s">'TU'</span>);</code></pre>
+<pre class="salida">Error: NOT NULL constraint failed: profesor.nombre</pre>
+
+<pre><code><span class="c">-- FOREIGN KEY: no existe la titulación 9</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> estudiante <span class="k">VALUES</span> (<span class="n">1008</span>, <span class="s">'Sara Tomàs'</span>, <span class="s">'2005-06-01'</span>, <span class="k">NULL</span>, <span class="n">9</span>);</code></pre>
+<pre class="salida">Error: FOREIGN KEY constraint failed</pre>
+
+<p>En cambio, estas dos inserciones son <b>válidas</b>: dos estudiantes sin correo no violan el <code>UNIQUE</code> (ya había dos nulos en la tabla), una clave ajena nula no viola la integridad referencial y una nota nula supera el <code>CHECK</code> porque la condición <code>NULL BETWEEN 0 AND 10</code> es desconocida, no falsa:</p>
+
+<pre><code><span class="k">INSERT</span> <span class="k">INTO</span> estudiante <span class="k">VALUES</span> (<span class="n">1008</span>, <span class="s">'Sara Tomàs'</span>, <span class="s">'2005-06-01'</span>, <span class="k">NULL</span>, <span class="k">NULL</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> matricula <span class="k">VALUES</span> (<span class="n">1008</span>, <span class="s">'DER102'</span>, <span class="k">NULL</span>);
+<span class="k">SELECT</span> nia, nombre, email, id_tit <span class="k">FROM</span> estudiante <span class="k">WHERE</span> email <span class="k">IS</span> <span class="k">NULL</span>;</code></pre>
+<pre class="salida">nia   nombre       email  id_tit
+----  -----------  -----  ------
+1003  Núria Vives  NULL   2
+1006  Quim Ferrer  NULL   3
+1008  Sara Tomàs   NULL   NULL
+(3 filas)</pre>
+
+<div class="caja error">
+<p>«Una clave ajena no puede ser nula». <b>Falso</b>: salvo que se declare además <code>NOT NULL</code>, una clave ajena admite nulos (en el ejemplo, <code>estudiante.id_tit</code> o <code>asignatura.id_prof</code>). Lo que no admite son valores <i>no nulos</i> que no existan en la tabla referenciada. La que nunca puede ser nula es la clave <b>primaria</b>.</p>
+</div>
+
+<h3>Integridad referencial: acciones ON DELETE y ON UPDATE</h3>
+
+<p>En una clave ajena intervienen dos tablas: la <span class="term">tabla padre</span> o referenciada (la que tiene la clave primaria; por ejemplo <code>profesor</code>) y la <span class="term">tabla hija</span> o referenciante (la que tiene la clave ajena; <code>asignatura</code>). La integridad referencial puede romperse de dos maneras:</p>
+
+<ul>
+<li><b>Desde la tabla hija:</b> insertando o modificando una fila con un valor de clave ajena inexistente. El gestor siempre <b>rechaza</b> la operación.</li>
+<li><b>Desde la tabla padre:</b> borrando una fila referenciada o cambiando su clave primaria, lo que dejaría filas hijas «huérfanas». Aquí el diseñador elige qué debe ocurrir mediante las <span class="term">acciones referenciales</span>: <code>ON DELETE acción</code> y <code>ON UPDATE acción</code>.</li>
+</ul>
+
+<table>
+<thead><tr><th style="width:18%">Acción</th><th>Efecto sobre las filas hijas cuando se borra (o se modifica la clave de) la fila padre</th></tr></thead>
+<tbody>
+<tr><td><code>NO ACTION</code></td><td><b>Valor por defecto.</b> La operación sobre el padre se <b>rechaza</b> con error si quedan hijas que lo referencian. La comprobación se hace al <b>final de la sentencia</b> (o de la transacción, si la restricción es diferible).</td></tr>
+<tr><td><code>RESTRICT</code></td><td>También <b>rechaza</b> la operación, pero la comprobación es <b>inmediata</b>, sin posibilidad de diferirla. En la práctica, mismo resultado que <code>NO ACTION</code>.</td></tr>
+<tr><td><code>CASCADE</code></td><td><b>Propaga</b> la operación: con <code>ON DELETE CASCADE</code> se <b>borran también las filas hijas</b>; con <code>ON UPDATE CASCADE</code> su clave ajena se actualiza al nuevo valor.</td></tr>
+<tr><td><code>SET NULL</code></td><td>La clave ajena de las filas hijas se pone a <b><code>NULL</code></b> (la columna debe admitir nulos).</td></tr>
+<tr><td><code>SET DEFAULT</code></td><td>La clave ajena de las filas hijas toma su <b>valor por defecto</b> (que debe existir en la tabla padre).</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 680 318" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="318" fill="#ffffff"/>
+  <defs><marker id="t5fl2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5a6a"/></marker></defs>
+  <text x="340" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Se ejecuta: DELETE FROM padre WHERE id = 3  —  ¿qué pasa con las filas hijas que apuntan al 3?</text>
+  <!-- padre -->
+  <g font-size="11.5">
+    <text x="60" y="52" font-weight="700" fill="#1f3a5f" text-anchor="middle">PADRE</text>
+    <rect x="20" y="60" width="80" height="20" fill="#1f3a5f"/><text x="60" y="74" fill="#fff" text-anchor="middle" font-weight="600">id (PK)</text>
+    <rect x="20" y="80" width="80" height="20" fill="#f4f6f8" stroke="#d5dce4"/><text x="60" y="94" text-anchor="middle">1</text>
+    <rect x="20" y="100" width="80" height="20" fill="#fbe9e7" stroke="#b3261e"/><text x="60" y="114" text-anchor="middle" fill="#b3261e" font-weight="700">3  ✖</text>
+    <rect x="20" y="120" width="80" height="20" fill="#f4f6f8" stroke="#d5dce4"/><text x="60" y="134" text-anchor="middle">5</text>
+    <text x="60" y="176" font-weight="700" fill="#0f766e" text-anchor="middle">HIJA (antes)</text>
+    <rect x="20" y="184" width="40" height="20" fill="#0f766e"/><rect x="60" y="184" width="40" height="20" fill="#0f766e"/><text x="40" y="198" fill="#fff" text-anchor="middle" font-weight="600">k</text><text x="80" y="198" fill="#fff" text-anchor="middle" font-weight="600">fk</text>
+    <rect x="20" y="204" width="40" height="20" fill="#f4f6f8" stroke="#d5dce4"/><rect x="60" y="204" width="40" height="20" fill="#f4f6f8" stroke="#d5dce4"/><text x="40" y="218" text-anchor="middle">a</text><text x="80" y="218" text-anchor="middle">1</text>
+    <rect x="20" y="224" width="40" height="20" fill="#fdf1dc" stroke="#b45309"/><rect x="60" y="224" width="40" height="20" fill="#fdf1dc" stroke="#b45309"/><text x="40" y="238" text-anchor="middle">b</text><text x="80" y="238" text-anchor="middle" font-weight="700">3</text>
+    <rect x="20" y="244" width="40" height="20" fill="#fdf1dc" stroke="#b45309"/><rect x="60" y="244" width="40" height="20" fill="#fdf1dc" stroke="#b45309"/><text x="40" y="258" text-anchor="middle">c</text><text x="80" y="258" text-anchor="middle" font-weight="700">3</text>
+    <rect x="20" y="264" width="40" height="20" fill="#f4f6f8" stroke="#d5dce4"/><rect x="60" y="264" width="40" height="20" fill="#f4f6f8" stroke="#d5dce4"/><text x="40" y="278" text-anchor="middle">d</text><text x="80" y="278" text-anchor="middle">5</text>
+  </g>
+  <line x1="112" y1="234" x2="150" y2="234" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#t5fl2)"/>
+  <!-- paneles -->
+  <g font-size="11.5">
+    <!-- NO ACTION / RESTRICT -->
+    <rect x="160" y="40" width="160" height="266" rx="6" fill="#fbe9e7" stroke="#b3261e"/>
+    <text x="240" y="60" text-anchor="middle" font-weight="700" fill="#b3261e" font-size="12.5">NO ACTION / RESTRICT</text>
+    <text x="240" y="78" text-anchor="middle" fill="#1c2733">Error: el borrado</text><text x="240" y="92" text-anchor="middle" fill="#1c2733">se rechaza.</text>
+    <text x="240" y="110" text-anchor="middle" fill="#1c2733">El padre 3 sigue existiendo.</text>
+    <g transform="translate(200,184)">
+      <rect x="0" y="0" width="40" height="20" fill="#0f766e"/><rect x="40" y="0" width="40" height="20" fill="#0f766e"/><text x="20" y="14" fill="#fff" text-anchor="middle" font-weight="600">k</text><text x="60" y="14" fill="#fff" text-anchor="middle" font-weight="600">fk</text>
+      <rect x="0" y="20" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="20" width="40" height="20" fill="#fff" stroke="#d5dce4"/><text x="20" y="34" text-anchor="middle">a</text><text x="60" y="34" text-anchor="middle">1</text>
+      <rect x="0" y="40" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="40" width="40" height="20" fill="#fff" stroke="#d5dce4"/><text x="20" y="54" text-anchor="middle">b</text><text x="60" y="54" text-anchor="middle">3</text>
+      <rect x="0" y="60" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="60" width="40" height="20" fill="#fff" stroke="#d5dce4"/><text x="20" y="74" text-anchor="middle">c</text><text x="60" y="74" text-anchor="middle">3</text>
+      <rect x="0" y="80" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="80" width="40" height="20" fill="#fff" stroke="#d5dce4"/><text x="20" y="94" text-anchor="middle">d</text><text x="60" y="94" text-anchor="middle">5</text>
+    </g>
+    <text x="240" y="150" text-anchor="middle" fill="#4a5a6a" font-style="italic">(comportamiento por defecto)</text>
+    <text x="240" y="298" text-anchor="middle" fill="#4a5a6a">hijas intactas</text>
+    <!-- CASCADE -->
+    <rect x="335" y="40" width="160" height="266" rx="6" fill="#e8f0f8" stroke="#1f3a5f"/>
+    <text x="415" y="60" text-anchor="middle" font-weight="700" fill="#1f3a5f" font-size="12.5">CASCADE</text>
+    <text x="415" y="78" text-anchor="middle" fill="#1c2733">El padre 3 se borra</text><text x="415" y="92" text-anchor="middle" fill="#1c2733">y las hijas que lo</text><text x="415" y="106" text-anchor="middle" fill="#1c2733">referencian, también.</text>
+    <g transform="translate(375,184)">
+      <rect x="0" y="0" width="40" height="20" fill="#0f766e"/><rect x="40" y="0" width="40" height="20" fill="#0f766e"/><text x="20" y="14" fill="#fff" text-anchor="middle" font-weight="600">k</text><text x="60" y="14" fill="#fff" text-anchor="middle" font-weight="600">fk</text>
+      <rect x="0" y="20" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="20" width="40" height="20" fill="#fff" stroke="#d5dce4"/><text x="20" y="34" text-anchor="middle">a</text><text x="60" y="34" text-anchor="middle">1</text>
+      <rect x="0" y="40" width="80" height="20" fill="#fbe9e7" stroke="#b3261e" stroke-dasharray="3 2"/><text x="40" y="54" text-anchor="middle" fill="#b3261e">borrada</text>
+      <rect x="0" y="60" width="80" height="20" fill="#fbe9e7" stroke="#b3261e" stroke-dasharray="3 2"/><text x="40" y="74" text-anchor="middle" fill="#b3261e">borrada</text>
+      <rect x="0" y="80" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="80" width="40" height="20" fill="#fff" stroke="#d5dce4"/><text x="20" y="94" text-anchor="middle">d</text><text x="60" y="94" text-anchor="middle">5</text>
+    </g>
+    <text x="415" y="298" text-anchor="middle" fill="#4a5a6a">quedan 2 filas hijas</text>
+    <!-- SET NULL -->
+    <rect x="510" y="40" width="160" height="266" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+    <text x="590" y="60" text-anchor="middle" font-weight="700" fill="#0f766e" font-size="12.5">SET NULL</text>
+    <text x="590" y="78" text-anchor="middle" fill="#1c2733">El padre 3 se borra;</text><text x="590" y="92" text-anchor="middle" fill="#1c2733">las hijas se conservan</text><text x="590" y="106" text-anchor="middle" fill="#1c2733">con la clave ajena a NULL.</text>
+    <g transform="translate(550,184)">
+      <rect x="0" y="0" width="40" height="20" fill="#0f766e"/><rect x="40" y="0" width="40" height="20" fill="#0f766e"/><text x="20" y="14" fill="#fff" text-anchor="middle" font-weight="600">k</text><text x="60" y="14" fill="#fff" text-anchor="middle" font-weight="600">fk</text>
+      <rect x="0" y="20" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="20" width="40" height="20" fill="#fff" stroke="#d5dce4"/><text x="20" y="34" text-anchor="middle">a</text><text x="60" y="34" text-anchor="middle">1</text>
+      <rect x="0" y="40" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="40" width="40" height="20" fill="#fdf1dc" stroke="#b45309"/><text x="20" y="54" text-anchor="middle">b</text><text x="60" y="54" text-anchor="middle" font-size="10" fill="#b45309" font-weight="700">NULL</text>
+      <rect x="0" y="60" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="60" width="40" height="20" fill="#fdf1dc" stroke="#b45309"/><text x="20" y="74" text-anchor="middle">c</text><text x="60" y="74" text-anchor="middle" font-size="10" fill="#b45309" font-weight="700">NULL</text>
+      <rect x="0" y="80" width="40" height="20" fill="#fff" stroke="#d5dce4"/><rect x="40" y="80" width="40" height="20" fill="#fff" stroke="#d5dce4"/><text x="20" y="94" text-anchor="middle">d</text><text x="60" y="94" text-anchor="middle">5</text>
+    </g>
+    <text x="590" y="298" text-anchor="middle" fill="#4a5a6a">siguen las 4 filas hijas</text>
+  </g>
+</svg>
+<figcaption>Las tres respuestas posibles al borrado de una fila padre con filas hijas: rechazar (<code>NO ACTION</code> o <code>RESTRICT</code>), propagar (<code>CASCADE</code>) o anular (<code>SET NULL</code>).</figcaption>
+</figure>
+
+<p>La base de ejemplo usa las tres. Primero, el comportamiento por defecto (<code>NO ACTION</code>): no se puede borrar una titulación con estudiantes o asignaturas.</p>
+
+<pre><code><span class="k">DELETE</span> <span class="k">FROM</span> titulacion <span class="k">WHERE</span> id_tit = <span class="n">1</span>;</code></pre>
+<pre class="salida">Error: FOREIGN KEY constraint failed</pre>
+
+<p>Segundo, <code>ON DELETE SET NULL</code> en <code>asignatura.id_prof</code>: si se da de baja a la profesora 5 (Carla Mora), su asignatura no se borra, se queda sin profesor.</p>
+
+<pre><code><span class="k">DELETE</span> <span class="k">FROM</span> profesor <span class="k">WHERE</span> id_prof = <span class="n">5</span>;
+<span class="k">SELECT</span> cod, nombre, id_prof <span class="k">FROM</span> asignatura <span class="k">WHERE</span> id_tit = <span class="n">2</span>;</code></pre>
+<pre class="salida">cod     nombre             id_prof
+------  -----------------  -------
+PSI101  Psicometría        3
+PSI102  Psicología Social  NULL
+(2 filas)</pre>
+
+<p>Tercero, <code>ON DELETE CASCADE</code> en <code>matricula.nia</code>: al borrar a la estudiante 1001 desaparecen también sus tres matrículas.</p>
+
+<pre><code><span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">AS</span> matriculas_antes <span class="k">FROM</span> matricula;
+<span class="k">DELETE</span> <span class="k">FROM</span> estudiante <span class="k">WHERE</span> nia = <span class="n">1001</span>;
+<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">AS</span> matriculas_despues <span class="k">FROM</span> matricula;</code></pre>
+<pre class="salida">matriculas_antes
+----------------
+12
+(1 fila)
+
+matriculas_despues
+------------------
+9
+(1 fila)</pre>
+
+<div class="caja examen">
+<ul>
+<li>Si no se escribe nada, la acción es <b><code>NO ACTION</code></b> (rechazar), no <code>CASCADE</code>.</li>
+<li><code>ON DELETE CASCADE</code> borra las <b>hijas</b> cuando se borra el <b>padre</b>; nunca al revés: borrar una matrícula no borra al estudiante.</li>
+<li><code>SET NULL</code> exige que la clave ajena admita nulos: es incompatible con <code>NOT NULL</code>.</li>
+<li><code>ON DELETE</code> y <code>ON UPDATE</code> se declaran por separado y pueden tener acciones distintas: <code>ON DELETE SET NULL ON UPDATE CASCADE</code>.</li>
+<li>Las acciones se declaran en la clave ajena, es decir, <b>en la tabla hija</b>.</li>
+</ul>
+</div>
+
+<p class="nota">Nota sobre SQLite: por compatibilidad histórica, este gestor no comprueba las claves ajenas salvo que se active con <code>PRAGMA foreign_keys = ON</code> en cada conexión; en los demás gestores la comprobación está siempre activa.</p>
+
+<h3>ALTER TABLE</h3>
+
+<p><code>ALTER TABLE</code> modifica la <b>estructura</b> de una tabla existente sin perder sus datos:</p>
+
+<pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> estudiante <span class="k">ADD</span> <span class="k">COLUMN</span> telefono <span class="k">VARCHAR</span>(<span class="n">15</span>);          <span class="c">-- añadir columna</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> estudiante <span class="k">DROP</span> <span class="k">COLUMN</span> telefono;                     <span class="c">-- eliminar columna</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> encuesta <span class="k">ALTER</span> <span class="k">COLUMN</span> estado <span class="k">SET</span> <span class="k">DEFAULT</span> <span class="s">'abierta'</span>;  <span class="c">-- cambiar el valor por defecto</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> asignatura <span class="k">ALTER</span> <span class="k">COLUMN</span> nombre <span class="k">SET</span> DATA TYPE <span class="k">VARCHAR</span>(<span class="n">100</span>);  <span class="c">-- cambiar el tipo</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> asignatura <span class="k">ADD</span> <span class="k">CONSTRAINT</span> ck_cred <span class="k">CHECK</span> (creditos &gt; <span class="n">0</span>);     <span class="c">-- añadir restricción</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> asignatura <span class="k">DROP</span> <span class="k">CONSTRAINT</span> ck_cred;                  <span class="c">-- eliminar restricción</span></code></pre>
+
+<ul>
+<li>Al añadir una columna, las filas ya existentes reciben en ella <code>NULL</code> (o el valor <code>DEFAULT</code> si se indica). Por eso no se puede añadir una columna <code>NOT NULL</code> sin valor por defecto a una tabla con filas.</li>
+<li>Para cambiar el tipo o las propiedades de una columna los dialectos difieren: <code>ALTER COLUMN</code> (estándar, SQL Server, PostgreSQL, Access) o <code>MODIFY</code> (Oracle, MySQL). El renombrado (<code>RENAME</code>) no forma parte del estándar, aunque casi todos lo ofrecen.</li>
+<li>SQLite solo admite una parte: añadir, renombrar y eliminar columnas; no permite <code>ADD CONSTRAINT</code>.</li>
+</ul>
+
+<pre><code><span class="k">ALTER</span> <span class="k">TABLE</span> estudiante <span class="k">ADD</span> <span class="k">COLUMN</span> telefono <span class="k">VARCHAR</span>(<span class="n">15</span>);
+<span class="k">SELECT</span> nia, nombre, telefono <span class="k">FROM</span> estudiante <span class="k">WHERE</span> nia &lt;= <span class="n">1002</span>;</code></pre>
+<pre class="salida">nia   nombre      telefono
+----  ----------  --------
+1001  Laura Pons  NULL
+1002  Marc Soler  NULL
+(2 filas)</pre>
+
+<div class="caja error">
+<p>Confundir <code>ALTER</code> con <code>UPDATE</code>. <code>ALTER TABLE</code> (DDL) cambia la <b>definición</b>: columnas, tipos, restricciones. <code>UPDATE</code> (DML) cambia los <b>valores</b> almacenados en las filas. Para «añadir una columna» se usa <code>ALTER TABLE … ADD</code>; para «poner un 5 en la nota» se usa <code>UPDATE … SET</code>.</p>
+</div>
+
+<h3>DROP TABLE y TRUNCATE TABLE</h3>
+
+<p><code>DROP TABLE tabla</code> <b>elimina la tabla completa</b>: su definición, todas sus filas, sus índices, restricciones y disparadores. El estándar admite dos modificadores:</p>
+
+<ul>
+<li><code>DROP TABLE tabla RESTRICT</code>: se rechaza si otros objetos dependen de la tabla (vistas que la usan, claves ajenas que la referencian).</li>
+<li><code>DROP TABLE tabla CASCADE</code>: elimina también los objetos dependientes.</li>
+</ul>
+
+<p><code>TRUNCATE TABLE tabla</code> (SQL:2008) <b>elimina todas las filas</b> de la tabla de una vez, pero <b>conserva su estructura</b>. No admite <code>WHERE</code>. La comparación detallada entre <code>DELETE</code>, <code>TRUNCATE</code> y <code>DROP</code> —pregunta segura de examen— se desarrolla en el apartado 10.</p>
+
+<pre><code><span class="k">DROP</span> <span class="k">TABLE</span> respuesta;
+<span class="k">SELECT</span> * <span class="k">FROM</span> respuesta;</code></pre>
+<pre class="salida">Error: no such table: respuesta</pre>
+
+<h3>Índices</h3>
+
+<p>Un <span class="term">índice</span> es una estructura auxiliar (normalmente un árbol B) que guarda, <b>ordenados</b>, los valores de una o varias columnas junto con la posición de las filas correspondientes. Funciona como el índice alfabético de un libro: permite localizar filas sin recorrer la tabla entera.</p>
+
+<pre><code><span class="k">CREATE</span> <span class="k">INDEX</span> idx_est_nombre <span class="k">ON</span> estudiante (nombre);            <span class="c">-- índice simple</span>
+<span class="k">CREATE</span> <span class="k">INDEX</span> idx_asig_tit_curso <span class="k">ON</span> asignatura (id_tit, curso); <span class="c">-- índice compuesto</span>
+<span class="k">CREATE</span> <span class="k">UNIQUE</span> <span class="k">INDEX</span> idx_prof_nombre <span class="k">ON</span> profesor (nombre);      <span class="c">-- índice único: impide duplicados</span>
+<span class="k">DROP</span> <span class="k">INDEX</span> idx_est_nombre;</code></pre>
+
+<table>
+<thead><tr><th style="width:50%">Ventajas</th><th>Inconvenientes</th></tr></thead>
+<tbody>
+<tr><td>Aceleran las <b>consultas</b>: búsquedas del <code>WHERE</code>, combinaciones (<code>JOIN</code>), ordenaciones (<code>ORDER BY</code>) y agrupaciones.</td><td><b>Ralentizan las modificaciones</b>: cada <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code> obliga a actualizar también los índices.</td></tr>
+<tr><td>Un índice <code>UNIQUE</code> garantiza además la unicidad.</td><td>Ocupan <b>espacio</b> adicional en disco.</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li>El SGBD <b>crea automáticamente un índice</b> para cada <code>PRIMARY KEY</code> y cada <code>UNIQUE</code> (lo necesita para comprobar la unicidad con rapidez).</li>
+<li>Son buenas candidatas a índice las columnas muy usadas en <code>WHERE</code> y <code>JOIN</code> (en particular las claves ajenas) y con muchos valores distintos (<span class="term">alta selectividad</span>). No compensa indexar tablas pequeñas, columnas con pocos valores distintos (sexo, sí/no) ni tablas que se modifican mucho y se consultan poco.</li>
+<li>Un índice <span class="term">agrupado</span> (<i>clustered</i>) determina el orden físico de las filas, por lo que solo puede haber <b>uno por tabla</b>; los <span class="term">no agrupados</span> son estructuras separadas y puede haber varios.</li>
+<li>El índice es <b>transparente</b>: las consultas se escriben igual haya o no índice; es el optimizador quien decide usarlo.</li>
+</ul>
+
+<div class="caja examen">
+<p><code>CREATE INDEX</code> <b>no forma parte del estándar ISO de SQL</b>: los índices pertenecen al nivel físico, que el estándar deja a cada fabricante. Aun así, todos los gestores lo implementan con una sintaxis muy parecida. Otra pregunta frecuente: un índice <b>no</b> acelera las inserciones, las penaliza.</p>
+</div>
+
+<h3>Vistas</h3>
+
+<p>Una <span class="term">vista</span> es una <b>tabla virtual</b> definida por una consulta. El gestor guarda en el catálogo únicamente la <b>definición</b> (el <code>SELECT</code>), no los datos: cada vez que se consulta la vista, se ejecuta la consulta subyacente sobre las <span class="term">tablas base</span>, de modo que la vista siempre muestra los datos actuales.</p>
+
+<pre><code><span class="k">CREATE</span> <span class="k">VIEW</span> v_expediente <span class="k">AS</span>
+  <span class="k">SELECT</span> e.nia, e.nombre <span class="k">AS</span> estudiante, a.nombre <span class="k">AS</span> asignatura, m.nota
+  <span class="k">FROM</span> estudiante e
+  <span class="k">JOIN</span> matricula m  <span class="k">ON</span> m.nia = e.nia
+  <span class="k">JOIN</span> asignatura a <span class="k">ON</span> a.cod = m.cod;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> v_expediente <span class="k">WHERE</span> nia = <span class="n">1001</span>;</code></pre>
+<pre class="salida">nia   estudiante  asignatura      nota
+----  ----------  --------------  ----
+1001  Laura Pons  Álgebra Lineal  8.5
+1001  Laura Pons  Estadística I   7.0
+1001  Laura Pons  Psicometría     9.5
+(3 filas)</pre>
+
+<p>Utilidades de las vistas:</p>
+
+<ul>
+<li><b>Seguridad y confidencialidad:</b> se da permiso sobre la vista y no sobre la tabla, de modo que el usuario solo ve ciertas columnas o filas (por ejemplo, una vista de <code>estudiante</code> sin el correo ni la fecha de nacimiento). Es una herramienta directa de minimización de datos.</li>
+<li><b>Simplicidad:</b> ocultan consultas complejas (combinaciones, agregaciones) tras un nombre sencillo.</li>
+<li><b>Independencia lógica:</b> si cambia la estructura de las tablas, basta redefinir la vista para que las aplicaciones sigan funcionando.</li>
+<li><b>Coherencia:</b> un indicador (por ejemplo, la tasa de rendimiento) se define una sola vez y todos lo calculan igual.</li>
+</ul>
+
+<h4>Vistas actualizables</h4>
+
+<p>Sobre una vista se puede hacer <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code> solo si el gestor es capaz de trasladar sin ambigüedad el cambio a <b>una fila de una tabla base</b>. En términos generales una vista es <span class="term">actualizable</span> cuando su consulta:</p>
+
+<ul>
+<li>se basa en <b>una sola tabla</b> (sin combinaciones);</li>
+<li><b>no</b> usa <code>DISTINCT</code>, <code>GROUP BY</code>, <code>HAVING</code> ni <b>funciones de agregación</b>;</li>
+<li><b>no</b> usa operadores de conjuntos (<code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code>);</li>
+<li>sus columnas son columnas directas de la tabla, no expresiones calculadas; y, para poder insertar, incluye todas las columnas obligatorias (<code>NOT NULL</code> sin valor por defecto).</li>
+</ul>
+
+<p>La vista <code>v_expediente</code> anterior (tres tablas combinadas) no es actualizable según esta regla; una vista con <code>AVG(nota)</code> por asignatura, tampoco: ¿qué fila habría que cambiar para «subir la media»?</p>
+
+<h4>WITH CHECK OPTION</h4>
+
+<p>Si una vista actualizable tiene un filtro (<code>WHERE</code>), a través de ella podría insertarse o modificarse una fila de forma que <b>dejara de cumplir el filtro</b> y «desapareciera» de la propia vista. La cláusula <code>WITH CHECK OPTION</code> lo impide: <b>rechaza toda inserción o modificación hecha a través de la vista cuyo resultado no sea visible en la vista</b>.</p>
+
+<pre><code><span class="k">CREATE</span> <span class="k">VIEW</span> v_tit_grado <span class="k">AS</span>
+  <span class="k">SELECT</span> id_tit, nombre, rama, creditos
+  <span class="k">FROM</span> titulacion
+  <span class="k">WHERE</span> creditos = <span class="n">240</span>
+  <span class="k">WITH</span> <span class="k">CHECK</span> <span class="k">OPTION</span>;
+
+<span class="k">UPDATE</span> v_tit_grado <span class="k">SET</span> rama = <span class="s">'Jurídicas'</span> <span class="k">WHERE</span> id_tit = <span class="n">3</span>;   <span class="c">-- correcto: sigue teniendo 240 créditos</span>
+<span class="k">UPDATE</span> v_tit_grado <span class="k">SET</span> creditos = <span class="n">180</span> <span class="k">WHERE</span> id_tit = <span class="n">3</span>;       <span class="c">-- ERROR: la fila saldría de la vista</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> v_tit_grado <span class="k">VALUES</span> (<span class="n">5</span>, <span class="s">'Máster en Bioestadística'</span>, <span class="s">'Salud'</span>, <span class="n">90</span>);  <span class="c">-- ERROR: 90 &lt;&gt; 240</span></code></pre>
+
+<p>Sin <code>WITH CHECK OPTION</code> las dos últimas sentencias se aceptarían, y las filas quedarían en la tabla <code>titulacion</code> pero no se verían en la vista.</p>
+
+<table>
+<thead><tr><th style="width:24%"></th><th>Vista</th><th>Vista materializada</th></tr></thead>
+<tbody>
+<tr><td>Qué almacena</td><td>Solo la definición (la consulta)</td><td>La definición <b>y el resultado</b> de la consulta</td></tr>
+<tr><td>Datos</td><td>Siempre actuales</td><td>Los de la última actualización (<i>refresh</i>)</td></tr>
+<tr><td>Rendimiento</td><td>Se recalcula en cada uso</td><td>Lectura rápida; ocupa espacio</td></tr>
+<tr><td>Estándar</td><td>Sí (<code>CREATE VIEW</code>)</td><td>No: extensión de Oracle, PostgreSQL, etc.</td></tr>
+</tbody>
+</table>
+
+<p>Una vista se elimina con <code>DROP VIEW nombre</code>; al hacerlo <b>no se pierde ningún dato</b>, porque los datos están en las tablas base. Para cambiar su definición, muchos gestores ofrecen <code>CREATE OR REPLACE VIEW</code> (Oracle, PostgreSQL, MySQL) o <code>ALTER VIEW</code> (SQL Server). En Access, las vistas son las <b>consultas guardadas</b>.</p>
+
+<p class="nota">Nota sobre SQLite: sus vistas son siempre de solo lectura y no admite <code>WITH CHECK OPTION</code>; por eso el ejemplo anterior no lleva resultado.</p>
+
+<h3>Esquemas, catálogo, dominios y secuencias</h3>
+
+<h4>Esquemas y catálogo</h4>
+
+<p>Un <span class="term">esquema</span> es un <b>contenedor con nombre</b> que agrupa objetos (tablas, vistas, índices…) pertenecientes a un mismo propietario. Permite organizar la base de datos por áreas y que existan dos tablas con el mismo nombre en esquemas distintos: <code>calidad.encuesta</code> y <code>pruebas.encuesta</code>. La jerarquía del estándar es <b>catálogo → esquema → objeto</b>.</p>
+
+<pre><code><span class="k">CREATE</span> <span class="k">SCHEMA</span> calidad AUTHORIZATION jefa_unidad;
+<span class="k">CREATE</span> <span class="k">TABLE</span> calidad.indicador (id <span class="k">INTEGER</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>, nombre <span class="k">VARCHAR</span>(<span class="n">80</span>) <span class="k">NOT</span> <span class="k">NULL</span>);
+<span class="k">DROP</span> <span class="k">SCHEMA</span> calidad <span class="k">CASCADE</span>;      <span class="c">-- elimina el esquema y todo su contenido</span></code></pre>
+
+<p>Todo SGBD mantiene un <span class="term">catálogo</span> (diccionario de datos) con la descripción de sus objetos. El estándar lo expone mediante las vistas del esquema <code>INFORMATION_SCHEMA</code> (por ejemplo <code>INFORMATION_SCHEMA.TABLES</code> y <code>INFORMATION_SCHEMA.COLUMNS</code>), que se consultan con un <code>SELECT</code> ordinario.</p>
+
+<h4>Dominios y aserciones</h4>
+
+<p>Un <span class="term">dominio</span> (<code>CREATE DOMAIN</code>) es un tipo de dato con nombre y restricciones propias, reutilizable en varias tablas: <code>CREATE DOMAIN d_nota AS DECIMAL(3,1) CHECK (VALUE BETWEEN 0 AND 10)</code>. Una <span class="term">aserción</span> (<code>CREATE ASSERTION</code>) es una restricción general que puede afectar a varias tablas; casi ningún gestor comercial la implementa, y esas reglas se programan con disparadores.</p>
+
+<h4>Secuencias y columnas de identidad</h4>
+
+<p>Para generar <b>claves primarias numéricas automáticas</b> (claves subrogadas) SQL:2003 ofrece dos mecanismos:</p>
+
+<pre><code><span class="c">-- 1) Secuencia: objeto independiente que genera números correlativos</span>
+<span class="k">CREATE</span> <span class="k">SEQUENCE</span> seq_resp <span class="k">START</span> <span class="k">WITH</span> <span class="n">1</span> INCREMENT <span class="k">BY</span> <span class="n">1</span>;
+<span class="k">INSERT</span> <span class="k">INTO</span> respuesta (id_resp, id_enc, item, valor)
+<span class="k">VALUES</span> (<span class="k">NEXT</span> VALUE <span class="k">FOR</span> seq_resp, <span class="n">4</span>, <span class="n">1</span>, <span class="n">5</span>);
+
+<span class="c">-- 2) Columna de identidad: el contador va ligado a la columna</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> incidencia (
+  id    <span class="k">INTEGER</span> <span class="k">GENERATED</span> <span class="k">ALWAYS</span> <span class="k">AS</span> <span class="k">IDENTITY</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  texto <span class="k">VARCHAR</span>(<span class="n">200</span>) <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> incidencia (texto) <span class="k">VALUES</span> (<span class="s">'Encuesta duplicada'</span>);   <span class="c">-- id se genera solo</span></code></pre>
+
+<table>
+<thead><tr><th style="width:22%">Gestor</th><th>Forma de autonumerar</th></tr></thead>
+<tbody>
+<tr><td>Estándar (SQL:2003)</td><td><code>CREATE SEQUENCE</code> + <code>NEXT VALUE FOR</code>; <code>GENERATED {ALWAYS | BY DEFAULT} AS IDENTITY</code></td></tr>
+<tr><td>Oracle</td><td>Secuencias: <code>seq.NEXTVAL</code>, <code>seq.CURRVAL</code>; identidad desde la versión 12c</td></tr>
+<tr><td>PostgreSQL</td><td><code>SERIAL</code> (secuencia implícita), <code>nextval('seq')</code>; identidad estándar</td></tr>
+<tr><td>SQL Server</td><td><code>IDENTITY(1,1)</code> (inicio, incremento); secuencias desde 2012</td></tr>
+<tr><td>MySQL / MariaDB</td><td><code>AUTO_INCREMENT</code></td></tr>
+<tr><td>Access</td><td>Tipo de dato <b>Autonumeración</b> (<code>COUNTER</code> o <code>AUTOINCREMENT</code> en su DDL)</td></tr>
+<tr><td>SQLite</td><td><code>INTEGER PRIMARY KEY</code> (se autonumera si se omite el valor), opcionalmente <code>AUTOINCREMENT</code></td></tr>
+</tbody>
+</table>
+
+<p>Con <code>GENERATED ALWAYS</code> el gestor <b>siempre</b> genera el valor y rechaza que el usuario lo indique; con <code>GENERATED BY DEFAULT</code> lo genera solo si el usuario no lo indica. Las secuencias <b>no garantizan ausencia de huecos</b>: un número consumido por una transacción que después se deshace no se reutiliza.</p>
+
+<div class="caja resumen" data-titulo="DDL">
+<ul>
+<li><code>CREATE</code> / <code>ALTER</code> / <code>DROP</code> + <code>TRUNCATE</code>: actúan sobre <b>objetos</b> y metadatos, no sobre filas (salvo <code>TRUNCATE</code>, que vacía la tabla).</li>
+<li>Tipos: <code>CHAR</code> (fija) / <code>VARCHAR</code> (variable); <code>INTEGER</code>; <code>DECIMAL(p,s)</code> exacto / <code>FLOAT</code> aproximado; <code>DATE</code>, <code>TIME</code>, <code>TIMESTAMP</code>; <code>BOOLEAN</code>.</li>
+<li>Restricciones: <code>NOT NULL</code>, <code>DEFAULT</code>, <code>UNIQUE</code> (varias, admite nulos), <code>PRIMARY KEY</code> (una, sin nulos), <code>FOREIGN KEY</code> (admite nulos), <code>CHECK</code> (rechaza solo si es falsa).</li>
+<li>Acciones referenciales: <code>NO ACTION</code> (defecto) y <code>RESTRICT</code> rechazan; <code>CASCADE</code> propaga; <code>SET NULL</code> y <code>SET DEFAULT</code> desvinculan.</li>
+<li>Índice: acelera lecturas, penaliza escrituras, no es estándar ISO. Vista: consulta con nombre, no almacena datos; <code>WITH CHECK OPTION</code> impide que una fila «salga» de la vista.</li>
+<li>Autonumeración: secuencias e identidad (SQL:2003).</li>
+</ul>
+</div>

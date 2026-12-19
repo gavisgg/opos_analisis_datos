@@ -1,0 +1,274 @@
+### 1
+Q: ¿Cuál es la única forma de código que el procesador ejecuta directamente?
+A) El lenguaje ensamblador.
+B) El bytecode.
+C) El lenguaje máquina.
+D) El pseudocódigo.
+ANS: C
+EXP: El procesador solo entiende instrucciones binarias, es decir, lenguaje máquina (C).
+
+La A usa nombres simbólicos y debe traducirse con un programa ensamblador. La B es un código intermedio que ejecuta una máquina virtual. La D ni siquiera es un lenguaje de programación: sirve para describir algoritmos a las personas.
+
+### 2
+Q: ¿Qué diferencia un compilador de un intérprete?
+A) El compilador traduce el programa completo antes de ejecutarlo; el intérprete traduce y ejecuta instrucción a instrucción.
+B) El intérprete genera un ejecutable y el compilador, no.
+C) El compilador solo funciona con lenguajes de bajo nivel.
+D) El intérprete traduce lenguaje ensamblador.
+ANS: A
+EXP: El compilador traduce todo el fuente y genera código objeto; el intérprete va traduciendo mientras ejecuta (A).
+
+La B intercambia los papeles. La C es falsa: traduce lenguajes de alto nivel, como C o Fortran. La D describe al ensamblador, que es otro tipo de traductor.
+
+### 3
+Q: ¿Qué programa une los módulos objeto con las bibliotecas para obtener el ejecutable?
+A) El cargador.
+B) El depurador.
+C) El preprocesador.
+D) El enlazador.
+ANS: D
+EXP: El enlazador o <i>linker</i> combina los módulos objeto y las bibliotecas (D).
+
+La A copia el ejecutable a la memoria para iniciarlo. La B ayuda a localizar errores. La C resuelve directivas antes de compilar, como <code>#include</code> en C. El orden es: compilación, enlace, carga y ejecución.
+
+### 4
+Q: ¿En qué fase de la compilación se detecta que falta un paréntesis de cierre?
+A) En el análisis léxico.
+B) En el análisis sintáctico.
+C) En el análisis semántico.
+D) En la optimización.
+ANS: B
+EXP: El analizador sintáctico comprueba que la secuencia de componentes respeta la gramática (B).
+
+La A reconoce los componentes o <i>tokens</i>, uno a uno: un paréntesis suelto es un componente válido. La C comprueba el significado, como la compatibilidad de tipos. La D mejora el código intermedio y parte de un programa ya correcto.
+
+### 5
+Q: ¿Qué produce el análisis léxico?
+A) Una secuencia de componentes léxicos o tokens.
+B) El árbol sintáctico.
+C) El código objeto.
+D) El fichero ejecutable.
+ANS: A
+EXP: El analizador léxico agrupa los caracteres en palabras reservadas, identificadores, números y operadores (A).
+
+La B es el resultado del análisis sintáctico. La C, de la última fase de la compilación. La D la genera el enlazador, que no forma parte de las fases del compilador.
+
+### 6
+Q: ¿Cómo se ejecuta un programa Java, en el modelo habitual?
+A) Se compila directamente a código máquina de cada procesador.
+B) Se interpreta el código fuente línea a línea.
+C) Se compila a bytecode, que ejecuta una máquina virtual.
+D) Se traduce a ensamblador y se ejecuta sin más.
+ANS: C
+EXP: Java sigue un modelo mixto: el compilador genera bytecode y la máquina virtual lo ejecuta en cada plataforma (C).
+
+La A es el modelo de C o C++. La B, el de un intérprete puro. La D omite que el ensamblador necesita traducirse. La compilación JIT traduce a código máquina los fragmentos más usados durante la ejecución.
+
+### 7
+Q: SQL se considera un lenguaje de:
+A) Primera generación.
+B) Segunda generación.
+C) Tercera generación.
+D) Cuarta generación.
+ANS: D
+EXP: Es un lenguaje no procedimental, orientado a un tipo de problema: cuarta generación (D).
+
+La A es el lenguaje máquina. La B, los ensambladores. La C, los lenguajes de alto nivel procedimentales, como C, Fortran o Python. A la quinta se asocian los orientados a la inteligencia artificial, como Prolog.
+
+### 8
+Q: ¿Qué componente de la CPU realiza las operaciones aritméticas y las comparaciones?
+A) La unidad de control.
+B) La unidad aritmético-lógica.
+C) El contador de programa.
+D) El bus de datos.
+ANS: B
+EXP: La ALU calcula y compara (B).
+
+La A busca e interpreta las instrucciones y dirige al resto. La C es un registro con la dirección de la siguiente instrucción. La D es un canal de comunicación y no forma parte de los cálculos. La idea esencial de Von Neumann es que programa y datos comparten la memoria.
+
+### 9
+Q: ¿Cuántos valores distintos se pueden representar con 10 bits?
+A) 1.024.
+B) 100.
+C) 512.
+D) 1.023.
+ANS: A
+EXP: Con <i>n</i> bits hay \(2^n\) combinaciones: \(2^{10}=1.024\) (A).
+
+La B calcula 10². La C es \(2^9\). La D es el mayor número sin signo que cabe, porque se empieza en 0: hay 1.024 valores, del 0 al 1.023. La diferencia entre «cuántos valores» y «cuál es el mayor» es la trampa.
+
+### 10
+Q: ¿Cuál es el valor decimal de \(11010_2\)?
+A) 24.
+B) 28.
+C) 26.
+D) 52.
+ANS: C
+EXP: 16 + 8 + 0 + 2 + 0 = 26 (C).
+
+La A olvida el 2. La B corresponde a 11100. La D es el doble, 110100: añadir un 0 a la derecha multiplica por 2. Comprobación rápida: como acaba en 0, el número es par, y con 5 bits no puede pasar de 31.
+
+### 11
+Q: ¿Cómo se escribe el número decimal 45 en binario?
+A) 110101.
+B) 101011.
+C) 111101.
+D) 101101.
+ANS: D
+EXP: 45 = 32 + 8 + 4 + 1, es decir, 101101 (D).
+
+La A vale 32 + 16 + 4 + 1 = 53. La B, 32 + 8 + 2 + 1 = 43. La C, 32 + 16 + 8 + 4 + 1 = 61. Ante la duda, lo más seguro es volver a pasar cada opción a decimal y compararla con el número pedido.
+
+### 12
+Q: ¿Cómo se escribe \(11011110_2\) en hexadecimal?
+A) ED.
+B) DE.
+C) 336.
+D) DC.
+ANS: B
+EXP: Se agrupa de cuatro en cuatro: 1101 = D y 1110 = E, es decir, DE (B).
+
+La A invierte el orden de los grupos. La C es su expresión en octal: 11 011 110 = 336. La D correspondería a 1101 1100. El valor decimal es 13 · 16 + 14 = 222.
+
+### 13
+Q: ¿Cuál es el valor decimal de \(\text{A5}_{16}\)?
+A) 165.
+B) 105.
+C) 90.
+D) 160.
+ANS: A
+EXP: A vale 10: 10 · 16 + 5 = 165 (A).
+
+La B interpreta A5 como 10 y 5 escritos juntos en decimal. La C corresponde a 5A: 5 · 16 + 10. La D olvida sumar el 5. En hexadecimal, las letras de la A a la F valen de 10 a 15.
+
+### 14
+Q: ¿Qué rango de enteros representan 8 bits en complemento a dos?
+A) De −127 a 127.
+B) De 0 a 255.
+C) De −128 a 127.
+D) De −128 a 128.
+ANS: C
+EXP: El rango es de \(-2^{n-1}\) a \(2^{n-1}-1\): de −128 a 127 (C).
+
+La A es el de signo y magnitud o complemento a uno, con dos ceros. La B, el de 8 bits sin signo. La D incluye 257 valores, uno más de los 256 posibles.
+
+### 15
+Q: ¿Cómo se representa −5 en complemento a dos con 8 bits?
+A) 10000101.
+B) 11111010.
+C) 00000101.
+D) 11111011.
+ANS: D
+EXP: 5 es 00000101; se invierte, 11111010, y se suma 1: 11111011 (D).
+
+La A es la representación en signo y magnitud. La B se queda en el complemento a uno, sin sumar 1. La C es el +5. Comprobación: −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5.
+
+### 16
+Q: ¿Por qué <code>0.1 + 0.2 == 0.3</code> da falso en la mayoría de los lenguajes?
+A) Porque falta convertir los números a texto.
+B) Porque 0,1 y 0,2 no tienen representación binaria exacta en coma flotante.
+C) Porque el operador == solo compara enteros.
+D) Porque hay un error en el procesador.
+ANS: B
+EXP: En binario son periódicos y se guardan con un pequeño error de redondeo (B).
+
+La A no resolvería el problema. La C es falsa: compara números de cualquier tipo. La D atribuye a un fallo una consecuencia normal de la norma IEEE 754. La práctica correcta es comparar con una tolerancia.
+
+### 17
+Q: ¿Cuántos bytes ocupa el carácter «ñ» en UTF-8?
+A) 2.
+B) 1.
+C) 3.
+D) 4.
+ANS: A
+EXP: Los caracteres no ASCII de las lenguas europeas occidentales ocupan 2 bytes (A).
+
+La B es lo que ocupa en ISO 8859-1 o lo que ocupa una letra ASCII en UTF-8. La C corresponde, por ejemplo, al símbolo €. La D, a los emojis. Por eso, un texto UTF-8 abierto como Latin-1 muestra «Ã±» en lugar de «ñ».
+
+### 18
+Q: ¿Cuántos caracteres distintos define el código ASCII original?
+A) 256.
+B) 64.
+C) 128.
+D) 65.536.
+ANS: C
+EXP: ASCII usa 7 bits: \(2^7=128\) caracteres (C).
+
+La A corresponde a las ampliaciones de 8 bits, como ISO 8859-1. La B, a 6 bits. La D, a 16 bits. Los 128 primeros caracteres de Unicode coinciden con ASCII.
+
+### 19
+Q: Una variable tiene cuatro atributos. ¿Cuál de los siguientes NO es uno de ellos?
+A) Nombre.
+B) Tipo.
+C) Dirección de memoria.
+D) Complejidad.
+ANS: D
+EXP: Los atributos de una variable son nombre, tipo, valor y dirección (D no lo es).
+
+La A la identifica en el programa. La B determina los valores y operaciones posibles. La C es el lugar donde se almacena. La complejidad es una medida del coste de un algoritmo.
+
+### 20
+Q: Después de ejecutar <code>a ← 4; b ← 9; a ← b; b ← a</code>, ¿qué valores tienen a y b?
+A) a = 9 y b = 4.
+B) a = 9 y b = 9.
+C) a = 4 y b = 9.
+D) a = 4 y b = 4.
+ANS: B
+EXP: Con <code>a ← b</code> se pierde el 4; después, b recibe el 9 que ahora contiene a (B).
+
+La A es el resultado del intercambio correcto, que necesita una variable auxiliar. La C son los valores iniciales. La D sería el resultado si las dos asignaciones se hicieran en el otro orden.
+
+### 21
+Q: Python es un lenguaje de tipado:
+A) Dinámico y fuerte.
+B) Estático y fuerte.
+C) Dinámico y débil.
+D) Estático y débil.
+ANS: A
+EXP: El tipo se comprueba al ejecutar (dinámico) y no mezcla tipos incompatibles sin conversión (fuerte): <code>"12" + 3</code> da un error (A).
+
+La B corresponde a Java. La C, a JavaScript, donde <code>"12" + 3</code> da "123". La D, a C. Son dos criterios independientes: cuándo se comprueba y con qué rigor.
+
+### 22
+Q: ¿Cuánto vale la expresión <code>20 mod 6 + 20 div 6</code>?
+A) 3.
+B) 6.
+C) 5.
+D) 5,33.
+ANS: C
+EXP: 20 = 6 · 3 + 2: el resto es 2 y el cociente, 3. La suma es 5 (C).
+
+La A toma solo el cociente. La B multiplica los dos valores. La D usa la división real, 3,33, más 2. El módulo da el resto y <code>div</code>, el cociente entero.
+
+### 23
+Q: ¿Cuánto vale <code>2 + 3 * 2 ^ 2</code>?
+A) 38.
+B) 20.
+C) 100.
+D) 14.
+ANS: D
+EXP: Primero la potencia, 4; después el producto, 12; y por último la suma, 14 (D).
+
+La A hace 2 + (3 · 2)² = 2 + 36. La B, (2 + 3) · 2². La C evalúa de izquierda a derecha, sin respetar la precedencia: (2 + 3) · 2 = 10 y 10² = 100.
+
+### 24
+Q: ¿Cuál es la negación de «nota >= 5 Y asistencia >= 80»?
+A) nota &lt; 5 Y asistencia &lt; 80.
+B) nota &lt; 5 O asistencia &lt; 80.
+C) nota &lt;= 5 O asistencia &lt;= 80.
+D) nota >= 5 O asistencia >= 80.
+ANS: B
+EXP: Por la ley de De Morgan, se niega cada parte y la Y pasa a O (B).
+
+La A niega las partes, pero conserva la Y: exigiría fallar en las dos. La C niega mal las comparaciones, porque incluye el 5 y el 80. La D solo cambia el operador.
+
+### 25
+Q: ¿Qué variable aumenta en una cantidad variable, como <code>suma ← suma + nota</code>?
+A) Un acumulador.
+B) Un contador.
+C) Una bandera.
+D) Una constante.
+ANS: A
+EXP: El acumulador añade cantidades que pueden cambiar en cada vuelta (A). Se inicializa a 0, o a 1 si acumula productos.
+
+La B varía siempre en una cantidad fija, como <code>c ← c + 1</code>. La C es una variable lógica que recuerda si ha ocurrido algo. La D no puede cambiar de valor.

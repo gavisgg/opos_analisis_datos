@@ -1,0 +1,274 @@
+### 51
+Q: ¿En qué plazo debe notificarse una brecha de seguridad a la autoridad de control?
+A) En 24 horas desde que se produjo.
+B) En 10 días hábiles.
+C) Sin dilación indebida y, de ser posible, en 72 horas desde que el responsable tiene constancia de ella.
+D) En un mes.
+ANS: C
+EXP: Es la regla del artículo 33 del RGPD; si se supera el plazo, hay que explicar los motivos (C).
+
+La A cambia el plazo y el momento inicial: se cuenta desde la constancia, no desde que ocurre. La B es el plazo para comunicar el delegado. La D es el de respuesta a los derechos. Las horas corren también en fin de semana.
+
+### 52
+Q: ¿Cuándo debe comunicarse una brecha a las personas afectadas?
+A) Cuando sea probable que entrañe un alto riesgo para sus derechos y libertades.
+B) Siempre.
+C) Solo si lo ordena un juez.
+D) Cuando afecte a más de 1.000 personas.
+ANS: A
+EXP: El artículo 34 del RGPD exige un alto riesgo (A), umbral superior al de la notificación a la autoridad, para la que basta que no sea improbable un riesgo.
+
+La B elimina esa gradación. La C no está prevista, aunque la autoridad de control puede ordenarla. La D fija un número que la norma no contiene: importan la probabilidad y la gravedad del daño, no solo la cantidad.
+
+### 53
+Q: Se pierde un disco con datos de 500 estudiantes, cifrado con un sistema robusto cuya clave no se ha visto comprometida. Respecto a la comunicación a los afectados:
+A) Es obligatoria en todo caso.
+B) No es necesaria, porque los datos son ininteligibles para quien acceda a ellos.
+C) Debe hacerse en 72 horas.
+D) Solo puede hacerse a través del Boletín Oficial del Estado.
+ANS: B
+EXP: El artículo 34.3.a) exime cuando se han aplicado medidas, como el cifrado, que hacen ininteligibles los datos (B).
+
+La A ignora las excepciones. La C aplica a los afectados el plazo de la autoridad de control. La D inventa el medio. Aunque no se comunique, la brecha debe documentarse siempre y valorarse si procede notificarla a la Agencia.
+
+### 54
+Q: Un técnico envía por error un archivo con notas y DNI a una lista de 200 personas. ¿Qué tipo de brecha es?
+A) De disponibilidad.
+B) De integridad.
+C) No es una brecha, porque no hubo ataque.
+D) De confidencialidad.
+ANS: D
+EXP: Personas no autorizadas han accedido a los datos: es una brecha de confidencialidad (D).
+
+La A supondría perder el acceso a los datos. La B, que se hubieran alterado. La C es un error muy extendido: la definición incluye la comunicación accidental no autorizada, sin necesidad de intención ni de ataque informático.
+
+### 55
+Q: ¿Cuándo es obligatoria la evaluación de impacto relativa a la protección de datos?
+A) En todos los tratamientos.
+B) Solo si la pide el interesado.
+C) Cuando sea probable que el tratamiento entrañe un alto riesgo para los derechos y libertades, y antes de iniciarlo.
+D) Después de sufrir una brecha de seguridad.
+ANS: C
+EXP: El artículo 35 del RGPD la exige antes del tratamiento si es probable un alto riesgo (C); por ejemplo, perfiles con efectos jurídicos o categorías especiales a gran escala.
+
+La A la generaliza sin base. La B no es un derecho del interesado. La D llega tarde: su función es preventiva. Debe recabarse el asesoramiento del delegado de protección de datos.
+
+### 56
+Q: ¿En qué plazo debe asesorar por escrito la autoridad de control ante una consulta previa?
+A) Ocho semanas, prorrogables otras seis.
+B) Un mes, prorrogable dos.
+C) 72 horas.
+D) Seis meses, prorrogables doce.
+ANS: A
+EXP: El artículo 36.2 del RGPD establece ocho semanas, ampliables en seis según la complejidad (A).
+
+La B es el plazo de respuesta al ejercicio de derechos. La C, el de las brechas. La D combina plazos de otros procedimientos. La consulta previa procede cuando la evaluación de impacto muestra un alto riesgo que el responsable no puede mitigar.
+
+### 57
+Q: ¿Están obligadas las universidades privadas a designar un delegado de protección de datos?
+A) No, porque no son autoridades públicas.
+B) Solo si tienen más de 250 empleados.
+C) Solo si tratan datos de salud a gran escala.
+D) Sí, porque el artículo 34.1.b) menciona a las universidades públicas y privadas.
+ANS: D
+EXP: La letra b) del artículo 34.1 de la LO 3/2018 incluye expresamente a las universidades públicas y privadas (D).
+
+La A tiene en cuenta solo el primer supuesto del RGPD. La B traslada el umbral del registro de actividades. La C recoge otro de los supuestos del RGPD, que no es necesario aquí. Las públicas están obligadas, además, por ser organismos públicos.
+
+### 58
+Q: ¿En qué plazo debe comunicarse a la Agencia la designación, el nombramiento o el cese del delegado de protección de datos?
+A) 72 horas.
+B) 10 días.
+C) Un mes.
+D) Tres meses.
+ANS: B
+EXP: El artículo 34.3 fija diez días, tanto si la designación es obligatoria como si es voluntaria (B). Al tratarse de días, son hábiles.
+
+La A se refiere a las brechas de seguridad. La C es el plazo en que el delegado responde cuando la Agencia le remite una reclamación. La D es el máximo para notificar la decisión sobre la admisión a trámite.
+
+### 59
+Q: ¿Puede sancionarse al delegado de protección de datos conforme al Título IX de la LO 3/2018?
+A) Sí, con multa de hasta 10 millones de euros.
+B) Sí, pero solo si es una persona jurídica.
+C) No: el artículo 70.2 lo excluye expresamente del régimen sancionador.
+D) Solo con apercibimiento.
+ANS: C
+EXP: La ley dispone que el régimen sancionador no es aplicable al delegado (C). Quien responde es el responsable o el encargado.
+
+La A, la B y la D suponen que es sujeto responsable. Esto no impide que el delegado de plantilla responda ante su organización por dolo o negligencia grave, único caso en que puede ser removido o sancionado por el desempeño de sus funciones.
+
+### 60
+Q: Un estudiante quiere reclamar por una vulneración. ¿Debe dirigirse primero al delegado de protección de datos?
+A) No es obligatorio: puede hacerlo, y el delegado responderá en un máximo de dos meses.
+B) Sí, es un requisito previo para acudir a la Agencia.
+C) Sí, y el delegado dispone de un año para responder.
+D) No, porque el delegado no puede atender a los afectados.
+ANS: A
+EXP: El artículo 37.1 lo plantea como una posibilidad («podrá»), con respuesta en dos meses (A).
+
+La B convierte en obligatoria una vía potestativa. La C añade un plazo inventado. La D es falsa: los interesados pueden ponerse en contacto con el delegado para todo lo relativo a sus datos. Si la Agencia le remite la reclamación, el plazo es de un mes.
+
+### 61
+Q: ¿Cuál de las siguientes afirmaciones sobre el delegado de protección de datos es correcta?
+A) Debe ser jurista y funcionario.
+B) Decide los fines de los tratamientos.
+C) Recibe instrucciones del responsable sobre cómo ejercer sus funciones.
+D) Puede ser una persona física o jurídica, interna o contratada.
+ANS: D
+EXP: Los artículos 35 de la LO 3/2018 y 37.6 del RGPD permiten que sea persona física o jurídica, de la plantilla o mediante contrato de servicios (D).
+
+La A exige una condición que la ley no impone: se piden conocimientos especializados, acreditables por distintos medios. La B corresponde al responsable. La C es contraria a su independencia.
+
+### 62
+Q: ¿Qué medidas de seguridad deben aplicar las universidades públicas a los tratamientos de datos personales?
+A) Las que decida libremente cada servicio.
+B) Las correspondientes del Esquema Nacional de Seguridad.
+C) Los niveles básico, medio y alto del reglamento de 2007.
+D) Las de la norma ISO 9001.
+ANS: B
+EXP: La disposición adicional primera obliga a los sujetos del artículo 77.1 a aplicar las medidas del Esquema Nacional de Seguridad, regulado hoy por el RD 311/2022 (B).
+
+La A vaciaría la obligación. La C reproduce un sistema superado por el análisis de riesgos. La D se refiere a la gestión de la calidad, no a la seguridad de la información.
+
+### 63
+Q: Enviar datos de estudiantes a una universidad francesa en un programa de movilidad es:
+A) Una transferencia internacional que necesita autorización previa.
+B) Una operación prohibida.
+C) Una comunicación de datos ordinaria, porque el destinatario está en la Unión Europea.
+D) Un tratamiento ajeno al RGPD.
+ANS: C
+EXP: Solo hay transferencia internacional hacia terceros países u organizaciones internacionales; Francia pertenece a la Unión (C).
+
+La A confunde el extranjero con «tercer país». La B carece de sentido: la libre circulación de datos en la Unión es uno de los fines del RGPD. La D es falsa, ya que sigue siendo necesaria una base jurídica y el deber de informar.
+
+### 64
+Q: Se pretende enviar datos a un país con una decisión de adecuación de la Comisión Europea. La transferencia:
+A) No requiere ninguna autorización específica.
+B) Requiere autorización de la Agencia en seis meses.
+C) Requiere siempre el consentimiento explícito.
+D) Solo puede hacerse con datos anonimizados.
+ANS: A
+EXP: El artículo 45 del RGPD permite transferir sin autorización específica a países con nivel adecuado de protección (A). Es el primer peldaño de la escala.
+
+La B se refiere a supuestos como las cláusulas no tipo o los acuerdos no normativos entre autoridades. La C es una de las excepciones del artículo 49, el último peldaño. La D dejaría sin objeto la transferencia, porque los datos anónimos no son personales.
+
+### 65
+Q: La Agencia Española de Protección de Datos es:
+A) Una dirección general del Ministerio de Justicia.
+B) Un órgano constitucional.
+C) Un tribunal especializado.
+D) Una autoridad administrativa independiente de ámbito estatal.
+ANS: D
+EXP: El artículo 44 la define así, con personalidad jurídica y plena capacidad, que actúa con independencia de los poderes públicos (D).
+
+La A confunde la relación con el Gobierno, que se realiza a través del Ministerio de Justicia, con una dependencia jerárquica. La B se reserva a órganos previstos en la Constitución. La C es falsa: dicta actos administrativos, recurribles ante la Audiencia Nacional.
+
+### 66
+Q: ¿Cuál es la duración del mandato de la Presidencia de la Agencia?
+A) Cuatro años, no renovables.
+B) Cinco años, renovables por otro periodo de igual duración.
+C) Seis años, no renovables.
+D) Indefinida.
+ANS: B
+EXP: El artículo 48 fija cinco años, renovables una vez por igual duración (B).
+
+La A recuerda a los mandatos parlamentarios. La C coincide con el mandato del Rector o Rectora en la LOSU, distractor verosímil en este temario. La D es incompatible con la renovación periódica que garantiza la independencia. El nombramiento requiere la ratificación de la Comisión de Justicia del Congreso.
+
+### 67
+Q: ¿Qué autoridad de control es competente respecto de los tratamientos de la Universitat de València?
+A) El Síndic de Greuges.
+B) Una autoridad valenciana de protección de datos.
+C) La Agencia Española de Protección de Datos.
+D) El Consejo de Universidades.
+ANS: C
+EXP: La Comunitat Valenciana no ha creado una autoridad autonómica en esta materia, por lo que es competente la Agencia estatal (C).
+
+La A es la institución autonómica de defensa de los derechos, análoga al Defensor del Pueblo. La B no existe: solo hay autoridades en Cataluña, País Vasco y Andalucía. La D es un órgano de coordinación académica.
+
+### 68
+Q: ¿Qué comunidades autónomas cuentan con autoridad propia de protección de datos?
+A) Cataluña, País Vasco y Andalucía.
+B) Cataluña, Galicia y Comunitat Valenciana.
+C) Madrid, Cataluña y País Vasco.
+D) Todas.
+ANS: A
+EXP: Existen la autoridad catalana, la vasca y el Consejo de Transparencia y Protección de Datos de Andalucía (A).
+
+La B incluye dos comunidades sin autoridad en esta materia. La C evoca la desaparecida agencia madrileña. La D es falsa. Su competencia se refiere, sobre todo, al sector público autonómico y local de su territorio.
+
+### 69
+Q: ¿Qué ocurre si la Agencia no resuelve en seis meses una reclamación por falta de atención de una solicitud de derechos?
+A) Caduca y se archiva.
+B) Se desestima por silencio.
+C) Se remite a la Comisión Europea.
+D) El interesado puede considerarla estimada.
+ANS: D
+EXP: El artículo 64.1 atribuye efecto estimatorio al silencio en este procedimiento (D).
+
+La A es la consecuencia en los procedimientos sancionador y de apercibimiento, donde el transcurso del plazo produce caducidad. La B invierte el sentido del silencio. La C no está prevista. Es el único de los tres procedimientos del Título VIII con silencio positivo.
+
+### 70
+Q: ¿Cuál es la duración máxima del procedimiento sancionador de la Agencia desde el acuerdo de inicio?
+A) Seis meses.
+B) Nueve meses.
+C) Doce meses.
+D) Dieciocho meses.
+ANS: C
+EXP: Doce meses, tras la reforma de la Ley 11/2023 (C).
+
+La A corresponde al procedimiento de apercibimiento y al de atención de derechos. La B es el plazo anterior a la reforma, que sigue apareciendo en manuales antiguos. La D es la duración máxima de las actuaciones previas de investigación. Superado el plazo, el procedimiento caduca.
+
+### 71
+Q: ¿Cuándo prescriben las infracciones muy graves, graves y leves, respectivamente?
+A) A los 5, 3 y 1 años.
+B) A los 3, 2 y 1 años.
+C) A los 3 años, 2 años y 6 meses.
+D) A los 4, 2 y 1 años.
+ANS: B
+EXP: Los artículos 72 a 74 fijan tres, dos y un año (B).
+
+La A y la D proceden de otros regímenes administrativos. La C recuerda el régimen general de la Ley 40/2015, en el que las leves prescriben a los seis meses: es el distractor más peligroso. Las sanciones prescriben según su cuantía, también a los tres, dos y un año.
+
+### 72
+Q: No atender, de forma aislada, una solicitud de ejercicio de derechos es una infracción:
+A) Leve.
+B) Grave.
+C) Muy grave.
+D) No es infracción.
+ANS: A
+EXP: El artículo 74.c) la califica de leve cuando no hay reiteración (A).
+
+La C corresponde al impedimento, la obstaculización o la no atención reiterada (art. 72.1.k): es la pareja que suele confundirse. La B no se aplica a ninguna de las dos conductas. La D vaciaría de contenido el derecho.
+
+### 73
+Q: ¿Cuál es la multa máxima por vulnerar los principios básicos del tratamiento, según el artículo 83.5 del RGPD?
+A) 300.000 euros.
+B) 10 millones de euros o el 2 % del volumen de negocio.
+C) 1 millón de euros.
+D) 20 millones de euros o, en una empresa, el 4 % del volumen de negocio anual global, la mayor de las dos cuantías.
+ANS: D
+EXP: Es el tramo superior, aplicable a principios, bases jurídicas, derechos y transferencias (D).
+
+La A es el límite entre los dos tramos superiores de prescripción de las sanciones. La B es el tramo inferior, para obligaciones del responsable y del encargado. La C es la cuantía a partir de la cual se publica en el BOE la sanción a personas jurídicas.
+
+### 74
+Q: Una universidad pública publica en Internet un listado con nombres y DNI completos. ¿Qué consecuencia corresponde según el artículo 77?
+A) Una multa de hasta 20 millones de euros.
+B) La clausura del servicio afectado.
+C) Una resolución que declara la infracción y establece medidas, sin multa administrativa.
+D) Ninguna, por tratarse de una Administración.
+ANS: C
+EXP: Las universidades públicas están en el artículo 77.1.i): se declara la infracción y se ordenan medidas, con exclusión de la multa (C).
+
+La A se aplicaría a una universidad privada. La B no figura en la norma. La D confunde la ausencia de multa con la impunidad: puede haber responsabilidad disciplinaria, publicidad de la resolución e indemnización.
+
+### 75
+Q: Según la redacción vigente del artículo 77.2, la resolución dirigida a una Administración infractora:
+A) La sanciona con apercibimiento.
+B) Declara la infracción y establece, en su caso, las medidas para que cese la conducta.
+C) Impone una multa reducida a la mitad.
+D) Se limita a informar al Consejo de Ministros.
+ANS: B
+EXP: La Ley 11/2023 dio nueva redacción al precepto: se declara la infracción y se fijan medidas, con excepción de la multa (B).
+
+La A reproduce el texto original de 2018, que hoy es un distractor habitual. La C no existe. La D es falsa: la resolución se notifica al responsable, al órgano jerárquico y a los afectados interesados, y se comunica al Defensor del Pueblo o institución análoga.

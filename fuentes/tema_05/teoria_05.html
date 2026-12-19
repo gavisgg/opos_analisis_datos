@@ -1,0 +1,369 @@
+<h2>Consultas avanzadas: subconsultas, conjuntos, CASE, CTE y ventanas</h2>
+
+<h3>Subconsultas</h3>
+
+<p>Una <span class="term">subconsulta</span> es un <code>SELECT</code> escrito entre paréntesis dentro de otra sentencia. Es posible gracias a la propiedad de cierre: el resultado de una consulta es una tabla, y una tabla puede usarse allí donde el lenguaje espera valores o tablas.</p>
+
+<table class="compacta">
+<thead><tr><th>Tipo según lo que devuelve</th><th>Forma</th><th>Dónde se usa</th></tr></thead>
+<tbody>
+<tr><td><b>Escalar</b></td><td>Una fila y una columna</td><td>Donde cabe un valor: <code>SELECT</code>, <code>WHERE</code> con <code>=</code>, <code>&lt;</code>, <code>&gt;</code>…</td></tr>
+<tr><td><b>De columna</b> (lista)</td><td>Varias filas, una columna</td><td>Con <code>IN</code>, <code>ANY</code>, <code>ALL</code></td></tr>
+<tr><td><b>De tabla</b> (tabla derivada)</td><td>Varias filas y columnas</td><td>En el <code>FROM</code>, con alias; o con <code>EXISTS</code></td></tr>
+</tbody>
+</table>
+
+<h4>Subconsulta escalar</h4>
+
+<pre><code><span class="c">-- Matrículas con nota superior a la media general (6,65)</span>
+<span class="k">SELECT</span> nia, cod, nota
+<span class="k">FROM</span> matricula
+<span class="k">WHERE</span> nota &gt; (<span class="k">SELECT</span> <span class="k">AVG</span>(nota) <span class="k">FROM</span> matricula)
+<span class="k">ORDER</span> <span class="k">BY</span> nota <span class="k">DESC</span>;</code></pre>
+<pre class="salida">nia   cod     nota
+----  ------  ----
+1001  PSI101  9.5
+1003  PSI101  9.0
+1001  MAT101  8.5
+1005  DER101  7.5
+1001  MAT102  7.0
+(5 filas)</pre>
+
+<p>Es la solución correcta al error de escribir <code>WHERE nota &gt; AVG(nota)</code>. Si una subconsulta usada con <code>=</code> o <code>&gt;</code> devuelve <b>más de una fila</b>, el estándar da un error; si no devuelve ninguna, su valor es <code>NULL</code>.</p>
+
+<h4>IN, ANY y ALL</h4>
+
+<pre><code><span class="c">-- Estudiantes matriculados en alguna asignatura de Psicología (titulación 2)</span>
+<span class="k">SELECT</span> nombre
+<span class="k">FROM</span> estudiante
+<span class="k">WHERE</span> nia <span class="k">IN</span> (<span class="k">SELECT</span> m.nia <span class="k">FROM</span> matricula m <span class="k">JOIN</span> asignatura a <span class="k">ON</span> a.cod = m.cod
+              <span class="k">WHERE</span> a.id_tit = <span class="n">2</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> nombre;</code></pre>
+<pre class="salida">nombre
+------------
+Laura Pons
+Núria Vives
+Òscar Blasco
+(3 filas)</pre>
+
+<table class="compacta">
+<thead><tr><th>Operador</th><th>Es verdadero si la comparación se cumple…</th><th>Equivalencia</th></tr></thead>
+<tbody>
+<tr><td><code>x = ANY (…)</code></td><td>con <b>alguno</b> de los valores</td><td><code>x IN (…)</code></td></tr>
+<tr><td><code>x &gt; ANY (…)</code></td><td>con alguno</td><td>mayor que el <b>mínimo</b></td></tr>
+<tr><td><code>x &gt; ALL (…)</code></td><td>con <b>todos</b></td><td>mayor que el <b>máximo</b></td></tr>
+<tr><td><code>x &lt;&gt; ALL (…)</code></td><td>con todos</td><td><code>x NOT IN (…)</code></td></tr>
+</tbody>
+</table>
+
+<p><code>SOME</code> es sinónimo de <code>ANY</code>. Las equivalencias con el mínimo y el máximo valen si la lista no está vacía ni contiene nulos: sobre una lista vacía, <code>ALL</code> es verdadero y <code>ANY</code> es falso. SQLite no implementa <code>ANY</code> ni <code>ALL</code>.</p>
+
+<h4>Subconsultas correlacionadas y EXISTS</h4>
+
+<p>Una subconsulta es <span class="term">correlacionada</span> si usa columnas de la consulta exterior: conceptualmente se evalúa <b>una vez por cada fila</b> exterior. Las independientes, en cambio, se evalúan una sola vez.</p>
+
+<pre><code><span class="c">-- La mejor nota de cada asignatura, con quien la ha obtenido</span>
+<span class="k">SELECT</span> m.cod, m.nia, m.nota
+<span class="k">FROM</span> matricula m
+<span class="k">WHERE</span> m.nota = (<span class="k">SELECT</span> <span class="k">MAX</span>(x.nota) <span class="k">FROM</span> matricula x <span class="k">WHERE</span> x.cod = m.cod)
+<span class="k">ORDER</span> <span class="k">BY</span> m.cod;</code></pre>
+<pre class="salida">cod     nia   nota
+------  ----  ----
+DER101  1005  7.5
+DER102  1005  6.0
+MAT101  1001  8.5
+MAT102  1001  7.0
+PSI101  1001  9.5
+PSI102  1003  6.5
+(6 filas)</pre>
+
+<p><code>EXISTS (subconsulta)</code> es verdadero si la subconsulta devuelve <b>al menos una fila</b>, sea cual sea su contenido; por eso se escribe <code>SELECT 1</code> o <code>SELECT *</code> indistintamente. Solo puede ser verdadero o falso, nunca desconocido.</p>
+
+<pre><code><span class="c">-- Titulaciones que tienen al menos un estudiante</span>
+<span class="k">SELECT</span> nombre
+<span class="k">FROM</span> titulacion t
+<span class="k">WHERE</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> estudiante e <span class="k">WHERE</span> e.id_tit = t.id_tit);</code></pre>
+<pre class="salida">nombre
+--------------------
+Grado en Derecho
+Grado en Matemáticas
+Grado en Psicología
+(3 filas)</pre>
+
+<div class="caja ejemplo" data-titulo="«Todos»: la división relacional con doble NOT EXISTS">
+<p>¿Qué estudiantes están matriculados en <b>todas</b> las asignaturas de Psicología? Se reformula: «no existe ninguna asignatura de Psicología en la que no estén matriculados».</p>
+<pre><code><span class="k">SELECT</span> e.nombre
+<span class="k">FROM</span> estudiante e
+<span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (
+  <span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> asignatura a
+  <span class="k">WHERE</span> a.id_tit = <span class="n">2</span>
+    <span class="k">AND</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> matricula m
+                    <span class="k">WHERE</span> m.nia = e.nia <span class="k">AND</span> m.cod = a.cod));</code></pre>
+<pre class="salida">nombre
+------------
+Núria Vives
+Òscar Blasco
+(2 filas)</pre>
+<p>Otra forma: contar las asignaturas de Psicología de cada estudiante y exigir que sean tantas como hay: <code>HAVING COUNT(*) = (SELECT COUNT(*) FROM asignatura WHERE id_tit = 2)</code>.</p>
+</div>
+
+<h4>Tablas derivadas (subconsulta en el FROM)</h4>
+
+<p>Permiten agregar en dos pasos. La media de las medias por asignatura, que no se puede escribir como <code>AVG(AVG(nota))</code>:</p>
+
+<pre><code><span class="k">SELECT</span> <span class="k">ROUND</span>(<span class="k">AVG</span>(media), <span class="n">2</span>) <span class="k">AS</span> media_de_medias
+<span class="k">FROM</span> (<span class="k">SELECT</span> cod, <span class="k">AVG</span>(nota) <span class="k">AS</span> media
+      <span class="k">FROM</span> matricula
+      <span class="k">GROUP</span> <span class="k">BY</span> cod) <span class="k">AS</span> t;</code></pre>
+<pre class="salida">media_de_medias
+---------------
+6.51
+(1 fila)</pre>
+
+<p>Sale 6,51, distinta de la media general, 6,65: la media de medias da el mismo peso a cada asignatura aunque tengan distinto número de notas. La tabla derivada necesita un <b>alias</b> (aquí, <code>t</code>).</p>
+
+<h3>Operadores de conjuntos</h3>
+
+<p>Combinan <b>verticalmente</b> los resultados de dos consultas: apilan filas, mientras que un <code>JOIN</code> une columnas. Las dos consultas deben tener el <b>mismo número de columnas</b> y tipos compatibles, en el mismo orden. Los nombres de las columnas los pone la primera consulta, y el <code>ORDER BY</code>, único, va al final.</p>
+
+<table class="compacta">
+<thead><tr><th>Operador</th><th>Devuelve</th><th>Duplicados</th></tr></thead>
+<tbody>
+<tr><td><code>UNION</code></td><td>Las filas de una, de otra o de ambas</td><td>Los elimina</td></tr>
+<tr><td><code>UNION ALL</code></td><td>Todas las filas de ambas</td><td>Los <b>conserva</b> (más rápido)</td></tr>
+<tr><td><code>INTERSECT</code></td><td>Las filas que están en las dos</td><td>Los elimina</td></tr>
+<tr><td><code>EXCEPT</code> (<code>MINUS</code> en Oracle)</td><td>Las de la primera que no están en la segunda</td><td>Los elimina</td></tr>
+</tbody>
+</table>
+
+<pre><code><span class="c">-- Estudiantes de MAT101 (1001, 1002) y de PSI101 (1001, 1003, 1004)</span>
+<span class="k">SELECT</span>
+ (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> nia <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod=<span class="s">'MAT101'</span>
+                        <span class="k">UNION</span>     <span class="k">SELECT</span> nia <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod=<span class="s">'PSI101'</span>)) <span class="k">AS</span> con_union,
+ (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> nia <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod=<span class="s">'MAT101'</span>
+                        <span class="k">UNION</span> <span class="k">ALL</span> <span class="k">SELECT</span> nia <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod=<span class="s">'PSI101'</span>)) <span class="k">AS</span> con_union_all,
+ (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> nia <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod=<span class="s">'MAT101'</span>
+                        <span class="k">INTERSECT</span> <span class="k">SELECT</span> nia <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod=<span class="s">'PSI101'</span>)) <span class="k">AS</span> con_intersect,
+ (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> (<span class="k">SELECT</span> nia <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod=<span class="s">'MAT101'</span>
+                        <span class="k">EXCEPT</span>    <span class="k">SELECT</span> nia <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod=<span class="s">'PSI101'</span>)) <span class="k">AS</span> con_except;</code></pre>
+<pre class="salida">con_union  con_union_all  con_intersect  con_except
+---------  -------------  -------------  ----------
+4          5              1              1
+(1 fila)</pre>
+
+<p>Comprobación: {1001, 1002} ∪ {1001, 1003, 1004} tiene 4 elementos; sin eliminar repetidos son 2 + 3 = 5; en común está solo 1001; y en la primera pero no en la segunda, solo 1002. <code>INTERSECT</code> tiene <b>más prioridad</b> que <code>UNION</code> y <code>EXCEPT</code> en el estándar.</p>
+
+<h3>La expresión CASE</h3>
+
+<p><code>CASE</code> es el «si… entonces… si no» de SQL. Es una <b>expresión</b> que devuelve un valor, no una sentencia de control. Se evalúan las condiciones en orden y se devuelve el resultado de la <b>primera</b> que sea verdadera; si ninguna lo es, el del <code>ELSE</code>; y si no hay <code>ELSE</code>, <code>NULL</code>.</p>
+
+<pre><code><span class="k">SELECT</span> nia, cod, nota,
+       <span class="k">CASE</span> <span class="k">WHEN</span> nota <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="s">'No presentado'</span>
+            <span class="k">WHEN</span> nota &gt;= <span class="n">9</span>    <span class="k">THEN</span> <span class="s">'Sobresaliente'</span>
+            <span class="k">WHEN</span> nota &gt;= <span class="n">7</span>    <span class="k">THEN</span> <span class="s">'Notable'</span>
+            <span class="k">WHEN</span> nota &gt;= <span class="n">5</span>    <span class="k">THEN</span> <span class="s">'Aprobado'</span>
+            <span class="k">ELSE</span> <span class="s">'Suspenso'</span>
+       <span class="k">END</span> <span class="k">AS</span> calificacion
+<span class="k">FROM</span> matricula
+<span class="k">WHERE</span> nia &lt;= <span class="n">1003</span>
+<span class="k">ORDER</span> <span class="k">BY</span> nia, cod;</code></pre>
+<pre class="salida">nia   cod     nota  calificacion
+----  ------  ----  -------------
+1001  MAT101  8.5   Notable
+1001  MAT102  7.0   Notable
+1001  PSI101  9.5   Sobresaliente
+1002  MAT101  4.0   Suspenso
+1002  MAT102  NULL  No presentado
+1003  PSI101  9.0   Sobresaliente
+1003  PSI102  6.5   Aprobado
+(7 filas)</pre>
+
+<p>La forma simple compara una expresión con valores: <code>CASE estado WHEN 'cerrada' THEN 1 ELSE 0 END</code>. No sirve para detectar nulos, porque <code>WHEN NULL</code> compara con <code>=</code>.</p>
+
+<div class="caja ejemplo" data-titulo="Agregación condicional: indicadores en una sola consulta">
+<p>Con <code>SUM(CASE …)</code> se cuentan a la vez varios grupos. Es el patrón básico de los indicadores de rendimiento: éxito = aprobados/presentados y rendimiento = aprobados/matriculados (aquí contados por matrículas, no por créditos).</p>
+<pre><code><span class="k">SELECT</span> cod,
+       <span class="k">COUNT</span>(*)                                      <span class="k">AS</span> matric,
+       <span class="k">COUNT</span>(nota)                                   <span class="k">AS</span> present,
+       <span class="k">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> nota &gt;= <span class="n">5</span> <span class="k">THEN</span> <span class="n">1</span> <span class="k">ELSE</span> <span class="n">0</span> <span class="k">END</span>)    <span class="k">AS</span> aprob,
+       <span class="k">ROUND</span>(<span class="n">100.0</span> * <span class="k">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> nota &gt;= <span class="n">5</span> <span class="k">THEN</span> <span class="n">1</span> <span class="k">ELSE</span> <span class="n">0</span> <span class="k">END</span>) / <span class="k">COUNT</span>(*), <span class="n">1</span>)    <span class="k">AS</span> rendim,
+       <span class="k">ROUND</span>(<span class="n">100.0</span> * <span class="k">SUM</span>(<span class="k">CASE</span> <span class="k">WHEN</span> nota &gt;= <span class="n">5</span> <span class="k">THEN</span> <span class="n">1</span> <span class="k">ELSE</span> <span class="n">0</span> <span class="k">END</span>) / <span class="k">COUNT</span>(nota), <span class="n">1</span>) <span class="k">AS</span> exito
+<span class="k">FROM</span> matricula
+<span class="k">GROUP</span> <span class="k">BY</span> cod
+<span class="k">ORDER</span> <span class="k">BY</span> cod;</code></pre>
+<pre class="salida">cod     matric  present  aprob  rendim  exito
+------  ------  -------  -----  ------  -----
+DER101  2       2        1      50.0    50.0
+DER102  1       1        1      100.0   100.0
+MAT101  2       2        1      50.0    50.0
+MAT102  2       1        1      50.0    100.0
+PSI101  3       3        3      100.0   100.0
+PSI102  2       1        1      50.0    100.0
+(6 filas)</pre>
+<p>Se multiplica por <code>100.0</code> y no por <code>100</code> para forzar la división decimal: en muchos gestores, 1/2 entre enteros da 0. Para hacer el porcentaje más seguro, se divide entre <code>NULLIF(COUNT(nota), 0)</code>.</p>
+</div>
+
+<h3>Expresiones de tabla comunes (CTE)</h3>
+
+<p>Una <span class="term">CTE</span> (<i>common table expression</i>) es una consulta con nombre, definida con <code>WITH</code> al principio de la sentencia, que existe solo mientras esta se ejecuta. Equivale a una tabla derivada, pero se lee de arriba abajo y puede usarse varias veces.</p>
+
+<pre><code><span class="k">WITH</span> media_asig <span class="k">AS</span> (
+  <span class="k">SELECT</span> cod, <span class="k">AVG</span>(nota) <span class="k">AS</span> media
+  <span class="k">FROM</span> matricula
+  <span class="k">GROUP</span> <span class="k">BY</span> cod
+)
+<span class="k">SELECT</span> a.nombre, <span class="k">ROUND</span>(x.media, <span class="n">2</span>) <span class="k">AS</span> media
+<span class="k">FROM</span> media_asig x
+<span class="k">JOIN</span> asignatura a <span class="k">ON</span> a.cod = x.cod
+<span class="k">WHERE</span> x.media &gt; (<span class="k">SELECT</span> <span class="k">AVG</span>(media) <span class="k">FROM</span> media_asig)
+<span class="k">ORDER</span> <span class="k">BY</span> x.media <span class="k">DESC</span>;</code></pre>
+<pre class="salida">nombre         media
+-------------  -----
+Psicometría    7.83
+Estadística I  7.0
+(2 filas)</pre>
+
+<p>Una <b>CTE recursiva</b> (<code>WITH RECURSIVE</code>, SQL:1999) se refiere a sí misma. Tiene dos partes unidas por <code>UNION ALL</code>: el <b>caso base</b> y la <b>parte recursiva</b>, que se repite hasta que no produce filas nuevas. Es la forma estándar de recorrer jerarquías:</p>
+
+<pre><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> jerarquia (id_prof, nombre, nivel) <span class="k">AS</span> (
+  <span class="k">SELECT</span> id_prof, nombre, <span class="n">1</span> <span class="k">FROM</span> profesor <span class="k">WHERE</span> id_jefe <span class="k">IS</span> <span class="k">NULL</span>          <span class="c">-- caso base</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> p.id_prof, p.nombre, j.nivel + <span class="n">1</span>                                <span class="c">-- parte recursiva</span>
+  <span class="k">FROM</span> profesor p <span class="k">JOIN</span> jerarquia j <span class="k">ON</span> p.id_jefe = j.id_prof
+)
+<span class="k">SELECT</span> nivel, nombre <span class="k">FROM</span> jerarquia <span class="k">ORDER</span> <span class="k">BY</span> nivel, nombre;</code></pre>
+<pre class="salida">nivel  nombre
+-----  -----------
+1      Ana Ferrer
+1      Marta Gil
+1      Pau Ribes
+2      Carla Mora
+2      Jordi Vidal
+2      Lluís Soler
+(6 filas)</pre>
+
+<h3>Funciones de ventana</h3>
+
+<p>Una <span class="term">función de ventana</span> (SQL:2003) calcula un valor sobre un conjunto de filas relacionadas con la actual <b>sin agruparlas</b>: el resultado conserva todas las filas. Se reconoce por la cláusula <code>OVER</code>:</p>
+
+<pre><code>función(…) <span class="k">OVER</span> ( [<span class="k">PARTITION</span> <span class="k">BY</span> columnas]  [<span class="k">ORDER</span> <span class="k">BY</span> columnas]  [marco] )</code></pre>
+
+<ul>
+<li><code>PARTITION BY</code> divide las filas en grupos independientes (el equivalente del <code>GROUP BY</code>, pero sin reducir filas).</li>
+<li><code>ORDER BY</code>, dentro del <code>OVER</code>, ordena cada partición para el cálculo; no ordena el resultado final.</li>
+<li>El marco (<code>ROWS BETWEEN … AND …</code>) limita las filas que intervienen.</li>
+</ul>
+
+<pre><code><span class="c">-- Cada nota junto a la media de su asignatura y la diferencia</span>
+<span class="k">SELECT</span> cod, nia, nota,
+       <span class="k">ROUND</span>(<span class="k">AVG</span>(nota) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> cod), <span class="n">2</span>)        <span class="k">AS</span> media_asig,
+       <span class="k">ROUND</span>(nota - <span class="k">AVG</span>(nota) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> cod), <span class="n">2</span>) <span class="k">AS</span> dif
+<span class="k">FROM</span> matricula
+<span class="k">WHERE</span> cod <span class="k">IN</span> (<span class="s">'MAT101'</span>, <span class="s">'PSI101'</span>)
+<span class="k">ORDER</span> <span class="k">BY</span> cod, nota <span class="k">DESC</span>;</code></pre>
+<pre class="salida">cod     nia   nota  media_asig  dif
+------  ----  ----  ----------  -----
+MAT101  1001  8.5   6.25        2.25
+MAT101  1002  4.0   6.25        -2.25
+PSI101  1001  9.5   7.83        1.67
+PSI101  1003  9.0   7.83        1.17
+PSI101  1004  5.0   7.83        -2.83
+(5 filas)</pre>
+
+<h4>Funciones de numeración</h4>
+
+<p>La diferencia entre las tres está en los <b>empates</b>. Las respuestas al ítem 1 de las encuestas, de mayor a menor, son 5, 5, 5, 4, 3, 3, 2:</p>
+
+<pre><code><span class="k">SELECT</span> id_resp, valor,
+       <span class="k">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> valor <span class="k">DESC</span>, id_resp) <span class="k">AS</span> row_number,
+       <span class="k">RANK</span>()       <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> valor <span class="k">DESC</span>)          <span class="k">AS</span> rank,
+       <span class="k">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> valor <span class="k">DESC</span>)          <span class="k">AS</span> dense_rank
+<span class="k">FROM</span> respuesta
+<span class="k">WHERE</span> item = <span class="n">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> valor <span class="k">DESC</span>, id_resp;</code></pre>
+<pre class="salida">id_resp  valor  row_number  rank  dense_rank
+-------  -----  ----------  ----  ----------
+2        5      1           1     1
+8        5      2           1     1
+9        5      3           1     1
+1        4      4           4     2
+6        3      5           5     3
+12       3      6           5     3
+5        2      7           7     4
+(7 filas)</pre>
+
+<table class="compacta">
+<thead><tr><th>Función</th><th>Ante un empate</th><th>Después del empate</th></tr></thead>
+<tbody>
+<tr><td><code>ROW_NUMBER()</code></td><td>Da números distintos</td><td>Sigue la numeración: 1, 2, 3, 4…</td></tr>
+<tr><td><code>RANK()</code></td><td>Da el mismo número</td><td><b>Deja huecos</b>: 1, 1, 1, 4…</td></tr>
+<tr><td><code>DENSE_RANK()</code></td><td>Da el mismo número</td><td>No deja huecos: 1, 1, 1, 2…</td></tr>
+<tr><td><code>NTILE(n)</code></td><td colspan="2">Reparte las filas en <i>n</i> grupos de tamaño lo más parecido posible (cuartiles con <code>NTILE(4)</code>).</td></tr>
+</tbody>
+</table>
+
+<h4>Acumulados y acceso a otras filas</h4>
+
+<pre><code><span class="k">SELECT</span> id_resp, valor,
+       <span class="k">SUM</span>(valor) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> id_resp) <span class="k">AS</span> acumulado,
+       <span class="k">LAG</span>(valor)  <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> id_resp) <span class="k">AS</span> anterior,
+       <span class="k">LEAD</span>(valor) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> id_resp) <span class="k">AS</span> siguiente
+<span class="k">FROM</span> respuesta
+<span class="k">WHERE</span> id_enc = <span class="n">2</span>;</code></pre>
+<pre class="salida">id_resp  valor  acumulado  anterior  siguiente
+-------  -----  ---------  --------  ---------
+5        2      2          NULL      3
+6        3      5          2         4
+7        4      9          3         NULL
+(3 filas)</pre>
+
+<p><code>LAG</code> toma el valor de una fila anterior y <code>LEAD</code>, el de una posterior (nulo si no existe). Son la herramienta para comparar un curso con el anterior. Con un agregado y <code>ORDER BY</code> en el <code>OVER</code> se obtiene un <b>acumulado</b>.</p>
+
+<div class="caja examen" data-titulo="Ventana frente a GROUP BY">
+<ul>
+<li><code>GROUP BY</code> devuelve una fila por grupo; la ventana conserva todas las filas.</li>
+<li>Las funciones de ventana se evalúan después del <code>HAVING</code>, junto con el <code>SELECT</code>: <b>no pueden usarse en <code>WHERE</code></b>. Para filtrar por un <code>ROW_NUMBER</code> hay que envolver la consulta en una CTE o una tabla derivada.</li>
+</ul>
+</div>
+
+<pre><code><span class="c">-- La mejor nota de cada asignatura, ahora con ventana</span>
+<span class="k">WITH</span> orden <span class="k">AS</span> (
+  <span class="k">SELECT</span> cod, nia, nota,
+         <span class="k">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> cod <span class="k">ORDER</span> <span class="k">BY</span> nota <span class="k">DESC</span>) <span class="k">AS</span> n
+  <span class="k">FROM</span> matricula <span class="k">WHERE</span> nota <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+)
+<span class="k">SELECT</span> cod, nia, nota <span class="k">FROM</span> orden <span class="k">WHERE</span> n = <span class="n">1</span> <span class="k">ORDER</span> <span class="k">BY</span> cod;</code></pre>
+<pre class="salida">cod     nia   nota
+------  ----  ----
+DER101  1005  7.5
+DER102  1005  6.0
+MAT101  1001  8.5
+MAT102  1001  7.0
+PSI101  1001  9.5
+PSI102  1003  6.5
+(6 filas)</pre>
+
+<h3>Funciones escalares habituales</h3>
+
+<p>Una función escalar actúa sobre <b>cada fila</b> y devuelve un valor por fila, a diferencia de las de agregación.</p>
+
+<table class="compacta">
+<thead><tr><th>Grupo</th><th>Estándar</th><th>Ejemplo y resultado</th></tr></thead>
+<tbody>
+<tr><td>Cadenas</td><td><code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code>, <code>CHAR_LENGTH</code>, <code>SUBSTRING(c FROM i FOR n)</code>, <code>POSITION</code></td><td><code>SUBSTRING('MAT101' FROM 1 FOR 3)</code> → MAT (la primera posición es la 1)</td></tr>
+<tr><td>Numéricas</td><td><code>ABS</code>, <code>MOD</code>, <code>CEILING</code>, <code>FLOOR</code>, <code>POWER</code>, <code>SQRT</code>; <code>ROUND</code> en casi todos los gestores</td><td><code>MOD(17, 5)</code> → 2; <code>CEILING(6.1)</code> → 7</td></tr>
+<tr><td>Fecha</td><td><code>CURRENT_DATE</code>, <code>CURRENT_TIMESTAMP</code>, <code>EXTRACT(YEAR FROM f)</code></td><td><code>EXTRACT(YEAR FROM DATE '2026-11-09')</code> → 2026</td></tr>
+<tr><td>Conversión</td><td><code>CAST(x AS tipo)</code></td><td><code>CAST('7' AS INTEGER) + 1</code> → 8</td></tr>
+<tr><td>Nulos</td><td><code>COALESCE</code>, <code>NULLIF</code></td><td>Apartado 6</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Consultas avanzadas">
+<ul>
+<li>Subconsulta escalar (un valor), de lista (<code>IN</code>, <code>ANY</code>, <code>ALL</code>) y de tabla (<code>FROM</code>, <code>EXISTS</code>). Correlacionada: depende de la fila exterior.</li>
+<li><code>UNION</code> elimina duplicados; <code>UNION ALL</code>, no. Exigen el mismo número de columnas.</li>
+<li><code>CASE</code> devuelve el resultado de la primera condición verdadera; sin <code>ELSE</code>, nulo.</li>
+<li>CTE: <code>WITH nombre AS (…)</code>; la recursiva recorre jerarquías.</li>
+<li>Ventanas: <code>OVER (PARTITION BY … ORDER BY …)</code>; no reducen filas. <code>RANK</code> deja huecos; <code>DENSE_RANK</code>, no; <code>ROW_NUMBER</code> no repite.</li>
+</ul>
+</div>

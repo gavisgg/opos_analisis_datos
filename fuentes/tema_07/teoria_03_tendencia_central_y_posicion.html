@@ -1,0 +1,734 @@
+<h2>Medidas de tendencia central</h2>
+
+<p>Una tabla o un gráfico muestran la distribución completa; una <span class="term">medida de tendencia central</span> (o de posición central, o <span class="term">promedio</span>) la resume en <b>un solo número</b> que indica alrededor de qué valor se sitúan los datos. Las tres principales son la <b>media aritmética</b>, la <b>mediana</b> y la <b>moda</b>; junto a ellas se estudian otras medias (ponderada, geométrica, armónica, cuadrática, recortada).</p>
+
+<h3>La media aritmética</h3>
+
+<div class="caja intuicion">
+<p>La media es <b>el valor que tendría cada individuo si el total se repartiera a partes iguales</b>. Si cinco estudiantes han sacado 4, 6, 7, 8 y 10, entre todos suman 35 puntos; repartidos por igual tocarían a 7 cada uno. Otra imagen: si los datos fueran pesas iguales colocadas sobre una regla, la media es el punto donde habría que poner el dedo para que la regla quedara en equilibrio (el <b>centro de gravedad</b>).</p>
+</div>
+
+<div class="formula">
+\[ \bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n} = \frac{1}{n}\sum_{i=1}^{n} x_i \]
+</div>
+
+<p>Es decir: <b>sumar todos los datos y dividir por el número de datos</b>. De la definición se deduce una igualdad que se usa constantemente: \(\sum x_i = n\,\bar{x}\) (el total es la media por el número de datos).</p>
+
+<h4>Media con datos en tabla de frecuencias</h4>
+<p>Si el valor \(x_i\) se repite \(n_i\) veces, en la suma total aparece \(n_i\) veces, o sea, aporta \(x_i \cdot n_i\). Por tanto, basta multiplicar cada valor por su frecuencia, sumar y dividir por \(n\):</p>
+
+<div class="formula">
+\[ \bar{x} = \frac{\sum_{i=1}^{k} x_i\,n_i}{n} = \sum_{i=1}^{k} x_i\,f_i \]
+</div>
+
+<p>La segunda forma sale de repartir el divisor \(n\) dentro de la suma: \(\frac{x_i n_i}{n} = x_i \cdot \frac{n_i}{n} = x_i f_i\). Con <b>datos agrupados en intervalos</b> la fórmula es la misma, tomando como \(x_i\) la <b>marca de clase</b>; el resultado es una aproximación.</p>
+
+<div class="caja ejemplo" data-titulo="Media del ítem Likert, de los tiempos y de las notas agrupadas">
+<div class="dos-col">
+<table class="num compacta">
+<thead><tr><th>\(x_i\)</th><th>\(n_i\)</th><th>\(x_i n_i\)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>4</td><td>8</td></tr>
+<tr><td>3</td><td>8</td><td>24</td></tr>
+<tr><td>4</td><td>16</td><td>64</td></tr>
+<tr><td>5</td><td>10</td><td>50</td></tr>
+<tr class="total"><td>Suma</td><td>40</td><td>148</td></tr>
+</tbody>
+</table>
+<table class="num compacta">
+<thead><tr><th>Intervalo</th><th>Marca \(x_i\)</th><th>\(n_i\)</th><th>\(x_i n_i\)</th></tr></thead>
+<tbody>
+<tr><td>[0, 4)</td><td>2</td><td>4</td><td>8</td></tr>
+<tr><td>[4, 8)</td><td>6</td><td>10</td><td>60</td></tr>
+<tr><td>[8, 12)</td><td>10</td><td>14</td><td>140</td></tr>
+<tr><td>[12, 16)</td><td>14</td><td>8</td><td>112</td></tr>
+<tr><td>[16, 20]</td><td>18</td><td>4</td><td>72</td></tr>
+<tr class="total"><td>Suma</td><td></td><td>40</td><td>392</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>Ítem Likert</b>: \(\bar{x} = 148/40 = 3{,}7\). Con frecuencias relativas: \(1(0{,}05)+2(0{,}10)+3(0{,}20)+4(0{,}40)+5(0{,}25) = 3{,}7\).</p>
+<p><b>Tiempos</b>: \(\bar{x} = 392/40 = 9{,}8\) minutos.</p>
+<p><b>Notas agrupadas</b> (marcas 2,5; 6; 8; 9,5 y frecuencias 10, 20, 16, 4): \(\bar{x} = \dfrac{2{,}5\cdot 10 + 6\cdot 20 + 8\cdot 16 + 9{,}5\cdot 4}{50} = \dfrac{25+120+128+38}{50} = \dfrac{311}{50} = 6{,}22\).</p>
+</div>
+
+<div class="caja error" data-titulo="Tres errores al calcular la media en una tabla">
+<ul>
+<li>Dividir por el número de filas \(k\) en lugar de por el número de datos \(n\): \(148/5\) en vez de \(148/40\).</li>
+<li>Promediar los valores sin tener en cuenta las frecuencias: \((1+2+3+4+5)/5 = 3\).</li>
+<li>Promediar las frecuencias: \((2+4+8+16+10)/5 = 8\), que no es una media de la variable.</li>
+</ul>
+</div>
+
+<h3>Propiedades de la media aritmética</h3>
+
+<p>Se llama <span class="term">desviación</span> de un dato respecto de la media a la diferencia \(x_i - \bar{x}\): es positiva si el dato está por encima de la media y negativa si está por debajo.</p>
+
+<div class="caja demo" data-titulo="Propiedad 1. La suma de las desviaciones respecto de la media es cero">
+<ol class="pasos">
+<li>Queremos calcular \(\sum_{i=1}^{n} (x_i - \bar{x})\).</li>
+<li>El sumatorio de una resta es la resta de los sumatorios: \(\sum x_i - \sum \bar{x}\).</li>
+<li>\(\bar{x}\) es una constante (no depende de \(i\)), así que sumarla \(n\) veces da \(n\bar{x}\): queda \(\sum x_i - n\bar{x}\).</li>
+<li>Pero \(n\bar{x} = \sum x_i\) (definición de media). Luego \(\sum x_i - \sum x_i = 0\). ∎</li>
+</ol>
+<p>Con las cinco notas: \((4-7)+(6-7)+(7-7)+(8-7)+(10-7) = -3-1+0+1+3 = 0\). Las desviaciones negativas compensan exactamente a las positivas: por eso la media es el punto de equilibrio. Con frecuencias: \(\sum (x_i - \bar{x})\,n_i = 0\).</p>
+</div>
+
+<figure>
+<!--FIG:balanza-->
+<svg viewBox="0 0 680 210" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="210" fill="#ffffff"/>
+<rect x="116.0" y="115.0" width="448.0" height="10.0" fill="#c9d6e3" stroke="#1f3a5f" stroke-width="1" rx="3"/>
+<line x1="116.0" y1="125.0" x2="116.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="116.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">3</text>
+<line x1="172.0" y1="125.0" x2="172.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="172.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">4</text>
+<line x1="228.0" y1="125.0" x2="228.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="228.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">5</text>
+<line x1="284.0" y1="125.0" x2="284.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="284.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">6</text>
+<line x1="340.0" y1="125.0" x2="340.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="340.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">7</text>
+<line x1="396.0" y1="125.0" x2="396.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="396.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">8</text>
+<line x1="452.0" y1="125.0" x2="452.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="452.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">9</text>
+<line x1="508.0" y1="125.0" x2="508.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="508.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">10</text>
+<line x1="564.0" y1="125.0" x2="564.0" y2="130.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="564.0" y="144.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">11</text>
+<rect x="159.0" y="89.0" width="26.0" height="26.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="3"/>
+<text x="172.0" y="107.0" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<rect x="271.0" y="89.0" width="26.0" height="26.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="3"/>
+<text x="284.0" y="107.0" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">6</text>
+<rect x="327.0" y="89.0" width="26.0" height="26.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="3"/>
+<text x="340.0" y="107.0" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">7</text>
+<rect x="383.0" y="89.0" width="26.0" height="26.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="3"/>
+<text x="396.0" y="107.0" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">8</text>
+<rect x="495.0" y="89.0" width="26.0" height="26.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="3"/>
+<text x="508.0" y="107.0" font-size="12.5" fill="#fff" text-anchor="middle" font-weight="700">10</text>
+<polygon points="340.0,150.0 322.0,182.0 358.0,182.0" fill="#b45309" stroke="none" stroke-width="1"/>
+<text x="340.0" y="200.0" font-size="12.5" fill="#b45309" text-anchor="middle" font-weight="700">x̄ = 7 (punto de equilibrio)</text>
+<line x1="340.0" y1="52.0" x2="172.0" y2="52.0" stroke="#b3261e" stroke-width="1.5"/>
+<line x1="172.0" y1="52.0" x2="172.0" y2="87.0" stroke="#b3261e" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="256.0" y="47.0" font-size="12" fill="#b3261e" text-anchor="middle" font-weight="700">−3</text>
+<line x1="340.0" y1="68.0" x2="284.0" y2="68.0" stroke="#b3261e" stroke-width="1.5"/>
+<line x1="284.0" y1="68.0" x2="284.0" y2="87.0" stroke="#b3261e" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="312.0" y="63.0" font-size="12" fill="#b3261e" text-anchor="middle" font-weight="700">−1</text>
+<line x1="340.0" y1="68.0" x2="396.0" y2="68.0" stroke="#0f766e" stroke-width="1.5"/>
+<line x1="396.0" y1="68.0" x2="396.0" y2="87.0" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="368.0" y="63.0" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">+1</text>
+<line x1="340.0" y1="52.0" x2="508.0" y2="52.0" stroke="#0f766e" stroke-width="1.5"/>
+<line x1="508.0" y1="52.0" x2="508.0" y2="87.0" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="424.0" y="47.0" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">+3</text>
+<line x1="340.0" y1="40.0" x2="340.0" y2="87.0" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="211.2" y="28.0" font-size="11.5" fill="#b3261e" text-anchor="middle">desviaciones negativas: −3 − 1 = −4</text>
+<text x="468.8" y="28.0" font-size="11.5" fill="#0f766e" text-anchor="middle">desviaciones positivas: +1 + 3 = +4</text>
+</svg>
+<!--/FIG:balanza-->
+<figcaption>La media como punto de equilibrio: las desviaciones a un lado y al otro se compensan.</figcaption>
+</figure>
+
+<p>Consecuencia importante: <b>la «desviación media» sin más no sirve para medir la dispersión</b>, porque siempre vale cero. Habrá que quitar los signos (valor absoluto) o elevar al cuadrado; de ahí saldrán la desviación media y la varianza.</p>
+
+<div class="caja demo" data-titulo="Propiedad 2. La media hace mínima la suma de los cuadrados de las desviaciones">
+<p>Enunciado: si se miden las desviaciones respecto de un número cualquiera \(c\), la suma \(\sum (x_i - c)^2\) es lo más pequeña posible cuando \(c = \bar{x}\) (teorema de König).</p>
+<ol class="pasos">
+<li>Truco: dentro del paréntesis se suma y se resta \(\bar{x}\), lo que no cambia nada: \(x_i - c = (x_i - \bar{x}) + (\bar{x} - c)\).</li>
+<li>Se eleva al cuadrado con la identidad \((A+B)^2 = A^2 + 2AB + B^2\), siendo \(A = x_i - \bar{x}\) y \(B = \bar{x} - c\):
+\[ (x_i - c)^2 = (x_i - \bar{x})^2 + 2\,(x_i - \bar{x})(\bar{x} - c) + (\bar{x} - c)^2 \]</li>
+<li>Se suma para todos los datos. \((\bar{x} - c)\) es constante: sale del sumatorio en el segundo término y se suma \(n\) veces en el tercero:
+\[ \sum (x_i - c)^2 = \sum (x_i - \bar{x})^2 + 2\,(\bar{x} - c)\sum (x_i - \bar{x}) + n\,(\bar{x} - c)^2 \]</li>
+<li>Por la propiedad 1, \(\sum (x_i - \bar{x}) = 0\), y el término central desaparece:
+\[ \sum (x_i - c)^2 = \sum (x_i - \bar{x})^2 + n\,(\bar{x} - c)^2 \]</li>
+<li>El último sumando es un cuadrado multiplicado por \(n\): nunca es negativo, y solo vale 0 cuando \(c = \bar{x}\). Por tanto \(\sum (x_i - c)^2 \ge \sum (x_i - \bar{x})^2\), con igualdad únicamente si \(c = \bar{x}\). ∎</li>
+</ol>
+<p>Comprobación con las cinco notas: respecto de la media 7, \(9+1+0+1+9 = 20\); respecto de 6, \(4+0+1+4+16 = 25\); respecto de 8, \(16+4+1+0+4 = 25\). En ambos casos \(25 = 20 + 5\cdot 1^2\), como predice la fórmula del paso 4.</p>
+</div>
+
+<div class="caja demo" data-titulo="Propiedad 3. Cambio de origen y de escala">
+<p>Enunciado: si todos los datos se transforman mediante \(y_i = a + b\,x_i\) (multiplicar por \(b\) es un <b>cambio de escala</b> o de unidad; sumar \(a\) es un <b>cambio de origen</b>), la media se transforma igual: \(\bar{y} = a + b\,\bar{x}\).</p>
+<ol class="pasos">
+<li>\(\bar{y} = \dfrac{1}{n}\sum y_i = \dfrac{1}{n}\sum (a + b\,x_i)\).</li>
+<li>Se separa el sumatorio: \(\dfrac{1}{n}\left(\sum a + \sum b\,x_i\right) = \dfrac{1}{n}\left(n\,a + b\sum x_i\right)\).</li>
+<li>Se reparte el \(\frac{1}{n}\): \(a + b\cdot\dfrac{1}{n}\sum x_i = a + b\,\bar{x}\). ∎</li>
+</ol>
+<p>Casos particulares: si a todos los datos se les <b>suma</b> una constante, la media aumenta en esa constante; si se <b>multiplican</b> por una constante, la media queda multiplicada por ella.</p>
+</div>
+
+<div class="caja ejemplo" data-titulo="Pasar una valoración de la escala 1–5 a la escala 0–10">
+<p>Muchas universidades publican las valoraciones de las encuestas en base 10. Para llevar la escala 1–5 a 0–10 se resta 1 (así va de 0 a 4) y se multiplica por 2,5: \(y = 2{,}5\,(x - 1) = -2{,}5 + 2{,}5\,x\). No hace falta transformar las 40 respuestas: basta transformar la media, \(\bar{y} = -2{,}5 + 2{,}5\cdot 3{,}7 = 6{,}75\).</p>
+</div>
+
+<div class="caja demo" data-titulo="Propiedad 4. Media de un conjunto formado por varios subgrupos">
+<p>Enunciado: si un grupo de \(n_A\) datos tiene media \(\bar{x}_A\) y otro de \(n_B\) datos tiene media \(\bar{x}_B\), la media del conjunto de los \(n_A + n_B\) datos es la <b>media de las medias ponderada por los tamaños</b>:</p>
+\[ \bar{x} = \frac{n_A\,\bar{x}_A + n_B\,\bar{x}_B}{n_A + n_B} \]
+<ol class="pasos">
+<li>La suma de los datos del grupo A es \(n_A\bar{x}_A\) y la del grupo B, \(n_B\bar{x}_B\) (total = media × número de datos).</li>
+<li>La suma de todos los datos es \(n_A\bar{x}_A + n_B\bar{x}_B\), y el número total de datos, \(n_A + n_B\).</li>
+<li>Dividiendo la suma total entre el número total de datos se obtiene la fórmula. ∎</li>
+</ol>
+<p>Ejemplo: el grupo de mañana (30 estudiantes) tiene nota media 6 y el de tarde (20 estudiantes), 7. La media conjunta es \(\frac{30\cdot 6 + 20\cdot 7}{50} = \frac{320}{50} = 6{,}4\), <b>no</b> \((6+7)/2 = 6{,}5\). La media simple de las medias solo es correcta si los grupos tienen el mismo tamaño.</p>
+</div>
+
+<p>Otras propiedades de la media aritmética:</p>
+<ul>
+<li>Es <b>única</b> y siempre existe para variables cuantitativas; en su cálculo intervienen <b>todos los datos</b>.</li>
+<li>Está siempre comprendida entre el menor y el mayor de los datos, pero <b>no tiene por qué coincidir con ningún dato</b> ni ser un valor posible de la variable (una media de 1,3 hijos).</li>
+<li>Se expresa en las <b>mismas unidades</b> que los datos.</li>
+<li>La media de una suma de variables es la suma de las medias: si \(w_i = x_i + y_i\), entonces \(\bar{w} = \bar{x} + \bar{y}\). (Por eso la puntuación media de un bloque de ítems es la suma de las medias de sus ítems.)</li>
+<li>Es <b>muy sensible a los valores extremos</b> (no es robusta): un solo dato anómalo puede desplazarla mucho. Es su principal inconveniente.</li>
+<li>No puede calcularse si la tabla tiene <b>intervalos abiertos</b> («más de 20 minutos») sin fijar un criterio para su marca de clase, ni tiene sentido para variables nominales u ordinales en sentido estricto.</li>
+</ul>
+
+<h3>La media ponderada</h3>
+
+<p>En la media aritmética simple todos los datos cuentan lo mismo. Cuando unos datos son más importantes que otros, a cada uno se le asigna un <span class="term">peso</span> o ponderación \(w_i \ge 0\) y se calcula la <span class="term">media ponderada</span>:</p>
+
+<div class="formula">
+\[ \bar{x}_w = \frac{w_1 x_1 + w_2 x_2 + \dots + w_n x_n}{w_1 + w_2 + \dots + w_n} = \frac{\sum w_i\,x_i}{\sum w_i} \]
+</div>
+
+<p>Se multiplica cada dato por su peso, se suma y se divide por la <b>suma de los pesos</b> (no por el número de datos). La media con frecuencias del apartado anterior es una media ponderada cuyos pesos son las frecuencias, y la media simple es el caso en que todos los pesos son iguales.</p>
+
+<div class="caja ejemplo" data-titulo="Nota media del expediente ponderada por créditos">
+<p>Una estudiante ha obtenido un 6 en una asignatura de 6 créditos, un 8 en una de 12 créditos y un 5 en otra de 6 créditos.</p>
+\[ \bar{x}_w = \frac{6\cdot 6 + 8\cdot 12 + 5\cdot 6}{6 + 12 + 6} = \frac{36 + 96 + 30}{24} = \frac{162}{24} = 6{,}75 \]
+<p>La media simple sería \((6+8+5)/3 = 6{,}33\). La ponderada es mayor porque la mejor nota corresponde a la asignatura con más créditos. Otros usos en una unidad de calidad: media global de una encuesta ponderando cada titulación por su número de matriculados; indicadores compuestos en los que cada dimensión tiene un peso fijado (40 %, 35 %, 25 %).</p>
+</div>
+
+<h3>Medias geométrica, armónica y cuadrática</h3>
+
+<h4>Media geométrica</h4>
+
+<div class="caja intuicion">
+<p>La media aritmética responde a la pregunta «¿qué valor, <b>sumado</b> \(n\) veces, da el mismo total?». La media geométrica responde a «¿qué valor, <b>multiplicado</b> por sí mismo \(n\) veces, da el mismo producto?». Es la media adecuada cuando los datos se encadenan multiplicándose, como ocurre con las tasas de crecimiento.</p>
+</div>
+
+<div class="formula">
+\[ G = \sqrt[n]{x_1 \cdot x_2 \cdots x_n} \qquad\qquad \text{con frecuencias: } G = \sqrt[n]{x_1^{\,n_1} \cdot x_2^{\,n_2} \cdots x_k^{\,n_k}} \]
+</div>
+
+<p>El símbolo \(\sqrt[n]{\ }\) es la raíz \(n\)-ésima: el número que elevado a \(n\) da lo que hay dentro (\(\sqrt[3]{8} = 2\) porque \(2^3 = 8\)). Propiedades: solo se define para <b>valores positivos</b> (si algún dato es 0, \(G = 0\); con negativos puede no existir); su logaritmo es la media aritmética de los logaritmos de los datos, \(\log G = \frac{1}{n}\sum \log x_i\); es menos sensible que la aritmética a los valores muy grandes. Se usa para promediar <b>tasas de variación, porcentajes de crecimiento, números índices y razones</b>.</p>
+
+<div class="caja ejemplo" data-titulo="Crecimiento medio anual de la matrícula">
+<p>La matrícula de un máster crece un 50 % el primer año y cae un 4 % el segundo. ¿Cuál es el crecimiento medio anual?</p>
+<p>Crecer un 50 % es multiplicar por 1,50; caer un 4 % es multiplicar por 0,96. Lo que se promedia son esos <b>factores</b>: \(G = \sqrt{1{,}50 \cdot 0{,}96} = \sqrt{1{,}44} = 1{,}20\): un <b>20 % anual</b>.</p>
+<p>Comprobación: 100 estudiantes pasan a 150 y luego a \(150\cdot 0{,}96 = 144\); con un 20 % cada año, \(100 \cdot 1{,}2 \cdot 1{,}2 = 144\). La media aritmética de los porcentajes, \((50 - 4)/2 = 23\,\%\), daría \(100\cdot 1{,}23^2 = 151{,}3\), que es falso.</p>
+</div>
+
+<h4>Media armónica</h4>
+
+<div class="formula">
+\[ H = \frac{n}{\dfrac{1}{x_1} + \dfrac{1}{x_2} + \dots + \dfrac{1}{x_n}} = \frac{n}{\sum \dfrac{1}{x_i}} \qquad\qquad \text{con frecuencias: } H = \frac{n}{\sum \dfrac{n_i}{x_i}} \]
+</div>
+
+<p>Es <b>la inversa de la media aritmética de los inversos</b> de los datos. No puede calcularse si algún dato vale 0 y está muy influida por los valores pequeños. Es la media correcta para promediar <b>velocidades, rendimientos y, en general, cocientes «cantidad por unidad»</b> cuando lo que se mantiene fijo es la cantidad del numerador (misma distancia, mismo número de piezas).</p>
+
+<div class="caja ejemplo" data-titulo="Ritmo medio de grabación de cuestionarios">
+<p>Un operador graba un lote de 600 cuestionarios en papel a un ritmo de 20 cuestionarios por hora, y otro lote de 600 a 30 por hora. ¿Cuál ha sido su ritmo medio?</p>
+<p>Como los dos lotes tienen el <b>mismo número de cuestionarios</b>, corresponde la media armónica: \(H = \dfrac{2}{\frac{1}{20} + \frac{1}{30}} = \dfrac{2}{\frac{3}{60}+\frac{2}{60}} = \dfrac{2}{\frac{5}{60}} = \dfrac{120}{5} = 24\) cuestionarios por hora.</p>
+<p>Comprobación: el primer lote le lleva \(600/20 = 30\) horas y el segundo \(600/30 = 20\) horas; en total, 1.200 cuestionarios en 50 horas: \(1200/50 = 24\). La media aritmética (25) sería la correcta si hubiera trabajado el <b>mismo tiempo</b> a cada ritmo.</p>
+</div>
+
+<h4>Media cuadrática</h4>
+<p>Es la raíz cuadrada de la media de los cuadrados: \(C = \sqrt{\dfrac{1}{n}\sum x_i^2}\). Se usa cuando interesa el tamaño de los valores sin importar su signo (por ejemplo, para promediar errores). La desviación típica, que se verá en el apartado 8, es precisamente la media cuadrática de las desviaciones respecto de la media.</p>
+
+<h4>Relación entre las medias</h4>
+
+<div class="caja clave" data-titulo="Desigualdad de las medias">
+<p>Para cualquier conjunto de datos <b>positivos</b>:</p>
+\[ H \;\le\; G \;\le\; \bar{x} \;\le\; C \]
+<p>(armónica ≤ geométrica ≤ aritmética ≤ cuadrática). Las cuatro coinciden <b>únicamente si todos los datos son iguales</b>. Con los datos 2 y 8: \(H = 3{,}2\); \(G = 4\); \(\bar{x} = 5\); \(C = \sqrt{34} \approx 5{,}83\).</p>
+</div>
+
+<div class="caja demo" data-titulo="Demostración para dos valores positivos a y b">
+<ol class="pasos">
+<li><b>\(G \le \bar{x}\).</b> Un cuadrado nunca es negativo: \(\left(\sqrt{a} - \sqrt{b}\right)^2 \ge 0\).</li>
+<li>Se desarrolla con \((A-B)^2 = A^2 - 2AB + B^2\): \(a - 2\sqrt{a}\sqrt{b} + b \ge 0\), es decir, \(a + b \ge 2\sqrt{ab}\).</li>
+<li>Dividiendo entre 2: \(\dfrac{a+b}{2} \ge \sqrt{ab}\), o sea, \(\bar{x} \ge G\). La igualdad solo se da si \(\sqrt{a} = \sqrt{b}\), es decir, si \(a = b\).</li>
+<li><b>\(H \le G\).</b> La armónica de dos valores es \(H = \dfrac{2}{\frac{1}{a}+\frac{1}{b}} = \dfrac{2}{\frac{a+b}{ab}} = \dfrac{2ab}{a+b} = \dfrac{ab}{\frac{a+b}{2}} = \dfrac{G^2}{\bar{x}}\), porque \(ab = G^2\).</li>
+<li>Entonces \(H = G\cdot\dfrac{G}{\bar{x}}\). Como \(G \le \bar{x}\), el cociente \(\dfrac{G}{\bar{x}}\) es menor o igual que 1, y por tanto \(H \le G\).</li>
+<li><b>\(\bar{x} \le C\).</b> \(C^2 - \bar{x}^2 = \dfrac{a^2+b^2}{2} - \dfrac{(a+b)^2}{4} = \dfrac{2a^2 + 2b^2 - a^2 - 2ab - b^2}{4} = \dfrac{(a-b)^2}{4} \ge 0\); luego \(C^2 \ge \bar{x}^2\) y \(C \ge \bar{x}\). ∎</li>
+</ol>
+<p>Del paso 4 sale además una curiosidad válida para dos datos: \(G^2 = H\cdot\bar{x}\) (con 2 y 8: \(16 = 3{,}2 \cdot 5\)). El paso 6 anticipa algo general: \(C^2 - \bar{x}^2\) es la varianza de los datos, que nunca es negativa.</p>
+</div>
+
+<h4>Media recortada y media winsorizada</h4>
+<p>Para proteger la media frente a los valores extremos sin renunciar del todo a ella, se usa la <span class="term">media recortada</span> (o truncada, <i>trimmed mean</i>): se ordenan los datos, se <b>eliminan</b> un mismo porcentaje de los más pequeños y de los más grandes, y se calcula la media aritmética de los restantes. Una media recortada «al 10 %» elimina el 10 % inferior y el 10 % superior (un 20 % en total). La media aritmética es la recortada al 0 % y la mediana es el caso límite en que se recorta casi el 50 % por cada lado. En la <span class="term">media winsorizada</span> los valores extremos no se eliminan, sino que se <b>sustituyen</b> por el valor más próximo que se conserva.</p>
+
+<div class="caja ejemplo" data-titulo="Media recortada de los once tiempos">
+<p>Datos: 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 21. Media aritmética: \(86/11 = 7{,}82\). Recortando un dato por cada extremo (el 3 y el 21) quedan nueve datos que suman \(86 - 3 - 21 = 62\): media recortada \(= 62/9 = 6{,}89\), muy próxima a la mediana (7). El valor atípico 21 «tiraba» de la media hacia arriba casi un minuto.</p>
+<p>En R: <code>mean(x, trim = 0.1)</code> (proporción recortada <b>en cada extremo</b>). En Excel: <code>MEDIA.ACOTADA(rango; 0,2)</code> (proporción <b>total</b> excluida, repartida entre ambos extremos). SPSS ofrece en el procedimiento Explorar la «media recortada al 5 %».</p>
+</div>
+
+<h3>La mediana</h3>
+
+<div class="caja clave" data-titulo="Mediana">
+<p>La <span class="term">mediana</span> (\(Me\)) es el valor que ocupa la <b>posición central</b> cuando los datos están <b>ordenados</b> de menor a mayor: deja el 50 % de los datos por debajo (menores o iguales) y el 50 % por encima (mayores o iguales). Requiere que los datos se puedan ordenar: variable al menos <b>ordinal</b>.</p>
+</div>
+
+<h4>Datos sin agrupar</h4>
+<ol class="pasos">
+<li><b>Ordenar</b> los datos de menor a mayor (el paso que más se olvida).</li>
+<li>Si \(n\) es <b>impar</b>, la mediana es el dato que ocupa la posición \(\dfrac{n+1}{2}\).</li>
+<li>Si \(n\) es <b>par</b>, no hay un dato central sino dos, los de las posiciones \(\dfrac{n}{2}\) y \(\dfrac{n}{2}+1\): la mediana es la <b>media aritmética de ambos</b>.</li>
+</ol>
+
+<div class="caja ejemplo" data-titulo="Mediana con n impar y con n par">
+<p><b>Impar.</b> Notas 7, 4, 10, 6, 8. Ordenadas: 4, 6, <b>7</b>, 8, 10. Posición \((5+1)/2 = 3\): \(Me = 7\).</p>
+<p><b>Par.</b> Diez notas ya ordenadas: 2, 4, 5, 6, <b>6, 7</b>, 7, 7, 8, 8. Posiciones \(10/2 = 5\) y 6: los datos 6 y 7. \(Me = (6+7)/2 = 6{,}5\). Obsérvese que 6,5 no es ninguno de los datos.</p>
+<p>Atención: \(\frac{n+1}{2}\) es la <b>posición</b> de la mediana, no su valor.</p>
+</div>
+
+<h4>Datos en tabla de frecuencias (valores sin agrupar)</h4>
+<p>Se calcula \(n/2\) y se busca en la columna de frecuencias absolutas acumuladas:</p>
+<ul>
+<li>Si \(N_{i-1} < \dfrac{n}{2} < N_i\), es decir, \(N_i\) es la <b>primera acumulada que supera</b> a \(n/2\), la mediana es \(x_i\).</li>
+<li>Si alguna acumulada es <b>exactamente igual</b> a \(n/2\), \(N_i = \dfrac{n}{2}\), la mediana es la media de ese valor y el siguiente: \(Me = \dfrac{x_i + x_{i+1}}{2}\).</li>
+</ul>
+<p>Equivalentemente, con frecuencias relativas acumuladas: el primer valor cuya \(F_i\) supera 0,5.</p>
+
+<div class="caja ejemplo" data-titulo="Mediana del ítem Likert">
+<p>\(n/2 = 20\). Acumuladas: 2, 6, 14, <b>30</b>, 40. La primera que supera 20 es \(N_4 = 30\), que corresponde al valor 4: \(Me = 4\). (Los datos ordenados 20.º y 21.º valen ambos 4, porque los valores 4 ocupan las posiciones 15.ª a 30.ª.) Interpretación: al menos la mitad de los estudiantes valora la docencia con un 4 o más.</p>
+<p>Si las frecuencias hubieran sido 4, 6, 10, 12 y 8 (acumuladas 4, 10, <b>20</b>, 32, 40), entonces \(N_3 = 20 = n/2\): el dato 20.º vale 3 y el 21.º vale 4, y \(Me = (3+4)/2 = 3{,}5\).</p>
+</div>
+
+<h4>Datos agrupados en intervalos: fórmula de interpolación</h4>
+<p>Con intervalos no se conocen los datos, así que la mediana se aproxima. Primero se localiza el <span class="term">intervalo mediano</span>: el primero cuya frecuencia acumulada \(N_i\) alcanza o supera \(n/2\). Después se busca en qué punto de ese intervalo se llega exactamente a \(n/2\), suponiendo que sus datos están repartidos uniformemente.</p>
+
+<div class="formula">
+\[ Me = L_i + \frac{\dfrac{n}{2} - N_{i-1}}{n_i}\cdot a_i \]
+</div>
+
+<p>donde \(L_i\) es el límite inferior del intervalo mediano, \(N_{i-1}\) la frecuencia acumulada del intervalo <b>anterior</b>, \(n_i\) la frecuencia (no acumulada) del intervalo mediano y \(a_i\) su amplitud.</p>
+
+<div class="caja intuicion">
+<p>Lectura de la fórmula: «empiezo en el límite inferior del intervalo y avanzo una fracción de su anchura». ¿Qué fracción? Al empezar el intervalo ya llevo contados \(N_{i-1}\) datos y necesito llegar a \(n/2\): me faltan \(n/2 - N_{i-1}\). El intervalo contiene \(n_i\) datos repartidos por igual, así que debo recorrer la fracción \(\frac{n/2 - N_{i-1}}{n_i}\) de su amplitud.</p>
+</div>
+
+<figure>
+<!--FIG:interp-->
+<svg viewBox="0 0 680 305" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="305" fill="#ffffff"/>
+<line x1="110.0" y1="260.0" x2="550.0" y2="260.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="110.0" y1="260.0" x2="110.0" y2="30.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<polygon points="183.3,216.2 476.7,216.2 476.7,62.9" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1"/>
+<polygon points="183.3,216.2 309.0,216.2 309.0,150.5" fill="#fbdfae" stroke="#b45309" stroke-width="1.2"/>
+<line x1="132.0" y1="254.5" x2="183.3" y2="216.2" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="476.7" y1="62.9" x2="520.7" y2="46.4" stroke="#1f3a5f" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="183.3" y1="216.2" x2="476.7" y2="62.9" stroke="#1f3a5f" stroke-width="2.6"/>
+<circle cx="183.3" cy="216.2" r="4.5" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="476.7" cy="62.9" r="4.5" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="309.0" cy="150.5" r="4.5" fill="#b45309" stroke="none" stroke-width="1"/>
+<line x1="110.0" y1="150.5" x2="309.0" y2="150.5" stroke="#b45309" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="309.0" y1="216.2" x2="309.0" y2="260.0" stroke="#b45309" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="183.3" y1="216.2" x2="183.3" y2="260.0" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="183.3" y="277.0" font-size="12" fill="#1c2733" text-anchor="middle">Lᵢ = 8</text>
+<line x1="476.7" y1="216.2" x2="476.7" y2="260.0" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="476.7" y="277.0" font-size="12" fill="#1c2733" text-anchor="middle">Lᵢ + aᵢ = 12</text>
+<text x="309.0" y="277.0" font-size="12.5" fill="#b45309" text-anchor="middle" font-weight="700">Me</text>
+<line x1="106.0" y1="216.2" x2="110.0" y2="216.2" stroke="#4a5a6a" stroke-width="1"/>
+<text x="102.0" y="220.2" font-size="12" fill="#1c2733" text-anchor="end">Nᵢ₋₁ = 14</text>
+<line x1="106.0" y1="150.5" x2="110.0" y2="150.5" stroke="#4a5a6a" stroke-width="1"/>
+<text x="102.0" y="154.5" font-size="12" fill="#b45309" text-anchor="end" font-weight="600">n/2 = 20</text>
+<line x1="106.0" y1="62.9" x2="110.0" y2="62.9" stroke="#4a5a6a" stroke-width="1"/>
+<text x="102.0" y="66.9" font-size="12" fill="#1c2733" text-anchor="end">Nᵢ = 28</text>
+<line x1="110.0" y1="62.9" x2="476.7" y2="62.9" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="110.0" y1="216.2" x2="183.3" y2="216.2" stroke="#4a5a6a" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="246.2" y="231.2" font-size="11.5" fill="#b45309" text-anchor="middle" font-weight="700">Me − Lᵢ</text>
+<text x="315.0" y="187.3" font-size="11.5" fill="#b45309" text-anchor="start" font-weight="700">n/2 − Nᵢ₋₁ = 6</text>
+<text x="396.0" y="231.2" font-size="11.5" fill="#2f5d8a" text-anchor="middle" font-weight="600">base total: aᵢ = 4</text>
+<text x="482.7" y="143.5" font-size="11.5" fill="#2f5d8a" text-anchor="start" font-weight="600">altura total:</text>
+<text x="482.7" y="157.5" font-size="11.5" fill="#2f5d8a" text-anchor="start" font-weight="600">nᵢ = 28 − 14 = 14</text>
+<text x="330.0" y="37.7" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">Triángulos semejantes:  (Me − Lᵢ) / aᵢ = (n/2 − Nᵢ₋₁) / nᵢ</text>
+<text x="102.0" y="24.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">Nᵢ</text>
+<text x="550.0" y="294.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">minutos</text>
+</svg>
+<!--/FIG:interp-->
+<figcaption>Deducción geométrica de la fórmula de la mediana sobre la ojiva (detalle del intervalo mediano [8, 12) de los tiempos de respuesta).</figcaption>
+</figure>
+
+<div class="caja demo" data-titulo="Deducción de la fórmula por triángulos semejantes">
+<ol class="pasos">
+<li>En la ojiva, dentro del intervalo mediano la frecuencia acumulada sube en línea recta desde el punto \((L_i,\ N_{i-1})\) hasta el punto \((L_i + a_i,\ N_i)\).</li>
+<li>Ese segmento forma un triángulo rectángulo grande, de base \(a_i\) y altura \(N_i - N_{i-1} = n_i\).</li>
+<li>La mediana es el punto del eje horizontal en el que la recta alcanza la altura \(n/2\). Hasta ahí se forma un triángulo pequeño, de base \(Me - L_i\) y altura \(\frac{n}{2} - N_{i-1}\).</li>
+<li>Los dos triángulos tienen los mismos ángulos (son <b>semejantes</b>), así que sus lados son proporcionales: base pequeña / base grande = altura pequeña / altura grande:
+\[ \frac{Me - L_i}{a_i} = \frac{\frac{n}{2} - N_{i-1}}{n_i} \]</li>
+<li>Se despeja \(Me\): se multiplican ambos lados por \(a_i\) y se suma \(L_i\):
+\[ Me = L_i + \frac{\frac{n}{2} - N_{i-1}}{n_i}\cdot a_i \qquad ∎ \]</li>
+</ol>
+</div>
+
+<div class="caja ejemplo" data-titulo="Mediana de los tiempos y de las notas agrupadas">
+<p><b>Tiempos</b> (\(n = 40\); acumuladas 4, 14, 28, 36, 40). \(n/2 = 20\). El primer intervalo con \(N_i \ge 20\) es [8, 12), con \(N_i = 28\). Datos: \(L_i = 8\), \(N_{i-1} = 14\), \(n_i = 14\), \(a_i = 4\).</p>
+\[ Me = 8 + \frac{20 - 14}{14}\cdot 4 = 8 + \frac{6}{14}\cdot 4 = 8 + 1{,}71 = 9{,}71 \text{ minutos} \]
+<p><b>Notas</b> (\(n = 50\); acumuladas 10, 30, 46, 50). \(n/2 = 25\); intervalo mediano [5, 7): \(L_i = 5\), \(N_{i-1} = 10\), \(n_i = 20\), \(a_i = 2\).</p>
+\[ Me = 5 + \frac{25 - 10}{20}\cdot 2 = 5 + 1{,}5 = 6{,}5 \]
+<p>La fórmula funciona igual con amplitudes distintas: solo interviene la amplitud del intervalo mediano. Comprobación de sentido común: el resultado <b>debe caer dentro del intervalo mediano</b>; si no, hay un error.</p>
+</div>
+
+<div class="caja error" data-titulo="Errores típicos con la fórmula de la mediana">
+<ul>
+<li>Usar \(N_i\) (la acumulada del propio intervalo) en lugar de \(N_{i-1}\) (la del anterior).</li>
+<li>Dividir por la frecuencia acumulada en lugar de por la frecuencia simple \(n_i\) del intervalo.</li>
+<li>Partir de la marca de clase o del límite superior en lugar del límite inferior.</li>
+<li>Tomar como intervalo mediano el intervalo «del medio» de la tabla o el de mayor frecuencia (ese es el modal).</li>
+</ul>
+</div>
+
+<h4>Propiedades de la mediana</h4>
+<ul>
+<li><b>Es robusta</b> (o resistente): no le afectan los valores extremos. Si en los once tiempos el 21 se sustituye por 210, la mediana sigue siendo 7; la media pasaría de 7,82 a 25.</li>
+<li>Solo depende del <b>orden</b> de los datos, no de su magnitud: por eso es válida para variables <b>ordinales</b> y puede calcularse aunque haya <b>intervalos abiertos</b> en los extremos de la tabla.</li>
+<li>Ante un cambio de origen y de escala se transforma como la media: si \(y = a + b\,x\) con \(b > 0\), \(Me_y = a + b\,Me_x\) (la transformación no altera el orden de los datos).</li>
+<li>En su cálculo <b>no intervienen todos los valores</b>, solo los centrales, y no se presta a cálculos algebraicos: la mediana de un conjunto no se puede obtener a partir de las medianas de sus subgrupos (a diferencia de la media).</li>
+<li><b>Hace mínima la suma de las desviaciones en valor absoluto</b>: \(\sum |x_i - c|\) es mínima cuando \(c = Me\).</li>
+</ul>
+
+<div class="caja demo" data-titulo="Por qué la mediana minimiza la suma de desviaciones absolutas">
+<ol class="pasos">
+<li>\(|x_i - c|\) es la <b>distancia</b> entre el dato \(x_i\) y el punto \(c\). Se busca el punto \(c\) cuya suma de distancias a todos los datos es la menor.</li>
+<li>Tomemos el dato más pequeño y el más grande. Si \(c\) está <b>entre ambos</b>, la suma de sus dos distancias a \(c\) es exactamente la separación entre ellos, sea cual sea \(c\). Si \(c\) se sale fuera, la suma aumenta. Luego a esta pareja le conviene cualquier \(c\) situado entre los dos.</li>
+<li>Lo mismo ocurre con la pareja formada por el segundo más pequeño y el segundo más grande, con la del tercero y el antepenúltimo, etc. Cada pareja define un intervalo, y cada intervalo está dentro del anterior.</li>
+<li>El punto \(c\) que está dentro de <b>todos</b> esos intervalos a la vez es el del centro: si \(n\) es impar, el dato central (que queda sin pareja y cuya distancia a sí mismo es 0); si \(n\) es par, cualquier punto entre los dos centrales. Ese punto es la mediana. ∎</li>
+</ol>
+<p>Ejemplo con 2, 3, 4, 6, 20 (mediana 4; media 7): respecto de la mediana, \(2+1+0+2+16 = 21\); respecto de la media, \(5+4+3+1+13 = 26\). En cambio, la suma de cuadrados es menor respecto de la media (220) que respecto de la mediana (265).</p>
+</div>
+
+<div class="caja clave" data-titulo="Dos propiedades «de mínimo» que no hay que cruzar">
+<p>La <b>media</b> minimiza la suma de los <b>cuadrados</b> de las desviaciones, \(\sum (x_i - c)^2\). La <b>mediana</b> minimiza la suma de los <b>valores absolutos</b> de las desviaciones, \(\sum |x_i - c|\).</p>
+</div>
+
+<h3>La moda</h3>
+
+<div class="caja clave" data-titulo="Moda">
+<p>La <span class="term">moda</span> (\(Mo\)) es el valor de la variable que <b>más se repite</b>: el de mayor frecuencia absoluta. Es la única medida de tendencia central que puede obtenerse en <b>cualquier escala</b>, incluida la nominal («la titulación modal es Psicología»).</p>
+</div>
+
+<ul>
+<li>La moda <b>es un valor de la variable, no una frecuencia</b>. En el ítem Likert la moda es 4 (no 16, que es su frecuencia).</li>
+<li>Puede <b>no ser única</b>: una distribución con dos máximos es <span class="term">bimodal</span>; con más, multimodal. Una distribución bimodal suele delatar la mezcla de dos grupos distintos (en una encuesta, opiniones polarizadas).</li>
+<li>Puede <b>no existir</b>: si todos los valores tienen la misma frecuencia, la distribución es <span class="term">amodal</span> (en 4, 6, 7, 8, 10 no hay moda).</li>
+<li>No intervienen en ella todos los datos y <b>no le afectan los valores extremos</b>.</li>
+<li>Es poco estable: en muestras pequeñas puede cambiar mucho con una ligera variación de los datos o de la forma de agruparlos en intervalos.</li>
+<li>Se habla de <b>moda absoluta</b> (máximo global) y <b>modas relativas</b> (valores con frecuencia mayor que la de sus vecinos).</li>
+</ul>
+
+<h4>Moda en datos agrupados en intervalos</h4>
+<p>Primero se localiza el <span class="term">intervalo modal</span>: el de <b>mayor frecuencia</b> si todas las amplitudes son iguales, o el de <b>mayor densidad</b> \(d_i = n_i/a_i\) si son distintas (es decir, el rectángulo más alto del histograma). Como valor de la moda puede darse simplemente la marca de clase de ese intervalo, pero es más preciso situarla teniendo en cuenta los intervalos vecinos: la moda estará más cerca del vecino que tenga más frecuencia.</p>
+
+<div class="formula">
+\[ Mo = L_i + \frac{\Delta_1}{\Delta_1 + \Delta_2}\cdot a_i \qquad \text{con}\quad \Delta_1 = n_i - n_{i-1}, \quad \Delta_2 = n_i - n_{i+1} \]
+</div>
+
+<p>\(\Delta\) es la letra griega delta mayúscula y aquí significa «diferencia»: \(\Delta_1\) es lo que el intervalo modal supera en frecuencia al <b>anterior</b> y \(\Delta_2\) lo que supera al <b>siguiente</b>. Si las amplitudes son distintas, la fórmula es la misma sustituyendo las frecuencias por las <b>densidades</b>: \(\Delta_1 = d_i - d_{i-1}\) y \(\Delta_2 = d_i - d_{i+1}\).</p>
+
+<figure>
+<!--FIG:moda-->
+<svg viewBox="0 0 680 295" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="295" fill="#ffffff"/>
+<line x1="110.0" y1="250.0" x2="550.0" y2="250.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="106.0" y1="250.0" x2="110.0" y2="250.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="103.0" y="254.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">0</text>
+<line x1="110.0" y1="193.8" x2="550.0" y2="193.8" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="106.0" y1="193.8" x2="110.0" y2="193.8" stroke="#4a5a6a" stroke-width="1"/>
+<text x="103.0" y="197.8" font-size="11.5" fill="#4a5a6a" text-anchor="end">4</text>
+<line x1="110.0" y1="137.5" x2="550.0" y2="137.5" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="106.0" y1="137.5" x2="110.0" y2="137.5" stroke="#4a5a6a" stroke-width="1"/>
+<text x="103.0" y="141.5" font-size="11.5" fill="#4a5a6a" text-anchor="end">8</text>
+<line x1="110.0" y1="109.4" x2="550.0" y2="109.4" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="106.0" y1="109.4" x2="110.0" y2="109.4" stroke="#4a5a6a" stroke-width="1"/>
+<text x="103.0" y="113.4" font-size="11.5" fill="#4a5a6a" text-anchor="end">10</text>
+<line x1="110.0" y1="53.1" x2="550.0" y2="53.1" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="106.0" y1="53.1" x2="110.0" y2="53.1" stroke="#4a5a6a" stroke-width="1"/>
+<text x="103.0" y="57.1" font-size="11.5" fill="#4a5a6a" text-anchor="end">14</text>
+<line x1="165.0" y1="250.0" x2="165.0" y2="254.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="165.0" y="267.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">4</text>
+<line x1="275.0" y1="250.0" x2="275.0" y2="254.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="275.0" y="267.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">8</text>
+<line x1="385.0" y1="250.0" x2="385.0" y2="254.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="385.0" y="267.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">12</text>
+<line x1="495.0" y1="250.0" x2="495.0" y2="254.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="495.0" y="267.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">16</text>
+<line x1="110.0" y1="250.0" x2="550.0" y2="250.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="110.0" y1="25.0" x2="110.0" y2="250.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<text x="330.0" y="286.0" font-size="12" fill="#1c2733" text-anchor="middle">Tiempo de respuesta (minutos)</text>
+<text transform="translate(70.0,137.5) rotate(-90)" font-size="12" fill="#1c2733" text-anchor="middle">nᵢ</text>
+<rect x="165.0" y="109.4" width="110.0" height="140.6" fill="#dbe6f1" stroke="#1f3a5f" stroke-width="1.2" rx="0"/>
+<rect x="275.0" y="53.1" width="110.0" height="196.9" fill="#a9c4de" stroke="#1f3a5f" stroke-width="1.2" rx="0"/>
+<rect x="385.0" y="137.5" width="110.0" height="112.5" fill="#dbe6f1" stroke="#1f3a5f" stroke-width="1.2" rx="0"/>
+<line x1="275.0" y1="109.4" x2="385.0" y2="53.1" stroke="#b3261e" stroke-width="1.6"/>
+<line x1="275.0" y1="53.1" x2="385.0" y2="137.5" stroke="#b3261e" stroke-width="1.6"/>
+<circle cx="319.0" cy="86.9" r="4.2" fill="#b3261e" stroke="none" stroke-width="1"/>
+<line x1="319.0" y1="86.9" x2="319.0" y2="250.0" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#fla)"/>
+<text x="325.0" y="235.9" font-size="12.5" fill="#b45309" text-anchor="start" font-weight="700">Mo = 9,6</text>
+<line x1="264.0" y1="109.4" x2="264.0" y2="53.1" stroke="#0f766e" stroke-width="1.4" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<text x="258.5" y="85.2" font-size="11.5" fill="#0f766e" text-anchor="end" font-weight="700">Δ₁ = 14 − 10 = 4</text>
+<line x1="396.0" y1="137.5" x2="396.0" y2="53.1" stroke="#5b3f8c" stroke-width="1.4" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<text x="401.5" y="99.3" font-size="11.5" fill="#5b3f8c" text-anchor="start" font-weight="700">Δ₂ = 14 − 8 = 6</text>
+<text x="330.0" y="36.2" font-size="11.5" fill="#4a5a6a" text-anchor="middle">La moda se acerca al intervalo vecino más alto</text>
+</svg>
+<!--/FIG:moda-->
+<figcaption>Determinación gráfica de la moda en el histograma: se unen los vértices superiores del rectángulo modal con los de los rectángulos contiguos; la abscisa del punto de corte es la moda.</figcaption>
+</figure>
+
+<div class="caja demo" data-titulo="Deducción geométrica de la fórmula de la moda">
+<ol class="pasos">
+<li>En el histograma se trazan dos segmentos: uno desde el vértice superior izquierdo del rectángulo modal hasta el vértice superior izquierdo del rectángulo siguiente, y otro desde el vértice superior derecho del rectángulo modal hasta el vértice superior derecho del anterior. Se cortan en un punto; su abscisa es la moda. Llamemos \(x = Mo - L_i\) a la distancia desde el límite inferior.</li>
+<li>Los dos segmentos forman dos triángulos opuestos por el vértice. El de la izquierda tiene un lado vertical de longitud \(\Delta_1\) (sobre el límite inferior del intervalo) y su vértice opuesto está a distancia horizontal \(x\). El de la derecha tiene un lado vertical \(\Delta_2\) (sobre el límite superior) y su vértice está a distancia \(a_i - x\).</li>
+<li>Ambos triángulos son semejantes (tienen los mismos ángulos, por estar formados por las mismas dos rectas y dos lados verticales paralelos), de modo que sus dimensiones son proporcionales:
+\[ \frac{x}{\Delta_1} = \frac{a_i - x}{\Delta_2} \]</li>
+<li>Se multiplica en cruz: \(x\,\Delta_2 = a_i\,\Delta_1 - x\,\Delta_1\). Se pasan los términos con \(x\) a la izquierda: \(x\,(\Delta_1 + \Delta_2) = a_i\,\Delta_1\).</li>
+<li>Se despeja: \(x = \dfrac{\Delta_1}{\Delta_1 + \Delta_2}\,a_i\), y como \(Mo = L_i + x\) se obtiene la fórmula. ∎</li>
+</ol>
+</div>
+
+<div class="caja ejemplo" data-titulo="Moda de los tiempos y de las notas agrupadas">
+<p><b>Tiempos</b> (amplitudes iguales; frecuencias 4, 10, <b>14</b>, 8, 4). Intervalo modal: [8, 12). \(\Delta_1 = 14 - 10 = 4\); \(\Delta_2 = 14 - 8 = 6\).</p>
+\[ Mo = 8 + \frac{4}{4+6}\cdot 4 = 8 + 1{,}6 = 9{,}6 \text{ minutos} \]
+<p>La moda queda algo a la izquierda del centro del intervalo (10) porque el intervalo anterior tiene más frecuencia que el posterior.</p>
+<p><b>Notas</b> (amplitudes distintas; densidades 2, <b>10</b>, 8, 4). Intervalo modal: [5, 7). \(\Delta_1 = 10 - 2 = 8\); \(\Delta_2 = 10 - 8 = 2\).</p>
+\[ Mo = 5 + \frac{8}{8+2}\cdot 2 = 5 + 1{,}6 = 6{,}6 \]
+</div>
+
+<div class="caja examen" data-titulo="Existe una segunda fórmula de la moda">
+<p>Algunos manuales usan una aproximación distinta, basada solo en las frecuencias de los intervalos contiguos: \(Mo = L_i + \dfrac{n_{i+1}}{n_{i-1} + n_{i+1}}\cdot a_i\) (con densidades si las amplitudes difieren). Con los tiempos daría \(8 + \frac{8}{10+8}\cdot 4 = 9{,}78\) en lugar de 9,6. Las dos son aproximaciones y sitúan la moda más cerca del vecino con mayor frecuencia; en este material se usa por defecto la fórmula de las diferencias \(\Delta_1\) y \(\Delta_2\), y cuando una pregunta de cálculo lo requiera se indicará cuál se pide. En caso de duda en el examen, compruébense ambas frente a las opciones ofrecidas.</p>
+</div>
+
+<h3>Comparación de media, mediana y moda</h3>
+
+<table>
+<thead><tr><th></th><th>Media aritmética</th><th>Mediana</th><th>Moda</th></tr></thead>
+<tbody>
+<tr><td><b>Idea</b></td><td>Reparto equitativo; centro de gravedad</td><td>Valor central de los datos ordenados</td><td>Valor más frecuente</td></tr>
+<tr><td><b>Escala mínima</b></td><td>Intervalo</td><td>Ordinal</td><td>Nominal</td></tr>
+<tr><td><b>Usa todos los datos</b></td><td>Sí</td><td>No (solo su orden)</td><td>No</td></tr>
+<tr><td><b>Sensible a valores extremos</b></td><td>Sí, mucho</td><td>No (robusta)</td><td>No</td></tr>
+<tr><td><b>Unicidad</b></td><td>Siempre única</td><td>Única (con el convenio habitual)</td><td>Puede haber varias o ninguna</td></tr>
+<tr><td><b>Con intervalos abiertos</b></td><td>No se puede calcular</td><td>Sí</td><td>Sí</td></tr>
+<tr><td><b>Propiedad de mínimo</b></td><td>\(\sum (x_i-c)^2\)</td><td>\(\sum |x_i-c|\)</td><td>—</td></tr>
+<tr><td><b>Manejo algebraico</b></td><td>Muy bueno (subgrupos, transformaciones)</td><td>Escaso</td><td>Escaso</td></tr>
+<tr><td><b>Dispersión asociada</b></td><td>Varianza, desviación típica</td><td>Recorrido intercuartílico</td><td>—</td></tr>
+<tr><td><b>Preferible cuando…</b></td><td>Distribución simétrica sin atípicos</td><td>Distribución asimétrica o con atípicos (ingresos, tiempos); variable ordinal</td><td>Variable nominal; interesa «lo más habitual»</td></tr>
+</tbody>
+</table>
+
+<h4>Posición relativa según la asimetría</h4>
+<p>En una distribución <b>simétrica y unimodal</b>, media, mediana y moda coinciden. Si la distribución es asimétrica, la <b>media se desplaza hacia la cola larga</b> (porque le afectan los valores extremos), la moda se queda en el pico y la mediana suele quedar entre ambas:</p>
+<ul>
+<li><b>Asimetría positiva</b> (o a la derecha: cola larga hacia los valores altos): \(Mo < Me < \bar{x}\).</li>
+<li><b>Asimetría negativa</b> (o a la izquierda: cola larga hacia los valores bajos): \(\bar{x} < Me < Mo\).</li>
+</ul>
+
+<figure>
+<!--FIG:asim-->
+<svg viewBox="0 0 680 262" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="262" fill="#ffffff"/>
+<polygon points="18.0,198.0 18.0,195.5 19.6,195.3 21.3,195.2 22.9,195.0 24.6,194.8 26.2,194.7 27.9,194.5 29.5,194.2 31.2,194.0 32.8,193.8 34.5,193.5 36.1,193.3 37.8,193.0 39.4,192.7 41.1,192.4 42.7,192.1 44.4,191.7 46.0,191.4 47.6,191.0 49.3,190.6 50.9,190.2 52.6,189.7 54.2,189.2 55.9,188.7 57.5,188.2 59.2,187.7 60.8,187.1 62.5,186.5 64.1,185.9 65.8,185.2 67.4,184.5 69.1,183.7 70.7,183.0 72.4,182.2 74.0,181.3 75.6,180.4 77.3,179.5 78.9,178.5 80.6,177.5 82.2,176.4 83.9,175.3 85.5,174.1 87.2,172.9 88.8,171.7 90.5,170.3 92.1,168.9 93.8,167.5 95.4,166.0 97.1,164.4 98.7,162.8 100.4,161.1 102.0,159.4 103.6,157.6 105.3,155.7 106.9,153.7 108.6,151.7 110.2,149.6 111.9,147.5 113.5,145.2 115.2,142.9 116.8,140.6 118.5,138.1 120.1,135.6 121.8,133.1 123.4,130.5 125.1,127.8 126.7,125.0 128.4,122.3 130.0,119.4 131.6,116.5 133.3,113.6 134.9,110.7 136.6,107.7 138.2,104.7 139.9,101.7 141.5,98.7 143.2,95.7 144.8,92.7 146.5,89.8 148.1,86.9 149.8,84.1 151.4,81.4 153.1,78.8 154.7,76.2 156.4,73.9 158.0,71.7 159.6,69.6 161.3,67.8 162.9,66.2 164.6,64.9 166.2,63.8 167.9,63.1 169.5,62.7 171.2,62.7 172.8,63.1 174.5,63.9 176.1,65.2 177.8,66.9 179.4,69.2 181.1,72.0 182.7,75.3 184.4,79.2 186.0,83.8 187.6,88.8 189.3,94.5 190.9,100.8 192.6,107.6 194.2,114.9 195.9,122.7 197.5,130.9 199.2,139.4 200.8,148.0 202.5,156.7 204.1,165.3 205.8,173.5 207.4,181.1 209.1,187.7 210.7,193.1 212.4,196.7 214.0,198.0 214.0,198.0" fill="#e8f0f8" stroke="none" stroke-width="1"/>
+<polyline points="18.0,195.5 19.6,195.3 21.3,195.2 22.9,195.0 24.6,194.8 26.2,194.7 27.9,194.5 29.5,194.2 31.2,194.0 32.8,193.8 34.5,193.5 36.1,193.3 37.8,193.0 39.4,192.7 41.1,192.4 42.7,192.1 44.4,191.7 46.0,191.4 47.6,191.0 49.3,190.6 50.9,190.2 52.6,189.7 54.2,189.2 55.9,188.7 57.5,188.2 59.2,187.7 60.8,187.1 62.5,186.5 64.1,185.9 65.8,185.2 67.4,184.5 69.1,183.7 70.7,183.0 72.4,182.2 74.0,181.3 75.6,180.4 77.3,179.5 78.9,178.5 80.6,177.5 82.2,176.4 83.9,175.3 85.5,174.1 87.2,172.9 88.8,171.7 90.5,170.3 92.1,168.9 93.8,167.5 95.4,166.0 97.1,164.4 98.7,162.8 100.4,161.1 102.0,159.4 103.6,157.6 105.3,155.7 106.9,153.7 108.6,151.7 110.2,149.6 111.9,147.5 113.5,145.2 115.2,142.9 116.8,140.6 118.5,138.1 120.1,135.6 121.8,133.1 123.4,130.5 125.1,127.8 126.7,125.0 128.4,122.3 130.0,119.4 131.6,116.5 133.3,113.6 134.9,110.7 136.6,107.7 138.2,104.7 139.9,101.7 141.5,98.7 143.2,95.7 144.8,92.7 146.5,89.8 148.1,86.9 149.8,84.1 151.4,81.4 153.1,78.8 154.7,76.2 156.4,73.9 158.0,71.7 159.6,69.6 161.3,67.8 162.9,66.2 164.6,64.9 166.2,63.8 167.9,63.1 169.5,62.7 171.2,62.7 172.8,63.1 174.5,63.9 176.1,65.2 177.8,66.9 179.4,69.2 181.1,72.0 182.7,75.3 184.4,79.2 186.0,83.8 187.6,88.8 189.3,94.5 190.9,100.8 192.6,107.6 194.2,114.9 195.9,122.7 197.5,130.9 199.2,139.4 200.8,148.0 202.5,156.7 204.1,165.3 205.8,173.5 207.4,181.1 209.1,187.7 210.7,193.1 212.4,196.7 214.0,198.0" fill="none" stroke="#1f3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="18.0" y1="198.0" x2="214.0" y2="198.0" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="116.0" y="20.0" font-size="11.6" fill="#1f3a5f" text-anchor="middle" font-weight="700">Asimetría negativa (cola a la izquierda)</text>
+<text x="116.0" y="38.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">x̄ &lt; Me &lt; Mo</text>
+<line x1="148.7" y1="198.0" x2="148.7" y2="86.0" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="129.7" y="214.0" font-size="11.5" fill="#b3261e" text-anchor="middle" font-weight="700">x̄</text>
+<line x1="155.8" y1="198.0" x2="155.8" y2="74.7" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="155.8" y="214.0" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">Me</text>
+<line x1="170.4" y1="198.0" x2="170.4" y2="62.7" stroke="#b45309" stroke-width="1.6"/>
+<text x="189.4" y="214.0" font-size="11.5" fill="#b45309" text-anchor="middle" font-weight="700">Mo</text>
+<polygon points="242.0,198.0 242.0,195.6 243.6,195.3 245.3,194.9 246.9,194.5 248.6,194.0 250.2,193.5 251.9,192.9 253.5,192.3 255.2,191.6 256.8,190.8 258.5,189.9 260.1,189.0 261.8,188.0 263.4,186.9 265.1,185.7 266.7,184.4 268.4,182.9 270.0,181.4 271.6,179.8 273.3,178.1 274.9,176.2 276.6,174.2 278.2,172.1 279.9,169.9 281.5,167.5 283.2,165.0 284.8,162.4 286.5,159.7 288.1,156.9 289.8,153.9 291.4,150.8 293.1,147.7 294.7,144.4 296.4,141.1 298.0,137.7 299.6,134.2 301.3,130.7 302.9,127.2 304.6,123.6 306.2,120.0 307.9,116.5 309.5,112.9 311.2,109.5 312.8,106.0 314.5,102.7 316.1,99.4 317.8,96.3 319.4,93.3 321.1,90.5 322.7,87.8 324.4,85.3 326.0,83.0 327.6,80.9 329.3,79.1 330.9,77.5 332.6,76.1 334.2,75.0 335.9,74.2 337.5,73.6 339.2,73.4 340.8,73.4 342.5,73.6 344.1,74.2 345.8,75.0 347.4,76.1 349.1,77.5 350.7,79.1 352.4,80.9 354.0,83.0 355.6,85.3 357.3,87.8 358.9,90.5 360.6,93.3 362.2,96.3 363.9,99.4 365.5,102.7 367.2,106.0 368.8,109.5 370.5,112.9 372.1,116.5 373.8,120.0 375.4,123.6 377.1,127.2 378.7,130.7 380.4,134.2 382.0,137.7 383.6,141.1 385.3,144.4 386.9,147.7 388.6,150.8 390.2,153.9 391.9,156.9 393.5,159.7 395.2,162.4 396.8,165.0 398.5,167.5 400.1,169.9 401.8,172.1 403.4,174.2 405.1,176.2 406.7,178.1 408.4,179.8 410.0,181.4 411.6,182.9 413.3,184.4 414.9,185.7 416.6,186.9 418.2,188.0 419.9,189.0 421.5,189.9 423.2,190.8 424.8,191.6 426.5,192.3 428.1,192.9 429.8,193.5 431.4,194.0 433.1,194.5 434.7,194.9 436.4,195.3 438.0,195.6 438.0,198.0" fill="#e8f0f8" stroke="none" stroke-width="1"/>
+<polyline points="242.0,195.6 243.6,195.3 245.3,194.9 246.9,194.5 248.6,194.0 250.2,193.5 251.9,192.9 253.5,192.3 255.2,191.6 256.8,190.8 258.5,189.9 260.1,189.0 261.8,188.0 263.4,186.9 265.1,185.7 266.7,184.4 268.4,182.9 270.0,181.4 271.6,179.8 273.3,178.1 274.9,176.2 276.6,174.2 278.2,172.1 279.9,169.9 281.5,167.5 283.2,165.0 284.8,162.4 286.5,159.7 288.1,156.9 289.8,153.9 291.4,150.8 293.1,147.7 294.7,144.4 296.4,141.1 298.0,137.7 299.6,134.2 301.3,130.7 302.9,127.2 304.6,123.6 306.2,120.0 307.9,116.5 309.5,112.9 311.2,109.5 312.8,106.0 314.5,102.7 316.1,99.4 317.8,96.3 319.4,93.3 321.1,90.5 322.7,87.8 324.4,85.3 326.0,83.0 327.6,80.9 329.3,79.1 330.9,77.5 332.6,76.1 334.2,75.0 335.9,74.2 337.5,73.6 339.2,73.4 340.8,73.4 342.5,73.6 344.1,74.2 345.8,75.0 347.4,76.1 349.1,77.5 350.7,79.1 352.4,80.9 354.0,83.0 355.6,85.3 357.3,87.8 358.9,90.5 360.6,93.3 362.2,96.3 363.9,99.4 365.5,102.7 367.2,106.0 368.8,109.5 370.5,112.9 372.1,116.5 373.8,120.0 375.4,123.6 377.1,127.2 378.7,130.7 380.4,134.2 382.0,137.7 383.6,141.1 385.3,144.4 386.9,147.7 388.6,150.8 390.2,153.9 391.9,156.9 393.5,159.7 395.2,162.4 396.8,165.0 398.5,167.5 400.1,169.9 401.8,172.1 403.4,174.2 405.1,176.2 406.7,178.1 408.4,179.8 410.0,181.4 411.6,182.9 413.3,184.4 414.9,185.7 416.6,186.9 418.2,188.0 419.9,189.0 421.5,189.9 423.2,190.8 424.8,191.6 426.5,192.3 428.1,192.9 429.8,193.5 431.4,194.0 433.1,194.5 434.7,194.9 436.4,195.3 438.0,195.6" fill="none" stroke="#1f3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="242.0" y1="198.0" x2="438.0" y2="198.0" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="340.0" y="20.0" font-size="11.6" fill="#1f3a5f" text-anchor="middle" font-weight="700">Simétrica</text>
+<text x="340.0" y="38.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">x̄ = Me = Mo</text>
+<line x1="340.0" y1="198.0" x2="340.0" y2="73.3" stroke="#5b3f8c" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="340.0" y="214.0" font-size="11.5" fill="#5b3f8c" text-anchor="middle" font-weight="700">x̄ = Me = Mo</text>
+<polygon points="466.0,198.0 466.0,198.0 467.6,196.7 469.3,193.1 470.9,187.7 472.6,181.1 474.2,173.5 475.9,165.3 477.5,156.7 479.2,148.0 480.8,139.4 482.5,130.9 484.1,122.7 485.8,114.9 487.4,107.6 489.1,100.8 490.7,94.5 492.4,88.8 494.0,83.8 495.6,79.2 497.3,75.3 498.9,72.0 500.6,69.2 502.2,66.9 503.9,65.2 505.5,63.9 507.2,63.1 508.8,62.7 510.5,62.7 512.1,63.1 513.8,63.8 515.4,64.9 517.1,66.2 518.7,67.8 520.4,69.6 522.0,71.7 523.6,73.9 525.3,76.2 526.9,78.8 528.6,81.4 530.2,84.1 531.9,86.9 533.5,89.8 535.2,92.7 536.8,95.7 538.5,98.7 540.1,101.7 541.8,104.7 543.4,107.7 545.1,110.7 546.7,113.6 548.4,116.5 550.0,119.4 551.6,122.3 553.3,125.0 554.9,127.8 556.6,130.5 558.2,133.1 559.9,135.6 561.5,138.1 563.2,140.6 564.8,142.9 566.5,145.2 568.1,147.5 569.8,149.6 571.4,151.7 573.1,153.7 574.7,155.7 576.4,157.6 578.0,159.4 579.6,161.1 581.3,162.8 582.9,164.4 584.6,166.0 586.2,167.5 587.9,168.9 589.5,170.3 591.2,171.7 592.8,172.9 594.5,174.1 596.1,175.3 597.8,176.4 599.4,177.5 601.1,178.5 602.7,179.5 604.4,180.4 606.0,181.3 607.6,182.2 609.3,183.0 610.9,183.7 612.6,184.5 614.2,185.2 615.9,185.9 617.5,186.5 619.2,187.1 620.8,187.7 622.5,188.2 624.1,188.7 625.8,189.2 627.4,189.7 629.1,190.2 630.7,190.6 632.4,191.0 634.0,191.4 635.6,191.7 637.3,192.1 638.9,192.4 640.6,192.7 642.2,193.0 643.9,193.3 645.5,193.5 647.2,193.8 648.8,194.0 650.5,194.2 652.1,194.5 653.8,194.7 655.4,194.8 657.1,195.0 658.7,195.2 660.4,195.3 662.0,195.5 662.0,198.0" fill="#e8f0f8" stroke="none" stroke-width="1"/>
+<polyline points="466.0,198.0 467.6,196.7 469.3,193.1 470.9,187.7 472.6,181.1 474.2,173.5 475.9,165.3 477.5,156.7 479.2,148.0 480.8,139.4 482.5,130.9 484.1,122.7 485.8,114.9 487.4,107.6 489.1,100.8 490.7,94.5 492.4,88.8 494.0,83.8 495.6,79.2 497.3,75.3 498.9,72.0 500.6,69.2 502.2,66.9 503.9,65.2 505.5,63.9 507.2,63.1 508.8,62.7 510.5,62.7 512.1,63.1 513.8,63.8 515.4,64.9 517.1,66.2 518.7,67.8 520.4,69.6 522.0,71.7 523.6,73.9 525.3,76.2 526.9,78.8 528.6,81.4 530.2,84.1 531.9,86.9 533.5,89.8 535.2,92.7 536.8,95.7 538.5,98.7 540.1,101.7 541.8,104.7 543.4,107.7 545.1,110.7 546.7,113.6 548.4,116.5 550.0,119.4 551.6,122.3 553.3,125.0 554.9,127.8 556.6,130.5 558.2,133.1 559.9,135.6 561.5,138.1 563.2,140.6 564.8,142.9 566.5,145.2 568.1,147.5 569.8,149.6 571.4,151.7 573.1,153.7 574.7,155.7 576.4,157.6 578.0,159.4 579.6,161.1 581.3,162.8 582.9,164.4 584.6,166.0 586.2,167.5 587.9,168.9 589.5,170.3 591.2,171.7 592.8,172.9 594.5,174.1 596.1,175.3 597.8,176.4 599.4,177.5 601.1,178.5 602.7,179.5 604.4,180.4 606.0,181.3 607.6,182.2 609.3,183.0 610.9,183.7 612.6,184.5 614.2,185.2 615.9,185.9 617.5,186.5 619.2,187.1 620.8,187.7 622.5,188.2 624.1,188.7 625.8,189.2 627.4,189.7 629.1,190.2 630.7,190.6 632.4,191.0 634.0,191.4 635.6,191.7 637.3,192.1 638.9,192.4 640.6,192.7 642.2,193.0 643.9,193.3 645.5,193.5 647.2,193.8 648.8,194.0 650.5,194.2 652.1,194.5 653.8,194.7 655.4,194.8 657.1,195.0 658.7,195.2 660.4,195.3 662.0,195.5" fill="none" stroke="#1f3a5f" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="466.0" y1="198.0" x2="662.0" y2="198.0" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="564.0" y="20.0" font-size="11.6" fill="#1f3a5f" text-anchor="middle" font-weight="700">Asimetría positiva (cola a la derecha)</text>
+<text x="564.0" y="38.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">Mo &lt; Me &lt; x̄</text>
+<line x1="509.6" y1="198.0" x2="509.6" y2="62.7" stroke="#b45309" stroke-width="1.6"/>
+<text x="490.6" y="214.0" font-size="11.5" fill="#b45309" text-anchor="middle" font-weight="700">Mo</text>
+<line x1="524.2" y1="198.0" x2="524.2" y2="74.7" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="524.2" y="214.0" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">Me</text>
+<line x1="531.3" y1="198.0" x2="531.3" y2="86.0" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="550.3" y="214.0" font-size="11.5" fill="#b3261e" text-anchor="middle" font-weight="700">x̄</text>
+<text x="340.0" y="236.0" font-size="11.3" fill="#4a5a6a" text-anchor="middle">La media es «arrastrada» hacia la cola larga; la moda queda en el pico; la mediana, entre ambas.</text>
+<text x="340.0" y="252.0" font-size="10.4" fill="#4a5a6a" text-anchor="middle">Ejemplo positivo: ingresos, tiempos de respuesta. Ejemplo negativo: notas de un examen fácil, ítems de satisfacción con «efecto techo».</text>
+</svg>
+<!--/FIG:asim-->
+<figcaption>Posición de la media, la mediana y la moda según la forma de la distribución.</figcaption>
+</figure>
+
+<p>En el ítem Likert, \(\bar{x} = 3{,}7 < Me = 4 = Mo\): la media queda por debajo, arrastrada por las pocas respuestas 1 y 2 (asimetría negativa, lo habitual en ítems de satisfacción). En los once tiempos, \(\bar{x} = 7{,}82 > Me = 7\): la media queda por encima, arrastrada por el 21 (asimetría positiva, lo habitual en tiempos e ingresos). Para distribuciones unimodales moderadamente asimétricas, Karl Pearson observó la relación aproximada \(\bar{x} - Mo \approx 3\,(\bar{x} - Me)\): la mediana queda a un tercio del camino entre la media y la moda, más cerca de la media.</p>
+
+<div class="caja examen">
+<ul>
+<li>Regla rápida: <b>la media «persigue» a la cola</b>. Si la media es mayor que la mediana, la cola está a la derecha (asimetría positiva); si es menor, a la izquierda.</li>
+<li>Que media, mediana y moda coincidan es una consecuencia de la simetría, pero <b>no la demuestra</b> por sí solo; y la ordenación \(Mo < Me < \bar{x}\) es lo habitual en distribuciones unimodales, no un teorema sin excepciones.</li>
+<li>Si a un conjunto se le añade un dato muy grande, la media sube, la mediana apenas cambia y la moda no cambia.</li>
+<li>Para «el salario típico» o «el tiempo típico», la respuesta correcta es la <b>mediana</b>; para una variable nominal, la <b>moda</b>.</li>
+</ul>
+</div>
+
+<div class="caja resumen" data-titulo="Tendencia central">
+<ul>
+<li>\(\bar{x} = \frac{1}{n}\sum x_i = \frac{1}{n}\sum x_i n_i\). Propiedades: \(\sum(x_i - \bar{x}) = 0\); mínimo de \(\sum (x_i - c)^2\); \(y = a + bx \Rightarrow \bar{y} = a + b\bar{x}\); subgrupos → ponderar por tamaños.</li>
+<li>Ponderada: \(\sum w_i x_i / \sum w_i\). Geométrica: tasas de crecimiento. Armónica: velocidades y ritmos. \(H \le G \le \bar{x} \le C\).</li>
+<li>Mediana: ordenar; posición \((n+1)/2\) o media de los dos centrales; intervalos: \(L_i + \frac{n/2 - N_{i-1}}{n_i} a_i\). Robusta; mínimo de \(\sum |x_i - c|\).</li>
+<li>Moda: valor más frecuente; intervalos: \(L_i + \frac{\Delta_1}{\Delta_1+\Delta_2} a_i\); con amplitudes distintas, densidades.</li>
+<li>Asimetría positiva: \(Mo < Me < \bar{x}\). Negativa: \(\bar{x} < Me < Mo\).</li>
+</ul>
+</div>
+
+<h2>Medidas de posición no central: cuantiles</h2>
+
+<p>La mediana divide los datos ordenados en dos partes iguales. La misma idea se generaliza para dividirlos en cuatro, diez o cien partes: son los <span class="term">cuantiles</span>, que indican <b>qué valor deja por debajo un porcentaje determinado de los datos</b>. Sirven para situar a un individuo dentro del grupo («su nota está en el percentil 90») y para construir medidas de dispersión y de forma resistentes a los valores extremos.</p>
+
+<h3>Cuartiles, deciles y percentiles</h3>
+
+<div class="caja clave" data-titulo="Definiciones">
+<ul>
+<li><span class="term">Cuartiles</span>: <b>tres</b> valores (\(Q_1, Q_2, Q_3\)) que dividen los datos ordenados en <b>cuatro</b> partes con igual número de datos. \(Q_1\) deja por debajo el 25 %; \(Q_2\), el 50 %; \(Q_3\), el 75 %.</li>
+<li><span class="term">Quintiles</span>: cuatro valores que dividen en cinco partes (20 %, 40 %, 60 %, 80 %).</li>
+<li><span class="term">Deciles</span>: <b>nueve</b> valores (\(D_1, \dots, D_9\)) que dividen en <b>diez</b> partes. \(D_k\) deja por debajo el \(10k\) %.</li>
+<li><span class="term">Percentiles</span> o centiles: <b>noventa y nueve</b> valores (\(P_1, \dots, P_{99}\)) que dividen en <b>cien</b> partes. \(P_k\) deja por debajo el \(k\) %.</li>
+</ul>
+<p>Equivalencias: \(Me = Q_2 = D_5 = P_{50}\); \(Q_1 = P_{25}\); \(Q_3 = P_{75}\); \(D_1 = P_{10}\); \(D_9 = P_{90}\).</p>
+</div>
+
+<div class="caja examen">
+<ul>
+<li>Para dividir en \(k\) partes hacen falta \(k - 1\) puntos de corte: <b>3 cuartiles, 9 deciles, 99 percentiles</b>. No existe el «cuartil 4» ni el «percentil 100» como cuantiles propiamente dichos.</li>
+<li>Un cuantil es un <b>valor de la variable</b> (minutos, puntos), no un porcentaje ni una posición. «\(P_{90} = 16\) minutos» significa que el 90 % de los estudiantes tarda 16 minutos o menos y el 10 % tarda más.</li>
+<li>Estar en el percentil 90 de las notas no es tener un 9 ni haber acertado el 90 % del examen: es <b>superar al 90 % del grupo</b>.</li>
+<li>Entre \(Q_1\) y \(Q_3\) está el 50 % central de los datos; entre \(P_{10}\) y \(P_{90}\), el 80 % central.</li>
+</ul>
+</div>
+
+<h3>Cálculo con datos sin agrupar: por qué hay varios métodos</h3>
+
+<p>Con pocos datos, «el valor que deja por debajo el 25 %» no está definido de manera única, y cada libro y cada programa usa un convenio ligeramente distinto. Todos coinciden con muestras grandes; con muestras pequeñas pueden dar resultados diferentes, y <b>ninguno es «el» correcto</b>. Los más utilizados son:</p>
+
+<table>
+<thead><tr><th>Método</th><th>Regla</th><th>Dónde se usa</th><th>Once tiempos: \(Q_1\) y \(Q_3\)</th></tr></thead>
+<tbody>
+<tr><td><b>Mediana de cada mitad</b> (sin incluir la mediana si \(n\) es impar)</td><td>\(Q_1\) es la mediana de los datos situados por debajo de la mediana; \(Q_3\), la de los situados por encima</td><td>Cálculo a mano; muchos manuales y calculadoras</td><td>5 y 9</td></tr>
+<tr><td><b>Bisagras de Tukey</b> (incluyendo la mediana en ambas mitades si \(n\) es impar)</td><td>Igual, pero el dato central se cuenta en las dos mitades</td><td><code>fivenum()</code> y <code>boxplot()</code> de R; «bisagras de Tukey» de SPSS</td><td>5 y 8,5</td></tr>
+<tr><td><b>Posición \((n+1)\,p\)</b></td><td>Se calcula la posición \((n+1)p\) y, si no es entera, se interpola entre los dos datos vecinos</td><td>SPSS por defecto; <code>CUARTIL.EXC</code> y <code>PERCENTIL.EXC</code> de Excel; <code>quantile(type = 6)</code> de R</td><td>Posiciones 3 y 9 → 5 y 9</td></tr>
+<tr><td><b>Posición \(1 + (n-1)\,p\)</b></td><td>Igual, con esa otra posición</td><td><code>quantile()</code> de R por defecto (<code>type = 7</code>); <code>CUARTIL.INC</code>, <code>CUARTIL</code> y <code>PERCENTIL.INC</code> de Excel</td><td>Posiciones 3,5 y 8,5 → 5 y 8,5</td></tr>
+</tbody>
+</table>
+
+<p>Aquí \(p\) es la proporción que define el cuantil (0,25 para \(Q_1\); 0,75 para \(Q_3\); 0,90 para \(P_{90}\)). <b>Interpolar</b> significa tomar un valor intermedio proporcional: si la posición resulta 2,75, el cuantil es el 2.º dato más 0,75 veces la distancia entre el 2.º y el 3.º.</p>
+
+<figure>
+<!--FIG:cuartiles-->
+<svg viewBox="0 0 680 190" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="190" fill="#ffffff"/>
+<text x="340.0" y="22.0" font-size="11.3" fill="#4a5a6a" text-anchor="middle">11 tiempos ordenados: la mediana es el 6.º dato; cada cuartil es la mediana de una mitad (sin contar el dato central)</text>
+<rect x="31.0" y="60.0" width="38.0" height="34.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="50.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<text x="50.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">1.º</text>
+<rect x="89.0" y="60.0" width="38.0" height="34.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="108.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<text x="108.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">2.º</text>
+<rect x="147.0" y="60.0" width="38.0" height="34.0" fill="#0f766e" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="166.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+<text x="166.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">3.º</text>
+<rect x="205.0" y="60.0" width="38.0" height="34.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="224.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+<text x="224.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">4.º</text>
+<rect x="263.0" y="60.0" width="38.0" height="34.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="282.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">6</text>
+<text x="282.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">5.º</text>
+<rect x="321.0" y="60.0" width="38.0" height="34.0" fill="#b45309" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="340.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">7</text>
+<text x="340.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">6.º</text>
+<rect x="379.0" y="60.0" width="38.0" height="34.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="398.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">8</text>
+<text x="398.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">7.º</text>
+<rect x="437.0" y="60.0" width="38.0" height="34.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="456.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">8</text>
+<text x="456.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">8.º</text>
+<rect x="495.0" y="60.0" width="38.0" height="34.0" fill="#0f766e" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="514.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">9</text>
+<text x="514.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">9.º</text>
+<rect x="553.0" y="60.0" width="38.0" height="34.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="572.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">10</text>
+<text x="572.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">10.º</text>
+<rect x="611.0" y="60.0" width="38.0" height="34.0" fill="#2f5d8a" stroke="#fff" stroke-width="1" rx="5"/>
+<text x="630.0" y="82.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">21</text>
+<text x="630.0" y="112.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">11.º</text>
+<rect x="25.0" y="50.0" width="282.0" height="70.0" fill="none" stroke="#0f766e" stroke-width="1.2" rx="6"/>
+<rect x="373.0" y="50.0" width="282.0" height="70.0" fill="none" stroke="#0f766e" stroke-width="1.2" rx="6"/>
+<text x="166.0" y="144.0" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">Q₁ = 5</text>
+<text x="340.0" y="144.0" font-size="12.5" fill="#b45309" text-anchor="middle" font-weight="700">Me = Q₂ = 7</text>
+<text x="514.0" y="144.0" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">Q₃ = 9</text>
+<text x="166.0" y="40.0" font-size="11" fill="#0f766e" text-anchor="middle">mitad inferior (5 datos)</text>
+<text x="514.0" y="40.0" font-size="11" fill="#0f766e" text-anchor="middle">mitad superior (5 datos)</text>
+<line x1="53.0" y1="164.0" x2="163.0" y2="164.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<text x="108.0" y="180.0" font-size="11" fill="#4a5a6a" text-anchor="middle">25 %</text>
+<line x1="169.0" y1="164.0" x2="337.0" y2="164.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<text x="253.0" y="180.0" font-size="11" fill="#4a5a6a" text-anchor="middle">25 %</text>
+<line x1="343.0" y1="164.0" x2="511.0" y2="164.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<text x="427.0" y="180.0" font-size="11" fill="#4a5a6a" text-anchor="middle">25 %</text>
+<line x1="517.0" y1="164.0" x2="627.0" y2="164.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<text x="572.0" y="180.0" font-size="11" fill="#4a5a6a" text-anchor="middle">25 %</text>
+</svg>
+<!--/FIG:cuartiles-->
+<figcaption>Cuartiles de los once tiempos por el método de la mediana de cada mitad.</figcaption>
+</figure>
+
+<div class="caja ejemplo" data-titulo="Primer cuartil de diez notas por dos métodos de posición">
+<p>Datos ordenados: 2, 4, 5, 6, 6, 7, 7, 7, 8, 8 (\(n = 10\)); se busca \(Q_1\) (\(p = 0{,}25\)).</p>
+<ul>
+<li><b>Posición \((n+1)p\)</b>: \(11 \cdot 0{,}25 = 2{,}75\). Entre el 2.º dato (4) y el 3.º (5): \(Q_1 = 4 + 0{,}75\cdot(5-4) = 4{,}75\).</li>
+<li><b>Posición \(1+(n-1)p\)</b>: \(1 + 9\cdot 0{,}25 = 3{,}25\). Entre el 3.º dato (5) y el 4.º (6): \(Q_1 = 5 + 0{,}25\cdot(6-5) = 5{,}25\).</li>
+<li><b>Mediana de la mitad inferior</b> (2, 4, 5, 6, 6): \(Q_1 = 5\).</li>
+</ul>
+<p>Tres métodos, tres resultados (4,75; 5,25; 5), todos defendibles. Por eso, en un examen de test, las preguntas sobre cuartiles de datos sueltos indican el método o usan datos en los que no hay discrepancia.</p>
+</div>
+
+<h3>Cuantiles en tablas de frecuencias y en intervalos</h3>
+
+<p>El procedimiento es idéntico al de la mediana, sustituyendo \(n/2\) por la fracción de \(n\) que corresponda:</p>
+
+<table class="compacta">
+<thead><tr><th>Cuantil</th><th>Cantidad que se busca en \(N_i\)</th></tr></thead>
+<tbody>
+<tr><td>Cuartil \(Q_r\) (\(r = 1, 2, 3\))</td><td>\(r\cdot n/4\)</td></tr>
+<tr><td>Decil \(D_r\) (\(r = 1,\dots, 9\))</td><td>\(r\cdot n/10\)</td></tr>
+<tr><td>Percentil \(P_r\) (\(r = 1, \dots, 99\))</td><td>\(r\cdot n/100\)</td></tr>
+</tbody>
+</table>
+
+<p><b>Tabla de valores sin agrupar</b>: el cuantil es el primer valor cuya frecuencia acumulada supera esa cantidad; si una acumulada coincide exactamente con ella, la media de ese valor y el siguiente. En el ítem Likert: para \(Q_1\), \(n/4 = 10\); acumuladas 2, 6, <b>14</b> → \(Q_1 = 3\). Para \(Q_3\), \(3n/4 = 30\), que coincide con \(N_4 = 30\) → \(Q_3 = (4+5)/2 = 4{,}5\).</p>
+
+<p><b>Intervalos</b>: se localiza el primer intervalo cuya acumulada alcanza o supera la cantidad buscada y se interpola. La deducción es la misma de la mediana, cambiando la altura \(n/2\) por \(r\,n/k\):</p>
+
+<div class="formula">
+\[ C = L_i + \frac{\dfrac{r\,n}{k} - N_{i-1}}{n_i}\cdot a_i \qquad (k = 4 \text{ cuartiles},\ 10 \text{ deciles},\ 100 \text{ percentiles}) \]
+</div>
+
+<div class="caja ejemplo" data-titulo="Cuartiles, un decil y un percentil de los tiempos de respuesta">
+<p>Tabla: [0, 4), [4, 8), [8, 12), [12, 16), [16, 20] con \(n_i\) = 4, 10, 14, 8, 4 y \(N_i\) = 4, 14, 28, 36, 40.</p>
+<ul>
+<li>\(Q_1\): \(n/4 = 10\). Primer \(N_i \ge 10\): 14, intervalo [4, 8). \(Q_1 = 4 + \dfrac{10 - 4}{10}\cdot 4 = 4 + 2{,}4 = 6{,}4\).</li>
+<li>\(Q_3\): \(3n/4 = 30\). Primer \(N_i \ge 30\): 36, intervalo [12, 16). \(Q_3 = 12 + \dfrac{30 - 28}{8}\cdot 4 = 12 + 1 = 13\).</li>
+<li>\(D_3\): \(3n/10 = 12\). Intervalo [4, 8). \(D_3 = 4 + \dfrac{12 - 4}{10}\cdot 4 = 7{,}2\).</li>
+<li>\(P_{60}\): \(60n/100 = 24\). Intervalo [8, 12). \(P_{60} = 8 + \dfrac{24 - 14}{14}\cdot 4 = 8 + 2{,}86 = 10{,}86\).</li>
+<li>\(P_{90}\): \(90n/100 = 36\). Primer \(N_i \ge 36\): 36, intervalo [12, 16). \(P_{90} = 12 + \dfrac{36 - 28}{8}\cdot 4 = 16\): coincide con el límite superior, como debe ser, porque justo ahí se acumulan 36 datos.</li>
+</ul>
+<p>Interpretación: una cuarta parte de los estudiantes tarda menos de 6,4 minutos; tres cuartas partes, menos de 13; el 10 % más lento tarda más de 16 minutos.</p>
+</div>
+
+<h4>El problema inverso: qué percentil ocupa un valor</h4>
+<p>A veces se pregunta al revés: ¿qué porcentaje de datos queda por debajo de un valor dado? Es el <span class="term">rango percentil</span> de ese valor. Se interpola igualmente, pero ahora se calcula la frecuencia acumulada que corresponde al valor. Ejemplo: ¿qué porcentaje de estudiantes tarda menos de 10 minutos? El valor 10 está en [8, 12); hasta 8 hay 14 estudiantes, y de 8 a 10 se recorre \(\frac{10-8}{4} = \frac{1}{2}\) del intervalo, que contiene 14: se añaden 7. En total \(14 + 7 = 21\) estudiantes, \(21/40 = 52{,}5\,\%\). El valor 10 minutos es, aproximadamente, el percentil 52 o 53.</p>
+
+<div class="caja resumen" data-titulo="Medidas de posición">
+<ul>
+<li>3 cuartiles, 9 deciles, 99 percentiles. \(Me = Q_2 = D_5 = P_{50}\).</li>
+<li>Intervalos: \(L_i + \dfrac{r n/k - N_{i-1}}{n_i}\,a_i\) (misma fórmula que la mediana cambiando \(n/2\)).</li>
+<li>Datos sueltos: varios convenios (mediana de mitades, posición \((n+1)p\), posición \(1+(n-1)p\)); los programas difieren.</li>
+<li>Los cuantiles requieren escala ordinal como mínimo y son robustos.</li>
+</ul>
+</div>

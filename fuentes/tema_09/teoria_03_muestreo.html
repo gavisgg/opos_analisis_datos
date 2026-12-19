@@ -1,0 +1,805 @@
+<h2>Población, marco y tipos de muestreo</h2>
+
+<h3>De la población a las respuestas</h3>
+
+<p>Pocas veces se puede preguntar a todo el mundo, y menos aún conseguir que todo el mundo responda. Entre la población que interesa y las respuestas que finalmente se analizan hay varios filtros, y en cada uno puede perderse representatividad.</p>
+
+<table class="compacta">
+<thead><tr><th>Concepto</th><th>Definición</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>Población objetivo</b> (universo)</td><td>Conjunto de unidades sobre las que se quieren obtener conclusiones</td><td>Estudiantes de máster del curso 2026-27</td></tr>
+<tr><td><b>Marco muestral</b></td><td>Listado u otro soporte del que se extrae la muestra</td><td>Fichero de matrícula a 15 de octubre</td></tr>
+<tr><td><b>Muestra</b> (seleccionada)</td><td>Parte de la población elegida para ser encuestada</td><td>600 estudiantes invitados</td></tr>
+<tr><td><b>Muestra efectiva</b></td><td>Quienes realmente responden</td><td>240 cuestionarios válidos</td></tr>
+<tr><td><b>Unidad de muestreo</b></td><td>Lo que se selecciona en cada etapa</td><td>El grupo de clase</td></tr>
+<tr><td><b>Unidad de análisis</b></td><td>Aquello de lo que se obtienen los datos</td><td>El estudiante</td></tr>
+</tbody>
+</table>
+
+<figure>
+<!--F08--><svg viewBox="0 0 680 330" width="680" xmlns="http://www.w3.org/2000/svg"><defs></defs><rect x="0" y="0" width="680" height="330" fill="#ffffff"/>
+<ellipse cx="250" cy="160" rx="215" ry="125" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.8" fill-opacity="0.75"/>
+<ellipse cx="410" cy="160" rx="215" ry="125" fill="#fdf1dc" stroke="#b45309" stroke-width="1.8" fill-opacity="0.55"/>
+<ellipse cx="360" cy="170" rx="105" ry="72" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.8"/>
+<ellipse cx="345" cy="180" rx="58" ry="38" fill="#bfe3dc" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="16" y="22" font-size="12.5" text-anchor="start" fill="#1f3a5f" font-weight="700">POBLACIÓN OBJETIVO</text>
+<text x="16" y="38" font-size="10.5" text-anchor="start" fill="#1f3a5f">(a quién queremos conocer)</text>
+<text x="664" y="22" font-size="12.5" text-anchor="end" fill="#b45309" font-weight="700">POBLACIÓN MARCO</text>
+<text x="664" y="38" font-size="10.5" text-anchor="end" fill="#b45309">(a quién lista el marco)</text>
+<text x="112" y="150" font-size="11.5" text-anchor="middle" fill="#b3261e" font-weight="700">Infracobertura</text>
+<text x="112" y="166" font-size="10.5" text-anchor="middle" fill="#1c2733">objetivo que no</text>
+<text x="112" y="180" font-size="10.5" text-anchor="middle" fill="#1c2733">está en el marco</text>
+<text x="112" y="200" font-size="9.8" text-anchor="middle" fill="#4a5a6a">(p. ej., matriculados</text>
+<text x="112" y="213" font-size="9.8" text-anchor="middle" fill="#4a5a6a">tras extraer el listado)</text>
+<text x="550" y="150" font-size="11.5" text-anchor="middle" fill="#b3261e" font-weight="700">Sobrecobertura</text>
+<text x="550" y="166" font-size="10.5" text-anchor="middle" fill="#1c2733">está en el marco</text>
+<text x="550" y="180" font-size="10.5" text-anchor="middle" fill="#1c2733">pero no es objetivo</text>
+<text x="550" y="200" font-size="9.8" text-anchor="middle" fill="#4a5a6a">(p. ej., bajas, duplicados,</text>
+<text x="550" y="213" font-size="9.8" text-anchor="middle" fill="#4a5a6a">anulaciones de matrícula)</text>
+<text x="360" y="128" font-size="11.5" text-anchor="middle" fill="#0f766e" font-weight="700">MUESTRA (n)</text>
+<text x="345" y="178" font-size="11" text-anchor="middle" fill="#1c2733" font-weight="700">Respondientes</text>
+<text x="345" y="192" font-size="10" text-anchor="middle" fill="#1c2733">(muestra efectiva)</text>
+<text x="428" y="208" font-size="10" text-anchor="middle" fill="#b3261e" font-weight="600">no</text>
+<text x="428" y="220" font-size="10" text-anchor="middle" fill="#b3261e" font-weight="600">respuesta</text>
+<text x="340" y="312" font-size="10.3" text-anchor="middle" fill="#4a5a6a">Error de cobertura = diferencia entre población objetivo y marco · Error de muestreo = observar n y no N · Error de no respuesta</text>
+</svg><!--/F08-->
+<figcaption>Población objetivo, marco, muestra y respondientes. La infracobertura y la sobrecobertura son los dos defectos del marco.</figcaption>
+</figure>
+
+<ul>
+<li><span class="term">Infracobertura</span>: unidades de la población que no están en el marco (estudiantes matriculados después de extraer el listado). Es el defecto más grave, porque no tienen posibilidad de ser elegidos y no se detecta desde la propia muestra.</li>
+<li><span class="term">Sobrecobertura</span>: el marco contiene unidades que no pertenecen a la población (bajas) o <b>duplicadas</b>.</li>
+</ul>
+
+<p>Un <span class="term">censo</span> pregunta a toda la población; un <span class="term">muestreo</span>, a una parte. En la universidad es habitual la <b>encuesta censal</b>: se invita a todos por correo electrónico, porque enviar más invitaciones no cuesta más. Pero que se <i>invite</i> a todos no significa que se tenga un censo: los que responden son una <b>parte autoseleccionada</b>, y su error principal no es el de muestreo, sino el de <b>no respuesta</b>.</p>
+
+<h3>Muestreo probabilístico y no probabilístico</h3>
+
+<div class="caja clave" data-titulo="El criterio que los separa">
+<p>En el <b>muestreo probabilístico</b> cada unidad de la población tiene una <b>probabilidad conocida y distinta de cero</b> de ser elegida, y la selección se hace <b>al azar</b>. Es el único que permite <b>calcular el error de muestreo</b> y generalizar los resultados a la población con fundamento estadístico. En el <b>no probabilístico</b> interviene el criterio de quien selecciona o la disponibilidad de las personas: no se puede calcular el error.</p>
+</div>
+
+<h4>Tipos de muestreo probabilístico</h4>
+
+<figure>
+<!--F09--><svg viewBox="0 0 680 330" width="680" xmlns="http://www.w3.org/2000/svg"><defs></defs><rect x="0" y="0" width="680" height="330" fill="#ffffff"/>
+<text x="89" y="22" font-size="13" text-anchor="middle" fill="#1f3a5f" font-weight="700">Aleatorio simple</text>
+<text x="89" y="40" font-size="10.5" text-anchor="middle" fill="#4a5a6a">n = 12 al azar entre N = 60</text>
+<rect x="14" y="56" width="150" height="200" rx="6" fill="#fff" stroke="#c5cfd9" stroke-width="1" />
+<circle cx="29" cy="76" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="42.3" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="55.6" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="68.9" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="82.2" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="95.5" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="108.8" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="122.1" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="135.4" cy="76" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="148.7" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="29" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="42.3" cy="108" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="55.6" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="68.9" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="82.2" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="95.5" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="108.8" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="122.1" cy="108" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="135.4" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="148.7" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="29" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="42.3" cy="140" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="55.6" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="68.9" cy="140" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="82.2" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="95.5" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="108.8" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="122.1" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="135.4" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="148.7" cy="140" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="29" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="42.3" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="55.6" cy="172" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="68.9" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="82.2" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="95.5" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="108.8" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="122.1" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="135.4" cy="172" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="148.7" cy="172" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="29" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="42.3" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="55.6" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="68.9" cy="204" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="82.2" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="95.5" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="108.8" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="122.1" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="135.4" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="148.7" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="29" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="42.3" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="55.6" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="68.9" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="82.2" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="95.5" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="108.8" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="122.1" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="135.4" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="148.7" cy="236" r="4.3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="255" y="22" font-size="13" text-anchor="middle" fill="#0f766e" font-weight="700">Sistemático</text>
+<text x="255" y="40" font-size="10.5" text-anchor="middle" fill="#4a5a6a">k = N/n = 5; arranque 3</text>
+<rect x="180" y="56" width="150" height="200" rx="6" fill="#fff" stroke="#c5cfd9" stroke-width="1" />
+<circle cx="195" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="208.3" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="221.6" cy="76" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="234.9" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="248.2" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="261.5" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="274.8" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="288.1" cy="76" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="301.4" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="314.7" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="195" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="208.3" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="221.6" cy="108" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="234.9" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="248.2" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="261.5" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="274.8" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="288.1" cy="108" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="301.4" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="314.7" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="195" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="208.3" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="221.6" cy="140" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="234.9" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="248.2" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="261.5" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="274.8" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="288.1" cy="140" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="301.4" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="314.7" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="195" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="208.3" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="221.6" cy="172" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="234.9" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="248.2" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="261.5" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="274.8" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="288.1" cy="172" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="301.4" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="314.7" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="195" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="208.3" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="221.6" cy="204" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="234.9" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="248.2" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="261.5" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="274.8" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="288.1" cy="204" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="301.4" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="314.7" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="195" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="208.3" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="221.6" cy="236" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="234.9" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="248.2" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="261.5" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="274.8" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="288.1" cy="236" r="4.3" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="301.4" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="314.7" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<text x="421" y="22" font-size="13" text-anchor="middle" fill="#b45309" font-weight="700">Estratificado</text>
+<text x="421" y="40" font-size="10.5" text-anchor="middle" fill="#4a5a6a">3 estratos; 4 en cada uno</text>
+<rect x="346" y="56" width="150" height="200" rx="6" fill="#fff" stroke="#c5cfd9" stroke-width="1" />
+<rect x="350" y="61" width="142" height="62" rx="4" fill="#e8f0f8" stroke="none" stroke-width="0" />
+<rect x="350" y="125" width="142" height="62" rx="4" fill="#fdf1dc" stroke="none" stroke-width="0" />
+<rect x="350" y="189" width="142" height="62" rx="4" fill="#e3f4f1" stroke="none" stroke-width="0" />
+<circle cx="361" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="374.3" cy="76" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="387.6" cy="76" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="400.9" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="414.2" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="427.5" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="440.8" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="454.1" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="467.4" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="480.7" cy="76" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="361" cy="108" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="374.3" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="387.6" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="400.9" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="414.2" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="427.5" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="440.8" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="454.1" cy="108" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="467.4" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="480.7" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="361" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="374.3" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="387.6" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="400.9" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="414.2" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="427.5" cy="140" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="440.8" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="454.1" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="467.4" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="480.7" cy="140" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="361" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="374.3" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="387.6" cy="172" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="400.9" cy="172" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="414.2" cy="172" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="427.5" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="440.8" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="454.1" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="467.4" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="480.7" cy="172" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="361" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="374.3" cy="204" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="387.6" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="400.9" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="414.2" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="427.5" cy="204" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="440.8" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="454.1" cy="204" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="467.4" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="480.7" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="361" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="374.3" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="387.6" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="400.9" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="414.2" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="427.5" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="440.8" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="454.1" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="467.4" cy="236" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="480.7" cy="236" r="4.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<text x="587" y="22" font-size="13" text-anchor="middle" fill="#5b3f8c" font-weight="700">Conglomerados</text>
+<text x="587" y="40" font-size="10.5" text-anchor="middle" fill="#4a5a6a">10 grupos; 2 enteros</text>
+<rect x="512" y="56" width="150" height="200" rx="6" fill="#fff" stroke="#c5cfd9" stroke-width="1" />
+<rect x="518" y="62" width="25.5" height="92" rx="4" fill="#fafbfc" stroke="#c5cfd9" stroke-width="0.8" />
+<rect x="546.2" y="62" width="25.5" height="92" rx="4" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.2" />
+<rect x="574.4" y="62" width="25.5" height="92" rx="4" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.2" />
+<rect x="602.6" y="62" width="25.5" height="92" rx="4" fill="#fafbfc" stroke="#c5cfd9" stroke-width="0.8" />
+<rect x="630.8" y="62" width="25.5" height="92" rx="4" fill="#fafbfc" stroke="#c5cfd9" stroke-width="0.8" />
+<rect x="518" y="158" width="25.5" height="92" rx="4" fill="#fafbfc" stroke="#c5cfd9" stroke-width="0.8" />
+<rect x="546.2" y="158" width="25.5" height="92" rx="4" fill="#fafbfc" stroke="#c5cfd9" stroke-width="0.8" />
+<rect x="574.4" y="158" width="25.5" height="92" rx="4" fill="#fafbfc" stroke="#c5cfd9" stroke-width="0.8" />
+<rect x="602.6" y="158" width="25.5" height="92" rx="4" fill="#fafbfc" stroke="#c5cfd9" stroke-width="0.8" />
+<rect x="630.8" y="158" width="25.5" height="92" rx="4" fill="#fafbfc" stroke="#c5cfd9" stroke-width="0.8" />
+<circle cx="525.5" cy="80" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="536" cy="80" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="553.7" cy="80" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="564.2" cy="80" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="581.9" cy="80" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="592.4" cy="80" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="610.1" cy="80" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="620.6" cy="80" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="638.3" cy="80" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="648.8" cy="80" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="525.5" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="536" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="553.7" cy="108" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="564.2" cy="108" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="581.9" cy="108" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="592.4" cy="108" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="610.1" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="620.6" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="638.3" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="648.8" cy="108" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="525.5" cy="136" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="536" cy="136" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="553.7" cy="136" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="564.2" cy="136" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="581.9" cy="136" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="592.4" cy="136" r="4.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="610.1" cy="136" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="620.6" cy="136" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="638.3" cy="136" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="648.8" cy="136" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="525.5" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="536" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="553.7" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="564.2" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="581.9" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="592.4" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="610.1" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="620.6" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="638.3" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="648.8" cy="176" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="525.5" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="536" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="553.7" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="564.2" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="581.9" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="592.4" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="610.1" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="620.6" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="638.3" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="648.8" cy="204" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="525.5" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="536" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="553.7" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="564.2" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="581.9" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="592.4" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="610.1" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="620.6" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="638.3" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<circle cx="648.8" cy="232" r="3.2" fill="#c5cfd9" stroke="none" stroke-width="1"/>
+<text x="340" y="284" font-size="11" text-anchor="middle" fill="#4a5a6a">● unidad seleccionada      ● unidad no seleccionada</text>
+<text x="340" y="308" font-size="10" text-anchor="middle" fill="#4a5a6a">Estratificado: se muestrea en TODOS los estratos (homogéneos por dentro) · Conglomerados: solo en ALGUNOS grupos (heterogéneos por dentro)</text>
+</svg><!--/F09-->
+<figcaption>Cómo se elige la muestra en los cuatro tipos básicos de muestreo probabilístico.</figcaption>
+</figure>
+
+<table class="compacta">
+<thead><tr><th>Tipo</th><th>Procedimiento</th><th>Ventajas e inconvenientes</th></tr></thead>
+<tbody>
+<tr><td><b>Aleatorio simple</b></td><td>Se numeran las N unidades y se eligen n al azar. Todas tienen la misma probabilidad, n/N, y también todas las muestras posibles</td><td>Sencillo en teoría; exige un listado completo; no aprovecha la información previa</td></tr>
+<tr><td><b>Sistemático</b></td><td>Se calcula el <b>coeficiente de elevación</b> \(k = N/n\), se elige al azar un arranque entre 1 y k, y se toma uno de cada k</td><td>Muy fácil de aplicar; peligroso si la lista tiene una <b>periodicidad</b> que coincide con k</td></tr>
+<tr><td><b>Estratificado</b></td><td>Se divide la población en <b>estratos homogéneos por dentro y distintos entre sí</b> (centros) y se extrae una muestra en <b>todos</b></td><td>Mayor precisión con la misma n; garantiza la presencia de todos los grupos; exige conocer el estrato de cada unidad</td></tr>
+<tr><td><b>Por conglomerados</b></td><td>Se divide la población en grupos naturales <b>heterogéneos por dentro y parecidos entre sí</b> (grupos de clase), se eligen al azar <b>algunos</b> y se encuesta a todos sus miembros</td><td>Barato, no exige el listado completo; <b>menor precisión</b> para la misma n</td></tr>
+<tr><td><b>Polietápico</b></td><td>Varias etapas: se eligen centros, dentro grupos, dentro estudiantes</td><td>Encuestas grandes y dispersas</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Muestreo sistemático">
+<p>Listado de 1.200 estudiantes; se quieren 300. \(k = 1.200/300 = 4\). Se elige al azar un número entre 1 y 4, por ejemplo 3: se seleccionan el 3.º, 7.º, 11.º, 15.º…, hasta el 1.199.º.</p>
+</div>
+
+<div class="caja examen" data-titulo="Estratos y conglomerados: justo al revés">
+<table class="compacta">
+<thead><tr><th></th><th>Estratos</th><th>Conglomerados</th></tr></thead>
+<tbody>
+<tr><td>Por dentro</td><td>Homogéneos</td><td>Heterogéneos (cada uno, una «miniatura» de la población)</td></tr>
+<tr><td>Entre sí</td><td>Diferentes</td><td>Parecidos</td></tr>
+<tr><td>¿Cuántos se muestrean?</td><td><b>Todos</b> (una parte de cada uno)</td><td><b>Algunos</b> (enteros o por etapas)</td></tr>
+<tr><td>Efecto en la precisión</td><td>La mejora</td><td>La empeora</td></tr>
+<tr><td>Motivo para usarlo</td><td>Precisión y resultados por subgrupo</td><td>Coste y falta de listado</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>El reparto de la muestra entre los estratos: afijación</h4>
+
+<table class="compacta">
+<thead><tr><th>Afijación</th><th>Reparto</th><th>Fórmula</th></tr></thead>
+<tbody>
+<tr><td><b>Simple</b> o uniforme</td><td>El mismo número en cada estrato. Garantiza resultados para estratos pequeños, pero exige ponderar el total</td><td>\(n_h = n/L\)</td></tr>
+<tr><td><b>Proporcional</b></td><td>Según el <b>tamaño</b> del estrato. Muestra autoponderada</td><td>\(n_h = n\,\dfrac{N_h}{N}\)</td></tr>
+<tr><td><b>Óptima</b> (de Neyman)</td><td>Según el <b>tamaño y la dispersión</b>: más entrevistas donde hay más variabilidad</td><td>\(n_h = n\,\dfrac{N_h S_h}{\sum N_h S_h}\)</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Repartir 240 encuestas entre tres centros">
+<p>Centros con 600, 400 y 200 estudiantes (N = 1.200) y desviaciones típicas de la satisfacción 1; 1,5 y 2.</p>
+<ul>
+<li><b>Simple</b>: 80, 80 y 80.</li>
+<li><b>Proporcional</b>: \(240\cdot\frac{600}{1200} = 120\); \(240\cdot\frac{400}{1200} = 80\); \(240\cdot\frac{200}{1200} = 40\).</li>
+<li><b>Óptima</b>: \(N_hS_h\) = 600, 600 y 400, que suman 1.600. \(240\cdot\frac{600}{1600} = 90\); 90; \(240\cdot\frac{400}{1600} = 60\). El centro pequeño recibe más encuestas que en la proporcional porque sus opiniones están más dispersas.</li>
+</ul>
+</div>
+
+<h4>El efecto de diseño</h4>
+<p>Los estudiantes de un mismo grupo se parecen entre sí: preguntar a 20 de la misma clase aporta menos información que preguntar a 20 de clases distintas. El <span class="term">efecto de diseño</span> (<i>deff</i>) mide cuántas veces aumenta la varianza respecto al muestreo aleatorio simple:</p>
+<div class="formula">\[ deff = 1 + (m-1)\,\rho \]</div>
+<p>donde \(m\) es el número de entrevistas por conglomerado y \(\rho\) la correlación intraclase (parecido interno). Con \(m = 20\) y \(\rho = 0{,}05\): \(deff = 1 + 19\cdot0{,}05 = 1{,}95\). Una muestra de 400 equivale a una aleatoria simple de \(400/1{,}95 = 205\). En el estratificado, \(deff\) suele ser menor que 1.</p>
+
+<h4>Tipos de muestreo no probabilístico</h4>
+
+<table class="compacta">
+<thead><tr><th>Tipo</th><th>En qué consiste</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>De conveniencia</b> (accidental)</td><td>Se encuesta a quien está disponible</td><td>Estudiantes que pasan por la cafetería</td></tr>
+<tr><td><b>Por cuotas</b></td><td>Se fijan cuántas personas de cada perfil (sexo, curso) y el entrevistador elige a quién hasta completarlas</td><td>50 mujeres de 1.º, 40 hombres de 1.º… Se parece al estratificado, pero <b>sin azar</b> en la selección final</td></tr>
+<tr><td><b>Intencional</b> (opinático, de juicio)</td><td>El investigador elige a quienes considera representativos o informados</td><td>Entrevistar a los coordinadores de máster</td></tr>
+<tr><td><b>Bola de nieve</b></td><td>Cada persona encuestada propone a otras</td><td>Poblaciones difíciles de localizar, como egresados en el extranjero</td></tr>
+<tr><td><b>Autoselección</b> (voluntarios)</td><td>Responde quien quiere</td><td>Enlace abierto en la web</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Muestreo">
+<ul>
+<li>Probabilístico = azar y probabilidad conocida → error calculable.</li>
+<li>Sistemático: \(k = N/n\), arranque aleatorio. Estratificado: todos los estratos, homogéneos. Conglomerados: algunos, heterogéneos.</li>
+<li>Afijación simple, proporcional (tamaño), óptima (tamaño × dispersión).</li>
+<li>Cuotas ≠ estratificado: en las cuotas no hay azar en la elección final.</li>
+</ul>
+</div>
+
+<h2>Tamaño de la muestra y margen de error</h2>
+
+<h3>Error de muestreo, error típico e intervalo de confianza</h3>
+
+<p>Si se extraen dos muestras de la misma población se obtienen dos porcentajes ligeramente distintos. Esa variación debida al azar es el <span class="term">error de muestreo</span>. Su magnitud media es el <span class="term">error típico</span> (o estándar) del estimador:</p>
+
+<div class="formula">\[ \text{de una proporción: } \sqrt{\frac{p\,q}{n}} \quad (q = 1-p) \qquad\qquad \text{de una media: } \frac{s}{\sqrt{n}} \]</div>
+
+<p>Con muestras suficientemente grandes, el <b>teorema central del límite</b> asegura que los resultados de las distintas muestras posibles se distribuyen en forma de campana alrededor del valor verdadero. En una normal, el 95 % de los casos está a menos de 1,96 desviaciones típicas del centro; de ahí el <span class="term">margen de error</span> y el <span class="term">intervalo de confianza</span>:</p>
+
+<figure>
+<!--F10--><svg viewBox="0 0 680 300" width="680" xmlns="http://www.w3.org/2000/svg"><defs></defs><rect x="0" y="0" width="680" height="300" fill="#ffffff"/>
+<path d="M182.1,230 L182.1,202.2 L182.9,201.6 L186.9,198.8 L191,195.7 L195,192.4 L199,188.9 L203.1,185.2 L207.1,181.3 L211.1,177.2 L215.1,172.9 L219.2,168.3 L223.2,163.6 L227.2,158.7 L231.2,153.6 L235.3,148.4 L239.3,143 L243.3,137.5 L247.4,131.9 L251.4,126.3 L255.4,120.5 L259.4,114.8 L263.5,109 L267.5,103.3 L271.5,97.6 L275.6,92.1 L279.6,86.6 L283.6,81.3 L287.6,76.2 L291.7,71.3 L295.7,66.7 L299.7,62.3 L303.8,58.3 L307.8,54.6 L311.8,51.3 L315.8,48.4 L319.9,45.9 L323.9,43.8 L327.9,42.2 L331.9,41 L336,40.3 L340,40 L344,40.3 L348.1,41 L352.1,42.2 L356.1,43.8 L360.1,45.9 L364.2,48.4 L368.2,51.3 L372.2,54.6 L376.2,58.3 L380.3,62.3 L384.3,66.7 L388.3,71.3 L392.4,76.2 L396.4,81.3 L400.4,86.6 L404.4,92.1 L408.5,97.6 L412.5,103.3 L416.5,109 L420.6,114.8 L424.6,120.5 L428.6,126.3 L432.6,131.9 L436.7,137.5 L440.7,143 L444.7,148.4 L448.8,153.6 L452.8,158.7 L456.8,163.6 L460.8,168.3 L464.9,172.9 L468.9,177.2 L472.9,181.3 L476.9,185.2 L481,188.9 L485,192.4 L489,195.7 L493.1,198.8 L497.1,201.6 L497.9,202.2 L497.9,230 Z" stroke="none" fill="#e8f0f8" stroke-width="0"/>
+<path d="M50,230 L50,229.7 L54,229.7 L58.1,229.6 L62.1,229.5 L66.1,229.4 L70.1,229.3 L74.2,229.2 L78.2,229 L82.2,228.9 L86.3,228.7 L90.3,228.4 L94.3,228.2 L98.3,227.9 L102.4,227.6 L106.4,227.2 L110.4,226.7 L114.4,226.2 L118.5,225.7 L122.5,225 L126.5,224.3 L130.6,223.5 L134.6,222.6 L138.6,221.7 L142.6,220.6 L146.7,219.3 L150.7,218 L154.7,216.5 L158.8,214.9 L162.8,213.1 L166.8,211.2 L170.8,209.1 L174.9,206.8 L178.9,204.3 L182.1,202.2 L182.1,230 Z" stroke="none" fill="#f3c9c5" stroke-width="0"/>
+<path d="M497.9,230 L497.9,202.2 L501.1,204.3 L505.1,206.8 L509.2,209.1 L513.2,211.2 L517.2,213.1 L521.2,214.9 L525.3,216.5 L529.3,218 L533.3,219.3 L537.4,220.6 L541.4,221.7 L545.4,222.6 L549.4,223.5 L553.5,224.3 L557.5,225 L561.5,225.7 L565.6,226.2 L569.6,226.7 L573.6,227.2 L577.6,227.6 L581.7,227.9 L585.7,228.2 L589.7,228.4 L593.8,228.7 L597.8,228.9 L601.8,229 L605.8,229.2 L609.9,229.3 L613.9,229.4 L617.9,229.5 L621.9,229.6 L626,229.7 L630,229.7 L630,230 Z" stroke="none" fill="#f3c9c5" stroke-width="0"/>
+<path d="M50,229.7 L54,229.7 L58.1,229.6 L62.1,229.5 L66.1,229.4 L70.1,229.3 L74.2,229.2 L78.2,229 L82.2,228.9 L86.3,228.7 L90.3,228.4 L94.3,228.2 L98.3,227.9 L102.4,227.6 L106.4,227.2 L110.4,226.7 L114.4,226.2 L118.5,225.7 L122.5,225 L126.5,224.3 L130.6,223.5 L134.6,222.6 L138.6,221.7 L142.6,220.6 L146.7,219.3 L150.7,218 L154.7,216.5 L158.8,214.9 L162.8,213.1 L166.8,211.2 L170.8,209.1 L174.9,206.8 L178.9,204.3 L182.9,201.6 L186.9,198.8 L191,195.7 L195,192.4 L199,188.9 L203.1,185.2 L207.1,181.3 L211.1,177.2 L215.1,172.9 L219.2,168.3 L223.2,163.6 L227.2,158.7 L231.2,153.6 L235.3,148.4 L239.3,143 L243.3,137.5 L247.4,131.9 L251.4,126.3 L255.4,120.5 L259.4,114.8 L263.5,109 L267.5,103.3 L271.5,97.6 L275.6,92.1 L279.6,86.6 L283.6,81.3 L287.6,76.2 L291.7,71.3 L295.7,66.7 L299.7,62.3 L303.8,58.3 L307.8,54.6 L311.8,51.3 L315.8,48.4 L319.9,45.9 L323.9,43.8 L327.9,42.2 L331.9,41 L336,40.3 L340,40 L344,40.3 L348.1,41 L352.1,42.2 L356.1,43.8 L360.1,45.9 L364.2,48.4 L368.2,51.3 L372.2,54.6 L376.2,58.3 L380.3,62.3 L384.3,66.7 L388.3,71.3 L392.4,76.2 L396.4,81.3 L400.4,86.6 L404.4,92.1 L408.5,97.6 L412.5,103.3 L416.5,109 L420.6,114.8 L424.6,120.5 L428.6,126.3 L432.6,131.9 L436.7,137.5 L440.7,143 L444.7,148.4 L448.8,153.6 L452.8,158.7 L456.8,163.6 L460.8,168.3 L464.9,172.9 L468.9,177.2 L472.9,181.3 L476.9,185.2 L481,188.9 L485,192.4 L489,195.7 L493.1,198.8 L497.1,201.6 L501.1,204.3 L505.1,206.8 L509.2,209.1 L513.2,211.2 L517.2,213.1 L521.2,214.9 L525.3,216.5 L529.3,218 L533.3,219.3 L537.4,220.6 L541.4,221.7 L545.4,222.6 L549.4,223.5 L553.5,224.3 L557.5,225 L561.5,225.7 L565.6,226.2 L569.6,226.7 L573.6,227.2 L577.6,227.6 L581.7,227.9 L585.7,228.2 L589.7,228.4 L593.8,228.7 L597.8,228.9 L601.8,229 L605.8,229.2 L609.9,229.3 L613.9,229.4 L617.9,229.5 L621.9,229.6 L626,229.7 L630,229.7" stroke="#1f3a5f" fill="none" stroke-width="2"/>
+<line x1="50" y1="230" x2="630" y2="230" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="98.3" y1="230" x2="98.3" y2="235" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="98.3" y="249" font-size="11" text-anchor="middle" fill="#4a5a6a">−3</text>
+<line x1="178.9" y1="230" x2="178.9" y2="235" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="178.9" y="249" font-size="11" text-anchor="middle" fill="#4a5a6a">−2</text>
+<line x1="259.4" y1="230" x2="259.4" y2="235" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="259.4" y="249" font-size="11" text-anchor="middle" fill="#4a5a6a">−1</text>
+<line x1="340" y1="230" x2="340" y2="235" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="340" y="249" font-size="11" text-anchor="middle" fill="#4a5a6a">0</text>
+<line x1="420.6" y1="230" x2="420.6" y2="235" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="420.6" y="249" font-size="11" text-anchor="middle" fill="#4a5a6a">1</text>
+<line x1="501.1" y1="230" x2="501.1" y2="235" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="501.1" y="249" font-size="11" text-anchor="middle" fill="#4a5a6a">2</text>
+<line x1="581.7" y1="230" x2="581.7" y2="235" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="581.7" y="249" font-size="11" text-anchor="middle" fill="#4a5a6a">3</text>
+<line x1="182.1" y1="230" x2="182.1" y2="168.2" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="182.1" y="162.2" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="700">z = −1,96</text>
+<line x1="497.9" y1="230" x2="497.9" y2="168.2" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="497.9" y="162.2" font-size="12" text-anchor="middle" fill="#b3261e" font-weight="700">z = +1,96</text>
+<text x="340" y="150" font-size="22" text-anchor="middle" fill="#1f3a5f" font-weight="700">95 %</text>
+<text x="340" y="170" font-size="11.5" text-anchor="middle" fill="#1f3a5f">nivel de confianza (1 − α)</text>
+<text x="118.5" y="190" font-size="11.5" text-anchor="middle" fill="#b3261e" font-weight="700">2,5 %</text>
+<text x="561.5" y="190" font-size="11.5" text-anchor="middle" fill="#b3261e" font-weight="700">2,5 %</text>
+<text x="118.5" y="176" font-size="11" text-anchor="middle" fill="#b3261e">α/2</text>
+<text x="561.5" y="176" font-size="11" text-anchor="middle" fill="#b3261e">α/2</text>
+<text x="340" y="272" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">valor tipificado z (número de errores típicos que nos alejamos del centro)</text>
+<text x="340" y="291" font-size="11" text-anchor="middle" fill="#4a5a6a">Otros niveles:  90 % → z = 1,645   ·   95,5 % → z = 2   ·   99 % → z = 2,576</text>
+</svg><!--/F10-->
+<figcaption>El valor z = 1,96 deja un 2,5 % en cada cola y encierra el 95 % central.</figcaption>
+</figure>
+
+<div class="formula">\[ e = z\,\sqrt{\frac{pq}{n}} \qquad\qquad IC = p \pm e \qquad\qquad \text{(media: } \bar{x} \pm z\,\frac{s}{\sqrt{n}}) \]</div>
+
+<table class="num compacta">
+<thead><tr><th>Nivel de confianza</th><th>90 %</th><th>95 %</th><th>95,5 %</th><th>99 %</th></tr></thead>
+<tbody><tr><td>z</td><td>1,645</td><td><b>1,96</b></td><td><b>2</b></td><td>2,576</td></tr></tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Intervalo de una proporción y de una media">
+<ul>
+<li>De 400 encuestados, el 72 % está satisfecho. \(e = 1{,}96\sqrt{\frac{0{,}72\cdot0{,}28}{400}} = 1{,}96\cdot0{,}02245 = 0{,}044\). IC del 95 %: 72 % ± 4,4 = de 67,6 % a 76,4 %.</li>
+<li>Media 3,8 y desviación típica 1 con 400 respuestas. \(e = 1{,}96\cdot\frac{1}{20} = 0{,}098\). IC: de 3,70 a 3,90.</li>
+</ul>
+</div>
+
+<div class="caja error" data-titulo="Qué significa «95 % de confianza»">
+<p>Significa que, si se repitiera el muestreo muchas veces, el 95 % de los intervalos así construidos contendría el valor de la población. <b>No</b> significa que el 95 % de las personas esté entre esos límites, ni que haya un 5 % de respuestas erróneas.</p>
+</div>
+
+<h3>Cuántas encuestas hacen falta: población grande</h3>
+
+<div class="caja demo" data-titulo="Deducción de la fórmula del tamaño">
+<ol class="pasos">
+<li>Se parte del margen de error: \(e = z\sqrt{\dfrac{pq}{n}}\).</li>
+<li>Se elevan al cuadrado los dos miembros: \(e^2 = z^2\,\dfrac{pq}{n}\).</li>
+<li>Se despeja n: \(\displaystyle n_0 = \frac{z^2\,p\,q}{e^2}\).</li>
+</ol>
+</div>
+
+<p>¿Qué valor se pone en \(p\), si es precisamente lo que se quiere averiguar? El producto \(pq\) es máximo cuando \(p = q = 0{,}5\) (vale 0,25; con \(p = 0{,}8\), 0,16; con \(p = 0{,}9\), 0,09). Usar 0,5 es ponerse en el <b>caso más desfavorable</b>, el de <b>máxima indeterminación</b>: garantiza que el error no superará el previsto sea cual sea el resultado.</p>
+
+<div class="caja ejemplo" data-titulo="Los dos tamaños más famosos">
+<p>Confianza del 95 %, \(p = q = 0{,}5\):</p>
+<ul>
+<li>Error ±5 %: \(n_0 = \dfrac{1{,}96^2\cdot0{,}25}{0{,}05^2} = \dfrac{0{,}9604}{0{,}0025} = 384{,}16 \rightarrow\) <b>385</b> (se redondea siempre <b>hacia arriba</b>).</li>
+<li>Error ±3 %: \(\dfrac{0{,}9604}{0{,}0009} = 1.067{,}1 \rightarrow\) <b>1.068</b>.</li>
+</ul>
+<p>Con el redondeo \(z = 2\) (confianza del 95,5 %) salen 400 y 1.112. Conviene reconocer ambos pares de números.</p>
+</div>
+
+<p>Si se estima una <b>media</b>, la fórmula es \(n_0 = \left(\dfrac{z\,\sigma}{e}\right)^2\). Con \(\sigma = 1{,}2\) (de una encuesta anterior) y error de ±0,1 puntos: \((1{,}96\cdot1{,}2/0{,}1)^2 = 23{,}52^2 = 553{,}2 \rightarrow 554\).</p>
+
+<h3>Población finita: la corrección</h3>
+
+<p>Cuando la población es pequeña, encuestar a una parte apreciable de ella reduce el error. Se aplica la <span class="term">corrección por población finita</span> (en la práctica, cuando la muestra supera el 5 % de la población):</p>
+
+<div class="formula">\[ n = \frac{n_0}{1 + \dfrac{n_0 - 1}{N}} \qquad\text{o, en una sola fórmula,}\qquad n = \frac{N\,z^2\,pq}{e^2(N-1) + z^2\,pq} \]</div>
+
+<p>(Las dos son equivalentes. Muchos manuales simplifican \(n_0 - 1\) por \(n_0\); la diferencia es de una fracción de encuesta.)</p>
+
+<div class="caja ejemplo" data-titulo="Máster con 1.200 estudiantes, error ±5 %, confianza 95 %">
+<p>\(n = \dfrac{384{,}16}{1 + \frac{383{,}16}{1.200}} = \dfrac{384{,}16}{1{,}3193} = 291{,}2 \rightarrow 292\) encuestas. Si se espera una tasa de respuesta del 40 %, hay que <b>invitar</b> a \(292/0{,}40 = 730\) personas.</p>
+</div>
+
+<table class="num compacta">
+<thead><tr><th>Población N</th><th>100</th><th>200</th><th>500</th><th>1.000</th><th>2.000</th><th>5.000</th><th>10.000</th><th>100.000</th><th>Infinita</th></tr></thead>
+<tbody>
+<tr><td>n para ±5 %</td><td>80</td><td>132</td><td>218</td><td>278</td><td>323</td><td>357</td><td>370</td><td>383</td><td>385</td></tr>
+<tr><td>n para ±3 %</td><td>92</td><td>169</td><td>341</td><td>517</td><td>697</td><td>880</td><td>965</td><td>1.056</td><td>1.068</td></tr>
+</tbody>
+</table>
+
+<figure>
+<!--F11--><svg viewBox="0 0 680 360" width="680" xmlns="http://www.w3.org/2000/svg"><defs></defs><rect x="0" y="0" width="680" height="360" fill="#ffffff"/>
+<line x1="70" y1="300" x2="640" y2="300" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="70" y1="300" x2="70" y2="30" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="65" y1="300" x2="70" y2="300" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="304" font-size="11" text-anchor="end" fill="#4a5a6a">0</text>
+<line x1="65" y1="255" x2="70" y2="255" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="259" font-size="11" text-anchor="end" fill="#4a5a6a">200</text>
+<line x1="70" y1="255" x2="640" y2="255" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="210" x2="70" y2="210" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="214" font-size="11" text-anchor="end" fill="#4a5a6a">400</text>
+<line x1="70" y1="210" x2="640" y2="210" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="165" x2="70" y2="165" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="169" font-size="11" text-anchor="end" fill="#4a5a6a">600</text>
+<line x1="70" y1="165" x2="640" y2="165" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="120" x2="70" y2="120" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="124" font-size="11" text-anchor="end" fill="#4a5a6a">800</text>
+<line x1="70" y1="120" x2="640" y2="120" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="75" x2="70" y2="75" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="79" font-size="11" text-anchor="end" fill="#4a5a6a">1000</text>
+<line x1="70" y1="75" x2="640" y2="75" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="30" x2="70" y2="30" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="34" font-size="11" text-anchor="end" fill="#4a5a6a">1200</text>
+<line x1="70" y1="30" x2="640" y2="30" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="70" y1="300" x2="70" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="70" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">100</text>
+<line x1="127.2" y1="300" x2="127.2" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="127.2" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">200</text>
+<line x1="202.8" y1="300" x2="202.8" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="202.8" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">500</text>
+<line x1="260" y1="300" x2="260" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="260" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">1.000</text>
+<line x1="317.2" y1="300" x2="317.2" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="317.2" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">2.000</text>
+<line x1="392.8" y1="300" x2="392.8" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="392.8" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">5.000</text>
+<line x1="450" y1="300" x2="450" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="450" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">10.000</text>
+<line x1="582.8" y1="300" x2="582.8" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="582.8" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">50.000</text>
+<line x1="640" y1="300" x2="640" y2="305" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="640" y="319" font-size="10.5" text-anchor="middle" fill="#4a5a6a">100.000</text>
+<path d="M70,282.1 L73.8,281.4 L77.6,280.8 L81.4,280.1 L85.2,279.4 L89,278.6 L92.8,277.9 L96.6,277.1 L100.4,276.3 L104.2,275.5 L108,274.7 L111.8,273.9 L115.6,273 L119.4,272.2 L123.2,271.3 L127,270.4 L130.8,269.5 L134.6,268.6 L138.4,267.7 L142.2,266.7 L146,265.8 L149.8,264.8 L153.6,263.9 L157.4,262.9 L161.2,261.9 L165,260.9 L168.8,259.9 L172.6,258.9 L176.4,257.9 L180.2,257 L184,256 L187.8,255 L191.6,254 L195.4,253 L199.2,252 L203,251 L206.8,250 L210.6,249.1 L214.4,248.1 L218.2,247.2 L222,246.2 L225.8,245.3 L229.6,244.4 L233.4,243.5 L237.2,242.6 L241,241.7 L244.8,240.8 L248.6,240 L252.4,239.1 L256.2,238.3 L260,237.5 L263.8,236.7 L267.6,235.9 L271.4,235.2 L275.2,234.5 L279,233.7 L282.8,233 L286.6,232.3 L290.4,231.7 L294.2,231 L298,230.4 L301.8,229.8 L305.6,229.2 L309.4,228.6 L313.2,228 L317,227.5 L320.8,227 L324.6,226.4 L328.4,225.9 L332.2,225.5 L336,225 L339.8,224.6 L343.6,224.1 L347.4,223.7 L351.2,223.3 L355,222.9 L358.8,222.5 L362.6,222.2 L366.4,221.8 L370.2,221.5 L374,221.2 L377.8,220.8 L381.6,220.5 L385.4,220.2 L389.2,220 L393,219.7 L396.8,219.4 L400.6,219.2 L404.4,219 L408.2,218.7 L412,218.5 L415.8,218.3 L419.6,218.1 L423.4,217.9 L427.2,217.7 L431,217.5 L434.8,217.4 L438.6,217.2 L442.4,217 L446.2,216.9 L450,216.8 L453.8,216.6 L457.6,216.5 L461.4,216.4 L465.2,216.2 L469,216.1 L472.8,216 L476.6,215.9 L480.4,215.8 L484.2,215.7 L488,215.6 L491.8,215.5 L495.6,215.4 L499.4,215.3 L503.2,215.3 L507,215.2 L510.8,215.1 L514.6,215.1 L518.4,215 L522.2,214.9 L526,214.9 L529.8,214.8 L533.6,214.7 L537.4,214.7 L541.2,214.6 L545,214.6 L548.8,214.6 L552.6,214.5 L556.4,214.5 L560.2,214.4 L564,214.4 L567.8,214.4 L571.6,214.3 L575.4,214.3 L579.2,214.3 L583,214.2 L586.8,214.2 L590.6,214.2 L594.4,214.1 L598.2,214.1 L602,214.1 L605.8,214.1 L609.6,214 L613.4,214 L617.2,214 L621,214 L624.8,214 L628.6,213.9 L632.4,213.9 L636.2,213.9 L640,213.9" stroke="#1f3a5f" fill="none" stroke-width="2.2"/>
+<line x1="70" y1="213.6" x2="640" y2="213.6" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="636" y="207.6" font-size="10.8" text-anchor="end" fill="#1f3a5f" font-weight="600">población infinita: n₀ = 385</text>
+<text x="483.5" y="239.7" font-size="12" text-anchor="start" fill="#1f3a5f" font-weight="700">e = ±5 %</text>
+<path d="M70,279.4 L73.8,278.5 L77.6,277.6 L81.4,276.7 L85.2,275.7 L89,274.6 L92.8,273.6 L96.6,272.5 L100.4,271.3 L104.2,270.2 L108,268.9 L111.8,267.7 L115.6,266.3 L119.4,265 L123.2,263.6 L127,262.1 L130.8,260.7 L134.6,259.1 L138.4,257.5 L142.2,255.9 L146,254.2 L149.8,252.5 L153.6,250.7 L157.4,248.9 L161.2,247 L165,245.1 L168.8,243.1 L172.6,241.1 L176.4,239 L180.2,236.9 L184,234.7 L187.8,232.5 L191.6,230.3 L195.4,227.9 L199.2,225.6 L203,223.2 L206.8,220.8 L210.6,218.3 L214.4,215.8 L218.2,213.3 L222,210.7 L225.8,208.1 L229.6,205.5 L233.4,202.9 L237.2,200.2 L241,197.5 L244.8,194.8 L248.6,192 L252.4,189.3 L256.2,186.6 L260,183.8 L263.8,181 L267.6,178.3 L271.4,175.5 L275.2,172.7 L279,170 L282.8,167.3 L286.6,164.5 L290.4,161.8 L294.2,159.1 L298,156.5 L301.8,153.8 L305.6,151.2 L309.4,148.6 L313.2,146 L317,143.5 L320.8,141 L324.6,138.6 L328.4,136.2 L332.2,133.8 L336,131.4 L339.8,129.1 L343.6,126.9 L347.4,124.7 L351.2,122.5 L355,120.4 L358.8,118.4 L362.6,116.4 L366.4,114.4 L370.2,112.5 L374,110.6 L377.8,108.8 L381.6,107 L385.4,105.3 L389.2,103.6 L393,102 L396.8,100.4 L400.6,98.9 L404.4,97.4 L408.2,96 L412,94.6 L415.8,93.3 L419.6,92 L423.4,90.7 L427.2,89.5 L431,88.3 L434.8,87.2 L438.6,86.1 L442.4,85 L446.2,84 L450,83 L453.8,82.1 L457.6,81.2 L461.4,80.3 L465.2,79.5 L469,78.6 L472.8,77.9 L476.6,77.1 L480.4,76.4 L484.2,75.7 L488,75 L491.8,74.4 L495.6,73.8 L499.4,73.2 L503.2,72.6 L507,72.1 L510.8,71.6 L514.6,71.1 L518.4,70.6 L522.2,70.1 L526,69.7 L529.8,69.3 L533.6,68.8 L537.4,68.5 L541.2,68.1 L545,67.7 L548.8,67.4 L552.6,67.1 L556.4,66.7 L560.2,66.4 L564,66.2 L567.8,65.9 L571.6,65.6 L575.4,65.4 L579.2,65.1 L583,64.9 L586.8,64.7 L590.6,64.5 L594.4,64.3 L598.2,64.1 L602,63.9 L605.8,63.7 L609.6,63.5 L613.4,63.4 L617.2,63.2 L621,63.1 L624.8,62.9 L628.6,62.8 L632.4,62.7 L636.2,62.6 L640,62.4" stroke="#0f766e" fill="none" stroke-width="2.2"/>
+<line x1="70" y1="59.9" x2="640" y2="59.9" stroke="#0f766e" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="636" y="53.9" font-size="10.8" text-anchor="end" fill="#0f766e" font-weight="600">población infinita: n₀ = 1068</text>
+<text x="350.7" y="152.9" font-size="12" text-anchor="start" fill="#0f766e" font-weight="700">e = ±3 %</text>
+<line x1="275" y1="300" x2="275" y2="234.5" stroke="#b3261e" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="70" y1="234.5" x2="275" y2="234.5" stroke="#b3261e" stroke-width="1.3" stroke-dasharray="4 3"/>
+<circle cx="275" cy="234.5" r="5" fill="#b3261e" stroke="#fff" stroke-width="1.3"/>
+<text x="283" y="250.5" font-size="11.5" text-anchor="start" fill="#b3261e" font-weight="700">N = 1.200 → n = 292</text>
+<text x="355" y="342" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">Tamaño de la población N (escala logarítmica)</text>
+<text x="22" y="165" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600" transform="rotate(-90 22 165)">Tamaño de muestra necesario n</text>
+<text x="355" y="18" font-size="11.5" text-anchor="middle" fill="#4a5a6a" font-weight="600">Proporciones, p = q = 0,5, confianza 95 % (z = 1,96)</text>
+</svg><!--/F11-->
+<figcaption>Tamaño necesario según la población: a partir de unas 10.000 personas, la muestra casi deja de crecer.</figcaption>
+</figure>
+
+<div class="caja examen" data-titulo="Lo que más sorprende">
+<p>El tamaño de la muestra <b>no es un porcentaje fijo de la población</b>. Con 385 encuestas se alcanza un ±5 % tanto en una ciudad de 100.000 habitantes como en un país de 47 millones. En cambio, en un máster de 100 estudiantes hacen falta 80. «Encuestar al 10 %» no es una regla estadística.</p>
+</div>
+
+<h3>El error de una muestra ya recogida</h3>
+
+<p>Terminado el trabajo de campo, se calcula el error con las respuestas realmente obtenidas, aplicando el factor de corrección:</p>
+<div class="formula">\[ e = z\,\sqrt{\frac{pq}{n}}\;\sqrt{\frac{N-n}{N-1}} \]</div>
+<p>Con 300 respuestas de 1.200 estudiantes: \(1{,}96\sqrt{\frac{0{,}25}{300}} = 0{,}0566\); factor \(\sqrt{\frac{900}{1.199}} = 0{,}866\); \(e = 0{,}049\), un ±4,9 %. Si se censara a toda la población (n = N), el factor valdría 0: sin error de muestreo.</p>
+
+<h3>Qué ocurre al cambiar cada elemento</h3>
+
+<figure>
+<!--F12--><svg viewBox="0 0 680 330" width="680" xmlns="http://www.w3.org/2000/svg"><defs></defs><rect x="0" y="0" width="680" height="330" fill="#ffffff"/>
+<line x1="70" y1="270" x2="640" y2="270" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="70" y1="270" x2="70" y2="30" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="65" y1="270" x2="70" y2="270" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="274" font-size="11" text-anchor="end" fill="#4a5a6a">0 %</text>
+<line x1="65" y1="230" x2="70" y2="230" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="234" font-size="11" text-anchor="end" fill="#4a5a6a">2 %</text>
+<line x1="70" y1="230" x2="640" y2="230" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="190" x2="70" y2="190" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="194" font-size="11" text-anchor="end" fill="#4a5a6a">4 %</text>
+<line x1="70" y1="190" x2="640" y2="190" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="150" x2="70" y2="150" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="154" font-size="11" text-anchor="end" fill="#4a5a6a">6 %</text>
+<line x1="70" y1="150" x2="640" y2="150" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="110" x2="70" y2="110" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="114" font-size="11" text-anchor="end" fill="#4a5a6a">8 %</text>
+<line x1="70" y1="110" x2="640" y2="110" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="70" x2="70" y2="70" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="74" font-size="11" text-anchor="end" fill="#4a5a6a">10 %</text>
+<line x1="70" y1="70" x2="640" y2="70" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="65" y1="30" x2="70" y2="30" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="61" y="34" font-size="11" text-anchor="end" fill="#4a5a6a">12 %</text>
+<line x1="70" y1="30" x2="640" y2="30" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="70" y1="270" x2="70" y2="275" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="70" y="289" font-size="11" text-anchor="middle" fill="#4a5a6a">0</text>
+<line x1="157.7" y1="270" x2="157.7" y2="275" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="157.7" y="289" font-size="11" text-anchor="middle" fill="#4a5a6a">400</text>
+<line x1="245.4" y1="270" x2="245.4" y2="275" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="245.4" y="289" font-size="11" text-anchor="middle" fill="#4a5a6a">800</text>
+<line x1="333.1" y1="270" x2="333.1" y2="275" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="333.1" y="289" font-size="11" text-anchor="middle" fill="#4a5a6a">1.200</text>
+<line x1="420.8" y1="270" x2="420.8" y2="275" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="420.8" y="289" font-size="11" text-anchor="middle" fill="#4a5a6a">1.600</text>
+<line x1="508.5" y1="270" x2="508.5" y2="275" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="508.5" y="289" font-size="11" text-anchor="middle" fill="#4a5a6a">2.000</text>
+<line x1="596.2" y1="270" x2="596.2" y2="275" stroke="#4a5a6a" stroke-width="1.3"/>
+<text x="596.2" y="289" font-size="11" text-anchor="middle" fill="#4a5a6a">2.400</text>
+<path d="M85.3,35.7 L87.5,50.9 L89.7,63.4 L91.9,74 L94.1,83.1 L96.3,91.1 L98.5,98.1 L100.7,104.3 L102.9,110 L105.1,115 L107.3,119.7 L109.5,123.9 L111.7,127.8 L113.8,131.4 L116,134.7 L118.2,137.9 L120.4,140.8 L122.6,143.5 L124.8,146 L127,148.4 L129.2,150.7 L131.4,152.9 L133.6,154.9 L135.8,156.8 L138,158.7 L140.2,160.4 L142.3,162.1 L144.5,163.7 L146.7,165.2 L148.9,166.7 L151.1,168.1 L153.3,169.5 L155.5,170.8 L157.7,172 L159.9,173.2 L162.1,174.4 L164.3,175.5 L166.5,176.6 L168.7,177.6 L170.8,178.6 L173,179.6 L175.2,180.5 L177.4,181.5 L179.6,182.3 L181.8,183.2 L184,184 L186.2,184.9 L188.4,185.7 L190.6,186.4 L192.8,187.2 L195,187.9 L197.2,188.6 L199.3,189.3 L201.5,190 L203.7,190.6 L205.9,191.3 L208.1,191.9 L210.3,192.5 L212.5,193.1 L214.7,193.7 L216.9,194.3 L219.1,194.8 L221.3,195.4 L223.5,195.9 L225.7,196.4 L227.8,197 L230,197.5 L232.2,197.9 L234.4,198.4 L236.6,198.9 L238.8,199.4 L241,199.8 L243.2,200.3 L245.4,200.7 L247.6,201.1 L249.8,201.6 L252,202 L254.2,202.4 L256.3,202.8 L258.5,203.2 L260.7,203.5 L262.9,203.9 L265.1,204.3 L267.3,204.7 L269.5,205 L271.7,205.4 L273.9,205.7 L276.1,206.1 L278.3,206.4 L280.5,206.7 L282.7,207.1 L284.8,207.4 L287,207.7 L289.2,208 L291.4,208.3 L293.6,208.6 L295.8,208.9 L298,209.2 L300.2,209.5 L302.4,209.8 L304.6,210.1 L306.8,210.4 L309,210.6 L311.2,210.9 L313.3,211.2 L315.5,211.4 L317.7,211.7 L319.9,211.9 L322.1,212.2 L324.3,212.5 L326.5,212.7 L328.7,212.9 L330.9,213.2 L333.1,213.4 L335.3,213.7 L337.5,213.9 L339.7,214.1 L341.8,214.3 L344,214.6 L346.2,214.8 L348.4,215 L350.6,215.2 L352.8,215.4 L355,215.6 L357.2,215.8 L359.4,216.1 L361.6,216.3 L363.8,216.5 L366,216.7 L368.2,216.9 L370.3,217 L372.5,217.2 L374.7,217.4 L376.9,217.6 L379.1,217.8 L381.3,218 L383.5,218.2 L385.7,218.3 L387.9,218.5 L390.1,218.7 L392.3,218.9 L394.5,219.1 L396.7,219.2 L398.8,219.4 L401,219.6 L403.2,219.7 L405.4,219.9 L407.6,220.1 L409.8,220.2 L412,220.4 L414.2,220.5 L416.4,220.7 L418.6,220.8 L420.8,221 L423,221.2 L425.2,221.3 L427.3,221.5 L429.5,221.6 L431.7,221.7 L433.9,221.9 L436.1,222 L438.3,222.2 L440.5,222.3 L442.7,222.5 L444.9,222.6 L447.1,222.7 L449.3,222.9 L451.5,223 L453.7,223.1 L455.8,223.3 L458,223.4 L460.2,223.5 L462.4,223.7 L464.6,223.8 L466.8,223.9 L469,224.1 L471.2,224.2 L473.4,224.3 L475.6,224.4 L477.8,224.6 L480,224.7 L482.2,224.8 L484.3,224.9 L486.5,225 L488.7,225.2 L490.9,225.3 L493.1,225.4 L495.3,225.5 L497.5,225.6 L499.7,225.7 L501.9,225.8 L504.1,226 L506.3,226.1 L508.5,226.2 L510.7,226.3 L512.8,226.4 L515,226.5 L517.2,226.6 L519.4,226.7 L521.6,226.8 L523.8,226.9 L526,227 L528.2,227.1 L530.4,227.2 L532.6,227.3 L534.8,227.4 L537,227.5 L539.2,227.6 L541.3,227.7 L543.5,227.8 L545.7,227.9 L547.9,228 L550.1,228.1 L552.3,228.2 L554.5,228.3 L556.7,228.4 L558.9,228.5 L561.1,228.6 L563.3,228.7 L565.5,228.8 L567.7,228.9 L569.8,229 L572,229 L574.2,229.1 L576.4,229.2 L578.6,229.3 L580.8,229.4 L583,229.5 L585.2,229.6 L587.4,229.7 L589.6,229.7 L591.8,229.8 L594,229.9 L596.2,230 L598.3,230.1 L600.5,230.2 L602.7,230.2 L604.9,230.3 L607.1,230.4 L609.3,230.5 L611.5,230.6 L613.7,230.6 L615.9,230.7 L618.1,230.8 L620.3,230.9 L622.5,231 L624.7,231 L626.8,231.1 L629,231.2 L631.2,231.3 L633.4,231.3 L635.6,231.4 L637.8,231.5 L640,231.6" stroke="#1f3a5f" fill="none" stroke-width="2.3"/>
+<circle cx="91.9" cy="74" r="5" fill="#b3261e" stroke="#fff" stroke-width="1.3"/>
+<text x="101.9" y="76" font-size="11.5" text-anchor="start" fill="#b3261e" font-weight="700">n = 100 → ±9,8 %</text>
+<circle cx="157.7" cy="172" r="5" fill="#b3261e" stroke="#fff" stroke-width="1.3"/>
+<text x="167.7" y="164" font-size="11.5" text-anchor="start" fill="#b3261e" font-weight="700">n = 400 → ±4,9 %</text>
+<circle cx="303.9" cy="210" r="5" fill="#b3261e" stroke="#fff" stroke-width="1.3"/>
+<text x="303.9" y="198" font-size="11.5" text-anchor="middle" fill="#b3261e" font-weight="700">n = 1.067 → ±3,0 %</text>
+<circle cx="596.4" cy="230" r="5" fill="#b3261e" stroke="#fff" stroke-width="1.3"/>
+<text x="590.4" y="218" font-size="11.5" text-anchor="end" fill="#b3261e" font-weight="700">n = 2.401 → ±2,0 %</text>
+<text x="398.8" y="98" font-size="12" text-anchor="middle" fill="#1f3a5f" font-weight="700">Multiplicar n por 4 solo reduce el error a la MITAD</text>
+<text x="398.8" y="118" font-size="11" text-anchor="middle" fill="#1f3a5f">(el error es proporcional a 1/√n)</text>
+<text x="355" y="312" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600">Tamaño de la muestra n (población grande, p = q = 0,5, confianza 95 %)</text>
+<text x="22" y="150" font-size="11.5" text-anchor="middle" fill="#1c2733" font-weight="600" transform="rotate(-90 22 150)">Margen de error e</text>
+</svg><!--/F12-->
+<figcaption>El error disminuye con la raíz cuadrada de n: para reducirlo a la mitad hay que cuadruplicar la muestra.</figcaption>
+</figure>
+
+<table class="compacta">
+<thead><tr><th>Si…</th><th>entonces la muestra necesaria…</th></tr></thead>
+<tbody>
+<tr><td>se quiere <b>menos error</b></td><td><b>aumenta</b>; a la mitad de error, el cuádruple de muestra</td></tr>
+<tr><td>se quiere <b>más confianza</b></td><td><b>aumenta</b> (95 → 99 %: de 385 a 664)</td></tr>
+<tr><td>la población es <b>más heterogénea</b></td><td><b>aumenta</b>; máximo con \(p = 0{,}5\)</td></tr>
+<tr><td>la población es mayor</td><td>aumenta muy poco, y a partir de cierto tamaño, nada</td></tr>
+</tbody>
+</table>
+
+<div class="caja error" data-titulo="El error del total no vale para los subgrupos">
+<p>Con 400 encuestas el error global es de ±4,9 %, pero si se analiza un grupo de 100 de ellas el error de ese grupo es de ±9,8 %. Cuando se quieren resultados por titulación, la muestra debe calcularse <b>para cada titulación</b>.</p>
+</div>
+
+<div class="caja resumen" data-titulo="Tamaño muestral">
+<ul>
+<li>\(n_0 = z^2pq/e^2\); 385 para ±5 % y 1.068 para ±3 % (95 %, p = 0,5). Redondear hacia arriba.</li>
+<li>Población finita: \(n = n_0/(1 + (n_0-1)/N)\).</li>
+<li>Margen: \(z\sqrt{pq/n}\); medias: \(z s/\sqrt{n}\).</li>
+<li>Error a la mitad = muestra × 4. \(p = 0{,}5\), caso más desfavorable.</li>
+</ul>
+</div>
+
+<h2>Errores de encuesta, no respuesta y datos perdidos</h2>
+
+<h3>El error total de la encuesta</h3>
+
+<p>El margen de error de las fichas técnicas solo recoge <b>una</b> de las fuentes de error. El enfoque del <span class="term">error total de encuesta</span> (<i>Total Survey Error</i>) las considera todas:</p>
+
+<figure>
+<!--F13--><svg viewBox="0 0 680 400" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="f13_m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"/></marker><marker id="f13_m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="f13_m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d8a"/></marker></defs><rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
+<rect x="215" y="10" width="250" height="38" rx="6" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2" />
+<text x="340" y="33.9" font-size="13.5" text-anchor="middle" fill="#fff" font-weight="700">ERROR TOTAL DE LA ENCUESTA</text>
+<rect x="40" y="80" width="270" height="40" rx="6" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.2" />
+<text x="175" y="96.8" font-size="12" text-anchor="middle" fill="#1c2733" font-weight="700">ERRORES DE MUESTREO</text>
+<text x="175" y="111.8" font-size="12" text-anchor="middle" fill="#1c2733">(por observar una parte)</text>
+<rect x="370" y="80" width="270" height="40" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2" />
+<text x="505" y="96.8" font-size="12" text-anchor="middle" fill="#1c2733" font-weight="700">ERRORES AJENOS AL MUESTREO</text>
+<text x="505" y="111.8" font-size="12" text-anchor="middle" fill="#1c2733">(existirían incluso en un censo)</text>
+<line x1="300" y1="48" x2="190" y2="79" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#f13_m0)"/>
+<line x1="380" y1="48" x2="500" y2="79" stroke="#b45309" stroke-width="1.5" marker-end="url(#f13_m1)"/>
+<rect x="40" y="150" width="270" height="86" rx="6" fill="#fff" stroke="#2f5d8a" stroke-width="1.2" />
+<text x="175" y="171.5" font-size="11" text-anchor="middle" fill="#1c2733">Aleatorio: disminuye al crecer n</text>
+<text x="175" y="188.5" font-size="11" text-anchor="middle" fill="#1c2733">Se mide: error típico, margen e,</text>
+<text x="175" y="205.5" font-size="11" text-anchor="middle" fill="#1c2733">intervalo de confianza</text>
+<text x="175" y="222.5" font-size="11" text-anchor="middle" fill="#1c2733">Solo calculable con muestreo probabilístico</text>
+<line x1="175" y1="120" x2="175" y2="149" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#f13_m2)"/>
+<rect x="370" y="150" width="270" height="46" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2" />
+<text x="382" y="169" font-size="12.5" text-anchor="start" fill="#0f766e" font-weight="700">Cobertura</text>
+<text x="382" y="186" font-size="10.6" text-anchor="start" fill="#1c2733">marco incompleto, duplicados</text>
+<text x="632" y="169" font-size="8.6" text-anchor="end" fill="#0f766e" font-weight="600">REPRESENTACIÓN</text>
+<rect x="370" y="206" width="270" height="46" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2" />
+<text x="382" y="225" font-size="12.5" text-anchor="start" fill="#0f766e" font-weight="700">No respuesta</text>
+<text x="382" y="242" font-size="10.6" text-anchor="start" fill="#1c2733">de unidad (total) y de ítem (parcial)</text>
+<text x="632" y="225" font-size="8.6" text-anchor="end" fill="#0f766e" font-weight="600">REPRESENTACIÓN</text>
+<rect x="370" y="262" width="270" height="46" rx="6" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.2" />
+<text x="382" y="281" font-size="12.5" text-anchor="start" fill="#5b3f8c" font-weight="700">Medida</text>
+<text x="382" y="298" font-size="10.6" text-anchor="start" fill="#1c2733">cuestionario, entrevistador, informante, modo</text>
+<text x="632" y="281" font-size="8.6" text-anchor="end" fill="#5b3f8c" font-weight="600">MEDIDA</text>
+<rect x="370" y="318" width="270" height="46" rx="6" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.2" />
+<text x="382" y="337" font-size="12.5" text-anchor="start" fill="#5b3f8c" font-weight="700">Procesamiento</text>
+<text x="382" y="354" font-size="10.6" text-anchor="start" fill="#1c2733">grabación, codificación, depuración, imputación</text>
+<text x="632" y="337" font-size="8.6" text-anchor="end" fill="#5b3f8c" font-weight="600">MEDIDA</text>
+<path d="M370,100 L340,100 L340,341" stroke="#b45309" fill="none" stroke-width="1.2"/>
+<line x1="340" y1="173" x2="369" y2="173" stroke="#b45309" stroke-width="1.2" marker-end="url(#f13_m1)"/>
+<line x1="340" y1="229" x2="369" y2="229" stroke="#b45309" stroke-width="1.2" marker-end="url(#f13_m1)"/>
+<line x1="340" y1="285" x2="369" y2="285" stroke="#b45309" stroke-width="1.2" marker-end="url(#f13_m1)"/>
+<line x1="340" y1="341" x2="369" y2="341" stroke="#b45309" stroke-width="1.2" marker-end="url(#f13_m1)"/>
+<rect x="40" y="262" width="270" height="100" rx="6" fill="#f4f6f8" stroke="#4a5a6a" stroke-width="1.2" />
+<text x="175" y="283" font-size="11" text-anchor="middle" fill="#1c2733" font-weight="700">ECM = Varianza + Sesgo²</text>
+<text x="175" y="299.5" font-size="11" text-anchor="middle" fill="#1c2733"></text>
+<text x="175" y="316" font-size="11" text-anchor="middle" fill="#1c2733">varianza → errores aleatorios (se compensan)</text>
+<text x="175" y="332.5" font-size="11" text-anchor="middle" fill="#1c2733">sesgo → errores sistemáticos (no se</text>
+<text x="175" y="349" font-size="11" text-anchor="middle" fill="#1c2733">compensan aunque aumente la muestra)</text>
+<text x="340" y="388" font-size="11.5" text-anchor="middle" fill="#b3261e" font-weight="700">Aumentar n reduce el error de muestreo, pero NO los errores ajenos al muestreo</text>
+</svg><!--/F13-->
+<figcaption>Fuentes de error de una encuesta. Las ajenas al muestreo existirían aunque se preguntara a toda la población.</figcaption>
+</figure>
+
+<table class="compacta">
+<thead><tr><th>Error</th><th>Origen</th><th>Cómo se reduce</th></tr></thead>
+<tbody>
+<tr><td><b>De muestreo</b></td><td>Se observa una parte, no el todo</td><td>Más muestra; estratificar</td></tr>
+<tr><td><b>De cobertura</b></td><td>El marco no coincide con la población</td><td>Actualizar y depurar el listado; varios marcos</td></tr>
+<tr><td><b>De no respuesta</b></td><td>Parte de la muestra no contesta y es distinta de la que contesta</td><td>Recordatorios, cuestionario breve, incentivos, ponderación</td></tr>
+<tr><td><b>De medida</b></td><td>La respuesta no refleja el valor verdadero: redacción, entrevistador, informante, modo</td><td>Pretest, buena redacción, formación</td></tr>
+<tr><td><b>De procesamiento</b></td><td>Grabación, codificación, programación</td><td>Validaciones, doble grabación</td></tr>
+</tbody>
+</table>
+
+<p>Los errores pueden ser <b>aleatorios</b> (unas veces por exceso y otras por defecto: se compensan y aumentan la <b>varianza</b>) o <b>sistemáticos</b> (siempre en el mismo sentido: producen <b>sesgo</b>). Ambos se resumen en el <span class="term">error cuadrático medio</span>: \(ECM = \text{varianza} + \text{sesgo}^2\).</p>
+
+<div class="caja clave" data-titulo="Más muestra no arregla un sesgo">
+<p>Aumentar n reduce <b>solo</b> el error de muestreo. El caso histórico es el del <i>Literary Digest</i> (1936): con más de dos millones de respuestas obtenidas de listines telefónicos y registros de automóviles predijo mal las elecciones de Estados Unidos, mientras Gallup acertó con una muestra muchísimo menor pero mejor seleccionada.</p>
+</div>
+
+<h3>La no respuesta</h3>
+
+<ul>
+<li><b>Total</b> o de unidad: la persona no contesta el cuestionario (no contactada, se niega, incapacidad). Se trata con <b>ponderación</b>.</li>
+<li><b>Parcial</b> o de ítem: contesta, pero deja preguntas en blanco. Se trata con <b>imputación</b>.</li>
+</ul>
+
+<div class="formula">\[ \text{Tasa de respuesta} = \frac{\text{cuestionarios válidos}}{\text{personas elegibles de la muestra}}\cdot 100 \qquad \text{Sesgo} = \underbrace{(1 - TR)}_{\text{no respuesta}}\cdot(\bar{y}_{resp} - \bar{y}_{no\,resp}) \]</div>
+
+<div class="caja ejemplo" data-titulo="Cuánto engaña una tasa del 30 %">
+<p>Responde el 30 % y da una media de 4,1. Un estudio telefónico posterior a quienes no respondieron da 3,6. Media real: \(0{,}3\cdot4{,}1 + 0{,}7\cdot3{,}6 = 3{,}75\). El sesgo es \(0{,}7\cdot(4{,}1-3{,}6) = 0{,}35\) puntos. Si unos y otros opinaran igual, el sesgo sería 0 aunque la tasa fuera muy baja.</p>
+</div>
+
+<p>Por tanto, el sesgo depende de <b>dos</b> factores: la proporción que no responde y <b>cuánto difiere</b> de la que responde. Una tasa baja es una señal de riesgo, no una prueba de sesgo.</p>
+
+<p><b>Medidas para mejorar la tasa</b>: aviso previo de una autoridad reconocible; invitación personalizada; explicar la utilidad y mostrar los cambios logrados con ediciones anteriores; cuestionario breve y adaptado al móvil; dos o tres <b>recordatorios</b> solo a quienes no han respondido; plazo adecuado, fuera de exámenes; tiempo en clase; garantía de confidencialidad; incentivos moderados; coordinar las encuestas para evitar la fatiga.</p>
+
+<h3>Ponderación</h3>
+
+<p>Si en la muestra hay un grupo sobrerrepresentado, se corrige asignando a cada persona un <span class="term">peso</span> (<b>postestratificación</b>):</p>
+<div class="formula">\[ w_h = \frac{\text{proporción del grupo en la población}}{\text{proporción del grupo en la muestra}} \]</div>
+
+<div class="caja ejemplo" data-titulo="Corregir por sexo">
+<p>Población: 60 % mujeres y 40 % hombres. Respondientes: 75 % y 25 %. Pesos: mujeres \(0{,}60/0{,}75 = 0{,}8\); hombres \(0{,}40/0{,}25 = 1{,}6\). Medias: mujeres 4,0; hombres 3,0.</p>
+<p>Sin ponderar: \(0{,}75\cdot4 + 0{,}25\cdot3 = 3{,}75\). Ponderada: \(0{,}60\cdot4 + 0{,}40\cdot3 = 3{,}60\).</p>
+</div>
+
+<p>Peso mayor que 1: grupo <b>infrarrepresentado</b>; menor que 1, sobrerrepresentado. Con varias variables a la vez se usa el <span class="term">raking</span> o ajuste iterativo a los marginales. La ponderación corrige las diferencias <b>entre</b> grupos, pero no que dentro de cada grupo respondan los más descontentos; y los pesos muy grandes aumentan la varianza.</p>
+
+<h3>Valores perdidos</h3>
+
+<p>Rubin clasificó los mecanismos por los que falta un dato:</p>
+<table class="compacta">
+<thead><tr><th>Mecanismo</th><th>Significado</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>MCAR</b> (completamente al azar)</td><td>Que falte no depende de nada</td><td>Un fallo informático borra respuestas al azar</td></tr>
+<tr><td><b>MAR</b> (al azar)</td><td>Depende de <b>otras variables observadas</b>, no del valor que falta</td><td>Los de primer curso contestan menos sobre prácticas, y se conoce el curso</td></tr>
+<tr><td><b>MNAR</b> (no al azar)</td><td>Depende <b>del propio valor que falta</b></td><td>Quien está muy insatisfecho deja en blanco la satisfacción</td></tr>
+</tbody>
+</table>
+
+<table class="compacta">
+<thead><tr><th>Tratamiento</th><th>En qué consiste</th><th>Valoración</th></tr></thead>
+<tbody>
+<tr><td><b>Eliminación por lista</b> (<i>listwise</i>)</td><td>Se excluye a quien le falte algún dato</td><td>Sencilla; pierde muestra; correcta solo con MCAR</td></tr>
+<tr><td><b>Eliminación por pareja</b> (<i>pairwise</i>)</td><td>En cada cálculo se usan los casos disponibles</td><td>Cada resultado se basa en una n distinta</td></tr>
+<tr><td><b>Imputación por la media</b></td><td>Se sustituye por la media de la variable</td><td>Desaconsejada: <b>reduce artificialmente la varianza</b> y las correlaciones</td></tr>
+<tr><td><b>Imputación por regresión</b> o por donante (<i>hot-deck</i>)</td><td>Se predice a partir de otras variables o se copia de una persona parecida</td><td>Mejor; subestima la incertidumbre si se hace una sola vez</td></tr>
+<tr><td><b>Imputación múltiple</b></td><td>Se generan varios ficheros completos, se analizan y se combinan</td><td>Recomendada con MAR</td></tr>
+</tbody>
+</table>
+<p>En escalas de varios ítems es habitual calcular la puntuación media de la persona solo si ha contestado a una proporción mínima de ellos (por ejemplo, la mitad o el 80 %).</p>
+
+<div class="caja resumen" data-titulo="Errores y no respuesta">
+<ul>
+<li>Error total = muestreo + cobertura + no respuesta + medida + procesamiento. Más n solo reduce el primero.</li>
+<li>ECM = varianza + sesgo².</li>
+<li>No respuesta total → ponderación; parcial → imputación.</li>
+<li>Peso = % población / % muestra.</li>
+<li>MCAR (azar puro), MAR (otras variables), MNAR (el propio valor).</li>
+</ul>
+</div>

@@ -1,0 +1,509 @@
+<h2>Medidas de dispersión</h2>
+
+<p>Una media, por sí sola, puede engañar. Dos grupos de clase con media 7 pueden ser completamente distintos: en uno, todo el mundo tiene entre 6 y 8; en el otro hay suspensos con un 2 y matrículas. Las <span class="term">medidas de dispersión</span> (o de variabilidad) cuantifican <b>cuánto se separan los datos entre sí o respecto de un valor central</b>. Su función práctica es doble: describen la homogeneidad del grupo y, sobre todo, informan de si la media es un buen representante de los datos: cuanto menor es la dispersión, más representativa es la media.</p>
+
+<figure>
+<!--FIG:disp-->
+<svg viewBox="0 0 680 240" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="240" fill="#ffffff"/>
+<line x1="120.0" y1="90.0" x2="620.0" y2="90.0" stroke="#4a5a6a" stroke-width="1.3"/>
+<line x1="120.0" y1="90.0" x2="120.0" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="120.0" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text>
+<line x1="155.7" y1="90.0" x2="155.7" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="155.7" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text>
+<line x1="191.4" y1="90.0" x2="191.4" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="191.4" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text>
+<line x1="227.1" y1="90.0" x2="227.1" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="227.1" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">3</text>
+<line x1="262.9" y1="90.0" x2="262.9" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="262.9" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">4</text>
+<line x1="298.6" y1="90.0" x2="298.6" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="298.6" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">5</text>
+<line x1="334.3" y1="90.0" x2="334.3" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="334.3" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">6</text>
+<line x1="370.0" y1="90.0" x2="370.0" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="370.0" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">7</text>
+<line x1="405.7" y1="90.0" x2="405.7" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="405.7" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">8</text>
+<line x1="441.4" y1="90.0" x2="441.4" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="441.4" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">9</text>
+<line x1="477.1" y1="90.0" x2="477.1" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="477.1" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">10</text>
+<line x1="512.9" y1="90.0" x2="512.9" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="512.9" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">11</text>
+<line x1="548.6" y1="90.0" x2="548.6" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="548.6" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">12</text>
+<line x1="584.3" y1="90.0" x2="584.3" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="584.3" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">13</text>
+<line x1="620.0" y1="90.0" x2="620.0" y2="94.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="620.0" y="107.0" font-size="11" fill="#4a5a6a" text-anchor="middle">14</text>
+<circle cx="334.3" cy="81.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="334.3" cy="70.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="370.0" cy="81.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="370.0" cy="70.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="370.0" cy="59.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="370.0" cy="48.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="370.0" cy="37.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="370.0" cy="26.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="405.7" cy="81.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="405.7" cy="70.0" r="4.6" fill="#0f766e" stroke="none" stroke-width="1"/>
+<line x1="370.0" y1="20.0" x2="370.0" y2="90.0" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="20.0" y="46.0" font-size="13" fill="#0f766e" text-anchor="start" font-weight="700">Grupo A</text>
+<text x="20.0" y="63.0" font-size="11.5" fill="#1c2733" text-anchor="start">x̄ = 7,0</text>
+<text x="20.0" y="79.0" font-size="11.5" fill="#1c2733" text-anchor="start">s = 0,63</text>
+<line x1="347.4" y1="116.0" x2="392.6" y2="116.0" stroke="#0f766e" stroke-width="2.2"/>
+<text x="400.6" y="120.0" font-size="11" fill="#0f766e" text-anchor="start">x̄ ± s</text>
+<text x="612.9" y="46.0" font-size="11.5" fill="#1c2733" text-anchor="end">rango = 2</text>
+<line x1="120.0" y1="195.0" x2="620.0" y2="195.0" stroke="#4a5a6a" stroke-width="1.3"/>
+<line x1="120.0" y1="195.0" x2="120.0" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="120.0" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text>
+<line x1="155.7" y1="195.0" x2="155.7" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="155.7" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text>
+<line x1="191.4" y1="195.0" x2="191.4" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="191.4" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text>
+<line x1="227.1" y1="195.0" x2="227.1" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="227.1" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">3</text>
+<line x1="262.9" y1="195.0" x2="262.9" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="262.9" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">4</text>
+<line x1="298.6" y1="195.0" x2="298.6" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="298.6" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">5</text>
+<line x1="334.3" y1="195.0" x2="334.3" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="334.3" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">6</text>
+<line x1="370.0" y1="195.0" x2="370.0" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="370.0" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">7</text>
+<line x1="405.7" y1="195.0" x2="405.7" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="405.7" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">8</text>
+<line x1="441.4" y1="195.0" x2="441.4" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="441.4" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">9</text>
+<line x1="477.1" y1="195.0" x2="477.1" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="477.1" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">10</text>
+<line x1="512.9" y1="195.0" x2="512.9" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="512.9" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">11</text>
+<line x1="548.6" y1="195.0" x2="548.6" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="548.6" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">12</text>
+<line x1="584.3" y1="195.0" x2="584.3" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="584.3" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">13</text>
+<line x1="620.0" y1="195.0" x2="620.0" y2="199.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="620.0" y="212.0" font-size="11" fill="#4a5a6a" text-anchor="middle">14</text>
+<circle cx="191.4" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="262.9" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="298.6" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="334.3" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="370.0" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="370.0" cy="175.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="405.7" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="441.4" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="477.1" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="548.6" cy="186.0" r="4.6" fill="#b45309" stroke="none" stroke-width="1"/>
+<line x1="370.0" y1="125.0" x2="370.0" y2="195.0" stroke="#b3261e" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="20.0" y="151.0" font-size="13" fill="#b45309" text-anchor="start" font-weight="700">Grupo B</text>
+<text x="20.0" y="168.0" font-size="11.5" fill="#1c2733" text-anchor="start">x̄ = 7,0</text>
+<text x="20.0" y="184.0" font-size="11.5" fill="#1c2733" text-anchor="start">s = 2,79</text>
+<line x1="270.3" y1="221.0" x2="469.7" y2="221.0" stroke="#b45309" stroke-width="2.2"/>
+<text x="477.7" y="225.0" font-size="11" fill="#b45309" text-anchor="start">x̄ ± s</text>
+<text x="612.9" y="151.0" font-size="11.5" fill="#1c2733" text-anchor="end">rango = 10</text>
+</svg>
+<!--/FIG:disp-->
+<figcaption>Dos grupos con la misma media (7) y dispersiones muy distintas: la media del grupo A representa bien a sus miembros; la del grupo B, mucho peor.</figcaption>
+</figure>
+
+<p>Se clasifican en dos familias:</p>
+<table class="compacta">
+<thead><tr><th>Familia</th><th>Medidas</th><th>Unidades</th><th>Para qué sirven</th></tr></thead>
+<tbody>
+<tr><td><b>Absolutas</b></td><td>Rango, recorrido intercuartílico, desviación media, varianza, cuasivarianza, desviación típica</td><td>Las de la variable (la varianza, las unidades <b>al cuadrado</b>)</td><td>Describir la variabilidad de una variable</td></tr>
+<tr><td><b>Relativas</b></td><td>Coeficiente de variación de Pearson, coeficiente de apertura, recorrido relativo</td><td>Ninguna (adimensionales)</td><td><b>Comparar</b> la variabilidad de variables con unidades o medias distintas</td></tr>
+</tbody>
+</table>
+
+<h3>Rango y recorrido intercuartílico</h3>
+
+<p>El <span class="term">rango</span> o recorrido es la diferencia entre el mayor valor y el menor:</p>
+<div class="formula">\[ R = x_{\max} - x_{\min} \]</div>
+<p>En las cinco notas (4, 6, 7, 8, 10): \(R = 10 - 4 = 6\). Es la medida más sencilla y también la más pobre, por dos razones: usa solo <b>dos</b> datos e ignora lo que ocurre entre ellos, y basta un único valor extremo para dispararla. Entre los once tiempos (3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 21) el rango es \(21 - 3 = 18\); sin el 21 sería \(10 - 3 = 7\).</p>
+
+<p>El <span class="term">recorrido intercuartílico</span> (RIC, en inglés IQR, <i>interquartile range</i>) corrige el segundo defecto prescindiendo del 25 % inferior y del 25 % superior de los datos:</p>
+<div class="formula">\[ RIC = Q_3 - Q_1 \]</div>
+<p>Mide la amplitud de la zona en la que está el <b>50 % central</b> de los datos, y es la longitud de la caja en el diagrama de caja y bigotes. En los once tiempos: \(RIC = 9 - 5 = 4\), tanto si el dato mayor vale 21 como si vale 210. Es, por tanto, una medida <b>robusta</b> o resistente. Su mitad, \((Q_3 - Q_1)/2\), se llama <span class="term">recorrido semiintercuartílico</span>.</p>
+
+<p>La pareja natural de la <b>mediana</b> es el recorrido intercuartílico; la de la <b>media</b>, la desviación típica. Cuando la distribución es muy asimétrica o tiene valores atípicos se presenta la primera pareja; cuando es razonablemente simétrica, la segunda.</p>
+
+<div class="caja ejemplo" data-titulo="RIC de los tiempos agrupados">
+<p>Con los cuartiles calculados en el apartado anterior, \(Q_1 = 6{,}4\) y \(Q_3 = 13\): \(RIC = 13 - 6{,}4 = 6{,}6\) minutos. La mitad central de los 40 estudiantes se mueve en una franja de 6,6 minutos. El rango, en cambio, con datos agrupados solo se puede aproximar por la diferencia entre los límites extremos: \(20 - 0 = 20\) minutos.</p>
+</div>
+
+<h3>La desviación media</h3>
+
+<p>La idea más natural para medir la dispersión es preguntarse «¿cuánto se aparta, en promedio, cada dato de la media?». El primer intento sería promediar las desviaciones \(x_i - \bar{x}\), pero ya se ha demostrado (primera propiedad de la media) que <b>su suma es siempre cero</b>: las positivas cancelan a las negativas. Hay dos maneras de evitar la cancelación: tomar el <b>valor absoluto</b> o <b>elevar al cuadrado</b>. La primera conduce a la <span class="term">desviación media</span>:</p>
+
+<div class="formula">\[ D_{\bar{x}} = \frac{\sum_{i=1}^{n} |x_i - \bar{x}|}{n} \qquad\text{con frecuencias:}\quad D_{\bar{x}} = \frac{\sum_{i=1}^{k} |x_i - \bar{x}|\,n_i}{n} \]</div>
+
+<p>El símbolo \(|\;|\) es el <b>valor absoluto</b>: deja igual los números positivos y quita el signo a los negativos (\(|-3| = 3\)). En las cinco notas, con media 7, las desviaciones son \(-3, -1, 0, 1, 3\); en valor absoluto, 3, 1, 0, 1, 3:</p>
+<div class="formula">\[ D_{\bar{x}} = \frac{3+1+0+1+3}{5} = \frac{8}{5} = 1{,}6 \]</div>
+<p>Cada nota se aparta, por término medio, 1,6 puntos de la media. La interpretación es inmediata, y sin embargo se usa poco, porque el valor absoluto es incómodo en las demostraciones (no se puede derivar en 0). También puede calcularse respecto de la mediana, \(D_{Me}\); de hecho, la suma de desviaciones absolutas es <b>mínima</b> cuando se toman respecto de la mediana, mientras que la suma de desviaciones <b>al cuadrado</b> es mínima respecto de la media.</p>
+
+<h3>La varianza</h3>
+
+<p>La segunda solución, elevar al cuadrado, conduce a la medida fundamental de toda la estadística. La <span class="term">varianza</span> es la <b>media de los cuadrados de las desviaciones respecto de la media aritmética</b>:</p>
+
+<div class="formula">\[ s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n} \qquad\text{con frecuencias:}\quad s^2 = \frac{\sum_{i=1}^{k} (x_i - \bar{x})^2\,n_i}{n} \]</div>
+
+<p>Elevar al cuadrado hace que todas las desviaciones sumen (ningún cuadrado es negativo) y, además, penaliza mucho más las desviaciones grandes: una desviación de 3 cuenta 9, nueve veces más que una de 1. Si la variable se mide en minutos, la varianza se mide en <b>minutos al cuadrado</b>, una unidad sin interpretación directa; de ahí que luego se extraiga la raíz.</p>
+
+<div class="caja ejemplo" data-titulo="Varianza de las cinco notas, paso a paso">
+<ol class="pasos">
+<li>Media: \(\bar{x} = (4+6+7+8+10)/5 = 35/5 = 7\).</li>
+<li>Desviaciones: \(4-7=-3\); \(6-7=-1\); \(7-7=0\); \(8-7=1\); \(10-7=3\). Comprobación: suman 0.</li>
+<li>Cuadrados: 9, 1, 0, 1, 9. Suman 20.</li>
+<li>Se divide por \(n = 5\): \(s^2 = 20/5 = \) <span class="val">4</span>.</li>
+</ol>
+</div>
+
+<h4>La fórmula abreviada: «media de los cuadrados menos cuadrado de la media»</h4>
+
+<p>Cuando la media no es un número entero, restarla de cada dato obliga a arrastrar decimales. Hay una expresión equivalente mucho más cómoda.</p>
+
+<div class="caja demo" data-titulo="Deducción de la fórmula abreviada de la varianza">
+<ol class="pasos">
+<li>Se desarrolla el cuadrado de la diferencia, \((a-b)^2 = a^2 - 2ab + b^2\), con \(a = x_i\) y \(b = \bar{x}\):
+\[ \sum (x_i - \bar{x})^2 = \sum \left( x_i^2 - 2\bar{x}\,x_i + \bar{x}^2 \right) \]</li>
+<li>El sumatorio de una suma es la suma de los sumatorios, y las constantes (\(2\) y \(\bar{x}\) lo son: no dependen de \(i\)) salen fuera:
+\[ = \sum x_i^2 - 2\bar{x} \sum x_i + \sum \bar{x}^2 \]</li>
+<li>\(\sum x_i = n\bar{x}\) (es la definición de media despejada) y sumar \(n\) veces la constante \(\bar{x}^2\) da \(n\bar{x}^2\):
+\[ = \sum x_i^2 - 2\bar{x}\cdot n\bar{x} + n\bar{x}^2 = \sum x_i^2 - 2n\bar{x}^2 + n\bar{x}^2 = \sum x_i^2 - n\bar{x}^2 \]</li>
+<li>Dividiendo por \(n\):
+\[ s^2 = \frac{\sum x_i^2}{n} - \bar{x}^2 \]</li>
+</ol>
+</div>
+
+<div class="formula">\[ s^2 = \frac{\sum_{i} x_i^2\, n_i}{n} - \bar{x}^2 = \overline{x^2} - \bar{x}^2 \]</div>
+
+<p>En las cinco notas: cuadrados 16, 36, 49, 64, 100, que suman 265; media de los cuadrados \(265/5 = 53\); cuadrado de la media \(7^2 = 49\); varianza \(53 - 49 = 4\), el mismo resultado.</p>
+
+<div class="caja ejemplo" data-titulo="Varianza del ítem Likert (tabla de frecuencias)">
+<table class="num compacta">
+<thead><tr><th>\(x_i\)</th><th>\(n_i\)</th><th>\(x_i n_i\)</th><th>\(x_i^2\)</th><th>\(x_i^2 n_i\)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>2</td><td>1</td><td>2</td></tr>
+<tr><td>2</td><td>4</td><td>8</td><td>4</td><td>16</td></tr>
+<tr><td>3</td><td>8</td><td>24</td><td>9</td><td>72</td></tr>
+<tr><td>4</td><td>16</td><td>64</td><td>16</td><td>256</td></tr>
+<tr><td>5</td><td>10</td><td>50</td><td>25</td><td>250</td></tr>
+<tr><td><b>Suma</b></td><td><b>40</b></td><td><b>148</b></td><td></td><td><b>596</b></td></tr>
+</tbody>
+</table>
+<p>\(\bar{x} = 148/40 = 3{,}7\). Media de los cuadrados: \(596/40 = 14{,}9\). Varianza: \(14{,}9 - 3{,}7^2 = 14{,}9 - 13{,}69 = 1{,}21\). Desviación típica: \(\sqrt{1{,}21} = 1{,}1\).</p>
+<p>Atención a la cuarta columna: se eleva al cuadrado <b>el valor, no la frecuencia</b>. \(x_i^2 n_i\) es \(4^2\cdot 16 = 256\), no \((4\cdot16)^2\).</p>
+</div>
+
+<div class="caja ejemplo" data-titulo="Varianza de los tiempos agrupados en intervalos">
+<p>Con intervalos se trabaja con las <b>marcas de clase</b>, igual que para la media.</p>
+<table class="num compacta">
+<thead><tr><th>Intervalo</th><th>\(x_i\)</th><th>\(n_i\)</th><th>\(x_i n_i\)</th><th>\(x_i^2 n_i\)</th></tr></thead>
+<tbody>
+<tr><td>[0, 4)</td><td>2</td><td>4</td><td>8</td><td>16</td></tr>
+<tr><td>[4, 8)</td><td>6</td><td>10</td><td>60</td><td>360</td></tr>
+<tr><td>[8, 12)</td><td>10</td><td>14</td><td>140</td><td>1.400</td></tr>
+<tr><td>[12, 16)</td><td>14</td><td>8</td><td>112</td><td>1.568</td></tr>
+<tr><td>[16, 20]</td><td>18</td><td>4</td><td>72</td><td>1.296</td></tr>
+<tr><td><b>Suma</b></td><td></td><td><b>40</b></td><td><b>392</b></td><td><b>4.640</b></td></tr>
+</tbody>
+</table>
+<p>\(\bar{x} = 392/40 = 9{,}8\); \(s^2 = 4.640/40 - 9{,}8^2 = 116 - 96{,}04 = 19{,}96\) minutos²; \(s = \sqrt{19{,}96} = 4{,}47\) minutos.</p>
+</div>
+
+<h3>La cuasivarianza: por qué a veces se divide por n − 1</h3>
+
+<p>La <span class="term">cuasivarianza</span> (o varianza muestral corregida) tiene el mismo numerador, pero se divide por \(n - 1\):</p>
+
+<div class="formula">\[ \hat{s}^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n-1} \qquad\qquad n\,s^2 = (n-1)\,\hat{s}^2 \;\Longrightarrow\; \hat{s}^2 = \frac{n}{n-1}\, s^2 \]</div>
+
+<p>La igualdad de la derecha se deduce sola: ambos miembros son la misma suma de cuadrados. En las cinco notas, \(\hat{s}^2 = 20/4 = 5\), y también \(\frac{5}{4}\cdot 4 = 5\). La cuasivarianza es <b>siempre mayor</b> que la varianza (se divide por un número menor), y la diferencia se hace insignificante cuando \(n\) crece: con \(n = 5\) el factor es 1,25; con \(n = 1.000\), 1,001.</p>
+
+<p><b>¿Por qué dividir por \(n-1\)?</b> Porque cuando los datos son una <b>muestra</b> y lo que se quiere es estimar la varianza de la <b>población</b>, dividir por \(n\) da, en promedio, un resultado demasiado pequeño. La razón intuitiva: las desviaciones deberían medirse respecto de la media de la población, \(\mu\), que no se conoce; se miden respecto de \(\bar{x}\), que está calculada con esos mismos datos y, por tanto, está «lo más cerca posible» de ellos (la suma de cuadrados es mínima respecto de la media). La suma sale algo menor de lo debido, y dividir por \(n-1\) compensa exactamente ese sesgo.</p>
+
+<div class="caja ejemplo" data-titulo="Comprobación completa del sesgo en una población de tres elementos">
+<p>Población: {1, 3, 5}. Media \(\mu = 3\); varianza \(\sigma^2 = (4 + 0 + 4)/3 = 8/3 = 2{,}667\). Se extraen <b>todas</b> las muestras posibles de tamaño 2 con reposición (hay \(3\cdot 3 = 9\)) y en cada una se calculan las dos varianzas:</p>
+<table class="num compacta">
+<thead><tr><th>Muestra</th><th>\(\bar{x}\)</th><th>Suma de cuadrados</th><th>Dividida por \(n = 2\)</th><th>Dividida por \(n-1 = 1\)</th></tr></thead>
+<tbody>
+<tr><td>(1,1)</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>(1,3) y (3,1)</td><td>2</td><td>1 + 1 = 2</td><td>1</td><td>2</td></tr>
+<tr><td>(1,5) y (5,1)</td><td>3</td><td>4 + 4 = 8</td><td>4</td><td>8</td></tr>
+<tr><td>(3,3)</td><td>3</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>(3,5) y (5,3)</td><td>4</td><td>1 + 1 = 2</td><td>1</td><td>2</td></tr>
+<tr><td>(5,5)</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><b>Promedio de las 9</b></td><td><b>3</b></td><td></td><td><b>12/9 = 1,333</b></td><td><b>24/9 = 2,667</b></td></tr>
+</tbody>
+</table>
+<p>El promedio de las cuasivarianzas coincide <b>exactamente</b> con la varianza de la población (2,667); el de las varianzas con divisor \(n\) se queda en la mitad. Se dice que la cuasivarianza es un estimador <span class="term">insesgado</span> de \(\sigma^2\).</p>
+</div>
+
+<p>Al divisor \(n-1\) se le llama <span class="term">grados de libertad</span>: el número de desviaciones que pueden variar libremente. Como las \(n\) desviaciones deben sumar cero, conocidas \(n-1\) la última queda obligada. En las cinco notas, si se saben \(-3, -1, 0, 1\), la quinta tiene que ser 3. El concepto reaparece en el ANOVA del tema 8.</p>
+
+<div class="caja error" data-titulo="Varianza y cuasivarianza: un problema de nombres">
+<p>No hay acuerdo universal en la terminología. En la tradición estadística española (manuales de oposiciones, INE) «varianza» es la de divisor \(n\), y «cuasivarianza», la de \(n-1\). En los libros de origen anglosajón, <i>sample variance</i> es directamente la de \(n-1\). Y los programas de ordenador calculan <b>por defecto la de \(n-1\)</b>: <code>var()</code> y <code>sd()</code> en R, «Varianza» y «Desv. típ.» en SPSS, <code>VAR.S</code> y <code>DESVEST.M</code> en Excel.</p>
+<p>En un test: si el enunciado dice «varianza» sin más y describe un conjunto de datos, se divide por \(n\); si dice «cuasivarianza», «varianza muestral corregida», «estimador insesgado» o es una salida de SPSS o R, por \(n-1\).</p>
+</div>
+
+<h3>La desviación típica</h3>
+
+<p>La <span class="term">desviación típica</span> o desviación estándar es la <b>raíz cuadrada positiva de la varianza</b>:</p>
+
+<div class="formula">\[ s = +\sqrt{s^2} = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n}} \]</div>
+
+<p>Al extraer la raíz se recuperan las <b>unidades originales</b> de la variable: si los datos son minutos, \(s\) son minutos. Por eso es la medida de dispersión que se presenta en los informes, siempre acompañando a la media: «media 3,7; desviación típica 1,1». En las cinco notas \(s = \sqrt{4} = 2\): se interpreta como la distancia «típica» de una nota a la media. No coincide con la desviación media (1,6); de hecho, siempre se cumple \(D_{\bar{x}} \le s\).</p>
+
+<p>Para la <b>población</b> se usan letras griegas: \(\sigma^2\) (varianza) y \(\sigma\) (desviación típica), igual que \(\mu\) para la media.</p>
+
+<h3>Propiedades de la varianza y la desviación típica</h3>
+
+<table class="compacta">
+<thead><tr><th>Propiedad</th><th>Explicación</th></tr></thead>
+<tbody>
+<tr><td><b>No negativas</b>: \(s^2 \ge 0\), \(s \ge 0\)</td><td>Son medias de cuadrados. Una varianza negativa indica siempre un error de cálculo</td></tr>
+<tr><td><b>Valen 0 si, y solo si, todos los datos son iguales</b></td><td>Una suma de cuadrados solo es cero si todos lo son</td></tr>
+<tr><td><b>Sumar una constante no las cambia</b></td><td>\(s^2_{x+a} = s^2_x\): todos los datos y la media se desplazan lo mismo</td></tr>
+<tr><td><b>Multiplicar por \(b\)</b> multiplica la varianza por \(b^2\) y la desviación típica por \(|b|\)</td><td>\(s^2_{bx} = b^2 s^2_x\); \(\;s_{bx} = |b|\,s_x\)</td></tr>
+<tr><td><b>Usan todos los datos</b></td><td>Ventaja (aprovechan la información) e inconveniente (muy sensibles a valores extremos: no son robustas)</td></tr>
+<tr><td><b>Son mínimas respecto de la media</b></td><td>\(\sum(x_i - c)^2\) es mínima para \(c = \bar{x}\)</td></tr>
+</tbody>
+</table>
+
+<div class="caja demo" data-titulo="Varianza de una transformación lineal y = a + bx">
+<ol class="pasos">
+<li>Ya se sabe que la media se transforma igual que los datos: \(\bar{y} = a + b\bar{x}\).</li>
+<li>La desviación de cada dato transformado es
+\[ y_i - \bar{y} = (a + bx_i) - (a + b\bar{x}) = b\,(x_i - \bar{x}) \]
+La constante \(a\) se ha cancelado: por eso sumar no influye.</li>
+<li>Se eleva al cuadrado y se promedia:
+\[ s_y^2 = \frac{\sum b^2 (x_i - \bar{x})^2}{n} = b^2\, \frac{\sum (x_i - \bar{x})^2}{n} = b^2 s_x^2 \]</li>
+<li>Se extrae la raíz; como \(\sqrt{b^2} = |b|\), \(s_y = |b|\,s_x\).</li>
+</ol>
+</div>
+
+<div class="caja ejemplo" data-titulo="Cambios de escala">
+<p>Las cinco notas tienen media 7, varianza 4 y desviación típica 2.</p>
+<ul>
+<li>Se suma 1 punto a todas: media 8, varianza <b>4</b>, desviación típica <b>2</b>.</li>
+<li>Se pasan a una escala de 0 a 100 (se multiplican por 10): media 70, varianza \(10^2\cdot 4 = 400\), desviación típica 20.</li>
+<li>Se suben un 10 % (se multiplican por 1,1): media 7,7; varianza \(1{,}21\cdot 4 = 4{,}84\); desviación típica 2,2.</li>
+<li>Ítem inverso en una Likert 1–5: \(y = 6 - x\) (\(a = 6\), \(b = -1\)): la media 3,7 pasa a 2,3; la desviación típica sigue siendo \(|-1|\cdot 1{,}1 = 1{,}1\).</li>
+</ul>
+</div>
+
+<h3>La varianza cuando hay subgrupos: dentro y entre</h3>
+
+<p>Si los datos se dividen en grupos, la variabilidad total tiene dos fuentes: los individuos difieren <b>dentro</b> de su grupo, y los grupos difieren <b>entre</b> sí. La varianza total es exactamente la suma de ambas:</p>
+
+<div class="formula">\[ s^2 = \underbrace{\frac{\sum_j n_j s_j^2}{n}}_{\text{dentro (media de las varianzas)}} + \underbrace{\frac{\sum_j n_j (\bar{x}_j - \bar{x})^2}{n}}_{\text{entre (varianza de las medias)}} \]</div>
+
+<div class="caja demo" data-titulo="Por qué la varianza se descompone así">
+<ol class="pasos">
+<li>La desviación de cada dato respecto de la media general se parte en dos, sumando y restando la media de su grupo:
+\[ x_{ij} - \bar{x} = (x_{ij} - \bar{x}_j) + (\bar{x}_j - \bar{x}) \]</li>
+<li>Se eleva al cuadrado y se suma dentro de un grupo \(j\):
+\[ \sum_i (x_{ij}-\bar{x})^2 = \sum_i (x_{ij}-\bar{x}_j)^2 + 2(\bar{x}_j-\bar{x})\sum_i (x_{ij}-\bar{x}_j) + n_j(\bar{x}_j-\bar{x})^2 \]</li>
+<li>El término central se anula, porque la suma de desviaciones respecto de la media del grupo es cero.</li>
+<li>El primer término es \(n_j s_j^2\). Sumando todos los grupos y dividiendo por \(n\) se obtiene la fórmula.</li>
+</ol>
+</div>
+
+<div class="caja ejemplo" data-titulo="Comprobación con las cinco notas">
+<p>Grupo 1: {4, 6}, media 5, varianza \((1+1)/2 = 1\). Grupo 2: {7, 8, 10}, media \(25/3 = 8{,}333\), varianza \((1{,}778 + 0{,}111 + 2{,}778)/3 = 1{,}556\).</p>
+<p>Dentro: \((2\cdot 1 + 3\cdot 1{,}556)/5 = 6{,}667/5 = 1{,}333\). Entre: \(\left(2\,(5-7)^2 + 3\,(8{,}333-7)^2\right)/5 = (8 + 5{,}333)/5 = 2{,}667\). Total: \(1{,}333 + 2{,}667 = 4\). Dos tercios de la variabilidad de las notas se deben a la diferencia entre los grupos.</p>
+</div>
+
+<p>Esta identidad es el <b>corazón del análisis de la varianza (ANOVA)</b> del tema 8. Además deja claro un error frecuente: la varianza total <b>no es la media de las varianzas</b> de los grupos (solo lo es cuando todos los grupos tienen la misma media).</p>
+
+<h3>Dispersión relativa: el coeficiente de variación</h3>
+
+<p>¿Qué varía más, la edad del profesorado (media 48 años, desviación típica 9,6 años) o sus ingresos (media 3.000 €, desviación típica 450 €)? Las desviaciones típicas no se pueden comparar: están en unidades distintas. El <span class="term">coeficiente de variación de Pearson</span> lo resuelve expresando la desviación típica como fracción de la media:</p>
+
+<div class="formula">\[ CV = \frac{s}{|\bar{x}|} \qquad \text{(suele darse en porcentaje: } CV\cdot 100\text{)} \]</div>
+
+<p>Edad: \(9{,}6/48 = 0{,}20\) (20 %). Ingresos: \(450/3.000 = 0{,}15\) (15 %). La edad es relativamente más dispersa, aunque 450 sea un número mucho mayor que 9,6.</p>
+
+<p>Propiedades que se preguntan:</p>
+<ul>
+<li>Es <b>adimensional</b>: no tiene unidades, porque se cancelan.</li>
+<li>Es <b>invariante ante cambios de escala</b> (multiplicar por una constante positiva): pasar de euros a céntimos multiplica por 100 tanto \(s\) como \(\bar{x}\).</li>
+<li><b>No es invariante ante cambios de origen</b>: sumar una constante modifica la media pero no \(s\). Las cinco notas tienen \(CV = 2/7 = 0{,}286\); si se suma 1 a todas, \(2/8 = 0{,}25\).</li>
+<li><b>No está definido si la media es 0</b> y es inestable si está cerca de 0.</li>
+<li>Solo tiene sentido pleno en variables de <b>escala de razón</b> (cero absoluto). En grados centígrados o en una escala Likert 1–5, el resultado depende de dónde se haya puesto el cero.</li>
+<li>Cuanto menor es el CV, más homogéneos son los datos y más representativa la media. Como orientación, muchos manuales toman el 30 % como frontera entre distribuciones homogéneas y dispersas, pero es un convenio, no una regla matemática.</li>
+</ul>
+
+<div class="caja examen" data-titulo="La pregunta clásica">
+<p>«Para comparar la dispersión de dos variables medidas en unidades diferentes se utiliza…»: el <b>coeficiente de variación</b>. Los distractores habituales son la varianza, la desviación típica y el rango, todos dependientes de las unidades. También se usa cuando las unidades son iguales pero las <b>medias son muy diferentes</b>: una desviación de 5 kg no significa lo mismo en un grupo de bebés que en uno de adultos.</p>
+</div>
+
+<p>Otras medidas relativas, menos usadas: el <b>coeficiente de apertura</b>, \(x_{\max}/x_{\min}\); el <b>recorrido relativo</b>, \(R/\bar{x}\); y el <b>recorrido intercuartílico relativo</b>, \((Q_3 - Q_1)/Me\).</p>
+
+<h3>Una medida robusta: la mediana de las desviaciones absolutas</h3>
+
+<p>La <span class="term">MAD</span> (<i>median absolute deviation</i>) lleva a la dispersión la idea de la mediana: es la <b>mediana de las distancias a la mediana</b>, \(MAD = Me(|x_i - Me|)\). En los once tiempos, con \(Me = 7\): las distancias son 4, 3, 2, 2, 1, 0, 1, 1, 2, 3, 14; ordenadas, 0, 1, 1, 1, 2, <b>2</b>, 2, 3, 3, 4, 14; la mediana (la 6.ª) es \(MAD = 2\). El 21 no influye. La desviación típica de esos mismos datos es 4,65 con el 21 y solo 2,16 sin él: un solo valor la duplica.</p>
+
+<h3>Elección de la medida de dispersión</h3>
+
+<table class="compacta">
+<thead><tr><th>Situación</th><th>Centro</th><th>Dispersión</th></tr></thead>
+<tbody>
+<tr><td>Variable nominal</td><td>Moda</td><td>Ninguna de las anteriores (no hay distancias); se comentan los porcentajes</td></tr>
+<tr><td>Variable ordinal</td><td>Mediana</td><td>Recorrido intercuartílico</td></tr>
+<tr><td>Cuantitativa, aproximadamente simétrica</td><td>Media</td><td>Desviación típica</td></tr>
+<tr><td>Cuantitativa, muy asimétrica o con atípicos</td><td>Mediana</td><td>Recorrido intercuartílico o MAD</td></tr>
+<tr><td>Comparar variables con unidades o medias distintas</td><td>—</td><td>Coeficiente de variación</td></tr>
+<tr><td>Intervalos extremos abiertos («más de 20»)</td><td>Mediana</td><td>Recorrido intercuartílico (no hay marca de clase para \(s\))</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Medidas de dispersión">
+<ul>
+<li>Rango \(= x_{\max} - x_{\min}\); \(RIC = Q_3 - Q_1\) (50 % central, robusto).</li>
+<li>\(s^2 = \overline{x^2} - \bar{x}^2\) (media de los cuadrados menos cuadrado de la media); \(s = \sqrt{s^2}\).</li>
+<li>Cuasivarianza: divisor \(n-1\), insesgada, mayor que la varianza; es la que dan R, SPSS y <code>VAR.S</code>.</li>
+<li>Sumar \(a\): no cambia nada. Multiplicar por \(b\): \(s^2\) por \(b^2\), \(s\) por \(|b|\).</li>
+<li>Varianza total = media de las varianzas (dentro) + varianza de las medias (entre).</li>
+<li>\(CV = s/|\bar{x}|\): sin unidades, para comparar; cambia si se suma una constante.</li>
+</ul>
+</div>
+
+<h2>Tipificación: puntuaciones z, Chebyshev y regla empírica</h2>
+
+<h3>La puntuación típica o z</h3>
+
+<p>Una estudiante obtiene 7 en Estadística (media del grupo 5, desviación típica 1) y 8 en Sociología (media 7,5, desviación típica 1). ¿Dónde ha destacado más? La nota mayor es la de Sociología, pero respecto a su grupo está solo medio punto por encima de la media; en Estadística, dos puntos. Para comparar datos de distribuciones distintas se <b>tipifican</b>: se calcula a cuántas desviaciones típicas de la media se encuentra cada uno.</p>
+
+<div class="formula">\[ z_i = \frac{x_i - \bar{x}}{s} \qquad\Longleftrightarrow\qquad x_i = \bar{x} + z_i\, s \]</div>
+
+<p>Estadística: \(z = (7-5)/1 = 2\). Sociología: \(z = (8-7{,}5)/1 = 0{,}5\). El resultado de Estadística es relativamente mucho mejor.</p>
+
+<p>Lectura de una puntuación z: el <b>signo</b> indica si el dato está por encima (+) o por debajo (−) de la media; el <b>valor absoluto</b>, a cuántas desviaciones típicas; \(z = 0\) es un dato igual a la media.</p>
+
+<div class="caja demo" data-titulo="Las puntuaciones z tienen siempre media 0 y desviación típica 1">
+<ol class="pasos">
+<li>La tipificación es una transformación lineal: \(z = \frac{x - \bar{x}}{s} = -\frac{\bar{x}}{s} + \frac{1}{s}\,x\), es decir, \(a = -\bar{x}/s\) y \(b = 1/s\).</li>
+<li>Media: \(\bar{z} = a + b\bar{x} = -\frac{\bar{x}}{s} + \frac{\bar{x}}{s} = 0\).</li>
+<li>Desviación típica: \(s_z = |b|\,s = \frac{1}{s}\cdot s = 1\).</li>
+</ol>
+</div>
+
+<div class="caja ejemplo" data-titulo="Tipificación de las cinco notas">
+<p>Media 7, desviación típica 2. Notas 4, 6, 7, 8, 10 → \(z = -1{,}5;\ -0{,}5;\ 0;\ 0{,}5;\ 1{,}5\). Suman 0, y la media de sus cuadrados es \((2{,}25 + 0{,}25 + 0 + 0{,}25 + 2{,}25)/5 = 5/5 = 1\).</p>
+</div>
+
+<p>Tres advertencias:</p>
+<ul>
+<li>Tipificar <b>no cambia la forma</b> de la distribución. Si los datos eran asimétricos, las z siguen siéndolo. <b>Tipificar no convierte los datos en normales</b>.</li>
+<li>Las z son <b>adimensionales</b>.</li>
+<li>Un criterio habitual de valor atípico en datos acampanados es \(|z| > 3\). Es distinto del criterio de las vallas \(1{,}5\cdot RIC\) del diagrama de caja y pueden no coincidir.</li>
+</ul>
+
+<p>Para evitar negativos y decimales, las z se transforman en <span class="term">escalas derivadas</span> con media y desviación típica cómodas: <b>puntuaciones T</b>, \(T = 50 + 10z\); y las escalas de cociente intelectual, \(CI = 100 + 15z\). Una \(z = 1{,}5\) equivale a \(T = 65\) y \(CI = 122{,}5\). Es la propiedad de la transformación lineal leída al revés: se elige \(a\) como nueva media y \(b\) como nueva desviación típica.</p>
+
+<h3>La desigualdad de Chebyshev</h3>
+
+<p>Conocidas solo la media y la desviación típica, ¿se puede decir algo sobre dónde están los datos? Sí, y para <b>cualquier</b> distribución, tenga la forma que tenga. La <span class="term">desigualdad de Chebyshev</span> afirma que, para todo \(k > 1\), la proporción de datos situados a menos de \(k\) desviaciones típicas de la media es <b>como mínimo</b>:</p>
+
+<div class="formula">\[ \text{proporción en } (\bar{x} - ks,\ \bar{x} + ks) \;\ge\; 1 - \frac{1}{k^2} \]</div>
+
+<div class="caja demo" data-titulo="Demostración de la desigualdad de Chebyshev">
+<ol class="pasos">
+<li>Se parte de la definición: \(n s^2 = \sum (x_i - \bar{x})^2\), suma sobre todos los datos.</li>
+<li>Se separan los datos «lejanos», los que cumplen \(|x_i - \bar{x}| \ge ks\), y se llama \(m\) a su número. Si se eliminan de la suma los datos cercanos, el resultado solo puede disminuir (todos los sumandos son positivos o nulos):
+\[ n s^2 \ge \sum_{\text{lejanos}} (x_i - \bar{x})^2 \]</li>
+<li>Cada dato lejano aporta al menos \((ks)^2 = k^2 s^2\), y hay \(m\): \(\; n s^2 \ge m\,k^2 s^2\).</li>
+<li>Se divide por \(n k^2 s^2\): \(\; \dfrac{m}{n} \le \dfrac{1}{k^2}\). La proporción de lejanos es, como mucho, \(1/k^2\).</li>
+<li>La de cercanos es lo que falta hasta 1: al menos \(1 - 1/k^2\).</li>
+</ol>
+</div>
+
+<table class="num compacta">
+<thead><tr><th>\(k\)</th><th>1,5</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody>
+<tr><td>Dentro, al menos</td><td>55,6 %</td><td><b>75 %</b></td><td><b>88,9 %</b></td><td>93,75 %</td><td>96 %</td></tr>
+<tr><td>Fuera, como mucho</td><td>44,4 %</td><td>25 %</td><td>11,1 %</td><td>6,25 %</td><td>4 %</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Chebyshev con los tiempos de respuesta">
+<p>Media 9,8 y desviación típica 4,47. Con \(k = 2\): el intervalo \((9{,}8 - 8{,}94;\ 9{,}8 + 8{,}94) = (0{,}86;\ 18{,}74)\) contiene <b>al menos</b> el 75 % de los estudiantes, es decir, 30 de 40. En la realidad contiene más: la desigualdad es una garantía mínima, no una estimación.</p>
+</div>
+
+<h3>La regla empírica 68-95-99,7</h3>
+
+<p>Chebyshev vale para todo, y por eso es poco preciso. Si además se sabe que la distribución tiene <b>forma de campana</b> (aproximadamente normal), los porcentajes son mucho más concretos:</p>
+
+<figure>
+<!--FIG:normal-->
+<svg viewBox="0 0 680 326" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="326" fill="#ffffff"/>
+<polygon points="90.0,220.0 90.0,218.0 98.5,217.3 106.9,216.4 115.4,215.2 123.9,213.7 132.4,211.9 140.8,209.6 149.3,206.8 157.8,203.5 166.3,199.5 174.7,194.7 183.2,189.3 191.7,183.0 200.2,175.8 208.6,167.9 217.1,159.2 225.6,149.7 234.1,139.6 242.5,128.9 251.0,117.9 259.5,106.8 268.0,95.8 276.4,85.1 284.9,74.9 293.4,65.7 301.9,57.5 310.3,50.6 318.8,45.3 327.3,41.6 335.8,39.8 344.2,39.8 352.7,41.6 361.2,45.3 369.7,50.6 378.1,57.5 386.6,65.7 395.1,74.9 403.6,85.1 412.0,95.8 420.5,106.8 429.0,117.9 437.5,128.9 445.9,139.6 454.4,149.7 462.9,159.2 471.4,167.9 479.8,175.8 488.3,183.0 496.8,189.3 505.3,194.7 513.7,199.5 522.2,203.5 530.7,206.8 539.2,209.6 547.6,211.9 556.1,213.7 564.6,215.2 573.1,216.4 581.5,217.3 590.0,218.0 590.0,220.0" fill="#eef3f8" stroke="none" stroke-width="1"/>
+<polygon points="173.3,220.0 173.3,195.6 179.0,192.1 184.6,188.3 190.3,184.1 195.9,179.5 201.6,174.6 207.2,169.3 212.9,163.6 218.5,157.6 224.2,151.3 229.8,144.7 235.5,137.8 241.1,130.7 246.8,123.5 252.4,116.1 258.1,108.7 263.7,101.3 269.4,94.0 275.0,86.8 280.7,79.9 286.3,73.3 292.0,67.1 297.6,61.4 303.3,56.2 308.9,51.6 314.6,47.7 320.2,44.5 325.9,42.1 331.5,40.5 337.2,39.6 342.8,39.6 348.5,40.5 354.1,42.1 359.8,44.5 365.4,47.7 371.1,51.6 376.7,56.2 382.4,61.4 388.0,67.1 393.7,73.3 399.3,79.9 405.0,86.8 410.6,94.0 416.3,101.3 421.9,108.7 427.6,116.1 433.2,123.5 438.9,130.7 444.5,137.8 450.2,144.7 455.8,151.3 461.5,157.6 467.1,163.6 472.8,169.3 478.4,174.6 484.1,179.5 489.7,184.1 495.4,188.3 501.0,192.1 506.7,195.6 506.7,220.0" fill="#cfe0ef" stroke="none" stroke-width="1"/>
+<polygon points="256.7,220.0 256.7,110.5 259.5,106.8 262.3,103.1 265.1,99.4 268.0,95.8 270.8,92.2 273.6,88.6 276.4,85.1 279.3,81.6 282.1,78.2 284.9,74.9 287.7,71.7 290.6,68.6 293.4,65.7 296.2,62.8 299.0,60.1 301.9,57.5 304.7,55.0 307.5,52.7 310.3,50.6 313.2,48.6 316.0,46.9 318.8,45.3 321.6,43.9 324.5,42.6 327.3,41.6 330.1,40.8 332.9,40.2 335.8,39.8 338.6,39.6 341.4,39.6 344.2,39.8 347.1,40.2 349.9,40.8 352.7,41.6 355.5,42.6 358.4,43.9 361.2,45.3 364.0,46.9 366.8,48.6 369.7,50.6 372.5,52.7 375.3,55.0 378.1,57.5 381.0,60.1 383.8,62.8 386.6,65.7 389.4,68.6 392.3,71.7 395.1,74.9 397.9,78.2 400.7,81.6 403.6,85.1 406.4,88.6 409.2,92.2 412.0,95.8 414.9,99.4 417.7,103.1 420.5,106.8 423.3,110.5 423.3,220.0" fill="#9dbddb" stroke="none" stroke-width="1"/>
+<polyline points="40.0,219.7 43.8,219.7 47.5,219.6 51.3,219.6 55.1,219.5 58.9,219.4 62.6,219.3 66.4,219.2 70.2,219.0 74.0,218.9 77.7,218.7 81.5,218.5 85.3,218.3 89.1,218.1 92.8,217.8 96.6,217.5 100.4,217.1 104.2,216.7 107.9,216.3 111.7,215.8 115.5,215.2 119.2,214.6 123.0,213.9 126.8,213.2 130.6,212.3 134.3,211.4 138.1,210.4 141.9,209.3 145.7,208.1 149.4,206.8 153.2,205.4 157.0,203.8 160.8,202.1 164.5,200.3 168.3,198.4 172.1,196.3 175.8,194.1 179.6,191.7 183.4,189.1 187.2,186.4 190.9,183.6 194.7,180.5 198.5,177.3 202.3,174.0 206.0,170.4 209.8,166.7 213.6,162.9 217.4,158.9 221.1,154.7 224.9,150.5 228.7,146.1 232.5,141.5 236.2,136.9 240.0,132.2 243.8,127.3 247.5,122.5 251.3,117.5 255.1,112.6 258.9,107.6 262.6,102.7 266.4,97.8 270.2,92.9 274.0,88.2 277.7,83.5 281.5,78.9 285.3,74.5 289.1,70.3 292.8,66.2 296.6,62.4 300.4,58.8 304.2,55.5 307.9,52.4 311.7,49.6 315.5,47.2 319.2,45.0 323.0,43.2 326.8,41.8 330.6,40.7 334.3,39.9 338.1,39.6 341.9,39.6 345.7,39.9 349.4,40.7 353.2,41.8 357.0,43.2 360.8,45.0 364.5,47.2 368.3,49.6 372.1,52.4 375.8,55.5 379.6,58.8 383.4,62.4 387.2,66.2 390.9,70.3 394.7,74.5 398.5,78.9 402.3,83.5 406.0,88.2 409.8,92.9 413.6,97.8 417.4,102.7 421.1,107.6 424.9,112.6 428.7,117.5 432.5,122.5 436.2,127.3 440.0,132.2 443.8,136.9 447.5,141.5 451.3,146.1 455.1,150.5 458.9,154.7 462.6,158.9 466.4,162.9 470.2,166.7 474.0,170.4 477.7,174.0 481.5,177.3 485.3,180.5 489.1,183.6 492.8,186.4 496.6,189.1 500.4,191.7 504.2,194.1 507.9,196.3 511.7,198.4 515.5,200.3 519.2,202.1 523.0,203.8 526.8,205.4 530.6,206.8 534.3,208.1 538.1,209.3 541.9,210.4 545.7,211.4 549.4,212.3 553.2,213.2 557.0,213.9 560.8,214.6 564.5,215.2 568.3,215.8 572.1,216.3 575.8,216.7 579.6,217.1 583.4,217.5 587.2,217.8 590.9,218.1 594.7,218.3 598.5,218.5 602.3,218.7 606.0,218.9 609.8,219.0 613.6,219.2 617.4,219.3 621.1,219.4 624.9,219.5 628.7,219.6 632.5,219.6 636.2,219.7 640.0,219.7" fill="none" stroke="#1f3a5f" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="40.0" y1="220.0" x2="640.0" y2="220.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="90.0" y1="220.0" x2="90.0" y2="218.0" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="90.0" y="237.0" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">x̄−3s</text>
+<text x="90.0" y="252.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">z = −3</text>
+<line x1="173.3" y1="220.0" x2="173.3" y2="195.6" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="173.3" y="237.0" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">x̄−2s</text>
+<text x="173.3" y="252.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">z = −2</text>
+<line x1="256.7" y1="220.0" x2="256.7" y2="110.5" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="256.7" y="237.0" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">x̄−s</text>
+<text x="256.7" y="252.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">z = −1</text>
+<line x1="340.0" y1="220.0" x2="340.0" y2="39.5" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="340.0" y="237.0" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">x̄</text>
+<text x="340.0" y="252.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">z = 0</text>
+<line x1="423.3" y1="220.0" x2="423.3" y2="110.5" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="423.3" y="237.0" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">x̄+s</text>
+<text x="423.3" y="252.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">z = 1</text>
+<line x1="506.7" y1="220.0" x2="506.7" y2="195.6" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="506.7" y="237.0" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">x̄+2s</text>
+<text x="506.7" y="252.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">z = 2</text>
+<line x1="590.0" y1="220.0" x2="590.0" y2="218.0" stroke="#1f3a5f" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="590.0" y="237.0" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">x̄+3s</text>
+<text x="590.0" y="252.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">z = 3</text>
+<line x1="256.7" y1="272.0" x2="423.3" y2="272.0" stroke="#1f3a5f" stroke-width="1.5" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<rect x="306.0" y="263.0" width="68.0" height="17.0" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<text x="340.0" y="276.0" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">68,27 %</text>
+<line x1="173.3" y1="292.0" x2="506.7" y2="292.0" stroke="#2f5d8a" stroke-width="1.5" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<rect x="306.0" y="283.0" width="68.0" height="17.0" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<text x="340.0" y="296.0" font-size="12.5" fill="#2f5d8a" text-anchor="middle" font-weight="700">95,45 %</text>
+<line x1="90.0" y1="312.0" x2="590.0" y2="312.0" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#fl)" marker-start="url(#fl)"/>
+<rect x="306.0" y="303.0" width="68.0" height="17.0" fill="#fff" stroke="none" stroke-width="1" rx="0"/>
+<text x="340.0" y="316.0" font-size="12.5" fill="#4a5a6a" text-anchor="middle" font-weight="700">99,73 %</text>
+<text x="298.3" y="152.1" font-size="11" fill="#1c2733" text-anchor="middle">34,1 %</text>
+<text x="381.7" y="152.1" font-size="11" fill="#1c2733" text-anchor="middle">34,1 %</text>
+<text x="215.0" y="199.6" font-size="11" fill="#1c2733" text-anchor="middle">13,6 %</text>
+<text x="465.0" y="199.6" font-size="11" fill="#1c2733" text-anchor="middle">13,6 %</text>
+<text x="135.8" y="201.9" font-size="10.5" fill="#1c2733" text-anchor="middle">2,1 %</text>
+<text x="544.2" y="201.9" font-size="10.5" fill="#1c2733" text-anchor="middle">2,1 %</text>
+<text x="340.0" y="18.0" font-size="12" fill="#1f3a5f" text-anchor="middle" font-weight="700">Regla empírica: SOLO para distribuciones con forma de campana (aproximadamente normales)</text>
+</svg>
+<!--/FIG:normal-->
+<figcaption>Regla empírica en una distribución normal: el 68,27 % de los datos está a menos de una desviación típica de la media; el 95,45 %, a menos de dos; el 99,73 %, a menos de tres.</figcaption>
+</figure>
+
+<table class="compacta">
+<thead><tr><th>Intervalo</th><th>Distribución normal (regla empírica)</th><th>Cualquier distribución (Chebyshev)</th></tr></thead>
+<tbody>
+<tr><td>\(\bar{x} \pm s\)</td><td>≈ 68 %</td><td>No informa (\(1 - 1/1 = 0\))</td></tr>
+<tr><td>\(\bar{x} \pm 2s\)</td><td>≈ 95 %</td><td>≥ 75 %</td></tr>
+<tr><td>\(\bar{x} \pm 3s\)</td><td>≈ 99,7 %</td><td>≥ 88,9 %</td></tr>
+</tbody>
+</table>
+
+<p>Por simetría, a cada lado queda la mitad del resto. <b>Ejemplo</b>: las puntuaciones de una prueba tienen forma de campana con media 60 y desviación típica 8. Entre 52 y 68 está el 68 %; por encima de 68, \((100-68)/2 = 16\,\%\); por encima de 76 (\(z = 2\)), \((100-95)/2 = 2{,}5\,\%\); entre 60 y 76, la mitad del 95 %, 47,5 %.</p>
+
+<div class="caja error" data-titulo="No aplicar la regla empírica a cualquier dato">
+<p>Los tiempos de respuesta, los ingresos o el número de publicaciones suelen ser muy asimétricos: decir que «el 95 % está entre la media y dos desviaciones típicas» es falso. Si el límite inferior \(\bar{x} - 2s\) sale negativo en una variable que no puede serlo, es un indicio claro de que la distribución no es acampanada.</p>
+</div>
+
+<div class="caja resumen" data-titulo="Tipificación">
+<ul>
+<li>\(z = (x - \bar{x})/s\): número de desviaciones típicas respecto de la media. Media 0, desviación típica 1, sin unidades. No cambia la forma.</li>
+<li>Deshacer: \(x = \bar{x} + z s\). Escala T: \(50 + 10z\).</li>
+<li>Chebyshev, para toda distribución: al menos \(1 - 1/k^2\) (75 % con \(k = 2\); 88,9 % con \(k = 3\)).</li>
+<li>Regla empírica, solo para campanas: 68 – 95 – 99,7 %.</li>
+</ul>
+</div>

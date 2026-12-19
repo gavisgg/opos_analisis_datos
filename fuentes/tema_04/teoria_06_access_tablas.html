@@ -1,0 +1,464 @@
+<h2>Microsoft Access: entorno y objetos</h2>
+
+<h3>Qué es Access y qué archivos maneja</h3>
+<p>Microsoft Access es un <b>SGBD relacional de escritorio</b> que incluye, en el mismo programa, el motor de base de
+datos y las herramientas para construir la aplicación: formularios, informes, macros y código. Todo se guarda, por
+defecto, en <b>un único archivo</b>. Su motor actual se llama <b>ACE</b> (<i>Access Connectivity Engine</i>) y sustituyó al
+antiguo <b>Jet</b>.</p>
+<table class="compacta">
+<thead><tr><th>Extensión</th><th>Qué es</th></tr></thead>
+<tbody>
+<tr><td><b>.accdb</b></td><td>Base de datos en el formato actual (desde Access 2007).</td></tr>
+<tr><td><b>.mdb</b></td><td>Formato anterior (hasta Access 2003).</td></tr>
+<tr><td><b>.accde</b></td><td>Base de datos <b>solo de ejecución</b>: el código VBA está compilado y no se puede ver ni modificar, y no se puede cambiar el diseño de formularios, informes ni módulos (antes, .mde). Hay que conservar el .accdb original.</td></tr>
+<tr><td><b>.accdr</b></td><td>Un .accdb con la extensión cambiada, que se abre en modo de ejecución (<i>runtime</i>).</td></tr>
+<tr><td><b>.accdt</b></td><td>Plantilla.</td></tr>
+<tr><td><b>.laccdb</b></td><td>Archivo de <b>bloqueo</b>: se crea al abrir la base en modo compartido y se elimina al cerrarla el último usuario (antes, .ldb).</td></tr>
+</tbody>
+</table>
+
+<h3>Los seis objetos de una base de datos</h3>
+<figure>
+<svg viewBox="0 0 680 262" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="t4ac1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker></defs>
+  <g font-size="12" fill="#1f2937" text-anchor="middle">
+    <rect x="20" y="92" width="150" height="66" rx="8" fill="#1f3a5f"/><text x="95" y="118" fill="#fff" font-weight="700" font-size="14">TABLAS</text><text x="95" y="138" fill="#fff" font-size="11">guardan los datos</text>
+    <rect x="262" y="92" width="150" height="66" rx="8" fill="#0f766e"/><text x="337" y="118" fill="#fff" font-weight="700" font-size="14">CONSULTAS</text><text x="337" y="138" fill="#fff" font-size="11">preguntan y modifican</text>
+    <rect x="506" y="22" width="154" height="66" rx="8" fill="#fdf1dc" stroke="#b45309"/><text x="583" y="48" font-weight="700" font-size="14" fill="#b45309">FORMULARIOS</text><text x="583" y="68" font-size="11">pantalla: ver y editar</text>
+    <rect x="506" y="162" width="154" height="66" rx="8" fill="#f1ecf8" stroke="#5b3f8c"/><text x="583" y="188" font-weight="700" font-size="14" fill="#5b3f8c">INFORMES</text><text x="583" y="208" font-size="11">papel o PDF: presentar</text>
+    <g stroke="#4a5a6a" stroke-width="1.6" fill="none">
+      <path d="M170 125 L260 125" marker-end="url(#t4ac1)"/>
+      <path d="M412 112 L504 66" marker-end="url(#t4ac1)"/>
+      <path d="M412 138 L504 186" marker-end="url(#t4ac1)"/>
+      <path d="M95 92 C95 30 300 30 504 44" marker-end="url(#t4ac1)"/>
+      <path d="M95 158 C95 222 300 222 504 206" marker-end="url(#t4ac1)"/>
+    </g>
+    <rect x="200" y="232" width="280" height="26" rx="6" fill="#f4f6f8" stroke="#4a5a6a"/><text x="340" y="250"><tspan font-weight="700">MACROS</tspan> y <tspan font-weight="700">MÓDULOS</tspan> (VBA): automatizan todo</text>
+  </g>
+</svg>
+<figcaption>Los objetos de Access. Los datos solo están en las tablas; los demás objetos los consultan, los muestran o automatizan tareas.</figcaption>
+</figure>
+<table class="compacta">
+<thead><tr><th>Objeto</th><th>Función</th><th>¿Almacena datos?</th></tr></thead>
+<tbody>
+<tr><td><b>Tabla</b></td><td>Guarda los datos en registros (filas) y campos (columnas).</td><td><b>Sí, es el único</b></td></tr>
+<tr><td><b>Consulta</b></td><td>Selecciona, calcula, agrupa o modifica datos. Guarda la instrucción SQL, no el resultado.</td><td>No</td></tr>
+<tr><td><b>Formulario</b></td><td>Interfaz de pantalla para ver, introducir y modificar datos.</td><td>No</td></tr>
+<tr><td><b>Informe</b></td><td>Presenta los datos con formato para imprimir o exportar. <b>No permite editarlos</b>.</td><td>No</td></tr>
+<tr><td><b>Macro</b></td><td>Secuencia de acciones predefinidas que automatiza tareas sin programar.</td><td>No</td></tr>
+<tr><td><b>Módulo</b></td><td>Procedimientos y funciones en VBA (<i>Visual Basic for Applications</i>).</td><td>No</td></tr>
+</tbody>
+</table>
+<p>La interfaz se organiza en la <b>cinta de opciones</b> (Inicio, Crear, Datos externos, Herramientas de base de datos), el
+<b>panel de navegación</b> (la lista de objetos, a la izquierda; se muestra u oculta con F11) y la vista
+<b>Backstage</b> (pestaña Archivo).</p>
+
+<h3>Límites de Access</h3>
+<table class="compacta">
+<thead><tr><th>Elemento</th><th>Máximo</th></tr></thead>
+<tbody>
+<tr><td>Tamaño del archivo .accdb (datos y objetos)</td><td><b>2 GB</b>, menos el espacio de los objetos del sistema</td></tr>
+<tr><td>Objetos en una base de datos</td><td>32 768</td></tr>
+<tr><td>Usuarios simultáneos</td><td><b>255</b> (límite teórico; en la práctica conviene que sean muchos menos)</td></tr>
+<tr><td>Caracteres en el nombre de un objeto o de un campo</td><td><b>64</b></td></tr>
+<tr><td>Campos en una tabla</td><td><b>255</b></td></tr>
+<tr><td>Caracteres en un Texto corto</td><td><b>255</b></td></tr>
+<tr><td>Caracteres en un Texto largo</td><td>65 535 si se escriben en la interfaz; hasta 1 GB por programa</td></tr>
+<tr><td>Índices en una tabla</td><td><b>32</b></td></tr>
+<tr><td>Campos en un índice o en la clave principal</td><td><b>10</b></td></tr>
+<tr><td>Tablas en una consulta</td><td>32</td></tr>
+<tr><td>Campos en el resultado de una consulta</td><td>255</td></tr>
+<tr><td>Niveles de agrupación u ordenación en un informe</td><td><b>10</b></td></tr>
+</tbody>
+</table>
+<div class="caja examen">
+<p>La excepción al límite de 2 GB: si se <b>dividen</b> los datos en varios archivos y se <b>vinculan</b> sus tablas, cada archivo
+tiene su propio límite. Otro cruce típico: 255 aparece cuatro veces (campos por tabla, caracteres de Texto corto,
+usuarios y campos de una consulta), pero los nombres tienen <b>64</b> y los índices son <b>32</b>.</p>
+</div>
+
+<h2>Tablas en Access</h2>
+
+<h3>Vistas y creación de una tabla</h3>
+<p>Una tabla tiene dos vistas principales. En la <b>vista Diseño</b> se define la estructura: nombre del campo, tipo de datos,
+descripción y propiedades. En la <b>vista Hoja de datos</b> se ven y editan los registros. También se puede crear una tabla
+importando datos, con una consulta de creación de tabla o con una instrucción <code>CREATE TABLE</code>.</p>
+<p>Los nombres de campo tienen hasta 64 caracteres y pueden llevar espacios, pero <b>no</b> un punto (<code>.</code>), un signo de
+exclamación (<code>!</code>), un acento grave (<code>`</code>) ni corchetes (<code>[ ]</code>), y no pueden empezar por un
+espacio. Aunque estén permitidos, conviene evitar los espacios: obligan a escribir el nombre entre corchetes en las expresiones.</p>
+
+<h3>Tipos de datos</h3>
+<table class="compacta">
+<thead><tr><th>Tipo</th><th>Para qué sirve</th><th>Tamaño</th></tr></thead>
+<tbody>
+<tr><td><b>Texto corto</b></td><td>Letras, números con los que no se calcula (DNI, teléfono, código postal).</td><td>Hasta 255 caracteres</td></tr>
+<tr><td><b>Texto largo</b></td><td>Comentarios y observaciones. Admite texto enriquecido.</td><td>Hasta 1 GB (65 535 en la interfaz)</td></tr>
+<tr><td><b>Número</b></td><td>Valores con los que se calcula.</td><td>1, 2, 4, 8, 12 o 16 bytes, según el tamaño del campo</td></tr>
+<tr><td><b>Número grande</b></td><td>Enteros muy grandes, compatibles con <i>bigint</i> de SQL Server.</td><td>8 bytes</td></tr>
+<tr><td><b>Moneda</b></td><td>Importes. Evita errores de redondeo: 15 dígitos enteros y <b>4 decimales</b>.</td><td>8 bytes</td></tr>
+<tr><td><b>Fecha/Hora</b></td><td>Fechas y horas de los años 100 a 9999.</td><td>8 bytes</td></tr>
+<tr><td><b>Autonumeración</b></td><td>Número único que Access asigna a cada registro nuevo, incremental o aleatorio. <b>No se puede modificar</b>.</td><td>4 bytes (16 si es Id. de réplica)</td></tr>
+<tr><td><b>Sí/No</b></td><td>Valores lógicos. Guarda <b>−1 para Sí</b> y <b>0 para No</b>.</td><td>1 bit de información</td></tr>
+<tr><td><b>Objeto OLE</b></td><td>Objetos de otros programas incrustados o vinculados.</td><td>Hasta 1 GB</td></tr>
+<tr><td><b>Hipervínculo</b></td><td>Direcciones web, rutas de archivos, correos.</td><td>Hasta 8 192 caracteres</td></tr>
+<tr><td><b>Datos adjuntos</b></td><td>Uno o varios archivos por registro. Solo en .accdb.</td><td>Hasta 2 GB en total</td></tr>
+<tr><td><b>Calculado</b></td><td>Resultado de una expresión con campos <b>de la misma tabla</b>.</td><td>Según el resultado</td></tr>
+<tr><td><b>Asistente para búsquedas</b></td><td>No es un tipo de datos: es un <b>asistente</b> que crea una lista de valores tomada de otra tabla o escrita a mano.</td><td>El del campo clave de la búsqueda</td></tr>
+</tbody>
+</table>
+
+<h4>Tamaños del tipo Número</h4>
+<table class="compacta">
+<thead><tr><th>Tamaño del campo</th><th>Intervalo</th><th>Decimales</th><th>Bytes</th></tr></thead>
+<tbody>
+<tr><td><b>Byte</b></td><td>0 a 255</td><td>No</td><td>1</td></tr>
+<tr><td><b>Entero</b></td><td>−32 768 a 32 767</td><td>No</td><td>2</td></tr>
+<tr><td><b>Entero largo</b> (predeterminado)</td><td>−2 147 483 648 a 2 147 483 647</td><td>No</td><td>4</td></tr>
+<tr><td><b>Simple</b></td><td>Aprox. ±3,4 · 10<sup>38</sup></td><td>7 cifras significativas</td><td>4</td></tr>
+<tr><td><b>Doble</b></td><td>Aprox. ±1,8 · 10<sup>308</sup></td><td>15 cifras significativas</td><td>8</td></tr>
+<tr><td><b>Decimal</b></td><td>Precisión de hasta 28 cifras</td><td>Exactos</td><td>12</td></tr>
+<tr><td><b>Id. de réplica</b></td><td>Identificador global único (GUID)</td><td>—</td><td>16</td></tr>
+</tbody>
+</table>
+<p>Los límites no son arbitrarios. Con \(n\) bits se pueden escribir \(2^n\) valores distintos. Un byte tiene 8 bits:
+\(2^8=256\) valores, de 0 a 255. Un Entero tiene 16 bits: \(2^{16}=65\,536\) valores, repartidos entre negativos y positivos: de
+\(-2^{15}=-32\,768\) a \(2^{15}-1=32\,767\).</p>
+
+<div class="caja ejemplo" data-titulo="Elegir el tipo adecuado">
+<ul>
+<li><b>Puntuación de un ítem de 1 a 5</b> → Número, Byte (o Entero).</li>
+<li><b>Código postal 08034</b> → Texto corto: como número perdería el cero inicial.</li>
+<li><b>Nota media 7,35</b> → Número, Simple, Doble o Decimal. Con Entero largo se guardaría 7.</li>
+<li><b>Precio de la matrícula</b> → Moneda.</li>
+<li><b>NPA de 8 cifras</b> → Texto corto, porque es un identificador.</li>
+<li><b>Observaciones de la encuesta</b> → Texto largo.</li>
+<li><b>Clave ajena que apunta a una Autonumeración</b> → Número, <b>Entero largo</b>.</li>
+</ul>
+</div>
+<div class="caja error">
+<p><b>Confiar en que la Autonumeración sea correlativa.</b> Garantiza valores <b>únicos</b>, no consecutivos: si se borra un registro o
+se cancela un alta, su número no se reutiliza. No sirve para contar registros.</p>
+</div>
+
+<h3>Propiedades de los campos</h3>
+<table class="compacta">
+<thead><tr><th>Propiedad</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td><b>Tamaño del campo</b></td><td>Longitud máxima del texto (255 por defecto) o subtipo numérico. Reducirlo puede <b>perder datos</b>.</td></tr>
+<tr><td><b>Formato</b></td><td>Cómo se <b>muestra</b> el dato. <b>No cambia lo almacenado</b>.</td></tr>
+<tr><td><b>Máscara de entrada</b></td><td>Cómo se <b>escribe</b> el dato: una plantilla de caracteres.</td></tr>
+<tr><td><b>Título</b></td><td>Etiqueta que se muestra en lugar del nombre del campo.</td></tr>
+<tr><td><b>Valor predeterminado</b></td><td>Se asigna automáticamente a los <b>registros nuevos</b>. Por ejemplo, <code>=Fecha()</code>.</td></tr>
+<tr><td><b>Regla de validación</b></td><td>Expresión que debe cumplir el valor. Por ejemplo, <code>Entre 1 Y 5</code>.</td></tr>
+<tr><td><b>Texto de validación</b></td><td>Mensaje que aparece si se incumple la regla.</td></tr>
+<tr><td><b>Requerido</b></td><td>Sí: el campo no puede quedar nulo.</td></tr>
+<tr><td><b>Permitir longitud cero</b></td><td>Admite la cadena vacía <code>""</code>, que <b>no es lo mismo</b> que un nulo.</td></tr>
+<tr><td><b>Indexado</b></td><td>No; <b>Sí (Con duplicados)</b>; <b>Sí (Sin duplicados)</b>.</td></tr>
+<tr><td><b>Lugares decimales</b></td><td>Número de decimales que se muestran.</td></tr>
+<tr><td><b>Compresión Unicode</b></td><td>Reduce el espacio de los textos.</td></tr>
+</tbody>
+</table>
+<div class="caja clave" data-titulo="Formato, máscara y validación: tres momentos distintos">
+<ul>
+<li><b>Máscara de entrada</b>: controla <b>carácter a carácter</b> mientras se escribe.</li>
+<li><b>Regla de validación</b>: comprueba el <b>valor completo</b> al salir del campo.</li>
+<li><b>Formato</b>: decide cómo se <b>ve</b> después.</li>
+</ul>
+<p>La <b>regla de validación de un campo</b> no puede referirse a otros campos. Para comparar dos campos del mismo
+registro se usa la <b>regla de validación de la tabla</b>: <code>[fecha_fin]&gt;=[fecha_inicio]</code>. Se comprueba al guardar el
+registro.</p>
+</div>
+<p>Una regla de validación <b>no impide el nulo</b> si el campo no es requerido: <code>Entre 1 Y 5</code> deja pasar un campo vacío.
+Para evitarlo hay que poner Requerido en Sí o escribir <code>Es Negado Nulo</code>.</p>
+
+<h4>Máscaras de entrada</h4>
+<p>La máscara tiene hasta <b>tres secciones</b> separadas por punto y coma:
+<code>(000) 000-000;0;_</code>. La <b>primera</b> es la plantilla. La <b>segunda</b> indica si se guardan los caracteres
+literales: <b>0</b>, se guardan; <b>1</b> o en blanco, solo se guarda lo escrito. La <b>tercera</b> es el carácter que marca
+los huecos.</p>
+<table class="compacta">
+<thead><tr><th>Símbolo</th><th>Admite</th><th>¿Obligatorio?</th></tr></thead>
+<tbody>
+<tr><td><code>0</code></td><td>Dígito (0 a 9)</td><td><b>Sí</b></td></tr>
+<tr><td><code>9</code></td><td>Dígito o espacio</td><td>No</td></tr>
+<tr><td><code>#</code></td><td>Dígito, espacio, signo más o menos</td><td>No</td></tr>
+<tr><td><code>L</code></td><td>Letra</td><td><b>Sí</b></td></tr>
+<tr><td><code>?</code></td><td>Letra</td><td>No</td></tr>
+<tr><td><code>A</code></td><td>Letra o dígito</td><td><b>Sí</b></td></tr>
+<tr><td><code>a</code></td><td>Letra o dígito</td><td>No</td></tr>
+<tr><td><code>&amp;</code></td><td>Cualquier carácter o espacio</td><td><b>Sí</b></td></tr>
+<tr><td><code>C</code></td><td>Cualquier carácter o espacio</td><td>No</td></tr>
+<tr><td><code>&gt;</code> y <code>&lt;</code></td><td colspan="2">Convierten lo que sigue en mayúsculas y en minúsculas</td></tr>
+<tr><td><code>!</code></td><td colspan="2">Rellena la máscara de derecha a izquierda</td></tr>
+<tr><td><code>\</code></td><td colspan="2">El carácter siguiente se muestra tal cual</td></tr>
+<tr><td><code>Contraseña</code></td><td colspan="2">Muestra asteriscos</td></tr>
+</tbody>
+</table>
+<div class="caja ejemplo" data-titulo="¿Qué valores acepta cada máscara?">
+<table class="compacta">
+<thead><tr><th>Máscara</th><th>Acepta</th><th>Rechaza y por qué</th></tr></thead>
+<tbody>
+<tr><td><code>00000000&gt;L</code></td><td>12345678z (guarda Z)</td><td>1234567Z: faltan dígitos obligatorios</td></tr>
+<tr><td><code>00000</code></td><td>08034</td><td>8034: exige cinco dígitos</td></tr>
+<tr><td><code>99999</code></td><td>8034 y 08034</td><td>80A34: no admite letras</td></tr>
+<tr><td><code>LL0000</code></td><td>AB1234</td><td>A11234: el segundo carácter debe ser letra</td></tr>
+<tr><td><code>L???</code></td><td>A, AB, ABCD</td><td>7AB: el primero debe ser letra</td></tr>
+</tbody>
+</table>
+<p>Truco: <b>0, L, A y &amp;</b> son obligatorios; <b>9, #, ?, a y C</b>, opcionales.</p>
+</div>
+
+<h3>Clave principal e índices</h3>
+<p>La <b>clave principal</b> se define en la vista Diseño con el botón de la llave. Access crea automáticamente un índice
+<b>sin duplicados</b> llamado <code>PrimaryKey</code> y no admite nulos. Para una clave compuesta se seleccionan varios campos
+con la tecla Ctrl antes de pulsar el botón (hasta 10). En una clave compuesta cada campo puede repetirse por separado;
+lo que no se repite es la <b>combinación</b>. Una tabla puede guardarse sin clave principal, aunque no es recomendable.</p>
+<p>Los tipos Texto largo, Hipervínculo y Número pueden indexarse; <b>no</b> se indexan los campos Objeto OLE, Datos adjuntos ni
+Calculado. La propiedad Indexado crea índices de un campo; los índices de varios campos se crean en la ventana
+<b>Índices</b>.</p>
+
+<h3>Relaciones e integridad referencial</h3>
+<p>Las relaciones se crean en <b>Herramientas de base de datos &gt; Relaciones</b>, arrastrando la clave principal sobre la
+clave ajena. Los dos campos deben tener el <b>mismo tipo de datos</b> y, si son numéricos, el <b>mismo tamaño</b>; no hace falta que
+se llamen igual. Excepción: una Autonumeración (Incremento) se relaciona con un <b>Número de tamaño Entero largo</b>.</p>
+<p>Access deduce el tipo de relación a partir de los índices:</p>
+<table class="compacta">
+<thead><tr><th>Campos relacionados</th><th>Tipo de relación</th></tr></thead>
+<tbody>
+<tr><td>Uno de ellos es clave principal o tiene índice único</td><td><b>Uno a varios</b></td></tr>
+<tr><td>Los dos son clave principal o tienen índice único</td><td><b>Uno a uno</b></td></tr>
+<tr><td>Ninguno tiene índice único</td><td><b>Indeterminada</b> (no se puede exigir integridad)</td></tr>
+<tr><td>Varios a varios</td><td>No existe como relación directa: son <b>dos relaciones de uno a varios</b> con una tabla de unión</td></tr>
+</tbody>
+</table>
+<p>Al marcar <b>Exigir integridad referencial</b>, la línea muestra <b>1</b> en un extremo e <b>∞</b> en el otro. Desde ese momento:</p>
+<ol>
+<li>No se puede escribir en la clave ajena un valor que no exista en la tabla principal. <b>Sí se puede dejar nulo</b>, salvo
+que el campo sea requerido.</li>
+<li>No se puede eliminar un registro principal que tenga registros relacionados, salvo que se active <b>Eliminar en
+cascada los registros relacionados</b>.</li>
+<li>No se puede cambiar la clave principal de un registro con registros relacionados, salvo que se active <b>Actualizar en
+cascada los campos relacionados</b>.</li>
+</ol>
+<p>Las tablas tienen que estar en la misma base de datos: en las <b>tablas vinculadas</b> no se puede exigir la integridad desde la
+base que las vincula. Se define en el archivo donde residen.</p>
+<div class="caja error">
+<p><b>Activar «Eliminar en cascada» por comodidad.</b> Borrar un departamento eliminaría también a su profesorado y, si hay
+más cascadas, sus encuestas. La actualización en cascada es inofensiva; la eliminación, no. Con una clave de tipo
+Autonumeración, actualizar en cascada no tiene efecto, porque su valor no puede modificarse.</p>
+</div>
+
+<h4>Tipos de combinación</h4>
+<p>En la misma ventana se elige el <b>tipo de combinación</b> que usarán las consultas por defecto. Cambia los resultados que
+se ven, pero no la integridad:</p>
+<table class="compacta">
+<thead><tr><th>Opción</th><th>Qué filas incluye</th><th>SQL</th></tr></thead>
+<tbody>
+<tr><td><b>1</b> (predeterminada)</td><td>Solo las que tienen el mismo valor en ambas tablas</td><td><code>INNER JOIN</code></td></tr>
+<tr><td><b>2</b></td><td>Todas las de la primera tabla y las coincidentes de la segunda</td><td><code>LEFT JOIN</code></td></tr>
+<tr><td><b>3</b></td><td>Todas las de la segunda tabla y las coincidentes de la primera</td><td><code>RIGHT JOIN</code></td></tr>
+</tbody>
+</table>
+<p>Access no admite la combinación externa completa (<code>FULL JOIN</code>). Se simula uniendo, con una consulta de unión, una
+combinación izquierda y otra derecha.</p>
+
+<div class="caja resumen" data-titulo="Tablas en Access">
+<ul>
+<li>Solo las tablas guardan datos. Archivo de 2 GB, 255 campos, nombres de 64 caracteres, 32 índices, clave de hasta 10 campos.</li>
+<li>Texto corto, 255 caracteres. Autonumeración, 4 bytes y no modificable. Sí/No, −1 y 0. Moneda, 4 decimales.</li>
+<li>Formato = cómo se ve. Máscara = cómo se escribe. Regla de validación = qué valores valen.</li>
+<li>Máscaras obligatorias: 0, L, A, &amp;. Opcionales: 9, #, ?, a, C.</li>
+<li>Relaciones: mismo tipo y tamaño; Autonumeración con Entero largo. La clave ajena puede ser nula.</li>
+</ul>
+</div>
+
+<h2>Consultas en Access</h2>
+
+<h3>Tipos de consultas</h3>
+<table class="compacta">
+<thead><tr><th>Grupo</th><th>Tipo</th><th>Qué hace</th><th>SQL</th></tr></thead>
+<tbody>
+<tr><td rowspan="4"><b>Selección</b> (no modifican datos)</td><td>De selección</td><td>Muestra los registros que cumplen los criterios</td><td><code>SELECT</code></td></tr>
+<tr><td>De parámetros</td><td>Pide un valor al ejecutarse</td><td><code>PARAMETERS</code></td></tr>
+<tr><td>De totales</td><td>Agrupa y resume</td><td><code>GROUP BY</code></td></tr>
+<tr><td>De referencias cruzadas</td><td>Tabla de doble entrada</td><td><code>TRANSFORM … PIVOT</code></td></tr>
+<tr><td rowspan="4"><b>Acción</b> (modifican datos)</td><td>De creación de tabla</td><td>Guarda el resultado en una tabla nueva</td><td><code>SELECT … INTO</code></td></tr>
+<tr><td>De datos anexados</td><td>Añade registros a una tabla existente</td><td><code>INSERT INTO</code></td></tr>
+<tr><td>De actualización</td><td>Cambia valores</td><td><code>UPDATE</code></td></tr>
+<tr><td>De eliminación</td><td>Borra <b>registros completos</b></td><td><code>DELETE</code></td></tr>
+<tr><td rowspan="3"><b>Específicas de SQL</b> (solo se escriben en vista SQL)</td><td>De unión</td><td>Apila los resultados de varias consultas</td><td><code>UNION</code></td></tr>
+<tr><td>De paso a través</td><td>Envía instrucciones a un servidor ODBC</td><td>La del servidor</td></tr>
+<tr><td>De definición de datos</td><td>Crea o modifica tablas e índices</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td></tr>
+</tbody>
+</table>
+<p>En las consultas de acción, la <b>vista Hoja de datos</b> solo muestra los registros afectados; para aplicar los cambios hay que
+pulsar <b>Ejecutar</b>. Los cambios <b>no se pueden deshacer</b>. Dos asistentes ahorran trabajo: <b>Búsqueda de
+duplicados</b> y <b>Búsqueda de no coincidentes</b> (registros de una tabla sin pareja en otra).</p>
+
+<h3>La cuadrícula de diseño (QBE)</h3>
+<p>La vista Diseño de una consulta es una <b>consulta por ejemplo</b> (QBE, <i>Query By Example</i>): se rellena una cuadrícula y
+Access escribe el SQL.</p>
+<figure>
+<svg viewBox="0 0 680 222" width="680" xmlns="http://www.w3.org/2000/svg">
+  <g font-size="12" fill="#1f2937">
+    <g stroke="#9aa5b1" fill="#ffffff">
+      <rect x="10" y="10" width="110" height="168"/><rect x="120" y="10" width="150" height="168"/><rect x="270" y="10" width="150" height="168"/><rect x="420" y="10" width="250" height="168"/>
+    </g>
+    <rect x="10" y="10" width="110" height="168" fill="#e8f0f8" stroke="#9aa5b1"/>
+    <g stroke="#9aa5b1"><path d="M10 34 H670 M10 58 H670 M10 82 H670 M10 106 H670 M10 130 H670 M10 154 H670"/></g>
+    <g font-weight="700" fill="#1f3a5f"><text x="18" y="27">Campo:</text><text x="18" y="51">Tabla:</text><text x="18" y="75">Orden:</text><text x="18" y="99">Mostrar:</text><text x="18" y="123">Criterios:</text><text x="18" y="147">o:</text></g>
+    <text x="128" y="27">asignatura</text><text x="128" y="51">T_RESP</text><text x="128" y="75">Ascendente</text><text x="128" y="99">☑</text><text x="128" y="123" fill="#b3261e">"Estadística"</text><text x="128" y="147" fill="#b3261e">"Álgebra"</text>
+    <text x="278" y="27">curso</text><text x="278" y="51">T_RESP</text><text x="278" y="99">☐</text><text x="278" y="123" fill="#b3261e">"2025-26"</text>
+    <text x="428" y="27">sobre10: [satisfaccion]*2</text><text x="428" y="99">☑</text><text x="428" y="123" fill="#b3261e">&gt;=8</text>
+    <text x="340" y="199" text-anchor="middle" font-size="11.5" fill="#4a5a6a">Misma fila de criterios = Y. Filas distintas = O. La fila «o» solo exige que la asignatura sea Álgebra.</text>
+    <text x="340" y="216" text-anchor="middle" font-size="11.5" fill="#4a5a6a">«sobre10:» crea un campo calculado con ese nombre.</text>
+  </g>
+</svg>
+<figcaption>Cuadrícula de diseño. La consulta devuelve: (Estadística Y 2025-26 Y sobre10 ≥ 8) O (Álgebra, de cualquier curso y con cualquier nota).</figcaption>
+</figure>
+<div class="caja examen">
+<p>En la figura se esconde un error frecuente: quien redactó la consulta quería ambas asignaturas <b>en 2025-26</b>. Para lograrlo
+hay que repetir los criterios del curso y de la nota en la fila «o», o escribir <code>"Estadística" O "Álgebra"</code>
+en una sola celda. Desmarcar <b>Mostrar</b> oculta la columna, pero su criterio se sigue aplicando.</p>
+</div>
+
+<h3>Criterios, operadores y comodines</h3>
+<table class="compacta">
+<thead><tr><th>En la cuadrícula (castellano)</th><th>En SQL</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><code>Entre 5 Y 7</code></td><td><code>BETWEEN 5 AND 7</code></td><td>De 5 a 7, <b>ambos incluidos</b></td></tr>
+<tr><td><code>En ("GEST";"GMAT")</code></td><td><code>IN ("GEST","GMAT")</code></td><td>Alguno de la lista</td></tr>
+<tr><td><code>Como "Mat*"</code></td><td><code>LIKE "Mat*"</code></td><td>Empieza por Mat</td></tr>
+<tr><td><code>Negado "GEST"</code> o <code>&lt;&gt;"GEST"</code></td><td><code>NOT</code>, <code>&lt;&gt;</code></td><td>Distinto</td></tr>
+<tr><td><code>Es Nulo</code></td><td><code>IS NULL</code></td><td>Campo sin valor</td></tr>
+<tr><td><code>Es Negado Nulo</code></td><td><code>IS NOT NULL</code></td><td>Campo con valor</td></tr>
+<tr><td><code>#15/01/2026#</code></td><td><code>#1/15/2026#</code></td><td>Fecha. En SQL de Access, <b>mes/día/año</b></td></tr>
+<tr><td><code>[Introduzca el curso]</code></td><td>Igual</td><td>Parámetro: se pide al ejecutar</td></tr>
+</tbody>
+</table>
+<table class="compacta">
+<thead><tr><th>Comodín</th><th>Sustituye a</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><code>*</code></td><td>Cualquier número de caracteres, incluso ninguno</td><td><code>Como "*ística"</code>: Estadística</td></tr>
+<tr><td><code>?</code></td><td><b>Un</b> carácter cualquiera</td><td><code>Como "P?"</code>: P1, PA; no P10</td></tr>
+<tr><td><code>#</code></td><td><b>Un dígito</b></td><td><code>Como "P#"</code>: P1; no PA</td></tr>
+<tr><td><code>[ ]</code></td><td>Un carácter de la lista</td><td><code>Como "[AB]*"</code>: empieza por A o B</td></tr>
+<tr><td><code>[! ]</code></td><td>Un carácter que no esté en la lista</td><td><code>Como "[!AB]*"</code></td></tr>
+<tr><td><code>-</code></td><td>Un intervalo</td><td><code>Como "[A-D]*"</code></td></tr>
+</tbody>
+</table>
+<p>En el SQL estándar los comodines son <code>%</code> (varios caracteres) y <code>_</code> (uno). Access los usa solo si la base se
+configura con la sintaxis ANSI-92 o con el operador <code>ALIKE</code>. Los comodines funcionan con <b>Como</b>; con el signo igual,
+el asterisco se busca literalmente.</p>
+<p>Para pedir un parámetro que admita una parte del texto se combinan ambas cosas:
+<code>Como "*" &amp; [Texto que se busca] &amp; "*"</code>.</p>
+
+<h3>Campos calculados y funciones</h3>
+<p>Un campo calculado se escribe en la fila Campo como <code>nombre: expresión</code>. En la versión en castellano las
+funciones se escriben traducidas y los argumentos se separan con punto y coma; en la vista SQL y en VBA, en inglés y con comas.</p>
+<table class="compacta">
+<thead><tr><th>Castellano</th><th>Inglés</th><th>Qué devuelve</th></tr></thead>
+<tbody>
+<tr><td><code>SiInm(cond; a; b)</code></td><td><code>IIf</code></td><td><i>a</i> si se cumple la condición; <i>b</i> si no</td></tr>
+<tr><td><code>Nz(campo; valor)</code></td><td><code>Nz</code></td><td>El campo o, si es nulo, el valor indicado</td></tr>
+<tr><td><code>EsNulo(campo)</code></td><td><code>IsNull</code></td><td>Verdadero si es nulo</td></tr>
+<tr><td><code>Fecha()</code> / <code>Ahora()</code></td><td><code>Date</code> / <code>Now</code></td><td>Fecha actual / fecha y hora actuales</td></tr>
+<tr><td><code>Año</code>, <code>Mes</code>, <code>Día</code></td><td><code>Year</code>, <code>Month</code>, <code>Day</code></td><td>Parte de la fecha</td></tr>
+<tr><td><code>DifFecha("d"; f1; f2)</code></td><td><code>DateDiff</code></td><td>Intervalos entre dos fechas ("d" días, "m" meses, "yyyy" años)</td></tr>
+<tr><td><code>AgregFecha("m"; 3; f)</code></td><td><code>DateAdd</code></td><td>La fecha tres meses después</td></tr>
+<tr><td><code>Izq</code>, <code>Der</code>, <code>Medio</code></td><td><code>Left</code>, <code>Right</code>, <code>Mid</code></td><td>Parte de un texto</td></tr>
+<tr><td><code>Longitud</code></td><td><code>Len</code></td><td>Número de caracteres</td></tr>
+<tr><td><code>DBúsq(campo; tabla; criterio)</code></td><td><code>DLookup</code></td><td>Un valor de otra tabla</td></tr>
+</tbody>
+</table>
+<p>El operador <code>&amp;</code> une textos y trata el nulo como cadena vacía; con <code>+</code>, si un operando es nulo,
+el resultado también lo es: <code>[nombre] &amp; " " &amp; [apellido2]</code> funciona aunque falte el segundo apellido.</p>
+
+<h3>Consultas de totales</h3>
+<p>Al pulsar <b>Totales</b> (Σ) aparece una fila nueva en la cuadrícula. En cada columna se elige una opción:
+<b>Agrupar por</b>, una función (<b>Suma, Promedio, Mín, Máx, Cuenta, DesvEst, Var, Primero, Último</b>),
+<b>Expresión</b> o <b>Dónde</b>.</p>
+<p>Usaremos esta tabla de respuestas, T_RESP:</p>
+<table class="compacta">
+<thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr>
+<tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr>
+<tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr>
+<tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr>
+<tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr>
+<tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr>
+<tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr>
+<tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr>
+</tbody>
+</table>
+<div class="caja ejemplo" data-titulo="Contar y promediar cuando hay nulos">
+<ol class="pasos">
+<li><code>Cuenta(*)</code> cuenta <b>registros</b>: 8.</li>
+<li><code>Cuenta([satisfaccion])</code> cuenta <b>valores no nulos</b>: 7.</li>
+<li><code>Suma([satisfaccion])</code> = 4 + 3 + 5 + 4 + 2 + 3 + 5 = 26.</li>
+<li><code>Promedio([satisfaccion])</code> ignora el nulo: \(26/7 \approx 3{,}71\), y no \(26/8=3{,}25\).</li>
+<li>Con <code>Promedio(Nz([satisfaccion];0))</code> el nulo contaría como cero: \(26/8=3{,}25\). En una encuesta sería un error: no contestar no es puntuar con un cero.</li>
+</ol>
+</div>
+<div class="caja clave" data-titulo="«Dónde» y los criterios sobre un total: WHERE y HAVING">
+<ul>
+<li>Opción <b>Dónde</b>: filtra los <b>registros antes</b> de agrupar (<code>WHERE</code>). El campo no se puede mostrar.</li>
+<li>Criterio en una columna con función: filtra los <b>grupos después</b> de agrupar (<code>HAVING</code>).</li>
+</ul>
+<p>Asignaturas con promedio de al menos 3 en 2025-26: curso con «Dónde» y criterio "2025-26"; satisfacción con «Promedio» y
+criterio &gt;=3. Resultado: Estadística 4,5, Álgebra 3 y Cálculo 5.</p>
+</div>
+
+<h3>Consultas de referencias cruzadas</h3>
+<p>Resumen los datos en una tabla de doble entrada. Necesitan tres elementos: <b>uno o varios</b> encabezados de fila,
+<b>un solo</b> encabezado de columna y <b>un solo</b> valor, con una función de agregado.</p>
+<pre><code>TRANSFORM Avg(satisfaccion)
+SELECT asignatura
+FROM T_RESP
+GROUP BY asignatura
+PIVOT curso;</code></pre>
+<table class="compacta">
+<thead><tr><th>asignatura</th><th>2024-25</th><th>2025-26</th></tr></thead>
+<tbody>
+<tr><td>Álgebra</td><td>2</td><td>3</td></tr>
+<tr><td>Cálculo</td><td><i>nulo</i></td><td>5</td></tr>
+<tr><td>Estadística</td><td>3,5</td><td>4,5</td></tr>
+</tbody>
+</table>
+<p>Los valores del campo de columna se convierten en <b>nombres de columna</b>. El resultado es de solo lectura: no se puede
+editar. La propiedad <b>Encabezados de columna</b> fija su orden o su presencia.</p>
+
+<h3>Consultas de acción: ejemplos en el SQL de Access</h3>
+<pre><code>-- Creación de tabla
+SELECT * INTO RESP_2025 FROM T_RESP WHERE curso = "2025-26";
+
+-- Datos anexados
+INSERT INTO HISTORICO (id, asignatura, curso, satisfaccion)
+SELECT id, asignatura, curso, satisfaccion FROM T_RESP WHERE curso = "2024-25";
+
+-- Actualización
+UPDATE T_RESP SET asignatura = "Álgebra lineal" WHERE asignatura = "Álgebra";
+
+-- Eliminación
+DELETE FROM T_RESP WHERE satisfaccion IS NULL;</code></pre>
+<div class="caja error">
+<p><b>Usar una consulta de eliminación para vaciar un campo.</b> La eliminación borra registros enteros. Para borrar el contenido
+de un campo se usa una de <b>actualización</b> que ponga <code>Nulo</code>. Y antes de ejecutar cualquier consulta de acción conviene hacer una
+copia y probar los criterios con una consulta de selección.</p>
+</div>
+<p>Una consulta de datos anexados puede rechazar registros por cuatro motivos, que Access indica en su mensaje: errores de
+<b>conversión de tipo</b>, <b>infracciones de clave</b>, <b>infracciones de bloqueo</b> e <b>infracciones de reglas de validación</b>.</p>
+
+<h3>Otras propiedades y técnicas</h3>
+<ul>
+<li><b>Valores superiores</b> (<code>TOP n</code>): devuelve los primeros <i>n</i> registros según el orden. Si hay
+<b>empates</b> en el último puesto, los incluye todos.</li>
+<li><b>Valores únicos</b> (<code>DISTINCT</code>): elimina duplicados teniendo en cuenta los campos mostrados. <b>Registros únicos</b>
+(<code>DISTINCTROW</code>) tiene en cuenta el registro completo.</li>
+<li><b>Subconsultas</b>: una instrucción SELECT entre paréntesis en la fila Criterios. Por ejemplo, las respuestas superiores a la media:
+<code>&gt;(SELECT Avg(satisfaccion) FROM T_RESP)</code>. Con la media 3,71 devuelve los registros 1, 3, 4 y 8.</li>
+<li><b>Consultas basadas en otras consultas</b>: una consulta guardada puede ser el origen de otra.</li>
+<li><b>Actualizables o no</b>: una consulta de selección sencilla permite editar los datos de las tablas. No lo permiten las de
+totales, referencias cruzadas, unión, valores únicos ni los campos calculados.</li>
+</ul>

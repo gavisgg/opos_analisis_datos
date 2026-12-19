@@ -1,0 +1,274 @@
+### 51
+Q: Una tabla con una columna «telefonos» que contiene «600111222; 961234567» incumple:
+A) La integridad referencial.
+B) La segunda forma normal, pero no la primera.
+C) La cuarta forma normal, únicamente.
+D) La primera forma normal.
+ANS: D
+EXP: La celda contiene varios valores: no es atómica, y eso incumple la 1FN (D).
+
+La A se refiere a las claves ajenas. La B es imposible: las formas normales son acumulativas, de modo que sin la primera no se cumple la segunda. La C tampoco puede ser la única incumplida, por la misma razón.
+
+### 52
+Q: No se puede registrar una asignatura nueva hasta que alguien responda una encuesta sobre ella. Es una anomalía de:
+A) Modificación.
+B) Borrado.
+C) Inserción.
+D) Concurrencia.
+ANS: C
+EXP: Falta la posibilidad de dar de alta un dato sin otro que no tiene relación: anomalía de inserción (C).
+
+La A obliga a cambiar un dato en muchas filas. La B hace perder información al eliminar otra. La D procede del uso simultáneo, no del diseño de la tabla. Las tres primeras se corrigen con la normalización.
+
+### 53
+Q: R(A, B, C, D) tiene las dependencias A → B y B → C. ¿Cuál es el cierre de {A}?
+A) {A, B, C}.
+B) {A, B}.
+C) {A, B, C, D}.
+D) {B, C}.
+ANS: A
+EXP: Desde A se obtiene B, y desde B se obtiene C: el cierre es {A, B, C} (A). Como falta D, A no es clave; la clave es (A, D).
+
+La B se detiene antes de aplicar la transitividad. La C incluye D, que ningún atributo determina. La D olvida que todo conjunto se determina a sí mismo.
+
+### 54
+Q: La forma normal de Boyce-Codd exige que:
+A) No haya dependencias multivaluadas.
+B) Todo determinante sea clave candidata.
+C) Los valores sean atómicos, y nada más.
+D) Todas las claves sean simples.
+ANS: B
+EXP: En toda dependencia funcional no trivial, el determinante debe ser superclave (B). Es más estricta que la 3FN.
+
+La A se refiere a la cuarta forma normal. La C, a la primera. La D no la exige ninguna forma normal: una clave compuesta es perfectamente válida.
+
+### 55
+Q: La desnormalización consiste en:
+A) Eliminar las claves primarias.
+B) Un error de diseño que siempre debe corregirse.
+C) Pasar una tabla de la 1FN a la 3FN.
+D) Introducir redundancia de forma controlada para mejorar el rendimiento de las consultas.
+ANS: D
+EXP: Es una decisión deliberada del diseño físico, habitual en los almacenes de datos (D).
+
+La A dejaría las tablas sin identificación. La B confunde una técnica consciente con una tabla mal diseñada. La C es el proceso contrario, la normalización. Su coste es el riesgo de incoherencia y el espacio adicional.
+
+### 56
+Q: Crear un índice sobre una columna:
+A) Acelera las consultas por esa columna y ralentiza las inserciones y modificaciones.
+B) Acelera todas las operaciones sin coste alguno.
+C) Cambia el resultado de las consultas.
+D) Solo es posible en la clave primaria.
+ANS: A
+EXP: El índice evita recorrer la tabla entera, pero hay que actualizarlo en cada cambio (A).
+
+La B olvida ese mantenimiento y el espacio que ocupa. La C es falsa: cambia la velocidad, no el resultado. La D también: se pueden indexar otras columnas, como las claves ajenas o las usadas en criterios.
+
+### 57
+Q: ¿Qué extensión tiene una base de datos de Access en el formato actual?
+A) .mdb
+B) .accdb
+C) .laccdb
+D) .xlsx
+ANS: B
+EXP: Desde Access 2007, el formato es .accdb (B).
+
+La A es el formato anterior, hasta Access 2003. La C es el archivo de bloqueo que se crea al abrir la base en modo compartido; no contiene los datos. La D es un libro de Excel, que Access puede importar o vincular.
+
+### 58
+Q: ¿Qué caracteriza a un archivo .accde?
+A) Es una plantilla.
+B) Es una copia de seguridad.
+C) Es una versión solo de ejecución, en la que no se puede ver el código VBA ni cambiar el diseño de los formularios.
+D) Es el archivo de bloqueo.
+ANS: C
+EXP: El .accde contiene el código compilado y protege el diseño de formularios, informes y módulos (C). Debe conservarse el .accdb original.
+
+La A corresponde a .accdt. La B se hace con la opción de guardar una copia y mantiene la extensión. La D es .laccdb.
+
+### 59
+Q: ¿Cuál es el único objeto de Access que almacena datos?
+A) La tabla.
+B) La consulta.
+C) El formulario.
+D) El informe.
+ANS: A
+EXP: Los datos están solo en las tablas (A).
+
+La B guarda la instrucción, no el resultado: por eso muestra siempre datos actualizados. La C es la interfaz para verlos y editarlos. La D los presenta para imprimir. Si se elimina un formulario o una consulta no se pierde ningún registro.
+
+### 60
+Q: ¿Cuál es el tamaño máximo de un archivo .accdb?
+A) 512 MB.
+B) 4 GB.
+C) 1 TB.
+D) 2 GB, menos el espacio de los objetos del sistema.
+ANS: D
+EXP: El límite es de 2 GB por archivo (D). Se puede sortear repartiendo los datos en varios archivos con tablas vinculadas.
+
+La A, la B y la C no se corresponden con las especificaciones de Access. Conviene recordar, junto a este límite, los 255 campos por tabla, los 64 caracteres por nombre y los 32 índices por tabla.
+
+### 61
+Q: ¿Cuántos campos puede tener como máximo una tabla de Access?
+A) 64.
+B) 32.
+C) 255.
+D) 1.024.
+ANS: C
+EXP: El máximo es 255 campos por tabla (C).
+
+La A es el número máximo de caracteres de un nombre. La B, el de índices por tabla. La D no es un límite de las tablas. El número 255 coincide con los caracteres de un Texto corto y con los usuarios simultáneos, lo que favorece las preguntas trampa.
+
+### 62
+Q: ¿Qué tipo de datos es el adecuado para un código postal como 08034?
+A) Número, Entero largo.
+B) Texto corto.
+C) Moneda.
+D) Autonumeración.
+ANS: B
+EXP: Es un código con el que no se calcula, y como número perdería el cero inicial (B).
+
+La A lo guardaría como 8034. La C es para importes y tendría el mismo problema. La D asigna valores automáticos. La regla general: si no tiene sentido sumarlo, probablemente es un texto.
+
+### 63
+Q: Se guarda la nota 7,35 en un campo Número con tamaño Entero largo. ¿Qué valor queda almacenado?
+A) 7,35.
+B) 7,4.
+C) 735.
+D) 7.
+ANS: D
+EXP: Entero largo no admite decimales: se guarda 7 (D).
+
+La A requiere Simple, Doble o Decimal. La B confundiría el redondeo a un decimal, propio del formato. La C ignora la coma. Es un error frecuente, porque Entero largo es el tamaño predeterminado de los campos numéricos.
+
+### 64
+Q: ¿Qué intervalo de valores admite un campo Número de tamaño Byte?
+A) De 0 a 255.
+B) De −128 a 127.
+C) De 0 a 256.
+D) De −32.768 a 32.767.
+ANS: A
+EXP: Un byte tiene 8 bits, 256 valores, de 0 a 255 (A).
+
+La B sería un byte con signo, que Access no usa. La C incluye 257 valores, uno de más: hay 256 valores, pero el último es 255. La D es el intervalo del tamaño Entero, de 2 bytes.
+
+### 65
+Q: ¿Qué valores guarda internamente un campo Sí/No de Access?
+A) 1 para Sí y 0 para No.
+B) «S» y «N».
+C) −1 para Sí y 0 para No.
+D) 1 para Sí y 2 para No.
+ANS: C
+EXP: Access almacena −1 para verdadero y 0 para falso (C).
+
+La A es la convención de otros sistemas, y hace que una suma de un campo Sí/No en Access dé un resultado negativo. La B correspondería a un campo de texto. La D es una codificación habitual en cuestionarios, no de Access.
+
+### 66
+Q: Sobre un campo de tipo Autonumeración, ¿qué afirmación es correcta?
+A) Siempre es correlativo, sin saltos.
+B) Su valor es único y no puede modificarse.
+C) Puede repetirse.
+D) Sirve para contar los registros.
+ANS: B
+EXP: Access asigna un valor único que el usuario no puede cambiar (B).
+
+La A es falsa: al borrar un registro o cancelar un alta quedan huecos que no se reutilizan. La C contradice su función. La D es un error por la misma razón que la A: para contar se usa la función Cuenta.
+
+### 67
+Q: ¿Qué propiedad controla cómo se muestra un dato sin modificar lo almacenado?
+A) Formato.
+B) Máscara de entrada.
+C) Regla de validación.
+D) Tamaño del campo.
+ANS: A
+EXP: El Formato solo cambia la presentación (A).
+
+La B guía la escritura carácter a carácter. La C decide qué valores se aceptan. La D limita lo que se almacena y, si se reduce, puede eliminar datos. Un campo con formato sin decimales puede guardar 3,71 aunque muestre 4.
+
+### 68
+Q: ¿Qué valor acepta la máscara de entrada 00000000>L?
+A) 1234567Z.
+B) 123456789.
+C) ABCDEFGHZ.
+D) 12345678z, que se guarda con la letra en mayúscula.
+ANS: D
+EXP: Exige ocho dígitos y una letra, que > convierte en mayúscula (D).
+
+La A tiene solo siete dígitos, y los ocho ceros de la máscara son obligatorios. La B termina en un dígito donde debe ir una letra. La C contiene letras en las posiciones de los dígitos.
+
+### 69
+Q: En una máscara de entrada de Access, ¿qué símbolo representa un dígito opcional?
+A) 0.
+B) L.
+C) 9.
+D) A.
+ANS: C
+EXP: El 9 admite un dígito o un espacio y no es obligatorio (C).
+
+La A es un dígito obligatorio: la pareja 0-9 es la más preguntada. La B es una letra obligatoria. La D es una letra o un dígito obligatorios. Los símbolos obligatorios son 0, L, A y &; los opcionales, 9, #, ?, a y C.
+
+### 70
+Q: En la máscara (000) 000-000;0;_ ¿qué indica el 0 de la segunda sección?
+A) Que el campo es numérico.
+B) Que los caracteres literales, como los paréntesis, se guardan junto con los datos.
+C) Que el campo no puede quedar vacío.
+D) Que los huecos se muestran con ceros.
+ANS: B
+EXP: Con 0 se almacenan los literales; con 1 o en blanco, solo lo que escribe el usuario (B).
+
+La A confunde la máscara con el tipo de datos. La C depende de la propiedad Requerido. La D corresponde a la tercera sección, que aquí muestra guiones bajos.
+
+### 71
+Q: Se quiere garantizar que la fecha de fin no sea anterior a la de inicio, ambas en la misma tabla. ¿Qué se usa?
+A) La regla de validación de la tabla.
+B) La regla de validación del campo fecha_fin.
+C) Una máscara de entrada.
+D) El valor predeterminado.
+ANS: A
+EXP: Solo la regla de la tabla puede comparar varios campos del mismo registro: [fecha_fin]>=[fecha_inicio] (A).
+
+La B no admite referencias a otros campos. La C controla la forma de escribir, no la comparación. La D propone un valor inicial, que el usuario puede cambiar.
+
+### 72
+Q: Un campo tiene la regla de validación «Entre 1 Y 5» y Requerido en No. ¿Qué ocurre si se deja vacío?
+A) Access lo rechaza.
+B) Access guarda un 0.
+C) Access guarda un 1.
+D) Access lo acepta y guarda un nulo.
+ANS: D
+EXP: La regla no impide el valor nulo si el campo no es requerido (D).
+
+La A exigiría poner Requerido en Sí. La B y la C inventan un valor: solo habría uno automático con la propiedad Valor predeterminado. En una encuesta, aceptar el nulo es coherente con permitir que no se responda una pregunta.
+
+### 73
+Q: La clave principal de ASIGNATURA es una Autonumeración. ¿Qué tipo debe tener la clave ajena que la referencia?
+A) Autonumeración.
+B) Texto corto.
+C) Número, con tamaño Entero largo.
+D) Número, con tamaño Doble.
+ANS: C
+EXP: Ambos ocupan 4 bytes y guardan enteros: es la combinación que permite la relación (C).
+
+La A generaría sus propios números, sin relación con los de la tabla principal. La B y la D incumplen la condición de que los tipos y tamaños coincidan, por lo que Access no permitiría exigir la integridad.
+
+### 74
+Q: En la ventana Relaciones, ¿qué indica el símbolo ∞?
+A) Que la tabla no tiene límite de registros.
+B) El lado «varios» de una relación uno a varios con integridad referencial.
+C) Que la relación es indeterminada.
+D) Que hay un error.
+ANS: B
+EXP: Al exigir integridad referencial, la línea muestra 1 en el lado «uno» e ∞ en el lado «varios» (B).
+
+La A toma el símbolo al pie de la letra. La C se produce cuando ninguno de los campos tiene índice único y no permite exigir integridad. La D no tiene base.
+
+### 75
+Q: ¿Qué sucede al borrar un registro principal si está activada la opción «Eliminar en cascada los registros relacionados»?
+A) Se eliminan también los registros relacionados.
+B) Access impide el borrado.
+C) Los registros relacionados quedan con la clave nula.
+D) Se elimina la relación.
+ANS: A
+EXP: La eliminación se propaga a las tablas relacionadas (A), por lo que hay que usarla con prudencia.
+
+La B es el comportamiento sin la cascada. La C corresponde a SET NULL, que la ventana Relaciones de Access no ofrece. La D confunde los datos con la estructura: la relación permanece.

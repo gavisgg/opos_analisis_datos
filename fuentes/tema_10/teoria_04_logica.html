@@ -1,0 +1,254 @@
+<h2>Lógica condicional (I): condiciones y relevancia</h2>
+
+<h3>Mostrar u ocultar, no saltar</h3>
+
+<p>Muchos programas razonan con saltos: «si responde no, ir a la 15». LimeSurvey aplica la lógica contraria, la de <b>mostrar u ocultar</b> (<i>hide/show branching</i>): cada pregunta lleva una <span class="term">condición</span>, y <b>aparece solo si se cumple</b>. Una pregunta sin condición se muestra siempre.</p>
+
+<figure>
+<svg viewBox="0 0 680 215" width="680" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="t10a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#5b6b7b"/></marker></defs>
+<text x="165" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">Lógica de saltos (otros programas)</text>
+<text x="510" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Lógica de LimeSurvey: mostrar/ocultar</text>
+<path d="M340 8 V205" stroke="#d5dce4" stroke-width="1"/>
+<g font-size="11.5" text-anchor="middle" fill="#1c2733">
+<rect x="20" y="34" width="180" height="32" rx="6" fill="#e8f0f8" stroke="#2f5d8a"/><text x="110" y="54">P1. ¿Ha hecho prácticas?</text>
+<rect x="20" y="82" width="180" height="28" rx="6" fill="#fff" stroke="#9aa7b4"/><text x="110" y="100">P2. ¿Dónde?</text>
+<rect x="20" y="122" width="180" height="28" rx="6" fill="#fff" stroke="#9aa7b4"/><text x="110" y="140">P3. ¿Satisfacción?</text>
+<rect x="20" y="166" width="180" height="30" rx="6" fill="#e8f0f8" stroke="#2f5d8a"/><text x="110" y="185">P4. Comentarios</text>
+<rect x="360" y="34" width="180" height="32" rx="6" fill="#e8f0f8" stroke="#2f5d8a"/><text x="450" y="54">PRAC. ¿Ha hecho prácticas?</text>
+<rect x="360" y="82" width="180" height="28" rx="6" fill="#e3f4f1" stroke="#0f766e"/><text x="450" y="100">DONDE. ¿Dónde?</text>
+<rect x="360" y="122" width="180" height="28" rx="6" fill="#e3f4f1" stroke="#0f766e"/><text x="450" y="140">SATPR. ¿Satisfacción?</text>
+<rect x="360" y="166" width="180" height="30" rx="6" fill="#e8f0f8" stroke="#2f5d8a"/><text x="450" y="185">COMEN. Comentarios</text>
+</g>
+<g stroke="#5b6b7b" stroke-width="1.4" fill="none"><path d="M110 66 V80" marker-end="url(#t10a)"/><path d="M110 110 V120" marker-end="url(#t10a)"/><path d="M110 150 V164" marker-end="url(#t10a)"/><path d="M200 50 H232 V181 H203" stroke="#b3261e" stroke-dasharray="5 3" marker-end="url(#t10a)"/></g>
+<text x="240" y="112" font-size="11.5" fill="#b3261e" font-weight="700">«No»:</text><text x="240" y="127" font-size="11.5" fill="#b3261e">ir a P4</text>
+<g font-size="11" fill="#0f766e" font-family="Consolas, monospace"><text x="547" y="100">PRAC == "Y"</text><text x="547" y="140">PRAC == "Y"</text></g>
+<g font-size="11" fill="#5b6b7b"><text x="547" y="54">sin condición</text><text x="547" y="185">sin condición</text></g>
+</svg>
+<figcaption>La misma ramificación con saltos y con condiciones. En LimeSurvey la condición se escribe en las preguntas que pueden ocultarse.</figcaption>
+</figure>
+
+<p>Para «saltar» de la pregunta 1 a la 5 si la respuesta es «sí», se pone en las preguntas 2, 3 y 4 la condición de que la respuesta a la 1 <b>no</b> sea «sí».</p>
+
+<h3>El diseñador de condiciones</h3>
+<p>Es la interfaz gráfica, sin código. Se indica: la <b>pregunta anterior</b> (o un dato del participante), el <b>operador</b> (igual, distinto, menor, mayor, expresión regular…) y el <b>valor</b> de referencia: una opción, una constante, otra respuesta o un atributo del participante.</p>
+
+<div class="caja clave" data-titulo="Cómo se combinan las condiciones">
+<ul>
+<li>Varias <b>opciones de la misma pregunta</b>: se unen con <b>O</b> (basta una).</li>
+<li>Condiciones sobre <b>preguntas distintas en el mismo escenario</b>: se unen con <b>Y</b> (deben cumplirse todas).</li>
+<li><b>Escenarios</b> distintos: se unen con <b>O</b> (basta uno).</li>
+</ul>
+</div>
+
+<div class="caja ejemplo" data-titulo="Dos escenarios">
+<p>Escenario 1: CURSO = 4.º <b>y</b> PRAC = sí. Escenario 2: TIPO = máster. La pregunta se muestra a los estudiantes de 4.º que hicieron prácticas y, además, a todos los de máster:</p>
+<p><code>((CURSO.NAOK == "A4") and (PRAC.NAOK == "Y")) or (TIPO.NAOK == "M")</code></p>
+</div>
+
+<p>Limitaciones y precauciones:</p>
+<ul>
+<li>Solo se pueden usar preguntas <b>anteriores</b> a la que se condiciona. Si se reordena el cuestionario, hay que revisar las condiciones: el programa no avisa al moverlas.</li>
+<li>Se compara el <b>código</b> de la respuesta, no su texto.</li>
+<li>Las condiciones basadas en <b>datos del participante</b> exigen que las respuestas <b>no</b> estén anonimizadas.</li>
+<li>Las condiciones pueden modificarse con la encuesta activa, aunque no se comprueba su coherencia con lo ya recogido.</li>
+</ul>
+
+<h3>La ecuación de relevancia</h3>
+<p>El diseñador guarda la condición como una expresión: la <span class="term">ecuación de relevancia</span>, que también se puede escribir a mano en el campo «Condición» de la pregunta o del grupo.</p>
+<ul>
+<li>Si vale <b>1</b> (verdadero) o está <b>vacía</b>, se muestra; si vale <b>0</b>, se oculta.</li>
+<li>Se escribe <b>sin llaves</b>: <code>EDAD.NAOK &gt;= 18</code>. Las llaves se usan cuando la expresión va dentro de un texto.</li>
+<li>Una misma pregunta no admite una condición del diseñador y una expresión manual: la última que se guarda sustituye a la otra.</li>
+</ul>
+
+<div class="caja clave" data-titulo="Relevancia de grupo">
+<p>Los <b>grupos</b> tienen su propia condición. Si es falsa, se omite el grupo entero. Para que aparezca una pregunta deben cumplirse <b>la condición de su grupo Y la suya</b>. Si ninguna pregunta de un grupo es relevante, el grupo se salta.</p>
+</div>
+
+<h3>Qué pasa con los datos de una pregunta oculta</h3>
+<ul>
+<li>Pregunta <b>no relevante</b>: se guarda <b>NULL</b>. Mostrada pero sin contestar: <b>cadena vacía</b>. La diferencia permite distinguir «no procedía» de «no quiso responder».</li>
+<li>Si alguien contesta, vuelve atrás y cambia la respuesta filtro, las respuestas que dejan de ser relevantes <b>se borran</b> al pasar de página, para que los datos sean coherentes.</li>
+</ul>
+
+<h3>Relevancia en cascada</h3>
+<p>Si una expresión usa una variable que <b>no es relevante</b>, la expresión entera resulta <b>falsa</b>. Así, ocultar P2 oculta automáticamente P3 si esta depende de P2, sin repetir condiciones. Pero también causa sorpresas: <code>sum(P1, P2, P3)</code> queda vacía con que una de las tres esté oculta. El remedio es el sufijo <code>.NAOK</code>, que se explica en el apartado siguiente.</p>
+
+<div class="caja resumen" data-titulo="Condiciones">
+<ul>
+<li>Mostrar/ocultar, no saltar. Condición vacía o 1 → se muestra.</li>
+<li>Mismo escenario, preguntas distintas: Y. Escenarios distintos: O.</li>
+<li>Grupo Y pregunta. Solo preguntas anteriores. Se comparan códigos.</li>
+<li>Oculta → NULL. Sin contestar → vacía.</li>
+</ul>
+</div>
+
+<h2>Lógica condicional (II): ExpressionScript</h2>
+
+<h3>Dónde se usa</h3>
+<p><span class="term">ExpressionScript</span> (antes <i>Expression Manager</i>) es el lenguaje de expresiones de LimeSurvey. Interviene en cuatro tareas:</p>
+<table class="compacta">
+<thead><tr><th>Tarea</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>Relevancia</b>: mostrar u ocultar</td><td><code>EDAD.NAOK &gt;= 18 and SEXO.NAOK == "F"</code></td></tr>
+<tr><td><b>Personalización</b> (<i>tailoring</i>, <i>piping</i>): textos variables</td><td><code>Hola, {TOKEN:FIRSTNAME}. Nos dijo que estudia {TITU.shown}.</code></td></tr>
+<tr><td><b>Validación</b></td><td><code>sum(self.NAOK) == 100</code></td></tr>
+<tr><td><b>Cálculo</b> (pregunta Ecuación)</td><td><code>{round(sum(S1.NAOK, S2.NAOK)/2, 1)}</code></td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="La regla de las llaves">
+<p>En los <b>textos</b> y en las ecuaciones, la expresión va entre llaves y <b>sin espacio junto a ellas</b>: <code>{NOMBRE}</code>. Con <code>{ NOMBRE }</code> no se evalúa (así se evita interpretar JavaScript). En los campos de <b>condición y validación</b>, sin llaves.</p>
+</div>
+
+<h3>Variables y sufijos</h3>
+<p>Cada variable se nombra con el código de la pregunta y, si la hay, de la subpregunta, separados por un guion bajo: <code>SATIS_SQ002</code>. En la matriz de escala dual se añade el número de escala: <code>IMP_SQ001_0</code> y <code>IMP_SQ001_1</code>. En las de números y textos, fila y columna: <code>HORAS_lun_tarde</code>.</p>
+
+<table class="compacta">
+<thead><tr><th>Sufijo</th><th>Devuelve</th></tr></thead>
+<tbody>
+<tr><td>(ninguno) o <code>.code</code></td><td>El <b>código</b> de la respuesta: <code>A3</code></td></tr>
+<tr><td><code>.shown</code></td><td>El <b>texto</b> que ve la persona: «Tercero»</td></tr>
+<tr><td><code>.value</code></td><td>El <b>valor de evaluación</b> (puntos) de la opción</td></tr>
+<tr><td><code>.NAOK</code></td><td>El código, aceptando que la pregunta <b>no sea relevante</b></td></tr>
+<tr><td><code>.question</code></td><td>El texto de la pregunta</td></tr>
+<tr><td><code>.relevanceStatus</code></td><td>1 si es relevante, 0 si no</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Para qué sirve .NAOK">
+<p><b>NAOK</b> = <i>Not Applicable is OK</i>. Una persona ve P1 y P3 (valen 4 y 5), pero P2 está oculta.</p>
+<ul>
+<li><code>{sum(P1, P2, P3)}</code> → vacío: basta una variable no relevante para anular la expresión.</li>
+<li><code>{sum(P1.NAOK, P2.NAOK, P3.NAOK)}</code> → 9: la oculta cuenta como vacía y el resto se suma.</li>
+</ul>
+</div>
+
+<h3>Operadores</h3>
+<table class="compacta">
+<thead><tr><th>Grupo</th><th>Símbolos</th><th>Equivalentes en letras</th></tr></thead>
+<tbody>
+<tr><td>Aritméticos</td><td><code>+ - * /</code></td><td>No hay operador de módulo</td></tr>
+<tr><td>Comparación</td><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td><code>eq ne lt le gt ge</code></td></tr>
+<tr><td>Lógicos</td><td><code>&amp;&amp; || !</code></td><td><code>and or</code></td></tr>
+<tr><td>Asignación</td><td><code>=</code></td><td>Cambia el valor de otra pregunta; usar con cautela</td></tr>
+</tbody>
+</table>
+<p>Precedencia: paréntesis; negación y signo; <code>* /</code>; <code>+ -</code>; comparaciones; igualdad; <code>and</code>; <code>or</code>; asignación. Como <code>and</code> se evalúa antes que <code>or</code>, <code>A or B and C</code> significa <code>A or (B and C)</code>.</p>
+
+<div class="caja error" data-titulo="Tres errores clásicos">
+<ul>
+<li><b><code>=</code> no es <code>==</code></b>: el primero <b>asigna</b>, el segundo <b>compara</b>. El programa muestra el de asignación en rojo para avisar.</li>
+<li><b>Comillas alrededor de un número</b>: <code>EDAD &gt; "50"</code> compara como texto, y «9» resulta mayor que «50» porque el carácter 9 va después del 5. Lo correcto es <code>EDAD &gt; 50</code>.</li>
+<li><b>Usar el texto en lugar del código</b>: si la opción «Sí» tiene el código A1, hay que escribir <code>P1 == "A1"</code>. En las preguntas Sí/No el código es <code>"Y"</code> o <code>"N"</code>, y en una casilla marcada, <code>"Y"</code>.</li>
+</ul>
+</div>
+
+<h3>Funciones más útiles</h3>
+<table class="compacta">
+<thead><tr><th>Función</th><th>Qué hace</th><th>Ejemplo → resultado</th></tr></thead>
+<tbody>
+<tr><td><code>if(cond, a, b)</code></td><td>Devuelve a si se cumple; si no, b</td><td><code>if(EDAD &gt;= 18, "adulto", "menor")</code></td></tr>
+<tr><td><code>is_empty(x)</code></td><td>Verdadero si está vacía</td><td><code>!is_empty(CORREO)</code>: ha contestado</td></tr>
+<tr><td><code>sum()</code></td><td>Suma</td><td><code>sum(3, 4, 5)</code> → 12</td></tr>
+<tr><td><code>count()</code></td><td>Cuántas <b>no están vacías</b></td><td>Casillas marcadas de una opción múltiple</td></tr>
+<tr><td><code>countif(v, …)</code></td><td>Cuántas son iguales a v</td><td><code>countif(5, 5, 3, 5)</code> → 2</td></tr>
+<tr><td><code>countifop(op, v, …)</code></td><td>Cuántas cumplen una comparación</td><td><code>countifop("&gt;=", 4, 5, 3, 4)</code> → 2</td></tr>
+<tr><td><code>round(x, d)</code>, <code>floor</code>, <code>ceil</code></td><td>Redondear; hacia abajo; hacia arriba</td><td><code>round(3.456, 1)</code> → 3.5</td></tr>
+<tr><td><code>min</code>, <code>max</code>, <code>stddev</code></td><td>Mínimo, máximo, desviación típica muestral</td><td></td></tr>
+<tr><td><code>join</code>, <code>implode</code>, <code>list</code></td><td>Unir textos</td><td><code>implode(", ", A, B)</code></td></tr>
+<tr><td><code>strlen</code>, <code>substr</code>, <code>strtoupper</code></td><td>Longitud, parte, mayúsculas</td><td><code>strlen("hola")</code> → 4</td></tr>
+<tr><td><code>regexMatch(patrón, x)</code></td><td>Verdadero si cumple la expresión regular</td><td><code>regexMatch("/@uv\.es$/", CORREO)</code></td></tr>
+<tr><td><code>date</code>, <code>rand</code>, <code>unique</code></td><td>Fecha, entero aleatorio, todas distintas</td><td><code>rand(1, 2)</code>: asignar versión A o B</td></tr>
+</tbody>
+</table>
+
+<h3>this, self y that</h3>
+<ul>
+<li><code>this</code>: cada celda de la propia pregunta; solo en las ecuaciones de <b>validación</b>.</li>
+<li><code>self</code>: <b>todas</b> las subpreguntas de la propia pregunta: <code>sum(self.NAOK)</code>.</li>
+<li><code>that.CODIGO</code>: todas las subpreguntas de <b>otra</b> pregunta: <code>count(that.USO.NAOK) &gt;= 2</code> (marcó al menos dos casillas en USO).</li>
+</ul>
+
+<h3>Cinco expresiones resueltas</h3>
+<div class="caja ejemplo" data-titulo="Leer y escribir expresiones">
+<ol class="pasos">
+<li>Mostrar a menores de 25 años o mayores de 60: <code>(EDAD.NAOK &lt; 25) or (EDAD.NAOK &gt; 60)</code>. Con <code>and</code> no aparecería nunca.</li>
+<li>Pedir el motivo a quien valora la biblioteca con 1 o 2: <code>SATIS_SQ001.NAOK &lt;= 2 and !is_empty(SATIS_SQ001.NAOK)</code>.</li>
+<li>Mostrar si marcó la casilla «Deportes» (SQ002) de USO: <code>USO_SQ002.NAOK == "Y"</code>.</li>
+<li>Media de los ítems contestados de una matriz: <code>{if(count(that.SATIS.NAOK) &gt; 0, round(sum(that.SATIS.NAOK)/count(that.SATIS.NAOK), 2), "")}</code>. Con 4, 5 y uno vacío: suma 9, contestadas 2, media 4,5. Requiere que los códigos de las opciones sean números (1–5); si fueran A1–A5, no se podrían sumar.</li>
+<li>Saludo según el idioma del trato: <code>{if(SEXO == "F", "Estimada", "Estimado")} {TOKEN:LASTNAME}</code>.</li>
+</ol>
+</div>
+
+<p>La <b>vista de la lógica</b> de la encuesta muestra todas las expresiones con colores y señala errores de sintaxis y variables usadas antes de declararse. Como el motor funciona tanto en el servidor (PHP) como en el navegador (JavaScript), las preguntas aparecen y desaparecen <b>dentro de la misma página</b>.</p>
+
+<div class="caja resumen" data-titulo="ExpressionScript">
+<ul>
+<li>Llaves pegadas en textos; sin llaves en condiciones.</li>
+<li><code>.shown</code> texto, <code>.code</code> código, <code>.value</code> puntos, <code>.NAOK</code> admite ocultas.</li>
+<li><code>==</code> compara, <code>=</code> asigna. Números sin comillas. <code>and</code> antes que <code>or</code>.</li>
+<li><code>self</code> la propia pregunta, <code>that</code> otra, <code>this</code> cada celda en validaciones.</li>
+</ul>
+</div>
+
+<h2>Cuotas, evaluaciones y parámetros de URL</h2>
+
+<h3>Cuotas</h3>
+<p>Una <span class="term">cuota</span> limita cuántas respuestas <b>completas</b> con una característica se admiten. Al alcanzarse el límite, los siguientes que la cumplen ven un mensaje y terminan. Sirve para equilibrar la muestra (muestreo por cuotas, tema 9) o para <b>excluir</b> a quien no pertenece a la población, con un <b>límite de 0</b>.</p>
+
+<table class="compacta">
+<thead><tr><th>Elemento</th><th>Detalle</th></tr></thead>
+<tbody>
+<tr><td>Se crea en dos pasos</td><td>Primero la cuota (nombre, límite, acción) y después se le <b>añaden respuestas</b>. Sin respuestas no cuenta nada</td></tr>
+<tr><td>Acción</td><td><b>Terminar</b> la encuesta, o <b>terminación suave</b>: muestra el mensaje y permite volver y cambiar la respuesta</td></tr>
+<tr><td>Mensaje y URL</td><td>Uno por idioma; puede redirigir automáticamente a otra página</td></tr>
+<tr><td>Cuándo actúa</td><td>Solo con la encuesta <b>activa</b>; al enviar la página donde está la pregunta</td></tr>
+<tr><td>Qué cuenta</td><td>Las respuestas completas, incluidas las anteriores a la creación de la cuota</td></tr>
+<tr><td>Al excluido</td><td>Su respuesta se guarda como <b>incompleta</b>; si tenía código de acceso, el participante queda marcado con «Q» y no puede volver a empezar</td></tr>
+<tr><td>Tipos admitidos</td><td>Género, sí/no, listas, opción múltiple, matrices de 5 y de 10 puntos, cambio de idioma y ecuación. <b>No</b> admite texto ni entrada numérica (salvo a través de una ecuación)</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen" data-titulo="Una cuota o varias">
+<ul>
+<li>Respuestas de <b>la misma pregunta en una cuota</b>: se <b>suman</b>. Una cuota de 100 con «mujer» y «hombre» admite 100 personas en total, sea cual sea el reparto.</li>
+<li>Para 50 mujeres y 50 hombres hacen falta <b>dos cuotas</b> de 50.</li>
+<li>Respuestas de <b>preguntas distintas en una cuota</b>: deben cumplirse <b>a la vez</b> (estudiante <b>y</b> de máster).</li>
+</ul>
+</div>
+
+<h3>Evaluaciones</h3>
+<p>El <span class="term">modo de evaluación</span> (<i>assessment</i>) convierte la encuesta en un cuestionario puntuable. Pasos: activarlo en «Notificaciones y datos»; asignar un <b>valor de evaluación</b> a cada opción de respuesta; crear <b>reglas</b> con ámbito (total o grupo), mínimo, máximo y mensaje. Al final se muestra el mensaje de la regla en cuyo intervalo cae la puntuación.</p>
+<ul>
+<li>Marcadores: <code>{TOTAL}</code> (puntuación total) y <code>{PERC}</code> (la del grupo), solo en los mensajes de las reglas; <code>{ASSESSMENT_CURRENT_TOTAL}</code>, el acumulado, en cualquier punto de la encuesta.</li>
+<li>Se pueden puntuar listas, matrices con opciones propias y opción múltiple. <b>No</b>, entre otras, la elección de 5 puntos, la matriz de 5 puntos, sí/no, género, textos ni números.</li>
+<li>Si la encuesta redirige automáticamente a la URL final, el mensaje no llega a verse.</li>
+<li>Para guardar la puntuación en los datos se utiliza una pregunta <b>ecuación</b>.</li>
+</ul>
+
+<div class="caja ejemplo" data-titulo="Una prueba de 10 preguntas">
+<p>Cada acierto vale 1 punto. Reglas de ámbito total: de 0 a 4, «Conviene repasar»; de 5 a 10, «Superado: ha obtenido {TOTAL} puntos». Quien acierta 7 lee el segundo mensaje. Los intervalos no deben solaparse ni dejar huecos.</p>
+</div>
+
+<h3>Parámetros de URL y precarga</h3>
+<p>La dirección de una encuesta es la del sitio más el identificador, por ejemplo <code>https://encuestas.ejemplo.es/482917</code>. Se le pueden añadir parámetros: el primero con <code>?</code> y los siguientes con <code>&amp;</code>.</p>
+<table class="compacta">
+<thead><tr><th>Parámetro</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td><code>?token=ABC123</code></td><td>Entra con ese código de acceso</td></tr>
+<tr><td><code>&amp;lang=ca</code></td><td>Idioma de la encuesta</td></tr>
+<tr><td><code>&amp;newtest=Y</code></td><td>Fuerza una sesión nueva (útil en pruebas)</td></tr>
+<tr><td><code>&amp;CENTRO=A2</code></td><td><b>Precarga</b> la respuesta A2 en la pregunta CENTRO</td></tr>
+</tbody>
+</table>
+<p>La precarga con una pregunta oculta permite saber de qué campaña o centro viene cada respuesta. La <b>integración con paneles</b> (parámetros de URL) guarda parámetros externos en preguntas. En la URL final pueden usarse <code>{SAVEDID}</code> (identificador de la respuesta), <code>{SID}</code>, <code>{TOKEN}</code> y <code>{LANG}</code>.</p>
+
+<div class="caja resumen" data-titulo="Cuotas, evaluaciones y URL">
+<ul>
+<li>Cuota: límite de completas; límite 0 = excluir. Misma cuota y misma pregunta: suma. Preguntas distintas: Y.</li>
+<li>Evaluación: valores por opción y reglas por intervalos; <code>{TOTAL}</code>, <code>{PERC}</code>.</li>
+<li>URL: <code>?token=</code>, <code>&amp;lang=</code>, <code>&amp;CODIGO=valor</code>.</li>
+</ul>
+</div>

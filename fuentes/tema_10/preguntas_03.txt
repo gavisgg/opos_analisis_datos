@@ -1,0 +1,249 @@
+### 51
+Q: ¿Qué devuelve <code>{if(NOTA &gt;= 5, "Apto", "No apto")}</code> si NOTA vale 5?
+A) Apto.
+B) No apto.
+C) Apto No apto.
+D) 5.
+ANS: A
+EXP: La condición 5 >= 5 es verdadera, y la función devuelve el segundo argumento (A).
+La B sería el resultado si NOTA fuera menor que 5. La C es imposible: if devuelve solo uno de los dos valores. La D es la variable, que no se pide mostrar.
+
+### 52
+Q: ¿Cuál es la función que cuenta cuántas de las variables indicadas no están vacías?
+A) <code>sum()</code>.
+B) <code>strlen()</code>.
+C) <code>is_empty()</code>.
+D) <code>count()</code>.
+ANS: D
+EXP: count() devuelve el número de argumentos contestados (D); por ejemplo, las casillas marcadas.
+La A suma los valores. La B da la longitud de un texto. La C indica si una sola variable está vacía.
+
+### 53
+Q: <code>{countif(5, P1, P2, P3, P4)}</code> con P1 = 5, P2 = 3, P3 = 5 y P4 = 4 devuelve:
+A) 5.
+B) 10.
+C) 2.
+D) 4.
+ANS: C
+EXP: El primer argumento es el valor buscado: hay dos variables iguales a 5 (C).
+La A repite el valor buscado. La B suma los dos cincos. La D es el número total de variables.
+
+### 54
+Q: Se quiere mostrar una pregunta solo a quien marcó la casilla SQ003 de la pregunta de opción múltiple USO. La condición es:
+A) <code>USO == "SQ003"</code>
+B) <code>USO_SQ003.NAOK == "Y"</code>
+C) <code>USO.shown == 3</code>
+D) <code>SQ003 = "Y"</code>
+ANS: B
+EXP: Cada casilla es una variable USO_SQ003, que vale Y cuando está marcada (B).
+La A trata la pregunta como si tuviera una única respuesta. La C compara un texto con un número que nada tiene que ver. La D omite el código de la pregunta y usa el operador de asignación.
+
+### 55
+Q: ¿Por qué es incorrecto escribir <code>EDAD &gt; "50"</code> si EDAD es un número?
+A) Porque las comillas fuerzan una comparación de textos, en orden alfabético.
+B) Porque no se puede usar el operador &gt; en LimeSurvey.
+C) Porque falta la palabra «then».
+D) Porque 50 supera el máximo permitido.
+ANS: A
+EXP: Como texto, «9» es mayor que «50», ya que se compara carácter a carácter (A). Debe escribirse EDAD > 50.
+La B es falsa: el operador existe y equivale a gt. La C pertenece a otros lenguajes. La D inventa un límite que no existe.
+
+### 56
+Q: En la ecuación de validación de una entrada numérica múltiple se escribe <code>sum(self.NAOK) == 100</code>. ¿A qué se refiere <code>self</code>?
+A) A la encuesta completa.
+B) A la persona encuestada.
+C) A la pregunta anterior.
+D) A todas las subpreguntas de la propia pregunta.
+ANS: D
+EXP: self se expande a todos los campos de la pregunta en la que está escrito, de modo que se exige que sumen 100 (D).
+La A no tiene una variable reservada. La B se consulta con TOKEN: y el nombre del dato. La C se referiría con that y su código.
+
+### 57
+Q: ¿Qué variable reservada permite sumar todas las filas de otra pregunta, de código DOC?
+A) <code>self.DOC</code>
+B) <code>this.DOC</code>
+C) <code>that.DOC</code>
+D) <code>all.DOC</code>
+ANS: C
+EXP: that seguido del código de la pregunta se expande a todas sus subpreguntas: sum(that.DOC.NAOK) (C).
+La A se refiere a la propia pregunta y no lleva el código de otra. La B solo se usa en las ecuaciones de validación para cada celda. La D no existe.
+
+### 58
+Q: En la expresión <code>A or B and C</code>, ¿qué operación se evalúa primero?
+A) <code>A or B</code>.
+B) <code>B and C</code>.
+C) Siempre de izquierda a derecha.
+D) No se puede escribir sin paréntesis.
+ANS: B
+EXP: and tiene mayor precedencia que or, por lo que equivale a A or (B and C) (B).
+La A requeriría paréntesis expresos: (A or B) and C. La C ignora la precedencia. La D es falsa: es válida, aunque los paréntesis ayudan a leerla.
+
+### 59
+Q: ¿Qué se hace al definir una cuota con límite 0 para la respuesta «No soy estudiante»?
+A) Terminar la encuesta para todas las personas que den esa respuesta.
+B) Permitir un número ilimitado de esas respuestas.
+C) Ocultar la opción «No soy estudiante».
+D) Borrar las respuestas anteriores.
+ANS: A
+EXP: Con límite 0 la cuota está siempre llena, y sirve para excluir a quienes no son de la población (A).
+La B se conseguiría sin ninguna cuota. La C requeriría un filtro o cambiar la pregunta. La D no ocurre: la cuota no elimina datos.
+
+### 60
+Q: Se desean como máximo 60 respuestas de grado y 40 de máster. ¿Cómo se configuran las cuotas?
+A) Una sola cuota de 100 con ambas respuestas.
+B) Una cuota de 60 con ambas respuestas.
+C) Dos condiciones de relevancia.
+D) Una cuota de 60 para grado y otra de 40 para máster.
+ANS: D
+EXP: Cada límite necesita su propia cuota (D).
+La A admitiría 100 personas con cualquier reparto. La B, 60 en total. La C decide qué preguntas se muestran, pero no limita cuántas personas responden.
+
+### 61
+Q: En una misma cuota se añaden «Mujer» (pregunta Sexo) y «Máster» (pregunta Nivel). La cuota cuenta:
+A) a todas las mujeres y a todas las personas de máster.
+B) solo a las mujeres que estudian un máster.
+C) solo a las mujeres.
+D) a nadie, porque no se pueden combinar preguntas.
+ANS: B
+EXP: Las respuestas de preguntas distintas dentro de una cuota deben cumplirse a la vez (B).
+La A sería una unión con «o», que no se aplica entre preguntas. La C ignora la segunda respuesta. La D es falsa: la combinación está prevista.
+
+### 62
+Q: ¿Cuándo actúan las cuotas?
+A) En la vista previa de la encuesta inactiva.
+B) Solo con la encuesta activa.
+C) Al importar un fichero .lss.
+D) Al exportar las respuestas.
+ANS: B
+EXP: La cuota se comprueba contra la tabla de respuestas, que solo existe con la encuesta activa (B).
+La A no permite probarlas. La C carga la estructura, pero no comprueba nada. La D solo lee datos ya recogidos.
+
+### 63
+Q: La respuesta de una persona excluida por una cuota:
+A) se guarda como completa.
+B) se guarda como incompleta.
+C) no deja ningún rastro.
+D) se asigna a otra persona.
+ANS: B
+EXP: La encuesta termina antes de completarse, y el registro queda incompleto (B); si tenía código de acceso, se la marca con una «Q».
+La A haría que contara para el límite. La C es falsa, porque el registro permanece. La D carece de sentido.
+
+### 64
+Q: En el modo de evaluación, el marcador que muestra la puntuación total en el mensaje de una regla es:
+A) <code>{PERC}</code>.
+B) <code>{SURVEYURL}</code>.
+C) <code>{TOTAL}</code>.
+D) <code>{SAVEDID}</code>.
+ANS: C
+EXP: {TOTAL} se sustituye por la suma de los valores de toda la encuesta (C).
+La A muestra la puntuación de un grupo de preguntas. La B es el enlace personal que se usa en los correos. La D es el identificador de la respuesta.
+
+### 65
+Q: ¿Qué tipo de pregunta puede puntuarse con el modo de evaluación?
+A) Lista (radio).
+B) Texto largo.
+C) Entrada numérica.
+D) Género.
+ANS: A
+EXP: En las listas, cada opción de respuesta puede recibir un valor de evaluación (A).
+La B y la C no tienen opciones a las que asignar puntos. La D figura entre los tipos no evaluables: sus opciones son fijas.
+
+### 66
+Q: Para que una encuesta se abra en valenciano y con la pregunta CENTRO ya contestada con el código A3, la dirección termina en:
+A) <code>/482917&amp;lang=ca&amp;CENTRO=A3</code>
+B) <code>/482917#lang=ca,CENTRO=A3</code>
+C) <code>/482917/ca/CENTRO</code>
+D) <code>/482917?lang=ca&amp;CENTRO=A3</code>
+ANS: D
+EXP: El primer parámetro va precedido de ? y los siguientes, de &amp; (D).
+La A empieza con &amp;, sin el signo de interrogación. La B usa la sintaxis de un ancla y una coma. La C omite los nombres de los parámetros y el código de la respuesta.
+
+### 67
+Q: ¿Qué contiene la lista de participantes de una encuesta?
+A) Las respuestas recogidas.
+B) Las personas invitadas, con su correo y su código de acceso.
+C) Los usuarios que administran LimeSurvey.
+D) Los gráficos de resultados.
+ANS: B
+EXP: Es la relación de personas a las que se invita a esa encuesta, con un código único por persona (B).
+La A está en la tabla de respuestas. La C se gestiona en la administración de usuarios. La D se obtiene en las estadísticas.
+
+### 68
+Q: ¿Qué campos son obligatorios en la primera línea de un CSV de participantes?
+A) <code>name</code>, <code>phone</code> y <code>token</code>.
+B) <code>email</code> y <code>password</code>.
+C) <code>firstname</code>, <code>lastname</code> y <code>email</code>.
+D) <code>tid</code>, <code>completed</code> y <code>usesleft</code>.
+ANS: C
+EXP: El manual exige esos tres nombres de campo, en cualquier orden; los demás son opcionales (C).
+La A usa nombres que no son los del programa, y el código puede generarse después. La B incluye una contraseña que los participantes no tienen. La D recoge campos que gestiona el programa.
+
+### 69
+Q: Tras importar participantes sin código de acceso, para poder enviarles su enlace personal hay que:
+A) generar los códigos de acceso.
+B) desactivar la encuesta.
+C) crear una cuenta de usuario para cada uno.
+D) exportar las respuestas.
+ANS: A
+EXP: La acción «Generar códigos de acceso» crea un código único para quienes todavía no lo tienen (A).
+La B impediría responder. La C confunde participantes con usuarios de administración. La D no guarda relación con el envío.
+
+### 70
+Q: Un participante tiene «usos restantes» igual a 3. Esto significa que:
+A) puede abrir el enlace tres veces.
+B) ha recibido tres recordatorios.
+C) puede enviar la encuesta tres veces, con tres respuestas independientes.
+D) le quedan tres días de plazo.
+ANS: C
+EXP: Cada envío completo resta un uso y crea una respuesta nueva (C).
+La A es falsa, porque abrir, abandonar o retomar la encuesta no consume usos. La B se refleja en el recuento de recordatorios. La D se controla con las fechas de validez.
+
+### 71
+Q: ¿A quién se envía un recordatorio?
+A) A toda la lista de participantes.
+B) A quienes fueron invitados y no han completado la encuesta.
+C) Solo a quienes han completado la encuesta.
+D) A quienes todavía no han sido invitados.
+ANS: B
+EXP: El recordatorio se dirige a invitados pendientes (B).
+La A molestaría a quienes ya han respondido. La C recibe la confirmación, no el recordatorio. La D debe recibir antes la invitación.
+
+### 72
+Q: En la plantilla de invitación, el marcador que se sustituye por el enlace personal de cada participante es:
+A) <code>{SURVEYIDURL}</code>.
+B) <code>{OPTOUTURL}</code>.
+C) <code>{ADMINEMAIL}</code>.
+D) <code>{SURVEYURL}</code>.
+ANS: D
+EXP: {SURVEYURL} incluye el código de acceso del destinatario y no debe eliminarse del mensaje (D).
+La A es el enlace a la encuesta sin código. La B sirve para dejar de recibir correos. La C es la dirección del administrador.
+
+### 73
+Q: En una encuesta cerrada con respuestas anonimizadas, el administrador puede:
+A) ver qué contestó cada participante.
+B) saber quién ha completado la encuesta y enviar recordatorios al resto.
+C) exportar el correo electrónico junto a cada respuesta.
+D) mostrar el nombre del participante en las preguntas.
+ANS: B
+EXP: Se registra la participación, pero no se vincula con el contenido de la respuesta (B).
+Las opciones A y C exigirían ese vínculo, que no existe. La D usa TOKEN:FIRSTNAME, que no está disponible en encuestas anónimas.
+
+### 74
+Q: Una encuesta anonimizada está activa y se descubre que conviene identificar a los participantes. ¿Qué se puede hacer?
+A) Cambiar el ajuste en la configuración de participantes.
+B) Pedir al servidor que muestre los vínculos guardados.
+C) El ajuste no puede cambiarse con la encuesta activa, y las respuestas ya recogidas no pueden vincularse.
+D) Exportar el fichero .lss, que contiene los nombres.
+ANS: C
+EXP: El anonimato se fija al activar, y el programa no guarda ninguna relación que pueda recuperarse (C).
+La A está bloqueada. La B presupone un vínculo inexistente. La D contiene solo la estructura, sin participantes ni respuestas.
+
+### 75
+Q: ¿Qué diferencia hay entre la base de datos central de participantes y la lista de participantes?
+A) La central sirve a todas las encuestas del sitio; la lista pertenece a una encuesta.
+B) La central guarda respuestas y la lista, preguntas.
+C) La central es de pago y la lista, gratuita.
+D) No hay ninguna diferencia.
+ANS: A
+EXP: Las personas se dan de alta una vez en la base central y se copian a las listas de las encuestas que haga falta (A).
+La B es falsa: ninguna de las dos guarda respuestas ni preguntas. La C también, porque ambas forman parte del programa. La D ignora su distinto ámbito.

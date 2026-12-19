@@ -1,0 +1,183 @@
+<h2>El análisis descriptivo con software</h2>
+
+<p>En una unidad de análisis de datos nadie calcula a mano con 4.000 cuestionarios. Pero hay que saber qué calcula exactamente cada programa, porque no todos usan las mismas fórmulas por defecto. Los tres entornos habituales son la hoja de cálculo (Excel o LibreOffice Calc), SPSS y R.</p>
+
+<h3>Excel</h3>
+
+<table class="compacta">
+<thead><tr><th>Medida</th><th>Función en español</th><th>Observaciones</th></tr></thead>
+<tbody>
+<tr><td>Media</td><td><code>PROMEDIO</code></td><td>Ignora las celdas vacías y los textos, pero <b>no los ceros</b></td></tr>
+<tr><td>Mediana / moda</td><td><code>MEDIANA</code> / <code>MODA.UNO</code>, <code>MODA.VARIOS</code></td><td><code>MODA.UNO</code> da #N/D si no se repite ningún valor</td></tr>
+<tr><td>Media geométrica / armónica / recortada</td><td><code>MEDIA.GEOM</code> / <code>MEDIA.ARMO</code> / <code>MEDIA.ACOTADA</code></td><td></td></tr>
+<tr><td>Varianza (divisor \(n\))</td><td><code>VAR.P</code></td><td>P de <b>población</b></td></tr>
+<tr><td>Cuasivarianza (divisor \(n-1\))</td><td><code>VAR.S</code></td><td>S de <i>sample</i>, muestra</td></tr>
+<tr><td>Desviación típica (\(n\) / \(n-1\))</td><td><code>DESVEST.P</code> / <code>DESVEST.M</code></td><td>M de <b>muestra</b></td></tr>
+<tr><td>Cuartiles y percentiles</td><td><code>CUARTIL.INC</code>, <code>CUARTIL.EXC</code>, <code>PERCENTIL.INC</code>, <code>PERCENTIL.EXC</code></td><td><code>INC</code>: posición \(1+(n-1)p\); <code>EXC</code>: posición \((n+1)p\)</td></tr>
+<tr><td>Asimetría / curtosis</td><td><code>COEFICIENTE.ASIMETRIA</code> / <code>CURTOSIS</code></td><td>Versiones corregidas para muestras; la curtosis ya resta 3</td></tr>
+<tr><td>Correlación y regresión</td><td><code>COEF.DE.CORREL</code>, <code>PENDIENTE</code>, <code>INTERSECCION.EJE</code>, <code>COEFICIENTE.R2</code></td><td>En <code>PENDIENTE(conocido_y; conocido_x)</code> la <b>y va primero</b></td></tr>
+<tr><td>Covarianza</td><td><code>COVARIANCE.P</code> / <code>COVARIANZA.M</code></td><td>Divisor \(n\) / \(n-1\)</td></tr>
+<tr><td>Contar</td><td><code>CONTAR</code>, <code>CONTAR.SI</code>, <code>FRECUENCIA</code></td><td><code>CONTAR</code> solo cuenta números; <code>CONTARA</code>, celdas no vacías</td></tr>
+</tbody>
+</table>
+
+<p>Con las cinco notas en A1:A5: <code>=VAR.P(A1:A5)</code> devuelve 4 y <code>=VAR.S(A1:A5)</code>, 5. Las <b>tablas dinámicas</b> construyen tablas de frecuencias y de contingencia arrastrando campos a filas, columnas y valores.</p>
+
+<h3>R</h3>
+
+<pre><code>notas &lt;- c(4, 6, 7, 8, 10)
+mean(notas)              # media
+median(notas)            # mediana
+var(notas)               # CUASIvarianza (divide por n-1)
+sd(notas)                # cuasidesviación típica
+quantile(notas)          # mínimo, cuartiles y máximo
+IQR(notas)               # recorrido intercuartílico
+table(encuesta$p1)       # tabla de frecuencias
+prop.table(table(encuesta$grado, encuesta$p1), 1)   # % por filas
+cor(x, y)                # correlación de Pearson
+cor(x, y, method = "spearman")
+lm(y ~ x)                # recta de regresión</code></pre>
+<pre class="salida">mean 7   median 7   var 5   sd 2.236068
+quantile:  0%  25%  50%  75% 100%
+            4    6    7    8   10</pre>
+
+<p>Dos detalles que se preguntan: <code>var()</code> y <code>sd()</code> <b>dividen siempre por \(n-1\)</b> (R no trae función para el divisor \(n\)); y si hay valores perdidos (<code>NA</code>), <code>mean(x)</code> devuelve <code>NA</code> salvo que se añada <code>na.rm = TRUE</code>. La función <code>summary()</code> ofrece mínimo, primer cuartil, mediana, media, tercer cuartil y máximo.</p>
+
+<h3>SPSS</h3>
+
+<p>En SPSS todo parte del menú <b>Analizar → Estadísticos descriptivos</b>:</p>
+<table class="compacta">
+<thead><tr><th>Procedimiento</th><th>Qué ofrece</th><th>Sintaxis</th></tr></thead>
+<tbody>
+<tr><td><b>Frecuencias</b></td><td>Tabla de frecuencias, moda, mediana, cuartiles, barras, sectores e histograma</td><td><code>FREQUENCIES VARIABLES=p1</code></td></tr>
+<tr><td><b>Descriptivos</b></td><td>Media, desviación típica, mínimo, máximo, asimetría y curtosis. <b>Puede guardar las puntuaciones z</b> como variables nuevas. No da mediana</td><td><code>DESCRIPTIVES VARIABLES=p1 /SAVE</code></td></tr>
+<tr><td><b>Explorar</b></td><td>Descriptivos por grupos, diagramas de caja, tallo y hojas, atípicos, pruebas de normalidad</td><td><code>EXAMINE VARIABLES=p1 BY grado</code></td></tr>
+<tr><td><b>Tablas cruzadas</b> (de contingencia)</td><td>Cruce de dos variables, porcentajes de fila/columna/total, ji cuadrado</td><td><code>CROSSTABS /TABLES=grado BY p1</code></td></tr>
+</tbody>
+</table>
+
+<h4>Lectura de una tabla de frecuencias de SPSS</h4>
+<p>42 cuestionarios, 2 de ellos sin respuesta en el ítem:</p>
+<table class="num compacta">
+<thead><tr><th></th><th>Frecuencia</th><th>Porcentaje</th><th>Porcentaje válido</th><th>Porcentaje acumulado</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>4,8</td><td>5,0</td><td>5,0</td></tr>
+<tr><td>2</td><td>4</td><td>9,5</td><td>10,0</td><td>15,0</td></tr>
+<tr><td>3</td><td>8</td><td>19,0</td><td>20,0</td><td>35,0</td></tr>
+<tr><td>4</td><td>16</td><td>38,1</td><td>40,0</td><td>75,0</td></tr>
+<tr><td>5</td><td>10</td><td>23,8</td><td>25,0</td><td>100,0</td></tr>
+<tr><td>Total válidos</td><td>40</td><td>95,2</td><td>100,0</td><td></td></tr>
+<tr><td>Perdidos</td><td>2</td><td>4,8</td><td></td><td></td></tr>
+<tr><td><b>Total</b></td><td><b>42</b></td><td><b>100,0</b></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p>«<b>Porcentaje</b>» se calcula sobre los 42 casos (\(16/42 = 38{,}1\)); «<b>porcentaje válido</b>», solo sobre los 40 que han contestado (\(16/40 = 40\)); «<b>porcentaje acumulado</b>» acumula el válido. La mediana se lee en el acumulado: es el primer valor que alcanza o supera el 50 %, el 4.</p>
+<p>En la tabla «Estadísticos», SPSS etiqueta como «Desviación» y «Varianza» las versiones con \(n-1\): para estos 40 datos da 1,114 y 1,241, no 1,1 y 1,21.</p>
+
+<h3>Antes de calcular: depuración de los datos</h3>
+<p>Los resultados valen lo que valgan los datos. La secuencia mínima de trabajo es:</p>
+<ol class="pasos">
+<li><b>Valores imposibles</b>: una tabla de frecuencias de cada ítem descubre los «55» tecleados en una escala de 1 a 5 (error de grabación).</li>
+<li><b>Valores perdidos</b>: declararlos como tales. Si el «no sabe/no contesta» se codifica como 9 o 99 y no se declara perdido, entra en la media y la dispara.</li>
+<li><b>Duplicados</b> e incoherencias entre preguntas.</li>
+<li><b>Valores atípicos</b>: comprobar si son errores (se corrigen) o datos reales (se conservan y se informa; si hace falta, se usan medidas robustas). No se eliminan sin más.</li>
+<li><b>Recodificación</b>: invertir los ítems redactados en negativo (\(6 - x\) en una escala 1–5) y agrupar categorías cuando convenga.</li>
+</ol>
+
+<div class="caja ejemplo" data-titulo="El efecto de un 99 no declarado">
+<p>Cuatro respuestas 4, 5, 3, 4 y un «no contesta» codificado como 99. Media correcta: \(16/4 = 4\). Si el 99 no se declara perdido: \((16 + 99)/5 = 23\), un resultado imposible en una escala de 1 a 5. El recorrido posible de la variable es siempre la primera comprobación.</p>
+</div>
+
+<h2>Síntesis, repaso y autoevaluación</h2>
+
+<h3>Tabla de fórmulas para memorizar</h3>
+
+<table class="compacta">
+<thead><tr><th>Medida</th><th>Fórmula</th><th>Con las cinco notas (4, 6, 7, 8, 10)</th></tr></thead>
+<tbody>
+<tr><td>Media</td><td>\(\bar{x} = \sum x_i n_i / n\)</td><td>7</td></tr>
+<tr><td>Mediana (intervalos)</td><td>\(L_i + \dfrac{n/2 - N_{i-1}}{n_i}\,a_i\)</td><td>7 (dato central)</td></tr>
+<tr><td>Rango</td><td>\(x_{\max} - x_{\min}\)</td><td>6</td></tr>
+<tr><td>Recorrido intercuartílico</td><td>\(Q_3 - Q_1\)</td><td>—</td></tr>
+<tr><td>Desviación media</td><td>\(\sum |x_i - \bar{x}|\,n_i / n\)</td><td>1,6</td></tr>
+<tr><td>Varianza</td><td>\(\overline{x^2} - \bar{x}^2\)</td><td>4</td></tr>
+<tr><td>Cuasivarianza</td><td>\(\frac{n}{n-1}s^2\)</td><td>5</td></tr>
+<tr><td>Desviación típica</td><td>\(\sqrt{s^2}\)</td><td>2</td></tr>
+<tr><td>Coeficiente de variación</td><td>\(s/|\bar{x}|\)</td><td>0,286</td></tr>
+<tr><td>Puntuación típica</td><td>\((x - \bar{x})/s\)</td><td>−1,5; −0,5; 0; 0,5; 1,5</td></tr>
+<tr><td>Chebyshev</td><td>\(\ge 1 - 1/k^2\)</td><td>—</td></tr>
+<tr><td>Asimetría / curtosis</td><td>\(m_3/s^3\); \(\;m_4/s^4 - 3\)</td><td>0; −0,95</td></tr>
+<tr><td>Covarianza</td><td>\(\overline{xy} - \bar{x}\bar{y}\)</td><td>—</td></tr>
+<tr><td>Correlación</td><td>\(s_{xy}/(s_x s_y)\)</td><td>—</td></tr>
+<tr><td>Regresión</td><td>\(b = s_{xy}/s_x^2\); \(a = \bar{y} - b\bar{x}\)</td><td>—</td></tr>
+</tbody>
+</table>
+
+<h3>Efecto de transformar los datos (tabla de oro)</h3>
+
+<table class="compacta">
+<thead><tr><th>Medida</th><th>Sumar \(a\) a todos</th><th>Multiplicar todos por \(b > 0\)</th></tr></thead>
+<tbody>
+<tr><td>Media, mediana, moda, cuartiles</td><td>Se suma \(a\)</td><td>Se multiplica por \(b\)</td></tr>
+<tr><td>Rango, RIC, desviación media, desviación típica</td><td><b>No cambia</b></td><td>Se multiplica por \(b\)</td></tr>
+<tr><td>Varianza, cuasivarianza</td><td><b>No cambia</b></td><td>Se multiplica por \(b^2\)</td></tr>
+<tr><td>Coeficiente de variación</td><td><b>Cambia</b></td><td><b>No cambia</b></td></tr>
+<tr><td>Asimetría, curtosis, puntuaciones z, correlación</td><td>No cambia</td><td>No cambia</td></tr>
+<tr><td>Índice de Gini</td><td>Cambia (baja si \(a > 0\))</td><td>No cambia</td></tr>
+</tbody>
+</table>
+
+<h3>Qué permite cada escala de medida</h3>
+<table class="compacta">
+<thead><tr><th>Escala</th><th>Centro</th><th>Dispersión</th><th>Gráfico</th><th>Relación</th></tr></thead>
+<tbody>
+<tr><td>Nominal</td><td>Moda</td><td>—</td><td>Barras, sectores</td><td>Ji cuadrado, V de Cramer</td></tr>
+<tr><td>Ordinal</td><td>+ Mediana, cuantiles</td><td>RIC</td><td>Barras ordenadas</td><td>Spearman</td></tr>
+<tr><td>Intervalo</td><td>+ Media aritmética</td><td>Desviación típica</td><td>Histograma, caja</td><td>Pearson</td></tr>
+<tr><td>Razón</td><td>+ Media geométrica y armónica</td><td>+ Coeficiente de variación</td><td>Histograma, caja</td><td>Pearson</td></tr>
+</tbody>
+</table>
+
+<h3>Parejas que se confunden</h3>
+<table class="compacta">
+<thead><tr><th>Pareja</th><th>Cómo distinguirlas</th></tr></thead>
+<tbody>
+<tr><td>Parámetro / estadístico</td><td>Población (μ, σ) / muestra (\(\bar{x}\), \(s\))</td></tr>
+<tr><td>Varianza / cuasivarianza</td><td>Divisor \(n\) / divisor \(n-1\)</td></tr>
+<tr><td>Varianza / desviación típica</td><td>Unidades al cuadrado / unidades originales</td></tr>
+<tr><td>Barras / histograma</td><td>Discretas o cualitativas, barras separadas, altura / continua, rectángulos unidos, <b>área</b></td></tr>
+<tr><td>Asimetría positiva / negativa</td><td>Cola a la derecha, media &gt; mediana / cola a la izquierda, media &lt; mediana</td></tr>
+<tr><td>Leptocúrtica / platicúrtica</td><td>Apuntada, \(g_2 > 0\) / plana, \(g_2 < 0\)</td></tr>
+<tr><td>Dispersión / concentración</td><td>Separación entre valores (s) / reparto del total (Gini)</td></tr>
+<tr><td>Covarianza / correlación</td><td>Con unidades, sin límites / sin unidades, entre −1 y 1</td></tr>
+<tr><td>\(r\) / \(R^2\)</td><td>Con signo, fuerza y sentido / sin signo, proporción de varianza explicada</td></tr>
+<tr><td>Chebyshev / regla empírica</td><td>Cualquier distribución, mínimo garantizado / solo campana, porcentaje aproximado</td></tr>
+<tr><td>Marginal / condicionada</td><td>Totales de la tabla / dentro de una fila o columna</td></tr>
+</tbody>
+</table>
+
+<h3>Autoevaluación con respuestas</h3>
+<ol>
+<li>Datos 2, 2, 5, 7. Media, mediana y moda. — <i>Media \(16/4 = 4\); mediana \((2+5)/2 = 3{,}5\); moda 2.</i></li>
+<li>Varianza de esos datos. — <i>\((4+4+25+49)/4 - 16 = 20{,}5 - 16 = 4{,}5\).</i></li>
+<li>¿Y la cuasivarianza? — <i>\(\frac43\cdot 4{,}5 = 6\).</i></li>
+<li>Si se multiplican por 3 y se les suma 1, ¿nueva media y desviación típica? — <i>Media \(3\cdot4+1 = 13\); \(s = 3\sqrt{4{,}5} = 6{,}36\).</i></li>
+<li>\(\bar{x} = 50\), \(s = 5\). ¿Qué porcentaje mínimo hay entre 35 y 65 en cualquier distribución? — <i>\(k = 3\): al menos 88,9 %.</i></li>
+<li>¿Y si la distribución es normal? — <i>≈ 99,7 %.</i></li>
+<li>\(Q_1 = 20\), \(Q_3 = 30\). ¿Es atípico un 46? — <i>\(RIC = 10\); valla superior \(30 + 15 = 45\); 46 la supera: sí.</i></li>
+<li>\(s_{xy} = -6\), \(s_x = 2\), \(s_y = 4\). \(r\) y \(R^2\). — <i>\(r = -6/8 = -0{,}75\); \(R^2 = 0{,}5625\).</i></li>
+<li>Con \(\bar{x} = 10\) e \(\bar{y} = 20\) en el caso anterior, ¿recta de \(y\) sobre \(x\)? — <i>\(b = -6/4 = -1{,}5\); \(a = 20 + 15 = 35\): \(\hat{y} = 35 - 1{,}5x\).</i></li>
+<li>¿Qué gráfico para «titulación» y cuál para «tiempo en minutos» agrupado en intervalos? — <i>Barras o sectores; histograma.</i></li>
+<li>Una distribución tiene media 12 y mediana 9. ¿Asimetría? — <i>Positiva, cola a la derecha.</i></li>
+<li>En una tabla hay 60 mujeres y 40 hombres; 45 personas en total usan el servicio. ¿Cuántas mujeres usuarias se esperarían si hubiera independencia? — <i>\(60\cdot45/100 = 27\).</i></li>
+</ol>
+
+<div class="caja clave" data-titulo="Estrategia para el examen">
+<ul>
+<li>Antes de buscar mediana o cuartiles, <b>ordenar</b>.</li>
+<li>Con tabla de frecuencias, dividir por \(n = \sum n_i\), <b>no por el número de filas</b>.</li>
+<li>Varianza: usar siempre \(\overline{x^2} - \bar{x}^2\) y comprobar que no sale negativa.</li>
+<li>Leer la última palabra del enunciado: ¿piden varianza o desviación típica?</li>
+<li>Comprobación de sentido: la media y la mediana tienen que caer entre el mínimo y el máximo; \(s\) no puede ser mayor que la mitad del rango.</li>
+</ul>
+</div>

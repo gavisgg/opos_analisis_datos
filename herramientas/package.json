@@ -1,0 +1,13 @@
+{
+  "name": "opos-uv-build",
+  "private": true,
+  "type": "module",
+  "description": "Compila las fuentes (fuentes/) a PDF y a data/questions.json",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "katex": "^0.19.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}

@@ -1,0 +1,823 @@
+<h2>Consulta de datos: la sentencia SELECT</h2>
+
+<p><code>SELECT</code> es la sentencia más importante y más preguntada de SQL. Recupera datos de una o varias tablas y devuelve siempre <b>una tabla resultado</b> (que puede tener cero filas). No modifica nada.</p>
+
+<h3>Sintaxis general y orden lógico de evaluación</h3>
+
+<pre><code><span class="k">SELECT</span> [<span class="k">DISTINCT</span>] lista_de_columnas_o_expresiones     <span class="c">-- qué columnas mostrar</span>
+<span class="k">FROM</span> tablas_y_combinaciones                           <span class="c">-- de dónde salen los datos</span>
+[<span class="k">WHERE</span> condición_sobre_filas]                         <span class="c">-- qué filas interesan</span>
+[<span class="k">GROUP</span> <span class="k">BY</span> columnas_de_agrupación]                     <span class="c">-- cómo formar grupos</span>
+[<span class="k">HAVING</span> condición_sobre_grupos]                       <span class="c">-- qué grupos interesan</span>
+[<span class="k">ORDER</span> <span class="k">BY</span> columnas_de_ordenación [<span class="k">ASC</span> | <span class="k">DESC</span>]]        <span class="c">-- en qué orden mostrar</span>
+[<span class="k">OFFSET</span> m <span class="k">ROWS</span>] [<span class="k">FETCH</span> <span class="k">FIRST</span> n <span class="k">ROWS</span> <span class="k">ONLY</span>];            <span class="c">-- cuántas filas devolver</span></code></pre>
+
+<p>Solo <code>SELECT</code> y <code>FROM</code> son obligatorias en el estándar. Las cláusulas deben <b>escribirse</b> siempre en este orden, pero el gestor las <b>evalúa</b> (lógicamente) en otro distinto. Este <span class="term">orden lógico de evaluación</span> es la clave para entender qué se puede escribir en cada cláusula:</p>
+
+<figure>
+<svg viewBox="0 0 680 452" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="452" fill="#ffffff"/>
+  <defs><marker id="t5fl3" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0,0 L8,0 L4,8 z" fill="#4a5a6a"/></marker></defs>
+  <text x="85" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#4a5a6a">ORDEN DE ESCRITURA</text>
+  <text x="330" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1f3a5f">ORDEN LÓGICO DE EVALUACIÓN</text>
+  <g font-family="Consolas, monospace" font-size="13" fill="#1c2733">
+    <text x="30" y="56">1º  SELECT</text><text x="30" y="82">     DISTINCT</text><text x="30" y="108">2º  FROM</text><text x="30" y="134">3º  WHERE</text><text x="30" y="160">4º  GROUP BY</text><text x="30" y="186">5º  HAVING</text><text x="30" y="212">6º  ORDER BY</text><text x="30" y="238">7º  FETCH FIRST</text>
+  </g>
+  <rect x="18" y="36" width="134" height="214" rx="6" fill="none" stroke="#d5dce4"/>
+  <g font-size="12.5">
+    <g><rect x="200" y="34" width="150" height="38" rx="6" fill="#1f3a5f"/><circle cx="218" cy="53" r="11" fill="#fff"/><text x="218" y="57.5" text-anchor="middle" font-weight="700" fill="#1f3a5f">1</text><text x="285" y="58" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace">FROM / JOIN</text><text x="365" y="50" fill="#1c2733">Se construye la tabla de trabajo: se combinan</text><text x="365" y="65" fill="#1c2733">las tablas y se aplican las condiciones ON.</text></g>
+    <g><rect x="200" y="86" width="150" height="38" rx="6" fill="#2f5d8a"/><circle cx="218" cy="105" r="11" fill="#fff"/><text x="218" y="109.5" text-anchor="middle" font-weight="700" fill="#2f5d8a">2</text><text x="285" y="110" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace">WHERE</text><text x="365" y="102" fill="#1c2733">Se descartan las FILAS que no cumplen la</text><text x="365" y="117" fill="#1c2733">condición (falsa o desconocida).</text></g>
+    <g><rect x="200" y="138" width="150" height="38" rx="6" fill="#0f766e"/><circle cx="218" cy="157" r="11" fill="#fff"/><text x="218" y="161.5" text-anchor="middle" font-weight="700" fill="#0f766e">3</text><text x="285" y="162" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace">GROUP BY</text><text x="365" y="154" fill="#1c2733">Las filas supervivientes se reparten en grupos;</text><text x="365" y="169" fill="#1c2733">se calculan las funciones de agregación.</text></g>
+    <g><rect x="200" y="190" width="150" height="38" rx="6" fill="#0f766e"/><circle cx="218" cy="209" r="11" fill="#fff"/><text x="218" y="213.5" text-anchor="middle" font-weight="700" fill="#0f766e">4</text><text x="285" y="214" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace">HAVING</text><text x="365" y="206" fill="#1c2733">Se descartan los GRUPOS que no cumplen</text><text x="365" y="221" fill="#1c2733">la condición.</text></g>
+    <g><rect x="200" y="242" width="150" height="38" rx="6" fill="#b45309"/><circle cx="218" cy="261" r="11" fill="#fff"/><text x="218" y="265.5" text-anchor="middle" font-weight="700" fill="#b45309">5</text><text x="285" y="266" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace">SELECT</text><text x="365" y="258" fill="#1c2733">Se calculan las expresiones de la lista y se</text><text x="365" y="273" fill="#1c2733">asignan los ALIAS de columna.</text></g>
+    <g><rect x="200" y="294" width="150" height="38" rx="6" fill="#b45309"/><circle cx="218" cy="313" r="11" fill="#fff"/><text x="218" y="317.5" text-anchor="middle" font-weight="700" fill="#b45309">6</text><text x="285" y="318" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace">DISTINCT</text><text x="365" y="317" fill="#1c2733">Se eliminan las filas resultado repetidas.</text></g>
+    <g><rect x="200" y="346" width="150" height="38" rx="6" fill="#5b3f8c"/><circle cx="218" cy="365" r="11" fill="#fff"/><text x="218" y="369.5" text-anchor="middle" font-weight="700" fill="#5b3f8c">7</text><text x="285" y="370" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace">ORDER BY</text><text x="365" y="362" fill="#1c2733">Se ordena el resultado (aquí ya se pueden</text><text x="365" y="377" fill="#1c2733">usar los alias del SELECT).</text></g>
+    <g><rect x="200" y="398" width="150" height="38" rx="6" fill="#b3261e"/><circle cx="218" cy="417" r="11" fill="#fff"/><text x="218" y="421.5" text-anchor="middle" font-weight="700" fill="#b3261e">8</text><text x="285" y="414" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace" font-size="11.5">OFFSET / FETCH</text><text x="285" y="428" text-anchor="middle" fill="#fff" font-weight="700" font-family="Consolas, monospace" font-size="11.5">(LIMIT, TOP)</text><text x="365" y="414" fill="#1c2733">Se saltan y se limitan filas del resultado</text><text x="365" y="429" fill="#1c2733">ya ordenado.</text></g>
+  </g>
+  <g stroke="#4a5a6a" stroke-width="1.5">
+    <line x1="275" y1="72" x2="275" y2="84" marker-end="url(#t5fl3)"/><line x1="275" y1="124" x2="275" y2="136" marker-end="url(#t5fl3)"/><line x1="275" y1="176" x2="275" y2="188" marker-end="url(#t5fl3)"/><line x1="275" y1="228" x2="275" y2="240" marker-end="url(#t5fl3)"/><line x1="275" y1="280" x2="275" y2="292" marker-end="url(#t5fl3)"/><line x1="275" y1="332" x2="275" y2="344" marker-end="url(#t5fl3)"/><line x1="275" y1="384" x2="275" y2="396" marker-end="url(#t5fl3)"/>
+  </g>
+  <text x="85" y="290" text-anchor="middle" font-size="11" fill="#4a5a6a">El SELECT se escribe</text><text x="85" y="304" text-anchor="middle" font-size="11" fill="#4a5a6a">el primero, pero se</text><text x="85" y="318" text-anchor="middle" font-size="11" fill="#4a5a6a">evalúa casi al final.</text>
+</svg>
+<figcaption>Orden lógico de evaluación de una consulta: FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → OFFSET/FETCH (LIMIT).</figcaption>
+</figure>
+
+<div class="caja clave" data-titulo="Consecuencias del orden lógico (todas preguntables)">
+<ul>
+<li>El <code>WHERE</code> se evalúa <b>antes</b> de agrupar: <b>no puede contener funciones de agregación</b>. <code>WHERE AVG(nota) &gt; 5</code> es un error; para eso está <code>HAVING</code>.</li>
+<li>El <code>WHERE</code> se evalúa <b>antes</b> que el <code>SELECT</code>: en SQL estándar <b>no puede usar los alias</b> definidos en la lista del <code>SELECT</code>.</li>
+<li>El <code>ORDER BY</code> se evalúa <b>después</b> del <code>SELECT</code>: <b>sí puede usar los alias</b>.</li>
+<li>La limitación de filas (<code>FETCH FIRST</code>, <code>LIMIT</code>, <code>TOP</code>) se aplica <b>al final</b>, sobre el resultado ya ordenado.</li>
+<li>El orden lógico es una descripción del <i>resultado</i>, no de la ejecución real: el optimizador puede reordenar los pasos internamente si el resultado es el mismo.</li>
+</ul>
+</div>
+
+<h3>La lista del SELECT: columnas, expresiones, alias y DISTINCT</h3>
+
+<p>La lista que sigue a <code>SELECT</code> indica qué columnas tendrá el resultado. Puede contener:</p>
+
+<ul>
+<li>el asterisco <code>*</code> (<b>todas las columnas</b> de las tablas del <code>FROM</code>, en su orden de definición) o <code>tabla.*</code>;</li>
+<li>nombres de columna, en el orden que se quiera;</li>
+<li><b>expresiones</b>: operaciones aritméticas (<code>+ − * /</code>), concatenaciones (<code>||</code>), funciones, constantes, <code>CASE</code>, subconsultas escalares.</li>
+</ul>
+
+<p>Un <span class="term">alias de columna</span> (<code>expresión AS nombre</code>) da título a una columna del resultado; la palabra <code>AS</code> es opcional. Un <span class="term">alias de tabla</span> (<code>FROM estudiante e</code> o <code>FROM estudiante AS e</code>) abrevia el nombre de la tabla dentro de la consulta.</p>
+
+<pre><code><span class="k">SELECT</span> nombre, creditos, creditos * <span class="n">25</span> <span class="k">AS</span> horas
+<span class="k">FROM</span> asignatura
+<span class="k">WHERE</span> id_tit = <span class="n">3</span>;</code></pre>
+<pre class="salida">nombre           creditos  horas
+---------------  --------  -----
+Derecho Civil I  9.0       225.0
+Derecho Romano   6.0       150.0
+(2 filas)</pre>
+
+<pre><code><span class="k">SELECT</span> nombre || <span class="s">' ('</span> || categoria || <span class="s">')'</span> <span class="k">AS</span> profesor
+<span class="k">FROM</span> profesor
+<span class="k">WHERE</span> departamento = <span class="s">'Estadística'</span>;</code></pre>
+<pre class="salida">profesor
+-----------------
+Ana Ferrer (CU)
+Lluís Soler (TU)
+Jordi Vidal (ASO)
+(3 filas)</pre>
+
+<div class="caja error" data-titulo="Usar un alias del SELECT en el WHERE">
+<p>En SQL estándar la consulta siguiente es <b>errónea</b>, porque cuando se evalúa el <code>WHERE</code> todavía no existe el alias <code>horas</code>:</p>
+<pre><code><span class="k">SELECT</span> nombre, creditos * <span class="n">25</span> <span class="k">AS</span> horas <span class="k">FROM</span> asignatura <span class="k">WHERE</span> horas &gt; <span class="n">150</span>;   <span class="c">-- ERROR</span></code></pre>
+<p>Hay que repetir la expresión: <code>WHERE creditos * 25 &gt; 150</code>. Oracle, SQL Server y PostgreSQL dan error; algunos gestores permisivos (SQLite, y Access pidiendo un parámetro) no avisan, pero el examen sigue el estándar.</p>
+</div>
+
+<h4>DISTINCT</h4>
+
+<p>Por defecto, <code>SELECT</code> devuelve todas las filas, incluidas las repetidas (equivale a escribir <code>SELECT ALL</code>). <code>SELECT DISTINCT</code> <b>elimina las filas duplicadas del resultado</b>. Tres reglas:</p>
+
+<ul>
+<li><code>DISTINCT</code> se escribe una sola vez, justo detrás de <code>SELECT</code>, y se aplica a la <b>fila completa</b> (a la combinación de todas las columnas de la lista), no a la primera columna.</li>
+<li>A efectos de <code>DISTINCT</code>, <b>dos nulos se consideran iguales</b>: aparece una única fila con <code>NULL</code>.</li>
+<li>No garantiza ningún orden.</li>
+</ul>
+
+<pre><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> departamento <span class="k">FROM</span> profesor;</code></pre>
+<pre class="salida">departamento
+-------------
+Estadística
+Psicología
+Derecho Civil
+(3 filas)</pre>
+
+<pre><code><span class="c">-- La combinación (curso, creditos) es lo que no se repite</span>
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> curso, creditos <span class="k">FROM</span> asignatura;</code></pre>
+<pre class="salida">curso  creditos
+-----  --------
+1      6.0
+2      6.0
+1      4.5
+1      9.0
+(4 filas)</pre>
+
+<pre><code><span class="c">-- Dos estudiantes por titulación y una sin titulación: 4 valores distintos, uno de ellos NULL</span>
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> id_tit <span class="k">FROM</span> estudiante;</code></pre>
+<pre class="salida">id_tit
+------
+1
+2
+3
+NULL
+(4 filas)</pre>
+
+<h3>WHERE: filtrado de filas</h3>
+
+<p>La cláusula <code>WHERE</code> contiene una <span class="term">condición</span> (predicado) que se evalúa <b>para cada fila</b>; solo pasan al resultado las filas en las que la condición es <b>verdadera</b>.</p>
+
+<table>
+<thead><tr><th style="width:26%">Operador</th><th>Significado</th><th style="width:36%">Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><code>=  &lt;&gt;  &lt;  &lt;=  &gt;  &gt;=</code></td><td>Comparación. «Distinto» es <code>&lt;&gt;</code>.</td><td><code>creditos &gt;= 6</code></td></tr>
+<tr><td><code>AND</code>, <code>OR</code>, <code>NOT</code></td><td>Operadores lógicos.</td><td><code>curso = 1 AND creditos = 6</code></td></tr>
+<tr><td><code>BETWEEN a AND b</code></td><td>Dentro del intervalo, <b>extremos incluidos</b>: equivale a <code>x &gt;= a AND x &lt;= b</code>.</td><td><code>nota BETWEEN 5 AND 6.9</code></td></tr>
+<tr><td><code>IN (lista)</code></td><td>Igual a <b>alguno</b> de los valores: equivale a varias igualdades unidas con <code>OR</code>.</td><td><code>rama IN ('Salud', 'Ciencias')</code></td></tr>
+<tr><td><code>LIKE patrón</code></td><td>Comparación de cadenas con comodines: <code>%</code> = cualquier secuencia de <b>cero o más</b> caracteres; <code>_</code> = <b>exactamente un</b> carácter.</td><td><code>nombre LIKE 'Ps%'</code></td></tr>
+<tr><td><code>IS NULL</code>, <code>IS NOT NULL</code></td><td>Comprueba si el valor es (o no es) nulo.</td><td><code>email IS NULL</code></td></tr>
+<tr><td><code>EXISTS (subconsulta)</code></td><td>Verdadero si la subconsulta devuelve alguna fila (apartado 9).</td><td></td></tr>
+</tbody>
+</table>
+
+<p>Todos admiten la forma negada: <code>NOT BETWEEN</code>, <code>NOT IN</code>, <code>NOT LIKE</code>, <code>NOT EXISTS</code>.</p>
+
+<h4>Precedencia de los operadores lógicos</h4>
+
+<p>Se evalúa primero <code>NOT</code>, después <code>AND</code> y por último <code>OR</code> (igual que la multiplicación se hace antes que la suma). Los paréntesis cambian el orden:</p>
+
+<pre><code><span class="c">-- Se lee como: curso = 2  OR  (curso = 1 AND creditos &gt; 6)</span>
+<span class="k">SELECT</span> cod, nombre, curso, creditos
+<span class="k">FROM</span> asignatura
+<span class="k">WHERE</span> curso = <span class="n">2</span> <span class="k">OR</span> curso = <span class="n">1</span> <span class="k">AND</span> creditos &gt; <span class="n">6</span>;</code></pre>
+<pre class="salida">cod     nombre           curso  creditos
+------  ---------------  -----  --------
+PSI101  Psicometría      2      6.0
+DER101  Derecho Civil I  1      9.0
+(2 filas)</pre>
+
+<pre><code><span class="k">SELECT</span> cod, nombre, curso, creditos
+<span class="k">FROM</span> asignatura
+<span class="k">WHERE</span> (curso = <span class="n">2</span> <span class="k">OR</span> curso = <span class="n">1</span>) <span class="k">AND</span> creditos &gt; <span class="n">6</span>;</code></pre>
+<pre class="salida">cod     nombre           curso  creditos
+------  ---------------  -----  --------
+DER101  Derecho Civil I  1      9.0
+(1 fila)</pre>
+
+<h4>BETWEEN e IN</h4>
+
+<pre><code><span class="c">-- Los dos extremos entran: Laura nació justo el 2004-03-15</span>
+<span class="k">SELECT</span> nombre, f_nac
+<span class="k">FROM</span> estudiante
+<span class="k">WHERE</span> f_nac <span class="k">BETWEEN</span> <span class="s">'2003-01-01'</span> <span class="k">AND</span> <span class="s">'2004-03-15'</span>;</code></pre>
+<pre class="salida">nombre        f_nac
+------------  ----------
+Laura Pons    2004-03-15
+Marc Soler    2003-11-02
+Rosa Navarro  2003-02-28
+(3 filas)</pre>
+
+<pre><code><span class="c">-- Los valores de la lista que no existen ('XXX999') simplemente no producen filas</span>
+<span class="k">SELECT</span> cod, nombre
+<span class="k">FROM</span> asignatura
+<span class="k">WHERE</span> cod <span class="k">IN</span> (<span class="s">'MAT101'</span>, <span class="s">'DER102'</span>, <span class="s">'XXX999'</span>);</code></pre>
+<pre class="salida">cod     nombre
+------  --------------
+DER102  Derecho Romano
+MAT101  Álgebra Lineal
+(2 filas)</pre>
+
+<div class="caja examen">
+<p><code>BETWEEN 5 AND 7</code> <b>incluye</b> el 5 y el 7. El orden importa: <code>BETWEEN 7 AND 5</code> equivale a <code>x &gt;= 7 AND x &lt;= 5</code>, que nunca se cumple, y no devuelve filas.</p>
+</div>
+
+<h4>LIKE y sus comodines</h4>
+
+<table class="compacta">
+<thead><tr><th>Patrón</th><th>Significado</th><th>Coincide con…</th><th>No coincide con…</th></tr></thead>
+<tbody>
+<tr><td><code>'Ps%'</code></td><td>Empieza por «Ps»</td><td>Psicometría, Ps</td><td>Apsis</td></tr>
+<tr><td><code>'%I'</code></td><td>Termina en «I»</td><td>Estadística I, I</td><td>Derecho Romano</td></tr>
+<tr><td><code>'%er%'</code></td><td>Contiene «er»</td><td>Ferrer, Soler, er</td><td>Gil</td></tr>
+<tr><td><code>'_a%'</code></td><td>La segunda letra es «a»</td><td>Laura, Marc, Pa</td><td>Ana, a</td></tr>
+<tr><td><code>'___1_2'</code></td><td>Seis caracteres; el 4.º es «1» y el 6.º es «2»</td><td>MAT102, DER102</td><td>MAT101, MAT1022</td></tr>
+<tr><td><code>'%'</code></td><td>Cualquier cadena, incluida la vacía</td><td>todo valor no nulo</td><td><code>NULL</code></td></tr>
+</tbody>
+</table>
+
+<pre><code><span class="k">SELECT</span> nombre <span class="k">FROM</span> asignatura <span class="k">WHERE</span> nombre <span class="k">LIKE</span> <span class="s">'Ps%'</span>;</code></pre>
+<pre class="salida">nombre
+-----------------
+Psicometría
+Psicología Social
+(2 filas)</pre>
+
+<pre><code><span class="k">SELECT</span> cod <span class="k">FROM</span> asignatura <span class="k">WHERE</span> cod <span class="k">LIKE</span> <span class="s">'___1_2'</span>;</code></pre>
+<pre class="salida">cod
+------
+DER102
+MAT102
+PSI102
+(3 filas)</pre>
+
+<pre><code><span class="k">SELECT</span> nombre <span class="k">FROM</span> estudiante <span class="k">WHERE</span> nombre <span class="k">LIKE</span> <span class="s">'_a%'</span>;</code></pre>
+<pre class="salida">nombre
+-----------
+Laura Pons
+Marc Soler
+Paula Martí
+(3 filas)</pre>
+
+<p>Si se necesita buscar literalmente un <code>%</code> o un <code>_</code>, se define un carácter de escape: <code>WHERE descripcion LIKE '%50\%%' ESCAPE '\'</code> busca las cadenas que contienen «50%».</p>
+
+<div class="caja examen">
+<ul>
+<li><code>%</code> puede valer <b>cero</b> caracteres: <code>'Ps%'</code> coincide también con «Ps». El guion bajo vale <b>exactamente uno</b>.</li>
+<li>Con <code>=</code> los comodines no funcionan: <code>nombre = 'Ps%'</code> busca literalmente la cadena «Ps%».</li>
+<li>En <b>Access</b> (modo por defecto) los comodines son <code>*</code> y <code>?</code> en lugar de <code>%</code> y <code>_</code>.</li>
+<li>Si la comparación distingue mayúsculas de minúsculas depende del gestor y de su configuración (<span class="term">intercalación</span> o <i>collation</i>): en Oracle y PostgreSQL sí las distingue; en SQL Server, MySQL, Access y SQLite, por defecto, no.</li>
+</ul>
+</div>
+
+<h3>El valor NULL y la lógica de tres valores</h3>
+
+<p><code>NULL</code> es la marca que indica <b>ausencia de valor</b>: dato desconocido, pendiente o no aplicable. <b>No es</b> el número cero, ni la cadena vacía, ni un espacio en blanco. En la base de ejemplo, la nota nula de una matrícula significa «no presentado o todavía sin calificar», que no es lo mismo que haber sacado un 0.</p>
+
+<div class="caja intuicion">
+<p>Piense en <code>NULL</code> como en un sobre cerrado cuyo contenido no se conoce. ¿El número del sobre es mayor que 5? No se sabe. ¿Es igual al número de otro sobre cerrado? Tampoco se sabe. Por eso cualquier comparación con <code>NULL</code> no da ni verdadero ni falso, sino <b>desconocido</b>.</p>
+</div>
+
+<p>De ahí que SQL use una <span class="term">lógica trivaluada</span>: una condición puede ser <b>verdadera</b> (<i>TRUE</i>), <b>falsa</b> (<i>FALSE</i>) o <b>desconocida</b> (<i>UNKNOWN</i>). Las reglas básicas:</p>
+
+<ul>
+<li><b>Cualquier comparación con <code>NULL</code> es desconocida</b>: <code>nota = NULL</code>, <code>nota &lt;&gt; NULL</code>, <code>nota &gt; NULL</code>, e incluso <code>NULL = NULL</code>.</li>
+<li><b>Cualquier operación aritmética o concatenación con <code>NULL</code> da <code>NULL</code></b>: <code>5 + NULL</code> → <code>NULL</code>; <code>'a' || NULL</code> → <code>NULL</code>.</li>
+<li>El <b><code>WHERE</code></b> (y el <code>HAVING</code>, y la condición <code>ON</code> de un <i>join</i>) solo deja pasar las filas con condición <b>verdadera</b>: las <b>falsas y las desconocidas se descartan</b>.</li>
+<li>Un <b><code>CHECK</code></b>, al revés, solo rechaza las filas con condición <b>falsa</b>: las desconocidas se aceptan.</li>
+<li>Para preguntar por un nulo solo valen <b><code>IS NULL</code></b> e <b><code>IS NOT NULL</code></b>, que siempre dan verdadero o falso.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 680 232" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="232" fill="#ffffff"/>
+  <g font-size="13" text-anchor="middle">
+    <!-- AND -->
+    <text x="130" y="22" font-weight="700" fill="#1f3a5f" font-size="14">A AND B</text>
+    <g transform="translate(30,34)">
+      <rect x="0" y="0" width="50" height="36" fill="#1f3a5f"/><rect x="50" y="0" width="50" height="36" fill="#1f3a5f"/><rect x="100" y="0" width="50" height="36" fill="#1f3a5f"/><rect x="150" y="0" width="50" height="36" fill="#1f3a5f"/>
+      <text x="25" y="23" fill="#fff" font-size="11">A \ B</text><text x="75" y="23" fill="#fff" font-weight="700">V</text><text x="125" y="23" fill="#fff" font-weight="700">F</text><text x="175" y="23" fill="#fff" font-weight="700">D</text>
+      <rect x="0" y="36" width="50" height="36" fill="#1f3a5f"/><text x="25" y="59" fill="#fff" font-weight="700">V</text>
+      <rect x="0" y="72" width="50" height="36" fill="#1f3a5f"/><text x="25" y="95" fill="#fff" font-weight="700">F</text>
+      <rect x="0" y="108" width="50" height="36" fill="#1f3a5f"/><text x="25" y="131" fill="#fff" font-weight="700">D</text>
+      <rect x="50" y="36" width="50" height="36" fill="#e7f4e8" stroke="#d5dce4"/><text x="75" y="59" fill="#2e7d32" font-weight="700">V</text>
+      <rect x="100" y="36" width="50" height="36" fill="#fbe9e7" stroke="#d5dce4"/><text x="125" y="59" fill="#b3261e" font-weight="700">F</text>
+      <rect x="150" y="36" width="50" height="36" fill="#fdf1dc" stroke="#d5dce4"/><text x="175" y="59" fill="#b45309" font-weight="700">D</text>
+      <rect x="50" y="72" width="50" height="36" fill="#fbe9e7" stroke="#d5dce4"/><text x="75" y="95" fill="#b3261e" font-weight="700">F</text>
+      <rect x="100" y="72" width="50" height="36" fill="#fbe9e7" stroke="#d5dce4"/><text x="125" y="95" fill="#b3261e" font-weight="700">F</text>
+      <rect x="150" y="72" width="50" height="36" fill="#fbe9e7" stroke="#d5dce4"/><text x="175" y="95" fill="#b3261e" font-weight="700">F</text>
+      <rect x="50" y="108" width="50" height="36" fill="#fdf1dc" stroke="#d5dce4"/><text x="75" y="131" fill="#b45309" font-weight="700">D</text>
+      <rect x="100" y="108" width="50" height="36" fill="#fbe9e7" stroke="#d5dce4"/><text x="125" y="131" fill="#b3261e" font-weight="700">F</text>
+      <rect x="150" y="108" width="50" height="36" fill="#fdf1dc" stroke="#d5dce4"/><text x="175" y="131" fill="#b45309" font-weight="700">D</text>
+    </g>
+    <text x="130" y="198" font-size="11" fill="#4a5a6a">Un solo FALSO basta para que</text><text x="130" y="212" font-size="11" fill="#4a5a6a">el resultado sea FALSO.</text>
+    <!-- OR -->
+    <text x="360" y="22" font-weight="700" fill="#1f3a5f" font-size="14">A OR B</text>
+    <g transform="translate(260,34)">
+      <rect x="0" y="0" width="50" height="36" fill="#1f3a5f"/><rect x="50" y="0" width="50" height="36" fill="#1f3a5f"/><rect x="100" y="0" width="50" height="36" fill="#1f3a5f"/><rect x="150" y="0" width="50" height="36" fill="#1f3a5f"/>
+      <text x="25" y="23" fill="#fff" font-size="11">A \ B</text><text x="75" y="23" fill="#fff" font-weight="700">V</text><text x="125" y="23" fill="#fff" font-weight="700">F</text><text x="175" y="23" fill="#fff" font-weight="700">D</text>
+      <rect x="0" y="36" width="50" height="36" fill="#1f3a5f"/><text x="25" y="59" fill="#fff" font-weight="700">V</text>
+      <rect x="0" y="72" width="50" height="36" fill="#1f3a5f"/><text x="25" y="95" fill="#fff" font-weight="700">F</text>
+      <rect x="0" y="108" width="50" height="36" fill="#1f3a5f"/><text x="25" y="131" fill="#fff" font-weight="700">D</text>
+      <rect x="50" y="36" width="50" height="36" fill="#e7f4e8" stroke="#d5dce4"/><text x="75" y="59" fill="#2e7d32" font-weight="700">V</text>
+      <rect x="100" y="36" width="50" height="36" fill="#e7f4e8" stroke="#d5dce4"/><text x="125" y="59" fill="#2e7d32" font-weight="700">V</text>
+      <rect x="150" y="36" width="50" height="36" fill="#e7f4e8" stroke="#d5dce4"/><text x="175" y="59" fill="#2e7d32" font-weight="700">V</text>
+      <rect x="50" y="72" width="50" height="36" fill="#e7f4e8" stroke="#d5dce4"/><text x="75" y="95" fill="#2e7d32" font-weight="700">V</text>
+      <rect x="100" y="72" width="50" height="36" fill="#fbe9e7" stroke="#d5dce4"/><text x="125" y="95" fill="#b3261e" font-weight="700">F</text>
+      <rect x="150" y="72" width="50" height="36" fill="#fdf1dc" stroke="#d5dce4"/><text x="175" y="95" fill="#b45309" font-weight="700">D</text>
+      <rect x="50" y="108" width="50" height="36" fill="#e7f4e8" stroke="#d5dce4"/><text x="75" y="131" fill="#2e7d32" font-weight="700">V</text>
+      <rect x="100" y="108" width="50" height="36" fill="#fdf1dc" stroke="#d5dce4"/><text x="125" y="131" fill="#b45309" font-weight="700">D</text>
+      <rect x="150" y="108" width="50" height="36" fill="#fdf1dc" stroke="#d5dce4"/><text x="175" y="131" fill="#b45309" font-weight="700">D</text>
+    </g>
+    <text x="360" y="198" font-size="11" fill="#4a5a6a">Un solo VERDADERO basta para que</text><text x="360" y="212" font-size="11" fill="#4a5a6a">el resultado sea VERDADERO.</text>
+    <!-- NOT -->
+    <text x="570" y="22" font-weight="700" fill="#1f3a5f" font-size="14">NOT A</text>
+    <g transform="translate(510,34)">
+      <rect x="0" y="0" width="60" height="36" fill="#1f3a5f"/><rect x="60" y="0" width="60" height="36" fill="#1f3a5f"/>
+      <text x="30" y="23" fill="#fff" font-weight="700">A</text><text x="90" y="23" fill="#fff" font-weight="700">NOT A</text>
+      <rect x="0" y="36" width="60" height="36" fill="#1f3a5f"/><text x="30" y="59" fill="#fff" font-weight="700">V</text>
+      <rect x="0" y="72" width="60" height="36" fill="#1f3a5f"/><text x="30" y="95" fill="#fff" font-weight="700">F</text>
+      <rect x="0" y="108" width="60" height="36" fill="#1f3a5f"/><text x="30" y="131" fill="#fff" font-weight="700">D</text>
+      <rect x="60" y="36" width="60" height="36" fill="#fbe9e7" stroke="#d5dce4"/><text x="90" y="59" fill="#b3261e" font-weight="700">F</text>
+      <rect x="60" y="72" width="60" height="36" fill="#e7f4e8" stroke="#d5dce4"/><text x="90" y="95" fill="#2e7d32" font-weight="700">V</text>
+      <rect x="60" y="108" width="60" height="36" fill="#fdf1dc" stroke="#d5dce4"/><text x="90" y="131" fill="#b45309" font-weight="700">D</text>
+    </g>
+    <text x="570" y="198" font-size="11" fill="#4a5a6a">Lo contrario de DESCONOCIDO</text><text x="570" y="212" font-size="11" fill="#4a5a6a">sigue siendo DESCONOCIDO.</text>
+  </g>
+</svg>
+<figcaption>Tablas de verdad de la lógica de tres valores de SQL (V = verdadero, F = falso, D = desconocido).</figcaption>
+</figure>
+
+<div class="caja clave" data-titulo="Cómo memorizar las tablas de verdad">
+<p>Ordene los tres valores así: <b>Falso &lt; Desconocido &lt; Verdadero</b>. Entonces <code>AND</code> devuelve el <b>menor</b> de los dos operandos y <code>OR</code> devuelve el <b>mayor</b>. Casos que se preguntan: <code>FALSE AND UNKNOWN = FALSE</code>; <code>TRUE AND UNKNOWN = UNKNOWN</code>; <code>TRUE OR UNKNOWN = TRUE</code>; <code>FALSE OR UNKNOWN = UNKNOWN</code>; <code>NOT UNKNOWN = UNKNOWN</code>.</p>
+</div>
+
+<h4>Trampa 1: «= NULL» nunca encuentra nada</h4>
+
+<pre><code><span class="k">SELECT</span> nia, cod, nota <span class="k">FROM</span> matricula <span class="k">WHERE</span> nota = <span class="k">NULL</span>;     <span class="c">-- condición siempre desconocida</span></code></pre>
+<pre class="salida">nia  cod  nota
+---  ---  ----
+(0 filas)</pre>
+
+<pre><code><span class="k">SELECT</span> nia, cod, nota <span class="k">FROM</span> matricula <span class="k">WHERE</span> nota <span class="k">IS</span> <span class="k">NULL</span>;    <span class="c">-- forma correcta</span></code></pre>
+<pre class="salida">nia   cod     nota
+----  ------  ----
+1002  MAT102  NULL
+1004  PSI102  NULL
+(2 filas)</pre>
+
+<h4>Trampa 2: una condición y su contraria no suman el total</h4>
+
+<p>De las 12 matrículas, 8 tienen nota mayor o igual que 5 y 2 tienen nota menor que 5. Las dos que faltan son las de nota nula: no cumplen ni <code>nota &gt;= 5</code>, ni <code>nota &lt; 5</code>, ni <code>NOT (nota &gt;= 5)</code>.</p>
+
+<pre><code><span class="k">SELECT</span>
+  (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> matricula)                              <span class="k">AS</span> total,
+  (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> matricula <span class="k">WHERE</span> nota &gt;= <span class="n">5</span>)              <span class="k">AS</span> aprobados,
+  (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> matricula <span class="k">WHERE</span> <span class="k">NOT</span> (nota &gt;= <span class="n">5</span>))        <span class="k">AS</span> no_aprobados,
+  (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> matricula <span class="k">WHERE</span> nota &gt;= <span class="n">5</span> <span class="k">OR</span> nota &lt; <span class="n">5</span>)  <span class="k">AS</span> unos_u_otros;</code></pre>
+<pre class="salida">total  aprobados  no_aprobados  unos_u_otros
+-----  ---------  ------------  ------------
+12     8          2             10
+(1 fila)</pre>
+
+<h4>Trampa 3: NOT IN con una lista que contiene un NULL</h4>
+
+<p>Se quiere saber qué profesores <b>no coordinan ninguna asignatura</b>. La respuesta correcta es Jordi Vidal (profesor 6). El primer intento es natural… y devuelve cero filas:</p>
+
+<pre><code><span class="k">SELECT</span> nombre
+<span class="k">FROM</span> profesor
+<span class="k">WHERE</span> id_prof <span class="k">NOT</span> <span class="k">IN</span> (<span class="k">SELECT</span> id_prof <span class="k">FROM</span> asignatura);</code></pre>
+<pre class="salida">nombre
+------
+(0 filas)</pre>
+
+<div class="caja demo" data-titulo="Por qué NOT IN con un NULL no devuelve nada">
+<ol class="pasos">
+<li>La subconsulta devuelve los valores de <code>asignatura.id_prof</code>: 2, 1, 3, 5, 4, <b>NULL</b> (Derecho Romano no tiene profesor) y 1.</li>
+<li>Para el profesor 6, la condición <code>6 NOT IN (2, 1, 3, 5, 4, NULL, 1)</code> equivale a <code>6 &lt;&gt; 2 AND 6 &lt;&gt; 1 AND 6 &lt;&gt; 3 AND 6 &lt;&gt; 5 AND 6 &lt;&gt; 4 AND 6 &lt;&gt; NULL</code>.</li>
+<li>Todas las comparaciones son verdaderas salvo <code>6 &lt;&gt; NULL</code>, que es <b>desconocida</b>.</li>
+<li><code>TRUE AND UNKNOWN</code> = <b>UNKNOWN</b>. El <code>WHERE</code> descarta la fila.</li>
+<li>Para los demás profesores, alguna comparación es falsa y el <code>AND</code> da falso. Conclusión: <b>ninguna fila</b> supera el filtro.</li>
+</ol>
+</div>
+
+<p>Hay dos soluciones: excluir los nulos de la subconsulta o, mejor, usar <code>NOT EXISTS</code>, que no sufre este problema:</p>
+
+<pre><code><span class="k">SELECT</span> nombre
+<span class="k">FROM</span> profesor
+<span class="k">WHERE</span> id_prof <span class="k">NOT</span> <span class="k">IN</span> (<span class="k">SELECT</span> id_prof <span class="k">FROM</span> asignatura <span class="k">WHERE</span> id_prof <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>);</code></pre>
+<pre class="salida">nombre
+-----------
+Jordi Vidal
+(1 fila)</pre>
+
+<pre><code><span class="k">SELECT</span> nombre
+<span class="k">FROM</span> profesor p
+<span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> asignatura a <span class="k">WHERE</span> a.id_prof = p.id_prof);</code></pre>
+<pre class="salida">nombre
+-----------
+Jordi Vidal
+(1 fila)</pre>
+
+<div class="caja examen">
+<p>Asimetría que se pregunta: <code>x IN (1, 2, NULL)</code> funciona «con normalidad» para los valores que están (si <i>x</i> = 1 es verdadero), pero <code>x NOT IN (1, 2, NULL)</code> <b>nunca es verdadero</b>: es falso si <i>x</i> está en la lista y desconocido si no está.</p>
+</div>
+
+<h4>COALESCE y NULLIF</h4>
+
+<table>
+<thead><tr><th style="width:30%">Función (estándar SQL-92)</th><th>Qué devuelve</th></tr></thead>
+<tbody>
+<tr><td><code>COALESCE(a, b, c, …)</code></td><td>El <b>primer argumento que no es nulo</b>; si todos son nulos, <code>NULL</code>. Sirve para sustituir nulos por un valor: <code>COALESCE(email, 'sin correo')</code>.</td></tr>
+<tr><td><code>NULLIF(a, b)</code></td><td><code>NULL</code> <b>si <i>a</i> = <i>b</i></b>; en otro caso, <i>a</i>. Sirve para convertir un valor «centinela» en nulo y para evitar divisiones por cero: <code>total / NULLIF(n, 0)</code>.</td></tr>
+</tbody>
+</table>
+
+<pre><code><span class="k">SELECT</span> <span class="k">NULLIF</span>(<span class="n">5</span>, <span class="n">5</span>) <span class="k">AS</span> a, <span class="k">NULLIF</span>(<span class="n">5</span>, <span class="n">3</span>) <span class="k">AS</span> b, <span class="k">COALESCE</span>(<span class="k">NULL</span>, <span class="k">NULL</span>, <span class="n">7</span>, <span class="n">9</span>) <span class="k">AS</span> c;</code></pre>
+<pre class="salida">a     b  c
+----  -  -
+NULL  5  7
+(1 fila)</pre>
+
+<pre><code><span class="k">SELECT</span> nia, cod, nota, nota + <span class="n">1</span> <span class="k">AS</span> nota_mas_1, <span class="k">COALESCE</span>(nota, <span class="n">0.0</span>) <span class="k">AS</span> nota_o_cero
+<span class="k">FROM</span> matricula
+<span class="k">WHERE</span> nia <span class="k">IN</span> (<span class="n">1002</span>, <span class="n">1004</span>);</code></pre>
+<pre class="salida">nia   cod     nota  nota_mas_1  nota_o_cero
+----  ------  ----  ----------  -----------
+1002  MAT101  4.0   5.0         4.0
+1002  MAT102  NULL  NULL        0.0
+1004  PSI101  5.0   6.0         5.0
+1004  PSI102  NULL  NULL        0.0
+(4 filas)</pre>
+
+<p>Equivalentes no estándar de <code>COALESCE</code> con dos argumentos: <code>NVL</code> (Oracle), <code>ISNULL</code> (SQL Server), <code>IFNULL</code> (MySQL, SQLite), <code>Nz</code> (Access).</p>
+
+<h4>Dónde los nulos sí se tratan «como iguales»</h4>
+
+<table>
+<thead><tr><th style="width:32%">Contexto</th><th>Tratamiento del <code>NULL</code></th></tr></thead>
+<tbody>
+<tr><td>Comparaciones (<code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>)</td><td>Resultado <b>desconocido</b></td></tr>
+<tr><td>Aritmética y concatenación</td><td>Resultado <b><code>NULL</code></b></td></tr>
+<tr><td><code>WHERE</code>, <code>HAVING</code>, <code>ON</code></td><td>La fila <b>no pasa</b> si la condición es desconocida</td></tr>
+<tr><td><code>CHECK</code></td><td>La fila <b>se acepta</b> si la condición es desconocida</td></tr>
+<tr><td><code>DISTINCT</code>, <code>GROUP BY</code>, <code>UNION</code></td><td>Los nulos se consideran <b>iguales entre sí</b>: una sola fila o un solo grupo</td></tr>
+<tr><td><code>UNIQUE</code></td><td>Los nulos se consideran <b>distintos</b>: se admiten varios</td></tr>
+<tr><td>Funciones de agregación</td><td>Los nulos <b>se ignoran</b> (salvo <code>COUNT(*)</code>)</td></tr>
+<tr><td><code>ORDER BY</code></td><td>Los nulos van <b>juntos</b>, al principio o al final según el gestor</td></tr>
+</tbody>
+</table>
+
+<h3>ORDER BY y limitación de filas</h3>
+
+<p>Una tabla no tiene orden. <b>Solo <code>ORDER BY</code> garantiza el orden del resultado</b>; sin él, el gestor puede devolver las filas en cualquier orden (aunque a menudo coincida con el de inserción).</p>
+
+<ul>
+<li>El sentido por defecto es <b>ascendente</b> (<code>ASC</code>); <code>DESC</code> indica descendente y <b>se aplica solo a la columna que lo lleva</b>: en <code>ORDER BY curso DESC, nombre</code>, el nombre va en ascendente.</li>
+<li>Con varias columnas, se ordena por la primera y, <b>a igualdad</b>, por la segunda, etc.</li>
+<li>Se puede ordenar por nombre de columna, por <b>alias</b>, por una expresión o por la <b>posición</b> de la columna en la lista (<code>ORDER BY 2</code> = por la segunda columna del <code>SELECT</code>).</li>
+<li>Es la <b>última cláusula</b> de la consulta (solo le sigue la limitación de filas).</li>
+<li>El lugar de los nulos depende del gestor: SQL Server, MySQL, Access y SQLite los consideran los valores <b>más pequeños</b> (primeros en ascendente); Oracle y PostgreSQL, los <b>más grandes</b> (últimos en ascendente). El estándar permite fijarlo con <code>NULLS FIRST</code> o <code>NULLS LAST</code>.</li>
+</ul>
+
+<pre><code><span class="k">SELECT</span> cod, nombre, curso, creditos
+<span class="k">FROM</span> asignatura
+<span class="k">ORDER</span> <span class="k">BY</span> curso <span class="k">DESC</span>, creditos <span class="k">DESC</span>, cod;</code></pre>
+<pre class="salida">cod     nombre             curso  creditos
+------  -----------------  -----  --------
+PSI101  Psicometría        2      6.0
+DER101  Derecho Civil I    1      9.0
+DER102  Derecho Romano     1      6.0
+MAT101  Álgebra Lineal     1      6.0
+MAT102  Estadística I      1      6.0
+MCD101  Minería de Datos   1      6.0
+PSI102  Psicología Social  1      4.5
+(7 filas)</pre>
+
+<pre><code><span class="k">SELECT</span> nia, cod, nota
+<span class="k">FROM</span> matricula
+<span class="k">WHERE</span> cod <span class="k">LIKE</span> <span class="s">'PSI%'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> nota <span class="k">DESC</span> <span class="k">NULLS</span> <span class="k">LAST</span>;</code></pre>
+<pre class="salida">nia   cod     nota
+----  ------  ----
+1001  PSI101  9.5
+1003  PSI101  9.0
+1003  PSI102  6.5
+1004  PSI101  5.0
+1004  PSI102  NULL
+(5 filas)</pre>
+
+<h4>Limitar el número de filas</h4>
+
+<p>Para quedarse con las <i>n</i> primeras filas del resultado ordenado, el estándar (SQL:2008) define <code>FETCH FIRST n ROWS ONLY</code>, precedido opcionalmente de <code>OFFSET m ROWS</code> para saltar las <i>m</i> primeras (paginación). Es la cláusula con más variantes entre dialectos (apartado 13): <code>LIMIT</code> en MySQL, PostgreSQL y SQLite; <code>TOP</code> en SQL Server y Access; <code>ROWNUM</code> en las versiones antiguas de Oracle.</p>
+
+<pre><code><span class="c">-- Las tres mejores notas</span>
+<span class="k">SELECT</span> nia, cod, nota
+<span class="k">FROM</span> matricula
+<span class="k">ORDER</span> <span class="k">BY</span> nota <span class="k">DESC</span> <span class="k">NULLS</span> <span class="k">LAST</span>
+<span class="k">FETCH</span> <span class="k">FIRST</span> <span class="n">3</span> <span class="k">ROWS</span> <span class="k">ONLY</span>;</code></pre>
+<pre class="salida">nia   cod     nota
+----  ------  ----
+1001  PSI101  9.5
+1003  PSI101  9.0
+1001  MAT101  8.5
+(3 filas)</pre>
+
+<pre><code><span class="c">-- Las tres siguientes (segunda «página»)</span>
+<span class="k">SELECT</span> nia, cod, nota
+<span class="k">FROM</span> matricula
+<span class="k">ORDER</span> <span class="k">BY</span> nota <span class="k">DESC</span> <span class="k">NULLS</span> <span class="k">LAST</span>
+<span class="k">OFFSET</span> <span class="n">3</span> <span class="k">ROWS</span> <span class="k">FETCH</span> <span class="k">FIRST</span> <span class="n">3</span> <span class="k">ROWS</span> <span class="k">ONLY</span>;</code></pre>
+<pre class="salida">nia   cod     nota
+----  ------  ----
+1005  DER101  7.5
+1001  MAT102  7.0
+1003  PSI102  6.5
+(3 filas)</pre>
+
+<p class="nota">Nota sobre SQLite: no admite <code>FETCH FIRST</code>; los dos resultados anteriores se han obtenido con la forma equivalente <code>LIMIT 3</code> y <code>LIMIT 3 OFFSET 3</code>.</p>
+
+<div class="caja examen">
+<p>Limitar filas <b>sin <code>ORDER BY</code></b> devuelve <i>n</i> filas cualesquiera: el resultado no es determinista. «Los tres mejores» exige ordenar primero y limitar después, y ese es precisamente el orden lógico: <code>ORDER BY</code> (7.º) y luego <code>FETCH</code>/<code>LIMIT</code> (8.º).</p>
+</div>
+
+<div class="caja resumen" data-titulo="SELECT básico">
+<ul>
+<li>Orden de escritura: <code>SELECT – FROM – WHERE – GROUP BY – HAVING – ORDER BY – FETCH</code>. Orden lógico: <code>FROM – WHERE – GROUP BY – HAVING – SELECT – DISTINCT – ORDER BY – FETCH</code>.</li>
+<li><code>DISTINCT</code> actúa sobre la fila entera. <code>AS</code> crea alias (utilizables en <code>ORDER BY</code>, no en <code>WHERE</code>).</li>
+<li><code>BETWEEN</code> incluye extremos; <code>IN</code> = varios <code>OR</code>; <code>LIKE</code>: <code>%</code> (0 o más), <code>_</code> (exactamente 1).</li>
+<li>Precedencia: <code>NOT</code> → <code>AND</code> → <code>OR</code>.</li>
+<li><code>NULL</code>: comparar da desconocido; operar da <code>NULL</code>; se pregunta con <code>IS [NOT] NULL</code>; <code>NOT IN</code> con nulos no devuelve nada; <code>COALESCE</code> sustituye nulos y <code>NULLIF</code> los genera.</li>
+<li><code>ORDER BY</code>: ascendente por defecto; <code>DESC</code> afecta solo a su columna.</li>
+</ul>
+</div>
+
+<h2>Agregación y agrupación</h2>
+
+<h3>Funciones de agregación</h3>
+
+<p>Una <span class="term">función de agregación</span> (o de columna, o de grupo) recibe <b>un conjunto de valores</b> —los de una columna en muchas filas— y devuelve <b>un único valor</b> resumen. Son la base de cualquier indicador: número de matriculados, nota media, tasa de respuesta…</p>
+
+<table>
+<thead><tr><th style="width:23%">Función</th><th>Devuelve</th><th style="width:20%">Tipos admitidos</th><th style="width:18%">Sobre conjunto vacío</th></tr></thead>
+<tbody>
+<tr><td><code>COUNT(*)</code></td><td>Número de <b>filas</b>, tengan o no nulos.</td><td>—</td><td><b>0</b></td></tr>
+<tr><td><code>COUNT(columna)</code></td><td>Número de filas en las que la columna <b>no es nula</b>.</td><td>Cualquiera</td><td><b>0</b></td></tr>
+<tr><td><code>COUNT(DISTINCT columna)</code></td><td>Número de valores <b>distintos</b> no nulos.</td><td>Cualquiera</td><td><b>0</b></td></tr>
+<tr><td><code>SUM(columna)</code></td><td>Suma de los valores no nulos.</td><td>Numéricos</td><td><code>NULL</code></td></tr>
+<tr><td><code>AVG(columna)</code></td><td>Media aritmética de los valores no nulos.</td><td>Numéricos</td><td><code>NULL</code></td></tr>
+<tr><td><code>MIN(columna)</code>, <code>MAX(columna)</code></td><td>Valor mínimo y máximo no nulos.</td><td>Numéricos, cadenas y fechas</td><td><code>NULL</code></td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="Las funciones de agregación ignoran los nulos">
+<p><b>Todas</b> las funciones de agregación <b>ignoran los valores nulos</b>, con una única excepción: <b><code>COUNT(*)</code></b>, que cuenta filas. Y cuando no hay ninguna fila (o todos los valores son nulos), <code>COUNT</code> devuelve <b>0</b> y las demás devuelven <b><code>NULL</code></b>, no 0.</p>
+</div>
+
+<pre><code><span class="k">SELECT</span> <span class="k">COUNT</span>(*)            <span class="k">AS</span> filas,
+       <span class="k">COUNT</span>(nota)         <span class="k">AS</span> con_nota,
+       <span class="k">COUNT</span>(<span class="k">DISTINCT</span> nia) <span class="k">AS</span> estudiantes,
+       <span class="k">SUM</span>(nota)           <span class="k">AS</span> suma,
+       <span class="k">ROUND</span>(<span class="k">AVG</span>(nota), <span class="n">2</span>) <span class="k">AS</span> media,
+       <span class="k">MIN</span>(nota)           <span class="k">AS</span> minima,
+       <span class="k">MAX</span>(nota)           <span class="k">AS</span> maxima
+<span class="k">FROM</span> matricula;</code></pre>
+<pre class="salida">filas  con_nota  estudiantes  suma  media  minima  maxima
+-----  --------  -----------  ----  -----  ------  ------
+12     10        6            66.5  6.65   3.5     9.5
+(1 fila)</pre>
+
+<p>Hay 12 matrículas, pero solo 10 con nota; corresponden a 6 estudiantes distintos. La media es 66,5 / <b>10</b> = 6,65: los dos no presentados <b>no cuentan en el denominador</b>.</p>
+
+<div class="caja ejemplo" data-titulo="AVG con nulos: tres «medias» distintas">
+<p>La media con nulos se puede calcular de tres maneras y no todas dicen lo mismo:</p>
+<pre><code><span class="k">SELECT</span> <span class="k">AVG</span>(nota)                        <span class="k">AS</span> avg_nota,       <span class="c">-- 66.5 / 10</span>
+       <span class="k">SUM</span>(nota) / <span class="k">COUNT</span>(nota)          <span class="k">AS</span> suma_entre_10,  <span class="c">-- lo mismo que AVG</span>
+       <span class="k">ROUND</span>(<span class="k">SUM</span>(nota) / <span class="k">COUNT</span>(*), <span class="n">2</span>)   <span class="k">AS</span> suma_entre_12,  <span class="c">-- divide también por los nulos</span>
+       <span class="k">ROUND</span>(<span class="k">AVG</span>(<span class="k">COALESCE</span>(nota, <span class="n">0</span>)), <span class="n">2</span>) <span class="k">AS</span> np_como_cero    <span class="c">-- el no presentado cuenta como 0</span>
+<span class="k">FROM</span> matricula;</code></pre>
+<pre class="salida">avg_nota  suma_entre_10  suma_entre_12  np_como_cero
+--------  -------------  -------------  ------------
+6.65      6.65           5.54           5.54
+(1 fila)</pre>
+<p><code>AVG(nota)</code> equivale siempre a <code>SUM(nota) / COUNT(nota)</code>, <b>no</b> a <code>SUM(nota) / COUNT(*)</code>. Si se quiere que los nulos cuenten como cero hay que decirlo expresamente con <code>COALESCE</code>. Elegir una u otra es una decisión metodológica (¿la nota media es «sobre presentados» o «sobre matriculados»?), y debe documentarse en la ficha del indicador.</p>
+</div>
+
+<p>Sobre un conjunto vacío (ninguna matrícula en MCD101):</p>
+
+<pre><code><span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">AS</span> n, <span class="k">COUNT</span>(nota) <span class="k">AS</span> n_nota, <span class="k">SUM</span>(nota) <span class="k">AS</span> suma, <span class="k">AVG</span>(nota) <span class="k">AS</span> media, <span class="k">MAX</span>(nota) <span class="k">AS</span> maxima
+<span class="k">FROM</span> matricula
+<span class="k">WHERE</span> cod = <span class="s">'MCD101'</span>;</code></pre>
+<pre class="salida">n  n_nota  suma  media  maxima
+-  ------  ----  -----  ------
+0  0       NULL  NULL   NULL
+(1 fila)</pre>
+
+<div class="caja examen">
+<ul>
+<li>Una consulta con funciones de agregación y <b>sin <code>GROUP BY</code></b> devuelve <b>siempre exactamente una fila</b>, incluso si la tabla está vacía.</li>
+<li><code>SUM</code> y <code>AVG</code> solo admiten números; <code>MIN</code>, <code>MAX</code> y <code>COUNT</code> admiten también cadenas (orden alfabético) y fechas.</li>
+<li>Las funciones de agregación <b>no se pueden anidar</b> directamente (<code>MAX(AVG(nota))</code> es un error en el estándar) ni usar en el <code>WHERE</code>.</li>
+<li><code>COUNT(DISTINCT col)</code> no cuenta el nulo como un valor más.</li>
+</ul>
+</div>
+
+<h3>GROUP BY</h3>
+
+<p><code>GROUP BY</code> reparte las filas en <b>grupos</b>: todas las filas con el mismo valor en las columnas de agrupación forman un grupo. Las funciones de agregación se calculan entonces <b>una vez por grupo</b>, y el resultado tiene <b>una fila por grupo</b>.</p>
+
+<figure>
+<svg viewBox="0 0 680 290" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="680" height="290" fill="#ffffff"/>
+  <defs><marker id="t5fl4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a5a6a"/></marker></defs>
+  <g font-size="12">
+    <text x="90" y="22" text-anchor="middle" font-weight="700" fill="#1f3a5f">1 · Filas de partida</text>
+    <text x="330" y="22" text-anchor="middle" font-weight="700" fill="#1f3a5f">2 · GROUP BY cod</text>
+    <text x="562" y="22" text-anchor="middle" font-weight="700" fill="#1f3a5f">3 · Una fila por grupo</text>
+    <!-- tabla origen -->
+    <g transform="translate(20,34)" text-anchor="middle">
+      <rect x="0" y="0" width="80" height="22" fill="#1f3a5f"/><rect x="80" y="0" width="60" height="22" fill="#1f3a5f"/><text x="40" y="15" fill="#fff" font-weight="600">cod</text><text x="110" y="15" fill="#fff" font-weight="600">nota</text>
+      <rect x="0" y="22" width="140" height="22" fill="#e8f0f8" stroke="#d5dce4"/><text x="40" y="37">MAT101</text><text x="110" y="37">8.5</text>
+      <rect x="0" y="44" width="140" height="22" fill="#e3f4f1" stroke="#d5dce4"/><text x="40" y="59">MAT102</text><text x="110" y="59">7.0</text>
+      <rect x="0" y="66" width="140" height="22" fill="#e8f0f8" stroke="#d5dce4"/><text x="40" y="81">MAT101</text><text x="110" y="81">4.0</text>
+      <rect x="0" y="88" width="140" height="22" fill="#e3f4f1" stroke="#d5dce4"/><text x="40" y="103">MAT102</text><text x="110" y="103" fill="#b45309" font-weight="700">NULL</text>
+      <rect x="0" y="110" width="140" height="22" fill="#fdf1dc" stroke="#d5dce4"/><text x="40" y="125">PSI102</text><text x="110" y="125">6.5</text>
+      <rect x="0" y="132" width="140" height="22" fill="#fdf1dc" stroke="#d5dce4"/><text x="40" y="147">PSI102</text><text x="110" y="147" fill="#b45309" font-weight="700">NULL</text>
+    </g>
+    <line x1="170" y1="112" x2="246" y2="112" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#t5fl4)"/>
+    <!-- grupos -->
+    <g text-anchor="middle">
+      <rect x="256" y="34" width="150" height="66" rx="6" fill="#e8f0f8" stroke="#1f3a5f"/>
+      <text x="331" y="50" font-weight="700" fill="#1f3a5f">grupo MAT101</text><text x="331" y="68">MAT101   8.5</text><text x="331" y="86">MAT101   4.0</text>
+      <rect x="256" y="108" width="150" height="66" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+      <text x="331" y="124" font-weight="700" fill="#0f766e">grupo MAT102</text><text x="331" y="142">MAT102   7.0</text><text x="331" y="160">MAT102   NULL</text>
+      <rect x="256" y="182" width="150" height="66" rx="6" fill="#fdf1dc" stroke="#b45309"/>
+      <text x="331" y="198" font-weight="700" fill="#b45309">grupo PSI102</text><text x="331" y="216">PSI102   6.5</text><text x="331" y="234">PSI102   NULL</text>
+    </g>
+    <g stroke="#4a5a6a" stroke-width="1.6">
+      <line x1="406" y1="67" x2="438" y2="67" marker-end="url(#t5fl4)"/><line x1="406" y1="141" x2="438" y2="141" marker-end="url(#t5fl4)"/><line x1="406" y1="215" x2="438" y2="215" marker-end="url(#t5fl4)"/>
+    </g>
+    <!-- resultado -->
+    <g text-anchor="middle">
+      <rect x="448" y="34" width="62" height="22" fill="#1f3a5f"/><rect x="510" y="34" width="54" height="22" fill="#1f3a5f"/><rect x="564" y="34" width="54" height="22" fill="#1f3a5f"/><rect x="618" y="34" width="52" height="22" fill="#1f3a5f"/>
+      <text x="479" y="49" fill="#fff" font-weight="600">cod</text><text x="537" y="49" fill="#fff" font-weight="600" font-size="10">COUNT(*)</text><text x="591" y="49" fill="#fff" font-weight="600" font-size="10">COUNT(nota)</text><text x="644" y="49" fill="#fff" font-weight="600" font-size="10">AVG(nota)</text>
+      <rect x="448" y="56" width="222" height="22" fill="#e8f0f8" stroke="#d5dce4"/><text x="479" y="71">MAT101</text><text x="537" y="71">2</text><text x="591" y="71">2</text><text x="644" y="71">6.25</text>
+      <rect x="448" y="130" width="222" height="22" fill="#e3f4f1" stroke="#d5dce4"/><text x="479" y="145">MAT102</text><text x="537" y="145">2</text><text x="591" y="145">1</text><text x="644" y="145">7.0</text>
+      <rect x="448" y="204" width="222" height="22" fill="#fdf1dc" stroke="#d5dce4"/><text x="479" y="219">PSI102</text><text x="537" y="219">2</text><text x="591" y="219">1</text><text x="644" y="219">6.5</text>
+    </g>
+    <text x="559" y="98" text-anchor="middle" font-size="10.5" fill="#4a5a6a">(8.5 + 4.0) / 2</text>
+    <text x="559" y="172" text-anchor="middle" font-size="10.5" fill="#4a5a6a">7.0 / 1 — el NULL no cuenta</text>
+    <text x="559" y="246" text-anchor="middle" font-size="10.5" fill="#4a5a6a">6.5 / 1 — el NULL no cuenta</text>
+    <text x="340" y="278" text-anchor="middle" font-size="11.5" fill="#1c2733" font-family="Consolas, monospace">SELECT cod, COUNT(*), COUNT(nota), AVG(nota) FROM matricula GROUP BY cod</text>
+  </g>
+</svg>
+<figcaption>Funcionamiento de <code>GROUP BY</code> sobre seis filas de <code>MATRICULA</code>: las filas se reparten en grupos y cada grupo se resume en una sola fila.</figcaption>
+</figure>
+
+<pre><code><span class="k">SELECT</span> cod,
+       <span class="k">COUNT</span>(*)            <span class="k">AS</span> matriculados,
+       <span class="k">COUNT</span>(nota)         <span class="k">AS</span> presentados,
+       <span class="k">ROUND</span>(<span class="k">AVG</span>(nota), <span class="n">2</span>) <span class="k">AS</span> media
+<span class="k">FROM</span> matricula
+<span class="k">GROUP</span> <span class="k">BY</span> cod
+<span class="k">ORDER</span> <span class="k">BY</span> cod;</code></pre>
+<pre class="salida">cod     matriculados  presentados  media
+------  ------------  -----------  -----
+DER101  2             2            5.5
+DER102  1             1            6.0
+MAT101  2             2            6.25
+MAT102  2             1            7.0
+PSI101  3             3            7.83
+PSI102  2             1            6.5
+(6 filas)</pre>
+
+<p>Obsérvese que MCD101 no aparece: no tiene ninguna fila en <code>matricula</code>, y <code>GROUP BY</code> <b>no inventa grupos vacíos</b>. Para que apareciera con un 0 habría que partir de <code>asignatura</code> y usar una combinación externa (apartado 8).</p>
+
+<div class="caja clave" data-titulo="La regla de oro del GROUP BY">
+<p>En una consulta con <code>GROUP BY</code>, <b>toda columna que aparezca en la lista del <code>SELECT</code> debe estar en el <code>GROUP BY</code> o ir dentro de una función de agregación</b>. La razón: cada grupo produce una sola fila, y una columna que no agrupa ni se resume podría tener varios valores distintos dentro del grupo; el gestor no sabría cuál mostrar.</p>
+<p>La regla funciona en un solo sentido: en el <code>GROUP BY</code> sí puede haber columnas que no se muestren en el <code>SELECT</code>.</p>
+</div>
+
+<div class="caja error" data-titulo="Columna que falta en el GROUP BY">
+<pre><code><span class="k">SELECT</span> cod, nia, <span class="k">AVG</span>(nota) <span class="k">FROM</span> matricula <span class="k">GROUP BY</span> cod;     <span class="c">-- ERROR: nia no está agrupada ni agregada</span>
+<span class="k">SELECT</span> nia, <span class="k">MAX</span>(nota) <span class="k">FROM</span> matricula;                       <span class="c">-- ERROR por el mismo motivo</span></code></pre>
+<p>En el grupo MAT101 hay dos <code>nia</code> (1001 y 1002): ¿cuál se mostraría? El estándar y casi todos los gestores (Oracle, SQL Server, PostgreSQL, Access, MySQL en su configuración por defecto) rechazan la consulta. SQLite y MySQL en modo permisivo la aceptan y devuelven un valor arbitrario del grupo, pero eso es una desviación del estándar.</p>
+</div>
+
+<p>Más propiedades de <code>GROUP BY</code>:</p>
+
+<ul>
+<li>Se puede agrupar por <b>varias columnas</b>: se forma un grupo por cada combinación distinta de valores.</li>
+<li>Los <b>nulos forman un único grupo</b>.</li>
+<li><code>GROUP BY</code> <b>no ordena</b> el resultado (aunque a veces lo parezca): si se quiere orden, <code>ORDER BY</code>.</li>
+<li>Un <code>GROUP BY</code> sin funciones de agregación equivale a un <code>DISTINCT</code> sobre esas columnas.</li>
+</ul>
+
+<pre><code><span class="c">-- La estudiante sin titulación forma su propio grupo, el del NULL</span>
+<span class="k">SELECT</span> id_tit, <span class="k">COUNT</span>(*) <span class="k">AS</span> n
+<span class="k">FROM</span> estudiante
+<span class="k">GROUP</span> <span class="k">BY</span> id_tit;</code></pre>
+<pre class="salida">id_tit  n
+------  -
+NULL    1
+1       2
+2       2
+3       2
+(4 filas)</pre>
+
+<pre><code><span class="c">-- Media y respuestas válidas por encuesta e ítem (dos columnas de agrupación)</span>
+<span class="k">SELECT</span> id_enc, item,
+       <span class="k">COUNT</span>(*)             <span class="k">AS</span> enviadas,
+       <span class="k">COUNT</span>(valor)         <span class="k">AS</span> validas,
+       <span class="k">ROUND</span>(<span class="k">AVG</span>(valor), <span class="n">2</span>) <span class="k">AS</span> media
+<span class="k">FROM</span> respuesta
+<span class="k">GROUP</span> <span class="k">BY</span> id_enc, item
+<span class="k">ORDER</span> <span class="k">BY</span> id_enc, item;</code></pre>
+<pre class="salida">id_enc  item  enviadas  validas  media
+------  ----  --------  -------  -----
+1       1     2         2        4.5
+1       2     2         1        3.0
+2       1     2         2        2.5
+2       2     1         1        4.0
+3       1     2         2        5.0
+3       2     2         1        4.0
+4       1     1         1        3.0
+4       2     1         1        2.0
+(8 filas)</pre>
+
+<h3>HAVING: filtrado de grupos</h3>
+
+<p><code>HAVING</code> es para los grupos lo que <code>WHERE</code> es para las filas: una condición que se evalúa <b>después de agrupar</b> y que <b>descarta grupos completos</b>. Como actúa sobre grupos, <b>puede (y suele) contener funciones de agregación</b>.</p>
+
+<pre><code><span class="c">-- Asignaturas con nota media de al menos 7</span>
+<span class="k">SELECT</span> cod, <span class="k">ROUND</span>(<span class="k">AVG</span>(nota), <span class="n">2</span>) <span class="k">AS</span> media
+<span class="k">FROM</span> matricula
+<span class="k">GROUP</span> <span class="k">BY</span> cod
+<span class="k">HAVING</span> <span class="k">AVG</span>(nota) &gt;= <span class="n">7</span>
+<span class="k">ORDER</span> <span class="k">BY</span> media <span class="k">DESC</span>;</code></pre>
+<pre class="salida">cod     media
+------  -----
+PSI101  7.83
+MAT102  7.0
+(2 filas)</pre>
+
+<table>
+<thead><tr><th style="width:22%"></th><th><code>WHERE</code></th><th><code>HAVING</code></th></tr></thead>
+<tbody>
+<tr><td>Filtra…</td><td><b>Filas</b> individuales</td><td><b>Grupos</b></td></tr>
+<tr><td>Se evalúa…</td><td><b>Antes</b> de agrupar</td><td><b>Después</b> de agrupar</td></tr>
+<tr><td>¿Admite funciones de agregación?</td><td><b>No</b></td><td><b>Sí</b></td></tr>
+<tr><td>¿Qué columnas puede usar?</td><td>Cualquiera de las tablas del <code>FROM</code></td><td>Las del <code>GROUP BY</code> y funciones de agregación</td></tr>
+<tr><td>Posición</td><td>Tras <code>FROM</code>, antes de <code>GROUP BY</code></td><td>Tras <code>GROUP BY</code>, antes de <code>ORDER BY</code></td></tr>
+</tbody>
+</table>
+
+<p>El mismo umbral colocado en <code>WHERE</code> o en <code>HAVING</code> responde a preguntas distintas. Compárense estas dos consultas:</p>
+
+<pre><code><span class="c">-- Asignaturas con al menos 2 APROBADOS: primero se filtran filas, luego se cuenta</span>
+<span class="k">SELECT</span> cod, <span class="k">COUNT</span>(*) <span class="k">AS</span> n
+<span class="k">FROM</span> matricula
+<span class="k">WHERE</span> nota &gt;= <span class="n">5</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cod
+<span class="k">HAVING</span> <span class="k">COUNT</span>(*) &gt;= <span class="n">2</span>;</code></pre>
+<pre class="salida">cod     n
+------  -
+PSI101  3
+(1 fila)</pre>
+
+<pre><code><span class="c">-- Asignaturas con al menos 2 MATRICULADOS: se cuentan todas las filas</span>
+<span class="k">SELECT</span> cod, <span class="k">COUNT</span>(*) <span class="k">AS</span> n
+<span class="k">FROM</span> matricula
+<span class="k">GROUP</span> <span class="k">BY</span> cod
+<span class="k">HAVING</span> <span class="k">COUNT</span>(*) &gt;= <span class="n">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> cod;</code></pre>
+<pre class="salida">cod     n
+------  -
+DER101  2
+MAT101  2
+MAT102  2
+PSI101  3
+PSI102  2
+(5 filas)</pre>
+
+<div class="caja examen">
+<ul>
+<li>«Función de agregación en el <code>WHERE</code>» = error. Es la detección de errores más repetida: <code>WHERE COUNT(*) &gt; 2</code> debe ser <code>HAVING COUNT(*) &gt; 2</code>.</li>
+<li>Una condición sobre una columna normal (sin agregación) debe ir en <code>WHERE</code>: es más eficiente, porque elimina filas antes de agrupar.</li>
+<li><code>HAVING</code> sin <code>GROUP BY</code> es legal: toda la tabla se trata como un único grupo.</li>
+<li>El orden de escritura es fijo: <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>ORDER BY</code>. Una consulta con <code>HAVING</code> antes de <code>GROUP BY</code> es errónea.</li>
+</ul>
+</div>
+
+<h3>Una consulta completa, paso a paso</h3>
+
+<div class="caja ejemplo" data-titulo="Las dos asignaturas con mejor media de aprobados (media mínima de 7)">
+<pre><code><span class="k">SELECT</span> cod, <span class="k">COUNT</span>(*) <span class="k">AS</span> aprobados, <span class="k">ROUND</span>(<span class="k">AVG</span>(nota), <span class="n">2</span>) <span class="k">AS</span> media
+<span class="k">FROM</span> matricula
+<span class="k">WHERE</span> nota &gt;= <span class="n">5</span>
+<span class="k">GROUP</span> <span class="k">BY</span> cod
+<span class="k">HAVING</span> <span class="k">AVG</span>(nota) &gt;= <span class="n">7</span>
+<span class="k">ORDER</span> <span class="k">BY</span> media <span class="k">DESC</span>
+<span class="k">FETCH</span> <span class="k">FIRST</span> <span class="n">2</span> <span class="k">ROWS</span> <span class="k">ONLY</span>;</code></pre>
+<pre class="salida">cod     aprobados  media
+------  ---------  -----
+MAT101  1          8.5
+PSI101  3          7.83
+(2 filas)</pre>
+<ol class="pasos">
+<li><b>FROM</b> matricula: 12 filas.</li>
+<li><b>WHERE</b> nota &gt;= 5: se eliminan las dos notas inferiores a 5 (4,0 y 3,5) y las dos nulas (condición desconocida). Quedan 8 filas.</li>
+<li><b>GROUP BY</b> cod: seis grupos — MAT101 {8,5}, MAT102 {7,0}, PSI101 {9,5; 9,0; 5,0}, PSI102 {6,5}, DER101 {7,5}, DER102 {6,0}.</li>
+<li><b>HAVING</b> AVG(nota) &gt;= 7: las medias son 8,5; 7,0; 7,83; 6,5; 7,5 y 6,0. Se eliminan PSI102 y DER102. Quedan 4 grupos.</li>
+<li><b>SELECT</b>: se calculan <code>COUNT(*)</code> y la media redondeada, y se nombran las columnas.</li>
+<li><b>ORDER BY</b> media DESC: MAT101 (8,5), PSI101 (7,83), DER101 (7,5), MAT102 (7,0). Se usa el alias <code>media</code>.</li>
+<li><b>FETCH FIRST</b> 2: se conservan las dos primeras filas.</li>
+</ol>
+</div>
+
+<h4>Subtotales: ROLLUP y CUBE</h4>
+
+<p>SQL:1999 añadió extensiones del <code>GROUP BY</code> para obtener subtotales en una sola consulta: <code>GROUP BY ROLLUP (a, b)</code> genera los grupos (a, b), los subtotales por <i>a</i> y el total general; <code>GROUP BY CUBE (a, b)</code> genera <b>todas</b> las combinaciones posibles (a, b), (a), (b) y el total. Son propias de los entornos de análisis (OLAP) y no las admiten todos los gestores.</p>
+
+<div class="caja resumen" data-titulo="Agregación y agrupación">
+<ul>
+<li><code>COUNT(*)</code> cuenta filas; <code>COUNT(col)</code> cuenta no nulos; <code>COUNT(DISTINCT col)</code> cuenta valores distintos no nulos.</li>
+<li><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> ignoran nulos; sobre conjunto vacío devuelven <code>NULL</code> (<code>COUNT</code> devuelve 0).</li>
+<li><code>AVG(x)</code> = <code>SUM(x) / COUNT(x)</code>.</li>
+<li><code>GROUP BY</code>: una fila por grupo; lo que está en el <code>SELECT</code> y no es agregado debe estar en el <code>GROUP BY</code>; los nulos forman un grupo.</li>
+<li><code>WHERE</code> filtra filas antes de agrupar (sin agregados); <code>HAVING</code> filtra grupos después (con agregados).</li>
+</ul>
+</div>

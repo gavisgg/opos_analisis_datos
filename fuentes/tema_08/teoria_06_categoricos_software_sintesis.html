@@ -1,0 +1,308 @@
+<h2>Análisis de datos categóricos</h2>
+
+<p>El enunciado del tema menciona los datos «cuantitativos y <b>categóricos</b>». Cuando las variables son categorías no se pueden calcular medias ni correlaciones de Pearson: se trabaja con <b>frecuencias</b>.</p>
+
+<h3>La prueba ji cuadrado de independencia</h3>
+
+<p>Se pregunta si el nivel de satisfacción depende del grado. Se encuesta a 200 estudiantes. Entre paréntesis, la frecuencia <b>esperada</b> si no hubiera relación:</p>
+
+<table class="num compacta">
+<thead><tr><th></th><th>Satisfecho/a</th><th>No satisfecho/a</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Grado 1</td><td>70 (60)</td><td>30 (40)</td><td>100</td></tr>
+<tr><td>Grado 2</td><td>30 (36)</td><td>30 (24)</td><td>60</td></tr>
+<tr><td>Grado 3</td><td>20 (24)</td><td>20 (16)</td><td>40</td></tr>
+<tr><td><b>Total</b></td><td><b>120</b></td><td><b>80</b></td><td><b>200</b></td></tr>
+</tbody>
+</table>
+
+<div class="formula">\[ e_{ij} = \frac{\text{total fila}\cdot\text{total columna}}{n} \qquad \chi^2 = \sum\sum\frac{(o_{ij}-e_{ij})^2}{e_{ij}} \qquad gl = (f-1)(c-1) \]</div>
+
+<div class="caja ejemplo" data-titulo="Cálculo">
+<ol class="pasos">
+<li>Esperada de la primera celda: \(100\cdot120/200 = 60\). Las demás, igual.</li>
+<li>\(\chi^2 = \frac{10^2}{60} + \frac{10^2}{40} + \frac{6^2}{36} + \frac{6^2}{24} + \frac{4^2}{24} + \frac{4^2}{16} = 1{,}667 + 2{,}5 + 1 + 1{,}5 + 0{,}667 + 1 = 8{,}33\).</li>
+<li>Grados de libertad: \((3-1)(2-1) = 2\). Valor crítico al 5 %: 5,99.</li>
+<li>\(8{,}33 > 5{,}99\) (p = 0,016): se <b>rechaza la independencia</b>. Hay relación entre grado y satisfacción.</li>
+</ol>
+</div>
+
+<p><b>Condiciones</b>: observaciones independientes y frecuencias esperadas suficientes: no más del 20 % de las celdas con esperada menor que 5 y ninguna menor que 1. Si no se cumple, se agrupan categorías o se usa la <b>prueba exacta de Fisher</b> (tablas 2×2 pequeñas). En tablas 2×2 se puede aplicar la corrección de continuidad de <b>Yates</b>. Para datos <b>emparejados</b> (las mismas personas antes y después) se utiliza <b>McNemar</b>.</p>
+
+<h4>¿Qué celdas son responsables?</h4>
+<p>Los <b>residuos tipificados</b> \(\frac{o-e}{\sqrt{e}}\) indican dónde está la desviación: Grado 1–no satisfecho, \(-10/\sqrt{40} = -1{,}58\): hay menos insatisfechos de lo esperado. Los residuos tipificados <b>corregidos</b> (ajustados) mayores que 1,96 en valor absoluto señalan celdas significativas.</p>
+
+<h3>Medidas de asociación</h3>
+<p>La χ² dice si hay relación, pero no su intensidad: crece con el tamaño de la muestra (con el doble de casos y las mismas proporciones, la χ² se duplica). Para medir la fuerza:</p>
+
+<table class="compacta">
+<thead><tr><th>Medida</th><th>Fórmula</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td><b>Phi</b> φ</td><td>\(\sqrt{\chi^2/n}\)</td><td>Tablas 2×2</td></tr>
+<tr><td><b>V de Cramer</b></td><td>\(\sqrt{\dfrac{\chi^2}{n\cdot\min(f-1,\,c-1)}}\)</td><td>Cualquier tabla; entre 0 y 1. Ejemplo: \(\sqrt{8{,}33/(200\cdot1)} = 0{,}204\), asociación débil</td></tr>
+<tr><td><b>Coeficiente de contingencia</b> C</td><td>\(\sqrt{\dfrac{\chi^2}{\chi^2+n}}\)</td><td>Su máximo es menor que 1. Ejemplo: 0,20</td></tr>
+<tr><td><b>Lambda</b> (Goodman–Kruskal)</td><td>Reducción del error de predicción</td><td>Nominales</td></tr>
+<tr><td><b>Gamma, tau-b, tau-c, d de Somers</b></td><td>Pares concordantes y discordantes</td><td>Variables <b>ordinales</b>; tienen signo</td></tr>
+<tr><td><b>Odds ratio</b></td><td>\(\dfrac{ad}{bc}\)</td><td>Tablas 2×2</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Odds ratio">
+<p>Asisten a tutorías: aprueban 40, suspenden 20. No asisten: aprueban 30, suspenden 40. \(OR = \dfrac{40\cdot40}{20\cdot30} = 2{,}67\): la ventaja de aprobar (aprobar frente a suspender) es 2,67 veces mayor entre quienes asisten. No significa que la probabilidad sea 2,67 veces mayor: las probabilidades son 66,7 % y 42,9 %, y su cociente (<b>riesgo relativo</b>), 1,56.</p>
+</div>
+
+<h3>Modelos log-lineales</h3>
+<p>Con <b>tres o más variables categóricas</b> (grado × satisfacción × sexo), los <span class="term">modelos log-lineales</span> expresan el logaritmo de las frecuencias esperadas como suma de efectos principales e interacciones, a la manera de un ANOVA: \(\ln e_{ij} = \mu + \lambda_i^A + \lambda_j^B + \lambda_{ij}^{AB}\). No distinguen entre variable dependiente e independientes. El término de interacción nulo equivale a la independencia.</p>
+
+<h3>Análisis de correspondencias</h3>
+
+<p>El <span class="term">análisis de correspondencias</span> (Benzécri) es el «ACP de las tablas de contingencia»: representa en un mismo plano las categorías de las filas y las de las columnas. Si cruza dos variables es <b>simple</b>; con más, <b>múltiple</b>. Ejemplo: 400 estudiantes de cuatro titulaciones según su nivel de satisfacción.</p>
+
+<table class="num compacta">
+<thead><tr><th></th><th>Baja</th><th>Media</th><th>Alta</th><th>Total</th></tr></thead>
+<tbody>
+<tr><td>Derecho</td><td>30</td><td>50</td><td>20</td><td>100</td></tr>
+<tr><td>Física</td><td>10</td><td>40</td><td>50</td><td>100</td></tr>
+<tr><td>Economía</td><td>40</td><td>40</td><td>20</td><td>100</td></tr>
+<tr><td>Medicina</td><td>15</td><td>30</td><td>55</td><td>100</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li>Se comparan los <span class="term">perfiles</span>: las distribuciones <b>condicionadas</b> de cada fila. Derecho: (0,30; 0,50; 0,20).</li>
+<li>La distancia entre perfiles es la <b>distancia ji cuadrado</b>, que da más peso a las diferencias en categorías poco frecuentes.</li>
+<li>La variabilidad se llama <span class="term">inercia total</span> y vale \(\chi^2/n\): \(58{,}43/400 = 0{,}146\).</li>
+<li>Número máximo de dimensiones: \(\min(f-1,\ c-1) = \min(3, 2) = 2\). La primera explica el 91,5 % de la inercia.</li>
+</ul>
+
+<figure>
+<!--FIG:corresp-->
+<svg viewBox="0 0 680 352" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="352" fill="#ffffff"/>
+<line x1="108.6" y1="22" x2="108.6" y2="282" stroke="#e3e8ee" stroke-width="0.8"/><line x1="108.6" y1="282" x2="108.6" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="108.6" y="298" font-size="11" fill="#4a5a6a" text-anchor="middle">−0,6</text><line x1="185.7" y1="22" x2="185.7" y2="282" stroke="#e3e8ee" stroke-width="0.8"/><line x1="185.7" y1="282" x2="185.7" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="185.7" y="298" font-size="11" fill="#4a5a6a" text-anchor="middle">−0,4</text><line x1="262.9" y1="22" x2="262.9" y2="282" stroke="#e3e8ee" stroke-width="0.8"/><line x1="262.9" y1="282" x2="262.9" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="262.9" y="298" font-size="11" fill="#4a5a6a" text-anchor="middle">−0,2</text><line x1="340" y1="22" x2="340" y2="282" stroke="#e3e8ee" stroke-width="0.8"/><line x1="340" y1="282" x2="340" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="340" y="298" font-size="11" fill="#4a5a6a" text-anchor="middle">0,0</text><line x1="417.1" y1="22" x2="417.1" y2="282" stroke="#e3e8ee" stroke-width="0.8"/><line x1="417.1" y1="282" x2="417.1" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="417.1" y="298" font-size="11" fill="#4a5a6a" text-anchor="middle">0,2</text><line x1="494.3" y1="22" x2="494.3" y2="282" stroke="#e3e8ee" stroke-width="0.8"/><line x1="494.3" y1="282" x2="494.3" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="494.3" y="298" font-size="11" fill="#4a5a6a" text-anchor="middle">0,4</text><line x1="571.4" y1="22" x2="571.4" y2="282" stroke="#e3e8ee" stroke-width="0.8"/><line x1="571.4" y1="282" x2="571.4" y2="286" stroke="#4a5a6a" stroke-width="1"/><text x="571.4" y="298" font-size="11" fill="#4a5a6a" text-anchor="middle">0,6</text><line x1="70" y1="282" x2="610" y2="282" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="282" x2="70" y2="282" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="286" font-size="11" fill="#4a5a6a" text-anchor="end">−0,3</text><line x1="70" y1="238.7" x2="610" y2="238.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="238.7" x2="70" y2="238.7" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="242.7" font-size="11" fill="#4a5a6a" text-anchor="end">−0,2</text><line x1="70" y1="195.3" x2="610" y2="195.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="195.3" x2="70" y2="195.3" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="199.3" font-size="11" fill="#4a5a6a" text-anchor="end">−0,1</text><line x1="70" y1="152" x2="610" y2="152" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="152" x2="70" y2="152" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="156" font-size="11" fill="#4a5a6a" text-anchor="end">0,0</text><line x1="70" y1="108.7" x2="610" y2="108.7" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="108.7" x2="70" y2="108.7" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="112.7" font-size="11" fill="#4a5a6a" text-anchor="end">0,1</text><line x1="70" y1="65.3" x2="610" y2="65.3" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="65.3" x2="70" y2="65.3" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="69.3" font-size="11" fill="#4a5a6a" text-anchor="end">0,2</text><line x1="70" y1="22" x2="610" y2="22" stroke="#e3e8ee" stroke-width="0.8"/><line x1="66" y1="22" x2="70" y2="22" stroke="#4a5a6a" stroke-width="1"/><text x="63" y="26" font-size="11" fill="#4a5a6a" text-anchor="end">0,3</text><line x1="70" y1="282" x2="610" y2="282" stroke="#4a5a6a" stroke-width="1.4"/><line x1="70" y1="22" x2="70" y2="282" stroke="#4a5a6a" stroke-width="1.4"/><text x="340" y="316" font-size="12" fill="#1c2733" text-anchor="middle">Dimensión 1 (91,5 % de la inercia)</text><text x="32" y="152" font-size="12" fill="#1c2733" text-anchor="middle" transform="rotate(-90 32 152)">Dimensión 2 (8,5 %)</text>
+<line x1="70" y1="152" x2="610" y2="152" stroke="#4a5a6a" stroke-width="1"/>
+<line x1="340" y1="282" x2="340" y2="22" stroke="#4a5a6a" stroke-width="1"/>
+<circle cx="219" cy="206.5" r="6" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="209" y="210.5" font-size="12.5" fill="#1f3a5f" text-anchor="end" font-weight="700">Derecho</text>
+<circle cx="475" cy="193.5" r="6" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="485" y="197.5" font-size="12.5" fill="#1f3a5f" font-weight="700">Física</text>
+<circle cx="180.4" cy="102.9" r="6" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="190.4" y="106.9" font-size="12.5" fill="#1f3a5f" font-weight="700">Economía</text>
+<circle cx="485.6" cy="105" r="6" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="495.6" y="109" font-size="12.5" fill="#1f3a5f" font-weight="700">Medicina</text>
+<path d="M153.4 85.7 L161.4 99.7 L145.4 99.7 Z" fill="#b3261e" stroke="#fff"/>
+<text x="141.4" y="97.7" font-size="12" fill="#b3261e" text-anchor="end" font-weight="700">Satisfacción baja</text>
+<path d="M294.4 201 L302.4 215 L286.4 215 Z" fill="#b3261e" stroke="#fff"/>
+<text x="306.4" y="213" font-size="12" fill="#b3261e" font-weight="700">Satisfacción media</text>
+<path d="M512.5 119.3 L520.5 133.3 L504.5 133.3 Z" fill="#b3261e" stroke="#fff"/>
+<text x="500.5" y="131.3" font-size="12" fill="#b3261e" text-anchor="end" font-weight="700">Satisfacción alta</text>
+<circle cx="130" cy="336" r="6" fill="#2f5d8a" stroke="#fff" stroke-width="1"/>
+<text x="142" y="340" font-size="11.5" fill="#1c2733">Titulaciones (perfiles fila)</text>
+<path d="M350 328 L358 342 L342 342 Z" fill="#b3261e"/>
+<text x="366" y="340" font-size="11.5" fill="#1c2733">Niveles de satisfacción (perfiles columna)</text>
+</svg>
+<!--/FIG-->
+<figcaption>Mapa de correspondencias. Física y Medicina se sitúan del lado de la satisfacción alta; Economía y Derecho, de la baja y media.</figcaption>
+</figure>
+
+<p><b>Interpretación</b>: puntos próximos de la misma variable tienen perfiles parecidos; las categorías situadas en la misma dirección desde el origen se asocian; las que están <b>cerca del origen</b> se parecen al perfil medio. La distancia entre un punto fila y uno columna no se interpreta literalmente: lo que importa es la dirección.</p>
+
+<div class="caja resumen" data-titulo="Datos categóricos">
+<ul>
+<li>χ²: \(\sum (o-e)^2/e\), gl \((f-1)(c-1)\); \(H_0\): independencia. Esperadas ≥ 5 en el 80 % de las celdas.</li>
+<li>La χ² no mide intensidad: V de Cramer (0–1).</li>
+<li>Correspondencias: tabla de contingencia en un mapa; inercia \(= \chi^2/n\).</li>
+</ul>
+</div>
+
+<h2>Las técnicas en SPSS y R</h2>
+
+<h3>Dónde está cada técnica</h3>
+<table class="compacta">
+<thead><tr><th>Técnica</th><th>Menú de SPSS (Analizar → …)</th><th>R</th></tr></thead>
+<tbody>
+<tr><td>ANOVA de un factor</td><td>Comparar medias → ANOVA de un factor</td><td><code>aov(y ~ grupo)</code></td></tr>
+<tr><td>Post hoc de Tukey</td><td>Botón Post hoc</td><td><code>TukeyHSD(modelo)</code></td></tr>
+<tr><td>ANOVA factorial, ANCOVA</td><td>Modelo lineal general → Univariante</td><td><code>aov(y ~ A * B)</code></td></tr>
+<tr><td>MANOVA</td><td>Modelo lineal general → Multivariante</td><td><code>manova()</code></td></tr>
+<tr><td>Kruskal–Wallis</td><td>Pruebas no paramétricas</td><td><code>kruskal.test()</code></td></tr>
+<tr><td>ACP / factorial</td><td>Reducción de dimensiones → Factor</td><td><code>prcomp(x, scale. = TRUE)</code> / <code>factanal()</code></td></tr>
+<tr><td>Correspondencias</td><td>Reducción de dimensiones → Análisis de correspondencias</td><td><code>MASS::corresp()</code></td></tr>
+<tr><td>Discriminante</td><td>Clasificar → Discriminante</td><td><code>MASS::lda()</code>, <code>qda()</code></td></tr>
+<tr><td>Conglomerados</td><td>Clasificar → jerárquicos / K medias / en dos fases</td><td><code>hclust(dist(x))</code>, <code>kmeans()</code></td></tr>
+<tr><td>Regresión logística</td><td>Regresión → Logística binaria</td><td><code>glm(y ~ x, family = binomial)</code></td></tr>
+<tr><td>Ji cuadrado</td><td>Estadísticos descriptivos → Tablas cruzadas</td><td><code>chisq.test()</code></td></tr>
+</tbody>
+</table>
+
+<h3>Lectura guiada de salidas</h3>
+
+<div class="caja ejemplo" data-titulo="Salida 1: ANOVA de un factor">
+<pre class="salida">Prueba de homogeneidad de varianzas
+Estadístico de Levene   gl1   gl2   Sig.
+        0,500             2    12   0,619
+
+ANOVA
+                  Suma de cuadrados   gl   Media cuadrática      F     Sig.
+Entre grupos             40,000        2        20,000        12,000  0,001
+Dentro de grupos         20,000       12         1,667
+Total                    60,000       14</pre>
+<p><b>Lectura</b>: Levene, 0,619 &gt; 0,05: varianzas homogéneas, se puede usar el ANOVA clásico y Tukey. ANOVA, 0,001 &lt; 0,05: las medias no son todas iguales. Número de grupos: gl entre + 1 = 3. Número de casos: gl total + 1 = 15.</p>
+</div>
+
+<div class="caja ejemplo" data-titulo="Salida 2: análisis factorial">
+<pre class="salida">Medida Kaiser-Meyer-Olkin de adecuación de muestreo      ,786
+Prueba de esfericidad de Bartlett   Aprox. Chi-cuadrado  729,675
+                                    gl                        15
+                                    Sig.                    ,000</pre>
+<p><b>Lectura</b>: KMO aceptable; Bartlett significativa: la matriz de correlaciones no es la identidad y tiene sentido factorizar. Con 15 grados de libertad, \(p(p-1)/2 = 15\): hay 6 variables. «Sig. ,000» significa p &lt; 0,0005, no que sea exactamente cero.</p>
+</div>
+
+<div class="caja ejemplo" data-titulo="Salida 3: análisis discriminante">
+<pre class="salida">Prueba M de Box: M 17,283   F ,830   gl1 20   Sig. ,678
+Lambda de Wilks
+Prueba de funciones   Lambda   Chi-cuadrado   gl   Sig.
+1 a la 2               ,492      103,131       8   ,000
+2                      ,984        2,389       3   ,496
+Clasificados correctamente el 64,0 % de los casos agrupados originales.</pre>
+<p><b>Lectura</b>: matrices de covarianzas homogéneas (0,678). El conjunto de las dos funciones discrimina (0,000), pero la segunda por sí sola no aporta (0,496): basta con interpretar la primera. Hay 2 funciones: 3 grupos como mínimo.</p>
+</div>
+
+<div class="caja error" data-titulo="¿Cuándo interesa un p-valor pequeño y cuándo uno grande?">
+<table class="compacta">
+<thead><tr><th>Interesa p &lt; 0,05</th><th>Interesa p &gt; 0,05</th></tr></thead>
+<tbody>
+<tr><td>F del ANOVA (hay diferencias); esfericidad de <b>Bartlett</b> en el factorial; lambda de Wilks; ji cuadrado (hay relación)</td><td><b>Levene</b>; Shapiro–Wilk y Kolmogorov–Smirnov; <b>M de Box</b>; <b>Mauchly</b>; Hosmer–Lemeshow: son pruebas de supuestos o de ajuste</td></tr>
+</tbody>
+</table>
+<p>Cuidado con Bartlett: hay dos pruebas con su nombre. La de <b>esfericidad</b> (factorial) y la de <b>homogeneidad de varianzas</b> (ANOVA), en la que interesa un p grande.</p>
+</div>
+
+<h2>Síntesis, repaso y autoevaluación</h2>
+
+<h3>Árbol de decisión</h3>
+<figure>
+<!--FIG:decision-->
+<svg viewBox="0 0 680 364" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="364" fill="#ffffff"/>
+<rect x="205" y="10" width="270" height="40" rx="6" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/><text x="340" y="34.9" font-size="13.5" fill="#fff" text-anchor="middle" font-weight="700">¿Qué quiero hacer con mis datos?</text>
+<line x1="340" y1="50" x2="88" y2="68" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl-gris)"/>
+<rect x="10" y="70" width="156" height="44" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2"/><text x="88" y="88.9" font-size="11.5" fill="#1c2733" text-anchor="middle" font-weight="600">¿Difieren las MEDIAS</text><text x="88" y="103.4" font-size="10.5" fill="#1c2733" text-anchor="middle">de varios grupos?</text>
+<rect x="16" y="126" width="144" height="38" rx="5" fill="#fff" stroke="#0f766e" stroke-width="1.1"/>
+<text x="88" y="141" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">1 factor</text>
+<text x="88" y="156" font-size="11.3" fill="#0f766e" text-anchor="middle" font-weight="700">ANOVA de un factor</text>
+<rect x="16" y="172" width="144" height="38" rx="5" fill="#fff" stroke="#0f766e" stroke-width="1.1"/>
+<text x="88" y="187" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">2 factores</text>
+<text x="88" y="202" font-size="11.3" fill="#0f766e" text-anchor="middle" font-weight="700">ANOVA factorial</text>
+<rect x="16" y="218" width="144" height="38" rx="5" fill="#fff" stroke="#0f766e" stroke-width="1.1"/>
+<text x="88" y="233" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">mismos sujetos</text>
+<text x="88" y="248" font-size="11.3" fill="#0f766e" text-anchor="middle" font-weight="700">Medidas repetidas</text>
+<rect x="16" y="264" width="144" height="38" rx="5" fill="#fff" stroke="#0f766e" stroke-width="1.1"/>
+<text x="88" y="279" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">+ covariable</text>
+<text x="88" y="294" font-size="11.3" fill="#0f766e" text-anchor="middle" font-weight="700">ANCOVA</text>
+<rect x="16" y="310" width="144" height="38" rx="5" fill="#fff" stroke="#0f766e" stroke-width="1.1"/>
+<text x="88" y="325" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">varias Y</text>
+<text x="88" y="340" font-size="11.3" fill="#0f766e" text-anchor="middle" font-weight="700">MANOVA</text>
+<line x1="340" y1="50" x2="256" y2="68" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl-gris)"/>
+<rect x="178" y="70" width="156" height="44" rx="6" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.2"/><text x="256" y="88.9" font-size="11.5" fill="#1c2733" text-anchor="middle" font-weight="600">¿RESUMIR muchas</text><text x="256" y="103.4" font-size="10.5" fill="#1c2733" text-anchor="middle">variables en pocas?</text>
+<rect x="184" y="126" width="144" height="38" rx="5" fill="#fff" stroke="#5b3f8c" stroke-width="1.1"/>
+<text x="256" y="141" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">solo reducir</text>
+<text x="256" y="156" font-size="11.3" fill="#5b3f8c" text-anchor="middle" font-weight="700">Componentes principales</text>
+<rect x="184" y="172" width="144" height="38" rx="5" fill="#fff" stroke="#5b3f8c" stroke-width="1.1"/>
+<text x="256" y="187" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">constructos latentes</text>
+<text x="256" y="202" font-size="11.3" fill="#5b3f8c" text-anchor="middle" font-weight="700">Análisis factorial (AFE)</text>
+<rect x="184" y="218" width="144" height="38" rx="5" fill="#fff" stroke="#5b3f8c" stroke-width="1.1"/>
+<text x="256" y="233" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">confirmar teoría</text>
+<text x="256" y="248" font-size="11.3" fill="#5b3f8c" text-anchor="middle" font-weight="700">AF confirmatorio</text>
+<rect x="184" y="264" width="144" height="38" rx="5" fill="#fff" stroke="#5b3f8c" stroke-width="1.1"/>
+<text x="256" y="279" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">categóricas</text>
+<text x="256" y="294" font-size="11.3" fill="#5b3f8c" text-anchor="middle" font-weight="700">Correspondencias</text>
+<line x1="340" y1="50" x2="424" y2="68" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl-gris)"/>
+<rect x="346" y="70" width="156" height="44" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2"/><text x="424" y="88.9" font-size="11.5" fill="#1c2733" text-anchor="middle" font-weight="600">¿CLASIFICAR en grupos</text><text x="424" y="103.4" font-size="10.5" fill="#1c2733" text-anchor="middle">ya conocidos?</text>
+<rect x="352" y="126" width="144" height="38" rx="5" fill="#fff" stroke="#b45309" stroke-width="1.1"/>
+<text x="424" y="141" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">X cuantitativas</text>
+<text x="424" y="156" font-size="11.3" fill="#b45309" text-anchor="middle" font-weight="700">Discriminante lineal</text>
+<rect x="352" y="172" width="144" height="38" rx="5" fill="#fff" stroke="#b45309" stroke-width="1.1"/>
+<text x="424" y="187" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">Σ distintas</text>
+<text x="424" y="202" font-size="11.3" fill="#b45309" text-anchor="middle" font-weight="700">Discriminante cuadrático</text>
+<rect x="352" y="218" width="144" height="38" rx="5" fill="#fff" stroke="#b45309" stroke-width="1.1"/>
+<text x="424" y="233" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">X mixtas, sin normalidad</text>
+<text x="424" y="248" font-size="11.3" fill="#b45309" text-anchor="middle" font-weight="700">Regresión logística</text>
+<line x1="340" y1="50" x2="592" y2="68" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl-gris)"/>
+<rect x="514" y="70" width="156" height="44" rx="6" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.2"/><text x="592" y="88.9" font-size="11.5" fill="#1c2733" text-anchor="middle" font-weight="600">¿DESCUBRIR grupos</text><text x="592" y="103.4" font-size="10.5" fill="#1c2733" text-anchor="middle">no conocidos?</text>
+<rect x="520" y="126" width="144" height="38" rx="5" fill="#fff" stroke="#b3261e" stroke-width="1.1"/>
+<text x="592" y="141" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">pocos casos</text>
+<text x="592" y="156" font-size="11.3" fill="#b3261e" text-anchor="middle" font-weight="700">Cluster jerárquico</text>
+<rect x="520" y="172" width="144" height="38" rx="5" fill="#fff" stroke="#b3261e" stroke-width="1.1"/>
+<text x="592" y="187" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">k fijado, muchos casos</text>
+<text x="592" y="202" font-size="11.3" fill="#b3261e" text-anchor="middle" font-weight="700">k-medias</text>
+<rect x="520" y="218" width="144" height="38" rx="5" fill="#fff" stroke="#b3261e" stroke-width="1.1"/>
+<text x="592" y="233" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">mixtas, muy grande</text>
+<text x="592" y="248" font-size="11.3" fill="#b3261e" text-anchor="middle" font-weight="700">Bietápico</text>
+<rect x="520" y="264" width="144" height="38" rx="5" fill="#fff" stroke="#b3261e" stroke-width="1.1"/>
+<text x="592" y="279" font-size="10.3" fill="#4a5a6a" text-anchor="middle" font-style="italic">formas raras, ruido</text>
+<text x="592" y="294" font-size="11.3" fill="#b3261e" text-anchor="middle" font-weight="700">DBSCAN</text>
+</svg>
+<!--/FIG-->
+<figcaption>Qué técnica elegir según el objetivo.</figcaption>
+</figure>
+
+<h3>Tabla para memorizar</h3>
+<table class="compacta">
+<thead><tr><th>Técnica</th><th>Y → X</th><th>Estadístico clave</th><th>Supuesto y su prueba</th></tr></thead>
+<tbody>
+<tr><td><b>ANOVA</b></td><td>Cuantitativa → categórica</td><td>\(F = MC_E/MC_D\), gl \(k-1\), \(n-k\); \(\eta^2\)</td><td>Normalidad (Shapiro), homocedasticidad (<b>Levene</b>)</td></tr>
+<tr><td><b>MANOVA</b></td><td>Varias cuantitativas → categórica</td><td>Wilks, Pillai</td><td>M de Box</td></tr>
+<tr><td><b>ACP</b></td><td>Sin Y</td><td>Autovalores; \(\lambda/p\)</td><td>Correlación entre variables</td></tr>
+<tr><td><b>Factorial</b></td><td>Sin Y</td><td>Cargas, \(h^2\), <b>KMO</b></td><td>Correlación (<b>Bartlett</b>)</td></tr>
+<tr><td><b>Discriminante</b></td><td>Categórica → cuantitativas</td><td><b>Lambda de Wilks</b>, % aciertos</td><td>Normalidad; covarianzas iguales (<b>M de Box</b>)</td></tr>
+<tr><td><b>Logística</b></td><td>Categórica → cualquiera</td><td>Odds ratio \(e^b\)</td><td>Hosmer–Lemeshow (ajuste)</td></tr>
+<tr><td><b>Conglomerados</b></td><td>Sin Y</td><td>Distancias, silueta</td><td>Ninguno distribucional; tipificar</td></tr>
+<tr><td><b>Ji cuadrado</b></td><td>Categórica × categórica</td><td>χ², V de Cramer</td><td>Esperadas ≥ 5</td></tr>
+</tbody>
+</table>
+
+<h3>Parejas que se confunden</h3>
+<table class="compacta">
+<thead><tr><th>Pareja</th><th>Diferencia</th></tr></thead>
+<tbody>
+<tr><td>Discriminante / conglomerados</td><td>Grupos conocidos / grupos por descubrir</td></tr>
+<tr><td>ACP / factorial</td><td>Varianza total, sin error / varianza común, con error</td></tr>
+<tr><td>ANOVA / MANOVA / ANCOVA</td><td>Una Y / varias Y / una Y con covariable cuantitativa</td></tr>
+<tr><td>Comunalidad / autovalor</td><td>Suma de cuadrados por fila (variable) / por columna (factor)</td></tr>
+<tr><td>Comunalidad / unicidad</td><td>\(h^2\) / \(1-h^2\)</td></tr>
+<tr><td>Varimax / oblimin</td><td>Ortogonal (factores incorrelacionados) / oblicua (correlacionados)</td></tr>
+<tr><td>Enlace simple / completo</td><td>Distancia mínima, encadena / máxima, compacta</td></tr>
+<tr><td>Jerárquico / k-medias</td><td>Sin fijar \(k\), irreversible / \(k\) fijado, reasigna</td></tr>
+<tr><td>Kruskal–Wallis / Friedman</td><td>Grupos independientes / medidas relacionadas</td></tr>
+<tr><td>Levene / M de Box / Mauchly</td><td>Varianzas / matrices de covarianzas / esfericidad en medidas repetidas</td></tr>
+<tr><td>η² / lambda de Wilks</td><td>Proporción explicada (alta es buena) / no explicada (baja es buena)</td></tr>
+</tbody>
+</table>
+
+<h3>Autoevaluación con respuestas</h3>
+<ol>
+<li>ANOVA con 5 grupos y 40 casos. ¿Grados de libertad? — <i>4, 35 y 39.</i></li>
+<li>SC entre 60 con 3 gl; SC dentro 80 con 20 gl. ¿F? — <i>\(20/4 = 5\).</i></li>
+<li>¿Y η²? — <i>\(60/140 = 0{,}43\).</i></li>
+<li>Diez variables tipificadas; el primer autovalor es 4. ¿Qué porcentaje explica? — <i>40 %.</i></li>
+<li>Cargas de un ítem: 0,6 y 0,5. ¿Comunalidad y unicidad? — <i>\(0{,}36+0{,}25 = 0{,}61\); 0,39.</i></li>
+<li>Cinco variables tipificadas con autovalores 2,6; 1,2; 0,6; 0,4; 0,2. ¿Componentes según Kaiser y varianza explicada? — <i>2; \((2{,}6+1{,}2)/5 = 76\,\%\).</i></li>
+<li>4 grupos y 6 variables. ¿Funciones discriminantes? — <i>\(\min(3, 6) = 3\).</i></li>
+<li>Matriz de confusión con diagonal 40, 30, 20 y 120 casos. ¿Acierto? — <i>75 %.</i></li>
+<li>Distancias de un caso a los de un grupo: 2, 5 y 8. ¿Distancia con enlace simple, completo y medio? — <i>2, 8 y 5.</i></li>
+<li>Tabla de contingencia 4×3. ¿Grados de libertad? — <i>6.</i></li>
+<li>Levene da p = 0,01. ¿Qué se hace? — <i>Welch y Games–Howell.</i></li>
+<li>¿Técnica para agrupar 30.000 estudiantes en perfiles desconocidos? — <i>k-medias o bietápico.</i></li>
+</ol>
+
+<div class="caja clave" data-titulo="Estrategia para el examen">
+<ul>
+<li>Identificar si hay variable dependiente y de qué tipo: eso elimina normalmente dos opciones.</li>
+<li>En cálculos de ANOVA: sumar sumas de cuadrados y grados de libertad, nunca medias cuadráticas.</li>
+<li>Ante un p-valor, preguntarse primero cuál es \(H_0\) en esa prueba.</li>
+<li>Recordar las dos medidas «al revés»: lambda de Wilks (baja es buena) y p-valor de los supuestos (alto es bueno).</li>
+</ul>
+</div>

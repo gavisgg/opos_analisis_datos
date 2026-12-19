@@ -1,0 +1,249 @@
+### 51
+Q: En un análisis discriminante, ¿de qué tipo son la variable dependiente y las independientes?
+A) Dependiente cuantitativa e independientes categóricas.
+B) Dependiente categórica e independientes cuantitativas.
+C) Todas categóricas.
+D) No hay variable dependiente.
+ANS: B
+EXP: Se predice la pertenencia a un grupo (categórica) a partir de variables cuantitativas (B).
+La A describe el ANOVA, la técnica «espejo». La C correspondería a la ji cuadrado o a los modelos log-lineales. La D, a las técnicas de interdependencia, como los conglomerados.
+
+### 52
+Q: Con 4 grupos y 6 variables cuantitativas, ¿cuántas funciones discriminantes se pueden obtener como máximo?
+A) 6
+B) 4
+C) 10
+D) 3
+ANS: D
+EXP: El máximo es \(\min(g-1,\ p) = \min(3, 6) = 3\) (D).
+La A toma el número de variables sin compararlo con los grupos. La B olvida restar uno al número de grupos. La C suma ambos números.
+
+### 53
+Q: Una lambda de Wilks próxima a 0 indica que:
+A) Los grupos están bien separados.
+B) Los grupos tienen medias casi iguales.
+C) Las matrices de covarianzas son iguales.
+D) La función clasifica peor que el azar.
+ANS: A
+EXP: Es la proporción de variabilidad no explicada por los grupos (dentro sobre total): cuanto menor, mejor separación (A).
+La B ocurre cuando lambda se acerca a 1. La C se contrasta con la M de Box. La D es lo contrario: una buena separación se traduce en más aciertos.
+
+### 54
+Q: En una función discriminante única, el autovalor es 1,5. La lambda de Wilks vale:
+A) 0,60
+B) 1,50
+C) 0,40
+D) 0,67
+ANS: C
+EXP: \(\Lambda = \frac{1}{1+\lambda} = \frac{1}{2{,}5} = 0{,}40\) (C).
+La A es el cuadrado de la correlación canónica, \(1{,}5/2{,}5\), la proporción explicada. La B es el propio autovalor: lambda no puede superar 1. La D es el inverso de 1,5, sin sumar 1.
+
+### 55
+Q: La prueba M de Box se utiliza en el análisis discriminante para contrastar:
+A) La normalidad de las variables.
+B) La igualdad de las matrices de covarianzas de los grupos.
+C) La igualdad de los centroides.
+D) El número de funciones significativas.
+ANS: B
+EXP: Su hipótesis nula es la homogeneidad de las matrices de covarianzas, supuesto del discriminante lineal; interesa no rechazarla (B).
+La A requiere pruebas de normalidad. La C y la D se contrastan con la lambda de Wilks y su ji cuadrado asociada.
+
+### 56
+Q: En una matriz de confusión con 200 casos, la diagonal contiene 70, 50 y 30. El porcentaje de casos bien clasificados es:
+A) 75 %
+B) 50 %
+C) 25 %
+D) 35 %
+ANS: A
+EXP: Aciertos: \(70+50+30 = 150\); \(150/200 = 75\,\%\) (A).
+La B calcula la media de los tres valores diagonales. La C es el porcentaje de errores, \(50/200\). La D cuenta solo el primer grupo (70/200).
+
+### 57
+Q: La función \(z = x_1 + 2x_2\) separa dos grupos con centroides \(\bar{z}_1 = 22\) y \(\bar{z}_2 = 12\). Con igual probabilidad previa, un caso con \(x_1 = 6\) y \(x_2 = 4\) se asigna:
+A) Al grupo 1, porque 14 es mayor que 12.
+B) Al grupo 1, porque su z es 16.
+C) No se puede clasificar.
+D) Al grupo 2, porque 14 es menor que el punto de corte, 17.
+ANS: D
+EXP: Corte: \((22+12)/2 = 17\). \(z = 6 + 2\cdot4 = 14 < 17\): está más cerca del centroide 12 (D).
+La A compara con el centroide del grupo 2 en vez de con el punto de corte. La B calcula mal la función (intercambia los coeficientes: \(2\cdot6+4\)). La C es falsa: la regla clasifica cualquier caso.
+
+### 58
+Q: Si las matrices de covarianzas de los grupos son claramente distintas, es preferible:
+A) El análisis discriminante lineal.
+B) El ANOVA de un factor.
+C) El análisis discriminante cuadrático.
+D) El análisis de componentes principales.
+ANS: C
+EXP: El cuadrático estima una matriz por grupo y admite fronteras curvas (C), a costa de más parámetros.
+La A supone una matriz común a todos los grupos. La B compara medias de una sola variable. La D no utiliza información de grupos.
+
+### 59
+Q: ¿Por qué se recomienda la validación cruzada en el análisis discriminante?
+A) Porque aumenta el número de funciones.
+B) Porque clasificar los mismos casos usados para construir la función sobrestima los aciertos.
+C) Porque garantiza la normalidad.
+D) Porque elimina la necesidad de conocer los grupos.
+ANS: B
+EXP: El porcentaje obtenido con los propios datos es optimista; dejando un caso fuera cada vez se estima mejor el rendimiento con casos nuevos (B).
+La A depende de los grupos y las variables. La C es un supuesto de los datos, no un efecto de la validación. La D es imposible: sin grupos conocidos no hay discriminante.
+
+### 60
+Q: Los coeficientes de la matriz de estructura de un análisis discriminante son:
+A) Las medias de cada grupo.
+B) Los pesos sin estandarizar.
+C) Las probabilidades previas.
+D) Las correlaciones entre cada variable y la función discriminante.
+ANS: D
+EXP: Son correlaciones variable-función y se suelen preferir para interpretar la función, porque son más estables ante la correlación entre predictores (D).
+La A son los centroides. La B son los coeficientes no estandarizados de la función. La C se fijan antes de clasificar, según el tamaño esperado de los grupos.
+
+### 61
+Q: ¿Qué ventaja tiene la regresión logística sobre el análisis discriminante?
+A) No exige normalidad ni igualdad de covarianzas y admite predictores categóricos.
+B) Permite una variable dependiente cuantitativa.
+C) No necesita muestra.
+D) Produce conglomerados automáticamente.
+ANS: A
+EXP: La logística es más flexible en supuestos y en tipos de predictores, y devuelve probabilidades (A).
+La B es propia de la regresión lineal: en la logística la dependiente es categórica. La C es absurda: se estima por máxima verosimilitud a partir de datos. La D corresponde al análisis de conglomerados.
+
+### 62
+Q: En un modelo logístico, el coeficiente de una variable es 0,69 (\(e^{0{,}69} \approx 2\)). Por cada unidad que aumenta esa variable:
+A) La probabilidad aumenta 0,69.
+B) La probabilidad se multiplica por 2.
+C) La odds (ventaja) se multiplica por 2.
+D) La odds aumenta en 0,69 unidades.
+ANS: C
+EXP: \(e^b\) es la odds ratio: factor por el que se multiplica la odds al aumentar la variable una unidad (C).
+La A y la D interpretan el coeficiente como un aumento directo, cuando lo que aumenta 0,69 es el logaritmo de la odds. La B confunde odds con probabilidad: duplicar una probabilidad de 0,6 daría más de 1.
+
+### 63
+Q: Si la probabilidad de un suceso es 0,75, su odds es:
+A) 0,25
+B) 3
+C) 0,75
+D) 1,33
+ANS: B
+EXP: \(\frac{p}{1-p} = \frac{0{,}75}{0{,}25} = 3\): ocurre tres veces por cada una que no ocurre (B).
+La A es la probabilidad contraria. La C repite la probabilidad. La D es su inverso, \(1/0{,}75\).
+
+### 64
+Q: ¿Qué representa un dendrograma?
+A) Los autovalores ordenados de mayor a menor.
+B) La correlación entre variables y factores.
+C) La distribución de las puntuaciones discriminantes.
+D) El orden y la distancia a la que se fusionan los conglomerados.
+ANS: D
+EXP: Es un árbol que resume el proceso jerárquico: cada unión se dibuja a la altura de la distancia de fusión (D).
+La A es el gráfico de sedimentación. La B, el gráfico de cargas. La C se muestra con histogramas o con el mapa de las funciones canónicas.
+
+### 65
+Q: En un conglomerado jerárquico con enlace simple, la distancia entre dos grupos es:
+A) La menor distancia entre un caso de un grupo y un caso del otro.
+B) La mayor distancia entre sus casos.
+C) La media de todas las distancias entre pares.
+D) La distancia entre sus centroides.
+ANS: A
+EXP: El enlace simple o «vecino más próximo» usa la distancia mínima, lo que favorece el encadenamiento (A).
+La B es el enlace completo, o vecino más lejano. La C, el enlace medio entre grupos. La D, el método del centroide.
+
+### 66
+Q: El método de Ward une en cada paso los dos conglomerados:
+A) Cuyos centroides son más lejanos.
+B) Que tienen más casos.
+C) Cuya fusión produce el menor aumento de la suma de cuadrados intragrupos.
+D) Que contienen los casos con distancia mínima.
+ANS: C
+EXP: Ward minimiza la pérdida de homogeneidad interna; suele dar grupos compactos y de tamaño parecido (C).
+La A uniría precisamente lo más diferente. La B no es un criterio de ningún método habitual. La D es el enlace simple.
+
+### 67
+Q: ¿Cuál es la distancia euclídea entre los puntos (1, 2) y (4, 6)?
+A) 7
+B) 5
+C) 25
+D) 4
+ANS: B
+EXP: \(\sqrt{(4-1)^2 + (6-2)^2} = \sqrt{9+16} = 5\) (B).
+La A es la de Manhattan, \(3+4\). La C es la euclídea al cuadrado, sin extraer la raíz. La D es la de Chebyshev, la mayor de las diferencias.
+
+### 68
+Q: Las distancias entre el caso E y los casos C y D son 4,47 y 5,00. Al fusionarse C y D, la distancia de E al grupo {C, D} con enlace completo es:
+A) 4,47
+B) 4,74
+C) 9,47
+D) 5,00
+ANS: D
+EXP: El enlace completo toma la mayor de las dos (D).
+La A es el resultado con enlace simple, la menor. La B es la media, propia del enlace medio. La C suma las distancias, algo que no hace ningún método.
+
+### 69
+Q: El algoritmo de k-medias se caracteriza por:
+A) Requerir que se fije previamente el número de conglomerados.
+B) Generar un dendrograma.
+C) No permitir que un caso cambie de grupo.
+D) Utilizar solo variables categóricas.
+ANS: A
+EXP: Hay que indicar \(k\) antes de empezar (A); después asigna y recalcula centros hasta la estabilidad.
+La B y la C son rasgos de los métodos jerárquicos: árbol y fusiones irreversibles. La D es falsa: se basa en medias, que exigen variables cuantitativas; para las categóricas existe k-modas.
+
+### 70
+Q: En k-medias, la solución final puede depender de:
+A) El nivel de significación elegido.
+B) La lambda de Wilks.
+C) Los centros iniciales (semillas).
+D) El número de funciones discriminantes.
+ANS: C
+EXP: El algoritmo solo garantiza un óptimo local, por lo que se aconseja repetirlo con distintas semillas y elegir la menor inercia interna (C).
+La A no interviene, porque no es un contraste de hipótesis. La B y la D pertenecen al análisis discriminante.
+
+### 71
+Q: Para un caso, la distancia media a los miembros de su conglomerado es 2, y al conglomerado ajeno más próximo, 8. Su coeficiente de silueta es:
+A) 0,25
+B) 0,75
+C) 6
+D) 4
+ANS: B
+EXP: \(s = \frac{b-a}{\max(a,b)} = \frac{8-2}{8} = 0{,}75\) (B): bien clasificado.
+La A es el cociente \(a/b\). La C deja la diferencia sin dividir: la silueta va de −1 a 1. La D es \(b/a\).
+
+### 72
+Q: ¿Por qué suelen tipificarse las variables antes de un análisis de conglomerados?
+A) Para que los datos sean normales.
+B) Para reducir el número de variables.
+C) Porque el dendrograma solo admite valores entre 0 y 1.
+D) Para que las variables con mayor escala o varianza no dominen las distancias.
+ANS: D
+EXP: Sin tipificar, una variable medida en euros pesaría mucho más que otra medida de 1 a 5 (D).
+La A es falsa: tipificar no cambia la forma de la distribución. La B es función del ACP o del factorial. La C no es cierta: el eje representa distancias de cualquier magnitud.
+
+### 73
+Q: Se dispone de 50.000 registros con variables continuas y categóricas y se desea que el programa sugiera el número de grupos. En SPSS conviene usar:
+A) Conglomerados en dos fases (bietápico).
+B) Conglomerados jerárquicos con enlace simple.
+C) K medias.
+D) Análisis discriminante.
+ANS: A
+EXP: El bietápico maneja ficheros grandes, variables mixtas y elige el número de grupos con BIC o AIC (A).
+La B exige calcular todas las distancias entre casos, inviable con 50.000. La C requiere fijar \(k\) y solo admite variables cuantitativas. La D necesita grupos ya conocidos.
+
+### 74
+Q: En el método del codo, ¿qué magnitud se representa frente al número de conglomerados?
+A) El p-valor de la F.
+B) La suma de cuadrados intragrupos.
+C) La comunalidad media.
+D) El índice KMO.
+ANS: B
+EXP: La variabilidad interna siempre disminuye al aumentar \(k\); se elige el punto en que deja de reducirse de forma apreciable (B).
+La A carece de valor inferencial en conglomerados, porque los grupos se construyen para maximizar las diferencias. La C y la D pertenecen al análisis factorial.
+
+### 75
+Q: Dos estudiantes comparten 3 servicios utilizados; 2 los usa solo el primero, 1 solo el segundo y 4 no los usa ninguno. El coeficiente de Jaccard es:
+A) 0,70
+B) 0,30
+C) 0,50
+D) 0,60
+ANS: C
+EXP: \(\frac{a}{a+b+c} = \frac{3}{3+2+1} = 0{,}50\) (C): no cuenta las ausencias comunes.
+La A es el coeficiente de concordancia simple, \((3+4)/10\), que sí las incluye. La B divide por los 10 servicios. La D divide por 5, olvidando uno de los desacuerdos.

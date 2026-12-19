@@ -1,0 +1,300 @@
+<h2>Combinación de tablas: los JOIN</h2>
+
+<p>El diseño normalizado (tema 4) reparte los datos en varias tablas para evitar redundancias. El precio es que casi cualquier pregunta real —«nota media por titulación», «profesorado con encuestas abiertas»— obliga a <b>volver a reunirlos</b>. Esa operación es la <span class="term">combinación</span> (<i>join</i>): une filas de dos tablas según una condición, normalmente la igualdad entre una clave ajena y la clave primaria a la que apunta.</p>
+
+<h3>El punto de partida: el producto cartesiano</h3>
+
+<p>El <span class="term">producto cartesiano</span> (<code>CROSS JOIN</code>) empareja cada fila de la primera tabla con <b>todas</b> las de la segunda. Con 4 titulaciones y 7 estudiantes salen 4 · 7 = 28 filas, la mayoría sin sentido:</p>
+
+<pre><code><span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">AS</span> filas
+<span class="k">FROM</span> titulacion <span class="k">CROSS</span> <span class="k">JOIN</span> estudiante;</code></pre>
+<pre class="salida">filas
+-----
+28
+(1 fila)</pre>
+
+<p>Un <code>JOIN</code> puede entenderse como un producto cartesiano del que solo se conservan las parejas que cumplen la condición. Si se escriben varias tablas separadas por comas y se olvida la condición, el resultado es, precisamente, el producto cartesiano completo: es el error que «multiplica» las filas.</p>
+
+<figure>
+<svg viewBox="0 0 700 300" font-family="inherit" font-size="11.5">
+  <g font-weight="700" fill="#1f3a5f" font-size="12.5"><text x="20" y="20">ESTUDIANTE (izquierda)</text><text x="250" y="20">TITULACION (derecha)</text></g>
+  <g fill="#e8f0f8" stroke="#2f5d8a">
+    <rect x="20" y="30" width="150" height="24"/><rect x="20" y="58" width="150" height="24"/><rect x="20" y="86" width="150" height="24"/>
+    <rect x="250" y="30" width="170" height="24"/><rect x="250" y="58" width="170" height="24"/><rect x="250" y="86" width="170" height="24"/>
+  </g>
+  <g fill="#1f2933">
+    <text x="28" y="46">1001 Laura · id_tit 1</text><text x="28" y="74">1005 Paula · id_tit 3</text><text x="28" y="102">1007 Rosa · NULL</text>
+    <text x="258" y="46">1 · Matemáticas</text><text x="258" y="74">3 · Derecho</text><text x="258" y="102">4 · Máster Datos</text>
+  </g>
+  <g stroke="#0f766e" stroke-width="2"><line x1="170" y1="42" x2="250" y2="42"/><line x1="170" y1="70" x2="250" y2="70"/></g>
+  <g fill="#b3261e" font-weight="700"><text x="176" y="102">sin pareja</text><text x="428" y="102">sin pareja</text></g>
+  <g font-weight="700" font-size="12">
+    <text x="20" y="142" fill="#0f766e">INNER JOIN</text><text x="190" y="142" fill="#2f5d8a">LEFT JOIN</text><text x="360" y="142" fill="#b45309">RIGHT JOIN</text><text x="530" y="142" fill="#5b3f8c">FULL JOIN</text>
+  </g>
+  <g stroke="#4a5a6a" fill="#fff">
+    <rect x="20" y="150" width="155" height="52"/><rect x="190" y="150" width="155" height="76"/><rect x="360" y="150" width="155" height="76"/><rect x="530" y="150" width="155" height="100"/>
+  </g>
+  <g fill="#1f2933">
+    <text x="28" y="170">Laura – Matemáticas</text><text x="28" y="192">Paula – Derecho</text>
+    <text x="198" y="170">Laura – Matemáticas</text><text x="198" y="192">Paula – Derecho</text><text x="198" y="214" fill="#b3261e">Rosa – NULL</text>
+    <text x="368" y="170">Laura – Matemáticas</text><text x="368" y="192">Paula – Derecho</text><text x="368" y="214" fill="#b3261e">NULL – Máster Datos</text>
+    <text x="538" y="170">Laura – Matemáticas</text><text x="538" y="192">Paula – Derecho</text><text x="538" y="214" fill="#b3261e">Rosa – NULL</text><text x="538" y="236" fill="#b3261e">NULL – Máster Datos</text>
+  </g>
+  <text x="20" y="282" fill="#4a5a6a">INNER conserva solo las parejas; LEFT añade lo suelto de la izquierda; RIGHT, lo suelto de la derecha; FULL, ambas cosas.</text>
+</svg>
+<figcaption>Los cuatro tipos de combinación sobre un extracto de las tablas de ejemplo (tres filas de cada una).</figcaption>
+</figure>
+
+<h3>INNER JOIN</h3>
+
+<p>La <span class="term">combinación interna</span> devuelve solo las filas que tienen pareja en las dos tablas. La palabra <code>INNER</code> es opcional: <code>JOIN</code> a secas significa <code>INNER JOIN</code>.</p>
+
+<pre><code><span class="k">SELECT</span> e.nombre <span class="k">AS</span> estudiante, t.nombre <span class="k">AS</span> titulacion
+<span class="k">FROM</span> estudiante e
+<span class="k">JOIN</span> titulacion t <span class="k">ON</span> t.id_tit = e.id_tit
+<span class="k">ORDER</span> <span class="k">BY</span> e.nia;</code></pre>
+<pre class="salida">estudiante    titulacion
+------------  --------------------
+Laura Pons    Grado en Matemáticas
+Marc Soler    Grado en Matemáticas
+Núria Vives   Grado en Psicología
+Òscar Blasco  Grado en Psicología
+Paula Martí   Grado en Derecho
+Quim Ferrer   Grado en Derecho
+(6 filas)</pre>
+
+<p>Salen <b>6 filas, no 7</b>: Rosa Navarro tiene <code>id_tit</code> nulo, la condición <code>t.id_tit = NULL</code> es desconocida y la fila se descarta. Tampoco aparece el Máster en Ciencia de Datos, que no tiene estudiantes.</p>
+
+<p>Hay tres formas de escribir la condición:</p>
+
+<table class="compacta">
+<thead><tr><th>Forma</th><th>Sintaxis</th><th>Observaciones</th></tr></thead>
+<tbody>
+<tr><td><code>ON</code></td><td><code>a JOIN b ON a.x = b.y</code></td><td>La general: admite cualquier condición y nombres de columna distintos.</td></tr>
+<tr><td><code>USING</code></td><td><code>a JOIN b USING (x)</code></td><td>Si la columna se llama igual en las dos tablas. En el resultado, esa columna sale <b>una sola vez</b>.</td></tr>
+<tr><td><code>NATURAL</code></td><td><code>a NATURAL JOIN b</code></td><td>Iguala automáticamente <b>todas</b> las columnas que se llamen igual. Es peligroso.</td></tr>
+<tr><td>Sintaxis antigua (SQL-89)</td><td><code>FROM a, b WHERE a.x = b.y</code></td><td>Equivale a un <code>INNER JOIN</code>. Si se olvida el <code>WHERE</code>, da el producto cartesiano.</td></tr>
+</tbody>
+</table>
+
+<div class="caja error" data-titulo="El NATURAL JOIN traicionero">
+<p>Entre <code>estudiante</code> y <code>titulacion</code> hay <b>dos</b> columnas con el mismo nombre: <code>id_tit</code> y <code>nombre</code>. El <code>NATURAL JOIN</code> exige que coincidan ambas, y ninguna persona se llama «Grado en Derecho»:</p>
+<pre><code><span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">AS</span> filas <span class="k">FROM</span> estudiante <span class="k">NATURAL</span> <span class="k">JOIN</span> titulacion;</code></pre>
+<pre class="salida">filas
+-----
+0
+(1 fila)</pre>
+<p>La consulta no da error: devuelve cero filas. Por eso se recomienda escribir siempre la condición con <code>ON</code>.</p>
+</div>
+
+<h3>Combinaciones externas: LEFT, RIGHT y FULL</h3>
+
+<p>Una <span class="term">combinación externa</span> (<i>outer join</i>) conserva, además de las parejas, las filas <b>sin pareja</b> de una tabla o de las dos, y rellena con <code>NULL</code> las columnas de la otra. La palabra <code>OUTER</code> es opcional.</p>
+
+<table class="compacta">
+<thead><tr><th>Tipo</th><th>Conserva todas las filas de…</th><th>Rellena con NULL las columnas de…</th></tr></thead>
+<tbody>
+<tr><td><code>LEFT [OUTER] JOIN</code></td><td>la tabla de la izquierda (la que está antes de <code>JOIN</code>)</td><td>la derecha</td></tr>
+<tr><td><code>RIGHT [OUTER] JOIN</code></td><td>la tabla de la derecha</td><td>la izquierda</td></tr>
+<tr><td><code>FULL [OUTER] JOIN</code></td><td>las dos</td><td>la que no tenga pareja</td></tr>
+</tbody>
+</table>
+
+<pre><code><span class="k">SELECT</span> e.nombre <span class="k">AS</span> estudiante, t.nombre <span class="k">AS</span> titulacion
+<span class="k">FROM</span> estudiante e
+<span class="k">LEFT</span> <span class="k">JOIN</span> titulacion t <span class="k">ON</span> t.id_tit = e.id_tit
+<span class="k">ORDER</span> <span class="k">BY</span> e.nia;</code></pre>
+<pre class="salida">estudiante    titulacion
+------------  --------------------
+Laura Pons    Grado en Matemáticas
+Marc Soler    Grado en Matemáticas
+Núria Vives   Grado en Psicología
+Òscar Blasco  Grado en Psicología
+Paula Martí   Grado en Derecho
+Quim Ferrer   Grado en Derecho
+Rosa Navarro  NULL
+(7 filas)</pre>
+
+<pre><code><span class="c">-- FULL JOIN: 6 parejas + Rosa sin titulación + el máster sin estudiantes</span>
+<span class="k">SELECT</span> e.nombre <span class="k">AS</span> estudiante, t.nombre <span class="k">AS</span> titulacion
+<span class="k">FROM</span> estudiante e
+<span class="k">FULL</span> <span class="k">JOIN</span> titulacion t <span class="k">ON</span> t.id_tit = e.id_tit
+<span class="k">ORDER</span> <span class="k">BY</span> t.id_tit, e.nia;</code></pre>
+<pre class="salida">estudiante    titulacion
+------------  --------------------------
+Rosa Navarro  NULL
+Laura Pons    Grado en Matemáticas
+Marc Soler    Grado en Matemáticas
+Núria Vives   Grado en Psicología
+Òscar Blasco  Grado en Psicología
+Paula Martí   Grado en Derecho
+Quim Ferrer   Grado en Derecho
+NULL          Máster en Ciencia de Datos
+(8 filas)</pre>
+
+<div class="caja clave" data-titulo="Cuántas filas devuelve cada combinación">
+<p>Sean <i>P</i> las parejas que cumplen la condición, <i>I</i> las filas de la izquierda sin pareja y <i>D</i> las de la derecha sin pareja:</p>
+<p>\[\text{INNER}=P,\qquad \text{LEFT}=P+I,\qquad \text{RIGHT}=P+D,\qquad \text{FULL}=P+I+D\]</p>
+<p>En el ejemplo: \(P=6\), \(I=1\) (Rosa), \(D=1\) (máster). Por tanto 6, 7, 7 y 8 filas. Además, <code>A LEFT JOIN B</code> equivale a <code>B RIGHT JOIN A</code>, salvo el orden de las columnas.</p>
+</div>
+
+<h4>Encontrar lo que no tiene pareja (anticombinación)</h4>
+
+<p>El uso más rentable del <code>LEFT JOIN</code> es localizar ausencias: se combina y se conservan las filas en las que la clave de la derecha quedó nula. ¿Qué asignaturas no tienen ninguna encuesta?</p>
+
+<pre><code><span class="k">SELECT</span> a.cod, a.nombre
+<span class="k">FROM</span> asignatura a
+<span class="k">LEFT</span> <span class="k">JOIN</span> encuesta en <span class="k">ON</span> en.cod = a.cod
+<span class="k">WHERE</span> en.id_enc <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> a.cod;</code></pre>
+<pre class="salida">cod     nombre
+------  -----------------
+DER102  Derecho Romano
+PSI102  Psicología Social
+(2 filas)</pre>
+
+<h4>Contar incluyendo los ceros</h4>
+
+<p>En el apartado 7 se vio que <code>GROUP BY</code> sobre <code>matricula</code> no mostraba MCD101. Partiendo de <code>asignatura</code> con <code>LEFT JOIN</code>, aparece con un cero:</p>
+
+<pre><code><span class="k">SELECT</span> a.cod, <span class="k">COUNT</span>(*) <span class="k">AS</span> con_asterisco, <span class="k">COUNT</span>(m.nia) <span class="k">AS</span> matriculados
+<span class="k">FROM</span> asignatura a
+<span class="k">LEFT</span> <span class="k">JOIN</span> matricula m <span class="k">ON</span> m.cod = a.cod
+<span class="k">GROUP</span> <span class="k">BY</span> a.cod
+<span class="k">ORDER</span> <span class="k">BY</span> a.cod;</code></pre>
+<pre class="salida">cod     con_asterisco  matriculados
+------  -------------  ------------
+DER101  2              2
+DER102  1              1
+MAT101  2              2
+MAT102  2              2
+MCD101  1              0
+PSI101  3              3
+PSI102  2              2
+(7 filas)</pre>
+
+<div class="caja error" data-titulo="COUNT(*) después de un LEFT JOIN">
+<p>Para MCD101, <code>COUNT(*)</code> da <b>1</b>, porque el <code>LEFT JOIN</code> ha creado una fila con nulos. Lo correcto es contar una columna <b>de la tabla de la derecha</b> que no admita nulos, como <code>m.nia</code>: entonces sale 0.</p>
+</div>
+
+<h4>La condición en ON o en WHERE no es lo mismo</h4>
+
+<p>En un <code>INNER JOIN</code> da igual poner una condición adicional en <code>ON</code> o en <code>WHERE</code>. En una combinación externa, <b>no</b>:</p>
+
+<pre><code><span class="c">-- Condición en ON: todas las asignaturas; solo se emparejan las encuestas cerradas</span>
+<span class="k">SELECT</span> a.cod, en.estado
+<span class="k">FROM</span> asignatura a
+<span class="k">LEFT</span> <span class="k">JOIN</span> encuesta en <span class="k">ON</span> en.cod = a.cod <span class="k">AND</span> en.estado = <span class="s">'cerrada'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> a.cod;</code></pre>
+<pre class="salida">cod     estado
+------  -------
+DER101  NULL
+DER102  NULL
+MAT101  cerrada
+MAT102  cerrada
+MCD101  NULL
+PSI101  cerrada
+PSI102  NULL
+(7 filas)</pre>
+
+<pre><code><span class="c">-- Condición en WHERE: se eliminan las filas con estado nulo y el LEFT se comporta como un INNER</span>
+<span class="k">SELECT</span> a.cod, en.estado
+<span class="k">FROM</span> asignatura a
+<span class="k">LEFT</span> <span class="k">JOIN</span> encuesta en <span class="k">ON</span> en.cod = a.cod
+<span class="k">WHERE</span> en.estado = <span class="s">'cerrada'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> a.cod;</code></pre>
+<pre class="salida">cod     estado
+------  -------
+MAT101  cerrada
+MAT102  cerrada
+PSI101  cerrada
+(3 filas)</pre>
+
+<p>El <code>ON</code> decide <b>qué se empareja</b>; el <code>WHERE</code> decide <b>qué se conserva</b> después de combinar. Un filtro sobre la tabla de la derecha en el <code>WHERE</code> (que no sea <code>IS NULL</code>) anula el efecto del <code>LEFT JOIN</code>.</p>
+
+<h3>Combinar más de dos tablas</h3>
+
+<p>Las combinaciones se encadenan: el resultado de la primera se combina con la tabla siguiente. Para unir <i>n</i> tablas hacen falta al menos <i>n</i> − 1 condiciones. Nota media por titulación <b>de la asignatura</b>:</p>
+
+<pre><code><span class="k">SELECT</span> t.nombre <span class="k">AS</span> titulacion,
+       <span class="k">COUNT</span>(m.nota) <span class="k">AS</span> notas,
+       <span class="k">ROUND</span>(<span class="k">AVG</span>(m.nota), <span class="n">2</span>) <span class="k">AS</span> media
+<span class="k">FROM</span> titulacion t
+<span class="k">JOIN</span> asignatura a <span class="k">ON</span> a.id_tit = t.id_tit
+<span class="k">JOIN</span> matricula m  <span class="k">ON</span> m.cod = a.cod
+<span class="k">GROUP</span> <span class="k">BY</span> t.id_tit, t.nombre
+<span class="k">ORDER</span> <span class="k">BY</span> media <span class="k">DESC</span>;</code></pre>
+<pre class="salida">titulacion            notas  media
+--------------------  -----  -----
+Grado en Psicología   4      7.5
+Grado en Matemáticas  3      6.5
+Grado en Derecho      3      5.67
+(3 filas)</pre>
+
+<div class="caja ejemplo" data-titulo="Comprobación a mano de las medias">
+<ol class="pasos">
+<li>Psicología (PSI101 y PSI102): 9,5 + 9,0 + 5,0 + 6,5 = 30,0; hay 4 notas no nulas: 30/4 = <b>7,5</b>.</li>
+<li>Matemáticas (MAT101 y MAT102): 8,5 + 7,0 + 4,0 = 19,5; 3 notas: 19,5/3 = <b>6,5</b>.</li>
+<li>Derecho (DER101 y DER102): 7,5 + 6,0 + 3,5 = 17,0; 3 notas: 17/3 = <b>5,67</b>.</li>
+<li>El máster no aparece: su asignatura no tiene matrículas y la combinación es interna.</li>
+</ol>
+</div>
+
+<h3>Autocombinación (SELF JOIN)</h3>
+
+<p>Una tabla puede combinarse <b>consigo misma</b> usando dos alias. Es la forma de resolver relaciones reflexivas, como la de cada profesor con su jefe:</p>
+
+<pre><code><span class="k">SELECT</span> p.nombre <span class="k">AS</span> profesor, j.nombre <span class="k">AS</span> jefe
+<span class="k">FROM</span> profesor p
+<span class="k">LEFT</span> <span class="k">JOIN</span> profesor j <span class="k">ON</span> j.id_prof = p.id_jefe
+<span class="k">ORDER</span> <span class="k">BY</span> p.id_prof;</code></pre>
+<pre class="salida">profesor     jefe
+-----------  ----------
+Ana Ferrer   NULL
+Lluís Soler  Ana Ferrer
+Marta Gil    NULL
+Pau Ribes    NULL
+Carla Mora   Marta Gil
+Jordi Vidal  Ana Ferrer
+(6 filas)</pre>
+
+<p>Los alias son obligatorios: sin ellos, el gestor no sabría a cuál de las dos «copias» se refiere cada columna. No existe una palabra clave <code>SELF JOIN</code>: es un <code>JOIN</code> normal.</p>
+
+<h3>El problema de la multiplicación de filas</h3>
+
+<p>Si se combinan a la vez <b>dos</b> tablas hijas de la misma tabla padre, las filas de una se multiplican por las de la otra, y las sumas y los recuentos quedan inflados:</p>
+
+<pre><code><span class="c">-- PSI101 tiene 3 matrículas y 4 respuestas de encuesta</span>
+<span class="k">SELECT</span> a.cod, <span class="k">COUNT</span>(m.nia) <span class="k">AS</span> matriculas, <span class="k">COUNT</span>(<span class="k">DISTINCT</span> m.nia) <span class="k">AS</span> matriculas_reales
+<span class="k">FROM</span> asignatura a
+<span class="k">JOIN</span> matricula m  <span class="k">ON</span> m.cod = a.cod
+<span class="k">JOIN</span> encuesta en  <span class="k">ON</span> en.cod = a.cod
+<span class="k">JOIN</span> respuesta r  <span class="k">ON</span> r.id_enc = en.id_enc
+<span class="k">WHERE</span> a.cod = <span class="s">'PSI101'</span>
+<span class="k">GROUP</span> <span class="k">BY</span> a.cod;</code></pre>
+<pre class="salida">cod     matriculas  matriculas_reales
+------  ----------  -----------------
+PSI101  12          3
+(1 fila)</pre>
+
+<p>Salen 3 · 4 = 12. <code>COUNT(DISTINCT …)</code> arregla el recuento, pero no una suma ni una media. La solución general es <b>agregar cada tabla por separado</b> en una subconsulta y combinar después los resúmenes (apartado siguiente).</p>
+
+<div class="caja examen" data-titulo="Lo que se pregunta de los JOIN">
+<ul>
+<li>Cuántas filas devuelve cada tipo, dadas dos tablas pequeñas con nulos o valores sin pareja.</li>
+<li><code>LEFT JOIN</code> devuelve <b>todas</b> las filas de la tabla izquierda y las coincidentes de la derecha; si no hay coincidencia, nulos.</li>
+<li><code>JOIN</code> = <code>INNER JOIN</code>; <code>LEFT JOIN</code> = <code>LEFT OUTER JOIN</code>.</li>
+<li>El <code>CROSS JOIN</code> no lleva <code>ON</code>; su tamaño es el producto.</li>
+<li>Una clave ajena nula nunca encuentra pareja: <code>NULL = NULL</code> es desconocido.</li>
+</ul>
+</div>
+
+<div class="caja resumen" data-titulo="Combinaciones">
+<ul>
+<li><code>INNER</code>: solo parejas. <code>LEFT</code>/<code>RIGHT</code>: todo lo de un lado. <code>FULL</code>: todo lo de ambos. <code>CROSS</code>: todas con todas.</li>
+<li>Anticombinación: <code>LEFT JOIN … WHERE derecha.clave IS NULL</code>.</li>
+<li>Para contar con ceros: <code>LEFT JOIN</code> y <code>COUNT(columna_de_la_derecha)</code>.</li>
+<li>En una combinación externa, un filtro de la tabla opcional va en <code>ON</code>.</li>
+<li>Autocombinación: la misma tabla con dos alias.</li>
+</ul>
+</div>

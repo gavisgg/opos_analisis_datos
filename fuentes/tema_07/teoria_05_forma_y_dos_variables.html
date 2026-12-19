@@ -1,0 +1,692 @@
+<h2>Medidas de forma y de concentración</h2>
+
+<p>Dos distribuciones pueden tener la misma media y la misma desviación típica y, aun así, un aspecto muy distinto. Las <span class="term">medidas de forma</span> describen ese aspecto: la <b>asimetría</b> (¿hay una cola más larga que la otra?) y la <b>curtosis</b> (¿cómo de pesadas son las colas y de apuntado el centro?). Las <span class="term">medidas de concentración</span> responden a otra pregunta: ¿está el total repartido entre todos o acaparado por unos pocos?</p>
+
+<h3>Los momentos</h3>
+
+<p>Casi todas las medidas vistas son casos particulares de una misma idea, el <span class="term">momento</span>: promediar las desviaciones elevadas a una potencia \(r\).</p>
+
+<table class="compacta">
+<thead><tr><th>Momento</th><th>Definición</th><th>Casos conocidos</th></tr></thead>
+<tbody>
+<tr><td><b>Respecto al origen</b>, \(a_r\)</td><td>\(a_r = \dfrac{\sum x_i^r\, n_i}{n}\)</td><td>\(a_0 = 1\); \(a_1 = \bar{x}\); \(a_2\) = media de los cuadrados</td></tr>
+<tr><td><b>Centrales</b> (respecto a la media), \(m_r\)</td><td>\(m_r = \dfrac{\sum (x_i - \bar{x})^r\, n_i}{n}\)</td><td>\(m_0 = 1\); \(m_1 = 0\) siempre; \(m_2 = s^2\); \(m_3\) → asimetría; \(m_4\) → curtosis</td></tr>
+</tbody>
+</table>
+
+<p>La fórmula abreviada de la varianza es, en este lenguaje, \(m_2 = a_2 - a_1^2\). De la misma manera, desarrollando el cubo \((x_i-\bar{x})^3\), se obtiene \(m_3 = a_3 - 3a_1 a_2 + 2a_1^3\).</p>
+
+<h3>Asimetría</h3>
+
+<p>Una distribución es <b>simétrica</b> si el perfil a la izquierda de la media es el reflejo del de la derecha. Si no lo es, la asimetría recibe el nombre del lado de la <b>cola larga</b>:</p>
+<ul>
+<li><b>Positiva o a la derecha</b>: la cola larga está a la derecha; unos pocos valores muy altos. Típicamente \(Mo \le Me \le \bar{x}\). Ejemplos: ingresos, tiempos de respuesta, número de publicaciones.</li>
+<li><b>Negativa o a la izquierda</b>: cola a la izquierda. Típicamente \(\bar{x} \le Me \le Mo\). Ejemplo: encuestas de satisfacción, donde casi todos puntúan 4 o 5 y unos pocos 1 o 2.</li>
+</ul>
+
+<h4>Coeficiente de asimetría de Fisher</h4>
+<div class="formula">\[ g_1 = \frac{m_3}{s^3} = \frac{\sum (x_i - \bar{x})^3 n_i / n}{s^3} \]</div>
+<p>¿Por qué un cubo? Porque, a diferencia del cuadrado, <b>conserva el signo</b> y hace pesar mucho los datos alejados. Si la cola larga está a la derecha, los cubos positivos grandes dominan y \(g_1 > 0\); si está a la izquierda, \(g_1 < 0\); si hay simetría se cancelan y \(g_1 = 0\). Se divide por \(s^3\) para que no tenga unidades. Ojo: simetría implica \(g_1 = 0\), pero \(g_1 = 0\) no garantiza una simetría perfecta.</p>
+
+<div class="caja ejemplo" data-titulo="Asimetría de Fisher del ítem Likert">
+<p>Media 3,7; \(s = 1{,}1\); \(s^3 = 1{,}331\).</p>
+<table class="num compacta">
+<thead><tr><th>\(x_i\)</th><th>\(n_i\)</th><th>\(x_i-\bar{x}\)</th><th>\((x_i-\bar{x})^3\)</th><th>\((x_i-\bar{x})^3 n_i\)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>−2,7</td><td>−19,683</td><td>−39,366</td></tr>
+<tr><td>2</td><td>4</td><td>−1,7</td><td>−4,913</td><td>−19,652</td></tr>
+<tr><td>3</td><td>8</td><td>−0,7</td><td>−0,343</td><td>−2,744</td></tr>
+<tr><td>4</td><td>16</td><td>0,3</td><td>0,027</td><td>0,432</td></tr>
+<tr><td>5</td><td>10</td><td>1,3</td><td>2,197</td><td>21,970</td></tr>
+<tr><td><b>Suma</b></td><td><b>40</b></td><td></td><td></td><td><b>−39,360</b></td></tr>
+</tbody>
+</table>
+<p>\(m_3 = -39{,}36/40 = -0{,}984\); \(g_1 = -0{,}984/1{,}331 = -0{,}74\). Asimetría <b>negativa</b>: cola hacia las puntuaciones bajas, como suele ocurrir en las encuestas de satisfacción.</p>
+</div>
+
+<h4>Coeficientes de Pearson y de Bowley</h4>
+<p>Son más rápidos porque solo comparan medidas ya calculadas:</p>
+<table class="compacta">
+<thead><tr><th>Coeficiente</th><th>Fórmula</th><th>Idea</th></tr></thead>
+<tbody>
+<tr><td>Pearson (con la moda)</td><td>\(A_P = \dfrac{\bar{x} - Mo}{s}\)</td><td>La cola larga arrastra la media alejándola de la moda. Exige distribución unimodal</td></tr>
+<tr><td>Pearson (con la mediana)</td><td>\(A_P' = \dfrac{3(\bar{x} - Me)}{s}\)</td><td>Sustituye \(\bar{x} - Mo\) por \(3(\bar{x} - Me)\), relación empírica de Pearson</td></tr>
+<tr><td>Bowley–Yule (cuartiles)</td><td>\(A_B = \dfrac{Q_3 + Q_1 - 2Me}{Q_3 - Q_1}\)</td><td>Compara las dos mitades de la caja; robusto; entre −1 y 1</td></tr>
+</tbody>
+</table>
+<p>En todos: positivo = cola a la derecha; negativo = cola a la izquierda; 0 = simetría. En el ítem Likert, \(A_P = (3{,}7 - 4)/1{,}1 = -0{,}27\). En los tiempos agrupados, \(A_P = (9{,}8 - 9{,}6)/4{,}47 = 0{,}045\): casi simétrica, ligerísimamente a la derecha.</p>
+<p>El numerador de Bowley se entiende reescribiéndolo: \(Q_3 + Q_1 - 2Me = (Q_3 - Me) - (Me - Q_1)\). Es la mitad derecha de la caja menos la izquierda. Con \(Q_1 = 10\), \(Me = 12\) y \(Q_3 = 18\): \((6 - 2)/8 = 0{,}5\), cola a la derecha.</p>
+
+<h3>Curtosis</h3>
+
+<p>La <span class="term">curtosis</span> o apuntamiento compara la distribución con la <b>normal</b>, que se toma como referencia:</p>
+<div class="formula">\[ g_2 = \frac{m_4}{s^4} - 3 \]</div>
+<p>El cociente \(m_4/s^4\) vale exactamente 3 en la distribución normal; se resta 3 para que la referencia sea 0. Con la cuarta potencia, los datos muy alejados dominan por completo: por eso la curtosis informa sobre todo del <b>peso de las colas</b>, es decir, de la frecuencia de valores extremos.</p>
+
+<figure>
+<!--FIG:curtosis-->
+<svg viewBox="0 0 680 280" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="280" fill="#ffffff"/>
+<polyline points="60.0,234.3 62.3,234.3 64.7,234.2 67.0,234.2 69.4,234.1 71.7,234.1 74.1,234.1 76.4,234.0 78.7,234.0 81.1,233.9 83.4,233.9 85.8,233.8 88.1,233.8 90.5,233.7 92.8,233.6 95.1,233.6 97.5,233.5 99.8,233.4 102.2,233.3 104.5,233.3 106.9,233.2 109.2,233.1 111.5,233.0 113.9,232.9 116.2,232.8 118.6,232.7 120.9,232.6 123.3,232.5 125.6,232.3 127.9,232.2 130.3,232.1 132.6,231.9 135.0,231.8 137.3,231.6 139.7,231.5 142.0,231.3 144.4,231.1 146.7,230.9 149.0,230.7 151.4,230.5 153.7,230.3 156.1,230.1 158.4,229.8 160.8,229.6 163.1,229.3 165.4,229.0 167.8,228.8 170.1,228.4 172.5,228.1 174.8,227.8 177.2,227.4 179.5,227.1 181.8,226.7 184.2,226.3 186.5,225.9 188.9,225.4 191.2,225.0 193.6,224.5 195.9,224.0 198.2,223.4 200.6,222.9 202.9,222.3 205.3,221.7 207.6,221.0 210.0,220.3 212.3,219.6 214.6,218.9 217.0,218.1 219.3,217.3 221.7,216.4 224.0,215.5 226.4,214.6 228.7,213.6 231.0,212.6 233.4,211.5 235.7,210.3 238.1,209.1 240.4,207.9 242.8,206.6 245.1,205.2 247.4,203.8 249.8,202.2 252.1,200.7 254.5,199.0 256.8,197.2 259.2,195.4 261.5,193.5 263.8,191.5 266.2,189.4 268.5,187.2 270.9,184.8 273.2,182.4 275.6,179.9 277.9,177.2 280.3,174.4 282.6,171.4 284.9,168.4 287.3,165.1 289.6,161.7 292.0,158.2 294.3,154.5 296.7,150.6 299.0,146.5 301.3,142.2 303.7,137.7 306.0,133.0 308.4,128.0 310.7,122.8 313.1,117.4 315.4,111.7 317.7,105.7 320.1,99.4 322.4,92.9 324.8,86.0 327.1,78.8 329.5,71.2 331.8,63.2 334.1,54.9 336.5,46.2 338.8,37.0 341.2,37.0 343.5,46.2 345.9,54.9 348.2,63.2 350.5,71.2 352.9,78.8 355.2,86.0 357.6,92.9 359.9,99.4 362.3,105.7 364.6,111.7 366.9,117.4 369.3,122.8 371.6,128.0 374.0,133.0 376.3,137.7 378.7,142.2 381.0,146.5 383.3,150.6 385.7,154.5 388.0,158.2 390.4,161.7 392.7,165.1 395.1,168.4 397.4,171.4 399.7,174.4 402.1,177.2 404.4,179.9 406.8,182.4 409.1,184.8 411.5,187.2 413.8,189.4 416.2,191.5 418.5,193.5 420.8,195.4 423.2,197.2 425.5,199.0 427.9,200.7 430.2,202.2 432.6,203.8 434.9,205.2 437.2,206.6 439.6,207.9 441.9,209.1 444.3,210.3 446.6,211.5 449.0,212.6 451.3,213.6 453.6,214.6 456.0,215.5 458.3,216.4 460.7,217.3 463.0,218.1 465.4,218.9 467.7,219.6 470.0,220.3 472.4,221.0 474.7,221.7 477.1,222.3 479.4,222.9 481.8,223.4 484.1,224.0 486.4,224.5 488.8,225.0 491.1,225.4 493.5,225.9 495.8,226.3 498.2,226.7 500.5,227.1 502.8,227.4 505.2,227.8 507.5,228.1 509.9,228.4 512.2,228.8 514.6,229.0 516.9,229.3 519.2,229.6 521.6,229.8 523.9,230.1 526.3,230.3 528.6,230.5 531.0,230.7 533.3,230.9 535.6,231.1 538.0,231.3 540.3,231.5 542.7,231.6 545.0,231.8 547.4,231.9 549.7,232.1 552.1,232.2 554.4,232.3 556.7,232.5 559.1,232.6 561.4,232.7 563.8,232.8 566.1,232.9 568.5,233.0 570.8,233.1 573.1,233.2 575.5,233.3 577.8,233.3 580.2,233.4 582.5,233.5 584.9,233.6 587.2,233.6 589.5,233.7 591.9,233.8 594.2,233.8 596.6,233.9 598.9,233.9 601.3,234.0 603.6,234.0 605.9,234.1 608.3,234.1 610.6,234.1 613.0,234.2 615.3,234.2 617.7,234.3 620.0,234.3" fill="none" stroke="#b3261e" stroke-width="2.3" stroke-linejoin="round"/>
+<polyline points="60.0,235.0 62.3,235.0 64.7,234.9 67.0,234.9 69.4,234.9 71.7,234.9 74.1,234.9 76.4,234.9 78.7,234.9 81.1,234.9 83.4,234.9 85.8,234.8 88.1,234.8 90.5,234.8 92.8,234.8 95.1,234.7 97.5,234.7 99.8,234.7 102.2,234.6 104.5,234.6 106.9,234.6 109.2,234.5 111.5,234.4 113.9,234.4 116.2,234.3 118.6,234.2 120.9,234.1 123.3,234.1 125.6,233.9 127.9,233.8 130.3,233.7 132.6,233.6 135.0,233.4 137.3,233.3 139.7,233.1 142.0,232.9 144.4,232.7 146.7,232.5 149.0,232.2 151.4,232.0 153.7,231.7 156.1,231.4 158.4,231.0 160.8,230.7 163.1,230.3 165.4,229.9 167.8,229.5 170.1,229.0 172.5,228.5 174.8,227.9 177.2,227.4 179.5,226.7 181.8,226.1 184.2,225.4 186.5,224.7 188.9,223.9 191.2,223.1 193.6,222.2 195.9,221.3 198.2,220.3 200.6,219.3 202.9,218.2 205.3,217.1 207.6,215.9 210.0,214.6 212.3,213.3 214.6,212.0 217.0,210.6 219.3,209.1 221.7,207.6 224.0,206.0 226.4,204.4 228.7,202.7 231.0,200.9 233.4,199.1 235.7,197.3 238.1,195.4 240.4,193.4 242.8,191.4 245.1,189.4 247.4,187.3 249.8,185.2 252.1,183.0 254.5,180.8 256.8,178.5 259.2,176.3 261.5,174.0 263.8,171.7 266.2,169.4 268.5,167.1 270.9,164.8 273.2,162.4 275.6,160.1 277.9,157.8 280.3,155.6 282.6,153.3 284.9,151.1 287.3,148.9 289.6,146.7 292.0,144.6 294.3,142.6 296.7,140.6 299.0,138.7 301.3,136.8 303.7,135.0 306.0,133.3 308.4,131.7 310.7,130.2 313.1,128.8 315.4,127.5 317.7,126.3 320.1,125.2 322.4,124.2 324.8,123.3 327.1,122.6 329.5,121.9 331.8,121.4 334.1,121.0 336.5,120.8 338.8,120.7 341.2,120.7 343.5,120.8 345.9,121.0 348.2,121.4 350.5,121.9 352.9,122.6 355.2,123.3 357.6,124.2 359.9,125.2 362.3,126.3 364.6,127.5 366.9,128.8 369.3,130.2 371.6,131.7 374.0,133.3 376.3,135.0 378.7,136.8 381.0,138.7 383.3,140.6 385.7,142.6 388.0,144.6 390.4,146.7 392.7,148.9 395.1,151.1 397.4,153.3 399.7,155.6 402.1,157.8 404.4,160.1 406.8,162.4 409.1,164.8 411.5,167.1 413.8,169.4 416.2,171.7 418.5,174.0 420.8,176.3 423.2,178.5 425.5,180.8 427.9,183.0 430.2,185.2 432.6,187.3 434.9,189.4 437.2,191.4 439.6,193.4 441.9,195.4 444.3,197.3 446.6,199.1 449.0,200.9 451.3,202.7 453.6,204.4 456.0,206.0 458.3,207.6 460.7,209.1 463.0,210.6 465.4,212.0 467.7,213.3 470.0,214.6 472.4,215.9 474.7,217.1 477.1,218.2 479.4,219.3 481.8,220.3 484.1,221.3 486.4,222.2 488.8,223.1 491.1,223.9 493.5,224.7 495.8,225.4 498.2,226.1 500.5,226.7 502.8,227.4 505.2,227.9 507.5,228.5 509.9,229.0 512.2,229.5 514.6,229.9 516.9,230.3 519.2,230.7 521.6,231.0 523.9,231.4 526.3,231.7 528.6,232.0 531.0,232.2 533.3,232.5 535.6,232.7 538.0,232.9 540.3,233.1 542.7,233.3 545.0,233.4 547.4,233.6 549.7,233.7 552.1,233.8 554.4,233.9 556.7,234.1 559.1,234.1 561.4,234.2 563.8,234.3 566.1,234.4 568.5,234.4 570.8,234.5 573.1,234.6 575.5,234.6 577.8,234.6 580.2,234.7 582.5,234.7 584.9,234.7 587.2,234.8 589.5,234.8 591.9,234.8 594.2,234.8 596.6,234.9 598.9,234.9 601.3,234.9 603.6,234.9 605.9,234.9 608.3,234.9 610.6,234.9 613.0,234.9 615.3,234.9 617.7,235.0 620.0,235.0" fill="none" stroke="#1f3a5f" stroke-width="2.3" stroke-linejoin="round"/>
+<polyline points="60.0,235.0 62.3,235.0 64.7,235.0 67.0,235.0 69.4,235.0 71.7,235.0 74.1,235.0 76.4,235.0 78.7,235.0 81.1,235.0 83.4,235.0 85.8,235.0 88.1,235.0 90.5,235.0 92.8,235.0 95.1,235.0 97.5,235.0 99.8,235.0 102.2,235.0 104.5,235.0 106.9,235.0 109.2,235.0 111.5,235.0 113.9,235.0 116.2,235.0 118.6,235.0 120.9,235.0 123.3,235.0 125.6,235.0 127.9,235.0 130.3,235.0 132.6,235.0 135.0,235.0 137.3,235.0 139.7,235.0 142.0,235.0 144.4,235.0 146.7,235.0 149.0,235.0 151.4,235.0 153.7,235.0 156.1,235.0 158.4,235.0 160.8,235.0 163.1,235.0 165.4,235.0 167.8,235.0 170.1,235.0 172.5,235.0 174.8,235.0 177.2,235.0 179.5,235.0 181.8,235.0 184.2,234.1 186.5,231.3 188.9,228.5 191.2,225.7 193.6,223.0 195.9,220.3 198.2,217.7 200.6,215.1 202.9,212.6 205.3,210.1 207.6,207.6 210.0,205.2 212.3,202.8 214.6,200.5 217.0,198.2 219.3,196.0 221.7,193.8 224.0,191.6 226.4,189.5 228.7,187.5 231.0,185.4 233.4,183.5 235.7,181.5 238.1,179.6 240.4,177.8 242.8,176.0 245.1,174.2 247.4,172.5 249.8,170.8 252.1,169.1 254.5,167.6 256.8,166.0 259.2,164.5 261.5,163.0 263.8,161.6 266.2,160.2 268.5,158.9 270.9,157.6 273.2,156.3 275.6,155.1 277.9,154.0 280.3,152.9 282.6,151.8 284.9,150.7 287.3,149.8 289.6,148.8 292.0,147.9 294.3,147.0 296.7,146.2 299.0,145.4 301.3,144.7 303.7,144.0 306.0,143.4 308.4,142.8 310.7,142.2 313.1,141.7 315.4,141.2 317.7,140.8 320.1,140.4 322.4,140.1 324.8,139.8 327.1,139.5 329.5,139.3 331.8,139.1 334.1,139.0 336.5,138.9 338.8,138.9 341.2,138.9 343.5,138.9 345.9,139.0 348.2,139.1 350.5,139.3 352.9,139.5 355.2,139.8 357.6,140.1 359.9,140.4 362.3,140.8 364.6,141.2 366.9,141.7 369.3,142.2 371.6,142.8 374.0,143.4 376.3,144.0 378.7,144.7 381.0,145.4 383.3,146.2 385.7,147.0 388.0,147.9 390.4,148.8 392.7,149.8 395.1,150.7 397.4,151.8 399.7,152.9 402.1,154.0 404.4,155.1 406.8,156.3 409.1,157.6 411.5,158.9 413.8,160.2 416.2,161.6 418.5,163.0 420.8,164.5 423.2,166.0 425.5,167.6 427.9,169.1 430.2,170.8 432.6,172.5 434.9,174.2 437.2,176.0 439.6,177.8 441.9,179.6 444.3,181.5 446.6,183.5 449.0,185.4 451.3,187.5 453.6,189.5 456.0,191.6 458.3,193.8 460.7,196.0 463.0,198.2 465.4,200.5 467.7,202.8 470.0,205.2 472.4,207.6 474.7,210.1 477.1,212.6 479.4,215.1 481.8,217.7 484.1,220.3 486.4,223.0 488.8,225.7 491.1,228.5 493.5,231.3 495.8,234.1 498.2,235.0 500.5,235.0 502.8,235.0 505.2,235.0 507.5,235.0 509.9,235.0 512.2,235.0 514.6,235.0 516.9,235.0 519.2,235.0 521.6,235.0 523.9,235.0 526.3,235.0 528.6,235.0 531.0,235.0 533.3,235.0 535.6,235.0 538.0,235.0 540.3,235.0 542.7,235.0 545.0,235.0 547.4,235.0 549.7,235.0 552.1,235.0 554.4,235.0 556.7,235.0 559.1,235.0 561.4,235.0 563.8,235.0 566.1,235.0 568.5,235.0 570.8,235.0 573.1,235.0 575.5,235.0 577.8,235.0 580.2,235.0 582.5,235.0 584.9,235.0 587.2,235.0 589.5,235.0 591.9,235.0 594.2,235.0 596.6,235.0 598.9,235.0 601.3,235.0 603.6,235.0 605.9,235.0 608.3,235.0 610.6,235.0 613.0,235.0 615.3,235.0 617.7,235.0 620.0,235.0" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="60.0" y1="235.0" x2="620.0" y2="235.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="60.0" y1="235.0" x2="60.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="60.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">−4</text>
+<line x1="130.0" y1="235.0" x2="130.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="130.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">−3</text>
+<line x1="200.0" y1="235.0" x2="200.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="200.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">−2</text>
+<line x1="270.0" y1="235.0" x2="270.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="270.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">−1</text>
+<line x1="340.0" y1="235.0" x2="340.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="340.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">0</text>
+<line x1="410.0" y1="235.0" x2="410.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="410.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">1</text>
+<line x1="480.0" y1="235.0" x2="480.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="480.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">2</text>
+<line x1="550.0" y1="235.0" x2="550.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="550.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">3</text>
+<line x1="620.0" y1="235.0" x2="620.0" y2="239.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="620.0" y="252.0" font-size="11" fill="#4a5a6a" text-anchor="middle">4</text>
+<text x="340.0" y="269.0" font-size="11.5" fill="#1c2733" text-anchor="middle">Valores tipificados z (las tres curvas tienen media 0 y desviación típica 1)</text>
+<text x="371.5" y="45.8" font-size="12" fill="#b3261e" text-anchor="start" font-weight="700">Leptocúrtica (g₂ &gt; 0): pico agudo y colas pesadas</text>
+<text x="427.5" y="149.0" font-size="12" fill="#1f3a5f" text-anchor="start" font-weight="700">Mesocúrtica (g₂ = 0): la normal</text>
+<text x="67.0" y="120.3" font-size="12" fill="#0f766e" text-anchor="start" font-weight="700">Platicúrtica (g₂ &lt; 0):</text>
+<text x="67.0" y="137.5" font-size="12" fill="#0f766e" text-anchor="start" font-weight="700">aplanada, colas ligeras</text>
+<line x1="182.5" y1="146.1" x2="231.5" y2="182.0" stroke="#0f766e" stroke-width="1"/>
+<text x="564.0" y="214.9" font-size="11" fill="#b3261e" text-anchor="middle">colas</text>
+<line x1="564.0" y1="219.2" x2="564.0" y2="230.7" stroke="#b3261e" stroke-width="1" marker-end="url(#flr)"/>
+</svg>
+<!--/FIG:curtosis-->
+<figcaption>Tres distribuciones simétricas con la misma media y la misma desviación típica, y distinta curtosis.</figcaption>
+</figure>
+
+<table class="compacta">
+<thead><tr><th>\(g_2\)</th><th>Nombre</th><th>Aspecto</th></tr></thead>
+<tbody>
+<tr><td>&gt; 0</td><td><b>Leptocúrtica</b></td><td>Más apuntada que la normal y con colas más pesadas</td></tr>
+<tr><td>= 0</td><td><b>Mesocúrtica</b></td><td>Como la normal</td></tr>
+<tr><td>&lt; 0</td><td><b>Platicúrtica</b></td><td>Más aplanada, colas ligeras</td></tr>
+</tbody>
+</table>
+
+<p>Regla mnemotécnica: <b>plati</b>cúrtica, como un <b>plato</b>, plana; <b>lepto</b> significa en griego «delgado»: el pico estrecho.</p>
+
+<div class="caja ejemplo" data-titulo="Curtosis de las cinco notas">
+<p>Desviaciones −3, −1, 0, 1, 3; cuartas potencias 81, 1, 0, 1, 81; suma 164; \(m_4 = 164/5 = 32{,}8\). \(s^4 = (s^2)^2 = 16\). \(g_2 = 32{,}8/16 - 3 = 2{,}05 - 3 = -0{,}95\): platicúrtica.</p>
+</div>
+
+<div class="caja error" data-titulo="¿Curtosis 3 o curtosis 0?">
+<p>Algunos libros llaman «curtosis» a \(m_4/s^4\) <b>sin restar 3</b>; en ellos la normal tiene curtosis 3. SPSS y Excel (función <code>CURTOSIS</code>) ya restan 3 (curtosis «en exceso») y además aplican una corrección para muestras, de modo que sus valores difieren algo de los que se obtienen a mano con \(n\) pequeño.</p>
+</div>
+
+<h3>Concentración: curva de Lorenz e índice de Gini</h3>
+
+<p>La concentración mide <b>cómo de desigualmente se reparte el total</b> de una variable acumulable (ingresos, presupuesto, número de publicaciones…) entre los individuos. No debe confundirse con la dispersión: si a todos los sueldos se les suma la misma cantidad, la dispersión no cambia, pero el reparto se hace más igualitario.</p>
+
+<p>Los extremos son la <b>equidistribución</b> (todos tienen lo mismo: concentración mínima) y la <b>concentración máxima</b> (uno lo tiene todo). Para situar un caso real entre ambos se construye la <span class="term">curva de Lorenz</span>:</p>
+<ol class="pasos">
+<li>Se ordenan los valores de <b>menor a mayor</b>.</li>
+<li>\(p_i\): porcentaje acumulado de <b>individuos</b>, \(p_i = \frac{N_i}{n}\cdot 100\).</li>
+<li>\(q_i\): porcentaje acumulado del <b>total de la variable</b>, \(q_i = \frac{u_i}{u_k}\cdot 100\), donde \(u_i = \sum_{j\le i} x_j n_j\).</li>
+<li>Se dibujan los puntos \((p_i, q_i)\) desde (0, 0) hasta (100, 100) y se comparan con la diagonal \(q = p\).</li>
+</ol>
+
+<div class="caja ejemplo" data-titulo="Reparto del presupuesto entre cinco departamentos">
+<p>Presupuestos (miles de euros): 10, 20, 30, 40 y 100. Total 200.</p>
+<table class="num compacta">
+<thead><tr><th>\(x_i\)</th><th>\(n_i\)</th><th>\(p_i\) (%)</th><th>Acumulado \(u_i\)</th><th>\(q_i\) (%)</th><th>\(p_i - q_i\)</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>1</td><td>20</td><td>10</td><td>5</td><td>15</td></tr>
+<tr><td>20</td><td>1</td><td>40</td><td>30</td><td>15</td><td>25</td></tr>
+<tr><td>30</td><td>1</td><td>60</td><td>60</td><td>30</td><td>30</td></tr>
+<tr><td>40</td><td>1</td><td>80</td><td>100</td><td>50</td><td>30</td></tr>
+<tr><td>100</td><td>1</td><td>100</td><td>200</td><td>100</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Lectura de la cuarta fila: el 80 % de los departamentos (los cuatro más pequeños) reúne solo el 50 % del presupuesto; el departamento mayor, él solo, tiene la otra mitad.</p>
+</div>
+
+<figure>
+<!--FIG:lorenz-->
+<svg viewBox="0 0 680 372" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="372" fill="#ffffff"/>
+<line x1="80.0" y1="325.0" x2="380.0" y2="325.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="76.0" y1="325.0" x2="80.0" y2="325.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="73.0" y="329.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">0</text>
+<line x1="80.0" y1="310.0" x2="380.0" y2="310.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="76.0" y1="310.0" x2="80.0" y2="310.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="73.0" y="314.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">5</text>
+<line x1="80.0" y1="280.0" x2="380.0" y2="280.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="76.0" y1="280.0" x2="80.0" y2="280.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="73.0" y="284.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">15</text>
+<line x1="80.0" y1="235.0" x2="380.0" y2="235.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="76.0" y1="235.0" x2="80.0" y2="235.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="73.0" y="239.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">30</text>
+<line x1="80.0" y1="175.0" x2="380.0" y2="175.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="76.0" y1="175.0" x2="80.0" y2="175.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="73.0" y="179.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">50</text>
+<line x1="80.0" y1="25.0" x2="380.0" y2="25.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="76.0" y1="25.0" x2="80.0" y2="25.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="73.0" y="29.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">100</text>
+<line x1="80.0" y1="325.0" x2="80.0" y2="329.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="80.0" y="342.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">0</text>
+<line x1="140.0" y1="325.0" x2="140.0" y2="329.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="140.0" y="342.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">20</text>
+<line x1="200.0" y1="325.0" x2="200.0" y2="329.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="200.0" y="342.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">40</text>
+<line x1="260.0" y1="325.0" x2="260.0" y2="329.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="260.0" y="342.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">60</text>
+<line x1="320.0" y1="325.0" x2="320.0" y2="329.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="320.0" y="342.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">80</text>
+<line x1="380.0" y1="325.0" x2="380.0" y2="329.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="380.0" y="342.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">100</text>
+<line x1="80.0" y1="325.0" x2="380.0" y2="325.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="80.0" y1="25.0" x2="80.0" y2="325.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<text x="230.0" y="361.0" font-size="12" fill="#1c2733" text-anchor="middle">pᵢ: % acumulado de departamentos (de menor a mayor)</text>
+<text transform="translate(40.0,175.0) rotate(-90)" font-size="12" fill="#1c2733" text-anchor="middle">qᵢ: % acumulado del presupuesto</text>
+<polygon points="80.0,325.0 140.0,310.0 200.0,280.0 260.0,235.0 320.0,175.0 380.0,25.0 80.0,325.0" fill="#fbdfae" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<polygon points="80.0,325.0 140.0,310.0 200.0,280.0 260.0,235.0 320.0,175.0 380.0,25.0 380.0,325.0" fill="#e8f0f8" stroke="none" stroke-width="1"/>
+<line x1="80.0" y1="325.0" x2="380.0" y2="25.0" stroke="#0f766e" stroke-width="2"/>
+<polyline points="80.0,325.0 140.0,310.0 200.0,280.0 260.0,235.0 320.0,175.0 380.0,25.0" fill="none" stroke="#1f3a5f" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="380.0" y1="325.0" x2="380.0" y2="25.0" stroke="#4a5a6a" stroke-width="1"/>
+<line x1="80.0" y1="25.0" x2="380.0" y2="25.0" stroke="#4a5a6a" stroke-width="1"/>
+<circle cx="80.0" cy="325.0" r="4" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="140.0" cy="310.0" r="4" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="200.0" cy="280.0" r="4" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="260.0" cy="235.0" r="4" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="320.0" cy="175.0" r="4" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<circle cx="380.0" cy="25.0" r="4" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="146.0" y="324.0" font-size="11" fill="#1f3a5f" text-anchor="start">(20; 5)</text>
+<text x="206.0" y="294.0" font-size="11" fill="#1f3a5f" text-anchor="start">(40; 15)</text>
+<text x="266.0" y="249.0" font-size="11" fill="#1f3a5f" text-anchor="start">(60; 30)</text>
+<text x="326.0" y="189.0" font-size="11" fill="#1f3a5f" text-anchor="start">(80; 50)</text>
+<text transform="translate(192.0,197.0) rotate(-45)" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="600">equidistribución (q = p)</text>
+<text x="254.0" y="205.0" font-size="15" fill="#b45309" text-anchor="middle" font-weight="700">A</text>
+<text x="332.0" y="283.0" font-size="15" fill="#2f5d8a" text-anchor="middle" font-weight="700">B</text>
+<text x="410.0" y="48.0" font-size="12" fill="#1f3a5f" text-anchor="start" font-weight="700">Curva de Lorenz</text>
+<text x="410.0" y="66.0" font-size="12" fill="#1c2733" text-anchor="start">Une los puntos (pᵢ ; qᵢ).</text>
+<text x="410.0" y="84.0" font-size="12" fill="#1c2733" text-anchor="start">Cuanto más se «comba» hacia la</text>
+<text x="410.0" y="102.0" font-size="12" fill="#1c2733" text-anchor="start">esquina inferior derecha, mayor</text>
+<text x="410.0" y="120.0" font-size="12" fill="#1c2733" text-anchor="start">es la concentración.</text>
+<text x="410.0" y="156.0" font-size="12" fill="#b45309" text-anchor="start" font-weight="700">Índice de Gini</text>
+<text x="410.0" y="174.0" font-size="12" fill="#1c2733" text-anchor="start" font-weight="600">G = A / (A + B) = 2·A</text>
+<text x="410.0" y="192.0" font-size="12" fill="#4a5a6a" text-anchor="start">(A + B = ½, medio cuadrado)</text>
+<text x="410.0" y="228.0" font-size="12" fill="#1c2733" text-anchor="start">Aquí: B = 0,30;  A = 0,20</text>
+<text x="410.0" y="246.0" font-size="12" fill="#b45309" text-anchor="start" font-weight="700">G = 0,20 / 0,50 = 0,40</text>
+<text x="410.0" y="282.0" font-size="12" fill="#0f766e" text-anchor="start" font-weight="600">G = 0 → reparto igualitario</text>
+<text x="410.0" y="300.0" font-size="12" fill="#b3261e" text-anchor="start" font-weight="600">G = 1 → uno lo acapara todo</text>
+</svg>
+<!--/FIG:lorenz-->
+<figcaption>Curva de Lorenz del reparto del presupuesto. El índice de Gini es la proporción que representa el área A (entre la diagonal y la curva) sobre todo el triángulo (A + B).</figcaption>
+</figure>
+
+<p>El <span class="term">índice de Gini</span> resume la curva en un número entre <b>0</b> (equidistribución: la curva es la diagonal) y <b>1</b> (concentración máxima: la curva se pega a los ejes). Su definición geométrica es \(G = \dfrac{A}{A+B}\). Trabajando en tanto por uno, el triángulo inferior tiene base 1 y altura 1, luego \(A + B = \frac12\) y</p>
+<div class="formula">\[ G = \frac{A}{1/2} = 2A = 2\left(\tfrac12 - B\right) = 1 - 2B \]</div>
+
+<div class="caja demo" data-titulo="Fórmula de los trapecios para el índice de Gini">
+<ol class="pasos">
+<li>El área B bajo la curva se divide en trapecios verticales, uno por cada tramo entre \(p_{i-1}\) y \(p_i\).</li>
+<li>El área de un trapecio es (base mayor + base menor)/2 × altura. Aquí las bases son las alturas \(q_{i-1}\) y \(q_i\), y la «altura» es el ancho \(p_i - p_{i-1}\):
+\[ B = \sum_i \frac{(q_{i-1} + q_i)(p_i - p_{i-1})}{2} \]</li>
+<li>Se sustituye en \(G = 1 - 2B\):
+\[ G = 1 - \sum_i (p_i - p_{i-1})(q_i + q_{i-1}) \]</li>
+</ol>
+<p>Con los datos: todos los anchos valen 0,2, y las sumas \(q_i + q_{i-1}\) son 0,05; 0,20; 0,45; 0,80; 1,50, que suman 3,00. \(G = 1 - 0{,}2\cdot 3 = 1 - 0{,}6 = \) <span class="val">0,40</span>.</p>
+</div>
+
+<p>En muchos manuales españoles el índice se calcula con una fórmula discreta distinta:</p>
+<div class="formula">\[ I_G = \frac{\sum_{i=1}^{k-1} (p_i - q_i)}{\sum_{i=1}^{k-1} p_i} \]</div>
+<p>Con los datos: \((15 + 25 + 30 + 30)/(20 + 40 + 60 + 80) = 100/200 = 0{,}50\). No coincide con 0,40 porque esta versión alcanza el valor 1 cuando uno lo acapara todo también con pocos individuos, mientras que la geométrica llega solo a \(1 - 1/n\). De hecho, con individuos sueltos, \(I_G = \frac{n}{n-1}G = \frac54\cdot 0{,}4 = 0{,}5\). Con muchos individuos ambas son prácticamente iguales.</p>
+
+<p><b>Propiedades</b>: el Gini no cambia si se multiplican todos los valores por la misma constante (subir a todos un 5 % mantiene la desigualdad relativa), y <b>disminuye</b> si se suma a todos la misma cantidad positiva. Otra medida ligada a la curva es la <span class="term">mediala</span>: el valor de la variable que divide en dos mitades el <b>total</b> acumulado (donde \(q = 50\,\%\)), igual que la mediana divide en dos mitades a los individuos. En el ejemplo, la mediana es 30 y la mediala 40, pues los departamentos con hasta 40 reúnen justo el 50 % del presupuesto. Cuanto más se separan mediala y mediana, mayor es la concentración.</p>
+
+<div class="caja resumen" data-titulo="Forma y concentración">
+<ul>
+<li>\(m_1 = 0\), \(m_2 = s^2\), \(m_3\) asimetría, \(m_4\) curtosis.</li>
+<li>\(g_1 = m_3/s^3\): + cola derecha; − cola izquierda. Pearson \((\bar{x}-Mo)/s\). Bowley con cuartiles.</li>
+<li>\(g_2 = m_4/s^4 - 3\): + leptocúrtica; 0 mesocúrtica (normal); − platicúrtica.</li>
+<li>Lorenz: \(p\) individuos, \(q\) total; diagonal = reparto igualitario. Gini de 0 (igualdad) a 1 (concentración máxima).</li>
+</ul>
+</div>
+
+<h2>Análisis descriptivo de dos variables</h2>
+
+<p>Hasta aquí cada variable se ha estudiado por separado (análisis <b>univariante</b>). Pero muchas preguntas interesantes son sobre relaciones: ¿la satisfacción depende de la titulación?, ¿los que estudian más horas sacan mejor nota? La herramienta depende del tipo de las dos variables:</p>
+
+<table class="compacta">
+<thead><tr><th>Variables</th><th>Tabla o gráfico</th><th>Medida de relación</th></tr></thead>
+<tbody>
+<tr><td>Cualitativa × cualitativa</td><td>Tabla de contingencia; barras agrupadas o apiladas</td><td>Ji cuadrado, V de Cramer, φ (se desarrollan en el tema 8)</td></tr>
+<tr><td>Ordinal × ordinal</td><td>Tabla de contingencia</td><td>Correlación de Spearman, tau de Kendall</td></tr>
+<tr><td>Cuantitativa × cuantitativa</td><td>Diagrama de dispersión</td><td>Covarianza, correlación de Pearson, regresión</td></tr>
+<tr><td>Cualitativa × cuantitativa</td><td>Diagramas de caja por grupo</td><td>Comparación de medias, η² (tema 8, ANOVA)</td></tr>
+</tbody>
+</table>
+
+<h3>Tablas de contingencia: distribución conjunta, marginal y condicionada</h3>
+
+<p>Una <span class="term">tabla de contingencia</span> cruza dos variables: en cada celda figura el número de individuos que tienen a la vez la modalidad de la fila y la de la columna. Se encuesta a 200 estudiantes:</p>
+
+<table class="num compacta">
+<thead><tr><th></th><th>Satisfecho/a</th><th>No satisfecho/a</th><th>Total fila</th></tr></thead>
+<tbody>
+<tr><td><b>Grado</b></td><td>75</td><td>65</td><td><b>140</b></td></tr>
+<tr><td><b>Máster</b></td><td>45</td><td>15</td><td><b>60</b></td></tr>
+<tr><td><b>Total columna</b></td><td><b>120</b></td><td><b>80</b></td><td><b>200</b></td></tr>
+</tbody>
+</table>
+
+<p>De ella se leen tres tipos de distribución:</p>
+<ul>
+<li><b>Conjunta</b>: cada celda sobre el total general. Proporción de estudiantes de máster y satisfechos: \(45/200 = 22{,}5\,\%\).</li>
+<li><b>Marginal</b>: los totales de fila o de columna, es decir, la distribución de una variable ignorando la otra. Satisfechos: \(120/200 = 60\,\%\). Máster: \(60/200 = 30\,\%\).</li>
+<li><b>Condicionada</b>: se fija una modalidad y se calcula el porcentaje <b>dentro de ella</b>. Satisfechos <i>entre los de máster</i>: \(45/60 = 75\,\%\). Satisfechos <i>entre los de grado</i>: \(75/140 = 53{,}6\,\%\).</li>
+</ul>
+
+<div class="caja error" data-titulo="«De los de máster, satisfechos» no es «de los satisfechos, de máster»">
+<p>\(45/60 = 75\,\%\) de los estudiantes de máster están satisfechos; \(45/120 = 37{,}5\,\%\) de los satisfechos son de máster. Mismo numerador, denominador distinto. Antes de contestar hay que localizar el grupo sobre el que se calcula el porcentaje: es lo que sigue a «de los…» o «entre los…».</p>
+</div>
+
+<h4>Independencia estadística</h4>
+<p>Dos variables son <span class="term">independientes</span> si las distribuciones condicionadas son todas iguales entre sí (e iguales a la marginal): saber si alguien es de grado o de máster no aportaría información sobre su satisfacción. De manera equivalente, en <b>todas</b> las celdas la frecuencia observada coincide con la <b>esperada</b>:</p>
+<div class="formula">\[ e_{ij} = \frac{(\text{total de la fila } i)\,(\text{total de la columna } j)}{n} \]</div>
+<p>La fórmula se deduce así: si el 60 % del total está satisfecho y la titulación no influyera, también lo estaría el 60 % de los 60 de máster: \(60\cdot\frac{120}{200} = 36\). Pero hay 45. Como 45 ≠ 36, las variables <b>no son independientes</b> en estos datos. Cuánto se alejan las observadas de las esperadas es lo que mide el estadístico ji cuadrado (tema 8).</p>
+
+<h3>La covarianza</h3>
+
+<p>Con dos variables cuantitativas medidas en los mismos \(n\) individuos se dispone de \(n\) parejas \((x_i, y_i)\). La <span class="term">covarianza</span> mide si varían en el mismo sentido:</p>
+
+<div class="formula">\[ s_{xy} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n} = \frac{\sum x_i y_i}{n} - \bar{x}\,\bar{y} \]</div>
+
+<p><b>Por qué funciona.</b> Las rectas \(x = \bar{x}\) e \(y = \bar{y}\) dividen la nube de puntos en cuatro cuadrantes. Si un individuo está por encima de la media en ambas variables, los dos paréntesis son positivos y su producto también; si está por debajo en ambas, negativo por negativo, positivo. Si está por encima en una y por debajo en la otra, el producto es negativo. Al promediar:</p>
+<ul>
+<li>\(s_{xy} > 0\): relación <b>directa</b> (cuando una sube, la otra tiende a subir).</li>
+<li>\(s_{xy} < 0\): relación <b>inversa</b>.</li>
+<li>\(s_{xy} = 0\): no hay relación <b>lineal</b> (las variables están <i>incorrelacionadas</i>).</li>
+</ul>
+
+<p>La segunda expresión («media de los productos menos producto de las medias») se deduce como la de la varianza: \(\sum(x_i-\bar{x})(y_i-\bar{y}) = \sum x_iy_i - \bar{y}\sum x_i - \bar{x}\sum y_i + n\bar{x}\bar{y} = \sum x_i y_i - n\bar{x}\bar{y}\). Nótese que la covarianza de una variable consigo misma es su varianza: \(s_{xx} = s_x^2\).</p>
+
+<div class="caja ejemplo" data-titulo="Horas de estudio y nota de cinco estudiantes">
+<table class="num compacta">
+<thead><tr><th>\(x\) (horas)</th><th>\(y\) (nota)</th><th>\(xy\)</th><th>\(x^2\)</th><th>\(y^2\)</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>4</td><td>8</td><td>4</td><td>16</td></tr>
+<tr><td>4</td><td>6</td><td>24</td><td>16</td><td>36</td></tr>
+<tr><td>6</td><td>7</td><td>42</td><td>36</td><td>49</td></tr>
+<tr><td>8</td><td>6</td><td>48</td><td>64</td><td>36</td></tr>
+<tr><td>10</td><td>7</td><td>70</td><td>100</td><td>49</td></tr>
+<tr><td><b>30</b></td><td><b>30</b></td><td><b>192</b></td><td><b>220</b></td><td><b>186</b></td></tr>
+</tbody>
+</table>
+<p>\(\bar{x} = 30/5 = 6\); \(\bar{y} = 30/5 = 6\). \(s_{xy} = 192/5 - 6\cdot 6 = 38{,}4 - 36 = 2{,}4\). Positiva: más horas, más nota.</p>
+<p>\(s_x^2 = 220/5 - 36 = 8\), \(s_x = 2{,}828\); \(s_y^2 = 186/5 - 36 = 1{,}2\), \(s_y = 1{,}095\).</p>
+</div>
+
+<p>El inconveniente de la covarianza es que <b>depende de las unidades</b> (aquí, «horas por puntos»): si las horas se pasan a minutos, se multiplica por 60 sin que la relación haya cambiado. Su <b>signo</b> informa; su <b>tamaño</b>, no. Es invariante ante cambios de origen: \(s_{a+bx,\;c+dy} = b\,d\,s_{xy}\).</p>
+
+<h3>El coeficiente de correlación lineal de Pearson</h3>
+
+<p>Para eliminar las unidades se divide la covarianza por el producto de las desviaciones típicas:</p>
+
+<div class="formula">\[ r = \frac{s_{xy}}{s_x\, s_y} \qquad\qquad -1 \le r \le 1 \]</div>
+
+<p>En el ejemplo: \(r = \dfrac{2{,}4}{\sqrt{8}\cdot\sqrt{1{,}2}} = \dfrac{2{,}4}{\sqrt{9{,}6}} = \dfrac{2{,}4}{3{,}098} = \) <span class="val">0,775</span>.</p>
+
+<table class="compacta">
+<thead><tr><th>Valor de \(r\)</th><th>Interpretación</th></tr></thead>
+<tbody>
+<tr><td>\(r = 1\)</td><td>Relación lineal directa <b>perfecta</b>: todos los puntos están sobre una recta creciente</td></tr>
+<tr><td>\(0 < r < 1\)</td><td>Relación lineal directa, más fuerte cuanto más próximo a 1</td></tr>
+<tr><td>\(r = 0\)</td><td>Ausencia de relación <b>lineal</b> (puede existir otra, curvilínea)</td></tr>
+<tr><td>\(-1 < r < 0\)</td><td>Relación lineal inversa, más fuerte cuanto más próximo a −1</td></tr>
+<tr><td>\(r = -1\)</td><td>Relación lineal inversa perfecta</td></tr>
+</tbody>
+</table>
+
+<figure>
+<!--FIG:correl-->
+<svg viewBox="0 0 680 248" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="248" fill="#ffffff"/>
+<rect x="18.0" y="50.0" width="148.0" height="148.0" fill="#fbfcfd" stroke="#4a5a6a" stroke-width="1" rx="0"/>
+<line x1="92.0" y1="50.0" x2="92.0" y2="198.0" stroke="#d5dce4" stroke-width="0.8"/>
+<line x1="18.0" y1="124.0" x2="166.0" y2="124.0" stroke="#d5dce4" stroke-width="0.8"/>
+<circle cx="91.3" cy="117.3" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="122.0" cy="103.7" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="113.2" cy="112.2" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="112.6" cy="123.6" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="138.7" cy="79.1" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="56.4" cy="169.5" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="73.2" cy="145.3" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="53.0" cy="177.0" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="88.4" cy="130.3" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="120.7" cy="72.2" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="90.9" cy="123.4" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="106.0" cy="120.3" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="35.8" cy="175.5" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="95.8" cy="125.3" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="65.1" cy="148.7" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="143.3" cy="64.0" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="117.4" cy="105.5" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="119.2" cy="124.3" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="89.8" cy="134.7" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="109.4" cy="101.5" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="110.7" cy="112.6" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="81.5" cy="133.1" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="77.0" cy="130.7" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="88.2" cy="139.1" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="73.9" cy="130.7" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="74.2" cy="125.1" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="83.3" cy="122.6" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="70.3" cy="135.4" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="113.9" cy="89.3" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<circle cx="45.0" cy="148.1" r="3.3" fill="#2f5d8a" stroke="none" stroke-width="1"/>
+<text x="92.0" y="22.0" font-size="11.8" fill="#2f5d8a" text-anchor="middle" font-weight="700">Lineal directa fuerte</text>
+<text x="92.0" y="40.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">r = 0,90</text>
+<text x="92.0" y="214.0" font-size="11" fill="#4a5a6a" text-anchor="middle">X</text>
+<rect x="184.0" y="50.0" width="148.0" height="148.0" fill="#fbfcfd" stroke="#4a5a6a" stroke-width="1" rx="0"/>
+<line x1="258.0" y1="50.0" x2="258.0" y2="198.0" stroke="#d5dce4" stroke-width="0.8"/>
+<line x1="184.0" y1="124.0" x2="332.0" y2="124.0" stroke="#d5dce4" stroke-width="0.8"/>
+<circle cx="267.7" cy="112.1" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="262.3" cy="135.4" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="280.0" cy="146.4" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="235.6" cy="101.1" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="216.6" cy="77.3" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="236.3" cy="131.1" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="273.2" cy="119.8" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="276.2" cy="137.9" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="217.1" cy="103.9" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="206.9" cy="87.0" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="253.0" cy="157.8" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="256.7" cy="134.4" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="260.8" cy="123.5" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="282.0" cy="156.2" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="298.4" cy="163.2" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="269.0" cy="135.9" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="280.3" cy="141.8" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="230.1" cy="83.7" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="227.7" cy="99.8" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="269.2" cy="138.0" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="281.8" cy="134.6" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="283.6" cy="109.6" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="279.7" cy="148.0" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="285.3" cy="137.9" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="286.0" cy="174.5" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="210.8" cy="62.2" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="240.7" cy="98.7" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="275.6" cy="115.9" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="279.8" cy="143.2" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="217.8" cy="109.1" r="3.3" fill="#b45309" stroke="none" stroke-width="1"/>
+<text x="258.0" y="22.0" font-size="11.8" fill="#b45309" text-anchor="middle" font-weight="700">Lineal inversa</text>
+<text x="258.0" y="40.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">r = −0,80</text>
+<text x="258.0" y="214.0" font-size="11" fill="#4a5a6a" text-anchor="middle">X</text>
+<rect x="350.0" y="50.0" width="148.0" height="148.0" fill="#fbfcfd" stroke="#4a5a6a" stroke-width="1" rx="0"/>
+<line x1="424.0" y1="50.0" x2="424.0" y2="198.0" stroke="#d5dce4" stroke-width="0.8"/>
+<line x1="350.0" y1="124.0" x2="498.0" y2="124.0" stroke="#d5dce4" stroke-width="0.8"/>
+<circle cx="452.1" cy="97.7" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="448.5" cy="113.7" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="405.2" cy="116.2" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="389.0" cy="98.6" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="440.4" cy="114.3" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="423.8" cy="154.6" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="411.9" cy="88.0" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="414.2" cy="153.7" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="425.4" cy="122.3" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="383.8" cy="131.0" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="404.6" cy="146.4" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="472.4" cy="155.1" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="424.9" cy="121.2" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="412.1" cy="114.3" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="394.3" cy="113.0" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="443.9" cy="164.5" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="446.0" cy="133.4" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="435.2" cy="115.4" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="418.0" cy="97.8" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="436.6" cy="106.7" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="438.6" cy="102.6" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="410.2" cy="93.1" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="445.0" cy="103.3" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="371.8" cy="141.5" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="393.9" cy="119.8" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="420.2" cy="142.8" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="425.5" cy="188.2" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="397.2" cy="167.0" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<circle cx="437.2" cy="68.5" r="3.3" fill="#4a5a6a" stroke="none" stroke-width="1"/>
+<text x="424.0" y="22.0" font-size="11.8" fill="#4a5a6a" text-anchor="middle" font-weight="700">Sin relación</text>
+<text x="424.0" y="40.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">r = 0,00</text>
+<text x="424.0" y="214.0" font-size="11" fill="#4a5a6a" text-anchor="middle">X</text>
+<rect x="516.0" y="50.0" width="148.0" height="148.0" fill="#fbfcfd" stroke="#4a5a6a" stroke-width="1" rx="0"/>
+<line x1="590.0" y1="50.0" x2="590.0" y2="198.0" stroke="#d5dce4" stroke-width="0.8"/>
+<line x1="516.0" y1="124.0" x2="664.0" y2="124.0" stroke="#d5dce4" stroke-width="0.8"/>
+<circle cx="537.1" cy="179.5" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="540.8" cy="174.6" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="544.4" cy="156.9" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="548.1" cy="137.7" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="551.7" cy="137.2" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="555.4" cy="127.6" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="559.0" cy="124.2" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="562.7" cy="117.3" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="566.3" cy="105.6" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="570.0" cy="103.4" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="573.6" cy="104.0" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="577.2" cy="96.3" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="580.9" cy="93.1" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="584.5" cy="98.0" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="588.2" cy="94.8" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="591.8" cy="94.9" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="595.5" cy="100.1" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="599.1" cy="92.8" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="602.8" cy="101.4" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="606.4" cy="106.6" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="610.0" cy="115.4" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="613.7" cy="117.9" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="617.3" cy="109.5" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="621.0" cy="128.4" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="624.6" cy="127.4" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="628.3" cy="138.8" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="631.9" cy="142.6" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="635.6" cy="151.1" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="639.2" cy="167.5" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<circle cx="642.9" cy="175.5" r="3.3" fill="#5b3f8c" stroke="none" stroke-width="1"/>
+<text x="590.0" y="22.0" font-size="11.8" fill="#5b3f8c" text-anchor="middle" font-weight="700">Relación curvilínea</text>
+<text x="590.0" y="40.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="700">r = 0,00</text>
+<text x="590.0" y="214.0" font-size="11" fill="#4a5a6a" text-anchor="middle">X</text>
+<text x="340.0" y="238.0" font-size="11" fill="#b3261e" text-anchor="middle" font-weight="600">El cuarto panel tiene una relación clarísima pero NO lineal: r ≈ 0 no significa «sin relación», sino «sin relación lineal».</text>
+</svg>
+<!--/FIG:correl-->
+<figcaption>Cuatro nubes de puntos y sus coeficientes de correlación. En la cuarta hay una relación evidente que Pearson no detecta, porque no es lineal.</figcaption>
+</figure>
+
+<div class="caja demo" data-titulo="Por qué r no puede salirse del intervalo [−1, 1]">
+<ol class="pasos">
+<li>Se tipifican las dos variables, \(u_i = (x_i-\bar{x})/s_x\) y \(v_i = (y_i-\bar{y})/s_y\). La media de los \(u_i^2\) es 1, la de los \(v_i^2\) es 1 y la de los productos \(u_i v_i\) es precisamente \(r\).</li>
+<li>Una media de cuadrados no puede ser negativa:
+\[ 0 \le \frac{\sum (u_i - v_i)^2}{n} = \frac{\sum u_i^2}{n} - 2\frac{\sum u_i v_i}{n} + \frac{\sum v_i^2}{n} = 1 - 2r + 1 = 2(1 - r) \]
+De aquí, \(1 - r \ge 0\), es decir, \(r \le 1\).</li>
+<li>Con la suma en vez de la resta: \(0 \le \frac{\sum (u_i + v_i)^2}{n} = 2(1 + r)\), luego \(r \ge -1\).</li>
+</ol>
+<p>El paso 1 deja además una lectura útil: <b>la correlación es la covarianza de las variables tipificadas</b>.</p>
+</div>
+
+<p>Propiedades que se preguntan:</p>
+<ul>
+<li><b>Adimensional</b> y <b>simétrico</b>: \(r_{xy} = r_{yx}\).</li>
+<li><b>Invariante ante cambios de origen y de escala</b> positivos. Pasar las horas a minutos o la nota a escala 0–100 no altera \(r\). Si se multiplica <b>una</b> variable por un número negativo, \(r\) cambia de signo pero no de valor absoluto.</li>
+<li>Tiene <b>el mismo signo</b> que la covarianza y que la pendiente de la recta de regresión.</li>
+<li>La <b>fuerza</b> la da el valor absoluto: \(r = -0{,}9\) indica una relación más fuerte que \(r = 0{,}6\).</li>
+<li>Es muy <b>sensible a valores atípicos</b>.</li>
+<li>Independencia implica \(r = 0\), pero \(r = 0\) <b>no</b> implica independencia.</li>
+</ul>
+
+<h3>La recta de regresión por mínimos cuadrados</h3>
+
+<p>Si la nube de puntos se parece a una recta, se puede resumir con ella y usarla para <b>predecir</b> \(y\) (variable dependiente) a partir de \(x\) (independiente o explicativa): \(\hat{y} = a + bx\), donde \(b\) es la <b>pendiente</b> y \(a\) la <b>ordenada en el origen</b>. Para cada individuo, la diferencia entre lo observado y lo predicho es el <span class="term">residuo</span>, \(e_i = y_i - \hat{y}_i\). El criterio de <b>mínimos cuadrados</b> elige la recta que hace mínima la suma de los cuadrados de los residuos.</p>
+
+<div class="formula">\[ b = \frac{s_{xy}}{s_x^2} \qquad\qquad a = \bar{y} - b\,\bar{x} \]</div>
+
+<div class="caja demo" data-titulo="Deducción de la recta de regresión (sin derivadas)">
+<ol class="pasos">
+<li>Se quiere minimizar \(S = \sum (y_i - a - b x_i)^2\). Para una pendiente \(b\) fijada, se definen los números \(w_i = y_i - b x_i\); entonces \(S = \sum (w_i - a)^2\).</li>
+<li>Se sabe que la suma de cuadrados respecto de una constante es mínima cuando esa constante es la media. Por tanto \(a = \bar{w} = \bar{y} - b\bar{x}\). Primera fórmula demostrada.</li>
+<li>Se sustituye: \(y_i - a - bx_i = (y_i - \bar{y}) - b(x_i - \bar{x})\). Elevando al cuadrado, sumando y dividiendo por \(n\):
+\[ \frac{S}{n} = s_y^2 - 2b\,s_{xy} + b^2 s_x^2 \]</li>
+<li>Es una parábola en \(b\). Se completa el cuadrado:
+\[ \frac{S}{n} = s_x^2\left(b - \frac{s_{xy}}{s_x^2}\right)^2 + s_y^2 - \frac{s_{xy}^2}{s_x^2} \]
+(Desarrollando el paréntesis se recupera la expresión anterior.)</li>
+<li>El único término que depende de \(b\) es un cuadrado, cuyo mínimo es 0 y se alcanza en \(b = s_{xy}/s_x^2\). Segunda fórmula demostrada.</li>
+<li>De propina, el valor mínimo es \(\dfrac{S}{n} = s_y^2 - \dfrac{s_{xy}^2}{s_x^2} = s_y^2(1 - r^2)\): la <b>varianza residual</b>.</li>
+</ol>
+</div>
+
+<div class="caja ejemplo" data-titulo="Recta de la nota sobre las horas de estudio">
+<p>\(b = 2{,}4/8 = 0{,}3\); \(a = 6 - 0{,}3\cdot 6 = 4{,}2\). Recta: \(\hat{y} = 4{,}2 + 0{,}3x\).</p>
+<ul>
+<li><b>Pendiente</b>: por cada hora más de estudio semanal, la nota <b>predicha</b> aumenta 0,3 puntos.</li>
+<li><b>Ordenada</b>: nota predicha con 0 horas, 4,2. Solo tiene interpretación real si \(x = 0\) es posible y está cerca de los datos.</li>
+<li><b>Predicción</b> para 7 horas: \(4{,}2 + 0{,}3\cdot 7 = 6{,}3\).</li>
+<li><b>Residuo</b> del estudiante con 4 horas y nota 6: \(\hat{y} = 5{,}4\); \(e = 6 - 5{,}4 = 0{,}6\): ha sacado 0,6 puntos más de lo que predice la recta.</li>
+</ul>
+</div>
+
+<figure>
+<!--FIG:regresion-->
+<svg viewBox="0 0 680 305" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="305" fill="#ffffff"/>
+<line x1="75.0" y1="260.0" x2="455.0" y2="260.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="71.0" y1="260.0" x2="75.0" y2="260.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="68.0" y="264.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">2</text>
+<line x1="75.0" y1="226.4" x2="455.0" y2="226.4" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="71.0" y1="226.4" x2="75.0" y2="226.4" stroke="#4a5a6a" stroke-width="1"/>
+<text x="68.0" y="230.4" font-size="11.5" fill="#4a5a6a" text-anchor="end">3</text>
+<line x1="75.0" y1="192.9" x2="455.0" y2="192.9" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="71.0" y1="192.9" x2="75.0" y2="192.9" stroke="#4a5a6a" stroke-width="1"/>
+<text x="68.0" y="196.9" font-size="11.5" fill="#4a5a6a" text-anchor="end">4</text>
+<line x1="75.0" y1="159.3" x2="455.0" y2="159.3" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="71.0" y1="159.3" x2="75.0" y2="159.3" stroke="#4a5a6a" stroke-width="1"/>
+<text x="68.0" y="163.3" font-size="11.5" fill="#4a5a6a" text-anchor="end">5</text>
+<line x1="75.0" y1="125.7" x2="455.0" y2="125.7" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="71.0" y1="125.7" x2="75.0" y2="125.7" stroke="#4a5a6a" stroke-width="1"/>
+<text x="68.0" y="129.7" font-size="11.5" fill="#4a5a6a" text-anchor="end">6</text>
+<line x1="75.0" y1="92.1" x2="455.0" y2="92.1" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="71.0" y1="92.1" x2="75.0" y2="92.1" stroke="#4a5a6a" stroke-width="1"/>
+<text x="68.0" y="96.1" font-size="11.5" fill="#4a5a6a" text-anchor="end">7</text>
+<line x1="75.0" y1="58.6" x2="455.0" y2="58.6" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="71.0" y1="58.6" x2="75.0" y2="58.6" stroke="#4a5a6a" stroke-width="1"/>
+<text x="68.0" y="62.6" font-size="11.5" fill="#4a5a6a" text-anchor="end">8</text>
+<line x1="75.0" y1="25.0" x2="455.0" y2="25.0" stroke="#e3e8ee" stroke-width="0.8"/>
+<line x1="71.0" y1="25.0" x2="75.0" y2="25.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="68.0" y="29.0" font-size="11.5" fill="#4a5a6a" text-anchor="end">9</text>
+<line x1="75.0" y1="260.0" x2="75.0" y2="264.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="75.0" y="277.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">0</text>
+<line x1="138.3" y1="260.0" x2="138.3" y2="264.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="138.3" y="277.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">2</text>
+<line x1="201.7" y1="260.0" x2="201.7" y2="264.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="201.7" y="277.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">4</text>
+<line x1="265.0" y1="260.0" x2="265.0" y2="264.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="265.0" y="277.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">6</text>
+<line x1="328.3" y1="260.0" x2="328.3" y2="264.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="328.3" y="277.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">8</text>
+<line x1="391.7" y1="260.0" x2="391.7" y2="264.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="391.7" y="277.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">10</text>
+<line x1="455.0" y1="260.0" x2="455.0" y2="264.0" stroke="#4a5a6a" stroke-width="1"/>
+<text x="455.0" y="277.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">12</text>
+<line x1="75.0" y1="260.0" x2="455.0" y2="260.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<line x1="75.0" y1="25.0" x2="75.0" y2="260.0" stroke="#4a5a6a" stroke-width="1.4"/>
+<text x="265.0" y="296.0" font-size="12" fill="#1c2733" text-anchor="middle">X: horas de estudio semanales</text>
+<text transform="translate(35.0,142.5) rotate(-90)" font-size="12" fill="#1c2733" text-anchor="middle">Y: nota</text>
+<line x1="75.0" y1="186.1" x2="455.0" y2="65.3" stroke="#1f3a5f" stroke-width="2.4"/>
+<line x1="138.3" y1="192.9" x2="138.3" y2="166.0" stroke="#b3261e" stroke-width="1.8"/>
+<circle cx="138.3" cy="192.9" r="5" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="138.3" cy="166.0" r="3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="145.3" y="183.4" font-size="11.5" fill="#b3261e" text-anchor="start" font-weight="600">−0,8</text>
+<line x1="201.7" y1="125.7" x2="201.7" y2="145.9" stroke="#b3261e" stroke-width="1.8"/>
+<circle cx="201.7" cy="125.7" r="5" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="201.7" cy="145.9" r="3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="208.7" y="139.8" font-size="11.5" fill="#b3261e" text-anchor="start" font-weight="600">0,6</text>
+<line x1="265.0" y1="92.1" x2="265.0" y2="125.7" stroke="#b3261e" stroke-width="1.8"/>
+<circle cx="265.0" cy="92.1" r="5" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="265.0" cy="125.7" r="3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="272.0" y="112.9" font-size="11.5" fill="#b3261e" text-anchor="start" font-weight="600">1,0</text>
+<line x1="328.3" y1="125.7" x2="328.3" y2="105.6" stroke="#b3261e" stroke-width="1.8"/>
+<circle cx="328.3" cy="125.7" r="5" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="328.3" cy="105.6" r="3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="335.3" y="119.6" font-size="11.5" fill="#b3261e" text-anchor="start" font-weight="600">−0,6</text>
+<line x1="391.7" y1="92.1" x2="391.7" y2="85.4" stroke="#b3261e" stroke-width="1.8"/>
+<circle cx="391.7" cy="92.1" r="5" fill="#b45309" stroke="none" stroke-width="1"/>
+<circle cx="391.7" cy="85.4" r="3" fill="#1f3a5f" stroke="none" stroke-width="1"/>
+<text x="398.7" y="92.8" font-size="11.5" fill="#b3261e" text-anchor="start" font-weight="600">−0,2</text>
+<circle cx="265.0" cy="125.7" r="6.5" fill="none" stroke="#0f766e" stroke-width="2"/>
+<text x="267.0" y="149.7" font-size="11.5" fill="#0f766e" text-anchor="start" font-weight="600">(x̄ ; ȳ) = (6 ; 6)</text>
+<text x="372.7" y="50.2" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">ŷ = 4,2 + 0,3·x</text>
+<line x1="75.0" y1="186.1" x2="75.0" y2="186.1" stroke="#1f3a5f" stroke-width="1"/>
+<text x="81.0" y="202.1" font-size="11.5" fill="#1f3a5f" text-anchor="start">a = 4,2</text>
+<text x="480.0" y="42.0" font-size="11.8" fill="#1f3a5f" text-anchor="start" font-weight="700">Mínimos cuadrados</text>
+<text x="480.0" y="58.5" font-size="11.8" fill="#1c2733" text-anchor="start">La recta elegida es la que hace</text>
+<text x="480.0" y="75.0" font-size="11.8" fill="#1c2733" text-anchor="start">mínima la suma de los cuadrados</text>
+<text x="480.0" y="91.5" font-size="11.8" fill="#1c2733" text-anchor="start">de los residuos (segmentos rojos):</text>
+<text x="480.0" y="124.5" font-size="11.8" fill="#b3261e" text-anchor="start" font-weight="700">eᵢ = yᵢ − ŷᵢ</text>
+<text x="480.0" y="141.0" font-size="11.8" fill="#1c2733" text-anchor="start">Σeᵢ = 0</text>
+<text x="480.0" y="157.5" font-size="11.8" fill="#1c2733" text-anchor="start">Σeᵢ² = 2,4</text>
+<text x="480.0" y="190.5" font-size="11.8" fill="#1c2733" text-anchor="start" font-weight="600">Pendiente b = s_xy / s_x² = 0,3</text>
+<text x="480.0" y="207.0" font-size="11.8" fill="#1c2733" text-anchor="start" font-weight="600">Ordenada a = ȳ − b·x̄ = 4,2</text>
+<text x="480.0" y="223.5" font-size="11.8" fill="#0f766e" text-anchor="start" font-weight="700">r = 0,775;  R² = 0,60</text>
+<text x="480.0" y="256.5" font-size="11.8" fill="#4a5a6a" text-anchor="start">La recta siempre pasa por</text>
+<text x="480.0" y="273.0" font-size="11.8" fill="#4a5a6a" text-anchor="start">el punto (x̄ ; ȳ).</text>
+</svg>
+<!--/FIG:regresion-->
+<figcaption>Recta de regresión de la nota sobre las horas de estudio. Los segmentos verticales son los residuos, cuya suma es 0.</figcaption>
+</figure>
+
+<p>Propiedades: la recta pasa siempre por el punto de medias \((\bar{x}, \bar{y})\); los residuos suman 0; la pendiente se puede escribir también como \(b = r\,\frac{s_y}{s_x}\), lo que confirma que tiene el signo de \(r\).</p>
+
+<p><b>Hay dos rectas, no una.</b> La recta de \(y\) sobre \(x\) minimiza distancias verticales; la de \(x\) sobre \(y\), horizontales, y su pendiente es \(b' = s_{xy}/s_y^2\). En el ejemplo, \(b' = 2{,}4/1{,}2 = 2\) y \(\hat{x} = -6 + 2y\). No es la primera recta «despejada». Las dos se cortan en \((\bar{x},\bar{y})\) y solo coinciden si \(|r| = 1\). El producto de las pendientes es \(b\,b' = \frac{s_{xy}^2}{s_x^2 s_y^2} = r^2\): \(0{,}3\cdot 2 = 0{,}6\).</p>
+
+<h3>El coeficiente de determinación R²</h3>
+
+<p>¿Cómo de buena es la recta? La varianza de \(y\) se descompone en la parte que la recta explica y la residual. Como la residual es \(s_y^2(1 - r^2)\), la explicada es \(s_y^2 r^2\), y su proporción sobre el total es el <span class="term">coeficiente de determinación</span>:</p>
+
+<div class="formula">\[ R^2 = \frac{\text{varianza explicada}}{\text{varianza total}} = 1 - \frac{\text{varianza residual}}{\text{varianza total}} \qquad \text{(regresión lineal simple: } R^2 = r^2\text{)} \]</div>
+
+<p>En el ejemplo, \(R^2 = 0{,}775^2 = 0{,}60\): las horas de estudio explican el <b>60 %</b> de la variabilidad de las notas; el 40 % restante se debe a otros factores. Comprobación: residuos −0,8; 0,6; 1; −0,6; −0,2, cuadrados 0,64 + 0,36 + 1 + 0,36 + 0,04 = 2,4; varianza residual \(2{,}4/5 = 0{,}48\); \(1 - 0{,}48/1{,}2 = 0{,}6\).</p>
+
+<p>\(R^2\) está entre 0 y 1 y no informa del signo de la relación. Si \(R^2 = 0{,}81\), \(r\) puede ser 0,9 o −0,9: hay que mirar la pendiente. Y un \(r = 0{,}5\), que parece notable, solo explica el 25 % de la variabilidad.</p>
+
+<div class="caja error" data-titulo="Extrapolar">
+<p>La recta es fiable <b>dentro</b> del recorrido observado de \(x\) (entre 2 y 10 horas). Para 30 horas predeciría \(4{,}2 + 9 = 13{,}2\), una nota imposible. Predecir fuera del recorrido se llama <b>extrapolar</b> y carece de garantías.</p>
+</div>
+
+<h3>Correlación por rangos de Spearman</h3>
+
+<p>El coeficiente de <span class="term">Spearman</span>, \(r_s\) o \(\rho\), es el de Pearson aplicado a los <b>rangos</b> (posiciones 1.º, 2.º, 3.º…) en lugar de a los valores. Se usa con variables <b>ordinales</b>, cuando hay valores atípicos o cuando la relación es creciente pero no recta: mide relación <b>monótona</b>. Si no hay empates se simplifica en</p>
+
+<div class="formula">\[ r_s = 1 - \frac{6\sum d_i^2}{n(n^2-1)} \qquad d_i = \text{diferencia entre los dos rangos del individuo } i \]</div>
+
+<div class="caja ejemplo" data-titulo="¿Ordenan igual dos evaluadores?">
+<p>Cinco proyectos ordenados por dos evaluadores. Evaluador 1: 1, 2, 3, 4, 5. Evaluador 2: 2, 1, 4, 3, 5. Diferencias: −1, 1, −1, 1, 0; cuadrados 1, 1, 1, 1, 0, suma 4.</p>
+<p>\[ r_s = 1 - \frac{6\cdot 4}{5\,(25-1)} = 1 - \frac{24}{120} = 0{,}8 \]</p>
+<p>Concordancia alta. Si los órdenes fueran idénticos, \(\sum d^2 = 0\) y \(r_s = 1\); si fueran exactamente inversos, \(r_s = -1\).</p>
+</div>
+
+<h3>Correlación no implica causalidad</h3>
+
+<p>Que dos variables estén correlacionadas solo dice que varían conjuntamente. La explicación puede ser:</p>
+<table class="compacta">
+<thead><tr><th>Explicación</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>X causa Y</td><td>Más estudio, mejor nota</td></tr>
+<tr><td>Y causa X (causalidad inversa)</td><td>Quien ya va bien se motiva y estudia más</td></tr>
+<tr><td><b>Variable de confusión</b>: Z causa ambas (<b>correlación espuria</b>)</td><td>Venta de helados y ahogamientos: ambas suben con el calor</td></tr>
+<tr><td>Casualidad</td><td>Frecuente si se prueban muchas parejas de variables con pocos datos</td></tr>
+</tbody>
+</table>
+<p>Una causa solo se puede establecer con un diseño adecuado (idealmente un <b>experimento</b> con asignación aleatoria) o, en estudios observacionales, controlando las variables de confusión.</p>
+
+<p>Un caso extremo es la <span class="term">paradoja de Simpson</span>: una relación que se aprecia en todos los subgrupos puede desaparecer o invertirse al juntarlos. Ejemplo: la asignatura A aprueba más que la B tanto en el grupo de mañana (90 % frente a 80 %) como en el de tarde (40 % frente a 30 %), pero si casi todo el alumnado de A va por la tarde (90 de 100) y casi todo el de B por la mañana (90 de 100), en el total A aprueba \(0{,}9\cdot10 + 0{,}4\cdot 90 = 45\) de 100 y B, \(0{,}8\cdot 90 + 0{,}3\cdot 10 = 75\) de 100. La variable «turno» lo distorsiona todo. Moraleja para los informes de calidad: antes de comparar titulaciones hay que mirar si los grupos son comparables.</p>
+
+<div class="caja resumen" data-titulo="Dos variables">
+<ul>
+<li>Contingencia: conjunta (sobre \(n\)), marginal (totales), condicionada (sobre la fila o columna). Esperada = fila × columna / \(n\).</li>
+<li>\(s_{xy} = \overline{xy} - \bar{x}\bar{y}\): signo sí, tamaño no. \(r = s_{xy}/(s_x s_y)\), entre −1 y 1, sin unidades.</li>
+<li>\(b = s_{xy}/s_x^2\); \(a = \bar{y} - b\bar{x}\); la recta pasa por \((\bar{x},\bar{y})\); \(R^2 = r^2\) = proporción de varianza explicada.</li>
+<li>Spearman: rangos, variables ordinales, relación monótona.</li>
+<li>\(r = 0\) no es independencia; correlación no es causalidad.</li>
+</ul>
+</div>

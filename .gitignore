@@ -1,0 +1,19 @@
+# Dependencias y temporales de la compilación (se regeneran con `npm install` y `node build.mjs`)
+herramientas/node_modules/
+herramientas/.tmp/
+herramientas/.tmp_*
+**/__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bak
+
+# Configuración local de editores y asistentes
+.claude/
+.vscode/
+.idea/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store

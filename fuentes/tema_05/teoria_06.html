@@ -1,0 +1,235 @@
+<h2>Manipulación de datos: el DML</h2>
+
+<p>El lenguaje de manipulación de datos modifica el <b>contenido</b> de las tablas, no su estructura. Sus cuatro sentencias son <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> y <code>MERGE</code>. Todas respetan las restricciones de integridad: si una fila las incumple, la sentencia completa falla y no cambia nada.</p>
+
+<h3>INSERT: añadir filas</h3>
+
+<pre><code><span class="k">INSERT</span> <span class="k">INTO</span> tabla [(columna1, columna2, …)] <span class="k">VALUES</span> (valor1, valor2, …) [, (…), …];
+<span class="k">INSERT</span> <span class="k">INTO</span> tabla [(columnas)] <span class="k">SELECT</span> …;</code></pre>
+
+<pre><code><span class="c">-- Se indican las columnas: las que faltan toman su DEFAULT o NULL</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> encuesta (id_enc, cod, curso_acad) <span class="k">VALUES</span> (<span class="n">6</span>, <span class="s">'PSI102'</span>, <span class="s">'2025-26'</span>);
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> encuesta <span class="k">WHERE</span> id_enc = <span class="n">6</span>;</code></pre>
+<pre class="salida">id_enc  cod     curso_acad  estado
+------  ------  ----------  --------
+6       PSI102  2025-26     borrador
+(1 fila)</pre>
+
+<ul>
+<li>Si se omite la lista de columnas, hay que dar un valor para <b>todas</b>, en el orden en que se definieron.</li>
+<li>Si falta una columna <code>NOT NULL</code> sin <code>DEFAULT</code>, la sentencia falla.</li>
+<li>Con una sola sentencia se insertan varias filas, separando los paréntesis con comas.</li>
+<li>Con <code>INSERT … SELECT</code> (sin <code>VALUES</code>) se copian filas de otras tablas. La tabla de destino debe existir.</li>
+</ul>
+
+<pre><code><span class="c">-- Crear en borrador una encuesta para cada asignatura que aún no la tiene</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> encuesta (id_enc, cod, curso_acad)
+<span class="k">SELECT</span> <span class="n">5</span> + <span class="k">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> a.cod), a.cod, <span class="s">'2025-26'</span>
+<span class="k">FROM</span> asignatura a
+<span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (<span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> encuesta e <span class="k">WHERE</span> e.cod = a.cod);
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> encuesta <span class="k">WHERE</span> id_enc &gt; <span class="n">5</span>;</code></pre>
+<pre class="salida">id_enc  cod     curso_acad  estado
+------  ------  ----------  --------
+6       DER102  2025-26     borrador
+7       PSI102  2025-26     borrador
+(2 filas)</pre>
+
+<h3>UPDATE: modificar filas</h3>
+
+<pre><code><span class="k">UPDATE</span> tabla <span class="k">SET</span> columna1 = expresión1 [, columna2 = expresión2, …] [<span class="k">WHERE</span> condición];</code></pre>
+
+<pre><code><span class="c">-- Sumar 0,5 a las notas de DER101</span>
+<span class="k">UPDATE</span> matricula <span class="k">SET</span> nota = nota + <span class="n">0.5</span> <span class="k">WHERE</span> cod = <span class="s">'DER101'</span>;
+
+<span class="k">SELECT</span> nia, cod, nota <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod = <span class="s">'DER101'</span>;</code></pre>
+<pre class="salida">nia   cod     nota
+----  ------  ----
+1005  DER101  8.0
+1006  DER101  4.0
+(2 filas)</pre>
+
+<ul>
+<li>Las expresiones de la derecha usan los valores <b>anteriores</b> a la modificación. Por eso <code>SET a = b, b = a</code> intercambia las dos columnas en el SQL estándar (MySQL es una excepción: evalúa de izquierda a derecha).</li>
+<li>Una nota nula sigue siendo nula después de sumarle 0,5.</li>
+<li>Para vaciar un campo se escribe <code>SET nota = NULL</code>: en la cláusula <code>SET</code>, el signo <code>=</code> es una asignación, no una comparación.</li>
+<li>El valor puede venir de una subconsulta: <code>SET id_prof = (SELECT id_prof FROM profesor WHERE nombre = 'Jordi Vidal')</code>.</li>
+</ul>
+
+<h3>DELETE: borrar filas</h3>
+
+<pre><code><span class="k">DELETE</span> <span class="k">FROM</span> tabla [<span class="k">WHERE</span> condición];</code></pre>
+
+<pre><code><span class="k">DELETE</span> <span class="k">FROM</span> respuesta <span class="k">WHERE</span> valor <span class="k">IS</span> <span class="k">NULL</span>;
+
+<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">AS</span> quedan <span class="k">FROM</span> respuesta;</code></pre>
+<pre class="salida">quedan
+------
+11
+(1 fila)</pre>
+
+<div class="caja error" data-titulo="Olvidar el WHERE">
+<p><code>UPDATE matricula SET nota = 5;</code> pone un 5 a <b>todas</b> las matrículas, y <code>DELETE FROM matricula;</code> las borra todas. Las dos sentencias son correctas y no dan ningún aviso. La costumbre segura: ejecutar primero un <code>SELECT</code> con la misma condición, comprobar las filas, y trabajar dentro de una transacción para poder deshacer.</p>
+<p>Otro fallo típico: <code>DELETE nota FROM matricula …</code>. <code>DELETE</code> elimina <b>filas completas</b>; para borrar el valor de una columna se usa <code>UPDATE … SET nota = NULL</code>.</p>
+</div>
+
+<h3>DELETE, TRUNCATE y DROP</h3>
+
+<table class="compacta">
+<thead><tr><th></th><th><code>DELETE FROM t</code></th><th><code>TRUNCATE TABLE t</code></th><th><code>DROP TABLE t</code></th></tr></thead>
+<tbody>
+<tr><td>Sublenguaje</td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+<tr><td>Qué elimina</td><td>Filas (todas o algunas)</td><td>Todas las filas</td><td>Filas <b>y estructura</b></td></tr>
+<tr><td>¿Admite <code>WHERE</code>?</td><td>Sí</td><td>No</td><td>No</td></tr>
+<tr><td>¿Sigue existiendo la tabla?</td><td>Sí</td><td>Sí, vacía</td><td>No</td></tr>
+<tr><td>¿Activa los disparadores de borrado de filas?</td><td>Sí</td><td>No</td><td>No</td></tr>
+<tr><td>Velocidad con muchas filas</td><td>Menor: registra fila a fila</td><td>Mayor</td><td>Mayor</td></tr>
+<tr><td>¿Se puede deshacer con <code>ROLLBACK</code>?</td><td>Sí</td><td>Depende: en Oracle y MySQL, no; en SQL Server y PostgreSQL, sí</td><td>Igual que <code>TRUNCATE</code></td></tr>
+<tr><td>Contador de identidad</td><td>No se reinicia</td><td>Suele reiniciarse (SQL Server, MySQL) o puede pedirse (<code>RESTART IDENTITY</code>)</td><td>Desaparece</td></tr>
+</tbody>
+</table>
+
+<p>En general, <code>TRUNCATE</code> tampoco se permite sobre una tabla a la que apuntan claves ajenas de otras.</p>
+
+<h3>MERGE: insertar o modificar en una sola sentencia</h3>
+
+<p><code>MERGE</code> (SQL:2003) compara una tabla de destino con un origen: las filas que coinciden se modifican y las que no, se insertan. En la jerga se llama <i>upsert</i> (<i>update</i> + <i>insert</i>), y es habitual en las cargas periódicas de un almacén de datos.</p>
+
+<pre><code><span class="k">MERGE</span> <span class="k">INTO</span> estudiante <span class="k">AS</span> d
+<span class="k">USING</span> carga_matricula <span class="k">AS</span> o
+   <span class="k">ON</span> (d.nia = o.nia)
+<span class="k">WHEN</span> <span class="k">MATCHED</span> <span class="k">THEN</span>
+   <span class="k">UPDATE</span> <span class="k">SET</span> email = o.email, id_tit = o.id_tit
+<span class="k">WHEN</span> <span class="k">NOT</span> <span class="k">MATCHED</span> <span class="k">THEN</span>
+   <span class="k">INSERT</span> (nia, nombre, f_nac, email, id_tit)
+   <span class="k">VALUES</span> (o.nia, o.nombre, o.f_nac, o.email, o.id_tit);</code></pre>
+
+<p>Lo ofrecen Oracle, SQL Server, Db2 y PostgreSQL (desde la versión 15). MySQL usa <code>INSERT … ON DUPLICATE KEY UPDATE</code>; SQLite y PostgreSQL, <code>INSERT … ON CONFLICT DO UPDATE</code>. Access no lo tiene.</p>
+
+<h3>Disparadores y rutinas almacenadas</h3>
+
+<p>Un <span class="term">disparador</span> (<i>trigger</i>) es un bloque de código que el SGBD ejecuta <b>automáticamente</b> cuando ocurre un evento (<code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code>) sobre una tabla, antes (<code>BEFORE</code>), después (<code>AFTER</code>) o en lugar (<code>INSTEAD OF</code>) de la operación. Sirve para auditorías y reglas que no caben en un <code>CHECK</code>.</p>
+
+<pre><code><span class="k">CREATE</span> <span class="k">TABLE</span> auditoria (nia <span class="k">INTEGER</span>, cod <span class="k">CHAR</span>(<span class="n">6</span>), antes <span class="k">REAL</span>, despues <span class="k">REAL</span>);
+
+<span class="k">CREATE</span> <span class="k">TRIGGER</span> t_nota <span class="k">AFTER</span> <span class="k">UPDATE</span> <span class="k">OF</span> nota <span class="k">ON</span> matricula
+<span class="k">FOR</span> <span class="k">EACH</span> <span class="k">ROW</span>
+<span class="k">BEGIN</span>
+  <span class="k">INSERT</span> <span class="k">INTO</span> auditoria <span class="k">VALUES</span> (<span class="k">OLD</span>.nia, <span class="k">OLD</span>.cod, <span class="k">OLD</span>.nota, <span class="k">NEW</span>.nota);
+<span class="k">END</span>;
+
+<span class="k">UPDATE</span> matricula <span class="k">SET</span> nota = <span class="n">5</span> <span class="k">WHERE</span> nia = <span class="n">1006</span> <span class="k">AND</span> cod = <span class="s">'DER101'</span>;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> auditoria;</code></pre>
+<pre class="salida">nia   cod     antes  despues
+----  ------  -----  -------
+1006  DER101  3.5    5.0
+(1 fila)</pre>
+
+<table class="compacta">
+<thead><tr><th></th><th>Procedimiento almacenado</th><th>Función</th><th>Disparador</th></tr></thead>
+<tbody>
+<tr><td>Cómo se ejecuta</td><td>Se llama: <code>CALL</code></td><td>Dentro de una expresión: <code>SELECT f(x)</code></td><td>Solo, al producirse el evento</td></tr>
+<tr><td>¿Devuelve un valor?</td><td>No obligatoriamente (parámetros de salida)</td><td>Sí, uno</td><td>No</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="DML">
+<ul>
+<li><code>INSERT INTO … VALUES</code> o <code>INSERT INTO … SELECT</code>; <code>UPDATE … SET … WHERE</code>; <code>DELETE FROM … WHERE</code>; <code>MERGE</code>.</li>
+<li>Sin <code>WHERE</code>, <code>UPDATE</code> y <code>DELETE</code> afectan a toda la tabla.</li>
+<li><code>DELETE</code> borra filas (DML, con <code>WHERE</code>); <code>TRUNCATE</code> vacía (DDL, sin <code>WHERE</code>); <code>DROP</code> elimina la tabla.</li>
+<li>Disparador: se ejecuta solo ante un evento. Procedimiento: se llama.</li>
+</ul>
+</div>
+
+<h2>Control de transacciones: el TCL</h2>
+
+<p>Una <span class="term">transacción</span> es un grupo de operaciones que se ejecuta como una unidad: o todas o ninguna. Sus propiedades ACID, las anomalías de concurrencia, los bloqueos y la recuperación se explican en el tema 4; aquí interesa la sintaxis.</p>
+
+<table class="compacta">
+<thead><tr><th>Sentencia</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td><code>START TRANSACTION</code> (<code>BEGIN</code> en varios gestores)</td><td>Inicia la transacción. En el estándar comienza también de forma implícita con la primera sentencia.</td></tr>
+<tr><td><code>COMMIT [WORK]</code></td><td>Confirma: los cambios son permanentes y visibles para los demás.</td></tr>
+<tr><td><code>ROLLBACK [WORK]</code></td><td>Deshace todos los cambios desde el inicio de la transacción.</td></tr>
+<tr><td><code>SAVEPOINT nombre</code></td><td>Marca un punto intermedio.</td></tr>
+<tr><td><code>ROLLBACK TO SAVEPOINT nombre</code></td><td>Deshace solo lo posterior a ese punto; la transacción <b>sigue abierta</b>.</td></tr>
+<tr><td><code>SET TRANSACTION ISOLATION LEVEL …</code></td><td>Fija el nivel de aislamiento.</td></tr>
+</tbody>
+</table>
+
+<pre><code><span class="k">BEGIN</span>;
+<span class="k">UPDATE</span> matricula <span class="k">SET</span> nota = <span class="n">6</span> <span class="k">WHERE</span> nia = <span class="n">1002</span> <span class="k">AND</span> cod = <span class="s">'MAT102'</span>;
+<span class="k">SAVEPOINT</span> sp1;
+<span class="k">DELETE</span> <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod = <span class="s">'PSI101'</span>;
+<span class="k">ROLLBACK</span> <span class="k">TO</span> <span class="k">SAVEPOINT</span> sp1;
+<span class="k">COMMIT</span>;
+
+<span class="k">SELECT</span> (<span class="k">SELECT</span> nota <span class="k">FROM</span> matricula <span class="k">WHERE</span> nia = <span class="n">1002</span> <span class="k">AND</span> cod = <span class="s">'MAT102'</span>) <span class="k">AS</span> nota_1002,
+       (<span class="k">SELECT</span> <span class="k">COUNT</span>(*) <span class="k">FROM</span> matricula <span class="k">WHERE</span> cod = <span class="s">'PSI101'</span>) <span class="k">AS</span> filas_psi101;</code></pre>
+<pre class="salida">nota_1002  filas_psi101
+---------  ------------
+6.0        3
+(1 fila)</pre>
+
+<p>El cambio de nota, anterior al punto de guardado, se confirma; el borrado, posterior, se deshace.</p>
+
+<table class="compacta">
+<thead><tr><th>Nivel de aislamiento</th><th>Lectura sucia</th><th>No repetible</th><th>Fantasma</th></tr></thead>
+<tbody>
+<tr><td><code>READ UNCOMMITTED</code></td><td>Posible</td><td>Posible</td><td>Posible</td></tr>
+<tr><td><code>READ COMMITTED</code></td><td>No</td><td>Posible</td><td>Posible</td></tr>
+<tr><td><code>REPEATABLE READ</code></td><td>No</td><td>No</td><td>Posible</td></tr>
+<tr><td><code>SERIALIZABLE</code></td><td>No</td><td>No</td><td>No</td></tr>
+</tbody>
+</table>
+
+<ul>
+<li><b>Autoconfirmación</b> (<i>autocommit</i>): muchos gestores confirman cada sentencia por separado si no se ha abierto una transacción de forma explícita. En ese modo no hay nada que deshacer.</li>
+<li>En Oracle y MySQL, una sentencia DDL provoca un <b>COMMIT implícito</b>: confirma también lo que estuviera pendiente.</li>
+<li>Después de un <code>COMMIT</code>, <code>ROLLBACK</code> ya no puede deshacer esos cambios.</li>
+</ul>
+
+<h2>Control de acceso: el DCL</h2>
+
+<p>El lenguaje de control de datos administra los <span class="term">privilegios</span>: qué puede hacer cada usuario con cada objeto. Es una pieza de la protección de datos (tema 3): el acceso de cada persona debe limitarse a lo que necesita para su función, el <b>principio de mínimo privilegio</b>.</p>
+
+<pre><code><span class="k">GRANT</span>  privilegios <span class="k">ON</span> objeto <span class="k">TO</span>   usuario_o_rol [<span class="k">WITH</span> <span class="k">GRANT</span> <span class="k">OPTION</span>];
+<span class="k">REVOKE</span> [<span class="k">GRANT</span> <span class="k">OPTION</span> <span class="k">FOR</span>] privilegios <span class="k">ON</span> objeto <span class="k">FROM</span> usuario_o_rol [<span class="k">CASCADE</span> | <span class="k">RESTRICT</span>];</code></pre>
+
+<table class="compacta">
+<thead><tr><th>Privilegio</th><th>Permite</th></tr></thead>
+<tbody>
+<tr><td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Consultar, añadir, modificar o borrar filas. <code>INSERT</code> y <code>UPDATE</code> pueden limitarse a ciertas columnas: <code>UPDATE (estado)</code>.</td></tr>
+<tr><td><code>REFERENCES</code></td><td>Crear claves ajenas que apunten a la tabla.</td></tr>
+<tr><td><code>EXECUTE</code></td><td>Ejecutar un procedimiento o función.</td></tr>
+<tr><td><code>USAGE</code></td><td>Usar un dominio, una secuencia u otro objeto.</td></tr>
+<tr><td><code>ALL PRIVILEGES</code></td><td>Todos los que quien los concede puede conceder.</td></tr>
+</tbody>
+</table>
+
+<pre><code><span class="k">CREATE</span> <span class="k">ROLE</span> analista;                                     <span class="c">-- rol: conjunto de privilegios con nombre</span>
+<span class="k">GRANT</span> <span class="k">SELECT</span> <span class="k">ON</span> encuesta <span class="k">TO</span> analista;
+<span class="k">GRANT</span> <span class="k">SELECT</span> <span class="k">ON</span> respuesta <span class="k">TO</span> analista;
+<span class="k">GRANT</span> <span class="k">UPDATE</span> (estado) <span class="k">ON</span> encuesta <span class="k">TO</span> analista;            <span class="c">-- solo esa columna</span>
+<span class="k">GRANT</span> analista <span class="k">TO</span> nuria;                                  <span class="c">-- el rol se concede a la usuaria</span>
+<span class="k">GRANT</span> <span class="k">SELECT</span> <span class="k">ON</span> v_indicadores <span class="k">TO</span> <span class="k">PUBLIC</span>;                  <span class="c">-- a todos los usuarios</span>
+<span class="k">REVOKE</span> <span class="k">UPDATE</span> (estado) <span class="k">ON</span> encuesta <span class="k">FROM</span> analista;</code></pre>
+
+<ul>
+<li><code>WITH GRANT OPTION</code>: quien recibe el privilegio puede, a su vez, concederlo. Para los roles, la opción equivalente es <code>WITH ADMIN OPTION</code>.</li>
+<li><code>REVOKE … CASCADE</code> retira también los privilegios que esa persona había concedido; con <code>RESTRICT</code>, la operación se rechaza si los hay.</li>
+<li>Un <b>rol</b> agrupa privilegios: se asigna a las personas según su puesto, y un cambio en el rol afecta a todas ellas.</li>
+<li>Una <b>vista</b> combinada con <code>GRANT</code> da acceso a ciertas columnas o filas sin abrir la tabla entera.</li>
+<li>El orden es siempre <code>GRANT … TO</code> y <code>REVOKE … FROM</code>.</li>
+</ul>
+
+<div class="caja examen" data-titulo="DCL y TCL en el test">
+<ul>
+<li><code>GRANT</code>/<code>REVOKE</code> → DCL; <code>COMMIT</code>/<code>ROLLBACK</code>/<code>SAVEPOINT</code> → TCL.</li>
+<li><code>DENY</code> existe en SQL Server, pero <b>no</b> en el estándar.</li>
+<li><code>GRANT SELECT</code> sobre una vista no da acceso a la tabla base.</li>
+</ul>
+</div>

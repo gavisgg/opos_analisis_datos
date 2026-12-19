@@ -1,0 +1,154 @@
+<h2>Introducción y mapa del tema</h2>
+
+<p>El enunciado oficial del tema (Annex IV de la convocatoria) es: <span class="val">«Tractament i anàlisi de dades quantitatives i categòriques mitjançant tècniques multivariants: anàlisi de la variància (ANOVA), anàlisi factorial, anàlisi discriminant, anàlisi de conglomerats i anàlisi de components principals»</span>. Es el tema más cuantitativo del temario. En una unidad de calidad universitaria estas técnicas se usan a diario: comparar la satisfacción media entre centros (ANOVA), comprobar que un cuestionario mide las dimensiones para las que se diseñó (análisis factorial y componentes principales), predecir qué estudiantes abandonarán (análisis discriminante) o descubrir perfiles de titulaciones o de estudiantes (conglomerados).</p>
+
+<p>Este tema está escrito para alguien con <b>poca base matemática</b>. Cada símbolo se explica la primera vez que aparece, cada fórmula va precedida de la idea en lenguaje llano y seguida de un ejemplo numérico pequeño resuelto a mano. Todos los números de los ejemplos se han verificado con ordenador. No hace falta ningún otro material: si algo se pregunta en el test, está explicado aquí.</p>
+
+<h3>Qué significa «multivariante»</h3>
+
+<p>Una <span class="term">variable</span> es cualquier característica que medimos en cada individuo (la nota, la edad, la titulación, el grado de satisfacción). Según cuántas variables analicemos a la vez, el análisis es:</p>
+<ul>
+<li><b>Univariante</b>: una sola variable cada vez (la media de satisfacción, un histograma). Es el contenido del tema 7.</li>
+<li><b>Bivariante</b>: la relación entre dos variables (una correlación, una tabla de contingencia).</li>
+<li><b>Multivariante</b>: tres o más variables analizadas <b>simultáneamente</b>, teniendo en cuenta las relaciones que hay entre ellas.</li>
+</ul>
+
+<div class="caja clave" data-titulo="Análisis multivariante">
+<p>Conjunto de técnicas estadísticas que analizan <b>simultáneamente</b> varias variables medidas sobre cada individuo u objeto de una muestra, aprovechando la información contenida en las <b>relaciones (correlaciones) entre ellas</b>. Sus tres grandes finalidades son: <b>reducir</b> la dimensión de los datos (muchas variables → pocas), <b>clasificar</b> individuos en grupos y <b>explicar o predecir</b> unas variables a partir de otras.</p>
+</div>
+
+<div class="caja examen">
+<p>En sentido estricto, el ANOVA de un factor es una técnica <b>univariante</b> (hay una sola variable dependiente). El temario la incluye entre las «técnicas multivariantes» porque intervienen varias variables (la dependiente y uno o más factores) y porque su extensión natural, el MANOVA, sí es multivariante. Si en el test preguntan cuál es la versión multivariante del ANOVA, la respuesta es <b>MANOVA</b> (varias variables dependientes).</p>
+</div>
+
+<h3>Tipos de variables: cuantitativas y categóricas</h3>
+
+<p>Elegir técnica depende, antes que nada, del tipo de variables. Recordamos la clasificación del tema 7:</p>
+
+<table>
+<thead><tr><th>Tipo</th><th>Escala de medida</th><th>Qué permite</th><th>Ejemplo en una encuesta universitaria</th></tr></thead>
+<tbody>
+<tr><td rowspan="2"><b>Categórica</b> (cualitativa, no métrica)</td><td>Nominal</td><td>Solo distinguir categorías</td><td>Centro, sexo, titulación, rama de conocimiento</td></tr>
+<tr><td>Ordinal</td><td>Además, ordenar</td><td>Curso (1.º, 2.º…), nivel de estudios, «nada/poco/bastante/muy satisfecho»</td></tr>
+<tr><td rowspan="2"><b>Cuantitativa</b> (métrica)</td><td>De intervalo</td><td>Además, restar (distancias iguales)</td><td>Temperatura en °C, puntuación tipificada</td></tr>
+<tr><td>De razón</td><td>Además, dividir (cero absoluto)</td><td>Créditos superados, edad, tasa de rendimiento, horas de estudio</td></tr>
+</tbody>
+</table>
+
+<p>Los ítems de tipo Likert (1–5 o 0–10) son en rigor <b>ordinales</b>, pero en la práctica de las encuestas de satisfacción se tratan como cuantitativos cuando tienen cinco o más categorías; así se hace en este tema. Una variable categórica con solo dos categorías se llama <span class="term">dicotómica</span> o binaria (sí/no). Una variable <span class="term">ficticia</span> o <i>dummy</i> es una variable que vale 0 o 1 y sirve para meter una categoría en un cálculo numérico.</p>
+
+<h3>Clasificación de las técnicas: dependencia e interdependencia</h3>
+
+<p>La pregunta que divide en dos todo el análisis multivariante es: <b>¿hay alguna variable que queramos explicar o predecir a partir de las demás?</b></p>
+
+<div class="caja clave" data-titulo="Dependencia frente a interdependencia">
+<ul>
+<li><span class="term">Métodos de dependencia</span>: las variables se dividen en <b>dependientes</b> (también llamadas respuesta, criterio o explicadas, se designan con Y) e <b>independientes</b> (predictoras, explicativas o factores, se designan con X). Objetivo: explicar o predecir Y a partir de X. Ejemplos: ANOVA, ANCOVA, MANOVA, regresión múltiple, <b>análisis discriminante</b>, regresión logística.</li>
+<li><span class="term">Métodos de interdependencia</span>: todas las variables tienen el mismo papel; no hay Y. Objetivo: descubrir la estructura del conjunto, agrupando <b>variables</b> (componentes principales, análisis factorial, correspondencias) o agrupando <b>casos</b> (conglomerados).</li>
+</ul>
+</div>
+
+<figure>
+<!--FIG:mapa-->
+<svg viewBox="0 0 680 352" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fl-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5a6a"/></marker><marker id="fl-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3a5f"/></marker><marker id="fl-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/></marker><marker id="fl-ambar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b45309"/></marker><marker id="fl-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b3261e"/></marker><marker id="fl-vio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5b3f8c"/></marker><marker id="fl-az2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f5d8a"/></marker></defs>
+<rect x="0" y="0" width="680" height="352" fill="#ffffff"/>
+<rect x="215" y="12" width="250" height="44" rx="6" fill="#1f3a5f" stroke="#1f3a5f" stroke-width="1.2"/><text x="340" y="30.7" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">TÉCNICAS MULTIVARIANTES</text><text x="340" y="46.7" font-size="12" fill="#fff" text-anchor="middle">¿hay variable(s) dependiente(s)?</text>
+<line x1="280" y1="56" x2="180" y2="84" stroke="#4a5a6a" stroke-width="1.4" marker-end="url(#fl-gris)"/>
+<line x1="400" y1="56" x2="500" y2="84" stroke="#4a5a6a" stroke-width="1.4" marker-end="url(#fl-gris)"/>
+<text x="196" y="68" font-size="12" fill="#0f766e" text-anchor="end" font-weight="700">SÍ</text>
+<text x="486" y="68" font-size="12" fill="#b45309" font-weight="700">NO</text>
+<rect x="20" y="86" width="320" height="42" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2"/><text x="180" y="103.7" font-size="13" fill="#1c2733" text-anchor="middle" font-weight="600">MÉTODOS DE DEPENDENCIA</text><text x="180" y="119.7" font-size="12" fill="#1c2733" text-anchor="middle">explican o predicen Y a partir de X</text>
+<rect x="360" y="86" width="300" height="42" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2"/><text x="510" y="103.7" font-size="13" fill="#1c2733" text-anchor="middle" font-weight="600">MÉTODOS DE INTERDEPENDENCIA</text><text x="510" y="119.7" font-size="12" fill="#1c2733" text-anchor="middle">buscan la estructura del conjunto</text>
+<line x1="100" y1="128" x2="100" y2="150" stroke="#0f766e" stroke-width="1.2" marker-end="url(#fl-teal)"/>
+<line x1="260" y1="128" x2="260" y2="150" stroke="#0f766e" stroke-width="1.2" marker-end="url(#fl-teal)"/>
+<rect x="20" y="152" width="155" height="36" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.2"/><text x="97.5" y="174.3" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Y cuantitativa</text>
+<rect x="185" y="152" width="155" height="36" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.2"/><text x="262.5" y="174.3" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Y categórica</text>
+<rect x="20" y="198" width="155" height="42" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2"/><text x="97.5" y="215.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">ANOVA / ANCOVA</text><text x="97.5" y="230.8" font-size="11" fill="#1c2733" text-anchor="middle">X categóricas (factores)</text>
+<rect x="20" y="248" width="155" height="42" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2"/><text x="97.5" y="265.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">MANOVA</text><text x="97.5" y="280.8" font-size="11" fill="#1c2733" text-anchor="middle">varias Y cuantitativas</text>
+<rect x="20" y="298" width="155" height="42" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2"/><text x="97.5" y="315.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Regresión múltiple</text><text x="97.5" y="330.8" font-size="11" fill="#1c2733" text-anchor="middle">X cuantitativas</text>
+<rect x="185" y="198" width="155" height="42" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2"/><text x="262.5" y="215.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Análisis discriminante</text><text x="262.5" y="230.8" font-size="11" fill="#1c2733" text-anchor="middle">X cuantitativas</text>
+<rect x="185" y="248" width="155" height="42" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2"/><text x="262.5" y="265.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Regresión logística</text><text x="262.5" y="280.8" font-size="11" fill="#1c2733" text-anchor="middle">X de cualquier tipo</text>
+<rect x="185" y="298" width="155" height="42" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2"/><text x="262.5" y="315.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">χ² / modelos log-lineales</text><text x="262.5" y="330.8" font-size="11" fill="#1c2733" text-anchor="middle">X categóricas</text>
+<line x1="435" y1="128" x2="435" y2="150" stroke="#b45309" stroke-width="1.2" marker-end="url(#fl-ambar)"/>
+<line x1="585" y1="128" x2="585" y2="150" stroke="#b45309" stroke-width="1.2" marker-end="url(#fl-ambar)"/>
+<rect x="360" y="152" width="145" height="36" rx="6" fill="#fff" stroke="#b45309" stroke-width="1.2"/><text x="432.5" y="174.3" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Agrupar VARIABLES</text>
+<rect x="515" y="152" width="145" height="36" rx="6" fill="#fff" stroke="#b45309" stroke-width="1.2"/><text x="587.5" y="174.3" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Agrupar CASOS</text>
+<rect x="360" y="198" width="145" height="42" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2"/><text x="432.5" y="215.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Componentes principales</text><text x="432.5" y="230.8" font-size="11" fill="#1c2733" text-anchor="middle">reducir dimensión</text>
+<rect x="360" y="248" width="145" height="42" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2"/><text x="432.5" y="265.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Análisis factorial</text><text x="432.5" y="280.8" font-size="11" fill="#1c2733" text-anchor="middle">factores latentes</text>
+<rect x="360" y="298" width="145" height="42" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2"/><text x="432.5" y="315.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Correspondencias</text><text x="432.5" y="330.8" font-size="11" fill="#1c2733" text-anchor="middle">variables categóricas</text>
+<rect x="515" y="198" width="145" height="42" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2"/><text x="587.5" y="215.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Conglomerados</text><text x="587.5" y="230.8" font-size="11" fill="#1c2733" text-anchor="middle">(cluster) jerárquico</text>
+<rect x="515" y="248" width="145" height="42" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2"/><text x="587.5" y="265.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">k-medias</text><text x="587.5" y="280.8" font-size="11" fill="#1c2733" text-anchor="middle">no jerárquico</text>
+<rect x="515" y="298" width="145" height="42" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2"/><text x="587.5" y="315.8" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">Bietápico / DBSCAN</text><text x="587.5" y="330.8" font-size="11" fill="#1c2733" text-anchor="middle">grandes ficheros, densidad</text>
+</svg>
+<!--/FIG-->
+<figcaption>Mapa de las técnicas multivariantes. La primera pregunta es si existe una variable dependiente; la segunda, de qué tipo son las variables.</figcaption>
+</figure>
+
+<h3>Tabla-guía: qué técnica usar en cada situación</h3>
+
+<table>
+<thead><tr><th>Técnica</th><th>Tipo</th><th>Variable(s) dependiente(s)</th><th>Variables independientes</th><th>Pregunta típica en una unidad de calidad</th></tr></thead>
+<tbody>
+<tr><td><b>ANOVA de un factor</b></td><td>Dependencia</td><td>1 cuantitativa</td><td>1 categórica (factor) con 2 o más grupos</td><td>¿La satisfacción media es igual en los tres campus?</td></tr>
+<tr><td><b>ANOVA factorial</b></td><td>Dependencia</td><td>1 cuantitativa</td><td>2 o más categóricas</td><td>¿Influyen el turno y el tipo de asignatura, y se combinan sus efectos?</td></tr>
+<tr><td><b>ANCOVA</b></td><td>Dependencia</td><td>1 cuantitativa</td><td>Categóricas + cuantitativas (covariables)</td><td>¿Difieren los centros una vez descontada la nota de acceso?</td></tr>
+<tr><td><b>MANOVA</b></td><td>Dependencia</td><td>2 o más cuantitativas</td><td>1 o más categóricas</td><td>¿Difieren los centros en el <i>conjunto</i> de dimensiones de satisfacción?</td></tr>
+<tr><td><b>Regresión múltiple</b></td><td>Dependencia</td><td>1 cuantitativa</td><td>Cuantitativas (o <i>dummies</i>)</td><td>¿Cuánto sube la satisfacción global por cada punto en docencia?</td></tr>
+<tr><td><b>Análisis discriminante</b></td><td>Dependencia</td><td>1 categórica (grupos)</td><td>Cuantitativas</td><td>¿Qué variables separan a quienes abandonan de quienes continúan?</td></tr>
+<tr><td><b>Regresión logística</b></td><td>Dependencia</td><td>1 categórica (normalmente binaria)</td><td>De cualquier tipo</td><td>¿Qué probabilidad hay de que un egresado recomiende la titulación?</td></tr>
+<tr><td><b>Componentes principales</b></td><td>Interdependencia</td><td>—</td><td>Cuantitativas correlacionadas</td><td>¿Puedo resumir 20 indicadores en 2 o 3 índices?</td></tr>
+<tr><td><b>Análisis factorial</b></td><td>Interdependencia</td><td>—</td><td>Cuantitativas correlacionadas</td><td>¿Qué dimensiones latentes mide mi cuestionario?</td></tr>
+<tr><td><b>Conglomerados</b></td><td>Interdependencia</td><td>—</td><td>Cuantitativas o categóricas</td><td>¿Qué perfiles de estudiantes existen sin definirlos de antemano?</td></tr>
+<tr><td><b>Correspondencias</b></td><td>Interdependencia</td><td>—</td><td>Categóricas (tabla de contingencia)</td><td>¿Qué titulaciones se asocian a qué niveles de satisfacción?</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen" data-titulo="El par que más se confunde">
+<p><b>Discriminante frente a conglomerados.</b> Las dos técnicas «clasifican», pero en el análisis discriminante los grupos son <b>conocidos de antemano</b> (hay una variable de grupo: es una técnica de dependencia, de clasificación <i>supervisada</i>), mientras que en el análisis de conglomerados los grupos <b>no se conocen</b> y es la técnica quien los descubre (interdependencia, clasificación <i>no supervisada</i>).</p>
+<p><b>ANOVA frente a discriminante.</b> Son «espejos»: en el ANOVA la variable de grupo es la independiente y la cuantitativa es la dependiente; en el discriminante, al revés.</p>
+</div>
+
+<h3>Cómo se pregunta este tema</h3>
+
+<p>En un test de cuatro alternativas, las preguntas de este tema suelen ser de cuatro clases:</p>
+<ol>
+<li><b>Elegir la técnica</b> adecuada para una situación («se desea agrupar a los estudiantes en perfiles no definidos previamente…»).</li>
+<li><b>Conceptos y supuestos</b>: qué contrasta la F del ANOVA, qué es una comunalidad, qué indica el KMO, qué supuesto comprueba la M de Box, qué enlace usa el «vecino más próximo».</li>
+<li><b>Cálculo corto</b>: completar una tabla ANOVA, grados de libertad, porcentaje de varianza explicada por un autovalor, comunalidad a partir de las cargas, una distancia euclídea, el porcentaje de aciertos de una matriz de confusión.</li>
+<li><b>Lectura de salidas</b> de programas como SPSS o R: decidir si se rechaza una hipótesis con el valor «Sig.», cuántos factores retener, a qué factor pertenece un ítem.</li>
+</ol>
+
+<p>El temario oficial del Cuerpo Superior de Estadísticos del Estado (INE) dedica un tema a cada una de estas técnicas con esta estructura, que es la que seguimos: <i>componentes principales</i> (planteamiento, cálculo de las componentes, propiedades, análisis normado o con correlaciones, interpretación), <i>análisis factorial</i> (modelo factorial, método del factor principal, estimación máximo-verosímil, número de factores, rotación, estimación de los factores), <i>análisis discriminante</i> (clasificación entre dos poblaciones, varias poblaciones, variables canónicas discriminantes, discriminación cuadrática), <i>análisis de conglomerados</i> (métodos de partición, métodos jerárquicos, conglomerados por variables) y <i>análisis de correspondencias</i>; el análisis de la varianza se estudia allí dentro del modelo lineal normal, junto con las comparaciones múltiples de Bonferroni y Tukey.</p>
+
+<h3>Vocabulario trilingüe imprescindible</h3>
+
+<p>El examen puede redactarse en valenciano y las salidas de los programas aparecen a menudo en inglés. Conviene reconocer los tres nombres.</p>
+
+<table>
+<thead><tr><th>Castellano</th><th>Valenciano</th><th>Inglés (SPSS, R)</th></tr></thead>
+<tbody>
+<tr><td>Análisis de la varianza</td><td><span class="val">Anàlisi de la variància</span></td><td>Analysis of variance (ANOVA)</td></tr>
+<tr><td>Análisis de componentes principales (ACP)</td><td><span class="val">Anàlisi de components principals</span></td><td>Principal component analysis (PCA)</td></tr>
+<tr><td>Análisis factorial (AF)</td><td><span class="val">Anàlisi factorial</span></td><td>Factor analysis (EFA, CFA)</td></tr>
+<tr><td>Análisis discriminante (AD)</td><td><span class="val">Anàlisi discriminant</span></td><td>Discriminant analysis (LDA, QDA)</td></tr>
+<tr><td>Análisis de conglomerados</td><td><span class="val">Anàlisi de conglomerats</span></td><td>Cluster analysis</td></tr>
+<tr><td>Grados de libertad (gl)</td><td><span class="val">Graus de llibertat</span></td><td>Degrees of freedom (df)</td></tr>
+<tr><td>Suma de cuadrados / media cuadrática</td><td><span class="val">Suma de quadrats / mitjana quadràtica</span></td><td>Sum of squares / mean square</td></tr>
+<tr><td>Autovalor o valor propio</td><td><span class="val">Valor propi</span></td><td>Eigenvalue</td></tr>
+<tr><td>Carga o saturación factorial</td><td><span class="val">Càrrega o saturació factorial</span></td><td>Factor loading</td></tr>
+<tr><td>Gráfico de sedimentación</td><td><span class="val">Gràfic de sedimentació</span></td><td>Scree plot</td></tr>
+<tr><td>Enlace (vinculación) simple, completo, medio</td><td><span class="val">Enllaç simple, complet, mitjà</span></td><td>Single, complete, average linkage</td></tr>
+<tr><td>Nivel de significación / significación (p-valor)</td><td><span class="val">Nivell de significació</span></td><td>Significance level / Sig. (p-value)</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Lo imprescindible de esta sección">
+<ul>
+<li>Multivariante = varias variables analizadas a la vez, explotando sus correlaciones.</li>
+<li>Con variable dependiente → <b>dependencia</b> (ANOVA, MANOVA, regresión, discriminante, logística). Sin ella → <b>interdependencia</b> (ACP, factorial, conglomerados, correspondencias).</li>
+<li>ANOVA: Y cuantitativa, X categórica. Discriminante: Y categórica, X cuantitativas. Son técnicas espejo.</li>
+<li>ACP y AF agrupan <b>variables</b>; conglomerados agrupa <b>casos</b>.</li>
+<li>Discriminante = grupos conocidos (supervisado); conglomerados = grupos por descubrir (no supervisado).</li>
+</ul>
+</div>

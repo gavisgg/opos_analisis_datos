@@ -1,0 +1,334 @@
+<h2>Introducción y mapa del tema</h2>
+
+<p>El tema 6 del temario (Annex IV de la convocatoria) lleva por título <span class="val">«Fonaments de programació: conceptes bàsics, paradigmes de programació, algorismes i desenvolupament de programes»</span>. Es un tema de informática general: no pide dominar un lenguaje concreto, sino entender <b>cómo se construye un programa</b>, desde la idea (el algoritmo) hasta el producto probado y mantenido. Para un técnico de evaluación y análisis de datos es la base sobre la que descansan los temas de bases de datos (4), SQL (5) y análisis estadístico (7 a 9): una consulta, una macro de Excel en VBA o un guion de R o Python son programas, y se rigen por lo que aquí se explica.</p>
+
+<p>El enunciado oficial tiene cuatro bloques, y este documento los sigue en ese orden, añadiendo los contenidos que cualquier tribunal considera incluidos en ellos:</p>
+
+<table>
+<thead><tr><th>Bloque del enunciado</th><th>Apartados de este tema</th><th>Qué se pregunta típicamente</th></tr></thead>
+<tbody>
+<tr><td><b>Conceptos básicos</b></td><td>2 (hardware, software, lenguajes y traductores), 3 (representación de la información), 4 (datos, tipos y operadores), 5 (estructuras de control), 6 (subprogramas y recursividad), 7 (estructuras de datos)</td><td>Definiciones exactas, diferencias compilador/intérprete, conversiones de base, tablas de verdad, «¿qué imprime este código?», LIFO/FIFO, recorridos de árboles</td></tr>
+<tr><td><b>Algoritmos</b></td><td>8 (concepto, representación y técnicas de diseño), 9 (búsqueda y ordenación), 10 (complejidad)</td><td>Propiedades de un algoritmo, símbolos de los diagramas de flujo, trazas, número de comparaciones, notación O grande</td></tr>
+<tr><td><b>Paradigmas de programación</b></td><td>11 (paradigmas y clasificación de lenguajes)</td><td>Imperativo frente a declarativo, conceptos de la orientación a objetos, a qué paradigma pertenece cada lenguaje</td></tr>
+<tr><td><b>Desarrollo de programas</b></td><td>12 (ciclo de vida y modelos), 13 (errores, depuración, pruebas, documentación y calidad)</td><td>Fases y su orden, modelos (cascada, V, espiral, ágiles), tipos de mantenimiento, tipos de pruebas, caja blanca y caja negra</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen" data-titulo="Cómo se pregunta este tema">
+<p>En los test de las universidades públicas, las preguntas de fundamentos de programación son de tres clases: (1) <b>definición o pareja de conceptos que se confunden</b> (compilador/intérprete, parámetro formal/actual, sobrecarga/sobrescritura, pila/cola, verificación/validación); (2) <b>resultado de ejecutar algo</b> (un fragmento de pseudocódigo, una conversión de binario a decimal, una expresión lógica); y (3) <b>clasificación</b> (qué fase del ciclo de vida, qué tipo de mantenimiento, qué orden de complejidad). Las de la clase 2 no se contestan «de memoria»: hay que hacer la traza en el papel. Este tema enseña a hacerlas con método.</p>
+</div>
+
+<p>Convenciones de este documento. El <span class="term">pseudocódigo</span> se escribe en castellano, con la asignación representada por una flecha (<code>x ← 5</code> se lee «x toma el valor 5»). Los ejemplos en lenguajes reales están en <b>Python</b> y, en algunos casos, en <b>R</b> y <b>VBA</b>, porque son los entornos habituales del análisis de datos en una unidad de calidad. Todas las salidas de programa que aparecen se han obtenido ejecutando el código.</p>
+
+<div class="caja resumen" data-titulo="Las diez ideas que sostienen el tema">
+<ul>
+<li>Un <b>algoritmo</b> es una secuencia finita, precisa y ordenada de pasos que resuelve un problema; un <b>programa</b> es un algoritmo escrito en un lenguaje de programación.</li>
+<li>El ordenador solo ejecuta <b>lenguaje máquina</b> (binario); todo lo demás necesita un <b>traductor</b>: ensamblador, compilador o intérprete.</li>
+<li>Toda la información se guarda en <b>bits</b>; binario, octal y hexadecimal son formas de escribir los mismos números.</li>
+<li>Un <b>tipo de dato</b> fija qué valores caben en una variable y qué operaciones admite.</li>
+<li>Cualquier algoritmo puede escribirse con solo tres estructuras: <b>secuencia, selección e iteración</b> (teorema de Böhm-Jacopini).</li>
+<li>Los programas se dividen en <b>subprogramas</b> (funciones y procedimientos); se busca alta cohesión y bajo acoplamiento.</li>
+<li>Las <b>estructuras de datos</b> (array, lista, pila, cola, árbol, grafo, tabla hash) organizan la información para usarla con eficiencia.</li>
+<li>La <b>complejidad</b> (notación O) mide cómo crece el trabajo de un algoritmo cuando crece el tamaño de los datos.</li>
+<li>Un <b>paradigma</b> es un estilo de programar: imperativo (cómo) frente a declarativo (qué); dentro de ellos, estructurado, orientado a objetos, funcional, lógico…</li>
+<li>El software tiene un <b>ciclo de vida</b>: análisis, diseño, codificación, pruebas, implantación y mantenimiento.</li>
+</ul>
+</div>
+
+<h2>Conceptos básicos: del ordenador al programa</h2>
+
+<h3>Hardware, software y arquitectura del ordenador</h3>
+
+<p>La <span class="term">informática</span> (de <i>información automática</i>) es la ciencia que estudia el tratamiento automático de la información mediante ordenadores. Un sistema informático tiene dos componentes inseparables:</p>
+<ul>
+<li><span class="term">Hardware</span>: la parte física (procesador, memoria, discos, periféricos). Es lo que «se puede tocar».</li>
+<li><span class="term">Software</span>: la parte lógica, es decir, los programas y los datos con los que trabajan. Se suele clasificar en <b>software de sistema</b> (sistema operativo, controladores, utilidades), <b>software de programación o desarrollo</b> (compiladores, intérpretes, editores, depuradores) y <b>software de aplicación</b> (procesador de textos, hoja de cálculo, SPSS, LimeSurvey…).</li>
+</ul>
+<p>Entre ambos se sitúa a veces el <span class="term">firmware</span>: software grabado en memoria no volátil del propio dispositivo (por ejemplo, la BIOS/UEFI de un PC).</p>
+
+<p>Casi todos los ordenadores actuales siguen la <span class="term">arquitectura de Von Neumann</span> (1945), cuya idea esencial es el <b>programa almacenado</b>: las instrucciones se guardan en la misma memoria que los datos, codificadas en binario. Sus componentes son:</p>
+<table>
+<thead><tr><th>Componente</th><th>Función</th></tr></thead>
+<tbody>
+<tr><td><b>Unidad central de proceso</b> (CPU o procesador)</td><td>Ejecuta las instrucciones. Se compone de la <b>unidad de control</b> (UC), que busca cada instrucción, la interpreta y dirige al resto, y la <b>unidad aritmético-lógica</b> (ALU o UAL), que hace los cálculos y las comparaciones. Contiene además <b>registros</b>, pequeñas memorias muy rápidas (contador de programa, registro de instrucción, acumulador…).</td></tr>
+<tr><td><b>Memoria principal</b> (RAM)</td><td>Almacena, mientras el ordenador está encendido, los programas en ejecución y sus datos. Es <b>volátil</b> (se borra al apagar) y de acceso directo: cada celda tiene una <b>dirección</b>.</td></tr>
+<tr><td><b>Unidades de entrada/salida</b> y memoria secundaria</td><td>Comunican con el exterior (teclado, pantalla, red) y guardan la información de forma permanente (discos).</td></tr>
+<tr><td><b>Buses</b></td><td>Canales que conectan los elementos: bus de datos, de direcciones y de control.</td></tr>
+</tbody>
+</table>
+
+<p>El procesador repite sin descanso el <span class="term">ciclo de instrucción</span>: <b>búsqueda</b> (lee de la memoria la instrucción cuya dirección indica el contador de programa), <b>decodificación</b> (la unidad de control averigua qué operación es) y <b>ejecución</b> (se realiza y se actualiza el contador de programa para apuntar a la siguiente). En inglés, <i>fetch–decode–execute</i>.</p>
+
+<h3>Programa, instrucción, dato y lenguaje de programación</h3>
+
+<div class="caja clave" data-titulo="Definiciones básicas">
+<ul>
+<li><span class="term">Algoritmo</span>: conjunto finito y ordenado de pasos precisos que resuelven un problema. Es independiente de cualquier lenguaje.</li>
+<li><span class="term">Programa</span>: conjunto ordenado de instrucciones, escritas en un lenguaje de programación, que el ordenador ejecuta para realizar una tarea. Es la <b>codificación</b> de un algoritmo.</li>
+<li><span class="term">Instrucción</span> (o sentencia): cada una de las órdenes elementales de un programa. En lenguaje máquina consta de un <b>código de operación</b> (qué hay que hacer) y unos <b>operandos</b> (con qué datos o direcciones).</li>
+<li><span class="term">Dato</span>: representación simbólica de un hecho o valor (un número, un nombre, una fecha) sobre la que trabaja el programa.</li>
+<li><span class="term">Lenguaje de programación</span>: lenguaje artificial, con un vocabulario y unas reglas estrictas, que permite escribir programas.</li>
+</ul>
+</div>
+
+<p>La relación entre los tres conceptos centrales la resumió Niklaus Wirth en el título de su libro de 1976: <b>«Algoritmos + Estructuras de datos = Programas»</b>. Un programa es la suma de <i>lo que se hace</i> (el algoritmo) y <i>aquello sobre lo que se hace</i> (los datos organizados).</p>
+
+<p>Todo lenguaje de programación se define por tres elementos, que conviene distinguir porque dan nombre a tres tipos de errores:</p>
+<ul>
+<li><span class="term">Léxico</span>: el vocabulario, es decir, las palabras y símbolos válidos (palabras reservadas como <code>if</code> o <code>while</code>, identificadores, operadores, números, cadenas).</li>
+<li><span class="term">Sintaxis</span>: las reglas que dicen cómo combinar esas palabras para formar instrucciones bien construidas (la «gramática»).</li>
+<li><span class="term">Semántica</span>: el significado de las instrucciones, lo que hacen al ejecutarse.</li>
+</ul>
+
+<h3>Niveles de los lenguajes: máquina, ensamblador y alto nivel</h3>
+
+<p>Los lenguajes se ordenan por su <b>nivel de abstracción</b>, es decir, por su distancia a la máquina: cuanto más «bajo» es el nivel, más cerca del hardware; cuanto más «alto», más cerca del lenguaje humano.</p>
+
+<table>
+<thead><tr><th></th><th>Lenguaje máquina</th><th>Lenguaje ensamblador</th><th>Lenguaje de alto nivel</th></tr></thead>
+<tbody>
+<tr><td><b>Aspecto</b></td><td>Ceros y unos: <code>10110000 01100001</code></td><td>Mnemónicos: <code>MOV AL, 61h</code></td><td>Parecido al inglés y a las matemáticas: <code>total = base + iva</code></td></tr>
+<tr><td><b>¿Lo entiende directamente el procesador?</b></td><td><b>Sí.</b> Es el único</td><td>No: necesita un programa <b>ensamblador</b></td><td>No: necesita un <b>compilador</b> o un <b>intérprete</b></td></tr>
+<tr><td><b>Relación con el código máquina</b></td><td>—</td><td>Una instrucción de ensamblador ↔ <b>una</b> de máquina (1 a 1)</td><td>Una instrucción ↔ <b>muchas</b> de máquina (1 a N)</td></tr>
+<tr><td><b>Dependencia de la máquina</b></td><td>Total: cada familia de procesadores tiene el suyo</td><td>Total: no es portable</td><td>Baja: el mismo programa sirve en máquinas distintas (<b>portabilidad</b>)</td></tr>
+<tr><td><b>Ventajas</b></td><td>Máxima velocidad; no necesita traducción</td><td>Muy eficiente; control total del hardware; más legible que el binario</td><td>Fácil de escribir, leer, depurar y mantener; productividad</td></tr>
+<tr><td><b>Inconvenientes</b></td><td>Ilegible; muy propenso a errores</td><td>Largo y difícil; ligado a un procesador</td><td>Código final algo menos eficiente; necesita traductor</td></tr>
+</tbody>
+</table>
+
+<p>Máquina y ensamblador son <span class="term">lenguajes de bajo nivel</span>. A veces se habla de lenguajes de <b>nivel medio</b> para referirse a C, que es de alto nivel pero permite manipular direcciones de memoria (punteros) y bits casi como el ensamblador.</p>
+
+<h4>Generaciones de lenguajes</h4>
+<table>
+<thead><tr><th>Generación</th><th>Qué es</th><th>Ejemplos</th></tr></thead>
+<tbody>
+<tr><td><b>1.ª (1GL)</b></td><td>Lenguaje máquina: binario</td><td>Código de cada procesador</td></tr>
+<tr><td><b>2.ª (2GL)</b></td><td>Lenguajes ensambladores: mnemónicos simbólicos</td><td>Ensamblador x86, ARM</td></tr>
+<tr><td><b>3.ª (3GL)</b></td><td>Lenguajes de alto nivel <b>procedimentales</b>: el programador indica paso a paso <i>cómo</i> se resuelve el problema</td><td>Fortran (1957, el primero de alto nivel), COBOL, BASIC, Pascal, C, C++, Java, Python</td></tr>
+<tr><td><b>4.ª (4GL)</b></td><td>Lenguajes <b>de muy alto nivel, no procedimentales</b>, orientados a un tipo de problema (sobre todo, bases de datos e informes): se indica <i>qué</i> se quiere</td><td>SQL, lenguajes de generación de informes, SAS, sintaxis de SPSS, MATLAB</td></tr>
+<tr><td><b>5.ª (5GL)</b></td><td>Lenguajes orientados a la <b>inteligencia artificial</b> y la programación lógica: se describen hechos, reglas y restricciones</td><td>Prolog, Mercury, OPS5</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen">
+<p>Tres trampas habituales: (1) el ensamblador <b>no</b> es lenguaje máquina: usa nombres simbólicos y necesita traducirse; (2) «bajo nivel» no significa «peor», sino «más cerca del hardware»; (3) SQL es de <b>cuarta</b> generación y Prolog se asocia a la <b>quinta</b>. Si preguntan por el «primer lenguaje de alto nivel», la respuesta es <b>Fortran</b>.</p>
+</div>
+
+<h3>Traductores: ensamblador, compilador e intérprete</h3>
+
+<p>Un <span class="term">traductor</span> es un programa que recibe como entrada un programa escrito en un lenguaje (<span class="term">código fuente</span>) y lo convierte en otro equivalente en otro lenguaje, normalmente más cercano a la máquina. Hay tres grandes tipos:</p>
+
+<ul>
+<li><span class="term">Ensamblador</span> (<i>assembler</i>): traduce lenguaje ensamblador a lenguaje máquina. La palabra designa tanto el lenguaje como el programa traductor.</li>
+<li><span class="term">Compilador</span>: traduce <b>el programa completo</b> de un lenguaje de alto nivel a código máquina (<span class="term">código objeto</span>) <b>antes</b> de ejecutarlo. Si hay errores de sintaxis, no genera nada y los lista todos. El resultado se guarda y se ejecuta después cuantas veces se quiera, sin necesidad del compilador ni del código fuente.</li>
+<li><span class="term">Intérprete</span>: <b>traduce y ejecuta</b> el programa instrucción a instrucción, sin generar un fichero ejecutable. Cada vez que se ejecuta el programa hay que volver a traducirlo, y el intérprete debe estar presente en la máquina.</li>
+</ul>
+
+<figure>
+<!--FIG:compilacion-->
+<svg viewBox="0 0 680 345" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m4a5a6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker></defs>
+<rect x="0" y="0" width="680" height="345" fill="#ffffff"/>
+<text x="10" y="22" font-size="12.5" fill="#1f3a5f" text-anchor="start" font-weight="700">a) Compilación (C, C++, Fortran, Pascal)</text>
+<rect x="10" y="34" width="100" height="44" rx="4" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="60" y="52.8375" font-size="11.5" fill="#1c2733" text-anchor="middle">Código fuente</text>
+<text x="60" y="67.2125" font-size="11.5" fill="#1c2733" text-anchor="middle">programa.c</text>
+<rect x="128" y="34" width="96" height="44" rx="4" fill="#2f5d8a" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="176" y="60.025" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">COMPILADOR</text>
+<rect x="242" y="34" width="100" height="44" rx="4" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="292" y="52.8375" font-size="11.5" fill="#1c2733" text-anchor="middle">Código objeto</text>
+<text x="292" y="67.2125" font-size="11.5" fill="#1c2733" text-anchor="middle">programa.o</text>
+<rect x="360" y="34" width="92" height="44" rx="4" fill="#2f5d8a" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="406" y="52.8375" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">ENLAZADOR</text>
+<text x="406" y="67.2125" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">(linker)</text>
+<rect x="470" y="34" width="100" height="44" rx="4" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="520" y="52.8375" font-size="11.5" fill="#1c2733" text-anchor="middle">Ejecutable</text>
+<text x="520" y="67.2125" font-size="11.5" fill="#1c2733" text-anchor="middle">programa.exe</text>
+<rect x="588" y="34" width="84" height="44" rx="4" fill="#2f5d8a" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="630" y="52.8375" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">CARGADOR</text>
+<text x="630" y="67.2125" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">→ memoria</text>
+<line x1="110" y1="56" x2="127" y2="56" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="224" y1="56" x2="241" y2="56" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="342" y1="56" x2="359" y2="56" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="452" y1="56" x2="469" y2="56" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="570" y1="56" x2="587" y2="56" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<rect x="356" y="98" width="100" height="24" rx="4" fill="#f4f6f8" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="406" y="113.85" font-size="11" fill="#1c2733" text-anchor="middle">Bibliotecas</text>
+<line x1="406" y1="98" x2="406" y2="79" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<text x="470" y="114" font-size="10.5" fill="#4a5a6a" text-anchor="start" font-style="italic">Se traduce una sola vez.</text>
+<text x="10" y="152" font-size="12.5" fill="#0f766e" text-anchor="start" font-weight="700">b) Interpretación (modelo clásico de los lenguajes de guion: R, shell, BASIC)</text>
+<rect x="10" y="164" width="100" height="50" rx="4" fill="#e3f4f1" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="60" y="185.838" font-size="11.5" fill="#1c2733" text-anchor="middle">Código fuente</text>
+<text x="60" y="200.213" font-size="11.5" fill="#1c2733" text-anchor="middle">script.R</text>
+<rect x="160" y="164" width="230" height="50" rx="4" fill="#0f766e" stroke="#0f766e" stroke-width="1.4"/>
+<text x="275" y="185.975" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">INTÉRPRETE</text>
+<text x="275" y="199.725" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">traduce y ejecuta línea a línea</text>
+<rect x="440" y="164" width="90" height="50" rx="4" fill="#e3f4f1" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="485" y="193.025" font-size="11.5" fill="#1c2733" text-anchor="middle">Resultados</text>
+<line x1="110" y1="189" x2="159" y2="189" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="390" y1="189" x2="439" y2="189" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<text x="606" y="186.113" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">No se genera</text>
+<text x="606" y="199.238" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">fichero ejecutable</text>
+<text x="10" y="250" font-size="12.5" fill="#5b3f8c" text-anchor="start" font-weight="700">c) Modelo mixto: código intermedio (bytecode) + máquina virtual (Java, C#, Python)</text>
+<rect x="10" y="262" width="100" height="50" rx="4" fill="#efeaf7" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="60" y="283.837" font-size="11.5" fill="#1c2733" text-anchor="middle">Código fuente</text>
+<text x="60" y="298.212" font-size="11.5" fill="#1c2733" text-anchor="middle">Hola.java</text>
+<rect x="128" y="262" width="96" height="50" rx="4" fill="#5b3f8c" stroke="#5b3f8c" stroke-width="1.4"/>
+<text x="176" y="283.837" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">COMPILADOR</text>
+<text x="176" y="298.212" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">javac</text>
+<rect x="242" y="262" width="100" height="50" rx="4" fill="#efeaf7" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="292" y="283.837" font-size="11.5" fill="#1c2733" text-anchor="middle">Bytecode</text>
+<text x="292" y="298.212" font-size="11.5" fill="#1c2733" text-anchor="middle">Hola.class</text>
+<rect x="360" y="262" width="196" height="50" rx="4" fill="#5b3f8c" stroke="#5b3f8c" stroke-width="1.4"/>
+<text x="458" y="283.975" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">MÁQUINA VIRTUAL (JVM)</text>
+<text x="458" y="297.725" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="600">intérprete + compilador JIT</text>
+<rect x="580" y="262" width="90" height="50" rx="4" fill="#efeaf7" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="625" y="291.025" font-size="11.5" fill="#1c2733" text-anchor="middle">Resultados</text>
+<line x1="110" y1="287" x2="127" y2="287" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="224" y1="287" x2="241" y2="287" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="342" y1="287" x2="359" y2="287" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="556" y1="287" x2="579" y2="287" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<text x="340" y="334" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">El mismo bytecode se ejecuta en cualquier sistema que tenga la máquina virtual (portabilidad).</text>
+</svg>
+<!--/FIG:compilacion-->
+<figcaption>Tres maneras de llegar del código fuente a la ejecución: compilación, interpretación y modelo mixto con código intermedio y máquina virtual.</figcaption>
+</figure>
+
+<table>
+<thead><tr><th>Criterio</th><th>Compilador</th><th>Intérprete</th></tr></thead>
+<tbody>
+<tr><td>Unidad de traducción</td><td>El programa entero, de una vez</td><td>Instrucción a instrucción, durante la ejecución</td></tr>
+<tr><td>Genera código objeto / ejecutable</td><td><b>Sí</b></td><td><b>No</b></td></tr>
+<tr><td>Velocidad de ejecución</td><td>Alta (ya está traducido y optimizado)</td><td>Menor (traduce cada vez; un bucle de 1000 vueltas se traduce 1000 veces en un intérprete puro)</td></tr>
+<tr><td>Detección de errores</td><td>Todos los de sintaxis, antes de ejecutar nada</td><td>Al llegar a la instrucción errónea: la parte anterior ya se ha ejecutado</td></tr>
+<tr><td>Necesario para ejecutar</td><td>Solo el ejecutable</td><td>El código fuente y el intérprete</td></tr>
+<tr><td>Ciclo de prueba y depuración</td><td>Más lento: editar, compilar, enlazar, ejecutar</td><td>Inmediato e interactivo (consola): ideal para explorar datos</td></tr>
+<tr><td>Portabilidad</td><td>El ejecutable solo sirve para una plataforma; hay que recompilar</td><td>El mismo fuente funciona donde exista el intérprete</td></tr>
+<tr><td>Lenguajes típicos</td><td>C, C++, Fortran, Pascal, Go, Rust</td><td>R, Python, JavaScript, PHP, shell, VBA (con matices)</td></tr>
+</tbody>
+</table>
+
+<h4>Enlazador y cargador</h4>
+<p>En los lenguajes compilados, entre el fuente y la ejecución intervienen dos programas más:</p>
+<ul>
+<li>El <span class="term">enlazador</span> o montador (<i>linker</i>) une los distintos <b>módulos objeto</b> producidos por el compilador entre sí y con las <b>bibliotecas</b> (librerías) de funciones ya compiladas (por ejemplo, las de entrada/salida), resuelve las referencias entre ellos y genera el <span class="term">programa ejecutable</span>. El enlace puede ser <b>estático</b> (el código de la biblioteca se copia dentro del ejecutable) o <b>dinámico</b> (se enlaza al ejecutar: ficheros <code>.dll</code> en Windows, <code>.so</code> en Linux).</li>
+<li>El <span class="term">cargador</span> (<i>loader</i>), que forma parte del sistema operativo, copia el ejecutable del disco a la memoria principal, ajusta las direcciones y cede el control a su primera instrucción.</li>
+</ul>
+<p>El orden completo es, por tanto: <b>edición → compilación → enlace → carga → ejecución</b>. En C existe antes de la compilación un <span class="term">preprocesador</span>, que resuelve las directivas que empiezan por <code>#</code> (<code>#include</code>, <code>#define</code>).</p>
+
+<h4>Código intermedio, bytecode y máquinas virtuales</h4>
+<p>Muchos lenguajes modernos usan un <b>modelo mixto</b>. El compilador no genera código para un procesador real, sino un <span class="term">código intermedio</span> o <span class="term">bytecode</span>, pensado para un procesador imaginario. Ese bytecode lo ejecuta una <span class="term">máquina virtual</span> (un programa que simula ese procesador), que existe para cada plataforma real. Así se consigue la portabilidad del intérprete con una velocidad cercana a la del compilador. Ejemplos:</p>
+<ul>
+<li><b>Java</b>: el compilador <code>javac</code> convierte <code>.java</code> en bytecode <code>.class</code>, que ejecuta la <b>JVM</b> (<i>Java Virtual Machine</i>). Lema: «escribir una vez, ejecutar en cualquier parte».</li>
+<li><b>C# y .NET</b>: se compila a un lenguaje intermedio (CIL) que ejecuta el CLR.</li>
+<li><b>Python</b>: aunque se clasifica como interpretado, su implementación habitual (CPython) compila internamente cada módulo a bytecode (ficheros <code>.pyc</code>) y lo ejecuta una máquina virtual. El usuario no ve ese paso.</li>
+</ul>
+<p>La <span class="term">compilación JIT</span> (<i>just in time</i>, «justo a tiempo») es una técnica de las máquinas virtuales: mientras el programa se ejecuta, traducen a código máquina real los fragmentos de bytecode que más se usan. Otros términos que pueden aparecer: <span class="term">compilador cruzado</span> (genera código para una plataforma distinta de aquella en la que se ejecuta el compilador) y <span class="term">transpilador</span> (traduce de un lenguaje de alto nivel a otro de alto nivel, como TypeScript a JavaScript).</p>
+
+<div class="caja error">
+<p>«Un lenguaje es compilado o interpretado.» En rigor, compilar o interpretar es una propiedad de la <b>implementación</b>, no del lenguaje: existen intérpretes de C y compiladores de Python. En el examen, no obstante, se usa la clasificación tradicional: C, C++, Fortran y Pascal son <b>compilados</b>; Python, R, JavaScript y PHP, <b>interpretados</b>; Java y C#, de <b>modelo mixto</b> (compilados a bytecode e interpretados por una máquina virtual).</p>
+</div>
+
+<h3>Fases de la compilación</h3>
+
+<p>Un compilador trabaja en dos grandes etapas: el <b>análisis</b> del programa fuente (comprende lo que se ha escrito) y la <b>síntesis</b> del programa objeto (lo construye). Cada una se divide en tres fases, que se ejecutan siempre en este orden:</p>
+
+<figure>
+<!--FIG:fases-->
+<svg viewBox="0 0 680 310" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m4a5a6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker></defs>
+<rect x="0" y="0" width="680" height="310" fill="#ffffff"/>
+<line x1="8" y1="28" x2="330" y2="28" stroke="#2f5d8a" stroke-width="2"/>
+<text x="169" y="20" font-size="11.5" fill="#2f5d8a" text-anchor="middle" font-weight="700">ANÁLISIS (front-end): depende del lenguaje fuente</text>
+<line x1="344" y1="28" x2="666" y2="28" stroke="#b45309" stroke-width="2"/>
+<text x="505" y="20" font-size="11.5" fill="#b45309" text-anchor="middle" font-weight="700">SÍNTESIS (back-end): depende de la máquina</text>
+<rect x="8" y="42" width="98" height="48" rx="4" fill="#2f5d8a" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="57" y="62.8375" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">Análisis</text>
+<text x="57" y="77.2125" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">léxico</text>
+<text x="17" y="36" font-size="10" fill="#2f5d8a" text-anchor="middle" font-weight="700">1</text>
+<line x1="106" y1="66" x2="119" y2="66" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="57" y1="90" x2="57" y2="112" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#m4a5a6a)"/>
+<text x="57" y="135.675" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">tokens</text>
+<rect x="120" y="42" width="98" height="48" rx="4" fill="#2f5d8a" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="169" y="62.8375" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">Análisis</text>
+<text x="169" y="77.2125" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">sintáctico</text>
+<text x="129" y="36" font-size="10" fill="#2f5d8a" text-anchor="middle" font-weight="700">2</text>
+<line x1="218" y1="66" x2="231" y2="66" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="169" y1="90" x2="169" y2="112" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#m4a5a6a)"/>
+<text x="169" y="129.113" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">árbol</text>
+<text x="169" y="142.238" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">sintáctico</text>
+<rect x="232" y="42" width="98" height="48" rx="4" fill="#2f5d8a" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="281" y="62.8375" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">Análisis</text>
+<text x="281" y="77.2125" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">semántico</text>
+<text x="241" y="36" font-size="10" fill="#2f5d8a" text-anchor="middle" font-weight="700">3</text>
+<line x1="330" y1="66" x2="343" y2="66" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="281" y1="90" x2="281" y2="112" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#m4a5a6a)"/>
+<text x="281" y="129.113" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">árbol</text>
+<text x="281" y="142.238" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">anotado (tipos)</text>
+<rect x="344" y="42" width="98" height="48" rx="4" fill="#b45309" stroke="#b45309" stroke-width="1.4"/>
+<text x="393" y="62.8375" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">Generación de</text>
+<text x="393" y="77.2125" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">cód. intermedio</text>
+<text x="353" y="36" font-size="10" fill="#b45309" text-anchor="middle" font-weight="700">4</text>
+<line x1="442" y1="66" x2="455" y2="66" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="393" y1="90" x2="393" y2="112" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#m4a5a6a)"/>
+<text x="393" y="129.113" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">código</text>
+<text x="393" y="142.238" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">intermedio</text>
+<rect x="456" y="42" width="98" height="48" rx="4" fill="#b45309" stroke="#b45309" stroke-width="1.4"/>
+<text x="505" y="62.8375" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">Optimización</text>
+<text x="505" y="77.2125" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">de código</text>
+<text x="465" y="36" font-size="10" fill="#b45309" text-anchor="middle" font-weight="700">5</text>
+<line x1="554" y1="66" x2="567" y2="66" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#m4a5a6a)"/>
+<line x1="505" y1="90" x2="505" y2="112" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#m4a5a6a)"/>
+<text x="505" y="129.113" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">código</text>
+<text x="505" y="142.238" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">mejorado</text>
+<rect x="568" y="42" width="98" height="48" rx="4" fill="#b45309" stroke="#b45309" stroke-width="1.4"/>
+<text x="617" y="62.8375" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">Generación de</text>
+<text x="617" y="77.2125" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="600">código objeto</text>
+<text x="577" y="36" font-size="10" fill="#b45309" text-anchor="middle" font-weight="700">6</text>
+<line x1="617" y1="90" x2="617" y2="112" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#m4a5a6a)"/>
+<text x="617" y="129.113" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">código</text>
+<text x="617" y="142.238" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">máquina</text>
+<rect x="8" y="165" width="322" height="34" rx="4" fill="#f4f6f8" stroke="#4a5a6a" stroke-width="1.4"/>
+<text x="169" y="186.025" font-size="11.5" fill="#1c2733" text-anchor="middle">Tabla de símbolos (identificadores, tipos, ámbitos)</text>
+<rect x="350" y="165" width="322" height="34" rx="4" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.4"/>
+<text x="511" y="186.025" font-size="11.5" fill="#1c2733" text-anchor="middle">Gestor de errores (léxicos, sintácticos, semánticos)</text>
+<text x="340" y="158" font-size="10" fill="#4a5a6a" text-anchor="middle" font-style="italic">usadas por todas las fases</text>
+<rect x="8" y="216" width="664" height="86" rx="4" fill="#e8f0f8" stroke="#d5dce4" stroke-width="1"/>
+<text x="20" y="236" font-size="11.5" fill="#1f3a5f" text-anchor="start" font-weight="700">Ejemplo con la instrucción:</text>
+<text x="190" y="236" font-size="12" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">nota = base + 2 * extra</text>
+<text x="20" y="256" font-size="11" fill="#2f5d8a" text-anchor="start" font-weight="700">1 Léxico →</text>
+<text x="100" y="256" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">id(nota)  op(=)  id(base)  op(+)  num(2)  op(*)  id(extra)   → 7 tokens</text>
+<text x="20" y="274" font-size="11" fill="#2f5d8a" text-anchor="start" font-weight="700">2 Sintáctico →</text>
+<text x="118" y="274" font-size="11" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">asignación( nota , suma( base , producto( 2 , extra ) ) )</text>
+<text x="20" y="292" font-size="11" fill="#2f5d8a" text-anchor="start" font-weight="700">3 Semántico →</text>
+<text x="118" y="292" font-size="11" fill="#1c2733" text-anchor="start">comprueba que nota, base y extra están declaradas y que los tipos son compatibles</text>
+</svg>
+<!--/FIG:fases-->
+<figcaption>Las seis fases de un compilador, lo que produce cada una y los dos componentes que acompañan a todo el proceso.</figcaption>
+</figure>
+
+<ol class="pasos">
+<li><span class="term">Análisis léxico</span> (lo realiza el <i>escáner</i>): lee el fuente carácter a carácter y lo agrupa en <span class="term">tokens</span> o componentes léxicos (palabras reservadas, identificadores, números, operadores, signos de puntuación). Elimina espacios y comentarios. Detecta <b>errores léxicos</b>: caracteres no permitidos, identificadores mal formados (<code>2nota</code>).</li>
+<li><span class="term">Análisis sintáctico</span> (el <i>parser</i>): comprueba que la secuencia de tokens respeta la gramática del lenguaje y construye el <span class="term">árbol sintáctico</span>. Detecta <b>errores sintácticos</b>: paréntesis sin cerrar, falta de un <code>;</code>, un <code>else</code> sin <code>if</code>.</li>
+<li><span class="term">Análisis semántico</span>: comprueba que el programa tiene sentido: variables declaradas antes de usarse, <b>compatibilidad de tipos</b> (no sumar un número y una fecha), número correcto de argumentos en las llamadas. Detecta <b>errores semánticos</b>.</li>
+<li><span class="term">Generación de código intermedio</span>: produce una versión del programa en un lenguaje sencillo e independiente de la máquina (por ejemplo, código de tres direcciones).</li>
+<li><span class="term">Optimización de código</span>: mejora el código intermedio para que sea más rápido o más pequeño sin cambiar lo que hace (elimina cálculos repetidos, código que nunca se ejecuta, operaciones dentro de un bucle que pueden sacarse fuera…).</li>
+<li><span class="term">Generación de código objeto</span>: traduce al lenguaje máquina del procesador de destino y asigna registros y direcciones de memoria.</li>
+</ol>
+
+<p>Durante todas las fases se usan dos elementos comunes: la <span class="term">tabla de símbolos</span>, donde el compilador anota cada identificador con su tipo, su ámbito y su dirección, y el <span class="term">gestor de errores</span>, que informa de los problemas e intenta continuar para detectar más.</p>
+
+<div class="caja examen">
+<p>Regla para recordar el orden: <b>L-S-S / I-O-O</b> → <b>L</b>éxico, <b>S</b>intáctico, <b>S</b>emántico (análisis); código <b>I</b>ntermedio, <b>O</b>ptimización, código <b>O</b>bjeto (síntesis). Preguntas típicas: «¿qué fase produce los tokens?» (léxica); «¿qué fase detecta que falta un paréntesis?» (sintáctica); «¿qué fase comprueba los tipos?» (semántica); «¿qué estructura guarda los identificadores?» (tabla de símbolos). El enlazado <b>no</b> es una fase del compilador: lo hace después otro programa.</p>
+</div>
+
+<div class="caja resumen" data-titulo="Conceptos básicos">
+<ul>
+<li>Von Neumann: CPU (UC + ALU + registros), memoria, E/S y buses; programa almacenado; ciclo búsqueda–decodificación–ejecución.</li>
+<li>Lenguaje máquina (1GL) → ensamblador (2GL) → alto nivel (3GL) → 4GL (SQL) → 5GL (Prolog).</li>
+<li>Compilador: traduce todo y genera objeto; intérprete: traduce y ejecuta instrucción a instrucción, sin objeto.</li>
+<li>Fuente → <b>compilador</b> → objeto → <b>enlazador</b> (+ bibliotecas) → ejecutable → <b>cargador</b> → memoria.</li>
+<li>Bytecode + máquina virtual = modelo mixto (Java/JVM); JIT = compilar a máquina durante la ejecución.</li>
+<li>Fases: léxico (tokens), sintáctico (árbol), semántico (tipos), código intermedio, optimización, código objeto.</li>
+</ul>
+</div>

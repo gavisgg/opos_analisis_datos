@@ -1,0 +1,521 @@
+<h2>Introducción y mapa del tema</h2>
+
+<p>El enunciado oficial del tema es: <span class="val">«Anàlisi descriptiva de dades: tipus de dades, representació gràfica i mesures de tendència central i de dispersió»</span> (Análisis descriptivo de datos: tipos de datos, representación gráfica y medidas de tendencia central y de dispersión). Es el primer tema cuantitativo del temario y la base de los dos siguientes (técnicas multivariantes y fiabilidad y validez de encuestas): si aquí no queda claro qué es una media, una varianza o una correlación, los temas 8 y 9 no se pueden entender.</p>
+
+<p>La <span class="term">estadística descriptiva</span> es el conjunto de técnicas que sirven para <b>ordenar, resumir y presentar</b> un conjunto de datos, sin pretender ir más allá de ellos. Cuando la unidad de calidad de una universidad recibe 4.000 cuestionarios de satisfacción, nadie puede «leer» 4.000 respuestas: hay que convertirlas en una tabla, un gráfico y dos o tres números (una media, una desviación típica, un porcentaje de satisfechos) que cuenten lo esencial sin deformarlo. Eso, exactamente, es este tema.</p>
+
+<h3>Qué entra en el tema y cómo está organizado</h3>
+
+<p>El tema coincide casi punto por punto con los temas «Estadística descriptiva I a VIII» del programa oficial del <b>Cuerpo de Diplomados en Estadística del Estado</b> del INE (frecuencias y gráficos; medias aritmética, geométrica y armónica; mediana, moda y cuantiles; medidas de dispersión; momentos, asimetría, curtosis y concentración; distribuciones bidimensionales, covarianza, correlación y recta de regresión). Se ha seguido ese mismo orden, que es el clásico de cualquier manual:</p>
+
+<table>
+<thead><tr><th>Apartado</th><th>Pregunta a la que responde</th><th>Herramientas</th></tr></thead>
+<tbody>
+<tr><td>2. Conceptos básicos y notación</td><td>¿De qué hablamos y cómo se leen las fórmulas?</td><td>Población, muestra, variable, parámetro, estadístico; el sumatorio Σ</td></tr>
+<tr><td>3. Tipos de datos</td><td>¿Qué clase de dato tengo y qué operaciones admite?</td><td>Cualitativas/cuantitativas; escalas nominal, ordinal, de intervalo y de razón</td></tr>
+<tr><td>4. Tablas de frecuencias</td><td>¿Cómo ordeno los datos?</td><td>Frecuencias absolutas, relativas y acumuladas; intervalos y densidad</td></tr>
+<tr><td>5. Representación gráfica</td><td>¿Cómo los enseño?</td><td>Barras, sectores, histograma, polígono, ojiva, tallo y hojas, caja y bigotes…</td></tr>
+<tr><td>6. Tendencia central</td><td>¿Alrededor de qué valor se sitúan?</td><td>Medias (aritmética, ponderada, geométrica, armónica, cuadrática, recortada), mediana, moda</td></tr>
+<tr><td>7. Posición</td><td>¿Qué valor deja por debajo un porcentaje dado?</td><td>Cuartiles, deciles, percentiles</td></tr>
+<tr><td>8. Dispersión</td><td>¿Cuánto se separan unos datos de otros?</td><td>Rango, recorrido intercuartílico, desviación media, varianza, desviación típica, coeficiente de variación</td></tr>
+<tr><td>9. Tipificación</td><td>¿Cómo comparo datos de escalas distintas?</td><td>Puntuaciones z, desigualdad de Chebyshev, regla 68-95-99,7</td></tr>
+<tr><td>10. Forma y concentración</td><td>¿Es simétrica? ¿Está repartido el total?</td><td>Momentos, asimetría, curtosis, curva de Lorenz, índice de Gini</td></tr>
+<tr><td>11. Dos variables</td><td>¿Se mueven juntas?</td><td>Tabla de contingencia, covarianza, correlación, recta de regresión, Spearman</td></tr>
+<tr><td>12. Software</td><td>¿Cómo se calcula en la práctica?</td><td>Funciones de Excel, R y SPSS</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo se pregunta este tema</h3>
+
+<p>En un test de cuatro alternativas, la estadística descriptiva se pregunta de cuatro maneras, y conviene entrenar las cuatro:</p>
+<ul>
+<li><b>Cálculo corto</b>: «las notas son 4, 6, 7, 8 y 10; ¿cuál es la varianza?». Se resuelven a mano en un minuto y medio si se conoce la fórmula y se trabaja con orden. Los distractores son siempre los errores típicos: dividir por \(n-1\) en vez de por \(n\), olvidar la raíz cuadrada, no ordenar los datos antes de buscar la mediana…</li>
+<li><b>Interpretación</b> de una tabla, un diagrama de caja o una salida de programa: «¿qué porcentaje ha respondido 3 o menos?», «¿hay valores atípicos?».</li>
+<li><b>Propiedades</b>: «si a todos los datos se les suma 2, ¿qué le ocurre a la desviación típica?». Se contestan sin calcular si se han entendido las demostraciones.</li>
+<li><b>Elección de la herramienta adecuada</b>: «¿qué medida de tendencia central es válida para una variable ordinal?», «¿qué gráfico corresponde a una variable continua agrupada en intervalos?».</li>
+</ul>
+
+<div class="caja clave" data-titulo="Los datos de ejemplo de todo el tema">
+<p>Para que los resultados se puedan comparar de un apartado a otro, se usan siempre los mismos conjuntos de datos (todos ficticios, del contexto de una unidad de calidad universitaria):</p>
+<ul>
+<li><b>Cinco notas</b>: 4, 6, 7, 8, 10 (media 7; varianza 4; desviación típica 2).</li>
+<li><b>Ítem Likert</b>: 40 respuestas a «Estoy satisfecho/a con la docencia recibida», valoradas de 1 (muy en desacuerdo) a 5 (muy de acuerdo), con frecuencias 2, 4, 8, 16 y 10.</li>
+<li><b>Tiempos</b>: minutos que tardan 40 estudiantes en completar la encuesta, agrupados en cinco intervalos de amplitud 4.</li>
+<li><b>Notas agrupadas</b>: 50 estudiantes clasificados en suspenso [0, 5), aprobado [5, 7), notable [7, 9) y sobresaliente [9, 10] (intervalos de amplitud distinta).</li>
+<li><b>Once tiempos sueltos</b>: 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 21 (con un valor atípico).</li>
+<li><b>Horas de estudio y nota</b> de cinco estudiantes: (2; 4), (4; 6), (6; 7), (8; 6), (10; 7).</li>
+</ul>
+</div>
+
+<h2>Conceptos básicos y el lenguaje de las fórmulas</h2>
+
+<h3>Estadística descriptiva y estadística inferencial</h3>
+
+<p>La estadística se divide en dos grandes ramas, y el examen pregunta con frecuencia por la frontera entre ambas:</p>
+
+<table>
+<thead><tr><th></th><th>Estadística descriptiva</th><th>Estadística inferencial (o inductiva)</th></tr></thead>
+<tbody>
+<tr><td><b>Objetivo</b></td><td>Resumir y presentar los datos que se tienen</td><td>Sacar conclusiones sobre una población a partir de una muestra</td></tr>
+<tr><td><b>Alcance de las conclusiones</b></td><td>Solo los datos observados</td><td>Toda la población, con un margen de error</td></tr>
+<tr><td><b>¿Usa la probabilidad?</b></td><td>No</td><td>Sí: es su herramienta fundamental</td></tr>
+<tr><td><b>Herramientas</b></td><td>Tablas, gráficos, medias, varianzas, correlaciones</td><td>Estimación, intervalos de confianza, contrastes de hipótesis</td></tr>
+<tr><td><b>Frase típica</b></td><td>«La satisfacción media de quienes respondieron es 3,7»</td><td>«La satisfacción media de todo el estudiantado está entre 3,5 y 3,9 con una confianza del 95 %»</td></tr>
+</tbody>
+</table>
+
+<p>Una tercera expresión que puede aparecer es <span class="term">análisis exploratorio de datos</span> (EDA, <i>Exploratory Data Analysis</i>), propuesto por John W. Tukey en 1977: es estadística descriptiva con énfasis en los gráficos (diagrama de tallo y hojas, diagrama de caja) y en las medidas resistentes a valores extremos (mediana, cuartiles). Tanto el diagrama de tallo y hojas como el de caja y bigotes son invenciones de Tukey.</p>
+
+<h3>Población, muestra, individuo, variable y dato</h3>
+
+<ul>
+<li><span class="term">Población</span> (o universo, o colectivo): conjunto <b>completo</b> de elementos sobre los que se quiere saber algo. Debe estar delimitada con precisión en el contenido, el espacio y el tiempo: «estudiantes matriculados en grados de la Universitat de València en el curso 2025-26». Su tamaño se representa con \(N\) mayúscula. Puede ser finita o infinita.</li>
+<li><span class="term">Individuo</span> o <span class="term">unidad estadística</span>: cada elemento de la población. No tiene por qué ser una persona: puede ser un estudiante, una asignatura, un grupo de docencia, un cuestionario o una titulación.</li>
+<li><span class="term">Muestra</span>: subconjunto de la población que realmente se observa. Su tamaño se representa con \(n\) minúscula. Si se observa toda la población, se habla de <span class="term">censo</span>.</li>
+<li><span class="term">Variable estadística</span> (o carácter): la característica que se observa en cada individuo (la titulación, la edad, la respuesta al ítem 5). Se representa con una letra mayúscula: \(X\), \(Y\).</li>
+<li><span class="term">Modalidades</span> o <span class="term">valores</span>: los resultados posibles de la variable. Deben ser <b>exhaustivas</b> (todo individuo cae en alguna) y <b>mutuamente excluyentes</b> (ninguno cae en dos).</li>
+<li><span class="term">Dato</span> u <span class="term">observación</span>: el valor concreto que toma la variable en un individuo concreto («el estudiante n.º 17 ha respondido 4»). Los datos se representan con minúsculas y subíndice: \(x_1, x_2, \dots, x_n\).</li>
+</ul>
+
+<figure>
+<!--FIG:poblacion-->
+<svg viewBox="0 0 680 345" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="345" fill="#ffffff"/>
+<rect x="20.0" y="30.0" width="260.0" height="200.0" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.2" rx="10"/>
+<text x="150.0" y="22.0" font-size="12.5" fill="#1f3a5f" text-anchor="middle" font-weight="700">POBLACIÓN (N individuos)</text>
+<circle cx="38.8" cy="52.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="39.7" cy="67.9" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="36.8" cy="91.2" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="35.0" cy="110.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="39.8" cy="127.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="36.8" cy="146.2" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="36.5" cy="166.7" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="38.0" cy="186.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="41.0" cy="207.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="59.2" cy="52.9" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="56.8" cy="67.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="59.2" cy="86.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="55.7" cy="108.6" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="58.3" cy="130.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="59.3" cy="147.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="58.5" cy="165.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="55.6" cy="184.7" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="59.7" cy="204.2" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="78.2" cy="47.0" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="81.0" cy="67.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="77.6" cy="91.3" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="79.1" cy="110.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="79.8" cy="129.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="76.5" cy="147.7" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="79.0" cy="169.2" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="78.2" cy="187.1" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="76.4" cy="205.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="98.4" cy="47.9" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="101.4" cy="68.8" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="102.4" cy="89.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="100.1" cy="109.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="100.6" cy="125.9" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="99.1" cy="145.9" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="98.9" cy="164.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="102.3" cy="184.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="100.5" cy="204.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="122.2" cy="51.0" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="117.8" cy="71.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="122.7" cy="91.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="120.4" cy="106.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="118.2" cy="130.6" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="120.3" cy="145.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="122.3" cy="167.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="120.4" cy="185.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="119.5" cy="204.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="137.7" cy="52.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="140.3" cy="69.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="139.4" cy="90.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="137.7" cy="107.7" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="137.7" cy="125.7" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="143.3" cy="148.4" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="140.1" cy="167.1" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="142.7" cy="185.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="141.0" cy="207.1" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="160.1" cy="50.1" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="162.6" cy="72.0" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="158.9" cy="91.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="158.0" cy="110.0" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="162.9" cy="125.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="160.5" cy="149.4" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="158.1" cy="167.8" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="162.8" cy="186.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="162.4" cy="204.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="179.7" cy="49.2" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="179.6" cy="68.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="184.2" cy="89.4" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="180.5" cy="107.1" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="184.2" cy="127.7" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="184.4" cy="147.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="181.6" cy="169.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="183.0" cy="187.0" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="181.1" cy="208.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="201.5" cy="52.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="199.4" cy="69.1" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="202.1" cy="91.7" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="200.5" cy="110.3" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="203.1" cy="129.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="202.8" cy="150.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="201.0" cy="166.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="200.2" cy="183.8" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="200.3" cy="208.5" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="224.5" cy="47.7" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="223.1" cy="69.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="223.1" cy="90.0" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="221.3" cy="111.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="222.3" cy="128.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="223.3" cy="145.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="219.9" cy="166.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="224.1" cy="188.4" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="223.9" cy="203.7" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="245.5" cy="51.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="245.3" cy="69.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="245.5" cy="86.3" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="240.2" cy="105.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="241.5" cy="126.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="241.1" cy="147.9" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="240.2" cy="167.5" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="241.0" cy="187.6" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="240.1" cy="204.9" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="266.1" cy="50.2" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="265.4" cy="70.4" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="264.2" cy="87.1" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="263.9" cy="105.7" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="265.3" cy="130.8" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="265.6" cy="144.8" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="262.5" cy="165.9" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<circle cx="261.2" cy="187.3" r="4.2" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="265.3" cy="204.9" r="4.2" fill="#9fb4c9" stroke="none" stroke-width="1"/>
+<text x="150.0" y="250.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">Todo el estudiantado matriculado</text>
+<rect x="410.0" y="70.0" width="150.0" height="120.0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2" rx="10"/>
+<text x="485.0" y="62.0" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">MUESTRA (n individuos)</text>
+<circle cx="432.0" cy="96.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="432.0" cy="128.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="432.0" cy="160.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="453.5" cy="96.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="453.5" cy="128.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="453.5" cy="160.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="475.0" cy="96.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="475.0" cy="128.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="475.0" cy="160.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="496.5" cy="96.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="496.5" cy="128.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="496.5" cy="160.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="518.0" cy="96.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="518.0" cy="128.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="518.0" cy="160.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="539.5" cy="96.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="539.5" cy="128.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<circle cx="539.5" cy="160.0" r="4.8" fill="#0f766e" stroke="none" stroke-width="1"/>
+<text x="485.0" y="210.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">Quienes responden la encuesta</text>
+<line x1="284.0" y1="112.0" x2="404.0" y2="112.0" stroke="#4a5a6a" stroke-width="1.6" marker-end="url(#fl)"/>
+<text x="344.0" y="104.0" font-size="11.5" fill="#4a5a6a" text-anchor="middle">muestreo</text>
+<line x1="404.0" y1="158.0" x2="284.0" y2="158.0" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#fla)"/>
+<text x="344.0" y="176.0" font-size="11.5" fill="#b45309" text-anchor="middle">inferencia</text>
+<text x="344.0" y="190.0" font-size="10" fill="#b45309" text-anchor="middle">(tema de inferencia)</text>
+<rect x="20.0" y="270.0" width="260.0" height="62.0" fill="#fff" stroke="#2f5d8a" stroke-width="1" rx="6"/>
+<text x="150.0" y="290.0" font-size="11.5" fill="#1f3a5f" text-anchor="middle" font-weight="600">PARÁMETROS (valores fijos, casi</text>
+<text x="150.0" y="305.0" font-size="11.5" fill="#1f3a5f" text-anchor="middle" font-weight="600">siempre desconocidos)</text>
+<text x="150.0" y="323.0" font-size="12" fill="#1c2733" text-anchor="middle">μ  (media)   σ²  (varianza)   π  (proporción)</text>
+<rect x="380.0" y="270.0" width="280.0" height="62.0" fill="#fff" stroke="#0f766e" stroke-width="1" rx="6"/>
+<text x="520.0" y="290.0" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="600">ESTADÍSTICOS (se calculan con la</text>
+<text x="520.0" y="305.0" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="600">muestra; cambian de una a otra)</text>
+<text x="520.0" y="323.0" font-size="12" fill="#1c2733" text-anchor="middle">x̄  (media)   s²  (varianza)   p  (proporción)</text>
+<line x1="380.0" y1="301.0" x2="286.0" y2="301.0" stroke="#b45309" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#fla)"/>
+<text x="332.0" y="293.0" font-size="11" fill="#b45309" text-anchor="middle">estiman</text>
+<rect x="580.0" y="95.0" width="92.0" height="70.0" fill="#f4f6f8" stroke="#4a5a6a" stroke-width="0.8" rx="6"/>
+<text x="626.0" y="116.0" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">Estadística</text>
+<text x="626.0" y="131.0" font-size="11" fill="#1c2733" text-anchor="middle" font-weight="600">descriptiva:</text>
+<text x="626.0" y="146.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">resume estos</text>
+<text x="626.0" y="159.0" font-size="10.5" fill="#4a5a6a" text-anchor="middle">n datos</text>
+<line x1="580.0" y1="130.0" x2="563.0" y2="130.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)"/>
+</svg>
+<!--/FIG:poblacion-->
+<figcaption>Población y muestra, parámetros y estadísticos. La estadística descriptiva trabaja con los datos que se tienen (sean de una muestra o de toda la población); pasar de la muestra a la población es tarea de la inferencia.</figcaption>
+</figure>
+
+<h3>Parámetro y estadístico</h3>
+
+<div class="caja clave" data-titulo="Parámetro frente a estadístico">
+<p>Un <span class="term">parámetro</span> es un número que resume una característica de la <b>población</b>: es un valor fijo, aunque normalmente desconocido. Se escribe con letras griegas: media poblacional \(\mu\) (mu), varianza poblacional \(\sigma^2\) (sigma al cuadrado), desviación típica \(\sigma\), proporción \(\pi\) (o \(P\)).</p>
+<p>Un <span class="term">estadístico</span> es un número calculado con los datos de la <b>muestra</b>: es conocido, pero cambia de una muestra a otra. Se escribe con letras latinas: media muestral \(\bar{x}\) (se lee «equis barra»), varianza \(s^2\), desviación típica \(s\), proporción \(p\) (o \(\hat{p}\)). Cuando un estadístico se usa para aproximar un parámetro se le llama <span class="term">estimador</span>.</p>
+</div>
+
+<p>Regla mnemotécnica: <b>P</b>arámetro–<b>P</b>oblación; e<b>S</b>tadístico–mue<b>S</b>tra (en inglés, <i>Statistic–Sample</i>).</p>
+
+<div class="caja ejemplo" data-titulo="Identificar cada concepto">
+<p>La unidad de calidad quiere conocer la satisfacción de los 1.200 estudiantes del Grado en Psicología. Envía la encuesta a todos y responden 300, que dan una puntuación media de 3,8 sobre 5.</p>
+<ul>
+<li>Población: los 1.200 estudiantes (\(N = 1200\)). Individuo: cada estudiante.</li>
+<li>Muestra: los 300 que responden (\(n = 300\)). Tasa de respuesta: \(300/1200 = 25\,\%\).</li>
+<li>Variable: puntuación de satisfacción. Dato: la puntuación de cada estudiante.</li>
+<li>Estadístico: la media de los 300, \(\bar{x} = 3{,}8\). Parámetro: la media que se obtendría con los 1.200, \(\mu\), que no se conoce.</li>
+</ul>
+<p>Decir «la media de quienes respondieron es 3,8» es estadística descriptiva. Decir «la satisfacción media del grado es aproximadamente 3,8» es ya una inferencia, y solo es legítima si los 300 que responden se parecen a los 900 que no lo hacen.</p>
+</div>
+
+<h3>El sumatorio Σ: cómo se lee y cómo se opera</h3>
+
+<p>Casi todas las fórmulas del tema contienen el símbolo \(\Sigma\), la letra griega sigma mayúscula. No es más que una <b>abreviatura de «sumar»</b>, pero conviene dominarlo antes de seguir, porque las demostraciones del tema consisten casi siempre en aplicar sus tres propiedades.</p>
+
+<div class="caja intuicion">
+<p>Si las notas de cinco estudiantes son \(x_1 = 4\), \(x_2 = 6\), \(x_3 = 7\), \(x_4 = 8\) y \(x_5 = 10\), el número pequeño escrito abajo (el <b>subíndice</b>) es solo una etiqueta que dice de qué estudiante es el dato: \(x_3\) es «el dato del tercer individuo». Para hablar de un dato cualquiera sin decir cuál, se escribe \(x_i\) («equis sub i»), donde \(i\) puede valer 1, 2, 3, 4 o 5. Escribir \(4+6+7+8+10\) es fácil; escribir la suma de 4.000 datos no. Por eso se inventó una forma compacta.</p>
+</div>
+
+<div class="formula">
+\[ \sum_{i=1}^{n} x_i \;=\; x_1 + x_2 + x_3 + \dots + x_n \]
+</div>
+
+<p>Se lee «suma, desde \(i\) igual a 1 hasta \(n\), de \(x_i\)». El significado de cada pieza es:</p>
+<ul>
+<li>\(\Sigma\): «suma todo lo que viene a continuación».</li>
+<li>\(i = 1\) (debajo): el contador \(i\) empieza en 1.</li>
+<li>\(n\) (encima): el contador termina en \(n\), el número de datos.</li>
+<li>\(x_i\): lo que se suma en cada paso; \(i\) va tomando los valores 1, 2, 3… hasta \(n\).</li>
+</ul>
+<p>Con las cinco notas, \(\sum_{i=1}^{5} x_i = 4+6+7+8+10 = 35\). Cuando no hay duda de cuáles son los límites, se abrevia como \(\sum x_i\). Lo que va detrás de \(\Sigma\) puede ser cualquier expresión: \(\sum x_i^2\) significa «eleva cada dato al cuadrado y suma los resultados»: \(16+36+49+64+100 = 265\).</p>
+
+<div class="caja error" data-titulo="Suma de cuadrados no es cuadrado de la suma">
+<p>\(\sum x_i^2\) (primero elevar al cuadrado, luego sumar: 265) es distinto de \(\left(\sum x_i\right)^2\) (primero sumar, luego elevar al cuadrado: \(35^2 = 1225\)). Del mismo modo, \(\sum x_i y_i\) no es \(\sum x_i \cdot \sum y_i\). Confundirlos es la causa más habitual de error al calcular varianzas y covarianzas.</p>
+</div>
+
+<div class="caja demo" data-titulo="Las tres propiedades del sumatorio">
+<ol class="pasos">
+<li><b>Suma de una constante.</b> Si lo que se suma no depende de \(i\) (es un número fijo \(c\)), se está sumando \(c\) consigo mismo \(n\) veces:
+\[ \sum_{i=1}^{n} c = \underbrace{c + c + \dots + c}_{n \text{ veces}} = n\,c \]
+Ejemplo: \(\sum_{i=1}^{5} 7 = 7+7+7+7+7 = 35 = 5\cdot 7\).</li>
+<li><b>Una constante que multiplica sale fuera</b> (es sacar factor común):
+\[ \sum_{i=1}^{n} c\,x_i = c\,x_1 + c\,x_2 + \dots + c\,x_n = c\,(x_1 + x_2 + \dots + x_n) = c\sum_{i=1}^{n} x_i \]
+Ejemplo: \(\sum 2x_i = 8+12+14+16+20 = 70 = 2\cdot 35\).</li>
+<li><b>El sumatorio de una suma (o resta) es la suma (o resta) de los sumatorios</b> (es cambiar el orden de los sumandos):
+\[ \sum_{i=1}^{n} (x_i + y_i) = (x_1+y_1) + \dots + (x_n+y_n) = (x_1+\dots+x_n) + (y_1+\dots+y_n) = \sum_{i=1}^{n} x_i + \sum_{i=1}^{n} y_i \]</li>
+</ol>
+<p>Combinando las tres: \(\sum (a + b\,x_i) = \sum a + \sum b\,x_i = n\,a + b\sum x_i\). Esta línea se usa una y otra vez en el tema.</p>
+</div>
+
+<p>Otros símbolos que aparecerán:</p>
+<table class="compacta">
+<thead><tr><th>Símbolo</th><th>Se lee</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>\(n\), \(N\)</td><td>ene</td><td>Número de datos (muestra, población)</td></tr>
+<tr><td>\(x_i\)</td><td>equis sub i</td><td>El dato o valor número \(i\)</td></tr>
+<tr><td>\(\bar{x}\)</td><td>equis barra</td><td>Media aritmética de los datos</td></tr>
+<tr><td>\(n_i\), \(f_i\)</td><td>ene sub i, efe sub i</td><td>Frecuencia absoluta y relativa del valor \(x_i\)</td></tr>
+<tr><td>\(k\)</td><td>ka</td><td>Número de valores distintos o de intervalos</td></tr>
+<tr><td>\(|a|\)</td><td>valor absoluto de a</td><td>El número sin su signo: \(|-3| = 3\), \(|3| = 3\)</td></tr>
+<tr><td>\(\sqrt{a}\)</td><td>raíz cuadrada de a</td><td>El número positivo que al cuadrado da \(a\): \(\sqrt{9} = 3\)</td></tr>
+<tr><td>\(\le\), \(\ge\)</td><td>menor o igual, mayor o igual</td><td>Comparaciones</td></tr>
+<tr><td>\(\approx\)</td><td>aproximadamente igual</td><td>Resultado redondeado</td></tr>
+<tr><td>\([a, b)\)</td><td>intervalo de a a b</td><td>Valores entre \(a\) y \(b\); el corchete incluye el extremo y el paréntesis lo excluye</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Conceptos básicos">
+<ul>
+<li>Descriptiva = resumir lo observado (sin probabilidad). Inferencial = generalizar de la muestra a la población (con probabilidad).</li>
+<li>Población (\(N\)) → parámetros (\(\mu, \sigma, \pi\); letras griegas; fijos y desconocidos). Muestra (\(n\)) → estadísticos (\(\bar{x}, s, p\); letras latinas; conocidos y variables).</li>
+<li>\(\sum c = nc\); \(\sum c\,x_i = c \sum x_i\); \(\sum (x_i + y_i) = \sum x_i + \sum y_i\).</li>
+<li>\(\sum x_i^2 \ne (\sum x_i)^2\).</li>
+</ul>
+</div>
+
+<h2>Tipos de datos y escalas de medida</h2>
+
+<p>Antes de calcular nada hay que preguntarse <b>qué tipo de dato</b> se tiene, porque de ello depende qué tablas, qué gráficos y qué medidas tienen sentido. Calcular la media de los códigos de titulación (1 = Derecho, 2 = Física, 3 = Historia…) es aritméticamente posible y estadísticamente absurdo.</p>
+
+<h3>Variables cualitativas y cuantitativas</h3>
+
+<ul>
+<li>Una <span class="term">variable cualitativa</span> (también llamada <span class="term">categórica</span> o <span class="term">atributo</span>) es la que clasifica a los individuos en categorías que no son números: sexo, titulación, centro, tipo de acceso, «¿recomendaría la titulación? (sí/no)». Sus valores se llaman modalidades o categorías.
+  <ul>
+  <li><b>Nominal</b>: las categorías no tienen orden (titulación, provincia).</li>
+  <li><b>Ordinal</b> (o cuasicuantitativa): las categorías tienen un orden natural, pero no se sabe cuánta distancia hay entre ellas (nivel de estudios; «nada / poco / bastante / muy satisfecho»; curso 1.º, 2.º, 3.º, 4.º).</li>
+  <li><b>Dicotómica</b> o binaria: solo dos categorías (sí/no; presentado/no presentado). Si hay más de dos, <b>politómica</b>.</li>
+  </ul></li>
+<li>Una <span class="term">variable cuantitativa</span> es la que toma valores numéricos con los que tiene sentido operar: edad, número de asignaturas matriculadas, nota, tiempo.
+  <ul>
+  <li><b>Discreta</b>: solo puede tomar valores aislados, normalmente enteros, entre los que no hay valores intermedios. Surge de <b>contar</b>: número de créditos superados, número de convocatorias agotadas, número de respuestas recibidas.</li>
+  <li><b>Continua</b>: puede tomar, en teoría, cualquier valor dentro de un intervalo. Surge de <b>medir</b>: tiempo, peso, estatura, nota media de expediente (7,48), una tasa (63,2 %).</li>
+  </ul></li>
+</ul>
+
+<figure>
+<!--FIG:tipos-->
+<svg viewBox="0 0 680 298" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="298" fill="#ffffff"/>
+<rect x="250.0" y="10.0" width="180.0" height="32.0" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.2" rx="6"/>
+<text x="340.0" y="30.0" font-size="12" fill="#1f3a5f" text-anchor="middle" font-weight="700">VARIABLE ESTADÍSTICA</text>
+<rect x="60.0" y="80.0" width="240.0" height="50.0" fill="#fdf1dc" stroke="#b45309" stroke-width="1.2" rx="6"/>
+<text x="180.0" y="99.0" font-size="12" fill="#b45309" text-anchor="middle" font-weight="700">CUALITATIVA (atributo)</text>
+<text x="180.0" y="115.0" font-size="10.6" fill="#1c2733" text-anchor="middle">sus valores son categorías</text>
+<rect x="380.0" y="80.0" width="240.0" height="50.0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.2" rx="6"/>
+<text x="500.0" y="99.0" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">CUANTITATIVA</text>
+<text x="500.0" y="115.0" font-size="10.6" fill="#1c2733" text-anchor="middle">sus valores son números con sentido</text>
+<line x1="340.0" y1="42.0" x2="340.0" y2="60.0" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="180.0" y1="60.0" x2="500.0" y2="60.0" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="180.0" y1="60.0" x2="180.0" y2="80.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)"/>
+<line x1="340.0" y1="42.0" x2="340.0" y2="60.0" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="180.0" y1="60.0" x2="500.0" y2="60.0" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="500.0" y1="60.0" x2="500.0" y2="80.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)"/>
+<rect x="10.0" y="170.0" width="150.0" height="92.0" fill="#fff" stroke="#b45309" stroke-width="1.2" rx="6"/>
+<text x="85.0" y="189.0" font-size="12" fill="#b45309" text-anchor="middle" font-weight="700">NOMINAL</text>
+<text x="85.0" y="205.0" font-size="10.6" fill="#1c2733" text-anchor="middle">sin orden</text>
+<text x="85.0" y="219.0" font-size="10.6" fill="#1c2733" text-anchor="middle">titulación, sexo,</text>
+<text x="85.0" y="233.0" font-size="10.6" fill="#1c2733" text-anchor="middle">centro, sí/no</text>
+<rect x="180.0" y="170.0" width="150.0" height="92.0" fill="#fff" stroke="#b45309" stroke-width="1.2" rx="6"/>
+<text x="255.0" y="189.0" font-size="12" fill="#b45309" text-anchor="middle" font-weight="700">ORDINAL</text>
+<text x="255.0" y="205.0" font-size="10.6" fill="#1c2733" text-anchor="middle">con orden</text>
+<text x="255.0" y="219.0" font-size="10.6" fill="#1c2733" text-anchor="middle">ítem Likert 1–5,</text>
+<text x="255.0" y="233.0" font-size="10.6" fill="#1c2733" text-anchor="middle">curso, nivel de estudios</text>
+<rect x="350.0" y="170.0" width="150.0" height="92.0" fill="#fff" stroke="#0f766e" stroke-width="1.2" rx="6"/>
+<text x="425.0" y="189.0" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">DISCRETA</text>
+<text x="425.0" y="205.0" font-size="10.6" fill="#1c2733" text-anchor="middle">valores aislados (se cuenta)</text>
+<text x="425.0" y="219.0" font-size="10.6" fill="#1c2733" text-anchor="middle">n.º de asignaturas,</text>
+<text x="425.0" y="233.0" font-size="10.6" fill="#1c2733" text-anchor="middle">n.º de respuestas</text>
+<rect x="520.0" y="170.0" width="150.0" height="92.0" fill="#fff" stroke="#0f766e" stroke-width="1.2" rx="6"/>
+<text x="595.0" y="189.0" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">CONTINUA</text>
+<text x="595.0" y="205.0" font-size="10.6" fill="#1c2733" text-anchor="middle">cualquier valor de un</text>
+<text x="595.0" y="219.0" font-size="10.6" fill="#1c2733" text-anchor="middle">intervalo (se mide)</text>
+<text x="595.0" y="233.0" font-size="10.6" fill="#1c2733" text-anchor="middle">tiempo, nota media, tasa</text>
+<line x1="180.0" y1="130.0" x2="180.0" y2="150.0" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="85.0" y1="150.0" x2="255.0" y2="150.0" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="85.0" y1="150.0" x2="85.0" y2="170.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)"/>
+<line x1="255.0" y1="150.0" x2="255.0" y2="170.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)"/>
+<line x1="500.0" y1="130.0" x2="500.0" y2="150.0" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="425.0" y1="150.0" x2="595.0" y2="150.0" stroke="#4a5a6a" stroke-width="1.2"/>
+<line x1="425.0" y1="150.0" x2="425.0" y2="170.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)"/>
+<line x1="595.0" y1="150.0" x2="595.0" y2="170.0" stroke="#4a5a6a" stroke-width="1.2" marker-end="url(#fl)"/>
+<text x="170.0" y="285.0" font-size="11" fill="#4a5a6a" text-anchor="middle">Caso particular: dicotómica o binaria (solo dos categorías)</text>
+<text x="510.0" y="285.0" font-size="11" fill="#4a5a6a" text-anchor="middle">Escalas de medida: de intervalo o de razón</text>
+</svg>
+<!--/FIG:tipos-->
+<figcaption>Clasificación de las variables estadísticas con ejemplos del ámbito universitario.</figcaption>
+</figure>
+
+<div class="caja examen" data-titulo="Discreta frente a continua: tres matices que se preguntan">
+<ul>
+<li><b>Lo que decide es la naturaleza de la variable, no cómo se anota.</b> La edad es continua aunque se registre en años cumplidos (entre 20 y 21 años hay infinitas edades posibles). El número de hijos es discreto: no existen 2,3 hijos.</li>
+<li><b>Discreta no significa «entera» ni «con pocos valores».</b> Una variable que solo pudiera valer 0; 0,5; 1; 1,5… sería discreta. Lo esencial es que entre dos valores consecutivos no hay ningún otro posible.</li>
+<li><b>Un código numérico no convierte en cuantitativa una variable.</b> El código postal, el número de expediente, el DNI o «1 = hombre, 2 = mujer» son variables cualitativas nominales codificadas con cifras.</li>
+</ul>
+</div>
+
+<p>Otras clasificaciones que conviene reconocer: por el número de características observadas a la vez, las variables son <b>unidimensionales</b> (una: la nota), <b>bidimensionales</b> (dos: horas de estudio y nota) o <b>multidimensionales</b>; por su origen, los datos son de <b>corte transversal</b> (muchos individuos en un mismo momento), <b>series temporales</b> (un mismo fenómeno en momentos sucesivos: la tasa de respuesta curso a curso) o de <b>panel</b> (los mismos individuos seguidos en el tiempo).</p>
+
+<h3>Las cuatro escalas de medida de Stevens</h3>
+
+<p>El psicólogo estadounidense Stanley Smith Stevens propuso en 1946 (artículo «On the Theory of Scales of Measurement», revista <i>Science</i>) la clasificación que hoy usa todo el mundo. <span class="term">Medir</span> es asignar números a los objetos siguiendo una regla; según qué propiedades de los números se respetan en esa asignación, hay cuatro niveles o <span class="term">escalas de medida</span>, ordenados de menos a más información: <b>nominal, ordinal, de intervalo y de razón</b> (regla mnemotécnica: <b>NOIR</b>).</p>
+
+<div class="caja intuicion">
+<p>Los números tienen cuatro propiedades útiles: se puede decir si dos son <b>iguales o distintos</b>; se pueden <b>ordenar</b>; se puede calcular la <b>diferencia</b> entre dos; y se puede calcular su <b>cociente</b> («el doble», «la mitad»). Cada escala añade una de estas propiedades a las anteriores. La pregunta que hay que hacerse ante una variable es: de estas cuatro frases, ¿hasta cuál tiene sentido? «A es distinto de B» · «A es más que B» · «A tiene 3 unidades más que B» · «A es el doble que B».</p>
+</div>
+
+<figure>
+<!--FIG:escalas-->
+<svg viewBox="0 0 680 336" width="680" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker><marker id="flr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs><rect x="0" y="0" width="680" height="336" fill="#ffffff"/>
+<rect x="14.0" y="200.0" width="158.0" height="92.0" fill="#fdf1dc" stroke="#b45309" stroke-width="1.3" rx="6"/>
+<text x="93.0" y="220.0" font-size="13" fill="#b45309" text-anchor="middle" font-weight="700">NOMINAL</text>
+<text x="93.0" y="240.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="600">= ≠</text>
+<text x="93.0" y="258.0" font-size="11" fill="#1c2733" text-anchor="middle">clasificar</text>
+<text x="93.0" y="275.0" font-size="10.6" fill="#4a5a6a" text-anchor="middle">moda, frecuencias</text>
+<text x="93.0" y="308.0" font-size="10.6" fill="#4a5a6a" text-anchor="middle">titulación, sexo</text>
+<rect x="179.0" y="152.0" width="158.0" height="140.0" fill="#efeaf7" stroke="#5b3f8c" stroke-width="1.3" rx="6"/>
+<text x="258.0" y="172.0" font-size="13" fill="#5b3f8c" text-anchor="middle" font-weight="700">ORDINAL</text>
+<text x="258.0" y="192.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="600">= ≠  &lt; &gt;</text>
+<text x="258.0" y="210.0" font-size="11" fill="#1c2733" text-anchor="middle">+ ordenar</text>
+<text x="258.0" y="227.0" font-size="10.6" fill="#4a5a6a" text-anchor="middle">+ mediana, cuantiles</text>
+<text x="258.0" y="308.0" font-size="10.6" fill="#4a5a6a" text-anchor="middle">ítem Likert, curso</text>
+<rect x="344.0" y="104.0" width="158.0" height="188.0" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.3" rx="6"/>
+<text x="423.0" y="124.0" font-size="13" fill="#2f5d8a" text-anchor="middle" font-weight="700">INTERVALO</text>
+<text x="423.0" y="144.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="600">= ≠  &lt; &gt;  + −</text>
+<text x="423.0" y="162.0" font-size="11" fill="#1c2733" text-anchor="middle">+ restar (distancias)</text>
+<text x="423.0" y="179.0" font-size="10.6" fill="#4a5a6a" text-anchor="middle">+ media, desv. típica</text>
+<text x="423.0" y="308.0" font-size="10.6" fill="#4a5a6a" text-anchor="middle">°C, año, puntuación CI</text>
+<rect x="509.0" y="56.0" width="158.0" height="236.0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.3" rx="6"/>
+<text x="588.0" y="76.0" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="700">RAZÓN</text>
+<text x="588.0" y="96.0" font-size="12.5" fill="#1c2733" text-anchor="middle" font-weight="600">= ≠  &lt; &gt;  + −  × ÷</text>
+<text x="588.0" y="114.0" font-size="11" fill="#1c2733" text-anchor="middle">+ dividir (proporciones)</text>
+<text x="588.0" y="131.0" font-size="10.6" fill="#4a5a6a" text-anchor="middle">+ media geom., CV</text>
+<text x="588.0" y="308.0" font-size="10.6" fill="#4a5a6a" text-anchor="middle">edad, créditos, tiempo</text>
+<line x1="20.0" y1="36.0" x2="560.0" y2="36.0" stroke="#4a5a6a" stroke-width="1.3" marker-end="url(#fl)"/>
+<text x="24.0" y="26.0" font-size="11.5" fill="#4a5a6a" text-anchor="start">Más información y más operaciones permitidas; cada escala hereda todo lo de las anteriores</text>
+<text x="92.0" y="326.0" font-size="10.5" fill="#b45309" text-anchor="middle">cero: no existe</text>
+<text x="257.0" y="326.0" font-size="10.5" fill="#5b3f8c" text-anchor="middle">cero: no existe</text>
+<text x="422.0" y="326.0" font-size="10.5" fill="#2f5d8a" text-anchor="middle" font-weight="600">cero ARBITRARIO</text>
+<text x="587.0" y="326.0" font-size="10.5" fill="#0f766e" text-anchor="middle" font-weight="600">cero ABSOLUTO</text>
+</svg>
+<!--/FIG:escalas-->
+<figcaption>Las cuatro escalas de Stevens como una escalera: cada peldaño conserva las operaciones y los estadísticos de los anteriores y añade otros nuevos.</figcaption>
+</figure>
+
+<h4>Escala nominal</h4>
+<p>Los números (o nombres) solo sirven para <b>clasificar</b>: distinguir si dos individuos pertenecen a la misma categoría o a categorías distintas. No hay orden ni distancia. Ejemplos: titulación, sexo, centro, nacionalidad, tipo de matrícula. La única operación con sentido es <b>contar</b> cuántos individuos hay en cada categoría. Estadísticos admisibles: frecuencias, porcentajes y <b>moda</b>. Los códigos pueden cambiarse por cualesquiera otros siempre que categorías distintas reciban códigos distintos (transformación <b>biyectiva</b> o uno a uno).</p>
+
+<h4>Escala ordinal</h4>
+<p>Además de clasificar, las categorías se pueden <b>ordenar</b> de menor a mayor, pero la distancia entre categorías consecutivas no está definida ni tiene por qué ser la misma. Ejemplos: nivel de estudios, puesto en una clasificación, calificación cualitativa (suspenso, aprobado, notable, sobresaliente), grado de acuerdo con una frase. Estadísticos admisibles: los de la nominal más la <b>mediana</b>, los <b>cuartiles y percentiles</b>, el rango intercuartílico y la correlación por rangos de Spearman. Los códigos pueden cambiarse por otros que <b>conserven el orden</b> (transformación monótona creciente): codificar las categorías como 1, 2, 3, 4, 5 o como 10, 20, 35, 60, 100 es igual de legítimo, lo que demuestra que sumar o promediar esos códigos no es, en rigor, una operación justificada.</p>
+
+<h4>Escala de intervalo</h4>
+<p>Además del orden, las <b>diferencias</b> entre valores tienen sentido y son comparables: existe una unidad de medida constante. Pero el <b>cero es arbitrario</b> (convencional): no significa «ausencia de la característica». El ejemplo clásico es la temperatura en grados Celsius: de 10 °C a 20 °C hay la misma diferencia que de 20 °C a 30 °C, pero 0 °C no es «ausencia de temperatura», y por eso 20 °C <b>no</b> es «el doble de calor» que 10 °C (en grados Fahrenheit serían 68 °F y 50 °F, y el cociente ya no sería 2). Otros ejemplos: el año del calendario, la hora del reloj, las puntuaciones de un test de inteligencia (CI) o de un test estandarizado. Estadísticos admisibles: los anteriores más la <b>media aritmética</b>, la <b>varianza</b> y la <b>desviación típica</b>, y la correlación de Pearson. Transformaciones admisibles: las <b>lineales (afines) positivas</b>, \(y = a + b\,x\) con \(b > 0\) (cambiar el origen y la unidad, como al pasar de °C a °F: \(F = 32 + 1{,}8\,C\)).</p>
+
+<h4>Escala de razón (o de proporción, o de cociente)</h4>
+<p>Tiene todo lo anterior y además un <b>cero absoluto</b>, que significa ausencia total de la característica. Por eso los <b>cocientes</b> tienen sentido: 40 años es el doble que 20 años; 6 créditos son la mitad que 12. Ejemplos: edad, peso, estatura, ingresos, tiempo empleado, número de créditos, número de respuestas, la temperatura en kelvin. Estadísticos admisibles: todos, incluidos la <b>media geométrica</b>, la <b>media armónica</b> y el <b>coeficiente de variación</b>. Transformaciones admisibles: solo los <b>cambios de unidad</b>, \(y = b\,x\) con \(b > 0\) (de minutos a segundos, de euros a céntimos), que no mueven el cero.</p>
+
+<table>
+<thead><tr><th>Escala</th><th>Qué permite afirmar</th><th>Cero</th><th>Transformación admisible</th><th>Tendencia central</th><th>Dispersión</th><th>Ejemplos</th></tr></thead>
+<tbody>
+<tr><td><b>Nominal</b></td><td>Igual / distinto</td><td>No hay</td><td>Cualquiera uno a uno</td><td>Moda</td><td>(Índices de variación cualitativa)</td><td>Titulación, sexo, centro</td></tr>
+<tr><td><b>Ordinal</b></td><td>+ mayor / menor</td><td>No hay</td><td>Monótona creciente</td><td>Moda, <b>mediana</b></td><td>Rango intercuartílico</td><td>Nivel de estudios, ítem Likert</td></tr>
+<tr><td><b>Intervalo</b></td><td>+ cuánto más (diferencias)</td><td>Arbitrario</td><td>\(y = a + bx\), \(b>0\)</td><td>Moda, mediana, <b>media</b></td><td>Varianza, desviación típica</td><td>°C, año, CI</td></tr>
+<tr><td><b>Razón</b></td><td>+ cuántas veces más (cocientes)</td><td>Absoluto</td><td>\(y = bx\), \(b>0\)</td><td>Todas (+ <b>geométrica</b>, armónica)</td><td>Todas (+ <b>coeficiente de variación</b>)</td><td>Edad, tiempo, créditos, K</td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="La regla de la jerarquía">
+<p>Las escalas son <b>acumulativas</b>: lo que vale para una escala inferior vale para todas las superiores, pero no al revés. De una variable de razón se puede calcular la moda (aunque se pierda información); de una nominal no se puede calcular la mediana ni la media. Una variable medida en una escala superior siempre puede <b>degradarse</b> a una inferior (la nota 0–10 se convierte en suspenso/aprobado/notable/sobresaliente, ordinal; o en apto/no apto), pero nunca al contrario: la información perdida no se recupera.</p>
+</div>
+
+<div class="caja examen" data-titulo="Preguntas clásicas sobre escalas">
+<ul>
+<li><b>La nota de 0 a 10</b> se trata como cuantitativa (media, desviación típica). La calificación cualitativa (aprobado, notable…) es <b>ordinal</b>.</li>
+<li><b>El coeficiente de variación exige escala de razón</b>: como divide por la media, cambia si se desplaza el cero. No tiene sentido para temperaturas en °C ni, en rigor, para un ítem 1–5.</li>
+<li><b>Celsius y Fahrenheit: intervalo. Kelvin: razón.</b> El año de nacimiento es de intervalo; la edad es de razón.</li>
+<li><b>La mediana exige al menos escala ordinal; la media, al menos de intervalo; la moda sirve para cualquiera</b> y es la única medida de tendencia central válida en escala nominal.</li>
+<li>En SPSS, la columna «Medida» de la vista de variables ofrece tres niveles: <b>Nominal, Ordinal y Escala</b>; este último reúne intervalo y razón.</li>
+</ul>
+</div>
+
+<h3>El caso de las escalas Likert de las encuestas de satisfacción</h3>
+
+<p>Casi todos los cuestionarios de satisfacción universitarios (encuestas de evaluación docente, de satisfacción con la titulación, con los servicios, de egresados) usan ítems de <span class="term">tipo Likert</span>, así llamados por el psicólogo Rensis Likert, que propuso la técnica en 1932: se presenta una afirmación («El profesor explica con claridad») y la persona indica su <b>grado de acuerdo</b> en una escala de categorías ordenadas, habitualmente cinco (1 = muy en desacuerdo, 2 = en desacuerdo, 3 = ni de acuerdo ni en desacuerdo, 4 = de acuerdo, 5 = muy de acuerdo), aunque también hay versiones de 4, 7 o 10 puntos.</p>
+
+<p>Conviene distinguir dos cosas que el lenguaje coloquial mezcla:</p>
+<ul>
+<li>El <b>ítem Likert</b> es una pregunta aislada con sus cinco categorías.</li>
+<li>La <b>escala Likert</b> propiamente dicha es la puntuación que se obtiene al <b>sumar o promediar varios ítems</b> que miden un mismo concepto (por ejemplo, los seis ítems del bloque «planificación de la docencia»).</li>
+</ul>
+
+<div class="caja clave" data-titulo="¿Qué escala de medida tiene un ítem Likert?">
+<p><b>En rigor, ordinal.</b> Sabemos que «de acuerdo» (4) expresa más satisfacción que «neutral» (3), pero nada garantiza que la distancia de 3 a 4 sea la misma que de 4 a 5 o que de 1 a 2. Por tanto, lo estrictamente correcto para un ítem aislado es dar su <b>distribución de frecuencias y porcentajes</b>, la <b>moda</b>, la <b>mediana</b> y los <b>cuartiles</b>, y representarlo con un <b>diagrama de barras</b>.</p>
+<p><b>En la práctica, se trata con mucha frecuencia como de intervalo</b>: se supone que las categorías están igualmente espaciadas y se calculan <b>media y desviación típica</b>. Es lo que hacen casi todos los informes de encuestas universitarias («valoración media del ítem: 3,7»), y resulta más defendible cuanto más categorías tiene el ítem y, sobre todo, cuando se trabaja con la suma o el promedio de varios ítems. Lo que <b>nunca</b> es un ítem Likert es una escala de <b>razón</b>: el 1 no es un cero absoluto, así que una valoración de 4 no es «el doble de satisfacción» que una de 2.</p>
+</div>
+
+<p>Buenas prácticas al describir un ítem Likert en un informe de la unidad de calidad:</p>
+<ul>
+<li>Dar <b>siempre la tabla de porcentajes</b> junto a la media: una media de 3 puede proceder de que todos responden 3 (consenso tibio) o de que la mitad responde 1 y la otra mitad 5 (polarización). La media sola no lo distingue; la desviación típica y la tabla, sí.</li>
+<li>Añadir un indicador de fácil lectura, como el <b>porcentaje de respuestas favorables</b> (4 o 5), a veces llamado <i>top-two box</i>.</li>
+<li>Tratar la opción «no sabe / no contesta» como <b>dato ausente</b>, no como un 0 ni como un 6: incluirla en la media la falsea.</li>
+<li>Indicar siempre el <b>número de respuestas</b> \(n\) en que se basa cada media: una media calculada con 4 respuestas no merece la misma confianza que una calculada con 150.</li>
+<li>Tener presentes el <b>efecto techo</b> (acumulación de respuestas en el valor máximo, que produce asimetría negativa) y el <b>efecto suelo</b> (acumulación en el mínimo).</li>
+</ul>
+
+<div class="caja resumen" data-titulo="Tipos de datos y escalas">
+<ul>
+<li>Cualitativa (nominal u ordinal) frente a cuantitativa (discreta = contar; continua = medir).</li>
+<li>NOIR: <b>N</b>ominal (igualdad) → <b>O</b>rdinal (orden) → <b>I</b>ntervalo (diferencias, cero arbitrario) → <b>R</b>azón (cocientes, cero absoluto).</li>
+<li>Moda: desde nominal. Mediana y cuantiles: desde ordinal. Media y desviación típica: desde intervalo. Media geométrica y coeficiente de variación: solo razón.</li>
+<li>Ítem Likert: ordinal en sentido estricto; tratado habitualmente como de intervalo; jamás de razón.</li>
+</ul>
+</div>

@@ -1,0 +1,374 @@
+<h2>Sistemas gestores de bases de datos (SGBD)</h2>
+
+<h3>Definición y funciones</h3>
+
+<p>Un <span class="term">sistema gestor de bases de datos</span> (SGBD; en inglés DBMS, <i>Database Management System</i>; en valenciano <span class="val">sistema gestor de bases de dades</span>) es el conjunto de programas que permite <b>definir, construir, manipular y controlar</b> una base de datos, y que actúa de <b>intermediario</b> entre los usuarios o las aplicaciones y los datos almacenados. Ejemplos: Oracle Database, Microsoft SQL Server, PostgreSQL, MySQL, MariaDB, IBM Db2, SQLite y Microsoft Access.</p>
+
+<div class="caja clave" data-titulo="Base de datos, SGBD y sistema de bases de datos">
+<p>No son lo mismo. La <b>base de datos</b> son los datos (y su descripción). El <b>SGBD</b> es el software que los gestiona. El <b>sistema de bases de datos</b> es el conjunto de ambos más las aplicaciones, el hardware y los usuarios. Access es un SGBD; el archivo <code>encuestas.accdb</code> es una base de datos.</p>
+</div>
+
+<p>Las <b>funciones</b> de un SGBD se agrupan tradicionalmente en tres, y cada una tiene su lenguaje:</p>
+
+<table>
+<thead><tr><th style="width:18%">Función</th><th>En qué consiste</th><th style="width:22%">Lenguaje</th></tr></thead>
+<tbody>
+<tr><td><b>Definición</b> (o descripción)</td><td>Especificar la estructura de la base de datos: tablas, campos, tipos, restricciones, vistas, índices. Las definiciones se guardan en el diccionario de datos.</td><td>DDL</td></tr>
+<tr><td><b>Manipulación</b></td><td>Consultar, insertar, modificar y borrar los datos.</td><td>DML</td></tr>
+<tr><td><b>Control</b> (o utilización)</td><td>Seguridad (usuarios y permisos), integridad, concurrencia, copias de seguridad y recuperación, supervisión del rendimiento.</td><td>DCL (y TCL)</td></tr>
+</tbody>
+</table>
+
+<p>En 1982 E. F. Codd enumeró los <b>servicios</b> que debe prestar un SGBD completo, lista que a veces se pregunta: almacenamiento, recuperación y actualización de datos; <b>catálogo accesible</b> por los usuarios; soporte de <b>transacciones</b>; control de <b>concurrencia</b>; <b>recuperación</b> ante fallos; <b>autorización</b> (seguridad); soporte para <b>comunicaciones</b>; y servicios de <b>integridad</b>. Después se añadieron los servicios de <b>independencia de datos</b> y las <b>utilidades</b> (importación, exportación, estadísticas, reorganización).</p>
+
+<h3>Lenguajes de un SGBD</h3>
+
+<p>Los SGBD relacionales usan un único lenguaje, <b>SQL</b>, pero sus sentencias se clasifican en sublenguajes. Esta clasificación es una de las preguntas más repetidas de cualquier oposición con contenido de bases de datos.</p>
+
+<table>
+<thead><tr><th style="width:12%">Sigla</th><th style="width:28%">Nombre</th><th style="width:24%">Sentencias SQL</th><th>Actúa sobre</th></tr></thead>
+<tbody>
+<tr><td><b>DDL</b></td><td><i>Data Definition Language</i>, lenguaje de definición de datos</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td><td>La <b>estructura</b> (el esquema): crea, modifica y elimina tablas, vistas, índices…</td></tr>
+<tr><td><b>DML</b></td><td><i>Data Manipulation Language</i>, lenguaje de manipulación de datos</td><td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Los <b>datos</b> (las filas): consulta, inserta, modifica y borra.</td></tr>
+<tr><td><b>DCL</b></td><td><i>Data Control Language</i>, lenguaje de control de datos</td><td><code>GRANT</code>, <code>REVOKE</code></td><td>Los <b>permisos</b>: concede y retira privilegios.</td></tr>
+<tr><td><b>TCL</b></td><td><i>Transaction Control Language</i>, lenguaje de control de transacciones</td><td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td><td>Las <b>transacciones</b>: confirma o deshace cambios.</td></tr>
+</tbody>
+</table>
+
+<p>Algunos autores separan <code>SELECT</code> en un quinto grupo, el <b>DQL</b> (<i>Data Query Language</i>, lenguaje de consulta). En la clasificación clásica de tres o cuatro grupos, <code>SELECT</code> pertenece al <b>DML</b>.</p>
+
+<div class="caja error" data-titulo="DROP, DELETE y TRUNCATE">
+<p><code>DELETE</code> borra <b>filas</b> y es DML. <code>DROP</code> elimina el <b>objeto entero</b> (la tabla con su estructura) y es DDL. <code>TRUNCATE</code> vacía la tabla conservando su estructura, pero se clasifica como <b>DDL</b>. El error típico es clasificar <code>DROP</code> como DML «porque borra».</p>
+</div>
+
+<p>Los lenguajes de manipulación pueden ser <b>procedimentales</b> (el usuario indica qué datos quiere <b>y cómo</b> obtenerlos, registro a registro; propios de los modelos jerárquico y en red) o <b>no procedimentales</b> o <b>declarativos</b> (el usuario indica solo <b>qué</b> quiere, y el SGBD decide cómo conseguirlo; es el caso de SQL). Un lenguaje puede usarse de forma interactiva o <b>embebido</b> (inmerso) en un <b>lenguaje anfitrión</b> como Java, C o Python.</p>
+
+<h3>Arquitectura ANSI/SPARC de tres niveles</h3>
+
+<p>En 1975 el comité <b>ANSI/X3/SPARC</b> (<i>Standards Planning and Requirements Committee</i> del instituto estadounidense de normalización, ANSI) propuso una arquitectura de referencia para los SGBD, cuyo informe final se publicó en 1978. Su objetivo es <b>separar los programas de aplicación de la base de datos física</b>. Para ello describe la base de datos en <b>tres niveles de abstracción</b>, cada uno con su <span class="term">esquema</span> (la descripción de los datos en ese nivel).</p>
+
+<figure>
+<svg viewBox="0 0 680 400" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="f3a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#4a5a6a"/></marker>
+  <marker id="f3b" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto"><path d="M9,0 L0,4.5 L9,9 z" fill="#4a5a6a"/></marker></defs>
+  <rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
+  <g font-size="12" text-anchor="middle" fill="#1c2733">
+    <text x="110" y="20">Usuarios A</text><text x="250" y="20">Usuarios B</text><text x="390" y="20">Aplicación C</text>
+    <rect x="50" y="40" width="120" height="44" rx="6" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+    <text x="110" y="59" font-weight="700">Vista externa 1</text><text x="110" y="75" font-size="11">(profesorado)</text>
+    <rect x="190" y="40" width="120" height="44" rx="6" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+    <text x="250" y="59" font-weight="700">Vista externa 2</text><text x="250" y="75" font-size="11">(unidad de calidad)</text>
+    <rect x="330" y="40" width="120" height="44" rx="6" fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.4"/>
+    <text x="390" y="59" font-weight="700">Vista externa n</text><text x="390" y="75" font-size="11">(decanato)</text>
+    <rect x="50" y="160" width="400" height="56" rx="6" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+    <text x="250" y="183" font-weight="700">Esquema conceptual</text>
+    <text x="250" y="201" font-size="11">Todas las entidades, atributos, relaciones y restricciones</text>
+    <rect x="50" y="290" width="400" height="56" rx="6" fill="#fdf1dc" stroke="#b45309" stroke-width="1.4"/>
+    <text x="250" y="313" font-weight="700">Esquema interno</text>
+    <text x="250" y="331" font-size="11">Ficheros, registros físicos, índices, punteros, compresión</text>
+    <ellipse cx="250" cy="376" rx="92" ry="11" fill="#f4f6f8" stroke="#4a5a6a"/>
+    <text x="250" y="380" font-size="11">Base de datos almacenada</text>
+  </g>
+  <g stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#f3a)" marker-start="url(#f3b)">
+    <line x1="110" y1="86" x2="170" y2="158"/><line x1="250" y1="86" x2="250" y2="158"/><line x1="390" y1="86" x2="330" y2="158"/>
+    <line x1="250" y1="218" x2="250" y2="288"/>
+  </g>
+  <line x1="250" y1="346" x2="250" y2="366" stroke="#4a5a6a" stroke-width="1.5"/>
+  <g font-size="11" fill="#4a5a6a">
+    <text x="262" y="118" stroke="#fff" stroke-width="4" paint-order="stroke">Correspondencia externo-conceptual</text>
+    <text x="262" y="250">Correspondencia conceptual-interno</text>
+  </g>
+  <g font-size="12" fill="#1c2733">
+    <rect x="472" y="40" width="200" height="44" rx="4" fill="#ffffff" stroke="#2f5d8a"/>
+    <text x="482" y="58" font-weight="700" fill="#2f5d8a">NIVEL EXTERNO (de vistas)</text><text x="482" y="75" font-size="11">Muchos esquemas externos</text>
+    <rect x="472" y="100" width="200" height="40" rx="4" fill="#f4f6f8" stroke="#5b3f8c" stroke-dasharray="4 3"/>
+    <text x="482" y="117" font-weight="700" fill="#5b3f8c" font-size="11.5">Independencia LÓGICA</text><text x="482" y="132" font-size="10.5">cambia lo conceptual, no las vistas</text>
+    <rect x="472" y="166" width="200" height="44" rx="4" fill="#ffffff" stroke="#0f766e"/>
+    <text x="482" y="184" font-weight="700" fill="#0f766e">NIVEL CONCEPTUAL (lógico)</text><text x="482" y="201" font-size="11">Un único esquema conceptual</text>
+    <rect x="472" y="232" width="200" height="40" rx="4" fill="#f4f6f8" stroke="#5b3f8c" stroke-dasharray="4 3"/>
+    <text x="482" y="249" font-weight="700" fill="#5b3f8c" font-size="11.5">Independencia FÍSICA</text><text x="482" y="264" font-size="10.5">cambia lo interno, no lo conceptual</text>
+    <rect x="472" y="296" width="200" height="44" rx="4" fill="#ffffff" stroke="#b45309"/>
+    <text x="482" y="314" font-weight="700" fill="#b45309">NIVEL INTERNO (físico)</text><text x="482" y="331" font-size="11">Un único esquema interno</text>
+  </g>
+</svg>
+<figcaption>Arquitectura ANSI/SPARC. Tres niveles, tres tipos de esquema y dos niveles de correspondencia, de los que nacen la independencia lógica y la independencia física de los datos.</figcaption>
+</figure>
+
+<table>
+<thead><tr><th style="width:17%">Nivel</th><th>Qué describe</th><th style="width:15%">Nº de esquemas</th><th style="width:22%">A quién interesa</th></tr></thead>
+<tbody>
+<tr><td><b>Interno</b> (o físico)</td><td><b>Cómo</b> se almacenan realmente los datos: organización de ficheros, formato de los registros, índices, punteros, compresión, cifrado, ubicación en disco. Es el más cercano a la máquina.</td><td>Uno</td><td>Administrador y el propio SGBD</td></tr>
+<tr><td><b>Conceptual</b> (o lógico global)</td><td><b>Qué</b> datos hay en toda la base de datos y qué relaciones y restricciones existen entre ellos, con independencia de cómo se almacenen. Visión global de la organización.</td><td>Uno</td><td>Administrador y diseñadores</td></tr>
+<tr><td><b>Externo</b> (o de vistas, de usuario)</td><td>La <b>parte</b> de la base de datos que ve cada usuario o grupo de usuarios (una <span class="term">vista</span> o subesquema), ocultando el resto. Es el más cercano al usuario.</td><td>Muchos (tantos como tipos de usuario)</td><td>Usuarios finales y programadores</td></tr>
+</tbody>
+</table>
+
+<p>Los tres esquemas son solo <b>descripciones</b>: los datos existen físicamente una sola vez, en el nivel interno. Cuando un usuario pide un dato a través de su vista, el SGBD transforma la petición del esquema externo al conceptual y de este al interno, y el resultado recorre el camino inverso. Esas transformaciones se llaman <span class="term">correspondencias</span> (<i>mappings</i>): <b>externo-conceptual</b> y <b>conceptual-interno</b>.</p>
+
+<h4>Independencia de los datos</h4>
+
+<p>La consecuencia más importante de la arquitectura es la <span class="term">independencia de los datos</span>: la capacidad de modificar el esquema de un nivel <b>sin tener que modificar el esquema del nivel inmediatamente superior</b> (basta con ajustar la correspondencia).</p>
+
+<div class="caja clave" data-titulo="Las dos independencias">
+<ul>
+<li><b>Independencia física</b>: se puede cambiar el <b>esquema interno</b> (crear un índice, mover los ficheros a otro disco, cambiar la organización de los registros) <b>sin cambiar el esquema conceptual</b> ni, por tanto, los externos ni los programas. Se apoya en la correspondencia conceptual-interno.</li>
+<li><b>Independencia lógica</b>: se puede cambiar el <b>esquema conceptual</b> (añadir una tabla, añadir un campo a una tabla) <b>sin cambiar los esquemas externos</b> ni los programas de aplicación que no usen lo modificado. Se apoya en la correspondencia externo-conceptual.</li>
+</ul>
+<p>La independencia <b>lógica es más difícil de conseguir</b> que la física, porque los programas dependen mucho de la estructura lógica de los datos que manejan.</p>
+</div>
+
+<div class="caja ejemplo" data-titulo="¿Qué independencia es?">
+<p><b>Caso 1.</b> El administrador crea un índice sobre el campo <code>dni</code> para acelerar las búsquedas. Las consultas y los formularios siguen funcionando igual, solo que más rápido. → Cambio del nivel interno que no afecta al conceptual: <b>independencia física</b>.</p>
+<p><b>Caso 2.</b> Se añade a la tabla <code>PROFESOR</code> el campo <code>orcid</code>. El informe de encuestas, que no usa ese campo, no hay que tocarlo. → Cambio del nivel conceptual que no afecta a las vistas externas: <b>independencia lógica</b>.</p>
+</div>
+
+<div class="caja examen">
+<p>Tres trampas habituales: (1) intercambiar las definiciones de independencia lógica y física; (2) decir que hay «un esquema externo y varios conceptuales» (es al revés: <b>varios externos, un conceptual, un interno</b>); (3) situar los índices o los punteros en el nivel conceptual (son del nivel <b>interno</b>). Recuerda también que el orden de la figura va de lo más cercano al usuario (externo) a lo más cercano al almacenamiento (interno).</p>
+</div>
+
+<h3>Componentes de un SGBD</h3>
+
+<figure>
+<svg viewBox="0 0 680 400" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="f4a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#4a5a6a"/></marker></defs>
+  <rect x="0" y="0" width="680" height="400" fill="#ffffff"/>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <rect x="20" y="12" width="140" height="40" rx="5" fill="#f4f6f8" stroke="#4a5a6a"/><text x="90" y="29" font-weight="700">Usuarios finales</text><text x="90" y="44" font-size="10.5">consultas interactivas</text>
+    <rect x="185" y="12" width="140" height="40" rx="5" fill="#f4f6f8" stroke="#4a5a6a"/><text x="255" y="29" font-weight="700">Programadores</text><text x="255" y="44" font-size="10.5">programas de aplicación</text>
+    <rect x="350" y="12" width="140" height="40" rx="5" fill="#f4f6f8" stroke="#4a5a6a"/><text x="420" y="29" font-weight="700">Administrador (DBA)</text><text x="420" y="44" font-size="10.5">sentencias DDL y DCL</text>
+    <rect x="515" y="12" width="145" height="40" rx="5" fill="#f4f6f8" stroke="#4a5a6a"/><text x="587" y="29" font-weight="700">Usuarios paramétricos</text><text x="587" y="44" font-size="10.5">formularios y menús</text>
+  </g>
+  <rect x="20" y="78" width="640" height="212" rx="8" fill="#ffffff" stroke="#1f3a5f" stroke-width="1.8"/>
+  <text x="34" y="96" font-size="12" font-weight="700" fill="#1f3a5f">SGBD</text>
+  <rect x="34" y="104" width="612" height="84" rx="6" fill="#e8f0f8" stroke="#2f5d8a"/>
+  <text x="46" y="120" font-size="11.5" font-weight="700" fill="#2f5d8a">Procesador de consultas</text>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <rect x="46" y="130" width="138" height="46" rx="4" fill="#ffffff" stroke="#2f5d8a"/><text x="115" y="149">Compilador</text><text x="115" y="165">de DDL</text>
+    <rect x="196" y="130" width="138" height="46" rx="4" fill="#ffffff" stroke="#2f5d8a"/><text x="265" y="149">Compilador de DML</text><text x="265" y="165" font-size="10.5">(y precompilador)</text>
+    <rect x="346" y="130" width="138" height="46" rx="4" fill="#ffffff" stroke="#2f5d8a"/><text x="415" y="149">Optimizador</text><text x="415" y="165">de consultas</text>
+    <rect x="496" y="130" width="138" height="46" rx="4" fill="#ffffff" stroke="#2f5d8a"/><text x="565" y="149">Motor de ejecución</text><text x="565" y="165" font-size="10.5">(procesador en tiempo real)</text>
+  </g>
+  <rect x="34" y="198" width="612" height="84" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="46" y="214" font-size="11.5" font-weight="700" fill="#0f766e">Gestor de almacenamiento</text>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <rect x="46" y="224" width="138" height="46" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="115" y="243">Gestor de</text><text x="115" y="259">transacciones</text>
+    <rect x="196" y="224" width="138" height="46" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="265" y="243">Gestor de autorización</text><text x="265" y="259">e integridad</text>
+    <rect x="346" y="224" width="138" height="46" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="415" y="243">Gestor de</text><text x="415" y="259">ficheros</text>
+    <rect x="496" y="224" width="138" height="46" rx="4" fill="#ffffff" stroke="#0f766e"/><text x="565" y="243">Gestor de memoria</text><text x="565" y="259">intermedia (búfer)</text>
+  </g>
+  <g stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#f4a)">
+    <line x1="90" y1="52" x2="90" y2="76"/><line x1="255" y1="52" x2="255" y2="76"/><line x1="420" y1="52" x2="420" y2="76"/><line x1="587" y1="52" x2="587" y2="76"/>
+    <line x1="340" y1="290" x2="340" y2="318"/>
+  </g>
+  <rect x="20" y="320" width="640" height="68" rx="8" fill="#fdf1dc" stroke="#b45309"/>
+  <text x="34" y="338" font-size="12" font-weight="700" fill="#b45309">Almacenamiento en disco</text>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <rect x="46" y="346" width="138" height="32" rx="4" fill="#ffffff" stroke="#b45309"/><text x="115" y="366">Ficheros de datos</text>
+    <rect x="196" y="346" width="138" height="32" rx="4" fill="#ffffff" stroke="#b45309"/><text x="265" y="366">Diccionario de datos</text>
+    <rect x="346" y="346" width="138" height="32" rx="4" fill="#ffffff" stroke="#b45309"/><text x="415" y="366">Índices</text>
+    <rect x="496" y="346" width="138" height="32" rx="4" fill="#ffffff" stroke="#b45309"/><text x="565" y="366">Diario (log) y estadísticas</text>
+  </g>
+</svg>
+<figcaption>Componentes funcionales de un SGBD: procesador de consultas, gestor de almacenamiento y estructuras en disco.</figcaption>
+</figure>
+
+<p>Los módulos de software de un SGBD se agrupan en dos grandes bloques:</p>
+<ul>
+<li>El <span class="term">procesador de consultas</span>: el <b>compilador de DDL</b> (traduce las definiciones y las registra en el diccionario), el <b>compilador de DML</b> (traduce las sentencias de manipulación a instrucciones de bajo nivel), el <b>precompilador</b> (para el SQL embebido en otro lenguaje), el <b>optimizador</b> (elige el plan de ejecución de menor coste entre los posibles, usando las estadísticas) y el <b>motor de ejecución</b>.</li>
+<li>El <span class="term">gestor de almacenamiento</span>: el <b>gestor de transacciones</b> (garantiza las propiedades ACID, controla la concurrencia y la recuperación), el <b>gestor de autorización e integridad</b> (comprueba permisos y restricciones), el <b>gestor de ficheros</b> (asigna el espacio en disco y gestiona las estructuras) y el <b>gestor de memoria intermedia</b> o búfer (trae los datos del disco a la memoria principal y decide qué mantener en caché).</li>
+</ul>
+
+<h4>El diccionario de datos</h4>
+
+<div class="caja clave" data-titulo="Diccionario de datos o catálogo">
+<p>El <span class="term">diccionario de datos</span> (o <b>catálogo del sistema</b>) es el lugar donde el SGBD guarda los <span class="term">metadatos</span>, es decir, los «datos sobre los datos»: nombres de tablas y campos, tipos y tamaños, claves, restricciones de integridad, vistas, índices, usuarios y permisos, estadísticas de uso. No contiene los datos de los usuarios, sino su <b>descripción</b>. En un SGBD relacional el catálogo se guarda a su vez en <b>tablas</b> que se consultan con el mismo lenguaje (regla 4 de Codd). Lo mantiene el propio SGBD cuando se ejecutan sentencias DDL.</p>
+</div>
+
+<h3>Usuarios de una base de datos</h3>
+
+<table>
+<thead><tr><th style="width:26%">Tipo de usuario</th><th>Papel</th></tr></thead>
+<tbody>
+<tr><td><b>Administrador de la base de datos</b> (DBA, <i>Database Administrator</i>)</td><td>Responsable técnico central: define el esquema y las estructuras de almacenamiento, concede permisos, vigila el rendimiento, planifica las copias de seguridad y la recuperación, y vela por la integridad y la seguridad.</td></tr>
+<tr><td><b>Administrador de datos</b></td><td>Perfil de gestión (no técnico): decide qué datos se guardan y con qué políticas y normas de uso.</td></tr>
+<tr><td><b>Diseñadores</b></td><td>Identifican los datos y sus relaciones y elaboran los esquemas (diseño conceptual, lógico y físico).</td></tr>
+<tr><td><b>Analistas y programadores de aplicaciones</b></td><td>Desarrollan los programas que acceden a la base de datos mediante DML embebido en un lenguaje anfitrión.</td></tr>
+<tr><td><b>Usuarios finales</b></td><td><b>Paramétricos o normales</b> (<i>naive</i>): usan formularios y programas ya hechos, sin conocer la estructura. <b>Sofisticados</b> o casuales: escriben sus propias consultas (SQL, QBE). <b>Especializados</b>: desarrollan aplicaciones no tradicionales.</td></tr>
+</tbody>
+</table>
+
+<h3>Transacciones y propiedades ACID</h3>
+
+<p>Una <span class="term">transacción</span> es un conjunto de operaciones sobre la base de datos que forman una <b>unidad lógica de trabajo</b>: o se ejecutan <b>todas</b> o no se ejecuta <b>ninguna</b>. El ejemplo clásico es la transferencia bancaria (cargo en una cuenta y abono en otra); en una universidad, el traslado de un estudiante de grupo: borrarlo del grupo A e insertarlo en el B. Si el sistema fallara entre las dos operaciones, el estudiante quedaría sin grupo.</p>
+
+<p>Una transacción termina con <b>éxito</b>, y entonces se <span class="term">confirma</span> (<code>COMMIT</code>) y sus cambios pasan a ser permanentes, o <b>fracasa</b>, y entonces se <span class="term">deshace</span> o revierte (<code>ROLLBACK</code>) y la base de datos vuelve al estado anterior a su comienzo. <code>SAVEPOINT</code> marca un punto intermedio al que se puede volver sin deshacer toda la transacción.</p>
+
+<p>Las cuatro propiedades que debe cumplir toda transacción se conocen por el acrónimo <b>ACID</b> (término acuñado por Härder y Reuter en 1983):</p>
+
+<table>
+<thead><tr><th style="width:21%">Propiedad</th><th>Significado</th><th style="width:27%">Mecanismo que la garantiza</th></tr></thead>
+<tbody>
+<tr><td><b>A</b>tomicidad (<i>Atomicity</i>)</td><td>«Todo o nada»: la transacción es indivisible; se ejecutan todas sus operaciones o ninguna.</td><td>Gestor de recuperación (diario y <code>ROLLBACK</code>)</td></tr>
+<tr><td><b>C</b>onsistencia o coherencia (<i>Consistency</i>)</td><td>La transacción lleva la base de datos de un estado válido a otro estado válido: al terminar se cumplen todas las restricciones de integridad.</td><td>Restricciones de integridad y los propios programas</td></tr>
+<tr><td><b>A</b>islamiento (<i>Isolation</i>)</td><td>Las transacciones concurrentes no se interfieren: el resultado es el mismo que si se hubieran ejecutado una detrás de otra (en serie). Los cambios no confirmados de una no son visibles para las demás.</td><td>Control de concurrencia (bloqueos, versiones)</td></tr>
+<tr><td><b>D</b>urabilidad o permanencia (<i>Durability</i>)</td><td>Una vez confirmada, los cambios de la transacción persisten aunque después haya un fallo del sistema.</td><td>Gestor de recuperación (diario, copias de seguridad)</td></tr>
+</tbody>
+</table>
+
+<div class="caja error" data-titulo="Atomicidad frente a aislamiento">
+<p>«Si falla a mitad, se deshace todo» es <b>atomicidad</b>. «Lo que hace una transacción no lo ve otra hasta que se confirma» es <b>aislamiento</b>. «Lo confirmado no se pierde aunque se vaya la luz» es <b>durabilidad</b>. La «C» <b>no</b> es «concurrencia» ni «confidencialidad»: es <b>consistencia</b>.</p>
+</div>
+
+<h3>Control de concurrencia</h3>
+
+<p>Cuando varios usuarios trabajan a la vez, sus transacciones se entrelazan. Sin control aparecen <b>anomalías</b>:</p>
+<ul>
+<li><b>Actualización perdida</b>: dos transacciones leen el mismo dato y lo modifican; la que escribe en segundo lugar pisa el cambio de la primera.</li>
+<li><b>Lectura sucia</b> (<i>dirty read</i>): una transacción lee un dato modificado por otra que aún no se ha confirmado (y que quizá se deshaga).</li>
+<li><b>Lectura no repetible</b>: una transacción lee dos veces el mismo dato y obtiene valores distintos, porque otra lo modificó y confirmó entre medias.</li>
+<li><b>Lectura fantasma</b>: una transacción repite una consulta y aparecen (o desaparecen) <b>filas</b> que otra transacción insertó (o borró) entre medias.</li>
+</ul>
+
+<p>La técnica clásica para evitarlas es el <span class="term">bloqueo</span> (<i>lock</i>): antes de usar un dato, la transacción lo reserva.</p>
+<ul>
+<li><b>Bloqueo compartido</b> (S, <i>shared</i>, de lectura): varias transacciones pueden tener a la vez bloqueos compartidos sobre el mismo dato; ninguna puede modificarlo.</li>
+<li><b>Bloqueo exclusivo</b> (X, <i>exclusive</i>, de escritura): solo una transacción puede tenerlo; mientras dure, ninguna otra puede leer ni escribir ese dato.</li>
+</ul>
+
+<table class="compacta">
+<thead><tr><th>Bloqueo ya concedido ↓ / solicitado →</th><th>Compartido (S)</th><th>Exclusivo (X)</th></tr></thead>
+<tbody>
+<tr><td><b>Compartido (S)</b></td><td class="ok">Compatible</td><td class="ko">Incompatible (espera)</td></tr>
+<tr><td><b>Exclusivo (X)</b></td><td class="ko">Incompatible (espera)</td><td class="ko">Incompatible (espera)</td></tr>
+</tbody>
+</table>
+
+<p>El <span class="term">protocolo de bloqueo en dos fases</span> (2PL, <i>two-phase locking</i>) garantiza la <span class="term">seriabilidad</span> (que la ejecución concurrente equivalga a alguna ejecución en serie): cada transacción tiene una <b>fase de crecimiento</b>, en la que solo adquiere bloqueos, y una <b>fase de decrecimiento</b>, en la que solo los libera; una vez que ha liberado uno, no puede pedir ninguno más.</p>
+
+<p>La <span class="term">granularidad</span> del bloqueo es el tamaño de lo que se bloquea: la base de datos entera, una tabla, una página o una fila (registro). Cuanto más fino el grano, más concurrencia, pero más coste de gestión.</p>
+
+<p>Los bloqueos traen un problema nuevo, el <span class="term">interbloqueo</span> o <b>abrazo mortal</b> (<i>deadlock</i>): la transacción T1 tiene bloqueado el dato A y espera el B, mientras T2 tiene bloqueado B y espera A; ninguna puede avanzar. El SGBD lo resuelve <b>detectándolo</b> (grafo de esperas con un ciclo) y abortando una de las transacciones («víctima»), <b>previniéndolo</b>, o mediante <b>tiempos de espera</b> máximos (<i>timeout</i>).</p>
+
+<p>Según cuándo se comprueban los conflictos, el control de concurrencia puede ser:</p>
+<ul>
+<li><b>Pesimista</b>: supone que habrá conflictos y bloquea el dato desde que se empieza a editar.</li>
+<li><b>Optimista</b>: supone que los conflictos son raros; no bloquea y, en el momento de guardar, comprueba si otro usuario cambió el dato entretanto.</li>
+</ul>
+<p>Muchos SGBD usan además <b>control de concurrencia multiversión</b> (MVCC): guardan varias versiones de cada fila para que los lectores no bloqueen a los escritores.</p>
+
+<p>El estándar SQL define cuatro <span class="term">niveles de aislamiento</span>, de menor a mayor protección:</p>
+
+<table class="compacta">
+<thead><tr><th>Nivel de aislamiento</th><th>Lectura sucia</th><th>Lectura no repetible</th><th>Lectura fantasma</th></tr></thead>
+<tbody>
+<tr><td><code>READ UNCOMMITTED</code> (lectura no confirmada)</td><td class="ko">Posible</td><td class="ko">Posible</td><td class="ko">Posible</td></tr>
+<tr><td><code>READ COMMITTED</code> (lectura confirmada)</td><td class="ok">Evitada</td><td class="ko">Posible</td><td class="ko">Posible</td></tr>
+<tr><td><code>REPEATABLE READ</code> (lectura repetible)</td><td class="ok">Evitada</td><td class="ok">Evitada</td><td class="ko">Posible</td></tr>
+<tr><td><code>SERIALIZABLE</code> (serializable)</td><td class="ok">Evitada</td><td class="ok">Evitada</td><td class="ok">Evitada</td></tr>
+</tbody>
+</table>
+
+<h3>Recuperación ante fallos</h3>
+
+<p>La <span class="term">recuperación</span> es la capacidad del SGBD de devolver la base de datos a un estado correcto después de un fallo. Los fallos pueden ser de la <b>transacción</b> (error lógico, interbloqueo), del <b>sistema</b> (caída del servidor o corte de luz: se pierde la memoria principal, pero no el disco) o del <b>soporte</b> (rotura del disco: se pierde lo almacenado).</p>
+
+<p>Las herramientas son:</p>
+<ul>
+<li>El <span class="term">diario</span> o <b>registro de transacciones</b> (<i>log</i>, bitácora): fichero donde el SGBD anota, para cada cambio, la transacción que lo hace, el valor anterior (<b>imagen anterior</b>) y el valor nuevo (<b>imagen posterior</b>), además del inicio y la confirmación de cada transacción. Con la regla de <b>escritura anticipada</b> (WAL, <i>Write-Ahead Logging</i>), la anotación se escribe en el diario <b>antes</b> de escribir el cambio en los ficheros de datos.</li>
+<li>Los <span class="term">puntos de control</span> (<i>checkpoints</i>): momentos en los que el SGBD vuelca a disco todo lo pendiente y lo anota en el diario, de modo que tras un fallo solo hay que revisar el diario desde el último punto de control.</li>
+<li>Las <span class="term">copias de seguridad</span> (<i>backups</i>): <b>completa</b> (toda la base de datos), <b>diferencial</b> (lo cambiado desde la última copia completa) e <b>incremental</b> (lo cambiado desde la última copia de cualquier tipo).</li>
+</ul>
+
+<p>Tras una caída del sistema, el gestor de recuperación recorre el diario y aplica dos operaciones: <b>deshacer</b> (<i>undo</i>, recuperación «hacia atrás») los cambios de las transacciones que no habían llegado a confirmarse, usando las imágenes anteriores, y <b>rehacer</b> (<i>redo</i>, recuperación «hacia delante») los cambios de las transacciones confirmadas que aún no estaban grabados en los ficheros de datos, usando las imágenes posteriores. Si se ha perdido el disco, se <b>restaura</b> la última copia de seguridad y se rehacen con el diario las transacciones confirmadas desde entonces.</p>
+
+<h3>Seguridad e integridad</h3>
+
+<p>Son dos conceptos distintos que se preguntan enfrentados:</p>
+
+<div class="caja clave" data-titulo="Seguridad frente a integridad">
+<ul>
+<li><b>Seguridad</b>: proteger la base de datos frente a <b>accesos no autorizados</b>, intencionados o accidentales. Protege los datos <b>de los usuarios no autorizados</b>.</li>
+<li><b>Integridad</b>: garantizar que los datos son <b>correctos, válidos y coherentes</b>. Protege los datos <b>de los errores de los usuarios autorizados</b>.</li>
+</ul>
+</div>
+
+<p>La <b>seguridad</b> tiene tres dimensiones: <b>confidencialidad</b> (solo accede quien debe), <b>integridad</b> (solo modifica quien debe) y <b>disponibilidad</b> (los datos están accesibles cuando se necesitan). Mecanismos:</p>
+<ul>
+<li><b>Identificación y autenticación</b> de usuarios (contraseña, certificado).</li>
+<li><b>Autorización</b>: control de acceso <b>discrecional</b> (DAC), mediante privilegios sobre objetos que se conceden con <code>GRANT</code> y se retiran con <code>REVOKE</code>, normalmente agrupados en <b>roles</b>; o control de acceso <b>obligatorio</b> (MAC), por niveles de clasificación.</li>
+<li><b>Vistas</b>, que ocultan filas o columnas a determinados usuarios.</li>
+<li><b>Cifrado</b> de los datos almacenados y de las comunicaciones.</li>
+<li><b>Auditoría</b>: registro de quién hace qué y cuándo.</li>
+</ul>
+
+<p>La <b>integridad</b> se asegura mediante <span class="term">restricciones</span> declaradas en el esquema, que el SGBD comprueba en cada actualización: de <b>dominio</b> (tipo de dato, <code>CHECK</code>), de <b>obligatoriedad</b> (<code>NOT NULL</code>), de <b>unicidad</b> (<code>UNIQUE</code>), de <b>entidad</b> (<code>PRIMARY KEY</code>) y <b>referencial</b> (<code>FOREIGN KEY</code>), además de los <b>disparadores</b> (<i>triggers</i>), procedimientos que se ejecutan automáticamente ante una inserción, modificación o borrado. Las dos últimas restricciones se estudian en el apartado del modelo relacional.</p>
+
+<h3>Arquitecturas de despliegue: de la centralizada a la de tres capas</h3>
+
+<figure>
+<svg viewBox="0 0 680 250" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="f5a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#4a5a6a"/></marker>
+  <marker id="f5b" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto"><path d="M9,0 L0,4.5 L9,9 z" fill="#4a5a6a"/></marker></defs>
+  <rect x="0" y="0" width="680" height="250" fill="#ffffff"/>
+  <text x="20" y="24" font-size="13" font-weight="700" fill="#1f3a5f">Dos capas (cliente-servidor)</text>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <rect x="20" y="40" width="210" height="60" rx="6" fill="#e8f0f8" stroke="#2f5d8a"/>
+    <text x="125" y="60" font-weight="700">CLIENTE</text><text x="125" y="76">Presentación + lógica de la aplicación</text><text x="125" y="91" font-size="10.5">(interfaz de usuario, envía SQL)</text>
+    <rect x="450" y="40" width="210" height="60" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+    <text x="555" y="60" font-weight="700">SERVIDOR DE BASE DE DATOS</text><text x="555" y="76">SGBD + datos</text><text x="555" y="91" font-size="10.5">(ejecuta las consultas, devuelve filas)</text>
+    <text x="340" y="62">petición SQL (red)</text><text x="340" y="92">resultados</text>
+  </g>
+  <line x1="232" y1="70" x2="448" y2="70" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#f5a)" marker-start="url(#f5b)"/>
+  <line x1="20" y1="122" x2="660" y2="122" stroke="#d5dce4" stroke-width="1.5"/>
+  <text x="20" y="148" font-size="13" font-weight="700" fill="#1f3a5f">Tres capas</text>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <rect x="20" y="164" width="170" height="64" rx="6" fill="#e8f0f8" stroke="#2f5d8a"/>
+    <text x="105" y="184" font-weight="700">CAPA DE PRESENTACIÓN</text><text x="105" y="200">Cliente ligero</text><text x="105" y="216" font-size="10.5">(navegador web)</text>
+    <rect x="255" y="164" width="170" height="64" rx="6" fill="#fdf1dc" stroke="#b45309"/>
+    <text x="340" y="184" font-weight="700">CAPA DE NEGOCIO</text><text x="340" y="200">Servidor de aplicaciones</text><text x="340" y="216" font-size="10.5">(reglas y lógica)</text>
+    <rect x="490" y="164" width="170" height="64" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+    <text x="575" y="184" font-weight="700">CAPA DE DATOS</text><text x="575" y="200">Servidor de base de datos</text><text x="575" y="216" font-size="10.5">(SGBD + datos)</text>
+  </g>
+  <g stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#f5a)" marker-start="url(#f5b)">
+    <line x1="192" y1="196" x2="253" y2="196"/><line x1="427" y1="196" x2="488" y2="196"/>
+  </g>
+</svg>
+<figcaption>Arquitecturas cliente-servidor de dos y de tres capas.</figcaption>
+</figure>
+
+<ul>
+<li><b>Centralizada</b> (o de una capa): todo (SGBD, datos y aplicaciones) reside en un único ordenador central (<i>mainframe</i>), al que se accede desde terminales sin capacidad de proceso («tontos»).</li>
+<li><b>Cliente-servidor de dos capas</b>: el <span class="term">servidor</span> ejecuta el SGBD y guarda los datos; los <span class="term">clientes</span> ejecutan la interfaz y la lógica de la aplicación y envían peticiones (SQL) por la red. El cliente inicia la comunicación (parte activa); el servidor espera peticiones y responde (parte pasiva). El cliente se conecta mediante una interfaz estándar como <b>ODBC</b> (<i>Open Database Connectivity</i>) o <b>JDBC</b> (para Java). Si la mayor parte del proceso recae en el cliente se habla de <b>cliente pesado</b> (<i>fat client</i>); si recae en el servidor, de <b>cliente ligero</b> (<i>thin client</i>).</li>
+<li><b>Tres capas</b>: se intercala un <b>servidor de aplicaciones</b> (capa de negocio o lógica) entre el cliente, que se limita a la <b>presentación</b> (normalmente un navegador web), y el <b>servidor de datos</b>. Es la arquitectura habitual de las aplicaciones web y mejora la escalabilidad, el mantenimiento y la seguridad. Con más niveles se habla de <b>n capas</b>.</li>
+<li><b>Distribuida</b>: la base de datos está repartida entre varios nodos de una red, cada uno con su SGBD, pero se presenta al usuario como una sola (<b>transparencia</b> de distribución). Los datos pueden estar <b>fragmentados</b> (horizontal o verticalmente) y <b>replicados</b>.</li>
+</ul>
+
+<div class="caja clave" data-titulo="¿Dónde encaja Access?">
+<p>Access es un SGBD <b>de escritorio</b> basado en <b>ficheros compartidos</b>: no hay un proceso servidor que ejecute las consultas, sino que cada puesto abre el archivo <code>.accdb</code> de una carpeta compartida y el motor de base de datos se ejecuta <b>en el propio puesto</b>. No es un SGBD cliente-servidor. Sí puede actuar como <b>cliente</b> (<i>front-end</i>) de un servidor como SQL Server, vinculando sus tablas mediante ODBC.</p>
+</div>
+
+<h3>Tipos de SGBD</h3>
+
+<table>
+<thead><tr><th style="width:26%">Criterio</th><th>Tipos</th></tr></thead>
+<tbody>
+<tr><td>Modelo de datos</td><td>Jerárquicos, en red, <b>relacionales</b> (SGBDR), orientados a objetos, objeto-relacionales, NoSQL (clave-valor, documentales, de columnas, de grafos).</td></tr>
+<tr><td>Número de usuarios</td><td><b>Monousuario</b> (un usuario a la vez) y <b>multiusuario</b> (varios usuarios concurrentes).</td></tr>
+<tr><td>Número de sitios</td><td><b>Centralizados</b> (los datos en un solo lugar) y <b>distribuidos</b> (homogéneos, si todos los nodos usan el mismo SGBD, o heterogéneos).</td></tr>
+<tr><td>Ámbito de aplicación</td><td>De <b>propósito general</b> y de <b>propósito específico</b>; operacionales (OLTP) y analíticos (OLAP).</td></tr>
+<tr><td>Licencia</td><td><b>Propietarios</b> (Oracle, SQL Server, Db2, Access) y de <b>código abierto</b> (PostgreSQL, MySQL/MariaDB, SQLite).</td></tr>
+<tr><td>Tamaño</td><td>De <b>escritorio</b> (Access, LibreOffice Base, SQLite) y <b>corporativos o de servidor</b>.</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="SGBD">
+<ul>
+<li>SGBD = software intermediario entre usuarios y datos. Funciones: <b>definición</b> (DDL), <b>manipulación</b> (DML), <b>control</b> (DCL, TCL).</li>
+<li>DDL: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>. DML: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>. DCL: <code>GRANT</code>, <code>REVOKE</code>. TCL: <code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>.</li>
+<li>ANSI/SPARC (1975): nivel <b>externo</b> (muchas vistas), <b>conceptual</b> (uno) e <b>interno</b> (uno). Independencia <b>lógica</b> (cambia el conceptual sin tocar los externos) y <b>física</b> (cambia el interno sin tocar el conceptual).</li>
+<li>Diccionario de datos = metadatos.</li>
+<li>ACID: <b>A</b>tomicidad (todo o nada), <b>C</b>onsistencia (de estado válido a estado válido), <b>A</b>islamiento (sin interferencias), <b>D</b>urabilidad (lo confirmado persiste).</li>
+<li>Concurrencia: bloqueos compartidos (S) y exclusivos (X), dos fases, interbloqueo. Recuperación: diario, puntos de control, deshacer/rehacer, copias de seguridad.</li>
+<li>Seguridad = contra accesos no autorizados; integridad = corrección de los datos.</li>
+</ul>
+</div>

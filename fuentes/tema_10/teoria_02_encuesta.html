@@ -1,0 +1,435 @@
+<h2>Estructura, creación y ajustes de una encuesta</h2>
+
+<h3>La jerarquía encuesta → grupo → pregunta → subpreguntas y opciones</h3>
+
+<p>Toda encuesta de LimeSurvey tiene la misma estructura en árbol. Entenderla es la base de todo lo demás, porque de ella dependen los códigos de las variables, las columnas de la tabla de respuestas y lo que se puede o no cambiar con la encuesta en marcha.</p>
+
+<figure>
+<svg viewBox="0 0 680 330" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="330" fill="#ffffff"/>
+  <g stroke="#4a5a6a" stroke-width="1.4" fill="none">
+    <path d="M340 52 V70 M150 70 H530 M150 70 V86 M530 70 V86"/>
+    <path d="M150 126 V142 M70 142 H235 M70 142 V158 M235 142 V158"/>
+    <path d="M530 126 V142 M440 142 H610 M440 142 V158 M610 142 V158"/>
+    <path d="M235 204 V222 M160 222 H320 M160 222 V238 M320 222 V238"/>
+    <path d="M440 204 V238"/>
+  </g>
+  <rect x="220" y="14" width="240" height="38" rx="7" fill="#1f3a5f"/>
+  <text x="340" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ENCUESTA (SID 482917)</text>
+  <rect x="60" y="86" width="180" height="40" rx="7" fill="#2f5d8a"/>
+  <text x="150" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Grupo 1</text>
+  <text x="150" y="119" text-anchor="middle" font-size="11" fill="#ffffff">Datos generales</text>
+  <rect x="440" y="86" width="180" height="40" rx="7" fill="#2f5d8a"/>
+  <text x="530" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Grupo 2</text>
+  <text x="530" y="119" text-anchor="middle" font-size="11" fill="#ffffff">Valoración de la docencia</text>
+  <rect x="10" y="158" width="120" height="46" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="70" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Pregunta CURSO</text>
+  <text x="70" y="193" text-anchor="middle" font-size="10.5" fill="#1c2733">Lista (radio)</text>
+  <rect x="165" y="158" width="140" height="46" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="235" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Pregunta SATIS</text>
+  <text x="235" y="193" text-anchor="middle" font-size="10.5" fill="#1c2733">Matriz</text>
+  <rect x="375" y="158" width="130" height="46" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="440" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Pregunta MEDIOS</text>
+  <text x="440" y="193" text-anchor="middle" font-size="10.5" fill="#1c2733">Opción múltiple</text>
+  <rect x="545" y="158" width="130" height="46" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="610" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Pregunta COMENT</text>
+  <text x="610" y="193" text-anchor="middle" font-size="10.5" fill="#1c2733">Texto largo</text>
+  <rect x="85" y="238" width="150" height="70" rx="6" fill="#fdf1dc" stroke="#b45309"/>
+  <text x="160" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Subpreguntas (filas)</text>
+  <text x="160" y="271" text-anchor="middle" font-size="10.5" fill="#1c2733">SQ001 Claridad</text>
+  <text x="160" y="285" text-anchor="middle" font-size="10.5" fill="#1c2733">SQ002 Puntualidad</text>
+  <text x="160" y="299" text-anchor="middle" font-size="10.5" fill="#1c2733">SQ003 Materiales</text>
+  <rect x="245" y="238" width="150" height="70" rx="6" fill="#efeaf7" stroke="#5b3f8c"/>
+  <text x="320" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#5b3f8c">Opciones (columnas)</text>
+  <text x="320" y="271" text-anchor="middle" font-size="10.5" fill="#1c2733">1 Muy en desacuerdo</text>
+  <text x="320" y="285" text-anchor="middle" font-size="10.5" fill="#1c2733">…</text>
+  <text x="320" y="299" text-anchor="middle" font-size="10.5" fill="#1c2733">5 Muy de acuerdo</text>
+  <rect x="405" y="238" width="150" height="70" rx="6" fill="#fdf1dc" stroke="#b45309"/>
+  <text x="480" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Subpreguntas (casillas)</text>
+  <text x="480" y="271" text-anchor="middle" font-size="10.5" fill="#1c2733">SQ001 Aula virtual</text>
+  <text x="480" y="285" text-anchor="middle" font-size="10.5" fill="#1c2733">SQ002 Correo</text>
+  <text x="480" y="299" text-anchor="middle" font-size="10.5" fill="#1c2733">SQ003 Tutorías</text>
+  <text x="615" y="250" text-anchor="middle" font-size="10.5" fill="#4a5a6a">(sin subpreguntas</text>
+  <text x="615" y="264" text-anchor="middle" font-size="10.5" fill="#4a5a6a">ni opciones)</text>
+</svg>
+<figcaption>Jerarquía de una encuesta. Una matriz usa subpreguntas (filas) y opciones de respuesta (columnas); una opción múltiple solo subpreguntas (una por casilla); una lista solo opciones de respuesta; un texto, ninguna.</figcaption>
+</figure>
+
+<div class="caja clave" data-titulo="Reglas de la estructura">
+<ul>
+<li>Una encuesta necesita <b>al menos un grupo de preguntas y una pregunta</b> para poder activarse. Toda pregunta pertenece a un grupo.</li>
+<li><b>Subpreguntas</b>: las usan las matrices (filas), las preguntas de opción múltiple (una casilla = una subpregunta), la clasificación (<i>ranking</i>, un elemento = una subpregunta), los textos cortos múltiples y la entrada numérica múltiple (un campo = una subpregunta).</li>
+<li><b>Opciones de respuesta</b>: las usan las preguntas de opción única (lista radio, desplegable, lista con comentario) y las matrices (columnas).</li>
+<li>Los tipos de texto, número o fecha simples no usan ni unas ni otras. Algunos tipos traen la escala ya definida (Sí/No, Género, elección de 5 puntos…) y no admiten opciones propias.</li>
+<li><b>Cada subpregunta genera una columna en la tabla de respuestas; las opciones de respuesta no</b> (solo son los valores posibles de una columna). Por eso, con la encuesta activa, no se pueden añadir subpreguntas pero sí opciones de respuesta.</li>
+</ul>
+</div>
+
+<h3>Códigos e identificadores</h3>
+
+<p>Cada elemento tiene un <b>código</b> que elige el diseñador y un identificador numérico interno que asigna el programa:</p>
+
+<table>
+<thead><tr><th>Elemento</th><th>Identificador interno</th><th>Código visible</th></tr></thead>
+<tbody>
+<tr><td>Encuesta</td><td><b>SID</b> (<i>survey ID</i>): número que aparece en la URL</td><td>Título; opcionalmente un alias para la URL</td></tr>
+<tr><td>Grupo</td><td><b>GID</b></td><td>Título del grupo</td></tr>
+<tr><td>Pregunta</td><td><b>QID</b></td><td><b>Código de pregunta</b> (<i>Qcode</i>): <b>único en la encuesta</b> y debe <b>empezar por una letra</b>; solo letras y cifras. Es el nombre de la variable en expresiones y exportaciones.</td></tr>
+<tr><td>Subpregunta</td><td>—</td><td>Código de subpregunta (por defecto <code>SQ001</code>, <code>SQ002</code>…)</td></tr>
+<tr><td>Opción de respuesta</td><td>—</td><td>Código de la opción (por defecto <code>A1</code>, <code>A2</code>… o <code>AO01</code>…, hasta 5 caracteres). Es <b>lo que se guarda</b> en la base de datos, no el texto.</td></tr>
+</tbody>
+</table>
+
+<p>Combinando códigos se nombra cada variable para ExpressionScript: <code>SATIS_SQ002</code> es la fila SQ002 de la matriz SATIS; <code>MEDIOS_SQ001</code>, la primera casilla de la opción múltiple MEDIOS; <code>CURSO_other</code>, el texto de la opción «Otro» de CURSO; <code>P5_comment</code>, el comentario de una lista con comentario.</p>
+
+<div class="caja clave" data-titulo="El identificador SGQA (histórico)">
+<p><span class="term">SGQA</span> significa <i>Survey / Group / Question / Answer</i>. Es el nombre interno clásico de cada campo: los identificadores de encuesta, grupo y pregunta unidos con una <b>X mayúscula</b>, más el código de subpregunta si lo hay. Ejemplo: <code>745X35X5</code> es la pregunta 5 del grupo 35 de la encuesta 745; <code>1X6X12ber1</code> añade la subpregunta <code>ber1</code>. Hasta la versión 6 era el <b>nombre de las columnas de la tabla de respuestas</b> y se usaba en marcadores como <code>{INSERTANS:745X35X5}</code> para insertar una respuesta anterior en un texto.</p>
+<p>Desde la versión 4 su uso en expresiones está desaconsejado en favor de los <b>códigos de pregunta</b>, y en la versión 7 las columnas de la tabla de respuestas pasan a llamarse <code>Q&lt;id de pregunta&gt;</code> (por ejemplo <code>Q89</code>) y <code>Q&lt;id&gt;_S&lt;id de subpregunta&gt;</code>; las etiquetas SGQA o INSERTANS de encuestas importadas se convierten automáticamente.</p>
+</div>
+
+<p>Los <span class="term">conjuntos de etiquetas</span> (<i>label sets</i>) son listas guardadas de códigos y textos (por ejemplo la escala «Muy en desacuerdo … Muy de acuerdo») que se cargan como opciones de respuesta o subpreguntas en cualquier pregunta. Se gestionan en <b>Configuración → Conjuntos de etiquetas</b> y se exportan con extensión <code>.lsl</code>. Al cargarlos se <b>copian</b>: cambiar después el conjunto no altera las preguntas que ya lo usaron.</p>
+
+<h3>La interfaz de administración</h3>
+
+<figure>
+<svg viewBox="0 0 680 330" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="330" fill="#ffffff"/>
+  <rect x="8" y="8" width="664" height="314" rx="6" fill="#f4f6f8" stroke="#4a5a6a"/>
+  <rect x="8" y="8" width="664" height="30" rx="6" fill="#1f3a5f"/>
+  <text x="20" y="28" font-size="12" font-weight="700" fill="#ffffff">LimeSurvey</text>
+  <text x="330" y="28" font-size="11" fill="#dbe6f2">Encuestas   ·   Ayuda   ·   Configuración   ·   usuario</text>
+  <rect x="8" y="38" width="664" height="34" fill="#ffffff" stroke="#d5dce4"/>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="190" y="44" width="86" height="22" rx="4" fill="#e8f0f8" stroke="#2f5d8a"/><text x="233" y="59" fill="#1f3a5f">Herramientas ▾</text>
+    <rect x="282" y="44" width="110" height="22" rx="4" fill="#e3f4f1" stroke="#0f766e"/><text x="337" y="59" fill="#0f766e">Activar encuesta</text>
+    <rect x="398" y="44" width="110" height="22" rx="4" fill="#e8f0f8" stroke="#2f5d8a"/><text x="453" y="59" fill="#1f3a5f">Vista previa</text>
+    <rect x="514" y="44" width="76" height="22" rx="4" fill="#e8f0f8" stroke="#2f5d8a"/><text x="552" y="59" fill="#1f3a5f">Exportar ▾</text>
+  </g>
+  <text x="20" y="60" font-size="10.5" fill="#4a5a6a">Barra de la encuesta →</text>
+  <rect x="8" y="72" width="170" height="250" fill="#ffffff" stroke="#d5dce4"/>
+  <rect x="14" y="78" width="78" height="20" rx="3" fill="#1f3a5f"/><text x="53" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Configuración</text>
+  <rect x="96" y="78" width="76" height="20" rx="3" fill="#e8f0f8" stroke="#2f5d8a"/><text x="134" y="92" text-anchor="middle" font-size="10.5" fill="#1f3a5f">Estructura</text>
+  <g font-size="10" fill="#1c2733">
+    <text x="16" y="114" font-weight="700" fill="#0f766e">Ajustes de la encuesta</text>
+    <text x="22" y="128">Visión general</text><text x="22" y="141">Configuración general</text><text x="22" y="154">Elementos de texto</text><text x="22" y="167">Política de privacidad</text><text x="22" y="180">Opciones del tema</text><text x="22" y="193">Presentación</text><text x="22" y="206">Config. de participantes</text><text x="22" y="219">Notificaciones y datos</text><text x="22" y="232">Publicación y acceso</text>
+    <text x="16" y="250" font-weight="700" fill="#0f766e">Menú de la encuesta</text>
+    <text x="22" y="264">Participantes · Respuestas</text><text x="22" y="277">Estadísticas · Cuotas</text><text x="22" y="290">Evaluaciones · Permisos</text><text x="22" y="303">Plantillas de correo</text><text x="22" y="316">Integración de paneles</text>
+  </g>
+  <rect x="186" y="80" width="478" height="234" rx="4" fill="#ffffff" stroke="#d5dce4"/>
+  <text x="198" y="100" font-size="12" font-weight="700" fill="#1f3a5f">Pestaña «Estructura»: árbol de grupos y preguntas</text>
+  <g font-size="11" fill="#1c2733">
+    <text x="204" y="124">▾ Grupo 1 · Datos generales</text>
+    <text x="226" y="142">[CURSO] ¿En qué curso estás matriculado?</text>
+    <text x="226" y="160">[SATIS] Valora los siguientes aspectos…</text>
+    <text x="204" y="182">▾ Grupo 2 · Valoración de la docencia</text>
+    <text x="226" y="200">[MEDIOS] ¿Qué medios has utilizado?</text>
+    <text x="226" y="218">[COMENT] Comentarios y sugerencias</text>
+  </g>
+  <rect x="204" y="236" width="120" height="24" rx="4" fill="#e3f4f1" stroke="#0f766e"/><text x="264" y="252" text-anchor="middle" font-size="10.5" fill="#0f766e">+ Añadir grupo</text>
+  <rect x="332" y="236" width="130" height="24" rx="4" fill="#e3f4f1" stroke="#0f766e"/><text x="397" y="252" text-anchor="middle" font-size="10.5" fill="#0f766e">+ Añadir pregunta</text>
+  <text x="198" y="286" font-size="10.5" fill="#4a5a6a">Al seleccionar una pregunta se abre su editor: código, tipo, texto, ayuda,</text>
+  <text x="198" y="300" font-size="10.5" fill="#4a5a6a">obligatoria, condición y pestañas de ajustes avanzados.</text>
+</svg>
+<figcaption>Esquema de la interfaz de administración (editor clásico): barra de la encuesta (herramientas, activar, vista previa, exportar) y barra lateral con las pestañas «Configuración» (ajustes y menú de la encuesta) y «Estructura» (árbol de grupos y preguntas).</figcaption>
+</figure>
+
+<p>En el <b>nuevo editor</b> de la versión 7, la barra superior tiene tres pasos —<b>Editor</b>, <b>Compartir</b> (<i>Share</i>) y <b>Resultados</b> (<i>Results</i>)—, un botón «+» para añadir preguntas, el icono del ojo para la vista previa y el botón <b>Activar</b>; los cambios se <b>guardan automáticamente</b> (no hay botón «Guardar»). Cada usuario elige el editor en su menú de usuario («Versión del editor»).</p>
+
+<h3>Crear una encuesta</h3>
+
+<ol class="pasos">
+<li><b>Crear encuesta</b> desde la lista de encuestas: se indica el título, el <b>idioma base</b> y, si se quiere, el grupo de encuestas. También se puede <b>importar</b> una estructura (<code>.lss</code>, <code>.lsa</code>, <code>.txt</code>) o <b>copiar</b> una encuesta existente.</li>
+<li>Crear los <b>grupos de preguntas</b> (título y descripción).</li>
+<li>Añadir las <b>preguntas</b>: código, tipo, texto, texto de ayuda y, según el tipo, subpreguntas y opciones de respuesta.</li>
+<li>Programar la <b>lógica</b> (condiciones, validaciones) y revisar los <b>ajustes</b> de la encuesta.</li>
+<li><b>Probar</b> con la vista previa y la vista de lógica.</li>
+<li>Decidir el modo de acceso (abierto o con lista de participantes) y <b>activar</b>.</li>
+</ol>
+
+<h3>Ajustes de la encuesta (I): general, textos y política de privacidad</h3>
+
+<p><b>Configuración general</b> (<i>General settings</i>):</p>
+<table>
+<thead><tr><th>Ajuste</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>Idiomas de la encuesta / idioma base</td><td>Idioma en que se redacta y que sirve de respaldo para los textos sin traducir, más los idiomas adicionales. El idioma base no se puede quitar; quitar un idioma adicional borra sus textos.</td></tr>
+<tr><td>Propietario de la encuesta</td><td>Usuario con todos los permisos sobre ella.</td></tr>
+<tr><td>Administrador y correo del administrador</td><td>Nombre y dirección que ven los participantes como <b>remitente</b> de invitaciones y recordatorios.</td></tr>
+<tr><td>Correo de rebotes (<i>bounce email</i>)</td><td>Dirección a la que llegan los avisos de entrega fallida.</td></tr>
+<tr><td>Grupo</td><td>Grupo de encuestas del que hereda ajustes.</td></tr>
+<tr><td><b>Formato</b></td><td>Cómo se reparten las preguntas en páginas (véase más abajo). Por defecto: <b>grupo a grupo</b>.</td></tr>
+<tr><td>Tema</td><td>Apariencia de la encuesta.</td></tr>
+</tbody>
+</table>
+
+<p><b>Elementos de texto</b> (<i>Text elements</i>), con una pestaña por idioma: <b>título</b>, <b>descripción</b>, <b>mensaje de bienvenida</b>, <b>mensaje de despedida</b> (fin), <b>URL de finalización</b> (<i>End URL</i>) y su descripción, <b>formato de fecha</b> y <b>separador decimal</b>.</p>
+
+<p><b>Política de privacidad</b> (<i>Data policy / Privacy policy settings</i>):</p>
+<ul>
+<li><b>Mostrar el texto de la política con casilla obligatoria</b>: <i>No mostrar</i>; <i>En línea</i> (el texto completo aparece tras el mensaje de bienvenida, con la casilla debajo); o <i>Emergente/plegable</i> (solo se ve la etiqueta de la casilla y un enlace que abre el texto).</li>
+<li><b>Etiqueta de la casilla</b>, <b>mensaje de error</b> (el que aparece si se intenta continuar sin marcarla) y <b>mensaje de la política</b> (qué datos se recogen, para qué, dónde se guardan y durante cuánto tiempo).</li>
+<li>El participante debe marcar la casilla en la pantalla de bienvenida para poder empezar. En el modo emergente, los marcadores <code>{STARTPOLICYLINK}</code> y <code>{ENDPOLICYLINK}</code> delimitan en la etiqueta el texto que actúa como enlace.</li>
+<li>LimeSurvey no proporciona un texto modelo: su contenido es responsabilidad de la organización.</li>
+</ul>
+
+<h3>Ajustes de la encuesta (II): presentación</h3>
+
+<div class="caja clave" data-titulo="Los tres formatos de una encuesta">
+<ul>
+<li><b>Pregunta a pregunta</b> (<i>Question by question</i>): una pregunta por página.</li>
+<li><b>Grupo a grupo</b> (<i>Group by group</i>): un grupo de preguntas por página. Es el valor por defecto.</li>
+<li><b>Todo en uno</b> (<i>All in one</i>): todas las preguntas en una sola página, junto con los textos de bienvenida y despedida (no hay pantalla de bienvenida separada).</li>
+</ul>
+</div>
+
+<figure>
+<svg viewBox="0 0 680 210" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="210" fill="#ffffff"/>
+  <g font-size="11" fill="#1c2733">
+    <text x="115" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">Pregunta a pregunta</text>
+    <rect x="20" y="32" width="56" height="74" rx="4" fill="#e8f0f8" stroke="#2f5d8a"/><text x="48" y="73" text-anchor="middle">P1</text>
+    <rect x="86" y="32" width="56" height="74" rx="4" fill="#e8f0f8" stroke="#2f5d8a"/><text x="114" y="73" text-anchor="middle">P2</text>
+    <rect x="152" y="32" width="56" height="74" rx="4" fill="#e8f0f8" stroke="#2f5d8a"/><text x="180" y="73" text-anchor="middle">P3 …</text>
+    <text x="115" y="126" text-anchor="middle">1 pregunta = 1 página</text>
+    <text x="115" y="142" text-anchor="middle" fill="#4a5a6a">tiempos por pregunta;</text>
+    <text x="115" y="156" text-anchor="middle" fill="#4a5a6a">cuotas al pulsar «Siguiente»</text>
+
+    <text x="340" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Grupo a grupo (por defecto)</text>
+    <rect x="256" y="32" width="78" height="74" rx="4" fill="#e3f4f1" stroke="#0f766e"/><text x="295" y="55" text-anchor="middle" font-weight="700">Grupo 1</text><text x="295" y="72" text-anchor="middle">P1</text><text x="295" y="88" text-anchor="middle">P2</text>
+    <rect x="346" y="32" width="78" height="74" rx="4" fill="#e3f4f1" stroke="#0f766e"/><text x="385" y="55" text-anchor="middle" font-weight="700">Grupo 2</text><text x="385" y="72" text-anchor="middle">P3</text><text x="385" y="88" text-anchor="middle">P4</text>
+    <text x="340" y="126" text-anchor="middle">1 grupo = 1 página</text>
+    <text x="340" y="142" text-anchor="middle" fill="#4a5a6a">tiempos por grupo;</text>
+    <text x="340" y="156" text-anchor="middle" fill="#4a5a6a">bienvenida y fin aparte</text>
+
+    <text x="565" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Todo en uno</text>
+    <rect x="500" y="32" width="130" height="74" rx="4" fill="#fdf1dc" stroke="#b45309"/><text x="565" y="50" text-anchor="middle">Bienvenida</text><text x="565" y="66" text-anchor="middle">Grupo 1: P1, P2</text><text x="565" y="82" text-anchor="middle">Grupo 2: P3, P4</text><text x="565" y="98" text-anchor="middle">Enviar</text>
+    <text x="565" y="126" text-anchor="middle">toda la encuesta = 1 página</text>
+    <text x="565" y="142" text-anchor="middle" fill="#4a5a6a">solo tiempo total; cuotas</text>
+    <text x="565" y="156" text-anchor="middle" fill="#4a5a6a">al enviar; no hay «Anterior»</text>
+  </g>
+  <text x="340" y="192" text-anchor="middle" font-size="11.5" fill="#1c2733">La relevancia se evalúa en vivo dentro de la página (JavaScript) y de nuevo en el servidor al enviarla.</text>
+</svg>
+<figcaption>Formatos de presentación de una encuesta y algunas de sus consecuencias (tiempos registrados, momento en que se comprueban las cuotas).</figcaption>
+</figure>
+
+<p>Ajustes de la página <b>Presentación</b> (<i>Presentation</i>):</p>
+<table>
+<thead><tr><th>Ajuste</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td>Retardo de navegación (segundos)</td><td>Tiempo que tardan en habilitarse los botones «Anterior», «Siguiente» y «Enviar». Por defecto 0.</td></tr>
+<tr><td>Mostrar índice de preguntas / permitir saltos</td><td><i>Desactivado</i>; <i>Incremental</i> (solo se puede saltar a grupos ya visitados); <i>Completo</i> (a cualquier grupo).</td></tr>
+<tr><td>Mostrar nombre y/o descripción del grupo</td><td>Qué se enseña de cada grupo.</td></tr>
+<tr><td>Mostrar número y/o código de pregunta</td><td>Ambos, solo número, solo código o ninguno.</td></tr>
+<tr><td><b>Mostrar «Sin respuesta»</b></td><td>Añade la opción «Sin respuesta» en las preguntas cerradas <b>no obligatorias</b> (listas de botones, matrices), para poder desmarcar una elección. El superadministrador puede fijarlo globalmente.</td></tr>
+<tr><td>Mostrar «Hay X preguntas en esta encuesta»</td><td>Enseña el número total de preguntas.</td></tr>
+<tr><td>Mostrar pantalla de bienvenida</td><td>Si se desactiva, la encuesta empieza directamente en la primera página.</td></tr>
+<tr><td><b>Permitir navegación hacia atrás</b></td><td>Muestra el botón «Anterior» para volver y cambiar respuestas.</td></tr>
+<tr><td>Mostrar teclado en pantalla</td><td>Para quioscos o pantallas táctiles.</td></tr>
+<tr><td><b>Mostrar barra de progreso</b></td><td>Indica el porcentaje recorrido.</td></tr>
+<tr><td>Los participantes pueden imprimir sus respuestas</td><td>Ofrece al final un resumen imprimible.</td></tr>
+<tr><td><b>Estadísticas públicas</b> y gráficos en estadísticas públicas</td><td>Muestra al final un enlace a las estadísticas de las preguntas marcadas como públicas.</td></tr>
+<tr><td>Cargar automáticamente la URL al completar la encuesta</td><td>Redirige a la URL de finalización sin mostrar la pantalla final.</td></tr>
+</tbody>
+</table>
+
+<h3>Ajustes de la encuesta (III): participantes</h3>
+
+<p>Página <b>Configuración de participantes</b> (<i>Participant settings</i>):</p>
+<table>
+<thead><tr><th>Ajuste</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td><b>Respuestas anonimizadas</b> (<i>Anonymized responses</i>)</td><td>Si se activa, las respuestas <b>no pueden vincularse</b> con los participantes de la lista: ni siquiera el administrador puede saber quién dio cada respuesta. Por defecto: desactivado. <b>Queda bloqueado al activar la encuesta.</b> (Detalle en el apartado 11.)</td></tr>
+<tr><td><b>Habilitar la persistencia de respuestas basada en el participante</b> (<i>participant/token-based response persistence</i>)</td><td>El participante que abandona puede volver con su enlace personal y <b>continuar donde lo dejó</b>, sin usar «Continuar más tarde». Requiere lista de participantes y respuestas <b>no anonimizadas</b>.</td></tr>
+<tr><td><b>Permitir respuestas múltiples o actualizar la respuesta con un mismo código de acceso</b></td><td>El participante puede volver a entrar con su enlace tras haber enviado; se ignora «usos restantes». Con encuesta no anonimizada y persistencia activada, <b>actualiza</b> la respuesta existente; en otro caso añade una respuesta nueva cada vez.</td></tr>
+<tr><td><b>Permitir registro público</b> (<i>public registration</i>)</td><td>Quien no tiene código ve un formulario de registro (nombre, apellidos, correo); se le añade a la lista y recibe por correo su enlace personal. Solo un registro por dirección.</td></tr>
+<tr><td>Usar formato HTML en los correos a los participantes</td><td>Correos en HTML (activado por defecto) o en texto plano.</td></tr>
+<tr><td>Enviar correos de confirmación</td><td>Al completar la encuesta, el participante de la lista recibe un correo de confirmación (activado por defecto).</td></tr>
+<tr><td>Longitud del código de acceso</td><td>Por defecto <b>15 caracteres</b>.</td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="Encuesta abierta frente a encuesta cerrada">
+<p><b>Modo de acceso abierto</b> (<i>open-access</i>; en el nuevo editor «Cualquiera con el enlace»): no hay lista de participantes; cualquiera que tenga el enlace puede responder, tantas veces como quiera (solo lo frena, débilmente, la <i>cookie</i> anti-repetición).</p>
+<p><b>Modo de acceso cerrado</b> (<i>closed-access</i>; «Enlace con código de acceso»): la encuesta tiene una <b>tabla de participantes</b> y solo se entra con un <b>código de acceso</b> válido. Permite enviar invitaciones y recordatorios, saber quién ha respondido y limitar a una respuesta por persona.</p>
+<p>Abierta/cerrada (¿quién puede entrar?) y anonimizada/no anonimizada (¿se vincula la respuesta con la persona?) son <b>dos decisiones distintas e independientes</b>: una encuesta cerrada puede ser anónima.</p>
+</div>
+
+<h3>Ajustes de la encuesta (IV): notificaciones y datos</h3>
+
+<p>Página <b>Notificaciones y datos</b> (<i>Notifications &amp; data</i>):</p>
+<table>
+<thead><tr><th>Ajuste</th><th>Efecto</th><th>¿Se bloquea al activar?</th></tr></thead>
+<tbody>
+<tr><td><b>Marca de fecha</b> (<i>Date stamp</i>)</td><td>Guarda cuándo se inició, se modificó por última vez y se envió cada respuesta. Si está desactivada —o si la encuesta es anonimizada—, la fecha de envío se guarda como <b>1 de enero de 1980</b>.</td><td class="ko">Sí</td></tr>
+<tr><td><b>Guardar dirección IP</b> (<i>Save IP address</i>)</td><td>Guarda la IP del encuestado (dato personal). Desactivado por defecto.</td><td class="ko">Sí</td></tr>
+<tr><td>Anonimizar dirección IP</td><td>Guarda la IP con su último tramo puesto a 0.</td><td class="ko">Sí</td></tr>
+<tr><td><b>Guardar URL de referencia</b> (<i>Save referrer URL</i>)</td><td>Guarda la página desde la que llegó el encuestado.</td><td class="ko">Sí</td></tr>
+<tr><td><b>Guardar tiempos</b> (<i>Save timings</i>)</td><td>Registra el tiempo empleado en cada página (y el total).</td><td class="ko">Sí</td></tr>
+<tr><td>Guardar salida por cuota (<i>Save quota exit</i>)</td><td>Anota qué cuota excluyó al encuestado.</td><td class="ko">Sí</td></tr>
+<tr><td><b>Habilitar modo de evaluación</b> (<i>assessment mode</i>)</td><td>Activa las evaluaciones (puntuaciones) de la encuesta.</td><td class="ok">No</td></tr>
+<tr><td><b>El participante puede guardar y continuar más tarde</b> (<i>save and resume later</i>)</td><td>Muestra el botón «Continuar más tarde»: el encuestado guarda con un <b>nombre y una contraseña</b> (y opcionalmente un correo) y luego retoma con «Cargar encuesta sin terminar».</td><td class="ok">No</td></tr>
+<tr><td>Enviar notificación básica / detallada al administrador</td><td>Correo a las direcciones indicadas (separadas por punto y coma) cada vez que se envía una respuesta; la <b>detallada</b> incluye además las respuestas.</td><td class="ok">No</td></tr>
+<tr><td>Google Analytics</td><td>Código de seguimiento propio de la encuesta o el global.</td><td class="ok">No</td></tr>
+</tbody>
+</table>
+
+<h3>Ajustes de la encuesta (V): publicación y acceso</h3>
+
+<p>Página <b>Publicación y acceso</b> (<i>Publication &amp; access</i>):</p>
+<table>
+<thead><tr><th>Ajuste</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td><b>Fecha/hora de inicio</b></td><td>Antes de ese momento no se puede responder, <b>aunque la encuesta esté activa</b>. Sin fecha, se puede responder desde la activación.</td></tr>
+<tr><td><b>Fecha/hora de caducidad</b> (<i>Expiry date</i>; «fecha de fin» en el nuevo editor)</td><td>A partir de ese momento ya no se puede responder; <b>se conservan todas las respuestas</b>. Sin fecha, la encuesta sigue abierta hasta que se detenga.</td></tr>
+<tr><td>Enlazar la encuesta en la página pública de inicio (listar públicamente)</td><td>La encuesta aparece en la lista pública del sitio (solo si está activa y dentro de fechas). Desactivado por defecto.</td></tr>
+<tr><td><b>Establecer <i>cookie</i> para evitar la participación repetida</b></td><td>Tras enviar, el navegador recibe una <i>cookie</i> que impide volver a responder <b>desde ese navegador</b>. Es una medida débil: se evita con otro navegador, otro dispositivo o borrando las <i>cookies</i>. Solo tiene sentido en encuestas abiertas.</td></tr>
+<tr><td><b>Usar CAPTCHA</b> para el acceso a la encuesta, para el registro y para guardar/cargar</td><td>Obliga a teclear el código de una imagen, para frenar respuestas automatizadas. Requiere la biblioteca GD de PHP.</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen">
+<p>Tres pares que el examen mezcla:</p>
+<ul>
+<li><b>Fecha de inicio</b> ≠ activación: una encuesta activa puede no admitir respuestas todavía.</li>
+<li><b>Cookie</b> (control débil por navegador, encuesta abierta) ≠ <b>código de acceso</b> (control fuerte por persona, encuesta cerrada).</li>
+<li><b>«Guardar y continuar más tarde»</b> (nombre + contraseña que elige el encuestado; funciona en cualquier encuesta) ≠ <b>persistencia basada en el participante</b> (automática con el enlace personal; exige lista de participantes y respuestas no anonimizadas).</li>
+</ul>
+</div>
+
+<div class="caja resumen" data-titulo="Lo imprescindible de este apartado">
+<ul>
+<li>Jerarquía: encuesta (SID) → grupos → preguntas (código único que empieza por letra) → subpreguntas (generan columnas) y opciones de respuesta (valores).</li>
+<li>Páginas de ajustes: general, textos, política de privacidad, opciones del tema, presentación, participantes, notificaciones y datos, publicación y acceso.</li>
+<li>Formato: pregunta a pregunta, grupo a grupo (por defecto) o todo en uno.</li>
+<li>Ajustes que se <b>bloquean al activar</b>: respuestas anonimizadas, marca de fecha, guardar IP (y anonimizarla), URL de referencia, guardar tiempos y salida por cuota.</li>
+</ul>
+</div>
+
+<h2>Ciclo de vida de la encuesta: activar, probar, caducar y desactivar</h2>
+
+<h3>Estados de una encuesta</h3>
+
+<figure>
+<svg viewBox="0 0 680 300" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="t10a3" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0,0 9,3.5 0,7" fill="#4a5a6a"/></marker></defs>
+  <rect width="680" height="300" fill="#ffffff"/>
+  <rect x="20" y="40" width="170" height="92" rx="10" fill="#f4f6f8" stroke="#4a5a6a" stroke-width="1.5"/>
+  <text x="105" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2733">INACTIVA (borrador)</text>
+  <text x="105" y="81" text-anchor="middle" font-size="10.5" fill="#1c2733">Se puede cambiar todo.</text>
+  <text x="105" y="96" text-anchor="middle" font-size="10.5" fill="#1c2733">No existe tabla de respuestas.</text>
+  <text x="105" y="111" text-anchor="middle" font-size="10.5" fill="#1c2733">La vista previa no guarda nada.</text>
+  <rect x="255" y="40" width="180" height="92" rx="10" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="345" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">ACTIVA</text>
+  <text x="345" y="81" text-anchor="middle" font-size="10.5" fill="#1c2733">Se crea la tabla de respuestas.</text>
+  <text x="345" y="96" text-anchor="middle" font-size="10.5" fill="#1c2733">Estructura bloqueada.</text>
+  <text x="345" y="111" text-anchor="middle" font-size="10.5" fill="#1c2733">Admite respuestas (entre fechas).</text>
+  <rect x="500" y="40" width="165" height="92" rx="10" fill="#fdf1dc" stroke="#b45309" stroke-width="1.5"/>
+  <text x="582" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">CADUCADA</text>
+  <text x="582" y="81" text-anchor="middle" font-size="10.5" fill="#1c2733">Sigue activa, pero cerrada</text>
+  <text x="582" y="96" text-anchor="middle" font-size="10.5" fill="#1c2733">a los encuestados.</text>
+  <text x="582" y="111" text-anchor="middle" font-size="10.5" fill="#1c2733">Respuestas y lista intactas.</text>
+  <rect x="255" y="200" width="180" height="84" rx="10" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.5"/>
+  <text x="345" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">DESACTIVADA</text>
+  <text x="345" y="241" text-anchor="middle" font-size="10.5" fill="#1c2733">Vuelve a ser editable.</text>
+  <text x="345" y="256" text-anchor="middle" font-size="10.5" fill="#1c2733">Respuestas y participantes</text>
+  <text x="345" y="271" text-anchor="middle" font-size="10.5" fill="#1c2733">pasan a tablas de archivo.</text>
+  <line x1="190" y1="76" x2="252" y2="76" stroke="#4a5a6a" stroke-width="1.8" marker-end="url(#t10a3)"/>
+  <text x="221" y="68" text-anchor="middle" font-size="10.5" fill="#1f3a5f" font-weight="700">Activar</text>
+  <line x1="435" y1="70" x2="497" y2="70" stroke="#4a5a6a" stroke-width="1.8" marker-end="url(#t10a3)"/>
+  <text x="467" y="62" text-anchor="middle" font-size="10.5" fill="#1f3a5f" font-weight="700">Caducar</text>
+  <line x1="500" y1="106" x2="438" y2="106" stroke="#4a5a6a" stroke-width="1.8" marker-end="url(#t10a3)"/>
+  <text x="468" y="124" text-anchor="middle" font-size="10" fill="#4a5a6a">quitar</text>
+  <text x="468" y="136" text-anchor="middle" font-size="10" fill="#4a5a6a">la fecha</text>
+  <line x1="330" y1="132" x2="330" y2="197" stroke="#4a5a6a" stroke-width="1.8" marker-end="url(#t10a3)"/>
+  <text x="290" y="170" text-anchor="middle" font-size="10.5" fill="#b3261e" font-weight="700">Desactivar</text>
+  <line x1="360" y1="200" x2="360" y2="135" stroke="#4a5a6a" stroke-width="1.8" marker-end="url(#t10a3)"/>
+  <text x="418" y="162" text-anchor="middle" font-size="10" fill="#4a5a6a">Reactivar (+ importar</text>
+  <text x="418" y="174" text-anchor="middle" font-size="10" fill="#4a5a6a">respuestas archivadas)</text>
+  <path d="M582 132 V242 H438" fill="none" stroke="#4a5a6a" stroke-width="1.8" marker-end="url(#t10a3)"/>
+  <text x="590" y="200" font-size="10.5" fill="#b3261e" font-weight="700">Desactivar</text>
+  <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3a5f">Ciclo de vida de una encuesta</text>
+</svg>
+<figcaption>Ciclo de vida. «Caducar» cierra la encuesta a los encuestados sin tocar los datos; «Desactivar» archiva respuestas y participantes y devuelve la encuesta al estado editable.</figcaption>
+</figure>
+
+<h3>Probar antes de activar</h3>
+
+<ul>
+<li><b>Vista previa de la encuesta</b> (y, en el editor clásico, vista previa de un grupo o de una pregunta): con la encuesta inactiva las respuestas de prueba <b>no se guardan</b>, porque aún no existe tabla de respuestas. Con la encuesta activa el botón pasa a ser «Ejecutar encuesta» y lo que se conteste <b>sí se guarda</b> como respuesta real.</li>
+<li><b>Vista de la lógica de la encuesta</b> (<i>Survey logic file / overview</i>, en «Herramientas»; «Comprobar lógica» para un grupo o una pregunta): tabla con cada grupo, pregunta, subpregunta y opción, su ecuación de relevancia y sus validaciones, con resaltado de sintaxis. Señala en rojo los <b>errores</b>: variables inexistentes, variables usadas antes de declararse, paréntesis sin cerrar.</li>
+<li>Las <b>cuotas</b> solo actúan con la encuesta activa, de modo que no pueden probarse en la vista previa.</li>
+<li>Por defecto (ajuste global de seguridad), la vista previa de una encuesta inactiva solo está disponible para usuarios de administración.</li>
+</ul>
+
+<h3>Activar una encuesta</h3>
+
+<p>Al pulsar <b>Activar esta encuesta</b>, LimeSurvey:</p>
+<ol class="pasos">
+<li>Comprueba la consistencia de la encuesta (debe tener al menos una pregunta; códigos válidos y sin duplicar).</li>
+<li>En el editor clásico, pide confirmar los ajustes que van a quedar <b>fijados</b>: respuestas anonimizadas, marca de fecha, guardar IP, guardar URL de referencia y guardar tiempos.</li>
+<li><b>Crea la tabla de respuestas</b> de esa encuesta en la base de datos, con una columna por cada pregunta o subpregunta. Hasta la versión 6 se llama <code>lime_survey_&lt;SID&gt;</code> (y <code>lime_survey_&lt;SID&gt;_timings</code> la de tiempos); en la versión 7, <code>lime_responses_&lt;SID&gt;</code> y <code>lime_timings_&lt;SID&gt;</code>.</li>
+<li>Ofrece elegir el modo de acceso: dejarla <b>abierta</b> o pasar a modo <b>cerrado</b> creando la tabla de participantes.</li>
+</ol>
+
+<p>Como la tabla tiene una columna por (sub)pregunta, una encuesta enorme puede superar los límites de la base de datos («no se pudo crear la tabla de respuestas»). La solución es reducir columnas: quitar preguntas, usar el tipo adecuado (una lista radio ocupa una columna; una opción múltiple, una por casilla) o dividir la encuesta.</p>
+
+<h3>Qué se puede cambiar con la encuesta activa</h3>
+
+<table>
+<thead><tr><th class="ok">Sí se puede</th><th class="ko">No se puede</th></tr></thead>
+<tbody>
+<tr><td>Corregir <b>textos</b> de la encuesta, grupos, preguntas, subpreguntas y opciones de respuesta (erratas).</td><td><b>Añadir o borrar</b> grupos, preguntas o subpreguntas.</td></tr>
+<tr><td><b>Añadir, borrar o recodificar opciones de respuesta</b> (no crean columnas; las respuestas ya recogidas conservan el código antiguo).</td><td>Cambiar el <b>tipo</b> de una pregunta.</td></tr>
+<tr><td>Cambiar la mayoría de los <b>atributos de pregunta</b> (obligatoriedad, mínimos y máximos, estadísticas públicas…) y las condiciones.</td><td>Cambiar el <b>código</b> de una pregunta o moverla a otro grupo.</td></tr>
+<tr><td>Cambiar la mayoría de los <b>ajustes de encuesta</b>: fechas, presentación, textos de correo, cuotas…</td><td>Cambiar los ajustes bloqueados: <b>respuestas anonimizadas, marca de fecha, guardar IP, anonimizar IP, URL de referencia, guardar tiempos, salida por cuota</b>.</td></tr>
+<tr><td>Gestionar participantes, enviar invitaciones, ver y exportar respuestas.</td><td>Regenerar códigos de pregunta.</td></tr>
+</tbody>
+</table>
+
+<div class="caja intuicion">
+<p>La regla que lo explica todo: <b>con la encuesta activa no se puede hacer nada que altere las columnas de la tabla de respuestas</b>. Añadir una pregunta o una subpregunta añadiría columnas; cambiar el tipo cambiaría su naturaleza. En cambio, un texto o una opción de respuesta son solo etiquetas o valores posibles: no tocan la estructura de la tabla.</p>
+</div>
+
+<h3>Caducar frente a desactivar</h3>
+
+<p>Hay dos formas de dejar de recoger respuestas, y sus consecuencias son muy distintas. En el editor clásico ambas están en el botón <b>Detener esta encuesta</b>; en el nuevo editor, en <b>Desactivar</b> («Detener/pausar encuesta» o «Desactivar encuesta»).</p>
+
+<table>
+<thead><tr><th></th><th>Caducar (<i>Expire</i>; «detener/pausar»)</th><th>Desactivar (<i>Deactivate</i>)</th></tr></thead>
+<tbody>
+<tr><td><b>Cómo</b></td><td>«Detener esta encuesta → Caducar encuesta» (fija la caducidad en el instante actual) o programando la <b>fecha de caducidad</b>.</td><td>«Detener esta encuesta → Desactivar encuesta».</td></tr>
+<tr><td><b>Respuestas</b></td><td><b>Se conservan</b> y siguen visibles en Respuestas y Estadísticas.</td><td>Se <b>mueven a una tabla de archivo</b> (<code>lime_old_survey_&lt;SID&gt;_&lt;fecha&gt;</code>; en la versión 7, <code>lime_old_responses_…</code>). Dejan de verse en la interfaz hasta que se importen de nuevo.</td></tr>
+<tr><td><b>Lista de participantes</b></td><td>Se conserva.</td><td>Se <b>archiva</b> (<code>lime_old_tokens_…</code>).</td></tr>
+<tr><td><b>El encuestado</b></td><td>Ve un mensaje de que la encuesta ha caducado.</td><td>Ve que la encuesta no está disponible.</td></tr>
+<tr><td><b>Estructura</b></td><td>Sigue bloqueada (la encuesta continúa activa).</td><td>Vuelve a ser <b>totalmente editable</b>.</td></tr>
+<tr><td><b>Volver a recoger respuestas</b></td><td>Basta con quitar o retrasar la fecha de caducidad.</td><td>Hay que <b>reactivar</b> y, si se quieren recuperar, <b>importar las respuestas archivadas</b> («Respuestas → Importar → Importar respuestas de una tabla de respuestas desactivada»); los participantes se restauran desde su pantalla.</td></tr>
+<tr><td><b>Cuándo usarlo</b></td><td>Para <b>cerrar</b> la recogida. Es lo que recomienda el manual.</td><td>Solo cuando hay que <b>cambiar la estructura</b>. Antes, exportar las respuestas.</td></tr>
+</tbody>
+</table>
+
+<div class="caja error">
+<p><b>Desactivar para «cerrar» una encuesta.</b> Es el error más habitual: al desactivar, las respuestas desaparecen de la pantalla (están archivadas, no borradas) y los encuestados con respuestas a medias ya no pueden continuar. Para cerrar una encuesta se <b>caduca</b>. Si se desactivó por error, no hay que cambiar nada en la encuesta: se reactiva y se importan las respuestas de la tabla archivada.</p>
+</div>
+
+<p>Al importar respuestas archivadas tras cambiar la estructura, la compatibilidad se decide comparando nombres y tipos de columna: una pregunta <b>movida de grupo</b> se importa bien; las respuestas de una pregunta <b>eliminada</b> se ignoran; una pregunta <b>añadida</b> queda con el valor por defecto de la base de datos en las respuestas antiguas.</p>
+
+<p>La otra vía para modificar una encuesta en marcha es el par <b>VVExport / VVImport</b> (apartado 12): se copia la encuesta, se modifica la copia, se activa y se importan en ella las respuestas exportadas de la original.</p>
+
+<div class="caja clave" data-titulo="Buenas prácticas de seguridad de los datos">
+<ul>
+<li>Probar a fondo <b>antes</b> de activar y evitar cambios después.</li>
+<li>Nada más activar, exportar un <b>archivo de encuesta <code>.lsa</code></b> (solo disponible para encuestas activas) y repetirlo periódicamente.</li>
+<li>Exportar las respuestas antes de desactivar.</li>
+<li>El superadministrador puede hacer copia de toda la base de datos desde la configuración (solo con MySQL/MariaDB).</li>
+<li>Probar la encuesta activa en <b>una sola pestaña</b> del navegador: varias pestañas comparten sesión y producen errores.</li>
+</ul>
+</div>
+
+<div class="caja resumen" data-titulo="Lo imprescindible de este apartado">
+<ul>
+<li>Inactiva → Activar (crea la tabla de respuestas y bloquea la estructura) → Caducada (cerrada, datos intactos) o Desactivada (datos archivados, editable).</li>
+<li>Activa: se pueden tocar textos, opciones de respuesta y casi todos los ajustes; no se pueden añadir ni borrar grupos, preguntas o subpreguntas, ni cambiar el tipo.</li>
+<li>La vista previa de una encuesta inactiva no guarda respuestas.</li>
+<li>Para cerrar: <b>caducar</b>. Desactivar solo para cambios estructurales, exportando antes.</li>
+</ul>
+</div>

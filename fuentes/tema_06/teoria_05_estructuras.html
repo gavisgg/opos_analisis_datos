@@ -1,0 +1,245 @@
+<h2>Estructuras de datos</h2>
+
+<p>Una <span class="term">estructura de datos</span> es una forma de organizar un conjunto de datos para acceder a ellos y modificarlos con eficacia. Elegirla bien condiciona el algoritmo: la misma búsqueda puede costar un millón de pasos o veinte.</p>
+
+<table class="compacta">
+<thead><tr><th>Criterio</th><th>Clases</th><th>Ejemplos</th></tr></thead>
+<tbody>
+<tr><td>Tamaño en memoria</td><td><b>Estáticas</b>: tamaño fijado antes de ejecutar<br><b>Dinámicas</b>: crecen y menguan durante la ejecución</td><td>Array clásico, registro<br>Lista enlazada, árbol, grafo</td></tr>
+<tr><td>Relación entre los elementos</td><td><b>Lineales</b>: cada elemento tiene un anterior y un siguiente<br><b>No lineales</b>: puede tener varios</td><td>Array, lista, pila, cola<br>Árbol, grafo</td></tr>
+<tr><td>Tipo de los elementos</td><td><b>Homogéneas</b><br><b>Heterogéneas</b></td><td>Array<br>Registro</td></tr>
+</tbody>
+</table>
+
+<h3>Arrays: vectores y matrices</h3>
+
+<p>Un <span class="term">array</span> guarda elementos del mismo tipo en posiciones <b>contiguas</b> de memoria. El de una dimensión se llama vector y el de dos, matriz o tabla. Cada elemento se identifica con un <b>índice</b>: <code>v[i]</code>, <code>m[fila, columna]</code>.</p>
+
+<p>Como las posiciones son contiguas, la dirección de un elemento se calcula con una multiplicación, sin recorrer los anteriores: es el <b>acceso directo</b>. Con índices desde 0:</p>
+
+<p>\[\text{dirección}(v[i])=\text{base}+i\cdot\text{tamaño de un elemento}\]</p>
+
+<p>Si el vector empieza en la dirección 1000 y cada entero ocupa 4 bytes, <code>v[5]</code> está en 1000 + 5 · 4 = 1020. A cambio, insertar o borrar en medio obliga a <b>desplazar</b> todos los elementos posteriores.</p>
+
+<div class="caja examen" data-titulo="¿El primer índice es 0 o 1?">
+<p>En C, Java, Python y JavaScript, los índices empiezan en <b>0</b>: un vector de <i>n</i> elementos va de 0 a <i>n</i> − 1. En <b>R</b>, MATLAB y Fortran empiezan en <b>1</b>. En VBA depende: por defecto es 0, pero puede declararse otro (<code>Dim v(1 To 10)</code>). <code>Dim v(10)</code> reserva <b>11</b> elementos, del 0 al 10.</p>
+</div>
+
+<p>Una matriz de <i>f</i> filas y <i>c</i> columnas tiene <i>f</i> · <i>c</i> elementos y se recorre con dos bucles anidados. En una matriz cuadrada, los elementos con fila = columna forman la <b>diagonal principal</b>.</p>
+
+<h3>Registros y ficheros</h3>
+
+<p>Un <span class="term">registro</span> reúne datos de distinto tipo sobre una misma entidad, a los que se accede por el nombre del campo: <code>alumno.nota</code>. Un array de registros equivale a una tabla de datos, como un <code>data.frame</code> de R o una hoja con cabecera.</p>
+
+<p>Un <span class="term">fichero</span> o archivo es una colección de datos en memoria secundaria, que <b>persiste</b> al terminar el programa. Operaciones: abrir, leer o escribir y <b>cerrar</b>. Puede ser de <b>texto</b> (legible, como un CSV) o <b>binario</b>. Según el acceso:</p>
+
+<ul>
+<li><b>Secuencial</b>: para leer el registro 100 hay que pasar por los 99 anteriores.</li>
+<li><b>Directo</b> o aleatorio: se accede a una posición calculada.</li>
+<li><b>Indexado</b>: un índice relaciona cada clave con su posición.</li>
+</ul>
+
+<h3>Listas enlazadas</h3>
+
+<p>Una <span class="term">lista enlazada</span> está formada por <b>nodos</b> repartidos por la memoria. Cada uno contiene un dato y un <b>puntero</b> al siguiente; el último apunta a nulo.</p>
+
+<figure>
+<svg viewBox="0 0 700 250" font-family="inherit" font-size="12">
+  <defs><marker id="t6e1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b3261e"/></marker></defs>
+  <text x="20" y="20" font-weight="700" fill="#1f3a5f">Array: posiciones contiguas, acceso directo</text>
+  <g fill="#e8f0f8" stroke="#2f5d8a"><rect x="20" y="32" width="60" height="32"/><rect x="80" y="32" width="60" height="32"/><rect x="140" y="32" width="60" height="32"/><rect x="200" y="32" width="60" height="32"/></g>
+  <g text-anchor="middle"><text x="50" y="53">12</text><text x="110" y="53">7</text><text x="170" y="53">25</text><text x="230" y="53">3</text></g>
+  <g text-anchor="middle" font-size="11" fill="#4a5a6a"><text x="50" y="80">v[0]</text><text x="110" y="80">v[1]</text><text x="170" y="80">v[2]</text><text x="230" y="80">v[3]</text></g>
+  <text x="20" y="120" font-weight="700" fill="#1f3a5f">Lista enlazada: nodos dispersos unidos por punteros, acceso secuencial</text>
+  <g stroke="#0f766e" fill="#e3f4f1"><rect x="80" y="136" width="50" height="32"/><rect x="220" y="136" width="50" height="32"/><rect x="360" y="136" width="50" height="32"/><rect x="500" y="136" width="50" height="32"/></g>
+  <g stroke="#0f766e" fill="#fff"><rect x="130" y="136" width="28" height="32"/><rect x="270" y="136" width="28" height="32"/><rect x="410" y="136" width="28" height="32"/><rect x="550" y="136" width="28" height="32"/></g>
+  <g text-anchor="middle"><text x="105" y="157">12</text><text x="245" y="157">7</text><text x="385" y="157">25</text><text x="525" y="157">3</text><text x="45" y="157" font-size="11" fill="#4a5a6a">inicio</text><text x="622" y="157" font-size="11" fill="#4a5a6a">nulo</text></g>
+  <g stroke="#b3261e" marker-end="url(#t6e1)"><line x1="62" y1="152" x2="78" y2="152"/><line x1="144" y1="152" x2="218" y2="152"/><line x1="284" y1="152" x2="358" y2="152"/><line x1="424" y1="152" x2="498" y2="152"/><line x1="564" y1="152" x2="600" y2="152"/></g>
+  <text x="20" y="206" fill="#4a5a6a" font-size="11.5">Para insertar un nodo entre el 7 y el 25 solo cambian dos punteros; en el array habría que desplazar el 25 y el 3.</text>
+  <text x="20" y="226" fill="#4a5a6a" font-size="11.5">Para leer el cuarto elemento, el array va directamente; la lista debe pasar por los tres anteriores.</text>
+</svg>
+<figcaption>Array frente a lista enlazada: cada estructura gana en lo que la otra pierde.</figcaption>
+</figure>
+
+<p>Variantes: <b>doblemente enlazada</b> (cada nodo apunta también al anterior) y <b>circular</b> (el último apunta al primero). Cuidado con el nombre: la <code>list</code> de Python no es una lista enlazada, sino un array dinámico.</p>
+
+<h3>Pilas y colas</h3>
+
+<table class="compacta">
+<thead><tr><th></th><th>Pila (<i>stack</i>)</th><th>Cola (<i>queue</i>)</th></tr></thead>
+<tbody>
+<tr><td>Orden</td><td><b>LIFO</b>: el último en entrar es el primero en salir</td><td><b>FIFO</b>: el primero en entrar es el primero en salir</td></tr>
+<tr><td>Imagen</td><td>Una pila de platos</td><td>La cola de una ventanilla</td></tr>
+<tr><td>Operaciones</td><td>Apilar (<code>push</code>) y desapilar (<code>pop</code>), ambas por la <b>cima</b></td><td>Encolar por el <b>final</b> y desencolar por el <b>frente</b></td></tr>
+<tr><td>Usos</td><td>Llamadas a subprogramas, deshacer, paréntesis equilibrados, recorrido en profundidad</td><td>Cola de impresión, turnos, recorrido en anchura</td></tr>
+</tbody>
+</table>
+
+<pre><code>from collections import deque
+pila = []
+for x in [1, 2, 3]: pila.append(x)
+print(pila.pop(), pila.pop())            # salen 3 y 2
+cola = deque()
+for x in [1, 2, 3]: cola.append(x)
+print(cola.popleft(), cola.popleft())    # salen 1 y 2</code></pre>
+<pre class="salida">3 2
+1 2</pre>
+
+<p>Extraer de una estructura vacía es un <b>subdesbordamiento</b> (<i>underflow</i>); añadir a una llena, un <b>desbordamiento</b> (<i>overflow</i>). Una <b>cola de prioridad</b> atiende según la prioridad y no según la llegada; una <b>cola doble</b> (<i>deque</i>) admite entradas y salidas por los dos extremos.</p>
+
+<h3>Árboles</h3>
+
+<p>Un <span class="term">árbol</span> es una estructura jerárquica de nodos en la que cada uno tiene <b>un solo padre</b>, salvo la <b>raíz</b>, que no tiene ninguno. Los nodos sin hijos se llaman <b>hojas</b>. El <b>grado</b> de un nodo es su número de hijos. Un árbol con <i>n</i> nodos tiene exactamente <i>n</i> − 1 aristas. El <b>nivel</b> de la raíz se numera 0 o 1 según el autor; en este tema, 0, y la <b>altura</b> es el nivel máximo.</p>
+
+<p>Un <b>árbol binario</b> tiene, como máximo, <b>dos</b> hijos por nodo. En un <b>árbol binario de búsqueda</b> (ABB), para cada nodo, todos los valores del subárbol izquierdo son menores y todos los del derecho, mayores.</p>
+
+<figure>
+<svg viewBox="0 0 700 260" font-family="inherit" font-size="12.5">
+  <g stroke="#4a5a6a"><line x1="190" y1="40" x2="110" y2="110"/><line x1="190" y1="40" x2="270" y2="110"/><line x1="110" y1="110" x2="65" y2="180"/><line x1="110" y1="110" x2="155" y2="180"/><line x1="270" y1="110" x2="225" y2="180"/><line x1="270" y1="110" x2="315" y2="180"/></g>
+  <g fill="#e8f0f8" stroke="#2f5d8a" stroke-width="1.5"><circle cx="190" cy="40" r="20" fill="#fdf1dc" stroke="#b45309"/><circle cx="110" cy="110" r="20"/><circle cx="270" cy="110" r="20"/><circle cx="65" cy="180" r="20" fill="#e3f4f1" stroke="#0f766e"/><circle cx="155" cy="180" r="20" fill="#e3f4f1" stroke="#0f766e"/><circle cx="225" cy="180" r="20" fill="#e3f4f1" stroke="#0f766e"/><circle cx="315" cy="180" r="20" fill="#e3f4f1" stroke="#0f766e"/></g>
+  <g text-anchor="middle" font-weight="700" fill="#1f2933"><text x="190" y="45">50</text><text x="110" y="115">30</text><text x="270" y="115">70</text><text x="65" y="185">20</text><text x="155" y="185">40</text><text x="225" y="185">60</text><text x="315" y="185">80</text></g>
+  <g font-size="11" fill="#4a5a6a"><text x="218" y="36">raíz (nivel 0)</text><text x="65" y="225">hojas (nivel 2): 20, 40, 60 y 80</text></g>
+  <g font-size="12"><text x="385" y="40" font-weight="700" fill="#1f3a5f">Recorridos</text>
+  <text x="385" y="66"><tspan font-weight="700" fill="#b45309">Preorden</tspan> (raíz, izquierda, derecha)</text><text x="385" y="84">50 30 20 40 70 60 80</text>
+  <text x="385" y="112"><tspan font-weight="700" fill="#0f766e">Inorden</tspan> (izquierda, raíz, derecha)</text><text x="385" y="130">20 30 40 50 60 70 80</text>
+  <text x="385" y="158"><tspan font-weight="700" fill="#5b3f8c">Postorden</tspan> (izquierda, derecha, raíz)</text><text x="385" y="176">20 40 30 60 80 70 50</text>
+  <text x="385" y="204"><tspan font-weight="700" fill="#2f5d8a">Por niveles</tspan> (en anchura)</text><text x="385" y="222">50 30 70 20 40 60 80</text></g>
+</svg>
+<figcaption>Árbol binario de búsqueda y sus cuatro recorridos.</figcaption>
+</figure>
+
+<div class="caja clave" data-titulo="Recorridos de un árbol binario">
+<ul>
+<li>El prefijo indica cuándo se visita la <b>raíz</b>: <i>pre</i>, antes; <i>in</i>, en medio; <i>post</i>, después. La izquierda va siempre antes que la derecha.</li>
+<li>El recorrido <b>inorden de un ABB da los valores ordenados</b> de menor a mayor.</li>
+<li>En preorden, la raíz es la primera; en postorden, la última.</li>
+</ul>
+</div>
+
+<p>¿Cuántos nodos caben? Como cada nivel puede duplicar el anterior, en el nivel <i>k</i> hay como máximo \(2^k\) nodos, y en un árbol de altura <i>h</i>:</p>
+
+<p>\[1+2+4+\dots+2^h=2^{h+1}-1\]</p>
+
+<div class="caja demo" data-titulo="Por qué la suma vale 2^(h+1) − 1">
+<ol class="pasos">
+<li>Se llama \(S=1+2+4+\dots+2^h\).</li>
+<li>Se multiplica por 2: \(2S=2+4+\dots+2^h+2^{h+1}\).</li>
+<li>Se restan las dos igualdades: todos los términos se cancelan salvo dos, \(2S-S=2^{h+1}-1\). Luego \(S=2^{h+1}-1\).</li>
+</ol>
+<p>Con altura 2: \(2^3-1=7\) nodos, los de la figura.</p>
+</div>
+
+<p>Un ABB se <b>degenera</b> si se insertan los valores ya ordenados: cada nodo tiene un solo hijo y la búsqueda es tan lenta como en una lista. Los árboles equilibrados (AVL, rojo-negro, árboles B de las bases de datos) lo evitan. Un <b>montículo</b> (<i>heap</i>) es un árbol binario en el que cada padre es mayor o igual (o menor o igual) que sus hijos.</p>
+
+<h3>Grafos</h3>
+
+<p>Un <span class="term">grafo</span> es un conjunto de <b>vértices</b> y de <b>aristas</b> que los conectan, sin jerarquía: una red de metro o de citas entre artículos. Puede ser <b>dirigido</b> (las aristas tienen sentido) o no dirigido, y <b>ponderado</b> (con pesos). Se representa con una <b>matriz de adyacencia</b> o con listas de adyacencia. En un grafo no dirigido, la suma de los grados es el <b>doble</b> del número de aristas, porque cada una aporta 1 a cada extremo.</p>
+
+<ul>
+<li>Recorrido <b>en anchura</b> (BFS): visita primero los vecinos; usa una <b>cola</b>.</li>
+<li>Recorrido <b>en profundidad</b> (DFS): avanza todo lo posible antes de retroceder; usa una <b>pila</b> o recursividad.</li>
+<li>Algoritmo de <b>Dijkstra</b>: camino más corto desde un vértice, con pesos no negativos.</li>
+</ul>
+
+<p>Un árbol es un caso particular de grafo: conexo y sin ciclos.</p>
+
+<h3>Tablas hash, conjuntos y diccionarios</h3>
+
+<p>Una <span class="term">tabla hash</span> o de dispersión guarda parejas <b>clave-valor</b>. Una <b>función hash</b> transforma la clave en una posición, de modo que la búsqueda no depende, en promedio, del número de elementos. Ejemplo: con 10 posiciones y <code>h(k) = k mod 10</code>, la clave 1037 va a la posición 7. La clave 2047 también: es una <b>colisión</b>, que se resuelve con una lista en cada posición (encadenamiento) o buscando otra libre (direccionamiento abierto).</p>
+
+<p>El diccionario de Python (<code>{"MAT101": 6.25}</code>) y el conjunto (<code>set</code>, sin duplicados ni orden) son tablas hash.</p>
+
+<figure>
+<!--FIG:grafohash-->
+<svg viewBox="0 0 680 300" width="680" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="m0f766e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs>
+<rect x="0" y="0" width="680" height="300" fill="#ffffff"/>
+<text x="165" y="20" font-size="12" fill="#1f3a5f" text-anchor="middle" font-weight="700">Grafo no dirigido: 5 vértices, 6 aristas</text>
+<line x1="70" y1="70" x2="210" y2="60" stroke="#4a5a6a" stroke-width="1.8"/>
+<line x1="70" y1="70" x2="50" y2="180" stroke="#4a5a6a" stroke-width="1.8"/>
+<line x1="210" y1="60" x2="190" y2="190" stroke="#4a5a6a" stroke-width="1.8"/>
+<line x1="50" y1="180" x2="190" y2="190" stroke="#4a5a6a" stroke-width="1.8"/>
+<line x1="210" y1="60" x2="290" y2="125" stroke="#4a5a6a" stroke-width="1.8"/>
+<line x1="190" y1="190" x2="290" y2="125" stroke="#4a5a6a" stroke-width="1.8"/>
+<circle cx="70" cy="70" r="17" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="70" y="75" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">A</text>
+<circle cx="210" cy="60" r="17" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="210" y="65" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">B</text>
+<circle cx="50" cy="180" r="17" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="50" y="185" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">C</text>
+<circle cx="190" cy="190" r="17" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="190" y="195" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">D</text>
+<circle cx="290" cy="125" r="17" fill="#e8f0f8" stroke="#1f3a5f" stroke-width="1.4"/>
+<text x="290" y="130" font-size="13" fill="#1f3a5f" text-anchor="middle" font-weight="700">E</text>
+<text x="20" y="236" font-size="11" fill="#4a5a6a" text-anchor="start" font-weight="600">Listas de adyacencia:</text>
+<text x="20" y="256" font-size="11.5" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">A: B, C   B: A, D, E   C: A, D</text>
+<text x="20" y="274" font-size="11.5" fill="#1c2733" text-anchor="start" style="font-family:Consolas,'Courier New',monospace">D: B, C, E   E: B, D</text>
+<text x="20" y="292" font-size="10.5" fill="#4a5a6a" text-anchor="start" font-style="italic">Grado de B = 3 (aristas que inciden en B)</text>
+<line x1="340" y1="10" x2="340" y2="290" stroke="#d5dce4" stroke-width="1"/>
+<text x="510" y="20" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">Tabla hash con h(k) = k mod 7 (encadenamiento)</text>
+<rect x="380" y="36" width="40" height="28" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="400" y="55" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">0</text>
+<line x1="420" y1="50" x2="449" y2="50" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<rect x="450" y="37" width="46" height="26" rx="3" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="473" y="54.2" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">28</text>
+<rect x="380" y="70" width="40" height="28" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="400" y="89" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">1</text>
+<line x1="420" y1="84" x2="449" y2="84" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<rect x="450" y="71" width="46" height="26" rx="3" fill="#fdf1dc" stroke="#b45309" stroke-width="1.4"/>
+<text x="473" y="88.2" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">22</text>
+<line x1="498" y1="84" x2="527" y2="84" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<rect x="528" y="71" width="46" height="26" rx="3" fill="#fdf1dc" stroke="#b45309" stroke-width="1.4"/>
+<text x="551" y="88.2" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">15</text>
+<text x="590" y="89" font-size="10.5" fill="#b45309" text-anchor="start" font-weight="600">← colisión</text>
+<rect x="380" y="104" width="40" height="28" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="400" y="123" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">2</text>
+<text x="436" y="123" font-size="12" fill="#4a5a6a" text-anchor="start">∅</text>
+<rect x="380" y="138" width="40" height="28" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="400" y="157" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">3</text>
+<line x1="420" y1="152" x2="449" y2="152" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<rect x="450" y="139" width="46" height="26" rx="3" fill="#fdf1dc" stroke="#b45309" stroke-width="1.4"/>
+<text x="473" y="156.2" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">10</text>
+<line x1="498" y1="152" x2="527" y2="152" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<rect x="528" y="139" width="46" height="26" rx="3" fill="#fdf1dc" stroke="#b45309" stroke-width="1.4"/>
+<text x="551" y="156.2" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">31</text>
+<text x="590" y="157" font-size="10.5" fill="#b45309" text-anchor="start" font-weight="600">← colisión</text>
+<rect x="380" y="172" width="40" height="28" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="400" y="191" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">4</text>
+<line x1="420" y1="186" x2="449" y2="186" stroke="#0f766e" stroke-width="1.5" marker-end="url(#m0f766e)"/>
+<rect x="450" y="173" width="46" height="26" rx="3" fill="#ffffff" stroke="#2f5d8a" stroke-width="1.4"/>
+<text x="473" y="190.2" font-size="12" fill="#1c2733" text-anchor="middle" font-weight="600">4</text>
+<rect x="380" y="206" width="40" height="28" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="400" y="225" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">5</text>
+<text x="436" y="225" font-size="12" fill="#4a5a6a" text-anchor="start">∅</text>
+<rect x="380" y="240" width="40" height="28" rx="0" fill="#e3f4f1" stroke="#0f766e" stroke-width="1.4"/>
+<text x="400" y="259" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">6</text>
+<text x="436" y="259" font-size="12" fill="#4a5a6a" text-anchor="start">∅</text>
+<text x="510" y="290" font-size="10.5" fill="#4a5a6a" text-anchor="middle" font-style="italic">22 mod 7 = 1 y 15 mod 7 = 1: misma casilla → lista</text>
+</svg>
+<!--/FIG:grafohash-->
+<figcaption>Un grafo y una tabla hash.</figcaption>
+</figure>
+
+<table class="compacta">
+<thead><tr><th>Estructura</th><th>Acceso por posición</th><th>Búsqueda de un valor</th><th>Inserción</th></tr></thead>
+<tbody>
+<tr><td>Array desordenado</td><td>O(1)</td><td>O(n)</td><td>O(n) en medio</td></tr>
+<tr><td>Array ordenado</td><td>O(1)</td><td>O(log n)</td><td>O(n)</td></tr>
+<tr><td>Lista enlazada</td><td>O(n)</td><td>O(n)</td><td>O(1) si ya se tiene el nodo</td></tr>
+<tr><td>Pila o cola</td><td>—</td><td>—</td><td>O(1)</td></tr>
+<tr><td>ABB equilibrado</td><td>—</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td>Tabla hash</td><td>—</td><td>O(1) de media; O(n) en el peor caso</td><td>O(1) de media</td></tr>
+</tbody>
+</table>
+
+<p>La notación O se explica en el apartado 10: O(1) significa que el coste no depende del tamaño; O(n), que crece en proporción.</p>
+
+<div class="caja resumen" data-titulo="Estructuras de datos">
+<ul>
+<li>Array: homogéneo, contiguo, acceso directo. Registro: heterogéneo, por campo. Lista enlazada: nodos y punteros.</li>
+<li>Pila: LIFO. Cola: FIFO.</li>
+<li>Árbol: un solo padre; <i>n</i> − 1 aristas. ABB: menores a la izquierda; inorden = ordenado.</li>
+<li>Grafo: anchura con cola, profundidad con pila.</li>
+<li>Tabla hash: clave-valor, colisiones, búsqueda O(1) de media.</li>
+</ul>
+</div>

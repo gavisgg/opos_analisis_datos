@@ -1,0 +1,281 @@
+### 76
+Q: ¿Cuál es el orden clásico de las fases del ciclo de vida del software?
+A) Diseño, análisis, pruebas, codificación, mantenimiento, implantación.
+B) Análisis, codificación, diseño, pruebas, mantenimiento, implantación.
+C) Análisis, diseño, codificación, pruebas, implantación, mantenimiento.
+D) Codificación, análisis, diseño, implantación, pruebas, mantenimiento.
+ANS: C
+EXP: Primero se decide qué hacer, después cómo, se programa, se prueba, se pone en uso y se mantiene (C).
+
+La A empieza a diseñar sin requisitos. La B programa antes de diseñar. La D comienza por el código e implanta antes de probar. El análisis responde al «qué» y el diseño, al «cómo».
+
+### 77
+Q: ¿En qué fase se elabora la especificación de requisitos?
+A) En el análisis.
+B) En el diseño.
+C) En la codificación.
+D) En la implantación.
+ANS: A
+EXP: El análisis determina qué debe hacer el sistema y lo recoge en la especificación (A).
+
+La B define la arquitectura, los módulos y los datos, es decir, cómo se hará. La C produce el código fuente. La D pone el sistema en uso. Los errores de análisis son los más caros si se descubren tarde.
+
+### 78
+Q: «El sistema debe responder en menos de dos segundos» es un requisito:
+A) Funcional.
+B) De usuario final, no exigible.
+C) De codificación.
+D) No funcional.
+ANS: D
+EXP: Expresa una cualidad del sistema, el rendimiento, y no una función (D).
+
+La A sería, por ejemplo, «exportar los datos a CSV». La B le resta valor: un requisito no funcional es tan exigible como los demás. La C no es una categoría de requisitos. También son no funcionales los de seguridad o accesibilidad.
+
+### 79
+Q: Modificar un programa para adaptarlo a una nueva versión del sistema operativo es mantenimiento:
+A) Correctivo.
+B) Adaptativo.
+C) Perfectivo.
+D) Preventivo.
+ANS: B
+EXP: Responde a un cambio en el entorno técnico o normativo (B).
+
+La A corrige errores. La C incorpora mejoras pedidas por los usuarios. La D se anticipa a problemas futuros, por ejemplo reorganizando el código. La clave es el motivo del cambio, no su tamaño.
+
+### 80
+Q: Añadir a una aplicación un gráfico solicitado por los usuarios es mantenimiento:
+A) Perfectivo.
+B) Correctivo.
+C) Adaptativo.
+D) Preventivo.
+ANS: A
+EXP: Amplía o mejora las funciones según nuevas necesidades (A); también se llama evolutivo.
+
+La B exigiría que algo estuviera mal. La C, que hubiera cambiado el entorno. La D, que se tratara de evitar un fallo futuro. Los cuatro tipos suelen preguntarse mediante ejemplos como este.
+
+### 81
+Q: ¿Qué modelo de ciclo de vida incorpora de forma explícita el análisis de riesgos en cada vuelta?
+A) En cascada.
+B) En V.
+C) En espiral.
+D) De prototipo desechable.
+ANS: C
+EXP: El modelo en espiral, de Boehm, repite ciclos con una fase de análisis de riesgos (C).
+
+La A es secuencial. La B asocia un nivel de pruebas a cada fase. La D construye una versión rápida para aclarar los requisitos y después la descarta.
+
+### 82
+Q: ¿Cuál es el principal inconveniente del modelo en cascada?
+A) Que no produce documentación.
+B) Que no tiene fase de pruebas.
+C) Que exige entregas semanales.
+D) Que es rígido y el usuario no ve el resultado hasta el final.
+ANS: D
+EXP: Las fases son secuenciales y los cambios de requisitos resultan caros (D).
+
+La A es falsa: genera mucha documentación. La B también, pues las pruebas son una de sus fases. La C es propia de los métodos ágiles. Resulta adecuado cuando los requisitos son claros y estables.
+
+### 83
+Q: En Scrum, ¿quién prioriza las funcionalidades del producto?
+A) El Scrum Master.
+B) El Product Owner.
+C) Los Developers.
+D) El director de informática.
+ANS: B
+EXP: El Product Owner gestiona y ordena el Product Backlog (B).
+
+La A vela por la aplicación del marco y elimina obstáculos. La C construye el producto y organiza su propio trabajo durante el sprint. La D no es una responsabilidad definida en Scrum.
+
+### 84
+Q: ¿Cuál de estos es uno de los valores del Manifiesto Ágil?
+A) Software que funciona por encima de documentación exhaustiva.
+B) Seguimiento del plan por encima de la respuesta al cambio.
+C) Procesos y herramientas por encima de las personas.
+D) Negociación del contrato por encima de la colaboración con el cliente.
+ANS: A
+EXP: Es uno de los cuatro valores, formulados en 2001 (A).
+
+La B, la C y la D invierten los otros tres: el manifiesto antepone la respuesta al cambio, las personas y sus interacciones, y la colaboración con el cliente. No niega el valor de lo segundo, pero da prioridad a lo primero.
+
+### 85
+Q: En Métrica v3, ¿qué proceso corresponde a las siglas ASI?
+A) Aceptación del Sistema de Información.
+B) Auditoría de Sistemas de Información.
+C) Análisis del Sistema de Información.
+D) Arquitectura del Servicio Informático.
+ANS: C
+EXP: ASI es el análisis, dentro del desarrollo, entre el estudio de viabilidad (EVS) y el diseño (DSI): opción C.
+
+La A se recoge en IAS, implantación y aceptación. La B y la D no son procesos de la metodología. El desarrollo completo: EVS, ASI, DSI, CSI e IAS.
+
+### 86
+Q: ¿Cuál de las siguientes NO es una interfaz de Métrica v3?
+A) Gestión de proyectos.
+B) Seguridad.
+C) Gestión de la configuración.
+D) Planificación de sistemas de información.
+ANS: D
+EXP: La planificación (PSI) es uno de los procesos principales, no una interfaz (D).
+
+La A, la B y la C sí son interfaces, junto con el aseguramiento de la calidad. Las interfaces apoyan a los procesos principales: planificación, desarrollo y mantenimiento.
+
+### 87
+Q: Un programa divide por n − 1 cuando debería dividir por n, y no muestra ningún aviso. ¿Qué tipo de error es?
+A) De sintaxis.
+B) Lógico.
+C) De ejecución.
+D) Léxico.
+ANS: B
+EXP: El programa funciona, pero el resultado es incorrecto (B). Son los errores más difíciles de detectar.
+
+La A y la D los descubre el traductor, porque el código está mal escrito. La C interrumpe el programa, por ejemplo al dividir por cero. Aquí la instrucción es válida; lo equivocado es la idea.
+
+### 88
+Q: La pregunta «¿estamos construyendo el producto correcto?» corresponde a:
+A) La validación.
+B) La verificación.
+C) La depuración.
+D) La refactorización.
+ANS: A
+EXP: La validación comprueba que el producto satisface lo que el usuario necesita (A).
+
+La B se pregunta si el producto se construye correctamente, conforme a la especificación. La C localiza y corrige errores. La D mejora el código sin cambiar su comportamiento. La pareja verificación-validación es muy habitual.
+
+### 89
+Q: Las pruebas que se diseñan a partir del código interno del programa son:
+A) De caja negra.
+B) De aceptación.
+C) De caja blanca.
+D) Beta.
+ANS: C
+EXP: La caja blanca o prueba estructural examina los caminos y las condiciones del código (C).
+
+La A parte solo de las entradas y salidas previstas. La B y la D las realizan usuarios, que no miran el código. Las técnicas de caja blanca incluyen la cobertura de sentencias, de decisiones y de caminos.
+
+### 90
+Q: Las clases de equivalencia y los valores límite son técnicas de:
+A) Caja blanca.
+B) Compilación.
+C) Documentación.
+D) Caja negra.
+ANS: D
+EXP: Se basan en los datos de entrada y en los resultados esperados, sin conocer el código (D).
+
+La A usa, por ejemplo, la cobertura de caminos. La B y la C no son pruebas. Para una nota de 0 a 10, unos valores límite adecuados serían −0,1, 0, 10 y 10,1.
+
+### 91
+Q: ¿Qué pruebas comprueban un módulo de forma aislada?
+A) De integración.
+B) Unitarias.
+C) De sistema.
+D) De aceptación.
+ANS: B
+EXP: Las unitarias son el primer nivel y prueban cada componente por separado (B).
+
+La A comprueba que los módulos funcionan juntos. La C, el sistema completo. La D, que el usuario obtiene lo que necesita. El orden habitual es precisamente ese: de la pieza al conjunto.
+
+### 92
+Q: ¿Para qué sirven las pruebas de regresión?
+A) Para comprobar que un cambio no ha estropeado lo que ya funcionaba.
+B) Para medir el rendimiento con muchos usuarios.
+C) Para volver a la versión anterior del programa.
+D) Para ajustar un modelo estadístico.
+ANS: A
+EXP: Se repiten pruebas anteriores después de modificar el código (A).
+
+La B corresponde a las pruebas de carga y de estrés. La C se hace con el control de versiones. La D juega con el sentido estadístico de la palabra regresión. Suelen automatizarse, porque se ejecutan muchas veces.
+
+### 93
+Q: Una función contiene tres instrucciones «si» simples y un bucle «mientras». ¿Cuál es su complejidad ciclomática?
+A) 3.
+B) 4.
+C) 5.
+D) 8.
+ANS: C
+EXP: Es el número de decisiones más 1: 4 + 1 = 5 (C).
+
+La A cuenta solo los «si». La B olvida sumar 1. La D supone que cada decisión duplica los caminos independientes. Indica el número mínimo de caminos que hay que probar para cubrir el código.
+
+### 94
+Q: Las pruebas beta se realizan:
+A) Por el equipo de desarrollo, antes de integrar.
+B) En el entorno del desarrollador, con usuarios invitados.
+C) Por el compilador.
+D) Por usuarios reales, en su propio entorno.
+ANS: D
+EXP: Una versión casi definitiva se distribuye a usuarios reales (D).
+
+La A describe las pruebas unitarias. La B, las pruebas alfa. La C no hace pruebas, solo comprueba la sintaxis y los tipos. Alfa y beta son dos formas de prueba de aceptación.
+
+### 95
+Q: ¿En qué consiste refactorizar?
+A) En añadir funciones nuevas.
+B) En mejorar la estructura interna del código sin cambiar su comportamiento.
+C) En traducir el programa a otro lenguaje.
+D) En eliminar los comentarios.
+ANS: B
+EXP: El programa hace lo mismo, pero el código es más claro y fácil de mantener (B).
+
+La A cambia el comportamiento: sería mantenimiento perfectivo. La C es una migración o conversión. La D suele empeorar la legibilidad. Para refactorizar con seguridad se usan pruebas de regresión.
+
+### 96
+Q: ¿Qué característica tiene un sistema de control de versiones distribuido, como Git?
+A) Cada persona tiene una copia completa del repositorio, con su historial.
+B) Solo existe una copia, en el servidor.
+C) Impide trabajar en ramas.
+D) Compila el programa automáticamente.
+ANS: A
+EXP: Se puede trabajar y registrar cambios sin conexión, y después sincronizar (A).
+
+La B describe un sistema centralizado, como Subversion. La C es falsa: las ramas son uno de sus puntos fuertes. La D corresponde a herramientas de construcción o de integración continua.
+
+### 97
+Q: ¿Cuál es el efecto de los comentarios en un programa compilado?
+A) Lo hacen más lento.
+B) Aumentan el tamaño del ejecutable en la misma proporción.
+C) Cambian el orden de ejecución.
+D) Ninguno en la ejecución, porque el compilador los ignora.
+ANS: D
+EXP: Se eliminan en el análisis léxico (D). Son documentación interna para las personas.
+
+La A, la B y la C les atribuyen efectos que no tienen. Un buen comentario explica por qué se hace algo, más que repetir lo que ya dice la instrucción.
+
+### 98
+Q: ¿Cuál de las siguientes es una característica de calidad del producto según la norma ISO/IEC 25010?
+A) El coste del proyecto.
+B) El número de programadores.
+C) La fiabilidad.
+D) El lenguaje utilizado.
+ANS: C
+EXP: La fiabilidad figura en el modelo de calidad del producto, junto con la eficiencia, la seguridad o la mantenibilidad (C).
+
+La A y la B pertenecen a la gestión del proyecto. La D es una decisión técnica, no una cualidad. La versión de 2023 tiene nueve características; la de 2011, ocho.
+
+### 99
+Q: ¿Qué diferencia hay entre probar y depurar?
+A) Son sinónimos.
+B) Probar descubre que existen errores; depurar los localiza y los corrige.
+C) Depurar se hace antes de programar.
+D) Probar corresponde al usuario y depurar, al compilador.
+ANS: B
+EXP: La prueba pone de manifiesto el fallo y la depuración busca su causa y la arregla (B).
+
+La A ignora esa diferencia. La C es imposible sin código. La D es falsa: ambas tareas corresponden sobre todo al equipo de desarrollo. Dijkstra advirtió que las pruebas demuestran la presencia de errores, no su ausencia.
+
+### 100
+Q: ¿Qué escribe el siguiente programa en Python?
+<pre><code>def f(v, n):
+    v.append(n)
+    n = n * 2
+a = [1]
+b = 3
+f(a, b)
+print(a, b)</code></pre>
+A) [1, 3] 3
+B) [1] 3
+C) [1, 3] 6
+D) [1, 6] 6
+ANS: A
+EXP: La lista es mutable y <code>append</code> modifica el objeto original; la asignación a n crea un valor local y b no cambia (A).
+
+La B supone que también se copia la lista. La C, que el número se modifica fuera. La D mezcla los dos errores y añade a la lista el valor duplicado.

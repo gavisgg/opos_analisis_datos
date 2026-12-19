@@ -1,0 +1,322 @@
+<h2>Diseño de bases de datos</h2>
+
+<h3>Fases del diseño</h3>
+
+<p>Diseñar una base de datos es decidir qué tablas tendrá, con qué campos, con qué claves y con qué restricciones, de forma que represente fielmente la realidad, no tenga redundancias que provoquen incoherencias y responda con eficiencia. La metodología clásica divide el trabajo en fases que van de lo más abstracto a lo más concreto, y que se corresponden con los tipos de modelos de datos:</p>
+
+<table>
+<thead><tr><th style="width:19%">Fase</th><th>Qué se hace</th><th style="width:21%">Resultado</th><th style="width:20%">¿Depende del SGBD?</th></tr></thead>
+<tbody>
+<tr><td><b>0. Análisis de requisitos</b></td><td>Entrevistas, documentos, formularios existentes. Se averigua qué información hay que guardar y qué se quiere obtener de ella.</td><td>Especificación de requisitos</td><td>No</td></tr>
+<tr><td><b>1. Diseño conceptual</b></td><td>Se describe la realidad con un modelo de alto nivel: entidades, atributos, relaciones.</td><td><b>Esquema conceptual</b> (diagrama E/R)</td><td><b>No</b>: es independiente del modelo lógico y del producto</td></tr>
+<tr><td><b>2. Diseño lógico</b></td><td>Se transforma el esquema conceptual al modelo de datos del tipo de SGBD elegido (relacional) y se <b>normaliza</b>.</td><td><b>Esquema lógico</b> (tablas, claves primarias y ajenas)</td><td>Depende del <b>tipo</b> de SGBD (relacional), no del producto concreto</td></tr>
+<tr><td><b>3. Diseño físico</b></td><td>Se adapta al producto concreto: tipos de datos, índices, organización del almacenamiento, particiones, desnormalización por rendimiento, seguridad.</td><td><b>Esquema físico</b> (sentencias DDL; en Access, las tablas ya creadas)</td><td><b>Sí</b>: depende del producto (Access, Oracle…)</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen">
+<p>Pares que se cruzan en los distractores: el diagrama <b>E/R</b> es del diseño <b>conceptual</b>; la <b>normalización</b> y el paso a tablas son del diseño <b>lógico</b>; los <b>índices</b> y la elección de tipos de datos concretos son del diseño <b>físico</b>. Y el orden es siempre conceptual → lógico → físico.</p>
+</div>
+
+<h3>Transformación del esquema E/R en tablas</h3>
+
+<p>El paso del diagrama E/R al modelo relacional se hace aplicando un conjunto de reglas fijas. Los casos prácticos del examen («¿cuántas tablas resultan?», «¿dónde va la clave ajena?») se resuelven con ellas.</p>
+
+<div class="caja clave" data-titulo="Reglas de transformación">
+<ol>
+<li><b>Entidad fuerte</b> → una <b>tabla</b>. Sus atributos pasan a ser columnas y su identificador, la <b>clave primaria</b>.</li>
+<li><b>Relación N:M</b> → una <b>tabla nueva</b> (tabla de unión o intermedia), cuya clave primaria es la <b>concatenación de las claves primarias</b> de las dos entidades; cada una de ellas es, además, <b>clave ajena</b> hacia su tabla. Los atributos de la relación pasan a esta tabla.</li>
+<li><b>Relación 1:N</b> → <b>no genera tabla</b>: se <b>propaga la clave</b>. La clave primaria de la entidad del lado «1» se añade como <b>clave ajena</b> a la tabla del lado «N». Los atributos de la relación van también a la tabla del lado «N».</li>
+<li><b>Relación 1:1</b> → <b>no genera tabla</b>: se propaga la clave de una de las dos tablas a la otra, como clave ajena que además no admite repetidos (<b>única</b>). Si una de las entidades participa de forma obligatoria y la otra de forma opcional, la clave ajena se pone en la tabla de participación <b>obligatoria</b>, para evitar nulos. Si ambas participan obligatoriamente, pueden <b>fusionarse en una sola tabla</b>.</li>
+<li><b>Entidad débil</b> (dependencia en identificación) → una tabla cuya clave primaria es la <b>clave de la entidad fuerte más el discriminante</b> de la débil. La parte heredada es clave ajena hacia la fuerte, normalmente con borrado en cascada.</li>
+<li><b>Atributo multivaluado</b> → una <b>tabla nueva</b> con la clave de la entidad (clave ajena) y el atributo; la clave primaria es el conjunto de ambos. <b>Atributo compuesto</b> → una columna por cada componente. <b>Atributo derivado</b> → normalmente no se almacena.</li>
+<li><b>Relación reflexiva</b>: si es 1:N, una clave ajena en la <b>propia tabla</b> que apunta a su clave primaria (<code>id_jefe</code>); si es N:M, una tabla nueva con dos claves ajenas hacia la misma tabla.</li>
+<li><b>Relación ternaria (n-aria)</b> → una tabla nueva con las claves de todas las entidades participantes como claves ajenas.</li>
+</ol>
+</div>
+
+<p>La regla 3 admite una excepción: cuando la relación 1:N tiene atributos propios, o cuando la participación del lado «N» es opcional y habría muchos nulos, se puede crear también una tabla para la relación, cuya clave primaria es solo la clave de la entidad del lado «N».</p>
+
+<h4>Transformación de las jerarquías de generalización</h4>
+
+<p>Para un supertipo con subtipos (PERSONAL con PDI y PTGAS) hay tres soluciones:</p>
+
+<table>
+<thead><tr><th style="width:30%">Opción</th><th>Cómo es</th><th style="width:32%">Cuándo conviene</th></tr></thead>
+<tbody>
+<tr><td><b>A. Una sola tabla</b> (para el supertipo)</td><td>Todos los atributos del supertipo y de los subtipos en una tabla, más un <b>atributo discriminante</b> («tipo»). Los atributos que no correspondan al tipo de la fila quedan a nulo.</td><td>Subtipos con pocos atributos propios. Es la más rápida de consultar (sin combinaciones), pero genera <b>nulos</b>.</td></tr>
+<tr><td><b>B. Una tabla para el supertipo y una por cada subtipo</b></td><td>La tabla del supertipo tiene los atributos comunes; cada tabla de subtipo tiene los suyos y, como clave primaria, la del supertipo, que es a la vez clave ajena.</td><td>Es la solución <b>más general</b>: sirve para cualquier jerarquía (total o parcial, exclusiva o solapada). Exige combinaciones.</td></tr>
+<tr><td><b>C. Solo una tabla por cada subtipo</b></td><td>No hay tabla del supertipo: cada subtipo repite los atributos comunes.</td><td>Solo es válida si la jerarquía es <b>total</b> (si fuera parcial se perderían las ocurrencias que no son de ningún subtipo) y preferiblemente <b>exclusiva</b> (si fuera solapada habría datos duplicados).</td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="El caso de las encuestas, pasado a tablas">
+<p>El diagrama E/R del apartado anterior tiene <b>5 entidades</b> (ESTUDIANTE, ASIGNATURA, TITULACION, PROFESOR, DEPARTAMENTO), <b>2 relaciones N:M</b> (se matricula, imparte) y <b>2 relaciones 1:N</b> (pertenece, adscrito).</p>
+<ul>
+<li>Regla 1: cinco tablas, una por entidad.</li>
+<li>Regla 2: dos tablas más, <code>MATRICULA</code> e <code>IMPARTE</code>, con clave primaria compuesta y los atributos <code>nota</code> y <code>horas</code>.</li>
+<li>Regla 3: las relaciones 1:N no dan tabla; <code>cod_tit</code> pasa a <code>ASIGNATURA</code> y <code>cod_dep</code> pasa a <code>PROFESOR</code> como claves ajenas.</li>
+</ul>
+<p>Total: <b>5 + 2 = 7 tablas</b> (figura siguiente). Si se añadiera la entidad débil GRUPO serían 8, y la clave primaria de <code>GRUPO</code> sería (<code>cod_asig</code>, <code>letra</code>).</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 680 290" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="f11a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b45309"/></marker></defs>
+  <rect x="0" y="0" width="680" height="290" fill="#ffffff"/>
+  <g font-size="11" fill="#1c2733">
+    <rect x="15" y="20" width="130" height="56" fill="#ffffff" stroke="#1f3a5f"/><rect x="15" y="20" width="130" height="22" fill="#1f3a5f"/>
+    <text x="22" y="35" fill="#fff" font-weight="700">ESTUDIANTE</text><text x="22" y="55" font-weight="700">nia  (PK)</text><text x="22" y="71">nombre</text>
+    <rect x="190" y="20" width="140" height="73" fill="#ffffff" stroke="#b45309"/><rect x="190" y="20" width="140" height="22" fill="#b45309"/>
+    <text x="197" y="35" fill="#fff" font-weight="700">MATRICULA</text><text x="197" y="55" font-weight="700">nia  (PK, FK)</text><text x="197" y="72" font-weight="700">cod_asig  (PK, FK)</text><text x="197" y="88">nota</text>
+    <rect x="375" y="20" width="135" height="90" fill="#ffffff" stroke="#1f3a5f"/><rect x="375" y="20" width="135" height="22" fill="#1f3a5f"/>
+    <text x="382" y="35" fill="#fff" font-weight="700">ASIGNATURA</text><text x="382" y="55" font-weight="700">cod_asig  (PK)</text><text x="382" y="72">nombre</text><text x="382" y="88">creditos</text><text x="382" y="104">cod_tit  (FK)</text>
+    <rect x="550" y="20" width="118" height="56" fill="#ffffff" stroke="#1f3a5f"/><rect x="550" y="20" width="118" height="22" fill="#1f3a5f"/>
+    <text x="557" y="35" fill="#fff" font-weight="700">TITULACION</text><text x="557" y="55" font-weight="700">cod_tit  (PK)</text><text x="557" y="71">nombre</text>
+    <rect x="190" y="180" width="140" height="73" fill="#ffffff" stroke="#b45309"/><rect x="190" y="180" width="140" height="22" fill="#b45309"/>
+    <text x="197" y="195" fill="#fff" font-weight="700">IMPARTE</text><text x="197" y="215" font-weight="700">dni  (PK, FK)</text><text x="197" y="232" font-weight="700">cod_asig  (PK, FK)</text><text x="197" y="248">horas</text>
+    <rect x="375" y="180" width="135" height="73" fill="#ffffff" stroke="#1f3a5f"/><rect x="375" y="180" width="135" height="22" fill="#1f3a5f"/>
+    <text x="382" y="195" fill="#fff" font-weight="700">PROFESOR</text><text x="382" y="215" font-weight="700">dni  (PK)</text><text x="382" y="232">nombre</text><text x="382" y="248">cod_dep  (FK)</text>
+    <rect x="550" y="180" width="118" height="56" fill="#ffffff" stroke="#1f3a5f"/><rect x="550" y="180" width="118" height="22" fill="#1f3a5f"/>
+    <text x="557" y="195" fill="#fff" font-weight="700">DEPARTAMENTO</text><text x="557" y="215" font-weight="700">cod_dep  (PK)</text><text x="557" y="231">nombre</text>
+  </g>
+  <g stroke="#b45309" stroke-width="1.5" fill="none" marker-end="url(#f11a)">
+    <line x1="190" y1="51" x2="147" y2="51"/>
+    <line x1="330" y1="68" x2="373" y2="52"/>
+    <line x1="510" y1="100" x2="548" y2="54"/>
+    <line x1="330" y1="211" x2="373" y2="211"/>
+    <path d="M330,228 C350,228 352,150 392,112"/>
+    <line x1="510" y1="244" x2="548" y2="214"/>
+  </g>
+  <g font-size="11" fill="#4a5a6a">
+    <text x="15" y="190">Azul: tablas de entidad.</text>
+    <text x="15" y="206">Ámbar: tablas de las</text>
+    <text x="15" y="222">relaciones N:M.</text>
+    <text x="15" y="244">Flecha: de la clave ajena</text>
+    <text x="15" y="260">(FK) a la clave primaria</text>
+    <text x="15" y="276">(PK) que referencia.</text>
+  </g>
+</svg>
+<figcaption>Esquema relacional resultante del caso de las encuestas: siete tablas. Las relaciones 1:N se han resuelto propagando la clave al lado «muchos» (cod_tit, cod_dep).</figcaption>
+</figure>
+
+<h3>Dependencias funcionales</h3>
+
+<p>La teoría de la normalización se apoya en un concepto, la dependencia funcional. Es una propiedad del <b>significado</b> de los datos (se deduce de las reglas de la realidad que se modela), no de los valores que haya casualmente en la tabla.</p>
+
+<div class="caja intuicion">
+<p>«El DNI determina el nombre»: si conozco el DNI de un profesor, solo hay un nombre posible. Dos filas con el mismo DNI tendrán forzosamente el mismo nombre. En cambio, el nombre no determina el DNI: puede haber dos profesores que se llamen igual.</p>
+</div>
+
+<p>Dados dos conjuntos de atributos X e Y de una relación, se dice que <b>Y depende funcionalmente de X</b> (o que X <b>determina</b> a Y), y se escribe \( X \rightarrow Y \), si a cada valor de X le corresponde <b>un único valor</b> de Y. El lado izquierdo, X, se llama <span class="term">determinante</span>; el derecho, <b>implicado</b> o dependiente.</p>
+
+<table>
+<thead><tr><th style="width:24%">Tipo de dependencia</th><th>Definición</th><th style="width:34%">Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>Trivial</b></td><td>\( X \rightarrow Y \) con Y contenido en X. Se cumple siempre.</td><td>(dni, nombre) → nombre</td></tr>
+<tr><td><b>Completa</b> (o plena)</td><td>Y depende de X pero <b>no de ninguna parte</b> (subconjunto propio) de X.</td><td>(id_enc, cod_item) → puntuación</td></tr>
+<tr><td><b>Parcial</b></td><td>Y depende de X y <b>también de una parte</b> de X. Solo puede darse si X es compuesto.</td><td>(id_enc, cod_item) → fecha, porque id_enc → fecha</td></tr>
+<tr><td><b>Transitiva</b></td><td>\( X \rightarrow Y \), \( Y \rightarrow Z \) e Y no determina a X; entonces Z depende transitivamente de X a través de Y.</td><td>id_enc → cod_asig y cod_asig → nom_asig</td></tr>
+<tr><td><b>Multivaluada</b> \( X \twoheadrightarrow Y \)</td><td>A cada valor de X le corresponde un <b>conjunto</b> de valores de Y, con independencia del resto de atributos.</td><td>profesor ↠ idioma</td></tr>
+</tbody>
+</table>
+
+<p>Los <span class="term">axiomas de Armstrong</span> permiten deducir todas las dependencias que se siguen de un conjunto dado. Son tres reglas básicas, de las que se derivan otras tres:</p>
+<ul>
+<li><b>Reflexividad</b>: si Y está contenido en X, entonces \( X \rightarrow Y \).</li>
+<li><b>Aumentatividad</b> (o aumento): si \( X \rightarrow Y \), entonces \( XZ \rightarrow YZ \).</li>
+<li><b>Transitividad</b>: si \( X \rightarrow Y \) e \( Y \rightarrow Z \), entonces \( X \rightarrow Z \).</li>
+<li>Derivadas: <b>unión</b> (si \( X \rightarrow Y \) y \( X \rightarrow Z \), entonces \( X \rightarrow YZ \)), <b>descomposición</b> (si \( X \rightarrow YZ \), entonces \( X \rightarrow Y \) y \( X \rightarrow Z \)) y <b>pseudotransitividad</b> (si \( X \rightarrow Y \) y \( WY \rightarrow Z \), entonces \( WX \rightarrow Z \)).</li>
+</ul>
+
+<p>El <span class="term">cierre</span> de un conjunto de atributos X, que se escribe \( X^{+} \), es el conjunto de todos los atributos que X determina. Sirve para encontrar las claves: <b>X es superclave si su cierre contiene todos los atributos</b> de la relación, y es clave candidata si además ningún subconjunto suyo lo consigue.</p>
+
+<div class="caja ejemplo" data-titulo="Calcular un cierre y encontrar la clave">
+<p>Sea R(A, B, C, D, E) con las dependencias \( A \rightarrow B \), \( B \rightarrow C \) y \( CD \rightarrow E \). ¿Es AD clave candidata?</p>
+<ol class="pasos">
+<li>Se parte de \( \{A, D\} \).</li>
+<li>Como A está en el conjunto y \( A \rightarrow B \), se añade B: \( \{A, B, D\} \).</li>
+<li>Como B está y \( B \rightarrow C \), se añade C: \( \{A, B, C, D\} \).</li>
+<li>Como C y D están y \( CD \rightarrow E \), se añade E: \( \{A, B, C, D, E\} \). El cierre contiene todos los atributos: <b>AD es superclave</b>.</li>
+<li>¿Es mínima? \( A^{+} = \{A, B, C\} \) y \( D^{+} = \{D\} \): ninguno de los dos solo determina todo. Luego <b>AD es clave candidata</b>. Además es la única, porque A y D no aparecen en el lado derecho de ninguna dependencia y, por tanto, tienen que estar en toda clave.</li>
+</ol>
+<p>Como \( A \rightarrow B \) y A es solo una parte de la clave AD, el atributo no primo B depende <b>parcialmente</b> de la clave: R no está en segunda forma normal.</p>
+</div>
+
+<h3>Normalización</h3>
+
+<p>La <span class="term">normalización</span> es el proceso de <b>descomponer</b> una tabla en varias más pequeñas para eliminar las redundancias y, con ellas, las <span class="term">anomalías de actualización</span>. Fue introducida por Codd (las tres primeras formas normales, en 1970-1972). Una tabla mal diseñada, que mezcla en una sola los datos de varias cosas, sufre tres anomalías:</p>
+<ul>
+<li><b>Anomalía de inserción</b>: no se puede dar de alta un dato sin tener otro que no tiene que ver (no se puede registrar una asignatura nueva hasta que alguien responda una encuesta sobre ella).</li>
+<li><b>Anomalía de borrado</b> (eliminación): al borrar un dato se pierde sin querer otro (si se borra la única encuesta de una asignatura, se pierde el nombre de la asignatura).</li>
+<li><b>Anomalía de modificación</b> (actualización): un cambio obliga a modificar muchas filas, y si se olvida alguna la base de datos queda incoherente (cambiar el nombre de un departamento en todas las filas donde aparece).</li>
+</ul>
+
+<p>Las <span class="term">formas normales</span> son condiciones cada vez más exigentes. Cada una <b>incluye a las anteriores</b>: una tabla en 3FN está también en 2FN y en 1FN.</p>
+
+<figure>
+<svg viewBox="0 0 680 300" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="f12a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#4a5a6a"/></marker></defs>
+  <rect x="0" y="0" width="680" height="300" fill="#ffffff"/>
+  <g font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">
+    <rect x="12" y="220" width="100" height="40" rx="5" fill="#4a5a6a"/><text x="62" y="245">1FN</text>
+    <rect x="123" y="182" width="100" height="40" rx="5" fill="#2f5d8a"/><text x="173" y="207">2FN</text>
+    <rect x="234" y="144" width="100" height="40" rx="5" fill="#1f3a5f"/><text x="284" y="169">3FN</text>
+    <rect x="345" y="106" width="100" height="40" rx="5" fill="#0f766e"/><text x="395" y="131">FNBC</text>
+    <rect x="456" y="68" width="100" height="40" rx="5" fill="#b45309"/><text x="506" y="93">4FN</text>
+    <rect x="567" y="30" width="100" height="40" rx="5" fill="#5b3f8c"/><text x="617" y="55">5FN</text>
+  </g>
+  <g font-size="10.5" text-anchor="middle" fill="#1c2733">
+    <text x="62" y="276">valores atómicos,</text><text x="62" y="290">sin grupos repetidos</text>
+    <text x="173" y="238">sin dependencias</text><text x="173" y="252" font-weight="700">parciales</text>
+    <text x="284" y="200">sin dependencias</text><text x="284" y="214" font-weight="700">transitivas</text>
+    <text x="395" y="162">todo determinante</text><text x="395" y="176" font-weight="700">es clave candidata</text>
+    <text x="506" y="124">sin dependencias</text><text x="506" y="138" font-weight="700">multivaluadas</text>
+    <text x="617" y="86">sin dependencias</text><text x="617" y="100" font-weight="700">de reunión</text>
+  </g>
+  <g stroke="#4a5a6a" stroke-width="1.5" fill="none" marker-end="url(#f12a)">
+    <path d="M62,218 V202 H121"/><path d="M173,180 V164 H232"/><path d="M284,142 V126 H343"/><path d="M395,104 V88 H454"/><path d="M506,66 V50 H565"/>
+  </g>
+  <text x="20" y="30" font-size="12" font-weight="700" fill="#1f3a5f">Cada escalón exige cumplir todos los anteriores</text>
+  <text x="20" y="48" font-size="11" fill="#4a5a6a">En la práctica se diseña hasta 3FN o FNBC</text>
+</svg>
+<figcaption>Escalera de las formas normales y lo que elimina cada una.</figcaption>
+</figure>
+
+<div class="caja clave" data-titulo="Definiciones de las formas normales">
+<ul>
+<li><b>Primera forma normal (1FN)</b>: todos los atributos son <b>atómicos</b> (un solo valor por celda) y no hay <b>grupos repetitivos</b>. Debe existir una clave primaria.</li>
+<li><b>Segunda forma normal (2FN)</b>: está en 1FN y todo atributo no primo depende de la clave <b>de forma completa</b>; es decir, <b>no hay dependencias parciales</b> de la clave. Solo puede incumplirse si la clave es <b>compuesta</b>: una tabla en 1FN con clave primaria de un solo atributo está automáticamente en 2FN.</li>
+<li><b>Tercera forma normal (3FN)</b>: está en 2FN y ningún atributo no primo depende <b>transitivamente</b> de la clave; es decir, los atributos no clave no dependen de otros atributos no clave.</li>
+<li><b>Forma normal de Boyce-Codd (FNBC o BCNF)</b>: en toda dependencia funcional no trivial, <b>el determinante es clave candidata</b> (superclave). Es más estricta que la 3FN.</li>
+<li><b>Cuarta forma normal (4FN)</b>: está en FNBC y no tiene <b>dependencias multivaluadas</b> no triviales (salvo las determinadas por una superclave).</li>
+<li><b>Quinta forma normal (5FN)</b> o de proyección-reunión: está en 4FN y toda <b>dependencia de reunión</b> es consecuencia de las claves candidatas; la tabla no puede descomponerse más sin pérdida.</li>
+</ul>
+</div>
+
+<p>Una frase para memorizar las tres primeras: cada atributo no clave debe depender «de la clave (1FN), de toda la clave (2FN) y de nada más que de la clave (3FN)».</p>
+
+<p>Toda descomposición debe cumplir dos propiedades: ser <b>sin pérdida de información</b> (<i>lossless join</i>: al combinar las tablas resultantes se recupera exactamente la tabla original, sin filas de más ni de menos) y, a ser posible, <b>conservar las dependencias</b> funcionales. Siempre es posible llegar a 3FN cumpliendo ambas; la descomposición en FNBC siempre puede hacerse sin pérdida, pero a veces no conserva todas las dependencias.</p>
+
+<h3>Ejemplo completo: normalizar una tabla de encuestas paso a paso</h3>
+
+<p>La unidad de calidad recibe en una hoja de cálculo los cuestionarios de evaluación docente. Cada fila es un cuestionario respondido de forma anónima sobre una asignatura y su profesor, y las respuestas a los ítems están todas juntas en una celda:</p>
+
+<table style="font-size:8pt">
+<caption>ENCUESTA_BRUTA (sin normalizar). Se omiten por espacio las columnas nom_tit y nom_dep.</caption>
+<thead><tr><th>id_enc</th><th>fecha</th><th>cod_asig</th><th>nom_asig</th><th>cod_tit</th><th>dni_prof</th><th>nom_prof</th><th>cod_dep</th><th>respuestas</th></tr></thead>
+<tbody>
+<tr><td>E001</td><td>12/12/2025</td><td>34678</td><td>Estadística</td><td>GMAT</td><td>111A</td><td>R. Soler</td><td>D10</td><td>P1=4; P2=5; P3=3</td></tr>
+<tr><td>E002</td><td>12/12/2025</td><td>34678</td><td>Estadística</td><td>GMAT</td><td>111A</td><td>R. Soler</td><td>D10</td><td>P1=5; P2=4; P3=4</td></tr>
+<tr><td>E003</td><td>15/12/2025</td><td>34702</td><td>Álgebra</td><td>GMAT</td><td>222B</td><td>M. Ferrer</td><td>D20</td><td>P1=2; P2=3; P3=3</td></tr>
+</tbody>
+</table>
+
+<p>El esquema completo es <code>ENCUESTA_BRUTA(id_enc, fecha, cod_asig, nom_asig, cod_tit, nom_tit, dni_prof, nom_prof, cod_dep, nom_dep, respuestas)</code>. Las reglas de la realidad son: cada cuestionario tiene una fecha y trata de una asignatura y un profesor; cada asignatura tiene un nombre y pertenece a una titulación; cada profesor tiene un nombre y está adscrito a un departamento; cada ítem (P1, P2, P3) tiene un texto fijo.</p>
+
+<h4>Paso 1 · Primera forma normal</h4>
+<p>La columna <code>respuestas</code> no es atómica: contiene un <b>grupo repetitivo</b> (varios pares ítem-puntuación). Para pasar a 1FN se crea <b>una fila por cada respuesta</b>, con las columnas <code>cod_item</code>, <code>texto_item</code> y <code>puntuacion</code>. Ahora <code>id_enc</code> se repite, así que la clave primaria pasa a ser compuesta: <b>(id_enc, cod_item)</b>.</p>
+
+<table style="font-size:8pt">
+<caption>RESPUESTA_1FN — clave primaria (id_enc, cod_item). Se muestran 5 de las 9 filas y se omiten nom_tit, nom_dep y texto_item.</caption>
+<thead><tr><th>id_enc</th><th>cod_item</th><th>puntuacion</th><th>fecha</th><th>cod_asig</th><th>nom_asig</th><th>cod_tit</th><th>dni_prof</th><th>nom_prof</th><th>cod_dep</th></tr></thead>
+<tbody>
+<tr><td>E001</td><td>P1</td><td>4</td><td>12/12/2025</td><td>34678</td><td>Estadística</td><td>GMAT</td><td>111A</td><td>R. Soler</td><td>D10</td></tr>
+<tr><td>E001</td><td>P2</td><td>5</td><td>12/12/2025</td><td>34678</td><td>Estadística</td><td>GMAT</td><td>111A</td><td>R. Soler</td><td>D10</td></tr>
+<tr><td>E001</td><td>P3</td><td>3</td><td>12/12/2025</td><td>34678</td><td>Estadística</td><td>GMAT</td><td>111A</td><td>R. Soler</td><td>D10</td></tr>
+<tr><td>E002</td><td>P1</td><td>5</td><td>12/12/2025</td><td>34678</td><td>Estadística</td><td>GMAT</td><td>111A</td><td>R. Soler</td><td>D10</td></tr>
+<tr><td>E003</td><td>P1</td><td>2</td><td>15/12/2025</td><td>34702</td><td>Álgebra</td><td>GMAT</td><td>222B</td><td>M. Ferrer</td><td>D20</td></tr>
+</tbody>
+</table>
+
+<p>La tabla está en 1FN, pero la redundancia es enorme: la fecha, la asignatura y el profesor se repiten en cada respuesta. Las dependencias funcionales son:</p>
+
+<pre class="salida">(id_enc, cod_item) → puntuacion                     (completa: depende de toda la clave)
+id_enc   → fecha, cod_asig, dni_prof                (parcial: depende solo de id_enc)
+cod_item → texto_item                               (parcial: depende solo de cod_item)
+cod_asig → nom_asig, cod_tit                        cod_tit → nom_tit
+dni_prof → nom_prof, cod_dep                        cod_dep → nom_dep</pre>
+
+<h4>Paso 2 · Segunda forma normal</h4>
+<p>Hay <b>dependencias parciales</b>: atributos que dependen de solo una parte de la clave (id_enc, cod_item). Cada parte de la clave con sus dependientes se lleva a una tabla propia, y en la tabla original se queda lo que depende de la clave entera:</p>
+
+<pre class="salida">RESPUESTA(<u>id_enc</u>, <u>cod_item</u>, puntuacion)
+ITEM(<u>cod_item</u>, texto_item)
+ENCUESTA(<u>id_enc</u>, fecha, cod_asig, nom_asig, cod_tit, nom_tit, dni_prof, nom_prof, cod_dep, nom_dep)</pre>
+
+<p><code>RESPUESTA</code> e <code>ITEM</code> ya están bien. <code>ENCUESTA</code> está en 2FN (su clave es simple, no puede haber dependencias parciales), pero sigue repitiendo el nombre de la asignatura y del profesor en cada cuestionario.</p>
+
+<h4>Paso 3 · Tercera forma normal</h4>
+<p>En <code>ENCUESTA</code> hay <b>dependencias transitivas</b>: <code>id_enc → cod_asig → nom_asig</code>; <code>cod_asig → cod_tit → nom_tit</code>; <code>id_enc → dni_prof → nom_prof</code>; <code>dni_prof → cod_dep → nom_dep</code>. Cada determinante que no es clave se lleva, con sus dependientes, a una tabla nueva en la que sí es clave, y en la tabla original queda como clave ajena:</p>
+
+<pre class="salida">ENCUESTA(<u>id_enc</u>, fecha, cod_asig, dni_prof)        cod_asig → ASIGNATURA, dni_prof → PROFESOR
+ASIGNATURA(<u>cod_asig</u>, nom_asig, cod_tit)            cod_tit → TITULACION
+TITULACION(<u>cod_tit</u>, nom_tit)
+PROFESOR(<u>dni_prof</u>, nom_prof, cod_dep)              cod_dep → DEPARTAMENTO
+DEPARTAMENTO(<u>cod_dep</u>, nom_dep)
+RESPUESTA(<u>id_enc</u>, <u>cod_item</u>, puntuacion)          id_enc → ENCUESTA, cod_item → ITEM
+ITEM(<u>cod_item</u>, texto_item)</pre>
+
+<p>El resultado son <b>siete tablas</b> en 3FN (y también en FNBC, porque en todas el único determinante es la clave). Ahora el nombre de cada asignatura está escrito una sola vez; se puede dar de alta una asignatura sin encuestas; y borrar una encuesta no hace perder ningún dato de asignaturas ni de profesores. Las tres anomalías han desaparecido.</p>
+
+<div class="caja ejemplo" data-titulo="Una tabla en 3FN que no está en FNBC">
+<p><code>TUTORIA(estudiante, asignatura, profesor)</code> con estas reglas: en cada asignatura, un estudiante tiene un único profesor tutor; cada profesor tutoriza <b>una sola</b> asignatura (pero una asignatura puede tener varios tutores).</p>
+<ul>
+<li>Dependencias: (estudiante, asignatura) → profesor; <b>profesor → asignatura</b>.</li>
+<li>Claves candidatas: (estudiante, asignatura) y (estudiante, profesor). Los tres atributos son <b>primos</b>.</li>
+<li>¿3FN? Sí: no hay atributos no primos, así que ninguno puede depender parcial ni transitivamente.</li>
+<li>¿FNBC? <b>No</b>: en <code>profesor → asignatura</code> el determinante <code>profesor</code> no es clave candidata.</li>
+<li>Solución: descomponer en <code>PROF_ASIG(<u>profesor</u>, asignatura)</code> y <code>EST_PROF(<u>estudiante</u>, <u>profesor</u>)</code>. Es sin pérdida, pero la dependencia (estudiante, asignatura) → profesor ya no se puede comprobar en una sola tabla.</li>
+</ul>
+</div>
+
+<div class="caja ejemplo" data-titulo="Cuarta forma normal">
+<p><code>PROF_IDIOMA_LINEA(profesor, idioma, linea_investigacion)</code>: un profesor habla varios idiomas y tiene varias líneas de investigación, y ambos hechos son <b>independientes</b>. Para no perder información habría que guardar todas las combinaciones idioma × línea de cada profesor. Hay dos dependencias multivaluadas, profesor ↠ idioma y profesor ↠ linea_investigacion. La tabla está en FNBC (su única clave son los tres atributos), pero no en 4FN. Se descompone en <code>PROF_IDIOMA(<u>profesor</u>, <u>idioma</u>)</code> y <code>PROF_LINEA(<u>profesor</u>, <u>linea_investigacion</u>)</code>.</p>
+</div>
+
+<div class="caja examen" data-titulo="Cómo resolver «¿en qué forma normal está?»">
+<ol>
+<li>¿Hay celdas con varios valores o grupos repetitivos? → <b>no está ni en 1FN</b>.</li>
+<li>Localiza la clave. Si es compuesta, ¿algún atributo no clave depende de solo una parte? → está en 1FN, <b>no en 2FN</b>.</li>
+<li>¿Algún atributo no clave depende de otro atributo no clave? → está en 2FN, <b>no en 3FN</b>.</li>
+<li>¿Hay algún determinante que no sea clave candidata? → está en 3FN, <b>no en FNBC</b>.</li>
+</ol>
+<p>La respuesta que se pide es siempre la forma normal <b>más alta</b> que cumple la tabla.</p>
+</div>
+
+<h3>Desnormalización</h3>
+
+<p>La <span class="term">desnormalización</span> es la introducción <b>deliberada y controlada</b> de redundancia en un esquema ya normalizado, con el fin de <b>mejorar el rendimiento de las consultas</b> (evitar combinaciones de muchas tablas). Es una decisión del <b>diseño físico</b>. Ejemplos: guardar en <code>ENCUESTA</code> el nombre de la asignatura para no tener que combinar con <code>ASIGNATURA</code>; guardar un campo calculado con la media de cada encuesta; fusionar dos tablas con relación 1:1. Su precio es el que la normalización evitaba: más espacio y riesgo de incoherencia, de modo que hay que mantener la redundancia sincronizada (con disparadores, macros de datos o procesos de carga). Es la norma en los almacenes de datos (esquemas en estrella), donde casi solo se consulta.</p>
+
+<h3>Índices</h3>
+
+<p>Un <span class="term">índice</span> es una estructura auxiliar, asociada a una o varias columnas de una tabla, que permite <b>localizar las filas sin recorrer la tabla entera</b>, igual que el índice alfabético de un libro. Guarda los valores de la columna ordenados, junto con la posición de las filas correspondientes. Pertenece al nivel <b>interno</b> (diseño físico): crear o borrar un índice no cambia el resultado de ninguna consulta, solo su velocidad.</p>
+
+<table>
+<thead><tr><th style="width:50%">Ventajas</th><th>Inconvenientes</th></tr></thead>
+<tbody>
+<tr><td>Aceleran las <b>búsquedas</b> por la columna indexada, las <b>ordenaciones</b> y las <b>combinaciones</b> entre tablas.</td><td><b>Ralentizan las inserciones, modificaciones y borrados</b>, porque hay que actualizar también el índice.</td></tr>
+<tr><td>Permiten garantizar la <b>unicidad</b> (índice único).</td><td>Ocupan <b>espacio</b> adicional.</td></tr>
+</tbody>
+</table>
+
+<p>Tipos de índices:</p>
+<ul>
+<li><b>Único</b> (no admite valores repetidos; el de la clave primaria lo es siempre) o <b>no único</b> (con duplicados).</li>
+<li><b>Simple</b> (una columna) o <b>compuesto</b> (varias columnas; el orden de las columnas importa).</li>
+<li><b>Agrupado</b> (<i>clustered</i>: las filas de la tabla se almacenan físicamente en el orden del índice; solo puede haber uno por tabla) o <b>no agrupado</b>.</li>
+<li>Por su estructura: de <b>árbol B</b> (o B+; el más habitual: árbol equilibrado, bueno para búsquedas exactas y por rangos), <b>hash</b> o de dispersión (muy rápido para búsquedas exactas, inútil para rangos) y de <b>mapa de bits</b> (para columnas con pocos valores distintos, en almacenes de datos).</li>
+</ul>
+
+<p>Conviene indexar la <b>clave primaria</b> (los SGBD lo hacen automáticamente), las <b>claves ajenas</b> y las columnas que se usan mucho en criterios de búsqueda, ordenaciones o combinaciones y que tienen muchos valores distintos. No conviene indexar tablas pequeñas, columnas con muy pocos valores distintos (un campo Sí/No) ni columnas que se actualizan continuamente.</p>
+
+<div class="caja resumen" data-titulo="Diseño de bases de datos">
+<ul>
+<li>Fases: <b>conceptual</b> (E/R, independiente del SGBD) → <b>lógico</b> (tablas, normalización) → <b>físico</b> (producto concreto, índices).</li>
+<li>Paso a tablas: entidad → tabla; <b>N:M → tabla nueva</b> con clave compuesta; <b>1:N → clave ajena en el lado N</b>; 1:1 → clave ajena única en un lado o fusión; débil → clave de la fuerte + discriminante; multivaluado → tabla nueva.</li>
+<li>Dependencia funcional X → Y: cada valor de X tiene un único valor de Y. Axiomas de Armstrong: reflexividad, aumentatividad, transitividad.</li>
+<li><b>1FN</b> atómicos; <b>2FN</b> sin dependencias parciales; <b>3FN</b> sin transitivas; <b>FNBC</b> todo determinante es clave candidata; <b>4FN</b> sin multivaluadas; <b>5FN</b> sin dependencias de reunión.</li>
+<li>Anomalías que evita: de inserción, de borrado y de modificación.</li>
+<li>Desnormalizar = redundancia controlada por rendimiento. Índices: consultas más rápidas, actualizaciones más lentas.</li>
+</ul>
+</div>

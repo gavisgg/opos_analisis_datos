@@ -1,0 +1,292 @@
+<h2>El modelo relacional</h2>
+
+<p>El <span class="term">modelo relacional</span> es el modelo lógico en el que se basan Access, SQL Server, Oracle, PostgreSQL o MySQL. Lo formuló <b>E. F. Codd</b> en 1970 con tres objetivos: <b>independencia física</b> (que la forma de almacenar los datos no afecte a su manejo lógico), <b>independencia lógica</b> (que añadir o modificar objetos no afecte a los programas) y <b>sencillez y uniformidad</b> (una única estructura, la relación, y lenguajes de alto nivel que operan sobre <b>conjuntos</b> de filas, no registro a registro).</p>
+
+<h3>Estructura: relación, tupla, atributo y dominio</h3>
+
+<p>El modelo tiene un único elemento estructural, la <span class="term">relación</span>, que se representa como una <b>tabla</b> de dos dimensiones. Cada concepto tiene un nombre formal y uno o dos nombres informales; el examen los mezcla, y hay que saber traducirlos:</p>
+
+<table>
+<thead><tr><th style="width:22%">Término formal</th><th style="width:22%">Como tabla</th><th style="width:20%">Como fichero</th><th>Definición</th></tr></thead>
+<tbody>
+<tr><td><b>Relación</b></td><td>Tabla</td><td>Fichero</td><td>Conjunto de tuplas con los mismos atributos.</td></tr>
+<tr><td><b>Tupla</b></td><td>Fila</td><td>Registro</td><td>Cada ocurrencia: un estudiante concreto.</td></tr>
+<tr><td><b>Atributo</b></td><td>Columna</td><td>Campo</td><td>Cada propiedad con nombre: <code>nombre</code>.</td></tr>
+<tr><td><b>Dominio</b></td><td colspan="2">Conjunto de valores posibles</td><td>Conjunto de valores <b>atómicos</b> y homogéneos del que toma sus valores un atributo (notas: reales entre 0 y 10).</td></tr>
+<tr><td><b>Grado</b></td><td colspan="2">Número de columnas</td><td>Número de <b>atributos</b> de la relación.</td></tr>
+<tr><td><b>Cardinalidad</b></td><td colspan="2">Número de filas</td><td>Número de <b>tuplas</b> de la relación.</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 680 270" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="f9a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#b45309"/></marker></defs>
+  <rect x="0" y="0" width="680" height="270" fill="#ffffff"/>
+  <text x="150" y="38" font-size="13" font-weight="700" fill="#1f3a5f">ESTUDIANTE</text>
+  <text x="246" y="38" font-size="11.5" fill="#4a5a6a">← nombre de la relación (tabla)</text>
+  <rect x="150" y="48" width="380" height="28" fill="#1f3a5f"/>
+  <g font-size="12" fill="#ffffff" font-weight="700"><text x="160" y="67" text-decoration="underline">id_est</text><text x="240" y="67">nombre</text><text x="340" y="67">titulacion</text><text x="440" y="67">nota_acceso</text></g>
+  <g font-size="12" fill="#1c2733">
+    <rect x="150" y="76" width="380" height="26" fill="#ffffff" stroke="#d5dce4"/><text x="160" y="94">1</text><text x="240" y="94">Ana</text><text x="340" y="94">GEST</text><text x="440" y="94">11,250</text>
+    <rect x="150" y="102" width="380" height="26" fill="#fdf1dc" stroke="#b45309" stroke-width="1.5"/><text x="160" y="120">2</text><text x="240" y="120">Bruno</text><text x="340" y="120">GMAT</text><text x="440" y="120">12,480</text>
+    <rect x="150" y="128" width="380" height="26" fill="#ffffff" stroke="#d5dce4"/><text x="160" y="146">3</text><text x="240" y="146">Carla</text><text x="340" y="146">GEST</text><text x="440" y="146">10,975</text>
+    <rect x="150" y="154" width="380" height="26" fill="#ffffff" stroke="#d5dce4"/><text x="160" y="172">4</text><text x="240" y="172">Dídac</text><text x="340" y="172">GFIS</text><text x="440" y="172">NULL</text>
+  </g>
+  <rect x="330" y="48" width="100" height="132" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/>
+  <g font-size="11.5" fill="#1c2733">
+    <text x="18" y="112" fill="#b45309" font-weight="700">Tupla</text><text x="18" y="127" fill="#b45309">(fila, registro)</text>
+    <line x1="108" y1="115" x2="147" y2="115" stroke="#b45309" stroke-width="1.5" marker-end="url(#f9a)"/>
+    <text x="380" y="200" fill="#0f766e" font-weight="700" text-anchor="middle">Atributo (columna, campo)</text>
+    <text x="380" y="215" fill="#0f766e" text-anchor="middle">Dominio: códigos de titulación</text>
+    <text x="548" y="94" fill="#1f3a5f" font-weight="700">Cardinalidad = 4</text><text x="548" y="109" fill="#4a5a6a">(nº de tuplas)</text>
+    <text x="548" y="146" fill="#1f3a5f" font-weight="700">Grado = 4</text><text x="548" y="161" fill="#4a5a6a">(nº de atributos)</text>
+    <text x="18" y="62" fill="#1f3a5f" font-weight="700">Cabecera</text><text x="18" y="77" fill="#4a5a6a">(esquema, intensión)</text>
+    <text x="18" y="160" fill="#1f3a5f" font-weight="700">Cuerpo</text><text x="18" y="175" fill="#4a5a6a">(extensión)</text>
+    <text x="150" y="246" fill="#4a5a6a">Clave primaria subrayada: id_est. NULL = valor desconocido o inaplicable.</text>
+  </g>
+</svg>
+<figcaption>Anatomía de una relación. El grado es el número de columnas y la cardinalidad el número de filas.</figcaption>
+</figure>
+
+<div class="caja error" data-titulo="«Cardinalidad» tiene dos significados">
+<p>En el modelo <b>entidad-relación</b>, la cardinalidad de una relación es el tipo de correspondencia (1:1, 1:N, N:M). En el modelo <b>relacional</b>, la cardinalidad de una relación (tabla) es su <b>número de tuplas</b>. Y cuidado con el cruce clásico: <b>grado = atributos (columnas)</b>; <b>cardinalidad = tuplas (filas)</b>. Además, en el modelo E/R el «grado» de una relación es el número de entidades que participan.</p>
+</div>
+
+<p>El <span class="term">esquema de una relación</span> (su <b>intensión</b>) es su nombre y la lista de sus atributos con sus dominios; se escribe <code>ESTUDIANTE(<u>id_est</u>, nombre, titulacion, nota_acceso)</code>, con la clave primaria subrayada. Es estable. La <span class="term">extensión</span> (instancia u ocurrencia) es el conjunto de tuplas que contiene en un momento dado; cambia con cada inserción o borrado. El <b>esquema relacional</b> de la base de datos es el conjunto de los esquemas de sus relaciones más las restricciones de integridad.</p>
+
+<h4>Propiedades de las relaciones</h4>
+
+<p>Una relación es un <b>conjunto</b> en sentido matemático, y de ahí se deducen las propiedades que la distinguen de una simple tabla o de un fichero:</p>
+<ol>
+<li><b>No hay tuplas duplicadas</b>: en un conjunto no hay elementos repetidos. (Por eso toda relación tiene al menos una clave candidata: en el peor caso, el conjunto de todos sus atributos.)</li>
+<li><b>Las tuplas no están ordenadas</b>: no existe «la primera fila».</li>
+<li><b>Los atributos no están ordenados</b>: se identifican por su nombre, no por su posición.</li>
+<li><b>Los valores de los atributos son atómicos</b>: en cada cruce de fila y columna hay un solo valor del dominio, no una lista ni un grupo repetitivo. (Es la condición de la primera forma normal.)</li>
+<li>Cada atributo tiene un <b>nombre único</b> dentro de la relación, y todos sus valores pertenecen al <b>mismo dominio</b>.</li>
+</ol>
+
+<h4>Tipos de relaciones</h4>
+<ul>
+<li><b>Relaciones base</b> (tablas): tienen nombre, se definen por sí mismas y sus tuplas están <b>almacenadas</b>.</li>
+<li><b>Vistas</b>: relaciones <b>virtuales</b> con nombre, definidas mediante una consulta sobre otras relaciones. No almacenan datos propios: solo se guarda su definición, y su contenido se calcula cada vez que se usan. En Access, el papel de las vistas lo desempeñan las <b>consultas de selección guardadas</b>.</li>
+<li><b>Instantáneas</b> (<i>snapshots</i>, vistas materializadas): como las vistas, pero con los datos almacenados y refrescados periódicamente.</li>
+<li><b>Resultados de consultas</b> y resultados intermedios o temporales: relaciones sin nombre y no persistentes.</li>
+</ul>
+
+<h3>Claves en el modelo relacional</h3>
+
+<p>Las definiciones de <b>superclave</b>, <b>clave candidata</b>, <b>clave primaria</b> y <b>clave alternativa</b> son las vistas en el modelo E/R. Los atributos que forman parte de <b>alguna clave candidata</b> se llaman <span class="term">atributos primos</span> (o principales); los demás, <b>no primos</b>. Esta distinción es esencial para la normalización.</p>
+
+<p>La <span class="term">clave ajena</span> (o <b>externa</b>, o <b>foránea</b>; <i>foreign key</i>) es un atributo o conjunto de atributos de una relación R2 cuyos valores deben <b>coincidir con los de la clave primaria</b> (en general, de una clave candidata) de una relación R1, o ser nulos. Es el mecanismo con el que el modelo relacional representa las asociaciones entre tablas. Observaciones:</p>
+<ul>
+<li>La clave ajena y la clave primaria referenciada deben estar definidas sobre el <b>mismo dominio</b>, pero <b>no hace falta que se llamen igual</b>.</li>
+<li>R1 y R2 pueden ser <b>la misma relación</b> (clave ajena reflexiva: <code>EMPLEADO.jefe</code> referencia a <code>EMPLEADO.id</code>).</li>
+<li>Una clave ajena <b>puede admitir nulos</b> y <b>puede repetirse</b> (salvo que el diseñador lo impida); la clave primaria, nunca.</li>
+<li>Una relación puede tener <b>varias</b> claves ajenas, y una clave ajena puede formar parte de la clave primaria.</li>
+</ul>
+
+<h3>Restricciones de integridad y valores nulos</h3>
+
+<p>Un <span class="term">valor nulo</span> (<code>NULL</code>) es una marca que indica <b>ausencia de valor</b>: el dato es desconocido o no es aplicable. <b>No es</b> un cero ni una cadena vacía ni un espacio en blanco. Como consecuencia, las comparaciones con nulos no dan verdadero ni falso, sino <b>desconocido</b> (lógica de tres valores), y para preguntar por ellos hay un operador especial (<code>IS NULL</code>; en Access, <code>Es Nulo</code>).</p>
+
+<p>El modelo relacional tiene dos reglas de integridad generales, que se aplican a toda base de datos:</p>
+
+<div class="caja clave" data-titulo="Las dos reglas de integridad del modelo relacional">
+<ul>
+<li><b>Integridad de entidad</b>: <b>ningún atributo que forme parte de la clave primaria puede tomar un valor nulo</b>. (Y, por definición de clave, su valor no puede repetirse.) Razón: la clave primaria identifica las tuplas, y no se puede identificar con algo desconocido.</li>
+<li><b>Integridad referencial</b>: si una relación tiene una clave ajena, <b>cada valor de esa clave ajena debe coincidir con un valor existente de la clave primaria referenciada, o bien ser completamente nulo</b>. Razón: no se puede hacer referencia a algo que no existe (no puede haber una matrícula de un estudiante inexistente: no habrá filas «huérfanas»).</li>
+</ul>
+</div>
+
+<p>La integridad referencial obliga a decidir qué ocurre cuando se <b>borra</b> o se <b>modifica</b> la clave de una fila referenciada por otras (la fila «padre»). Las opciones son:</p>
+
+<table>
+<thead><tr><th style="width:30%">Opción (SQL)</th><th>Efecto al borrar o modificar la fila padre</th><th style="width:25%">En Access</th></tr></thead>
+<tbody>
+<tr><td><b>Restringida</b> (<code>RESTRICT</code> / <code>NO ACTION</code>)</td><td>Se <b>rechaza</b> la operación mientras existan filas hijas. Es el comportamiento por defecto.</td><td>Exigir integridad referencial sin marcar las cascadas</td></tr>
+<tr><td><b>En cascada</b> (<code>CASCADE</code>)</td><td>La operación se <b>propaga</b>: se borran las filas hijas, o se actualiza en ellas el valor de la clave ajena.</td><td>«Eliminar en cascada» y «Actualizar en cascada»</td></tr>
+<tr><td><b>Puesta a nulos</b> (<code>SET NULL</code>)</td><td>La clave ajena de las filas hijas se pone a nulo (solo si admite nulos).</td><td>No disponible en la ventana Relaciones</td></tr>
+<tr><td><b>Valor por defecto</b> (<code>SET DEFAULT</code>)</td><td>La clave ajena de las filas hijas toma su valor predeterminado.</td><td>No disponible</td></tr>
+</tbody>
+</table>
+
+<p>Además de las dos reglas generales existen las <b>restricciones de dominio</b> (cada valor pertenece al dominio de su atributo), las de <b>unicidad</b> y <b>obligatoriedad</b>, y las <b>restricciones de usuario</b> o <b>reglas de negocio</b> (semánticas), propias de cada caso: «la nota está entre 0 y 10», «la fecha de fin es posterior a la de inicio».</p>
+
+<h3>Las doce reglas de Codd</h3>
+
+<p>En 1985 Codd publicó doce reglas (más una regla previa, la regla cero) para decidir si un SGBD puede llamarse «completamente relacional». Ningún producto comercial las cumple todas al cien por cien. Se preguntan por su número y por su nombre.</p>
+
+<table>
+<thead><tr><th style="width:5%">Nº</th><th style="width:28%">Nombre</th><th>Contenido</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><b>Regla fundamental</b> (o de fundamento)</td><td>Un SGBD relacional debe gestionar la base de datos <b>exclusivamente con sus capacidades relacionales</b>.</td></tr>
+<tr><td>1</td><td><b>Regla de la información</b></td><td>Toda la información se representa explícitamente, en el nivel lógico, de una única manera: mediante <b>valores en tablas</b>.</td></tr>
+<tr><td>2</td><td><b>Regla del acceso garantizado</b></td><td>Todo dato es accesible lógicamente combinando el <b>nombre de la tabla</b>, el <b>valor de la clave primaria</b> y el <b>nombre de la columna</b>.</td></tr>
+<tr><td>3</td><td><b>Tratamiento sistemático de los valores nulos</b></td><td>El SGBD admite valores nulos, distintos de la cadena vacía y del cero, para representar la información desconocida o inaplicable de forma sistemática e independiente del tipo de dato.</td></tr>
+<tr><td>4</td><td><b>Catálogo dinámico en línea basado en el modelo relacional</b></td><td>La descripción de la base de datos (metadatos) se representa en el nivel lógico igual que los datos, en tablas, y se consulta con el mismo lenguaje.</td></tr>
+<tr><td>5</td><td><b>Sublenguaje de datos completo</b></td><td>Debe existir al menos un lenguaje, de sintaxis bien definida, que permita definir datos y vistas, manipular datos, y expresar restricciones de integridad, autorizaciones y transacciones.</td></tr>
+<tr><td>6</td><td><b>Actualización de vistas</b></td><td>Todas las vistas que sean teóricamente actualizables deben poder ser actualizadas por el sistema.</td></tr>
+<tr><td>7</td><td><b>Inserción, actualización y borrado de alto nivel</b></td><td>Las operaciones de inserción, modificación y borrado, igual que la consulta, operan sobre <b>conjuntos</b> de filas, no solo fila a fila.</td></tr>
+<tr><td>8</td><td><b>Independencia física de los datos</b></td><td>Los programas y las consultas no se ven afectados por cambios en el almacenamiento o en los métodos de acceso.</td></tr>
+<tr><td>9</td><td><b>Independencia lógica de los datos</b></td><td>Los programas no se ven afectados por cambios en las tablas que preserven la información (por ejemplo, añadir una columna).</td></tr>
+<tr><td>10</td><td><b>Independencia de la integridad</b></td><td>Las restricciones de integridad se definen con el sublenguaje de datos y se almacenan en el <b>catálogo</b>, no en los programas de aplicación.</td></tr>
+<tr><td>11</td><td><b>Independencia de la distribución</b></td><td>Las aplicaciones funcionan igual tanto si los datos están centralizados como si están distribuidos.</td></tr>
+<tr><td>12</td><td><b>Regla de la no subversión</b></td><td>Si el sistema ofrece un lenguaje de bajo nivel (registro a registro), este no puede utilizarse para saltarse las reglas de integridad expresadas en el lenguaje relacional de alto nivel.</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen">
+<p>Las «doce reglas» son en realidad <b>trece</b>, numeradas de la 0 a la 12. Las más preguntadas: regla 1 (todo en tablas), regla 2 (tabla + clave primaria + columna), regla 3 (nulos), regla 4 (catálogo relacional), reglas 8 y 9 (independencia física y lógica, en ese orden) y regla 12 (no subversión).</p>
+</div>
+
+<h3>Álgebra relacional</h3>
+
+<p>El modelo relacional tiene dos lenguajes formales equivalentes en capacidad expresiva: el <span class="term">álgebra relacional</span>, que es <b>procedimental</b> (se indica la secuencia de operaciones que construyen el resultado), y el <span class="term">cálculo relacional</span> (de tuplas o de dominios), que es <b>declarativo</b> (se describe el resultado mediante un predicado lógico). SQL toma elementos de los dos. Un lenguaje es <b>relacionalmente completo</b> si puede expresar todo lo que expresa el álgebra relacional.</p>
+
+<p>Los operadores del álgebra toman una o dos relaciones y devuelven <b>siempre otra relación</b>; esta propiedad se llama <span class="term">cierre</span> y permite encadenar operaciones. Se clasifican así:</p>
+<ul>
+<li>Por el número de operandos: <b>unarios</b> (selección, proyección, renombrado) y <b>binarios</b> (los demás).</li>
+<li>Por su origen: <b>de conjuntos</b> (unión, intersección, diferencia, producto cartesiano) y <b>específicamente relacionales</b> (selección, proyección, combinación, división).</li>
+<li>Por su carácter: <b>primitivos</b> o básicos, que son cinco —<b>selección, proyección, unión, diferencia y producto cartesiano</b> (más el renombrado)—, y <b>derivados</b>, que pueden expresarse a partir de los primitivos: <b>intersección, combinación (<i>join</i>) y división</b>.</li>
+</ul>
+
+<p>Todos los ejemplos de este apartado usan estas dos relaciones:</p>
+
+<div class="dos-col">
+<table class="compacta">
+<caption>ESTUDIANTE (E) — grado 3, cardinalidad 4</caption>
+<thead><tr><th>id_est</th><th>nombre</th><th>tit</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Ana</td><td>GEST</td></tr>
+<tr><td>2</td><td>Bruno</td><td>GMAT</td></tr>
+<tr><td>3</td><td>Carla</td><td>GEST</td></tr>
+<tr><td>4</td><td>Dídac</td><td>GFIS</td></tr>
+</tbody>
+</table>
+<table class="compacta">
+<caption>MATRICULA (M) — grado 3, cardinalidad 6</caption>
+<thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A1</td><td>7</td></tr>
+<tr><td>1</td><td>A2</td><td>9</td></tr>
+<tr><td>2</td><td>A1</td><td>5</td></tr>
+<tr><td>3</td><td>A1</td><td>8</td></tr>
+<tr><td>3</td><td>A2</td><td>6</td></tr>
+<tr><td>3</td><td>A3</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Selección (σ, sigma) o restricción</h4>
+<p>Operador unario que devuelve las <b>tuplas</b> que cumplen una condición. Es un corte <b>horizontal</b>: elige <b>filas</b>. El resultado tiene el <b>mismo grado</b> que la relación original y una cardinalidad menor o igual. Se escribe \( \sigma_{\text{condición}}(R) \). Equivale a la cláusula <code>WHERE</code> de SQL.</p>
+
+<div class="caja ejemplo" data-titulo="Selección">
+<p>\( \sigma_{\text{nota} \ge 7}(M) \): matrículas con nota mayor o igual que 7. Resultado: (1, A1, 7), (1, A2, 9) y (3, A1, 8). Grado 3, cardinalidad 3.</p>
+</div>
+
+<h4>Proyección (π, pi)</h4>
+<p>Operador unario que devuelve solo los <b>atributos</b> indicados. Es un corte <b>vertical</b>: elige <b>columnas</b>. Como el resultado es una relación, <b>se eliminan las tuplas que queden duplicadas</b>. Se escribe \( \pi_{\text{atributos}}(R) \). Equivale a la lista de columnas del <code>SELECT</code> de SQL (con <code>DISTINCT</code>).</p>
+
+<div class="caja ejemplo" data-titulo="Proyección">
+<p>\( \pi_{\text{tit}}(E) \): titulaciones con estudiantes. De las cuatro filas salen GEST, GMAT, GEST y GFIS; al eliminar el duplicado quedan <b>tres tuplas</b>: GEST, GMAT y GFIS. Grado 1, cardinalidad 3.</p>
+</div>
+
+<div class="caja error" data-titulo="El nombre engaña">
+<p>La <b>selección</b> del álgebra elige <b>filas</b> (es el <code>WHERE</code>), y la <b>proyección</b> elige <b>columnas</b> (es la lista del <code>SELECT</code>). La palabra <code>SELECT</code> de SQL <b>no</b> es la selección del álgebra. Es la confusión más rentable para quien redacta el examen.</p>
+</div>
+
+<h4>Unión (∪), intersección (∩) y diferencia (−)</h4>
+<p>Son los operadores de la teoría de conjuntos. Exigen que las dos relaciones sean <span class="term">compatibles</span> (compatibles para la unión): que tengan el <b>mismo grado</b> y que los atributos correspondientes estén definidos sobre los <b>mismos dominios</b>.</p>
+<ul>
+<li><b>Unión</b> \( R \cup S \): tuplas que están en R, en S o en ambas (sin duplicados). Es conmutativa.</li>
+<li><b>Intersección</b> \( R \cap S \): tuplas que están a la vez en R y en S. Es conmutativa. Es derivada: \( R \cap S = R - (R - S) \).</li>
+<li><b>Diferencia</b> \( R - S \): tuplas que están en R pero <b>no</b> en S. <b>No es conmutativa</b>: \( R - S \neq S - R \).</li>
+</ul>
+
+<div class="caja ejemplo" data-titulo="Operaciones de conjuntos">
+<p>Sean \( X = \pi_{\text{id\_est}}(\sigma_{\text{tit}='GEST'}(E)) = \{1, 3\} \) (estudiantes de GEST) e \( Y = \pi_{\text{id\_est}}(\sigma_{\text{nota}<6}(M)) = \{2, 3\} \) (estudiantes con alguna nota inferior a 6).</p>
+<ul>
+<li>\( X \cup Y = \{1, 2, 3\} \): son de GEST <b>o</b> tienen alguna nota inferior a 6.</li>
+<li>\( X \cap Y = \{3\} \): son de GEST <b>y</b> tienen alguna nota inferior a 6.</li>
+<li>\( X - Y = \{1\} \): son de GEST y <b>no</b> tienen ninguna nota inferior a 6. En cambio \( Y - X = \{2\} \).</li>
+</ul>
+<p>Otro uso típico de la diferencia: estudiantes <b>sin ninguna matrícula</b>, \( \pi_{\text{id\_est}}(E) - \pi_{\text{id\_est}}(M) = \{1,2,3,4\} - \{1,2,3\} = \{4\} \).</p>
+</div>
+
+<h4>Producto cartesiano (×)</h4>
+<p>\( R \times S \) combina <b>cada tupla de R con cada tupla de S</b>, sin ninguna condición. El resultado tiene:</p>
+<ul>
+<li><b>grado</b> = grado(R) <b>+</b> grado(S);</li>
+<li><b>cardinalidad</b> = cardinalidad(R) <b>×</b> cardinalidad(S).</li>
+</ul>
+
+<div class="caja ejemplo" data-titulo="Producto cartesiano">
+<p>\( E \times M \) tiene grado 3 + 3 = <b>6</b> y cardinalidad 4 × 6 = <b>24</b> tuplas. La mayoría no tiene sentido (Ana combinada con las matrículas de Bruno); por eso el producto casi nunca se usa solo, sino seguido de una selección.</p>
+</div>
+
+<h4>Combinación o reunión (⋈, <i>join</i>)</h4>
+<p>La <span class="term">combinación</span> une las tuplas de dos relaciones que cumplen una condición sobre sus atributos. Equivale a un <b>producto cartesiano seguido de una selección</b>: \( R \bowtie_{\theta} S = \sigma_{\theta}(R \times S) \). Variantes:</p>
+<ul>
+<li><b>θ-combinación</b> (<i>theta-join</i>): la condición usa cualquier operador de comparación (=, &lt;, &gt;, ≤, ≥, ≠).</li>
+<li><b>Equicombinación</b> (<i>equijoin</i>): la condición es solo de <b>igualdad</b>. En el resultado aparecen las dos columnas comparadas (repetidas).</li>
+<li><b>Combinación natural</b> (<i>natural join</i>, \( R \bowtie S \)): equicombinación sobre <b>todos los atributos que tienen el mismo nombre</b> en ambas relaciones, <b>eliminando</b> una de cada par de columnas repetidas. Su grado es grado(R) + grado(S) − nº de atributos comunes.</li>
+<li><b>Combinación externa</b> (<i>outer join</i>): conserva además las tuplas que <b>no tienen pareja</b>, rellenando con nulos. Puede ser <b>izquierda</b> (⟕: conserva todas las tuplas de la relación de la izquierda), <b>derecha</b> (⟖) o <b>completa</b> (⟗: las de ambas). La combinación normal, que solo devuelve las tuplas emparejadas, se llama <b>interna</b> (<i>inner join</i>).</li>
+<li><b>Semicombinación</b> (⋉): devuelve las tuplas de R que tienen pareja en S, pero solo con los atributos de R.</li>
+</ul>
+
+<div class="caja ejemplo" data-titulo="Combinación natural y combinación externa">
+<p>\( E \bowtie M \) (atributo común: <code>id_est</code>). Grado 3 + 3 − 1 = <b>5</b>; cardinalidad <b>6</b>:</p>
+<table class="compacta">
+<thead><tr><th>id_est</th><th>nombre</th><th>tit</th><th>cod_asig</th><th>nota</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Ana</td><td>GEST</td><td>A1</td><td>7</td></tr>
+<tr><td>1</td><td>Ana</td><td>GEST</td><td>A2</td><td>9</td></tr>
+<tr><td>2</td><td>Bruno</td><td>GMAT</td><td>A1</td><td>5</td></tr>
+<tr><td>3</td><td>Carla</td><td>GEST</td><td>A1</td><td>8</td></tr>
+<tr><td>3</td><td>Carla</td><td>GEST</td><td>A2</td><td>6</td></tr>
+<tr><td>3</td><td>Carla</td><td>GEST</td><td>A3</td><td>4</td></tr>
+</tbody>
+</table>
+<p><b>Dídac (id 4) no aparece</b>, porque no tiene ninguna matrícula con la que emparejarse. Con la <b>combinación externa izquierda</b> \( E ⟕ M \) sí aparecería, en una séptima fila (4, Dídac, GFIS, NULL, NULL): cardinalidad <b>7</b>.</p>
+<p>Consulta completa: nombres de quienes han sacado 7 o más en A1: \( \pi_{\text{nombre}}(\sigma_{\text{cod\_asig}='A1' \,\wedge\, \text{nota}\ge 7}(E \bowtie M)) \) = {Ana, Carla}.</p>
+</div>
+
+<h4>División (÷)</h4>
+<p>La <span class="term">división</span> \( R \div S \) responde a las preguntas del tipo «<b>para todos</b>»: devuelve los valores de R que están combinados con <b>todas</b> las tuplas de S. Si R tiene los atributos (A, B) y S tiene el atributo (B), el resultado tiene el atributo (A): su grado es grado(R) − grado(S).</p>
+
+<div class="caja ejemplo" data-titulo="División: estudiantes matriculados en TODAS las asignaturas de una lista">
+<p>Dividendo \( R = \pi_{\text{id\_est},\,\text{cod\_asig}}(M) \); divisor \( S = \{A1, A2\} \).</p>
+<ul>
+<li>Estudiante 1: tiene A1 y A2 → está con todas las de S. <b>Sí.</b></li>
+<li>Estudiante 2: solo tiene A1 → le falta A2. <b>No.</b></li>
+<li>Estudiante 3: tiene A1, A2 y A3 → contiene todas las de S (que le sobre A3 no importa). <b>Sí.</b></li>
+</ul>
+<p>Resultado: \( R \div S = \{1, 3\} \).</p>
+</div>
+
+<h4>Otros operadores</h4>
+<p>El <b>renombrado</b> (ρ, ro) cambia el nombre de una relación o de sus atributos; hace falta, por ejemplo, para combinar una relación consigo misma. Las extensiones del álgebra añaden la <b>agrupación y las funciones de agregación</b> (cuenta, suma, media, máximo, mínimo), la <b>proyección generalizada</b> (con expresiones calculadas) y las combinaciones externas ya vistas.</p>
+
+<table>
+<thead><tr><th style="width:20%">Operador</th><th style="width:9%">Símbolo</th><th style="width:13%">Tipo</th><th>Qué hace</th><th style="width:22%">En SQL</th></tr></thead>
+<tbody>
+<tr><td>Selección</td><td>σ</td><td>Unario, primitivo</td><td>Elige filas</td><td><code>WHERE</code></td></tr>
+<tr><td>Proyección</td><td>π</td><td>Unario, primitivo</td><td>Elige columnas (quita duplicados)</td><td><code>SELECT DISTINCT</code> columnas</td></tr>
+<tr><td>Unión</td><td>∪</td><td>Binario, primitivo</td><td>Filas de R o de S</td><td><code>UNION</code></td></tr>
+<tr><td>Diferencia</td><td>−</td><td>Binario, primitivo</td><td>Filas de R que no están en S</td><td><code>EXCEPT</code> / <code>MINUS</code></td></tr>
+<tr><td>Producto cartesiano</td><td>×</td><td>Binario, primitivo</td><td>Todas las combinaciones de filas</td><td><code>CROSS JOIN</code></td></tr>
+<tr><td>Intersección</td><td>∩</td><td>Binario, derivado</td><td>Filas comunes a R y S</td><td><code>INTERSECT</code></td></tr>
+<tr><td>Combinación</td><td>⋈</td><td>Binario, derivado</td><td>Producto + selección</td><td><code>JOIN … ON</code></td></tr>
+<tr><td>División</td><td>÷</td><td>Binario, derivado</td><td>«Los que están con todos»</td><td>Sin operador directo (doble <code>NOT EXISTS</code>)</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Modelo relacional">
+<ul>
+<li>Relación = tabla; tupla = fila = registro; atributo = columna = campo. <b>Grado</b> = nº de atributos; <b>cardinalidad</b> = nº de tuplas.</li>
+<li>Propiedades: sin tuplas duplicadas, sin orden de filas ni de columnas, valores atómicos.</li>
+<li><b>Integridad de entidad</b>: la clave primaria no admite nulos. <b>Integridad referencial</b>: la clave ajena coincide con una clave primaria existente o es nula.</li>
+<li>Codd: 12 reglas (0 a 12). Regla 1 información, 2 acceso garantizado, 3 nulos, 4 catálogo, 8 independencia física, 9 independencia lógica, 12 no subversión.</li>
+<li>Álgebra: primitivos σ, π, ∪, −, × ; derivados ∩, ⋈, ÷. Selección = filas; proyección = columnas. Producto: grados se suman, cardinalidades se multiplican. Unión, intersección y diferencia exigen relaciones compatibles.</li>
+</ul>
+</div>

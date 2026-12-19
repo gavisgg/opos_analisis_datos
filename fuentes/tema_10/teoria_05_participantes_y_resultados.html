@@ -1,0 +1,292 @@
+<h2>Gestión de participantes</h2>
+
+<h3>La lista de participantes</h3>
+
+<p>La <span class="term">lista de participantes</span> (en versiones antiguas, «tabla de tokens») contiene a quienes se invita a una encuesta concreta. A cada persona se le asigna un <span class="term">código de acceso</span> (<i>token</i>) único. Permite enviar correos personalizados, controlar quién entra, saber quién ha respondido y recordárselo solo a quien falta.</p>
+
+<figure>
+<svg viewBox="0 0 680 170" width="680" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="t10b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#5b6b7b"/></marker></defs>
+<g text-anchor="middle" font-size="11.5" fill="#1c2733">
+<rect x="8" y="20" width="118" height="56" rx="7" fill="#e8f0f8" stroke="#2f5d8a"/><text x="67" y="40" font-weight="700" fill="#1f3a5f">1. Cargar</text><text x="67" y="56">CSV, LDAP, base</text><text x="67" y="70">central o a mano</text>
+<rect x="146" y="20" width="118" height="56" rx="7" fill="#e8f0f8" stroke="#2f5d8a"/><text x="205" y="40" font-weight="700" fill="#1f3a5f">2. Códigos</text><text x="205" y="56">generar códigos</text><text x="205" y="70">de acceso</text>
+<rect x="284" y="20" width="118" height="56" rx="7" fill="#e3f4f1" stroke="#0f766e"/><text x="343" y="40" font-weight="700" fill="#0f766e">3. Invitar</text><text x="343" y="56">correo con</text><text x="343" y="70">{SURVEYURL}</text>
+<rect x="422" y="20" width="118" height="56" rx="7" fill="#fdf1dc" stroke="#b45309"/><text x="481" y="40" font-weight="700" fill="#b45309">4. Recordar</text><text x="481" y="56">solo a invitados</text><text x="481" y="70">sin completar</text>
+<rect x="560" y="20" width="112" height="56" rx="7" fill="#efe9f7" stroke="#5b3e96"/><text x="616" y="40" font-weight="700" fill="#5b3e96">5. Completar</text><text x="616" y="56">se marca y se envía</text><text x="616" y="70">confirmación</text>
+</g>
+<g stroke="#5b6b7b" stroke-width="1.5"><path d="M126 48 H143" marker-end="url(#t10b)"/><path d="M264 48 H281" marker-end="url(#t10b)"/><path d="M402 48 H419" marker-end="url(#t10b)"/><path d="M540 48 H557" marker-end="url(#t10b)"/></g>
+<path d="M481 76 V112 H616 V80" stroke="#b45309" stroke-width="1.3" stroke-dasharray="5 3" fill="none" marker-end="url(#t10b)"/>
+<text x="548" y="128" text-anchor="middle" font-size="11" fill="#b45309">responde tras el recordatorio</text>
+<text x="205" y="112" text-anchor="middle" font-size="11" fill="#5b6b7b">Requisito: encuesta activa para poder invitar</text>
+<text x="205" y="128" text-anchor="middle" font-size="11" fill="#5b6b7b">Modo cerrado: solo entra quien tiene un código válido</text>
+</svg>
+<figcaption>Recorrido de los participantes, de la carga de la lista a la confirmación.</figcaption>
+</figure>
+
+<h3>Campos de cada participante</h3>
+<table class="compacta">
+<thead><tr><th>Campo</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>Nombre, apellidos, correo, idioma</td><td>El idioma determina el de los correos y la encuesta</td></tr>
+<tr><td>Código de acceso (<code>token</code>)</td><td>Puede escribirse o generarse; longitud por defecto, 15</td></tr>
+<tr><td>Estado del correo (<code>emailstatus</code>)</td><td><b>OK</b>; otros valores (rebotado, <i>OptOut</i>) impiden el envío</td></tr>
+<tr><td><b>Usos restantes</b> (<code>usesleft</code>)</td><td>Por defecto, <b>1</b>. Cada envío resta 1; con 3, la persona puede enviar tres respuestas distintas</td></tr>
+<tr><td>Válido desde/hasta</td><td>Periodo en que funciona el código</td></tr>
+<tr><td>Invitación, recordatorio, completada</td><td>Fecha o «N»; las pone el programa</td></tr>
+<tr><td><b>Atributos</b> (<code>attribute_1</code>…)</td><td>Datos adicionales: centro, titulación, curso. Sirven para condiciones, textos y exportación, si la encuesta no es anónima</td></tr>
+</tbody>
+</table>
+
+<h3>Cómo se añaden participantes</h3>
+<ul>
+<li><b>Uno a uno</b>, con un formulario.</li>
+<li>Importar un <b>CSV</b>: la primera línea lleva los nombres de los campos, en cualquier orden; son obligatorios <code>firstname</code>, <code>lastname</code> y <code>email</code>. Se filtran por defecto los duplicados, los correos vacíos y los no válidos.</li>
+<li>Consulta <b>LDAP</b> al directorio de la organización.</li>
+<li>Copiar desde la <b>base de datos central</b>.</li>
+<li><b>Participantes ficticios</b> (<i>dummy</i>): genera códigos sin datos personales para repartirlos en papel, por ejemplo en un aula.</li>
+<li><b>Registro público</b>: la propia persona se apunta y recibe su código por correo.</li>
+</ul>
+<p>Importar no genera los códigos: hay que pulsar <b>Generar códigos de acceso</b>, que los crea solo para quienes aún no tienen.</p>
+
+<h3>Correos</h3>
+<table class="compacta">
+<thead><tr><th>Plantilla</th><th>Cuándo se envía</th></tr></thead>
+<tbody>
+<tr><td><b>Invitación</b></td><td>A quienes no han sido invitados</td></tr>
+<tr><td><b>Recordatorio</b></td><td>A quienes fueron invitados y <b>no han completado</b> la encuesta. Se puede fijar un mínimo de días desde el último envío y un máximo de recordatorios</td></tr>
+<tr><td><b>Confirmación</b></td><td>Al completarla</td></tr>
+<tr><td><b>Registro</b></td><td>Al apuntarse en el registro público</td></tr>
+<tr><td><b>Notificación al administrador</b></td><td>Por cada respuesta; la detallada incluye las contestaciones (<code>{ANSWERTABLE}</code>)</td></tr>
+</tbody>
+</table>
+
+<table class="compacta">
+<thead><tr><th>Marcador</th><th>Se sustituye por</th></tr></thead>
+<tbody>
+<tr><td><code>{FIRSTNAME}</code>, <code>{LASTNAME}</code>, <code>{EMAIL}</code></td><td>Datos del destinatario</td></tr>
+<tr><td><b><code>{SURVEYURL}</code></b></td><td><b>Enlace personal</b>, con su código de acceso. Es imprescindible en la invitación y el recordatorio</td></tr>
+<tr><td><code>{SURVEYIDURL}</code></td><td>Enlace sin código de acceso</td></tr>
+<tr><td><code>{TOKEN}</code></td><td>El código</td></tr>
+<tr><td><code>{OPTOUTURL}</code></td><td>Enlace para no recibir más correos de esa encuesta</td></tr>
+<tr><td><code>{GLOBALOPTOUTURL}</code></td><td>Enlace para darse de baja de la base de datos central</td></tr>
+<tr><td><code>{SURVEYNAME}</code>, <code>{ADMINNAME}</code>, <code>{EXPIRY}</code></td><td>Título, administrador, fecha de caducidad</td></tr>
+<tr><td><code>{ATTRIBUTE_1}</code></td><td>Valor de un atributo</td></tr>
+</tbody>
+</table>
+<p>Dentro de la <b>encuesta</b>, los mismos datos se escriben con prefijo: <code>{TOKEN:FIRSTNAME}</code>, <code>{TOKEN:ATTRIBUTE_1}</code>, y solo si no es anónima.</p>
+
+<p>Los envíos se hacen por <b>lotes</b>, para no saturar el servidor. El <b>sistema de rebotes</b> lee por IMAP o POP3 el buzón al que vuelven los correos fallidos y marca a esos participantes para no insistir.</p>
+
+<h3>Anonimato</h3>
+<div class="caja clave" data-titulo="Anónima y con lista de participantes: compatibles">
+<p>Con las <b>respuestas anonimizadas</b>, el programa sabe <b>quién ha completado</b> la encuesta (y puede enviar recordatorios a los demás), pero <b>no guarda ningún vínculo</b> entre esa persona y su respuesta. Es lo adecuado para una encuesta de satisfacción: control de participación sin identificar las opiniones.</p>
+</div>
+
+<table class="compacta">
+<thead><tr><th>Función</th><th>No anónima</th><th>Anonimizada</th></tr></thead>
+<tbody>
+<tr><td>Invitaciones y recordatorios</td><td>Sí</td><td>Sí</td></tr>
+<tr><td>Saber quién ha completado</td><td>Sí</td><td>Sí (sin la fecha exacta, que delataría la respuesta)</td></tr>
+<tr><td>Ver la respuesta de una persona</td><td>Sí</td><td><b>No</b></td></tr>
+<tr><td>Condiciones o textos con <code>TOKEN:…</code></td><td>Sí</td><td><b>No</b></td></tr>
+<tr><td>Exportar nombre o atributos con las respuestas</td><td>Sí</td><td><b>No</b></td></tr>
+<tr><td>Continuar con el enlace personal</td><td>Sí, con la persistencia activada</td><td><b>No</b></td></tr>
+<tr><td>Fecha de envío real</td><td>Si se activa la marca de fecha</td><td>No: se guarda 1/1/1980</td></tr>
+</tbody>
+</table>
+
+<div class="caja error" data-titulo="Si hace falta el centro en una encuesta anónima">
+<p>Los atributos no llegan a las respuestas anonimizadas. Las soluciones son <b>preguntar</b> el centro en el cuestionario o crear una encuesta por centro. Con muchas preguntas de clasificación, la combinación puede identificar a alguien aunque el ajuste esté activado. Y el ajuste <b>no puede cambiarse con la encuesta activa</b>.</p>
+</div>
+
+<h3>Base de datos central de participantes (CPDB)</h3>
+<p>Reúne personas para <b>todas las encuestas</b> del sitio. Se da de alta a cada una una sola vez, con sus atributos, y se copia a las listas que haga falta. Permite <b>compartir</b> participantes con otros administradores y mantener una <b>lista de bloqueo</b> de quienes no desean recibir encuestas. La lista de participantes pertenece a <b>una</b> encuesta; la base central, a toda la instalación.</p>
+
+<div class="caja resumen" data-titulo="Participantes">
+<ul>
+<li>Lista por encuesta; código único; usos restantes 1 por defecto.</li>
+<li>CSV: <code>firstname</code>, <code>lastname</code>, <code>email</code>. Después, generar códigos.</li>
+<li>Recordatorio: invitados que no han completado. <code>{SURVEYURL}</code>: enlace personal.</li>
+<li>Anonimizada: se sabe quién respondió, no qué respondió.</li>
+</ul>
+</div>
+
+<h2>Explotación de resultados</h2>
+
+<h3>Respuestas: completas e incompletas</h3>
+<p>En «Respuestas» se ve una fila por cada cuestionario. Una respuesta es <b>completa</b> si la persona pulsó «Enviar» en la última página, y entonces tiene <b>fecha de envío</b> (<code>submitdate</code>); si no, es <b>incompleta</b>. Desde aquí se filtra, se consulta, se corrige o se borra (sin recuperación posible) y se descargan los ficheros subidos. En <b>Entrada de datos</b> se graban cuestionarios contestados en papel.</p>
+
+<h3>Estadísticas</h3>
+<table class="compacta">
+<thead><tr><th>Modo</th><th>Características</th></tr></thead>
+<tbody>
+<tr><td><b>Simple</b></td><td>Un gráfico de barras por pregunta; solo filtra por completas, incompletas o todas</td></tr>
+<tr><td><b>Experto</b></td><td>Filtros por respuestas, fechas e identificadores; salida en <b>HTML, PDF o Excel</b>; gráficos de barras, sectores, líneas, radar, polar y anillo</td></tr>
+<tr><td><b>Públicas</b></td><td>Las ve quien termina la encuesta; hay que activarlas en la encuesta <b>y</b> en cada pregunta</td></tr>
+</tbody>
+</table>
+<p>En las preguntas numéricas se obtienen recuento, suma, media, desviación típica, mínimo, máximo y cuartiles. <b>No</b> hay contrastes de hipótesis, regresiones ni alfa de Cronbach: para eso se exporta a SPSS o R.</p>
+<p>Tres categorías que conviene distinguir en las tablas: <b>sin respuesta</b> (se mostró y quedó en blanco), <b>no completada o no mostrada</b> (no llegó a esa página o la ocultó una condición) y <b>respuestas incompletas</b>.</p>
+
+<h3>Exportar las respuestas</h3>
+<table class="compacta">
+<thead><tr><th>Formato</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td><b>CSV</b></td><td>Universal. Separador: coma (por defecto), punto y coma o tabulador</td></tr>
+<tr><td><b>Microsoft Excel</b></td><td>Hoja de cálculo</td></tr>
+<tr><td><b>SPSS (.sav)</b></td><td>Fichero nativo, con etiquetas de variable y de valor; se abre en SPSS o PSPP</td></tr>
+<tr><td><b>SPSS (sintaxis + datos)</b></td><td>Método clásico: dos ficheros, <code>.sps</code> (órdenes) y <code>.dat</code> (datos). Hay que ejecutar la sintaxis</td></tr>
+<tr><td><b>R (sintaxis + datos)</b></td><td>Dos ficheros que se guardan en la misma carpeta; se ejecuta la sintaxis con <code>source()</code></td></tr>
+<tr><td><b>Stata (.xml)</b></td><td>Con etiquetas</td></tr>
+<tr><td><b>JSON</b></td><td>Intercambio con otros programas</td></tr>
+<tr><td><b>PDF, HTML, Word</b></td><td>Leer o imprimir</td></tr>
+</tbody>
+</table>
+
+<p>Opciones de la exportación que se preguntan:</p>
+<ul>
+<li><b>Estado</b>: todas, solo completas o solo incompletas.</li>
+<li><b>Respuestas</b>: <b>códigos</b> (A2, 4, Y), preferibles para el análisis estadístico, o <b>texto completo</b> («Bastante satisfecho»), más legible.</li>
+<li><b>Encabezados</b>: código de la pregunta, texto abreviado, texto completo, o código y texto.</li>
+<li><b>Columnas</b> y rango de identificadores.</li>
+<li><b>Datos del participante</b>: solo si la encuesta tiene lista y no es anónima.</li>
+</ul>
+
+<div class="caja ejemplo" data-titulo="De LimeSurvey a R y a Python">
+<p>Exportación CSV con códigos de pregunta y códigos de respuesta. En R y en Python:</p>
+<pre><code>d &lt;- read.csv("results-survey482917.csv", encoding = "UTF-8")
+d &lt;- d[!is.na(d$submitdate) &amp; d$submitdate != "", ]   # solo completas
+mean(d$SATIS.SQ001., na.rm = TRUE)</code></pre>
+<pre><code>import pandas as pd
+d = pd.read_csv("results-survey482917.csv")
+d = d[d["submitdate"].notna()]
+d["SATIS[SQ001]"].mean()</code></pre>
+<p>La columna de una fila de matriz se llama <code>SATIS[SQ001]</code>; R sustituye los corchetes por puntos al leerla.</p>
+</div>
+
+<h3>Formatos de fichero: estructura y respuestas</h3>
+<table class="compacta">
+<thead><tr><th>Extensión</th><th>Contenido</th></tr></thead>
+<tbody>
+<tr><td><b>.lss</b></td><td><b>Estructura</b> de la encuesta (XML): grupos, preguntas, condiciones y ajustes. <b>Sin respuestas ni participantes</b></td></tr>
+<tr><td><b>.lsa</b></td><td><b>Archivo completo</b> (ZIP): estructura, respuestas, participantes y tiempos. Solo con la encuesta <b>activa</b>. No incluye los ficheros subidos</td></tr>
+<tr><td><b>.lsg</b> / <b>.lsq</b></td><td>Un <b>grupo</b> / una <b>pregunta</b></td></tr>
+<tr><td><b>.lsl</b></td><td>Conjuntos de <b>etiquetas</b></td></tr>
+<tr><td><b>.txt</b> (TSV)</td><td>Estructura como tabla, para editar en una hoja de cálculo</td></tr>
+<tr><td><b>queXML</b> (.xml, PDF)</td><td>Cuestionarios en papel para escanear. No exporta condiciones</td></tr>
+<tr><td><b>VV</b> (.csv tabulado)</td><td><b>Respuestas</b>, para editarlas en bloque y <b>volver a importarlas</b>. No hay que tocar las dos primeras filas</td></tr>
+</tbody>
+</table>
+<div class="caja examen" data-titulo="Reglas para recordar las extensiones">
+<p><b>s</b> de <i>structure</i> (.lss), <b>a</b> de <i>archive</i> (.lsa), <b>g</b> de <i>group</i> (.lsg), <b>q</b> de <i>question</i> (.lsq), <b>l</b> de <i>label</i> (.lsl). Para llevar el cuestionario a otro servidor: .lss. Para una copia con los datos: .lsa.</p>
+</div>
+
+<h3>API RemoteControl 2</h3>
+<p>Permite que otra aplicación maneje LimeSurvey: crear participantes desde el sistema académico, enviar invitaciones o descargar respuestas cada noche.</p>
+<ul>
+<li>Protocolos: <b>JSON-RPC</b> (recomendado) y <b>XML-RPC</b>. No es una API REST.</li>
+<li>Está <b>desactivada por defecto</b>; se activa en Configuración global → Interfaces.</li>
+<li>Se aplican los <b>permisos</b> del usuario con el que se conecta.</li>
+<li>Secuencia: <code>get_session_key</code> (usuario y contraseña → clave) → llamadas con la clave → <code>release_session_key</code>.</li>
+<li>Funciones frecuentes: <code>list_surveys</code>, <code>activate_survey</code>, <code>add_participants</code>, <code>invite_participants</code>, <code>remind_participants</code>, <code>get_summary</code>, <code>export_responses</code> (devuelve el fichero codificado en <b>Base64</b>).</li>
+</ul>
+
+<div class="caja resumen" data-titulo="Resultados">
+<ul>
+<li>Completa = tiene fecha de envío.</li>
+<li>Estadísticas experto: HTML, PDF, Excel. Análisis avanzado: exportar.</li>
+<li>.lss estructura; .lsa todo (solo activa); VV respuestas editables.</li>
+<li>API: JSON-RPC o XML-RPC, desactivada por defecto, <code>get_session_key</code> primero.</li>
+</ul>
+</div>
+
+<h2>LimeSurvey en la Universitat de València</h2>
+
+<h3>El servicio institucional</h3>
+<p>El <span class="val">Servei d'Informàtica de la Universitat de València (SIUV)</span> ofrece una aplicación de encuestas basada en LimeSurvey, <b>instalada en los servidores de la propia universidad</b>. Según su documentación, puede solicitar una cuenta el personal (PDI y PTGAS) con cuenta activa en la universidad; el estudiantado accede a través de un profesor o profesora, para trabajos académicos. Es, por tanto, el caso de la edición <b>Community autoalojada</b>: los datos no salen de la institución.</p>
+
+<p>En el sistema de calidad, la encuesta de evaluación docente se contesta de forma ordinaria a través de la <b>Secretaria Virtual</b>. El procedimiento <b>RE3</b> prevé que, <b>excepcionalmente</b>, en títulos interuniversitarios o con profesorado externo en los que esa vía no sea posible, se usen procedimientos alternativos, preferentemente en línea, con el <b>Aula Virtual o LimeSurvey</b>, contactando con la Unitat de Qualitat.</p>
+
+<h3>Caso práctico completo</h3>
+<div class="caja ejemplo" data-titulo="Encuesta de satisfacción con un máster, bilingüe y anónima">
+<ol class="pasos">
+<li><b>Crear</b> la encuesta con idioma base valenciano y castellano como adicional, formato grupo a grupo. Redactar la política de privacidad.</li>
+<li><b>Grupos</b>: datos generales, docencia, prácticas, valoración global.</li>
+<li><b>Preguntas</b>: <code>MODAL</code> (lista radio), <code>PRAC</code> (sí/no), <code>DOC</code> (matriz con 8 ítems y códigos de 1 a 5, con «No procede» fuera de la escala), <code>RECOM</code> (lista de 0 a 10), <code>SUG</code> (texto largo).</li>
+<li><b>Lógica</b>: el grupo «Prácticas» con la condición <code>PRAC.NAOK == "Y"</code>. Ecuación oculta <code>MEDOC</code> con la media de <code>DOC</code>.</li>
+<li><b>Ajustes</b>: respuestas anonimizadas sí; guardar IP no; fecha de caducidad a los 21 días; navegación hacia atrás permitida.</li>
+<li><b>Probar</b>: vista previa en los dos idiomas, vista de la lógica, pretest con varias personas. Exportar el <code>.lss</code>.</li>
+<li><b>Activar</b> en modo cerrado. Importar el CSV de 85 estudiantes; generar códigos.</li>
+<li><b>Invitar</b>; a los 7 días, recordatorio a quienes faltan; a los 14, un segundo.</li>
+<li>Al <b>caducar</b>: 51 completas. Tasa: \(51/85 = 60\,\%\). Exportar <code>.lsa</code> como copia y CSV con códigos para el análisis.</li>
+<li><b>Informar</b>: estadísticas en PDF, análisis de fiabilidad en R o SPSS y propuestas de mejora.</li>
+</ol>
+</div>
+
+<div class="caja resumen" data-titulo="En la UV">
+<ul>
+<li>LimeSurvey instalado en servidores propios por el SIUV.</li>
+<li>Evaluación docente: Secretaria Virtual; LimeSurvey o Aula Virtual, solo como vía excepcional (RE3).</li>
+</ul>
+</div>
+
+<h2>Síntesis, repaso y autoevaluación</h2>
+
+<h3>Datos para memorizar</h3>
+<table class="compacta">
+<thead><tr><th>Dato</th><th>Valor</th></tr></thead>
+<tbody>
+<tr><td>Licencia</td><td>GNU GPL v2 o posterior</td></tr>
+<tr><td>Tecnología</td><td>PHP, framework Yii, base de datos relacional</td></tr>
+<tr><td>Formato por defecto</td><td>Grupo a grupo</td></tr>
+<tr><td>Longitud del código de acceso</td><td>15</td></tr>
+<tr><td>Usos restantes por defecto</td><td>1</td></tr>
+<tr><td>Condición vacía o igual a 1</td><td>La pregunta se muestra</td></tr>
+<tr><td>Campos obligatorios del CSV</td><td><code>firstname</code>, <code>lastname</code>, <code>email</code></td></tr>
+<tr><td>Enlace personal en el correo</td><td><code>{SURVEYURL}</code></td></tr>
+<tr><td>Fecha de envío en encuestas anónimas</td><td>1/1/1980</td></tr>
+<tr><td>API</td><td>RemoteControl 2, JSON-RPC o XML-RPC, desactivada</td></tr>
+</tbody>
+</table>
+
+<h3>Parejas que se confunden</h3>
+<table class="compacta">
+<thead><tr><th>Pareja</th><th>Diferencia</th></tr></thead>
+<tbody>
+<tr><td>Caducar / desactivar</td><td>Cierra y conserva / archiva y permite editar</td></tr>
+<tr><td>Subpregunta / opción de respuesta</td><td>Genera columna / es un valor</td></tr>
+<tr><td>Lista radio / opción múltiple</td><td>Una columna / una por casilla</td></tr>
+<tr><td>Mostrar texto / ecuación</td><td>No guarda / guarda</td></tr>
+<tr><td><code>.code</code> / <code>.shown</code> / <code>.value</code></td><td>Código / texto / puntos</td></tr>
+<tr><td><code>=</code> / <code>==</code></td><td>Asigna / compara</td></tr>
+<tr><td>Escenarios / condiciones del mismo escenario</td><td>O / Y</td></tr>
+<tr><td><code>array_filter</code> / <code>array_filter_exclude</code></td><td>Muestra lo marcado / lo no marcado</td></tr>
+<tr><td>Cuota / condición</td><td>Limita cuántos / decide qué se pregunta</td></tr>
+<tr><td>Abierta-cerrada / anónima-identificada</td><td>Quién entra / si se vincula la respuesta</td></tr>
+<tr><td><code>.lss</code> / <code>.lsa</code></td><td>Estructura / estructura, respuestas y participantes</td></tr>
+<tr><td>Lista de participantes / base central</td><td>Una encuesta / todo el sitio</td></tr>
+<tr><td><code>{FIRSTNAME}</code> / <code>{TOKEN:FIRSTNAME}</code></td><td>En los correos / en el cuestionario</td></tr>
+</tbody>
+</table>
+
+<h3>Autoevaluación con respuestas</h3>
+<ol>
+<li>Matriz de 12 ítems con 5 opciones. ¿Columnas? — <i>12.</i></li>
+<li>¿Qué devuelve <code>{sum(A.NAOK, B.NAOK)}</code> si A = 3 y B está oculta? — <i>3.</i></li>
+<li>Se quieren 80 personas de Ciencias y 80 de Derecho. ¿Cuántas cuotas? — <i>Dos.</i></li>
+<li>¿Qué fichero contiene respuestas: .lss o .lsa? — <i>.lsa.</i></li>
+<li>Encuesta cerrada y anonimizada: ¿se puede recordar solo a quienes faltan? — <i>Sí.</i></li>
+<li>¿Y saludar por su nombre dentro de la encuesta? — <i>No; <code>TOKEN:</code> requiere que no sea anónima.</i></li>
+<li>¿Qué se hace para cerrar la recogida conservando las respuestas visibles? — <i>Caducarla.</i></li>
+<li>Condición para quienes marcaron SQ003 en USO. — <i><code>USO_SQ003.NAOK == "Y"</code>.</i></li>
+<li>¿Se puede añadir una pregunta con la encuesta activa? — <i>No.</i></li>
+<li>¿Qué se llama primero en la API? — <i><code>get_session_key</code>.</i></li>
+</ol>
+
+<div class="caja clave" data-titulo="Estrategia para el examen">
+<ul>
+<li>Ante «¿se puede cambiar con la encuesta activa?», preguntarse si altera las <b>columnas</b>.</li>
+<li>En las expresiones, comprobar: código o texto, <code>==</code>, comillas, <code>and</code>/<code>or</code>.</li>
+<li>Si interviene el anonimato, descartar todo lo que exija unir persona y respuesta.</li>
+</ul>
+</div>

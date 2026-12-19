@@ -1,0 +1,274 @@
+### 51
+Q: ¿Cuál de las siguientes NO es una propiedad de un algoritmo?
+A) Ser finito.
+B) Depender de un lenguaje de programación concreto.
+C) Ser preciso.
+D) Producir al menos una salida.
+ANS: B
+EXP: El algoritmo es independiente del lenguaje en que después se codifique (B no es una propiedad).
+
+La A exige que termine. La C, que cada paso esté indicado sin ambigüedad. La D, que produzca algún resultado, aunque puede no tener entradas. El programa es quien depende del lenguaje.
+
+### 52
+Q: En un diagrama de flujo, ¿qué representa el rombo?
+A) Una decisión.
+B) Un proceso.
+C) Una entrada o salida de datos.
+D) El inicio o el fin.
+ANS: A
+EXP: El rombo contiene una pregunta, con una entrada y normalmente dos salidas, sí y no (A).
+
+La B se representa con un rectángulo. La C, con un romboide o paralelogramo, cuyo nombre se confunde con el rombo. La D, con un óvalo.
+
+### 53
+Q: ¿Qué es el pseudocódigo?
+A) Código máquina cifrado.
+B) El resultado de compilar un programa.
+C) Un lenguaje intermedio entre el natural y el de programación, que no se ejecuta directamente.
+D) Un lenguaje de cuarta generación.
+ANS: C
+EXP: Sirve para describir algoritmos con claridad, sin atarse a la sintaxis de un lenguaje (C).
+
+La A toma «pseudo» en un sentido equivocado. La B es el código objeto. La D se refiere a lenguajes reales, como SQL. El pseudocódigo tiene estructuras de control, pero no reglas estrictas.
+
+### 54
+Q: ¿Qué condición exige la búsqueda binaria?
+A) Que los datos sean numéricos.
+B) Que no haya datos repetidos.
+C) Que el número de datos sea potencia de 2.
+D) Que los datos estén ordenados.
+ANS: D
+EXP: Solo si están ordenados se puede descartar una mitad al comparar con el elemento central (D).
+
+La A no es necesaria: también funciona con textos ordenados. La B tampoco; con repetidos encontraría uno de ellos. La C facilita los cálculos teóricos, pero no es un requisito.
+
+### 55
+Q: En una lista ordenada de 1.000 elementos, ¿cuántas comparaciones hace como máximo la búsqueda binaria?
+A) 500.
+B) 10.
+C) 1.000.
+D) 100.
+ANS: B
+EXP: ⌊log₂ 1.000⌋ + 1 = 9 + 1 = 10, porque \(2^{10}=1.024>1.000\) (B).
+
+La A es, aproximadamente, la media de la búsqueda secuencial. La C, su peor caso. La D no corresponde a ningún cálculo. Con un millón de elementos bastarían 20.
+
+### 56
+Q: ¿Qué vector se obtiene después de la primera pasada de la ordenación por burbuja, de menor a mayor, sobre [6, 3, 8, 2]?
+A) [3, 6, 2, 8].
+B) [2, 3, 8, 6].
+C) [3, 6, 8, 2].
+D) [2, 3, 6, 8].
+ANS: A
+EXP: 6 y 3 se intercambian; 6 y 8, no; 8 y 2, sí: [3, 6, 2, 8] (A). El mayor queda al final.
+
+La B es la primera pasada del método de selección: intercambia el mínimo, 2, con el primero. La C, el primer paso de la inserción. La D es el resultado final.
+
+### 57
+Q: ¿Cuántas comparaciones hace la ordenación por selección con 10 elementos?
+A) 100.
+B) 10.
+C) 45.
+D) 90.
+ANS: C
+EXP: 9 + 8 + … + 1 = 10 · 9/2 = 45 (C).
+
+La A es n². La B, el número de elementos. La D olvida dividir entre 2. El número de comparaciones es el mismo aunque la lista ya esté ordenada, por lo que su mejor caso también es cuadrático.
+
+### 58
+Q: ¿Qué método de ordenación elige un pivote y reparte los elementos en menores y mayores?
+A) Mezcla.
+B) Inserción.
+C) Burbuja.
+D) Quicksort.
+ANS: D
+EXP: Quicksort, de Hoare, coloca el pivote en su lugar y ordena recursivamente las dos partes (D).
+
+La A divide por la mitad, sin pivote, y combina las mitades ordenadas. La B coloca cada elemento entre los ya ordenados. La C intercambia parejas contiguas.
+
+### 59
+Q: ¿Cuál es la complejidad de quicksort en el peor caso?
+A) O(n log n).
+B) O(n²).
+C) O(n).
+D) O(log n).
+ANS: B
+EXP: Si el pivote es siempre el menor o el mayor, las divisiones son muy desiguales y el coste es cuadrático (B).
+
+La A es su coste medio y el peor de la ordenación por mezcla. La C y la D son inalcanzables en el peor caso para un método basado en comparaciones.
+
+### 60
+Q: ¿Qué significa que un método de ordenación sea estable?
+A) Que conserva el orden relativo de los elementos con la misma clave.
+B) Que tarda siempre lo mismo.
+C) Que no usa memoria adicional.
+D) Que nunca produce errores.
+ANS: A
+EXP: Si había un orden previo entre los empatados, se mantiene (A). La inserción y la mezcla son estables.
+
+La B describe un tiempo independiente de los datos. La C, una ordenación en el propio lugar. La D no es un concepto técnico. La selección y quicksort, en su forma habitual, no son estables.
+
+### 61
+Q: ¿Qué complejidad tiene un algoritmo que realiza \(5n^2+100n+7\) operaciones?
+A) O(n).
+B) O(5n²+100n).
+C) O(n²).
+D) O(n³).
+ANS: C
+EXP: Se conserva el término que más crece y se eliminan las constantes: O(n²) (C).
+
+La A toma un término menor. La B no simplifica. La D sería una cota superior válida pero no ajustada; se pide el orden habitual. Para n = 1.000, el término cuadrático supone el 98 % del total.
+
+### 62
+Q: ¿Cuál es la complejidad de acceder a un elemento de un array por su índice?
+A) O(n).
+B) O(log n).
+C) O(n²).
+D) O(1).
+ANS: D
+EXP: La dirección se calcula con una operación, sea cual sea el tamaño: coste constante (D).
+
+La A es el acceso por posición en una lista enlazada, que debe recorrer los nodos. La B, una búsqueda binaria. La C, por ejemplo, la ordenación por burbuja.
+
+### 63
+Q: ¿Cuál es el orden correcto de crecimiento, de menor a mayor?
+A) O(1), O(n), O(log n), O(n²).
+B) O(log n), O(n), O(n log n), O(n²).
+C) O(n), O(n log n), O(log n), O(2ⁿ).
+D) O(n²), O(n log n), O(n), O(1).
+ANS: B
+EXP: El logaritmo crece más despacio que n; n log n está entre n y n² (B).
+
+La A y la C colocan mal el logarítmico, que va antes que el lineal. La D está en orden decreciente. La serie completa: 1, log n, n, n log n, n², n³, 2ⁿ, n!.
+
+### 64
+Q: ¿Qué complejidad tienen dos bucles de 1 a n, uno a continuación del otro?
+A) O(n).
+B) O(n²).
+C) O(2ⁿ).
+D) O(log n).
+ANS: A
+EXP: Los costes se suman: n + n = 2n, que es O(n) (A).
+
+La B corresponde a bucles anidados, en los que se multiplican. La C confunde 2n con 2ⁿ. La D aparece cuando la variable del bucle se duplica o se divide entre 2 en cada vuelta.
+
+### 65
+Q: Un algoritmo O(n²) tarda 3 segundos con 1.000 datos. ¿Cuánto tardará, aproximadamente, con 2.000?
+A) 6 segundos.
+B) 9 segundos.
+C) 12 segundos.
+D) 3 segundos.
+ANS: C
+EXP: Al duplicar n, el tiempo se multiplica por 2² = 4: 3 · 4 = 12 segundos (C).
+
+La A sería el resultado de un algoritmo lineal. La B eleva al cuadrado el tiempo. La D corresponde a un coste constante. Este razonamiento vale para tamaños grandes, donde domina el término cuadrático.
+
+### 66
+Q: ¿Qué técnica elige en cada paso la mejor opción inmediata, sin reconsiderarla?
+A) Vuelta atrás.
+B) Programación dinámica.
+C) Divide y vencerás.
+D) Algoritmo voraz.
+ANS: D
+EXP: El voraz o <i>greedy</i> es rápido, pero no garantiza siempre el óptimo (D).
+
+La A sí reconsidera: retrocede cuando una vía no sirve. La B guarda las soluciones de los subproblemas repetidos. La C divide el problema, resuelve las partes y las combina.
+
+### 67
+Q: ¿Qué paradigma describe qué se quiere obtener y no cómo hacerlo?
+A) El estructurado.
+B) El declarativo.
+C) El procedimental.
+D) El orientado a objetos.
+ANS: B
+EXP: El declarativo expresa el resultado deseado, como una consulta SQL o un programa en Prolog (B).
+
+La A, la C y la D se clasifican dentro del imperativo: indican los pasos que modifican el estado. Dentro del declarativo están el funcional y el lógico.
+
+### 68
+Q: ¿Qué lenguaje es representativo del paradigma lógico?
+A) Prolog.
+B) Java.
+C) Haskell.
+D) Pascal.
+ANS: A
+EXP: Prolog se basa en hechos, reglas e inferencia (A).
+
+La B es orientado a objetos. La C, funcional puro. La D, estructurado y procedimental. La pareja Prolog-Haskell es la que más se confunde, porque ambos son declarativos.
+
+### 69
+Q: En la programación orientada a objetos, una clase es:
+A) Un objeto concreto creado en memoria.
+B) Una función sin parámetros.
+C) Una plantilla que define atributos y métodos comunes.
+D) Una variable global.
+ANS: C
+EXP: La clase es el molde y el objeto, cada una de sus instancias (C).
+
+La A define el objeto. La B y la D son elementos de otros paradigmas. Ejemplo: Encuesta es la clase; la encuesta de una asignatura en un curso concreto es un objeto.
+
+### 70
+Q: Ocultar los detalles internos de un objeto y permitir el acceso solo mediante métodos públicos se llama:
+A) Polimorfismo.
+B) Herencia.
+C) Recursividad.
+D) Encapsulamiento.
+ANS: D
+EXP: El encapsulamiento reúne datos y operaciones y protege el interior (D).
+
+La A permite que un mismo mensaje produzca comportamientos distintos. La B, que una clase adquiera las características de otra. La C no es un pilar de la orientación a objetos, sino una técnica de llamada.
+
+### 71
+Q: Una clase hija redefine un método heredado, con los mismos parámetros. Esto se llama:
+A) Sobrecarga.
+B) Sobrescritura.
+C) Instanciación.
+D) Composición.
+ANS: B
+EXP: La sobrescritura u <i>overriding</i> cambia el comportamiento heredado (B).
+
+La A define varios métodos con el mismo nombre y distintos parámetros. La C es la creación de un objeto. La D expresa que un objeto contiene otros, una relación «tiene un». La pareja sobrecarga-sobrescritura es la trampa.
+
+### 72
+Q: ¿Qué concepto permite enviar el mismo mensaje a objetos de distintas clases y obtener comportamientos diferentes?
+A) Polimorfismo.
+B) Abstracción.
+C) Encapsulamiento.
+D) Compilación.
+ANS: A
+EXP: Cada objeto responde según su propia clase (A).
+
+La B consiste en quedarse con lo esencial. La C, en proteger el interior. La D es ajena a la orientación a objetos. Ejemplo: el método «resumen» calcula una media en una pregunta Likert y un recuento en una de sí o no.
+
+### 73
+Q: ¿Qué relación expresa mejor la herencia?
+A) «Tiene un».
+B) «Usa un».
+C) «Es un».
+D) «Depende de».
+ANS: C
+EXP: Una pregunta Likert es una pregunta: la clase hija es un caso particular de la clase padre (C).
+
+La A describe la composición: un cuestionario tiene preguntas. La B y la D expresan dependencias más débiles. Usar la herencia cuando la relación es «tiene un» es un error de diseño frecuente.
+
+### 74
+Q: En la programación funcional, una función pura:
+A) Modifica variables globales.
+B) No recibe argumentos.
+C) Solo devuelve números enteros.
+D) Da siempre el mismo resultado con los mismos argumentos y no tiene efectos laterales.
+ANS: D
+EXP: Su resultado depende únicamente de los argumentos (D), lo que facilita probarla y combinarla.
+
+La A es un efecto lateral, justo lo contrario. La B no tiene sentido: suele recibirlos. La C limita sin motivo el tipo del resultado. Una función que devuelve la hora actual, por ejemplo, no es pura.
+
+### 75
+Q: ¿Qué es UML?
+A) Un lenguaje de programación orientado a objetos.
+B) Un lenguaje gráfico de modelado.
+C) Una metodología de desarrollo ágil.
+D) Un sistema de control de versiones.
+ANS: B
+EXP: El lenguaje unificado de modelado sirve para representar sistemas con diagramas de clases, de casos de uso o de secuencia (B).
+
+La A es falsa: con UML no se programa. La C confunde la notación con el método de trabajo. La D corresponde a herramientas como Git.

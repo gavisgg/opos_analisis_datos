@@ -1,0 +1,298 @@
+### 26
+Q: Según el teorema de Böhm y Jacopini, ¿qué estructuras bastan para escribir cualquier algoritmo?
+A) Secuencia, selección y salto incondicional.
+B) Funciones, procedimientos y recursividad.
+C) Clases, objetos y herencia.
+D) Secuencia, selección e iteración.
+ANS: D
+EXP: Es el fundamento de la programación estructurada (D). Con ellas, la instrucción GOTO resulta innecesaria.
+
+La A incluye precisamente el salto que se puede evitar. La B enumera elementos de la programación modular, útiles pero no imprescindibles. La C pertenece a la orientación a objetos.
+
+### 27
+Q: ¿Cuántas veces se ejecuta, como mínimo, el cuerpo de un bucle «repetir… hasta que»?
+A) 0.
+B) 2.
+C) 1.
+D) Depende de la condición inicial.
+ANS: C
+EXP: La condición se comprueba después del cuerpo, que se ejecuta al menos una vez (C).
+
+La A es propia del «mientras», que comprueba antes. La B no tiene base. La D también se refiere al «mientras»: en el «repetir», la condición inicial no influye en la primera vuelta.
+
+### 28
+Q: ¿Cuántas veces se ejecuta el cuerpo de este bucle?
+<pre><code>i ← 10
+Mientras i > 0 hacer
+    i ← i - 3
+FinMientras</code></pre>
+A) 3.
+B) 4.
+C) 5.
+D) Infinitas.
+ANS: B
+EXP: i vale 10, 7, 4 y 1 al entrar: cuatro vueltas. Tras la cuarta vale −2 y la condición es falsa (B).
+
+La A se detiene en 1, que todavía es mayor que 0. La C cuenta una entrada con −2. La D se produciría si la condición fuera <code>i ≠ 0</code>: de 1 pasa a −2 y nunca vale 0.
+
+### 29
+Q: ¿Cuántas vueltas da <code>Para i de 3 a 18 con paso 4</code>?
+A) 4.
+B) 3.
+C) 15.
+D) 5.
+ANS: A
+EXP: ⌊(18 − 3)/4⌋ + 1 = ⌊3,75⌋ + 1 = 4: los valores 3, 7, 11 y 15 (A).
+
+La B olvida el «+ 1», el típico error por uno. La C es la diferencia entre los extremos. La D añadiría el 19, que supera el límite.
+
+### 30
+Q: ¿Qué valor escribe este fragmento?
+<pre><code>s ← 0
+Para i de 1 a 5
+    Si i mod 2 = 0 entonces s ← s + i
+FinPara
+Escribir s</code></pre>
+A) 15.
+B) 9.
+C) 2.
+D) 6.
+ANS: D
+EXP: Suma solo los números pares: 2 + 4 = 6 (D).
+
+La A suma todos, de 1 a 5. La B, los impares: 1 + 3 + 5. La C cuenta los pares en lugar de sumarlos, lo que haría <code>s ← s + 1</code>. La condición <code>i mod 2 = 0</code> identifica los pares.
+
+### 31
+Q: ¿Cuántas veces se ejecuta la instrucción interior?
+<pre><code>Para i de 1 a 6
+    Para j de 1 a 4
+        instrucción
+    FinPara
+FinPara</code></pre>
+A) 10.
+B) 6.
+C) 24.
+D) 4.
+ANS: C
+EXP: Por cada una de las 6 vueltas del exterior se completan las 4 del interior: 24 (C).
+
+La A suma los recorridos, que sería lo correcto con bucles seguidos. La B y la D cuentan solo uno de los dos. Si el límite de j fuera i, el total sería 1 + 2 + … + 6 = 21.
+
+### 32
+Q: ¿Qué hace la instrucción <code>continue</code> dentro de un bucle?
+A) Sale del bucle.
+B) Salta a la siguiente iteración.
+C) Repite la iteración actual.
+D) Termina el programa.
+ANS: B
+EXP: Abandona el resto del cuerpo y continúa con la vuelta siguiente (B).
+
+La A es el efecto de <code>break</code>. La C no corresponde a ninguna instrucción habitual. La D se consigue con instrucciones como <code>exit</code>. En R, el equivalente de <code>continue</code> se llama <code>next</code>.
+
+### 33
+Q: Un programa clasifica notas con estas condiciones, en este orden: si nota >= 5, «Aprobado»; si no, si nota >= 9, «Sobresaliente»; si no, «Suspenso». ¿Qué muestra para un 9,5?
+A) Aprobado.
+B) Sobresaliente.
+C) Suspenso.
+D) Aprobado y Sobresaliente.
+ANS: A
+EXP: Se ejecuta la rama de la primera condición verdadera, y 9,5 cumple nota >= 5 (A).
+
+La B es lo deseado, pero exige empezar por la condición más restrictiva. La C solo se alcanza si fallan todas. La D es imposible en una selección encadenada: se ejecuta una sola rama.
+
+### 34
+Q: ¿Qué diferencia hay entre una función y un procedimiento?
+A) La función no admite parámetros.
+B) El procedimiento siempre es recursivo.
+C) Solo el procedimiento puede llamarse varias veces.
+D) La función devuelve un valor asociado a su nombre y el procedimiento, no.
+ANS: D
+EXP: Por eso la función se usa dentro de expresiones y el procedimiento, como una instrucción (D).
+
+La A es falsa: ambos admiten parámetros. La B no guarda relación con la definición. La C contradice la finalidad de los subprogramas, que es reutilizarse. En VBA se distinguen con <code>Function</code> y <code>Sub</code>.
+
+### 35
+Q: Los parámetros que aparecen en la definición de un subprograma se llaman:
+A) Actuales.
+B) Globales.
+C) Formales.
+D) Reales.
+ANS: C
+EXP: Son los nombres con los que el subprograma maneja los datos que recibirá (C).
+
+La A y la D son sinónimos y designan los valores que se envían en la llamada, también llamados argumentos. La B se refiere a variables visibles en todo el programa, no a parámetros.
+
+### 36
+Q: ¿Qué escribe este programa si el parámetro se pasa por valor?
+<pre><code>Procedimiento sumar(x)
+    x ← x + 5
+FinProcedimiento
+n ← 3
+sumar(n)
+Escribir n</code></pre>
+A) 8.
+B) 3.
+C) 5.
+D) Un error.
+ANS: B
+EXP: x es una copia de n: el cambio no afecta al original, que sigue valiendo 3 (B).
+
+La A sería el resultado con paso por referencia. La C es la cantidad que se suma. La D no se produce. En VBA, el paso predeterminado es por referencia, por lo que allí escribiría 8 si no se indica <code>ByVal</code>.
+
+### 37
+Q: En un buen diseño modular se busca:
+A) Alta cohesión y bajo acoplamiento.
+B) Baja cohesión y alto acoplamiento.
+C) Alta cohesión y alto acoplamiento.
+D) Baja cohesión y bajo acoplamiento.
+ANS: A
+EXP: Cada módulo debe tener una tarea bien definida (cohesión alta) y depender poco de los demás (acoplamiento bajo): opción A.
+
+La B es el peor caso. La C dificulta los cambios, porque se propagan entre módulos. La D produce módulos independientes, pero con tareas mezcladas.
+
+### 38
+Q: ¿Qué elemento evita que un algoritmo recursivo se llame indefinidamente?
+A) La variable global.
+B) El acumulador.
+C) El parámetro actual.
+D) El caso base.
+ANS: D
+EXP: El caso base se resuelve directamente, sin otra llamada (D). Además, cada llamada debe acercarse a él.
+
+La A no es necesaria y suele desaconsejarse. La B es propia de los bucles. La C es el valor enviado en la llamada; debe reducirse, pero no detiene el proceso por sí mismo. Sin caso base se desborda la pila.
+
+### 39
+Q: ¿Qué devuelve f(4)?
+<pre><code>Función f(n)
+    Si n = 1 entonces devolver 1
+    si no devolver n + f(n - 1)
+FinFunción</code></pre>
+A) 24.
+B) 4.
+C) 10.
+D) 7.
+ANS: C
+EXP: 4 + f(3) = 4 + 3 + 2 + 1 = 10 (C): suma los enteros de 1 a n.
+
+La A es 4!, que se obtendría al multiplicar en lugar de sumar. La B se queda en la primera llamada. La D solo realiza una llamada recursiva, 4 + 3. La fórmula directa es n(n + 1)/2.
+
+### 40
+Q: ¿Cuántas llamadas a la función se hacen en total al calcular factorial(5), si el caso base es n = 0?
+A) 5.
+B) 6.
+C) 120.
+D) 4.
+ANS: B
+EXP: Se llama con 5, 4, 3, 2, 1 y 0: seis llamadas, n + 1 (B).
+
+La A olvida la primera llamada o el caso base. La C es el valor de 5!. La D se detendría en n = 2. Cada llamada ocupa una entrada en la pila hasta que se resuelve la siguiente.
+
+### 41
+Q: ¿Qué característica tiene un array?
+A) Elementos del mismo tipo en posiciones contiguas, con acceso directo por índice.
+B) Elementos de distinto tipo a los que se accede por el nombre.
+C) Nodos enlazados mediante punteros.
+D) Acceso solo al último elemento introducido.
+ANS: A
+EXP: La contigüidad permite calcular la dirección de cualquier elemento (A).
+
+La B describe un registro. La C, una lista enlazada. La D, una pila. Como contrapartida del acceso directo, insertar en medio de un array obliga a desplazar los elementos siguientes.
+
+### 42
+Q: Un vector empieza en la dirección 2000, cada elemento ocupa 8 bytes y los índices empiezan en 0. ¿En qué dirección está v[6]?
+A) 2006.
+B) 2040.
+C) 2056.
+D) 2048.
+ANS: D
+EXP: Base más índice por tamaño: 2000 + 6 · 8 = 2048 (D).
+
+La A olvida multiplicar por el tamaño. La B es la de v[5], el sexto elemento. La C, la de v[7]. El cálculo no depende de cuántos elementos haya: por eso el acceso cuesta siempre lo mismo.
+
+### 43
+Q: En R, ¿cuál es el índice del primer elemento de un vector?
+A) 0.
+B) −1.
+C) 1.
+D) Depende de la longitud.
+ANS: C
+EXP: En R, los índices empiezan en 1 (C), como en MATLAB y Fortran.
+
+La A corresponde a Python, C, Java y JavaScript. La B, en Python, señala el último elemento; en R, un índice negativo excluye ese elemento. La D no se cumple en ningún lenguaje habitual.
+
+### 44
+Q: Se apilan, en este orden, 5, 8 y 2; se desapila un elemento; se apila 9. ¿Qué elemento sale en el siguiente desapilado?
+A) 9.
+B) 5.
+C) 8.
+D) 2.
+ANS: A
+EXP: Sale primero el 2; quedan 5 y 8, y encima se coloca el 9, que es el siguiente en salir (A).
+
+La B sería correcta en una cola, porque es el primero que entró. La C saldrá después del 9. La D ya había salido. Una pila es LIFO: último en entrar, primero en salir.
+
+### 45
+Q: ¿Qué estructura es la adecuada para atender peticiones por orden de llegada?
+A) Una pila.
+B) Una cola.
+C) Un árbol.
+D) Un registro.
+ANS: B
+EXP: La cola es FIFO: el primero en entrar es el primero en salir (B).
+
+La A atendería antes la última petición. La C organiza datos de forma jerárquica. La D reúne datos de distinto tipo sobre una entidad. Un ejemplo típico es la cola de impresión.
+
+### 46
+Q: ¿Qué estructura usa el sistema para gestionar las llamadas a subprogramas?
+A) Una cola.
+B) Una tabla hash.
+C) Un grafo.
+D) Una pila.
+ANS: D
+EXP: La última función llamada es la primera en terminar: orden LIFO (D). De ahí el nombre de pila de ejecución.
+
+La A terminaría antes la primera llamada, que está esperando a las demás. La B y la C no reflejan ese orden. Si hay demasiadas llamadas recursivas, la pila se desborda.
+
+### 47
+Q: ¿Cuál es el recorrido en preorden de un árbol con raíz 8, hijo izquierdo 3 (con hijos 1 y 6) e hijo derecho 10?
+A) 1, 3, 6, 8, 10.
+B) 1, 6, 3, 10, 8.
+C) 8, 3, 1, 6, 10.
+D) 8, 3, 10, 1, 6.
+ANS: C
+EXP: Preorden: raíz, subárbol izquierdo y subárbol derecho: 8, 3, 1, 6, 10 (C).
+
+La A es el inorden, ordenado por tratarse de un árbol binario de búsqueda. La B, el postorden, con la raíz al final. La D, el recorrido por niveles.
+
+### 48
+Q: ¿Qué recorrido de un árbol binario de búsqueda da los valores ordenados de menor a mayor?
+A) Inorden.
+B) Preorden.
+C) Postorden.
+D) Por niveles.
+ANS: A
+EXP: Primero se visitan los menores (izquierda), después la raíz y luego los mayores (A).
+
+La B empieza por la raíz, que no es el menor valor en general. La C termina en la raíz. La D recorre cada nivel completo. El prefijo indica la posición de la raíz: antes, en medio o después.
+
+### 49
+Q: ¿Cuántos nodos puede tener como máximo un árbol binario de altura 3, si la raíz está en el nivel 0?
+A) 8.
+B) 15.
+C) 7.
+D) 16.
+ANS: B
+EXP: Los niveles 0 a 3 contienen como máximo 1, 2, 4 y 8 nodos: 15, es decir, \(2^4-1\) (B).
+
+La A cuenta solo el último nivel. La C corresponde a la altura 2. La D olvida restar 1. Si la raíz se numerara como nivel 1, la altura 3 daría 7 nodos: hay que fijarse en el convenio.
+
+### 50
+Q: En una tabla hash, dos claves distintas a las que corresponde la misma posición producen:
+A) Un desbordamiento.
+B) Una excepción.
+C) Un ciclo.
+D) Una colisión.
+ANS: D
+EXP: La función de dispersión asigna la misma posición a ambas: colisión (D). Se resuelve por encadenamiento o direccionamiento abierto.
+
+La A se produce al superar la capacidad de una estructura o de un tipo. La B es un suceso anómalo durante la ejecución; la colisión es normal y está prevista. La C es un concepto de grafos.

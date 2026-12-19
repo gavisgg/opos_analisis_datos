@@ -1,0 +1,249 @@
+### 76
+Q: ¿Qué hipótesis nula contrasta la prueba ji cuadrado aplicada a una tabla de contingencia?
+A) Que las medias de las dos variables son iguales.
+B) Que las dos variables son independientes.
+C) Que las dos variables son cuantitativas.
+D) Que la asociación entre las variables es perfecta.
+ANS: B
+EXP: Se comparan las frecuencias observadas con las que habría si no existiera relación: \(H_0\) es la independencia (B).
+La A es propia de una prueba t o de un ANOVA; con categorías no hay medias. La C no es una hipótesis, sino una descripción errónea de los datos. La D es lo contrario de la hipótesis nula.
+
+### 77
+Q: ¿Cuántos grados de libertad tiene la ji cuadrado de una tabla de 4 filas y 5 columnas?
+A) 12
+B) 20
+C) 19
+D) 9
+ANS: A
+EXP: \((f-1)(c-1) = 3\cdot4 = 12\) (A).
+La B es el número de celdas. La C es el número de celdas menos uno. La D es la suma de filas y columnas.
+
+### 78
+Q: En una celda, la frecuencia observada es 30 y la esperada 20. Su contribución a la ji cuadrado es:
+A) 10
+B) 0,5
+C) 3,33
+D) 5
+ANS: D
+EXP: \(\frac{(30-20)^2}{20} = \frac{100}{20} = 5\) (D).
+La A es solo la diferencia. La B divide la diferencia por la esperada sin elevarla al cuadrado. La C divide el cuadrado por la frecuencia observada en lugar de por la esperada.
+
+### 79
+Q: Una tabla 3×2 con 200 casos da \(\chi^2 = 8\). La V de Cramer es:
+A) 0,04
+B) 0,14
+C) 0,20
+D) 0,08
+ANS: C
+EXP: \(V = \sqrt{\frac{\chi^2}{n\cdot\min(f-1,c-1)}} = \sqrt{\frac{8}{200\cdot1}} = \sqrt{0{,}04} = 0{,}20\) (C).
+La A olvida la raíz cuadrada. La B utiliza un mínimo de 2 en vez de 1 (\(\sqrt{0{,}02}\)). La D no responde a la fórmula: multiplica 0,04 por 2.
+
+### 80
+Q: Si se duplican todos los casos de una tabla de contingencia manteniendo las proporciones:
+A) La ji cuadrado se duplica y la V de Cramer no cambia.
+B) Ninguna de las dos cambia.
+C) Las dos se duplican.
+D) La V de Cramer se duplica y la ji cuadrado no cambia.
+ANS: A
+EXP: La ji cuadrado crece en proporción al tamaño de la muestra; la V divide por \(n\) y lo compensa (A). Por eso la primera no sirve para medir intensidad.
+La B ignora el efecto del tamaño. La C haría que V pudiera superar 1. La D invierte el comportamiento de ambas.
+
+### 81
+Q: En una tabla 2×2 con muy pocas observaciones y frecuencias esperadas menores que 5, lo adecuado es utilizar:
+A) ANOVA de un factor.
+B) La prueba exacta de Fisher.
+C) El coeficiente de Pearson.
+D) La prueba de Levene.
+ANS: B
+EXP: La aproximación de la ji cuadrado no es fiable con esperadas pequeñas; la prueba exacta calcula directamente las probabilidades (B).
+La A requiere una variable dependiente cuantitativa. La C mide relación lineal entre variables cuantitativas. La D contrasta la igualdad de varianzas.
+
+### 82
+Q: De 60 estudiantes que asistieron a tutorías aprobaron 40; de 70 que no asistieron, 30. La odds ratio de aprobar es:
+A) 1,56
+B) 1,33
+C) 0,38
+D) 2,67
+ANS: D
+EXP: Odds: \(40/20 = 2\) y \(30/40 = 0{,}75\); \(OR = 2/0{,}75 = 2{,}67\) (D).
+La A es el riesgo relativo, cociente de probabilidades (0,667/0,429). La B compara solo el número de aprobados (40/30). La C es el inverso de la odds ratio, referida a no asistir.
+
+### 83
+Q: El análisis de correspondencias se aplica a:
+A) Variables cuantitativas con distribución normal.
+B) Una variable dependiente binaria.
+C) Tablas de contingencia de variables categóricas.
+D) Series temporales.
+ANS: C
+EXP: Representa en un mapa las categorías de filas y columnas de una tabla de frecuencias: es el «ACP de los datos categóricos» (C).
+La A es el terreno del ACP y del factorial. La B, el de la regresión logística. La D exige técnicas específicas ajenas al tema.
+
+### 84
+Q: En el análisis de correspondencias, la inercia total es igual a:
+A) \(\chi^2\cdot n\)
+B) \(\chi^2/n\)
+C) \(n/\chi^2\)
+D) La suma de las cargas factoriales.
+ANS: B
+EXP: La inercia mide la dispersión de los perfiles y equivale a la ji cuadrado dividida por el total de casos (B).
+La A y la C alteran la operación: la primera crecería con el cuadrado del tamaño muestral y la segunda disminuiría con la asociación. La D es un concepto del análisis factorial.
+
+### 85
+Q: Para estudiar la relación simultánea entre tres variables categóricas sin distinguir una dependiente, se utilizan:
+A) Modelos log-lineales.
+B) Regresión lineal simple.
+C) ANCOVA.
+D) Prueba t de Student.
+ANS: A
+EXP: Los modelos log-lineales expresan el logaritmo de las frecuencias como suma de efectos e interacciones entre variables categóricas (A).
+La B y la C exigen una variable dependiente cuantitativa. La D compara las medias de dos grupos.
+
+### 86
+Q: En una salida de SPSS aparece: «Entre grupos: gl = 3; Dentro de grupos: gl = 76; Sig. = ,210». Se concluye que:
+A) Hay 3 grupos y las medias difieren.
+B) Hay 4 grupos y las medias difieren.
+C) Hay 76 casos y no hay diferencias significativas.
+D) Hay 4 grupos, 80 casos y no se rechaza la igualdad de medias.
+ANS: D
+EXP: \(k = 3+1 = 4\); \(n = 76+4 = 80\); \(0{,}210 > 0{,}05\): no se rechaza \(H_0\) (D).
+La A toma los grados de libertad como número de grupos e interpreta mal la significación. La B acierta los grupos, pero no la decisión. La C confunde los grados de libertad con el número de casos.
+
+### 87
+Q: ¿En cuál de estas pruebas interesa, normalmente, obtener un p-valor menor que 0,05?
+A) Levene, antes de un ANOVA.
+B) M de Box, en un discriminante.
+C) Esfericidad de Bartlett, antes de un análisis factorial.
+D) Mauchly, en un diseño de medidas repetidas.
+ANS: C
+EXP: Interesa rechazar que la matriz de correlaciones sea la identidad, porque sin correlaciones no hay factores (C).
+La A, la B y la D contrastan supuestos (varianzas iguales, covarianzas iguales y esfericidad): se desea un p-valor alto, que no obligue a rechazarlos.
+
+### 88
+Q: En SPSS, la significación de un contraste aparece como «,000». Debe interpretarse como:
+A) p < 0,0005, no como una probabilidad exactamente nula.
+B) Probabilidad cero de error.
+C) Un error del programa.
+D) Que la hipótesis nula es cierta.
+ANS: A
+EXP: El programa redondea a tres decimales; se informa como p < 0,001 (A).
+La B es falsa: siempre existe alguna probabilidad de obtener ese resultado por azar. La C no procede: es el formato habitual. La D es la conclusión contraria, ya que un p-valor tan pequeño lleva a rechazarla.
+
+### 89
+Q: Se tienen 20 indicadores muy correlacionados y se necesitan 2 o 3 índices incorrelacionados que los resuman. La técnica indicada es:
+A) ANOVA factorial.
+B) Componentes principales.
+C) Análisis discriminante.
+D) Ji cuadrado.
+ANS: B
+EXP: Es exactamente el objetivo del ACP: reducción de la dimensión con componentes incorrelacionadas (B).
+La A, pese a su nombre, compara medias según varios factores; no resume variables. La C clasifica casos en grupos conocidos. La D estudia la asociación entre dos variables categóricas.
+
+### 90
+Q: Se quiere predecir si un estudiante abandonará (sí/no) a partir de su nota de acceso, sexo y tipo de beca. Lo más apropiado es:
+A) ANOVA de un factor.
+B) Análisis factorial.
+C) Conglomerados jerárquicos.
+D) Regresión logística binaria.
+ANS: D
+EXP: La variable dependiente es dicotómica y hay predictores cuantitativos y categóricos: regresión logística (D).
+La A tiene una dependiente cuantitativa. La B no predice nada. La C descubriría grupos desconocidos, y aquí el abandono es un hecho conocido en los datos. El discriminante tampoco sería ideal, por los predictores categóricos.
+
+### 91
+Q: ¿Qué función de R ejecuta un análisis de componentes principales?
+A) <code>aov()</code>
+B) <code>hclust()</code>
+C) <code>prcomp()</code>
+D) <code>chisq.test()</code>
+ANS: C
+EXP: <code>prcomp(x, scale. = TRUE)</code> realiza el ACP; con ese argumento tipifica las variables, es decir, usa correlaciones (C).
+La A ajusta un ANOVA. La B efectúa conglomerados jerárquicos. La D, la prueba ji cuadrado.
+
+### 92
+Q: En un ANOVA de dos factores con 3 y 4 niveles, los grados de libertad de la interacción son:
+A) 12
+B) 6
+C) 7
+D) 5
+ANS: B
+EXP: \((a-1)(b-1) = 2\cdot3 = 6\) (B).
+La A es el número de combinaciones de niveles. La C suma los niveles. La D suma los grados de libertad de los dos efectos principales (2 + 3).
+
+### 93
+Q: En un ANOVA con dos factores, el error tiene \(SC = 8\) y el factor B, \(SC = 24\). El eta cuadrado parcial de B es:
+A) 0,75
+B) 3
+C) 0,25
+D) 0,33
+ANS: A
+EXP: \(\eta_p^2 = \frac{SC_B}{SC_B + SC_{error}} = \frac{24}{32} = 0{,}75\) (A).
+La B es el cociente entre ambas sumas, sin sumar en el denominador. La C es la proporción complementaria, la del error. La D divide el error por la suma de B.
+
+### 94
+Q: Un resultado con \(p = 0{,}03\) y \(\eta^2 = 0{,}002\) en una encuesta a 20.000 personas se interpreta como:
+A) Diferencia grande e importante.
+B) Ausencia de diferencias significativas.
+C) Error de cálculo, porque los dos valores son incompatibles.
+D) Diferencia estadísticamente significativa, pero de magnitud irrelevante.
+ANS: D
+EXP: Con muestras enormes, diferencias minúsculas resultan significativas; el factor solo explica el 0,2 % de la variabilidad (D).
+La A confunde significación con importancia. La B es falsa: 0,03 es menor que 0,05. La C también, porque los dos valores miden cosas distintas y pueden darse juntos.
+
+### 95
+Q: Si todas las medias de los grupos son iguales en la población, el estadístico F del ANOVA tenderá a estar próximo a:
+A) 0
+B) −1
+C) 1
+D) 100
+ANS: C
+EXP: En ese caso, las dos medias cuadráticas estiman la misma varianza, la del error, y su cociente ronda 1 (C).
+La A exigiría que las medias muestrales fueran idénticas, cosa que el azar casi nunca permite. La B es imposible, porque F no es negativa. La D apuntaría a diferencias enormes entre grupos.
+
+### 96
+Q: ¿Qué afirmación sobre los conglomerados jerárquicos aglomerativos es correcta?
+A) Una vez unidos, dos casos ya no se separan en los pasos siguientes.
+B) Parten de un único grupo que se va dividiendo.
+C) Son los más indicados para cientos de miles de casos.
+D) Exigen fijar el número de grupos antes de empezar.
+ANS: A
+EXP: Las fusiones son irreversibles (A), uno de los inconvenientes de estos métodos frente a k-medias.
+La B describe los divisivos. La C es falsa: hay que calcular las distancias entre todos los pares. La D es propia de k-medias; aquí el número se decide al cortar el dendrograma.
+
+### 97
+Q: En el análisis discriminante, la correlación canónica de una función es 0,8. ¿Qué proporción de la varianza de las puntuaciones discriminantes explican los grupos?
+A) 80 %
+B) 64 %
+C) 36 %
+D) 20 %
+ANS: B
+EXP: Es el cuadrado: \(0{,}8^2 = 0{,}64\) (B), equivalente a un eta cuadrado.
+La A olvida elevar al cuadrado. La C es la lambda de Wilks cuando hay una sola función, \(1-0{,}64\), la parte no explicada. La D es la diferencia entre 1 y la correlación, sin significado.
+
+### 98
+Q: En un análisis factorial de 5 variables, ¿cuántos grados de libertad tiene la prueba de esfericidad de Bartlett?
+A) 5
+B) 20
+C) 4
+D) 10
+ANS: D
+EXP: \(\frac{p(p-1)}{2} = \frac{5\cdot4}{2} = 10\), el número de correlaciones distintas (D).
+La A es el número de variables. La B cuenta cada correlación dos veces. La C resta uno al número de variables, como en un ANOVA.
+
+### 99
+Q: Tras un ANOVA, Levene resulta significativa (p = 0,01). ¿Qué combinación es la más adecuada?
+A) F clásica y Tukey.
+B) Ignorar el resultado y usar LSD.
+C) F de Welch y comparaciones de Games–Howell.
+D) Varimax y Kaiser.
+ANS: C
+EXP: Al no poder suponer varianzas iguales se recurre a la F de Welch y a Games–Howell, que no exigen ese supuesto (C).
+La A requiere homocedasticidad. La B añade, además, una prueba que no controla el error acumulado. La D mezcla conceptos del análisis factorial.
+
+### 100
+Q: En k-medias, al añadir un conglomerado más (aumentar \(k\)), la suma de cuadrados intragrupos óptima:
+A) Nunca aumenta; normalmente disminuye.
+B) Siempre aumenta.
+C) Permanece constante.
+D) Se hace negativa.
+ANS: A
+EXP: Con más centros, los casos quedan igual o más cerca del suyo; con tantos grupos como casos sería 0 (A). Por eso no basta con minimizarla y se busca el codo.
+La B y la C contradicen ese razonamiento. La D es imposible en una suma de cuadrados.

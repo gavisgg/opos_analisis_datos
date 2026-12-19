@@ -1,0 +1,414 @@
+<h2>Introducción y mapa del tema</h2>
+
+<p>El tema 10 del temario pide conocer la <b>implementación, configuración y gestión de encuestas en línea con herramientas de código abierto</b> y, en concreto, <span class="term">LimeSurvey</span>: sus funcionalidades principales, los tipos de preguntas, la lógica condicional, la gestión de participantes y la explotación de resultados. El enunciado oficial en valenciano es: <span class="val">«Implementació, configuració i gestió d'enquestes en línia amb eines de codi obert. LimeSurvey: funcionalitats principals, tipus de preguntes, lògica condicional, gestió de participants i explotació de resultats.»</span></p>
+
+<p>Es un tema <b>eminentemente práctico</b>: no hay norma que memorizar, sino el comportamiento real de un programa. El examen suele preguntar de cuatro maneras:</p>
+<ul>
+<li><b>Elección de herramienta:</b> «¿qué tipo de pregunta usarías para…?», «¿qué formato de exportación permite…?».</li>
+<li><b>Consecuencias de un ajuste:</b> «¿qué ocurre si se activan las respuestas anonimizadas?», «¿qué se pierde al desactivar una encuesta?».</li>
+<li><b>Lectura de expresiones:</b> «¿cuándo se muestra una pregunta cuya condición es <code>edad &gt;= 18 and sexo == "F"</code>?».</li>
+<li><b>Datos concretos:</b> extensiones de fichero (<code>.lss</code>, <code>.lsa</code>…), códigos de tipo de pregunta, nombres de marcadores de correo (<code>{SURVEYURL}</code>), licencia, requisitos.</li>
+</ul>
+
+<h3>Qué versión se estudia y cómo se nombra cada cosa</h3>
+
+<p>LimeSurvey se distribuye en dos ediciones: <span class="term">LimeSurvey Community Edition (CE)</span>, que cada organización instala en su propio servidor, y <span class="term">LimeSurvey Cloud</span>, alojada por la empresa LimeSurvey GmbH. El programa es el mismo; cambia quién lo aloja y lo mantiene.</p>
+
+<p>En este tema se describe el programa tal como lo documenta el manual oficial en la fecha de la convocatoria (noviembre de 2026), teniendo en cuenta que conviven varias líneas:</p>
+
+<table>
+<thead><tr><th>Línea</th><th>Situación</th><th>Rasgos que conviene conocer</th></tr></thead>
+<tbody>
+<tr><td><b>2.x</b> (2012–2017)</td><td>Histórica</td><td>Reescritura sobre el <i>framework</i> Yii; «plantillas» (<i>templates</i>) en lugar de temas; se hablaba de <i>tokens</i> y de «Gestor de expresiones» (<i>Expression Manager</i>).</td></tr>
+<tr><td><b>3.x</b> (desde diciembre de 2017)</td><td>Histórica, aún muy extendida</td><td>Nuevo sistema de <b>temas</b> basado en <b>Twig</b> con herencia; interfaz de administración renovada con barra lateral (pestañas «Configuración» y «Estructura»).</td></tr>
+<tr><td><b>4.x y 5.x</b></td><td>Históricas</td><td>Cifrado de datos personales, roles de usuario, nuevo gestor de usuarios; el motor pasa a llamarse <b>ExpressionScript</b>; «tokens» pasa a llamarse «participantes de la encuesta» y «código de acceso».</td></tr>
+<tr><td><b>6.x</b></td><td>Línea anterior (fin de soporte de CE: 31 de agosto de 2026)</td><td>Interfaz de administración rediseñada; tema por defecto <i>Fruity TwentyThree</i>. Es la interfaz que el manual llama hoy <b>«editor clásico»</b>.</td></tr>
+<tr><td><b>7.x</b> (7.0 publicada en abril de 2026)</td><td><b>Actual</b></td><td>Incorpora en CE el <b>«nuevo editor»</b> (antes solo en Cloud), que es el que se abre por defecto; el editor clásico sigue disponible y ambos trabajan sobre las mismas encuestas. Cambian los nombres internos de tablas y columnas de respuestas.</td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="Convención de este tema">
+<p>Los conceptos (tipos de pregunta, condiciones, participantes, cuotas, exportaciones…) son <b>los mismos en todas las versiones</b>. Lo que cambia es dónde está cada botón. Aquí se usan los nombres de menús del <b>editor clásico</b> (el de las versiones 3.x a 6.x, que sigue existiendo en 7.x) en castellano, con el término inglés entre paréntesis la primera vez, y se indica aparte lo que cambia en el nuevo editor de la versión 7. La traducción al castellano de algunos rótulos varía ligeramente de una versión a otra (por ejemplo «Respuestas anonimizadas» / «Respuestas anónimas»; «Texto libre (breve)» / «Texto corto»): hay que reconocer el concepto, no la literalidad.</p>
+</div>
+
+<h3>Vocabulario mínimo</h3>
+
+<table>
+<thead><tr><th>Término (castellano / inglés)</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td><b>Encuesta</b> (<i>survey</i>)</td><td>El cuestionario completo con todos sus ajustes. Se identifica con un número: el <b>ID de encuesta</b> o <b>SID</b>.</td></tr>
+<tr><td><b>Grupo de preguntas</b> (<i>question group</i>)</td><td>Bloque o sección que agrupa preguntas. Toda pregunta pertenece a un grupo.</td></tr>
+<tr><td><b>Pregunta</b> (<i>question</i>)</td><td>Cada ítem del cuestionario. Tiene un <b>código</b>, un <b>tipo</b> y un texto.</td></tr>
+<tr><td><b>Subpregunta</b> (<i>subquestion</i>)</td><td>Cada una de las filas de una matriz o cada casilla de una pregunta de opción múltiple.</td></tr>
+<tr><td><b>Opción de respuesta</b> (<i>answer option</i>)</td><td>Cada una de las respuestas cerradas entre las que se elige (las columnas de una matriz, los botones de una lista).</td></tr>
+<tr><td><b>Participante</b> y <b>código de acceso</b> (<i>participant</i>, <i>access code</i>; antes <i>token</i>)</td><td>Persona invitada a responder y clave individual que le permite entrar.</td></tr>
+<tr><td><b>Respuesta</b> (<i>response</i>)</td><td>El conjunto de contestaciones de una persona: una fila de la tabla de respuestas.</td></tr>
+<tr><td><b>ExpressionScript</b> (antes <i>Expression Manager</i>, EM)</td><td>Lenguaje de expresiones con el que se programan condiciones, textos personalizados, validaciones y cálculos.</td></tr>
+<tr><td><b>Relevancia</b> (<i>relevance</i>)</td><td>Que una pregunta «proceda» o no: si su condición es falsa, la pregunta no se muestra.</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Mapa del tema">
+<ul>
+<li><b>Apartados 2–3:</b> encuestas en línea, software libre y visión general de LimeSurvey (historia, licencia, ediciones, arquitectura, instalación, usuarios, temas, seguridad).</li>
+<li><b>Apartados 4–5:</b> estructura de una encuesta, todos sus ajustes y su ciclo de vida (activar, caducar, desactivar).</li>
+<li><b>Apartados 6–7:</b> tipos de pregunta y atributos de pregunta.</li>
+<li><b>Apartados 8–10:</b> lógica condicional: condiciones, ExpressionScript, cuotas, evaluaciones y URL.</li>
+<li><b>Apartado 11:</b> gestión de participantes (invitaciones, recordatorios, anonimato, base de datos central).</li>
+<li><b>Apartados 12–13:</b> explotación de resultados (respuestas, estadísticas, exportaciones, API) y uso en la Universitat de València.</li>
+<li><b>Apartado 14:</b> síntesis, datos de memoria y trampas de examen.</li>
+</ul>
+</div>
+
+<h2>Encuestas en línea y herramientas de código abierto</h2>
+
+<h3>La encuesta en línea como modo de recogida (CAWI)</h3>
+
+<p>En metodología de encuestas, el <span class="term">modo de administración</span> es la forma en que el cuestionario llega al encuestado y se registran sus respuestas. Los modos clásicos se conocen por sus siglas en inglés:</p>
+
+<table>
+<thead><tr><th>Sigla</th><th>Significado</th><th>Quién registra la respuesta</th></tr></thead>
+<tbody>
+<tr><td><b>PAPI</b></td><td><i>Paper And Pencil Interviewing</i>: cuestionario en papel</td><td>Entrevistador o encuestado, en papel; después hay que grabar los datos</td></tr>
+<tr><td><b>CAPI</b></td><td><i>Computer Assisted Personal Interviewing</i>: entrevista presencial con ordenador o tableta</td><td>Entrevistador</td></tr>
+<tr><td><b>CATI</b></td><td><i>Computer Assisted Telephone Interviewing</i>: entrevista telefónica asistida por ordenador</td><td>Entrevistador</td></tr>
+<tr><td><b>CAWI</b></td><td><i>Computer Assisted Web Interviewing</i>: cuestionario web autoadministrado</td><td>El propio encuestado, en su navegador</td></tr>
+</tbody>
+</table>
+
+<p>Una <span class="term">encuesta en línea</span> (CAWI) es, por tanto, una encuesta <b>autoadministrada</b>: no hay entrevistador y la respuesta queda grabada directamente en una base de datos. LimeSurvey es una herramienta CAWI, aunque también permite introducir a mano respuestas recogidas en papel o por teléfono (pantalla de «Entrada de datos») y generar cuestionarios imprimibles.</p>
+
+<table>
+<thead><tr><th>Ventajas de la encuesta en línea</th><th>Inconvenientes y riesgos</th></tr></thead>
+<tbody>
+<tr><td><b>Coste marginal casi nulo</b> por encuestado: sin impresión, envíos ni entrevistadores.</td><td><b>Error de cobertura:</b> solo responde quien tiene acceso a internet y dirección de contacto (poco relevante en una universidad, donde toda la comunidad tiene correo institucional).</td></tr>
+<tr><td><b>Rapidez:</b> los datos están disponibles en tiempo real.</td><td><b>Tasas de respuesta bajas</b> y <b>sesgo de no respuesta</b>: quienes responden pueden ser distintos de quienes no lo hacen. Exige recordatorios y seguimiento.</td></tr>
+<tr><td><b>Sin errores de grabación:</b> la respuesta se almacena tal como la da el encuestado.</td><td><b>Autoselección</b> si el enlace es abierto: no se controla quién responde ni cuántas veces.</td></tr>
+<tr><td><b>Control automático:</b> preguntas obligatorias, validaciones, saltos y filtros programados, aleatorización del orden.</td><td>Sin entrevistador nadie aclara dudas: mayor riesgo de <b>abandono</b> y de respuestas poco meditadas (<i>satisficing</i>).</td></tr>
+<tr><td><b>Sin efecto del entrevistador</b> y mayor sensación de anonimato: menos deseabilidad social en temas sensibles.</td><td>Dependencia técnica (servidor, navegador, filtros de <i>spam</i>) y obligaciones de <b>seguridad y protección de datos</b>.</td></tr>
+<tr><td>Elementos multimedia, cuestionarios multilingües y adaptación al móvil.</td><td>Diseño condicionado por el dispositivo: las matrices grandes se leen mal en un teléfono.</td></tr>
+<tr><td><b>Paradatos</b> (tiempos por página, fecha, dispositivo) que ayudan a evaluar la calidad.</td><td>La identidad del que responde no se verifica salvo que se use acceso con código individual.</td></tr>
+</tbody>
+</table>
+
+<div class="caja examen">
+<p>No confundas las siglas: <b>CAWI</b> es la única autoadministrada por web. CAPI y CATI tienen entrevistador. Y recuerda la limitación clásica de la encuesta web abierta: el <b>error de cobertura</b> y la <b>autoselección</b>, que impiden generalizar si no se parte de un marco (lista) de participantes.</p>
+</div>
+
+<h3>Software libre y de código abierto</h3>
+
+<p>El enunciado habla de «herramientas de código abierto». Conviene distinguir dos expresiones que en la práctica designan casi el mismo conjunto de programas:</p>
+
+<ul>
+<li><span class="term">Software libre</span> (<i>free software</i>): definición de la <i>Free Software Foundation</i> (FSF), fundada por Richard Stallman. Pone el acento en la <b>libertad del usuario</b>.</li>
+<li><span class="term">Código abierto</span> (<i>open source</i>): definición de la <i>Open Source Initiative</i> (OSI). Pone el acento en las ventajas prácticas de un desarrollo abierto.</li>
+<li>La sigla <b>FOSS</b> o <b>FLOSS</b> (<i>Free/Libre and Open Source Software</i>) engloba ambas.</li>
+</ul>
+
+<div class="caja clave" data-titulo="Las cuatro libertades del software libre (FSF)">
+<ul>
+<li><b>Libertad 0:</b> ejecutar el programa como se desee, con cualquier propósito.</li>
+<li><b>Libertad 1:</b> estudiar cómo funciona el programa y modificarlo. Requiere <b>acceso al código fuente</b>.</li>
+<li><b>Libertad 2:</b> redistribuir copias.</li>
+<li><b>Libertad 3:</b> distribuir copias de las versiones modificadas. También requiere acceso al código fuente.</li>
+</ul>
+<p>Se numeran de 0 a 3. «Libre» se refiere a libertad, no a precio: un programa libre puede venderse, y un programa gratuito (<i>freeware</i>) puede no ser libre.</p>
+</div>
+
+<p>Las licencias libres se clasifican según lo que exigen a quien redistribuye el programa modificado:</p>
+
+<table>
+<thead><tr><th>Familia</th><th>Idea</th><th>Ejemplos</th></tr></thead>
+<tbody>
+<tr><td><b>Copyleft fuerte</b></td><td>Las obras derivadas deben distribuirse <b>con la misma licencia</b> y con su código fuente. Impide «cerrar» el programa.</td><td><b>GNU GPL</b> (v2 de 1991, v3 de 2007); <b>AGPL</b> (extiende la obligación al uso del programa como servicio en red).</td></tr>
+<tr><td><b>Copyleft débil</b></td><td>La obligación afecta solo a la biblioteca o fichero modificado, no al programa que la usa.</td><td>LGPL, MPL.</td></tr>
+<tr><td><b>Permisivas</b></td><td>Permiten reutilizar el código incluso en programas propietarios, con condiciones mínimas (mantener el aviso de autoría).</td><td>MIT, BSD, Apache 2.0.</td></tr>
+</tbody>
+</table>
+
+<div class="caja clave" data-titulo="Licencia de LimeSurvey">
+<p>LimeSurvey se distribuye bajo la <b>GNU General Public License, versión 2 o posterior</b> («GPL v2+»), publicada por la <i>Free Software Foundation</i>. Es una licencia <b>libre con copyleft</b>: cualquiera puede usar, estudiar, modificar y redistribuir el programa, pero si redistribuye una versión modificada debe hacerlo bajo la misma licencia. El nombre y el logotipo «LimeSurvey» son marca de LimeSurvey GmbH. La documentación (el manual) se publica con licencia Creative Commons BY-SA.</p>
+</div>
+
+<h3>Por qué importa el código abierto en una encuesta institucional</h3>
+
+<ul>
+<li><b>Soberanía sobre los datos:</b> al instalar el programa en servidores propios, las respuestas no salen de la organización ni se transfieren a terceros países. Es el argumento principal en una universidad pública sujeta al Reglamento General de Protección de Datos (RGPD) y al Esquema Nacional de Seguridad.</li>
+<li><b>Sin coste de licencia ni límites artificiales</b> de encuestas, preguntas o respuestas: el único límite son los recursos del servidor.</li>
+<li><b>Auditabilidad:</b> el código puede revisarse; se sabe exactamente qué se almacena.</li>
+<li><b>Independencia del proveedor</b> y formatos abiertos de exportación: se evita la «cautividad» (<i>vendor lock-in</i>).</li>
+<li><b>Adaptabilidad:</b> temas, complementos (<i>plugins</i>) e integración con sistemas corporativos (LDAP, inicio de sesión único, API).</li>
+<li><b>Contrapartida:</b> la organización asume la administración (instalación, actualizaciones de seguridad, copias de seguridad, soporte), que en un servicio propietario en la nube hace el proveedor.</li>
+</ul>
+
+<h3>Comparación de herramientas</h3>
+
+<table>
+<thead><tr><th>Herramienta</th><th>Modelo</th><th>Rasgos</th></tr></thead>
+<tbody>
+<tr><td><b>LimeSurvey</b></td><td>Libre (GPL v2+). Autoalojada (CE) o en la nube (Cloud).</td><td>Herramienta de encuestas completa: cerca de treinta tipos de pregunta, lógica condicional avanzada, gestión de participantes e invitaciones, cuotas, multilingüe, exportación a SPSS/R/Stata.</td></tr>
+<tr><td><b>KoboToolbox</b> y <b>ODK</b> (<i>Open Data Kit</i>)</td><td>Libres. Basadas en el estándar de formularios <b>XLSForm/XForms</b>.</td><td>Pensadas para <b>recogida de datos en campo con dispositivos móviles y sin conexión</b> (encuestadores con tableta, sector humanitario y cooperación). Más CAPI que CAWI.</td></tr>
+<tr><td><b>Formbricks</b></td><td>Núcleo libre (AGPL) con funciones de pago.</td><td>Orientada a encuestas incrustadas en productos web y aplicaciones (experiencia de usuario).</td></tr>
+<tr><td><b>SurveyJS</b></td><td>Biblioteca JavaScript; la biblioteca de formularios es libre (MIT), el diseñador visual tiene licencia comercial.</td><td>No es una aplicación lista para usar, sino componentes para que un desarrollador integre formularios en su propia aplicación.</td></tr>
+<tr><td><b>Google Forms</b>, <b>Microsoft Forms</b></td><td><b>Propietarias</b>, en la nube del proveedor, incluidas en sus paquetes ofimáticos.</td><td>Muy sencillas; lógica limitada (saltos por sección), pocos tipos de pregunta, sin gestión de muestras ni cuotas. Los datos residen en la nube del proveedor.</td></tr>
+<tr><td><b>Qualtrics</b>, <b>SurveyMonkey</b></td><td><b>Propietarias</b>, de suscripción (SaaS).</td><td>Muy completas (Qualtrics es habitual en investigación), con coste por licencia y datos alojados por el proveedor.</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Lo imprescindible de este apartado">
+<ul>
+<li>CAWI = encuesta web autoadministrada. Ventajas: coste, rapidez, control automático. Riesgos: cobertura, no respuesta, autoselección.</li>
+<li>Software libre = cuatro libertades (0 usar, 1 estudiar y modificar, 2 redistribuir, 3 distribuir modificaciones). Las libertades 1 y 3 exigen acceso al código fuente.</li>
+<li>LimeSurvey: licencia <b>GPL versión 2 o posterior</b> (copyleft).</li>
+<li>Google Forms, Microsoft Forms, Qualtrics y SurveyMonkey son propietarias; KoboToolbox y ODK son libres y orientadas a trabajo de campo móvil.</li>
+</ul>
+</div>
+
+<h2>LimeSurvey: visión general, arquitectura y administración</h2>
+
+<h3>Historia y ediciones</h3>
+
+<p>El proyecto nació con el nombre de <span class="term">PHPSurveyor</span>: se registró en SourceForge en <b>febrero de 2003</b> y su autor original fue el desarrollador australiano <b>Jason Cleeland</b>. En <b>mayo de 2007</b> pasó a llamarse <b>LimeSurvey</b> (entre otras razones, para que el nombre no incluyera «PHP»). El líder del proyecto desde entonces es <b>Carsten Schmitz</b>, que creó además el servicio de alojamiento (inicialmente «LimeService», hoy LimeSurvey Cloud). En <b>2015</b> se constituyó en Hamburgo la empresa <b>LimeSurvey GmbH</b>, que coordina el desarrollo y vende servicios alrededor del programa.</p>
+
+<figure>
+<svg viewBox="0 0 680 190" width="680" xmlns="http://www.w3.org/2000/svg">
+  <rect width="680" height="190" fill="#ffffff"/>
+  <line x1="30" y1="95" x2="655" y2="95" stroke="#1f3a5f" stroke-width="3"/>
+  <polygon points="655,89 668,95 655,101" fill="#1f3a5f"/>
+  <g font-size="11.5" text-anchor="middle" fill="#1c2733">
+    <circle cx="55" cy="95" r="6" fill="#0f766e"/><text x="55" y="76" font-weight="700" fill="#0f766e">2003</text><text x="55" y="118">PHPSurveyor</text><text x="55" y="132">(J. Cleeland)</text>
+    <circle cx="140" cy="95" r="6" fill="#0f766e"/><text x="140" y="76" font-weight="700" fill="#0f766e">2007</text><text x="140" y="118">Pasa a llamarse</text><text x="140" y="132">LimeSurvey</text>
+    <circle cx="225" cy="95" r="6" fill="#2f5d8a"/><text x="225" y="76" font-weight="700" fill="#2f5d8a">2012</text><text x="225" y="118">2.0: reescrita</text><text x="225" y="132">sobre Yii</text>
+    <circle cx="305" cy="95" r="6" fill="#b45309"/><text x="305" y="76" font-weight="700" fill="#b45309">2015</text><text x="305" y="118">LimeSurvey</text><text x="305" y="132">GmbH</text>
+    <circle cx="385" cy="95" r="6" fill="#2f5d8a"/><text x="385" y="76" font-weight="700" fill="#2f5d8a">2017</text><text x="385" y="118">3.0: temas</text><text x="385" y="132">con Twig</text>
+    <circle cx="470" cy="95" r="6" fill="#2f5d8a"/><text x="470" y="76" font-weight="700" fill="#2f5d8a">2020–2023</text><text x="470" y="118">4.x, 5.x, 6.x</text><text x="470" y="132">ExpressionScript,</text><text x="470" y="146">cifrado, roles</text>
+    <circle cx="590" cy="95" r="7" fill="#b3261e"/><text x="590" y="76" font-weight="700" fill="#b3261e">2026</text><text x="590" y="118">7.0: nuevo editor</text><text x="590" y="132">también en CE</text>
+  </g>
+  <text x="340" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="#1f3a5f">De PHPSurveyor a LimeSurvey 7</text>
+  <text x="340" y="176" font-size="11" text-anchor="middle" fill="#4a5a6a">Licencia en todo el recorrido: GNU GPL (versión 2 o posterior)</text>
+</svg>
+<figcaption>Hitos de la historia de LimeSurvey. Los nombres de producto cambian (PHPSurveyor → LimeSurvey; <i>tokens</i> → participantes; <i>Expression Manager</i> → ExpressionScript), pero la licencia libre se mantiene.</figcaption>
+</figure>
+
+<table>
+<thead><tr><th></th><th>LimeSurvey Community Edition (CE)</th><th>LimeSurvey Cloud</th></tr></thead>
+<tbody>
+<tr><td><b>Alojamiento</b></td><td>En el servidor de la propia organización (o de su proveedor de <i>hosting</i>).</td><td>En servidores de LimeSurvey GmbH; el cliente elige la región donde se guardan los datos (Alemania, entre otras).</td></tr>
+<tr><td><b>Coste</b></td><td>Gratuito. El único producto de pago opcional es <b>ComfortUpdate</b>.</td><td>Plan gratuito limitado y planes de suscripción.</td></tr>
+<tr><td><b>Límites</b></td><td>Sin límite de encuestas, respuestas ni administradores: solo los recursos del servidor.</td><td>Respuestas, administradores y almacenamiento limitados según el plan.</td></tr>
+<tr><td><b>Actualizaciones</b></td><td>Las hace la organización: manualmente o con ComfortUpdate.</td><td>Automáticas.</td></tr>
+<tr><td><b>Responsable de seguridad y copias</b></td><td>La organización (servidor, parches, copias de seguridad).</td><td>El proveedor gestiona servidor e instalación.</td></tr>
+<tr><td><b>Complementos de terceros</b></td><td>Se pueden instalar libremente.</td><td>Solo los que instale el proveedor a petición.</td></tr>
+<tr><td><b>Soporte</b></td><td>Comunidad (foros) y documentación.</td><td>Según el plan contratado.</td></tr>
+</tbody>
+</table>
+
+<h3>Arquitectura técnica y requisitos</h3>
+
+<p>LimeSurvey es una <span class="term">aplicación web</span>: no se instala nada en el ordenador del diseñador de la encuesta ni en el del encuestado; ambos usan un navegador. En el servidor necesita tres piezas, lo que suele llamarse una pila <b>LAMP</b> (Linux, Apache, MySQL/MariaDB, PHP), aunque admite variantes:</p>
+
+<ul>
+<li><b>Servidor web</b>: Apache o nginx (también IIS en Windows).</li>
+<li><b>PHP</b>: lenguaje en el que está escrito el programa. LimeSurvey se apoya en el <i>framework</i> <b>Yii</b> (patrón modelo-vista-controlador, MVC) desde la versión 2.0, y en <b>Twig</b> (motor de plantillas) y <b>Bootstrap</b> (maquetación adaptable) para los temas.</li>
+<li><b>Base de datos relacional</b>: <b>MySQL</b>, <b>MariaDB</b>, <b>PostgreSQL</b> o <b>Microsoft SQL Server</b>.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 680 300" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="t10a1" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0,0 9,3.5 0,7" fill="#4a5a6a"/></marker></defs>
+  <rect width="680" height="300" fill="#ffffff"/>
+  <rect x="15" y="40" width="150" height="70" rx="8" fill="#e8f0f8" stroke="#2f5d8a"/>
+  <text x="90" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">Encuestado</text>
+  <text x="90" y="84" text-anchor="middle" font-size="11" fill="#1c2733">navegador (PC o móvil)</text>
+  <text x="90" y="99" text-anchor="middle" font-size="11" fill="#1c2733">con JavaScript</text>
+  <rect x="15" y="180" width="150" height="80" rx="8" fill="#e8f0f8" stroke="#2f5d8a"/>
+  <text x="90" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">Administrador</text>
+  <text x="90" y="224" text-anchor="middle" font-size="11" fill="#1c2733">navegador →</text>
+  <text x="90" y="239" text-anchor="middle" font-size="11" fill="#1c2733">…/index.php/admin</text>
+  <rect x="235" y="25" width="250" height="250" rx="10" fill="#f4f6f8" stroke="#1f3a5f" stroke-width="1.5"/>
+  <text x="360" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">Servidor (p. ej. Linux)</text>
+  <rect x="255" y="58" width="210" height="38" rx="6" fill="#fdf1dc" stroke="#b45309"/>
+  <text x="360" y="82" text-anchor="middle" font-size="12" fill="#1c2733">Servidor web: Apache / nginx</text>
+  <rect x="255" y="106" width="210" height="112" rx="6" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="360" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">PHP + LimeSurvey</text>
+  <text x="360" y="144" text-anchor="middle" font-size="11" fill="#1c2733">framework Yii (MVC)</text>
+  <text x="360" y="160" text-anchor="middle" font-size="11" fill="#1c2733">temas: Twig + Bootstrap</text>
+  <text x="360" y="176" text-anchor="middle" font-size="11" fill="#1c2733">motor ExpressionScript</text>
+  <text x="360" y="192" text-anchor="middle" font-size="11" fill="#1c2733">plugins · API RemoteControl 2</text>
+  <text x="360" y="208" text-anchor="middle" font-size="11" fill="#1c2733">config: application/config/config.php</text>
+  <rect x="255" y="228" width="210" height="36" rx="6" fill="#ffffff" stroke="#4a5a6a"/>
+  <text x="360" y="243" text-anchor="middle" font-size="11" fill="#1c2733">Escritura: /tmp, /upload,</text>
+  <text x="360" y="257" text-anchor="middle" font-size="11" fill="#1c2733">/application/config</text>
+  <rect x="545" y="60" width="120" height="110" rx="8" fill="#efeaf7" stroke="#5b3f8c"/>
+  <text x="605" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b3f8c">Base de datos</text>
+  <text x="605" y="103" text-anchor="middle" font-size="11" fill="#1c2733">MySQL / MariaDB</text>
+  <text x="605" y="119" text-anchor="middle" font-size="11" fill="#1c2733">PostgreSQL</text>
+  <text x="605" y="135" text-anchor="middle" font-size="11" fill="#1c2733">MS SQL Server</text>
+  <text x="605" y="156" text-anchor="middle" font-size="10.5" fill="#4a5a6a">(conexión por PDO)</text>
+  <rect x="545" y="195" width="120" height="66" rx="8" fill="#f4f6f8" stroke="#4a5a6a"/>
+  <text x="605" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c2733">Otros servicios</text>
+  <text x="605" y="233" text-anchor="middle" font-size="11" fill="#1c2733">correo SMTP / IMAP</text>
+  <text x="605" y="249" text-anchor="middle" font-size="11" fill="#1c2733">LDAP</text>
+  <line x1="165" y1="75" x2="252" y2="77" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#t10a1)"/>
+  <line x1="165" y1="215" x2="252" y2="85" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#t10a1)"/>
+  <text x="200" y="64" text-anchor="middle" font-size="10.5" fill="#4a5a6a">HTTPS</text>
+  <line x1="465" y1="140" x2="542" y2="118" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#t10a1)"/>
+  <line x1="465" y1="185" x2="542" y2="222" stroke="#4a5a6a" stroke-width="1.5" marker-end="url(#t10a1)"/>
+</svg>
+<figcaption>Arquitectura de una instalación de LimeSurvey CE: aplicación web en PHP (sobre el <i>framework</i> Yii) servida por Apache o nginx, con los datos en una base de datos relacional. Encuestados y administradores solo necesitan un navegador.</figcaption>
+</figure>
+
+<table>
+<thead><tr><th>Requisito</th><th>LimeSurvey 6.x</th><th>LimeSurvey 7.x</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>7.4 o superior (hasta 8.3)</td><td><b>8.1 o superior</b></td></tr>
+<tr><td>MySQL</td><td>8.0 o superior</td><td>8.0 o superior</td></tr>
+<tr><td>MariaDB</td><td>10.3.38 o superior</td><td>10.3.38 o superior</td></tr>
+<tr><td>PostgreSQL</td><td>12 o superior</td><td>14 o superior</td></tr>
+<tr><td>Microsoft SQL Server</td><td>2016 o superior</td><td>2019 o superior</td></tr>
+<tr><td>Formato de URL</td><td><code>get</code> o <code>path</code></td><td><code>path</code> (obligatorio para el nuevo editor)</td></tr>
+</tbody>
+</table>
+
+<p>Otros requisitos del manual de instalación: al menos <b>500 MB</b> de espacio en disco, <code>memory_limit</code> de PHP de <b>128 MB</b> como mínimo y las extensiones de PHP <code>mbstring</code>, un controlador <b>PDO</b> de la base de datos (<code>pdo_mysql</code>, <code>pdo_pgsql</code>, <code>pdo_sqlsrv</code>…), <code>GD</code>, <code>zip</code>, <code>zlib</code>, <code>curl</code>, <code>fileinfo</code> y <code>json</code>. Son <b>opcionales</b> y solo hacen falta para funciones concretas:</p>
+
+<table>
+<thead><tr><th>Extensión opcional de PHP</th><th>Función de LimeSurvey que la necesita</th></tr></thead>
+<tbody>
+<tr><td><b>GD</b> con FreeType</td><td>Imágenes <b>CAPTCHA</b> y gráficos de las estadísticas.</td></tr>
+<tr><td><b>IMAP</b></td><td>Sistema de <b>seguimiento de correos rebotados</b> (<i>bounce</i>).</td></tr>
+<tr><td><b>LDAP</b></td><td><b>Importar participantes desde un directorio LDAP</b> (y autenticación de administradores contra LDAP).</td></tr>
+<tr><td><b>Sodium</b></td><td><b>Cifrado</b> de datos personales (sin ella se usa una implementación mucho más lenta).</td></tr>
+<tr><td>Intl</td><td>Ordenación alfabética correcta según el idioma.</td></tr>
+</tbody>
+</table>
+
+<h3>Instalación y actualización</h3>
+
+<ol class="pasos">
+<li>Comprobar requisitos y <b>descargar</b> el paquete (zip) de la web de la comunidad.</li>
+<li><b>Descomprimir</b> y subir los ficheros al servidor web, incluidos los ficheros ocultos <code>.htaccess</code>.</li>
+<li>Dar <b>permiso de escritura</b> al usuario del servidor web sobre tres directorios: <code>/tmp</code> (ficheros temporales e importaciones), <code>/upload</code> (imágenes, ficheros subidos por los encuestados, temas y complementos propios) y <code>/application/config</code> (configuración). El resto puede ser de solo lectura.</li>
+<li>Crear la base de datos (en MySQL/MariaDB con juego de caracteres <code>utf8mb4</code>) y un usuario con privilegios sobre ella.</li>
+<li>Abrir la URL en el navegador: el <b>instalador web</b> pide idioma y aceptación de la licencia, verifica requisitos, pide los datos de conexión a la base de datos, crea las tablas y solicita los datos de la cuenta de administrador.</li>
+<li>Entrar en la administración: la URL de instalación seguida de <code>/admin</code>. Si no se cambian en el instalador, las credenciales iniciales son usuario <code>admin</code> y contraseña <code>password</code>, que deben cambiarse de inmediato.</li>
+</ol>
+
+<p>La configuración de la instalación queda en <code>application/config/config.php</code> (conexión a la base de datos y ajustes opcionales) y las claves de cifrado en <code>application/config/security.php</code>. Los nombres de las tablas llevan un <b>prefijo</b> configurable, por defecto <code>lime_</code>.</p>
+
+<p>Para <b>actualizar</b> hay dos vías:</p>
+<ul>
+<li><span class="term">ComfortUpdate</span>: actualizador integrado que funciona desde el navegador (comprueba permisos, hace copia de la base de datos y de los ficheros modificados y sustituye los ficheros). Es un <b>servicio de pago</b> de LimeSurvey GmbH, con una clave de prueba gratuita; no forma parte de lo que cubre la licencia gratuita de CE.</li>
+<li><b>Actualización manual</b> (gratuita): copia de seguridad de ficheros y base de datos, sustitución de los ficheros conservando <code>config.php</code>, <code>security.php</code> y la carpeta <code>upload</code>, y ejecución del actualizador de la base de datos que LimeSurvey lanza al entrar.</li>
+</ul>
+
+<div class="caja examen">
+<p><b>ComfortUpdate no es gratuito</b>: es el único componente de pago en torno a la edición Community. Y tres directorios necesitan escritura: <code>tmp</code>, <code>upload</code> y <code>application/config</code>.</p>
+</div>
+
+<h3>Configuración global</h3>
+
+<p>El menú <b>Configuración → Configuración global</b> (<i>Global settings</i>), reservado a quien tenga el permiso correspondiente, reúne los ajustes de toda la instalación en pestañas:</p>
+
+<table>
+<thead><tr><th>Pestaña</th><th>Contenido principal</th></tr></thead>
+<tbody>
+<tr><td><b>Visión general</b></td><td>Recuento de usuarios, encuestas, encuestas activas, tablas de resultados desactivadas y listas de participantes; botón para ver la información de PHP.</td></tr>
+<tr><td><b>General</b></td><td>Nombre del sitio, tema de la lista pública de encuestas, tema de administración, zona horaria, modo del editor HTML, <b>modo de mantenimiento</b>, claves de Google (Maps, Analytics, Translate).</td></tr>
+<tr><td><b>Configuración de correo</b></td><td>Remitente por defecto, método de envío (función de PHP, servidor SMTP…), <b>tamaño del lote de envío</b> (por defecto 50 correos) y <b>pausa entre lotes</b> (por defecto 60 segundos).</td></tr>
+<tr><td><b>Configuración de rebotes</b></td><td>Buzón al que llegan los correos devueltos y forma de leerlo (IMAP o POP).</td></tr>
+<tr><td><b>Seguridad</b></td><td>Vista previa de encuestas solo para administradores, <b>filtrado de HTML contra XSS</b>, forzar HTTPS, protección contra ataques de fuerza bruta, «los miembros de un grupo solo ven su propio grupo», incrustación en <i>iframes</i>.</td></tr>
+<tr><td><b>Presentación</b></td><td>Repetición de cabeceras en matrices, ajustes de los PDF.</td></tr>
+<tr><td><b>Idioma</b></td><td>Idioma por defecto del sitio e idiomas disponibles.</td></tr>
+<tr><td><b>Interfaces</b></td><td>Activación de la API <b>RemoteControl</b>: desactivada (por defecto), JSON-RPC o XML-RPC.</td></tr>
+<tr><td><b>Almacenamiento</b></td><td>Cálculo del espacio ocupado por los ficheros subidos.</td></tr>
+</tbody>
+</table>
+
+<p>Distinto de lo anterior es la página <b>Configuración global de encuestas</b> (<i>Global survey settings</i> o «ajustes por defecto de las encuestas»): define los <b>valores por defecto</b> de los ajustes de encuesta. La herencia va en cadena:</p>
+
+<figure>
+<svg viewBox="0 0 680 150" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="t10a2" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0,0 9,3.5 0,7" fill="#4a5a6a"/></marker></defs>
+  <rect width="680" height="150" fill="#ffffff"/>
+  <rect x="20" y="35" width="180" height="70" rx="8" fill="#e8f0f8" stroke="#1f3a5f"/>
+  <text x="110" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">Configuración global</text>
+  <text x="110" y="79" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f3a5f">de encuestas</text>
+  <text x="110" y="96" text-anchor="middle" font-size="10.5" fill="#4a5a6a">valores del sitio</text>
+  <rect x="250" y="35" width="180" height="70" rx="8" fill="#e3f4f1" stroke="#0f766e"/>
+  <text x="340" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">Grupo de encuestas</text>
+  <text x="340" y="86" text-anchor="middle" font-size="10.5" fill="#4a5a6a">p. ej. «Unitat de Qualitat»</text>
+  <rect x="480" y="35" width="180" height="70" rx="8" fill="#fdf1dc" stroke="#b45309"/>
+  <text x="570" y="66" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Encuesta</text>
+  <text x="570" y="86" text-anchor="middle" font-size="10.5" fill="#4a5a6a">valor propio o «Heredar»</text>
+  <line x1="200" y1="70" x2="247" y2="70" stroke="#4a5a6a" stroke-width="1.8" marker-end="url(#t10a2)"/>
+  <line x1="430" y1="70" x2="477" y2="70" stroke="#4a5a6a" stroke-width="1.8" marker-end="url(#t10a2)"/>
+  <text x="340" y="132" text-anchor="middle" font-size="11.5" fill="#1c2733">Cada nivel hereda del anterior lo que no define. Un valor heredado se marca con una pequeña «I».</text>
+</svg>
+<figcaption>Herencia de ajustes: configuración global de encuestas → grupo de encuestas → encuesta. Los temas y sus opciones siguen la misma cadena.</figcaption>
+</figure>
+
+<p>Un <span class="term">grupo de encuestas</span> (<i>survey group</i>) es una carpeta que organiza encuestas y fija ajustes y permisos comunes; no debe confundirse con un <b>grupo de preguntas</b> (sección de un cuestionario) ni con un <b>grupo de usuarios</b>.</p>
+
+<h3>Usuarios, permisos, grupos y roles</h3>
+
+<p>Quienes diseñan y gestionan encuestas son <b>usuarios de administración</b> (los encuestados no tienen cuenta). Se gestionan en <b>Configuración → Usuarios</b>. Hay dos niveles de permisos:</p>
+
+<div class="caja clave" data-titulo="Permisos globales y permisos de encuesta">
+<p><b>Permisos globales:</b> se conceden a un usuario para toda la instalación. Cada área admite operaciones de <b>crear, ver/leer, actualizar, borrar, importar y exportar</b> (una matriz de casillas). Áreas: <i>Base de datos central de participantes</i>, <i>Conjuntos de etiquetas</i>, <i>Configuración y complementos</i>, <i>Grupos de encuestas</i>, <i>Encuestas</i>, <i>Temas</i>, <i>Grupos de usuarios</i>, <i>Usuarios</i>, <b>Superadministrador</b> y <i>Usar autenticación interna de la base de datos</i>.</p>
+<p><b>Permisos de encuesta:</b> se conceden sobre <b>una encuesta concreta</b> a un usuario o a todos los miembros de un grupo de usuarios. Áreas: contenido de la encuesta (grupos y preguntas), ajustes, textos, seguridad (permisos), activación, borrado, <b>participantes</b>, <b>cuotas</b>, <b>evaluaciones</b>, <b>respuestas</b>, <b>estadísticas</b> y traducción rápida.</p>
+</div>
+
+<ul>
+<li>El <span class="term">propietario</span> (<i>owner</i>) de una encuesta —por defecto quien la crea— tiene todos los permisos sobre ella.</li>
+<li>El <span class="term">superadministrador</span> tiene acceso total a toda la aplicación. Solo otro superadministrador puede conceder ese permiso.</li>
+<li>El permiso global <i>Encuestas → Crear</i> permite crear encuestas propias; los permisos globales se evalúan antes que los de encuesta.</li>
+<li>Un <span class="term">grupo de usuarios</span> (<i>user group</i>) es una simple <b>lista de personas</b>: sirve para añadirlas de una vez a los permisos de una encuesta o para limitar a quién ve cada usuario. No lleva permisos propios.</li>
+<li>Un <span class="term">rol</span> (<i>user role</i>) es un <b>conjunto guardado de permisos globales</b> («Creador de encuestas», «Analista»…) que se asigna a usuarios. Si un usuario tiene roles, sus permisos globales son los de los roles y los individuales se ignoran. Los roles se exportan e importan en XML.</li>
+<li>Caso típico: a un analista se le dan en una encuesta solo <i>Respuestas</i> (ver y exportar) y <i>Estadísticas</i> (ver); a un traductor, solo <i>Traducción rápida</i>.</li>
+</ul>
+
+<p>La autenticación de administradores se hace con complementos: base de datos interna (<i>Authdb</i>), LDAP (<i>AuthLDAP</i>) o delegada en el servidor web (<i>Authwebserver</i>, útil con sistemas de inicio de sesión único).</p>
+
+<h3>Temas, complementos e idiomas</h3>
+
+<p>La apariencia de la encuesta la da un <span class="term">tema</span> (<i>theme</i>; en la versión 2.x se llamaban «plantillas», <i>templates</i>). Hay tres clases: <b>temas de encuesta</b> (lo que ve el encuestado), <b>temas de administración</b> y <b>temas de pregunta</b> (variantes visuales de un tipo de pregunta, como los «botones»).</p>
+
+<ul>
+<li>Desde la versión 3 el sistema de temas se basa en <b>Twig</b> (plantillas) y <b>Bootstrap</b> (diseño adaptable a móviles), con <b>herencia</b> y <b>opciones</b>.</li>
+<li>Temas de encuesta incluidos: <b>Fruity TwentyThree</b> (el predeterminado actual), <b>Fruity</b> (predeterminado anterior), <b>Bootswatch</b> y <b>Vanilla</b>.</li>
+<li>Los temas del núcleo <b>no se editan directamente</b>: se <b>extienden</b> (botón «Extender»), creando una copia hija que hereda todo y en la que solo se modifica lo necesario con el <b>editor de temas</b> (ficheros Twig, CSS y JavaScript). Los temas se importan y exportan como ficheros <b>ZIP</b>.</li>
+<li>Las <b>opciones del tema</b> (logotipo, colores, tipografía, imagen de fondo) se ajustan sin tocar código y se heredan de la configuración global al grupo de encuestas y a la encuesta.</li>
+<li>En la versión 7, el nuevo editor solo funciona con encuestas cuyo tema sea <i>Fruity TwentyThree</i> o derive de él; las demás se abren en el editor clásico.</li>
+</ul>
+
+<p>Los <span class="term">complementos</span> (<i>plugins</i>) amplían el programa sin modificar el núcleo, de modo que las actualizaciones no los pisan. Se gestionan en <b>Configuración → Complementos</b>, se instalan subiendo un ZIP (quedan en <code>upload/plugins</code>) y se enganchan a <b>eventos</b> del programa. Varios vienen de serie: autenticación (<i>Authdb</i>, <i>AuthLDAP</i>, <i>Authwebserver</i>), registro de auditoría (<i>AuditLog</i>), exportación a R, Stata y SPSS, requisitos de contraseña, autenticación en dos pasos.</p>
+
+<p><b>Multilingüismo.</b> Cada encuesta tiene un <span class="term">idioma base</span> y puede tener <b>idiomas adicionales</b>. Añadir un idioma solo crea huecos vacíos: los textos se traducen después, cómodamente con la herramienta <b>Traducción rápida</b> (<i>Quick-translation</i>), que es además un permiso de encuesta independiente. Los textos sin traducir se muestran en el idioma base. El encuestado elige idioma en la pantalla de bienvenida, con el selector de idioma o mediante el parámetro <code>lang</code> del enlace; cada participante de la lista tiene un campo de idioma que determina el de sus correos.</p>
+
+<p><b>Accesibilidad.</b> Las páginas de encuesta se han construido teniendo en cuenta las pautas <b>WCAG</b> (el objetivo práctico que recoge la norma europea EN 301 549 es WCAG 2.1 nivel AA), pero el diseñador puede hacer inaccesible un cuestionario. El manual recomienda evitar, cuando haya alternativa, los tipos <b>subida de ficheros, mapa, clasificación (<i>ranking</i>), deslizadores y matrices grandes</b>, y preferir listas de botones de opción, opción múltiple y texto corto; poner texto alternativo a las imágenes; no transmitir información solo con el color y comprobar el uso con teclado y lector de pantalla.</p>
+
+<h3>Seguridad y protección de datos</h3>
+
+<ul>
+<li><b>Alojamiento propio:</b> con la edición CE los datos permanecen en servidores de la organización, que actúa como responsable del tratamiento sin necesidad de un encargado externo. Con un servicio en la nube, el proveedor es <b>encargado del tratamiento</b> y hace falta el contrato que exige el artículo 28 del RGPD.</li>
+<li><b>Política de privacidad en la encuesta:</b> ajuste que muestra el texto informativo con una casilla de aceptación obligatoria antes de empezar (apartado 4).</li>
+<li><b>Respuestas anonimizadas:</b> ajuste que impide relacionar cada respuesta con el participante (apartado 11).</li>
+<li><b>Minimización:</b> no guardar dirección IP, URL de procedencia ni fecha si no hacen falta; existe además la opción de <b>anonimizar la IP</b> (se guarda con el último tramo a 0).</li>
+<li><b>Cifrado:</b> desde la versión 4 pueden cifrarse en la base de datos los datos personales de los participantes (nombre, apellidos, correo, atributos) y las respuestas de preguntas marcadas como «Cifrada». Las claves están en <code>security.php</code>: si se pierden, los datos son irrecuperables.</li>
+<li><b>Medidas técnicas:</b> HTTPS, filtrado XSS, protección contra fuerza bruta en el acceso de administradores y de encuestados, CAPTCHA, permisos granulares, registro de auditoría.</li>
+</ul>
+
+<div class="caja examen">
+<p>La anonimización es una decisión de diseño que <b>no puede cambiarse con la encuesta activa</b>, y un alojamiento propio no exime del RGPD: si la encuesta recoge datos personales sigue haciendo falta base jurídica, información al interesado y medidas de seguridad.</p>
+</div>
+
+<div class="caja resumen" data-titulo="Lo imprescindible de este apartado">
+<ul>
+<li>PHPSurveyor (2003, Jason Cleeland) → LimeSurvey (2007); líder del proyecto: Carsten Schmitz; LimeSurvey GmbH (2015).</li>
+<li>Aplicación web en <b>PHP</b> sobre el <i>framework</i> <b>Yii</b>; bases de datos <b>MySQL, MariaDB, PostgreSQL, MS SQL Server</b>; temas con <b>Twig</b> y Bootstrap.</li>
+<li>CE: autoalojada, gratuita, sin límites. Cloud: alojada por LimeSurvey GmbH, con planes. <b>ComfortUpdate</b>: actualizador de pago.</li>
+<li>Permisos <b>globales</b> (toda la instalación) frente a permisos <b>de encuesta</b>. Rol = paquete de permisos globales. Grupo de usuarios = lista de personas.</li>
+<li>Herencia de ajustes: global → grupo de encuestas → encuesta. Los temas del núcleo se <b>extienden</b>, no se editan.</li>
+</ul>
+</div>

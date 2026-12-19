@@ -1,0 +1,188 @@
+<h2>Tipos de pregunta</h2>
+
+<h3>Cómo se clasifican</h3>
+
+<p>Elegir bien el tipo de pregunta condiciona tres cosas: lo que puede contestar la persona, las <b>columnas</b> que tendrá el fichero de datos y los análisis posibles. El editor clásico los agrupa en cinco familias: <b>elección única</b>, <b>opción múltiple</b>, <b>matrices</b>, <b>texto</b> y <b>máscara</b> (las que tienen una entrada predefinida: fecha, número, sí/no…).</p>
+
+<p>Internamente, cada tipo se identifica con un <b>código de un carácter</b>, que aparece en el atributo <code>.type</code>, en los ficheros <code>.lss</code> y en el formato <code>.txt</code>.</p>
+
+<figure>
+<svg viewBox="0 0 680 290" width="680" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<rect x="200" y="8" width="280" height="34" rx="7" fill="#1f3a5f"/><text x="340" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">¿Qué debe hacer la persona?</text>
+<g stroke="#5b6b7b" stroke-width="1.4" fill="none"><path d="M340 42 V60 M70 60 H610 M70 60 V76 M205 60 V76 M340 60 V76 M475 60 V76 M610 60 V76"/></g>
+<g font-size="11.5" text-anchor="middle">
+<rect x="10" y="76" width="120" height="44" rx="6" fill="#e8f0f8" stroke="#2f5d8a"/><text x="70" y="94" font-weight="700" fill="#1f3a5f">Elegir UNA</text><text x="70" y="110" fill="#1c2733">opción</text>
+<rect x="145" y="76" width="120" height="44" rx="6" fill="#e3f4f1" stroke="#0f766e"/><text x="205" y="94" font-weight="700" fill="#0f766e">Elegir VARIAS</text><text x="205" y="110" fill="#1c2733">opciones</text>
+<rect x="280" y="76" width="120" height="44" rx="6" fill="#fdf1dc" stroke="#b45309"/><text x="340" y="94" font-weight="700" fill="#b45309">Valorar VARIOS</text><text x="340" y="110" fill="#1c2733">ítems</text>
+<rect x="415" y="76" width="120" height="44" rx="6" fill="#efe9f7" stroke="#5b3e96"/><text x="475" y="94" font-weight="700" fill="#5b3e96">ESCRIBIR</text><text x="475" y="110" fill="#1c2733">o medir</text>
+<rect x="550" y="76" width="120" height="44" rx="6" fill="#fbe7e6" stroke="#b3261e"/><text x="610" y="94" font-weight="700" fill="#b3261e">ORDENAR u otros</text><text x="610" y="110" fill="#1c2733">casos</text>
+</g>
+<g font-size="11" fill="#1c2733">
+<text x="14" y="146">Lista radio  L</text><text x="14" y="166">Desplegable  !</text><text x="14" y="186">Con comentario  O</text><text x="14" y="206">5 puntos  5</text><text x="14" y="226">Sí/No  Y</text><text x="14" y="246">Género  G</text>
+<text x="149" y="146">Opción múltiple  M</text><text x="149" y="166">…con comentarios  P</text>
+<text x="284" y="146">Matriz  F</text><text x="284" y="166">5 puntos A · 10 puntos B</text><text x="284" y="186">Sí/No/No sé  C</text><text x="284" y="206">Aum./Igual/Dism.  E</text><text x="284" y="226">Por columna H · dual 1</text><text x="284" y="246">Números :  · textos ;</text>
+<text x="426" y="146">Texto S · T · U</text><text x="426" y="166">Textos múltiples  Q</text><text x="426" y="186">Número  N</text><text x="426" y="206">Números múltiples  K</text><text x="426" y="226">Fecha/hora  D</text>
+<text x="554" y="146">Clasificación  R</text><text x="554" y="166">Subir ficheros  |</text><text x="554" y="186">Ecuación  *</text><text x="554" y="206">Mostrar texto  X</text><text x="554" y="226">Cambio de idioma  I</text>
+</g>
+<text x="340" y="278" text-anchor="middle" font-size="11" fill="#5b6b7b">La letra o signo del final es el código interno del tipo de pregunta</text>
+</svg>
+<figcaption>Elección del tipo de pregunta según la tarea que se pide, con su código interno.</figcaption>
+</figure>
+
+<h3>Elección única</h3>
+<table class="compacta">
+<thead><tr><th>Tipo (código)</th><th>Uso</th><th>Qué se guarda</th></tr></thead>
+<tbody>
+<tr><td><b>Lista (radio)</b> · L</td><td>Una respuesta con todas las opciones a la vista; hasta unas diez opciones. Admite «Otro»</td><td>1 columna con el código de la opción; con «Otro», una columna más</td></tr>
+<tr><td><b>Lista (desplegable)</b> · !</td><td>Listas largas: países, titulaciones. Las opciones pueden agruparse por categorías</td><td>1 columna</td></tr>
+<tr><td><b>Lista con comentario</b> · O</td><td>Una opción y un cuadro de texto para explicarla</td><td>2 columnas: código y comentario</td></tr>
+<tr><td><b>Elección de 5 puntos</b> · 5</td><td>Valorar <b>una</b> cosa de 1 a 5. Escala incorporada</td><td>1 columna (1–5)</td></tr>
+<tr><td><b>Sí/No</b> · Y</td><td>Filtros y cuestiones dicotómicas</td><td>1 columna: <code>Y</code> o <code>N</code></td></tr>
+<tr><td><b>Género</b> · G</td><td>Mujer/hombre, ya preparada. No permite otras opciones: si se necesitan, se usa una lista</td><td>1 columna: <code>F</code> o <code>M</code></td></tr>
+</tbody>
+</table>
+<p>Los «botones», la «lista con imágenes» o el «desplegable Bootstrap» son <b>temas de pregunta</b>: otro aspecto del mismo tipo. Se guardan y se analizan igual que el tipo base.</p>
+
+<h3>Opción múltiple</h3>
+<table class="compacta">
+<thead><tr><th>Tipo (código)</th><th>Uso</th><th>Qué se guarda</th></tr></thead>
+<tbody>
+<tr><td><b>Opción múltiple</b> · M</td><td>«Marque todas las que procedan», con casillas. Puede limitarse el mínimo y el máximo</td><td><b>Una columna por casilla</b>: <code>Y</code> si está marcada, vacío si no</td></tr>
+<tr><td><b>Opción múltiple con comentarios</b> · P</td><td>Igual, con un texto junto a cada casilla</td><td>Dos columnas por casilla</td></tr>
+</tbody>
+</table>
+<div class="caja error" data-titulo="Botón de radio o casilla">
+<p>Una lista radio de 6 opciones genera <b>1</b> columna; una opción múltiple de 6 opciones, <b>6</b> columnas (siete con «Otro»). Al analizar una pregunta múltiple, los porcentajes sobre personas suman más de 100, porque cada persona puede marcar varias.</p>
+</div>
+
+<h3>Matrices</h3>
+<p>Una matriz (<i>array</i>) pregunta varios ítems con la misma escala. Las <b>filas son subpreguntas</b> y las <b>columnas, opciones de respuesta</b>. Se guarda <b>una columna de datos por fila</b>. Es el tipo natural para una batería Likert.</p>
+<table class="compacta">
+<thead><tr><th>Tipo (código)</th><th>Escala</th></tr></thead>
+<tbody>
+<tr><td><b>Matriz</b> · F</td><td>La define quien diseña: es la más flexible (por ejemplo, 5 grados de acuerdo y «No procede»)</td></tr>
+<tr><td><b>Matriz (5 puntos)</b> · A y <b>(10 puntos)</b> · B</td><td>Fija, de 1 a 5 o de 1 a 10</td></tr>
+<tr><td><b>Matriz (Sí/No/No sabe)</b> · C</td><td>Fija: Y, N, U (<i>uncertain</i>)</td></tr>
+<tr><td><b>Matriz (Aumentar/Igual/Disminuir)</b> · E</td><td>Fija: I, S, D</td></tr>
+<tr><td><b>Matriz por columna</b> · H</td><td>Ejes intercambiados: las subpreguntas son columnas</td></tr>
+<tr><td><b>Matriz de escala dual</b> · 1</td><td><b>Dos escalas</b> por fila: por ejemplo, importancia y satisfacción. Dos columnas de datos por fila</td></tr>
+<tr><td><b>Matriz (números)</b> · : y <b>(textos)</b> · ;</td><td>Cada celda recibe un número o un texto. Tienen <b>dos juegos de subpreguntas</b> (filas y columnas) y generan filas × columnas</td></tr>
+</tbody>
+</table>
+<div class="caja ejemplo" data-titulo="Cuántas columnas ocupa una encuesta">
+<p>Una lista radio (1), una opción múltiple de 5 casillas sin «Otro» (5), una matriz de 8 ítems con 5 grados (8), una matriz de escala dual con 4 filas (8) y una matriz de números de 3 filas por 4 columnas (12): \(1+5+8+8+12 = 34\) columnas de respuesta. Los 5 grados de la matriz no cuentan: son valores, no variables.</p>
+</div>
+
+<h3>Texto</h3>
+<table class="compacta">
+<thead><tr><th>Tipo (código)</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td><b>Texto corto</b> · S</td><td>Una línea: un nombre, una localidad. Con el ajuste «solo números» valida números. Es también la base del mapa</td></tr>
+<tr><td><b>Texto largo</b> · T y <b>texto enorme</b> · U</td><td>Comentarios y sugerencias; se diferencian en el tamaño inicial del cuadro</td></tr>
+<tr><td><b>Textos cortos múltiples</b> · Q</td><td>Varios campos rotulados (teléfono, correo…); una columna por campo</td></tr>
+</tbody>
+</table>
+
+<h3>Preguntas de máscara y especiales</h3>
+<table class="compacta">
+<thead><tr><th>Tipo (código)</th><th>Uso y detalles</th></tr></thead>
+<tbody>
+<tr><td><b>Entrada numérica</b> · N</td><td>Un número (edad, horas). Mejor que texto corto si se va a calcular con él</td></tr>
+<tr><td><b>Entrada numérica múltiple</b> · K</td><td>Varios números; puede exigir una <b>suma total</b> (porcentajes que sumen 100). Puede mostrarse con <b>deslizadores</b></td></tr>
+<tr><td><b>Fecha/hora</b> · D</td><td>Calendario o listas; mínimo y máximo; formato fijo</td></tr>
+<tr><td><b>Clasificación</b> (<i>ranking</i>) · R</td><td>Ordenar elementos por preferencia. Guarda <b>una columna por posición</b>, con el código del elemento situado en ella: <code>PREF_1 == "SQ002"</code> significa que SQ002 está en primer lugar</td></tr>
+<tr><td><b>Subida de ficheros</b> · |</td><td>Se fija el número, el tipo y el tamaño de los ficheros</td></tr>
+<tr><td><b>Cambio de idioma</b> · I</td><td>Lista de idiomas de la encuesta; al elegir uno, el cuestionario cambia</td></tr>
+<tr><td><b>Mostrar texto</b> · X</td><td>No pregunta nada: instrucciones o separadores</td></tr>
+<tr><td><b>Ecuación</b> · *</td><td>Calcula un valor a partir de otras respuestas y <b>lo guarda en la base de datos, aunque esté oculta</b></td></tr>
+</tbody>
+</table>
+<div class="caja examen" data-titulo="Mostrar texto y ecuación">
+<p>Los dos enseñan un contenido sin pedir respuesta. La diferencia es que la <b>ecuación guarda el resultado</b> y <b>mostrar texto, no</b>. Si hay que conservar una puntuación total en el fichero de datos, la respuesta es «ecuación».</p>
+</div>
+
+<h3>Qué tipo elegir</h3>
+<table class="compacta">
+<thead><tr><th>Necesidad</th><th>Tipo</th></tr></thead>
+<tbody>
+<tr><td>Titulación, entre 60</td><td>Lista desplegable</td></tr>
+<tr><td>Servicios utilizados</td><td>Opción múltiple</td></tr>
+<tr><td>Grado de acuerdo con 10 afirmaciones</td><td>Matriz</td></tr>
+<tr><td>Importancia y satisfacción de 8 aspectos</td><td>Matriz de escala dual</td></tr>
+<tr><td>Reparto porcentual del tiempo entre 4 tareas</td><td>Entrada numérica múltiple con suma 100</td></tr>
+<tr><td>Orden de preferencia de 5 mejoras</td><td>Clasificación</td></tr>
+<tr><td>Puntuación media de varios ítems, oculta y guardada</td><td>Ecuación</td></tr>
+<tr><td>Recomendación de 0 a 10 (NPS)</td><td>Lista radio o matriz con 11 opciones de 0 a 10 (no hay un tipo fijo de 0 a 10)</td></tr>
+</tbody>
+</table>
+
+<div class="caja resumen" data-titulo="Tipos de pregunta">
+<ul>
+<li>Lista = 1 columna. Opción múltiple = 1 por casilla. Matriz = 1 por fila. Escala dual = 2 por fila. Números/textos = 1 por celda. Clasificación = 1 por posición.</li>
+<li>Subpreguntas: filas, casillas, campos. Opciones de respuesta: valores.</li>
+<li>Ecuación: calcula y guarda, aunque esté oculta. Mostrar texto: no guarda.</li>
+<li>Con la encuesta activa no se puede cambiar el tipo.</li>
+</ul>
+</div>
+
+<h2>Atributos de las preguntas</h2>
+
+<p>Los <span class="term">atributos</span> o ajustes de pregunta modifican su comportamiento. Los más importantes se agrupan por función.</p>
+
+<h3>Obligatoriedad y cifrado</h3>
+<table class="compacta">
+<thead><tr><th>Ajuste</th><th>Efecto</th></tr></thead>
+<tbody>
+<tr><td><b>Obligatoria: sí</b></td><td>No se avanza sin contestar. Desaparece la opción «Sin respuesta»</td></tr>
+<tr><td><b>Obligatoria: blanda</b> (<i>soft</i>)</td><td>Avisa de que falta la respuesta, pero permite continuar. Tampoco muestra «Sin respuesta»</td></tr>
+<tr><td><b>Obligatoria: no</b></td><td>Se puede dejar en blanco</td></tr>
+<tr><td><b>Cifrada</b></td><td>La respuesta se guarda cifrada en la base de datos</td></tr>
+</tbody>
+</table>
+<p>Una pregunta obligatoria que <b>no es relevante</b> (oculta por su condición) no bloquea el avance: solo se exige lo que se muestra. Conviene no hacer obligatorias las preguntas delicadas, porque se provocan abandonos o respuestas falsas.</p>
+
+<h3>Validación</h3>
+<table class="compacta">
+<thead><tr><th>Ajuste</th><th>Efecto y ejemplo</th></tr></thead>
+<tbody>
+<tr><td>Mínimo y máximo de respuestas</td><td>En opción múltiple y clasificación: «elija entre 1 y 3»</td></tr>
+<tr><td>Valor mínimo, máximo; suma igual, mínima o máxima</td><td>En preguntas numéricas</td></tr>
+<tr><td>Solo números; solo enteros</td><td>En textos y números</td></tr>
+<tr><td>Número máximo de caracteres</td><td>En textos</td></tr>
+<tr><td><b>Validación</b> (<i>preg</i>)</td><td><b>Expresión regular</b> que debe cumplir la respuesta: <code>/^[0-9]{5}$/</code> exige un código postal de cinco cifras</td></tr>
+<tr><td><b>Ecuación de validación de pregunta</b> (<code>em_validation_q</code>)</td><td>Expresión que debe cumplir la pregunta <b>en conjunto</b>: <code>sum(self.NAOK) == 100</code></td></tr>
+<tr><td><b>Ecuación de validación de subpregunta</b> (<code>em_validation_sq</code>)</td><td>Expresión que debe cumplir <b>cada</b> subpregunta: <code>this &gt; 3</code></td></tr>
+</tbody>
+</table>
+
+<div class="caja ejemplo" data-titulo="Expresión regular de un código postal">
+<p><code>/^[0-9]{5}$/</code>: las barras delimitan; <code>^</code> es el inicio; <code>[0-9]</code>, una cifra; <code>{5}</code>, exactamente cinco veces; <code>$</code>, el final. «46010» la cumple; «4601» y «46010-B», no. Sin <code>^</code> ni <code>$</code>, bastaría con que hubiera cinco cifras en cualquier parte. En el <b>diseñador de condiciones</b>, en cambio, la expresión se escribe <b>sin</b> las barras.</p>
+</div>
+
+<h3>Filtros entre preguntas</h3>
+<ul>
+<li><b>Filtro de matriz</b> (<code>array_filter</code>): muestra solo las filas que la persona <b>marcó</b> en una pregunta de opción múltiple anterior.</li>
+<li><b>Filtro de exclusión</b> (<code>array_filter_exclude</code>): muestra solo las que <b>no marcó</b>.</li>
+<li><b>Opción excluyente</b>: al marcar «Ninguna», se desactivan las demás.</li>
+</ul>
+<div class="caja ejemplo" data-titulo="Valorar solo los servicios utilizados">
+<p>Pregunta <code>USO</code> (opción múltiple): SQ001 Biblioteca, SQ002 Deportes, SQ003 Secretaría. Pregunta <code>VAL</code> (matriz) con las <b>mismas subpreguntas y los mismos códigos</b> y filtro <code>USO</code>. Quien marque Biblioteca y Secretaría solo verá esas dos filas. Si los códigos de las subpreguntas no coinciden, el filtro no funciona.</p>
+</div>
+
+<h3>Presentación, orden y otros</h3>
+<ul>
+<li><b>Orden aleatorio</b> de subpreguntas o de opciones, y <b>aleatorización de grupos o preguntas</b>: reducen los efectos de orden (tema 9).</li>
+<li><b>Ocultar siempre esta pregunta</b>: no se muestra nunca, pero puede recibir un valor (de la URL o de una ecuación).</li>
+<li><b>Prefijo y sufijo</b> («€», «horas»), tamaño del campo, número de columnas, deslizador.</li>
+<li><b>Valor por defecto</b>: respuesta preseleccionada, que admite expresiones.</li>
+<li><b>Estadísticas</b>: tipo de gráfico; mostrar en las estadísticas públicas.</li>
+<li><b>Escala de exportación a SPSS</b>: nominal, ordinal o escala.</li>
+</ul>
+
+<div class="caja resumen" data-titulo="Atributos">
+<ul>
+<li>Obligatoria dura (bloquea) y blanda (avisa).</li>
+<li>Expresión regular para el formato; <code>em_validation_q</code> para el conjunto; <code>em_validation_sq</code> para cada subpregunta.</li>
+<li><code>array_filter</code> muestra lo marcado; <code>array_filter_exclude</code>, lo no marcado. Los códigos deben coincidir.</li>
+</ul>
+</div>

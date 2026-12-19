@@ -1,0 +1,289 @@
+<h2>Formularios</h2>
+<p>Un formulario es la pantalla con la que se trabaja con los datos sin abrir las tablas. Lo habitual es que se base en una
+tabla o consulta, indicada en su propiedad <b>Origen del registro</b>: es un <b>formulario dependiente</b>. Un formulario sin origen es
+<b>independiente</b> y sirve, por ejemplo, como menú.</p>
+
+<h3>Vistas y tipos</h3>
+<table class="compacta">
+<thead><tr><th>Vista</th><th>Se ven los datos</th><th>Se cambia el diseño</th></tr></thead>
+<tbody>
+<tr><td><b>Vista Formulario</b></td><td>Sí, para trabajar con ellos</td><td>No</td></tr>
+<tr><td><b>Vista Presentación</b></td><td>Sí</td><td><b>Sí</b>, la mayoría de los ajustes de aspecto</td></tr>
+<tr><td><b>Vista Diseño</b></td><td>No</td><td><b>Sí</b>, con control completo</td></tr>
+<tr><td><b>Vista Hoja de datos</b></td><td>Sí, en filas y columnas</td><td>No</td></tr>
+</tbody>
+</table>
+<p>Según cómo presentan los registros, los formularios pueden ser:</p>
+<ul>
+<li><b>Un único formulario</b>: un registro por pantalla.</li>
+<li><b>Formularios continuos</b> o de <b>varios elementos</b>: varios registros a la vez, con el mismo diseño repetido.</li>
+<li><b>Dividido</b>: vista Formulario y Hoja de datos a la vez, sincronizadas sobre el <b>mismo origen</b>.</li>
+<li><b>Con subformulario</b>: un formulario dentro de otro. Representa una relación de <b>uno a varios</b>: el principal muestra el
+lado «uno» y el subformulario, el lado «varios». Se enlazan con las propiedades <b>Vincular campos principales</b> y
+<b>Vincular campos secundarios</b>.</li>
+<li><b>Modal</b>: no deja trabajar con otros objetos hasta que se cierra. Se usa en cuadros de diálogo.</li>
+<li><b>De navegación</b>: contiene pestañas para abrir otros formularios e informes.</li>
+</ul>
+
+<h3>Secciones y controles</h3>
+<p>Un formulario puede tener <b>encabezado y pie del formulario</b>, <b>encabezado y pie de página</b> (que solo se ven al imprimir) y la
+sección <b>Detalle</b>, donde están los registros.</p>
+<p>Los elementos que se colocan en él son <b>controles</b>: cuadro de texto, etiqueta, cuadro combinado, cuadro de lista,
+casilla de verificación, grupo de opciones, botón de comando, subformulario, imagen, gráfico… Según su origen:</p>
+<table class="compacta">
+<thead><tr><th>Control</th><th>Propiedad Origen del control</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><b>Dependiente</b></td><td>Un <b>campo</b> de la tabla o consulta. Lo que se escribe se guarda en él.</td><td><code>satisfaccion</code></td></tr>
+<tr><td><b>Independiente</b></td><td>Vacía. No está unido a ningún campo.</td><td>Una etiqueta, una línea, un cuadro para escribir un filtro</td></tr>
+<tr><td><b>Calculado</b></td><td>Una <b>expresión</b> que empieza por <b>=</b>. No se puede editar ni se guarda.</td><td><code>=[satisfaccion]*2</code></td></tr>
+</tbody>
+</table>
+<div class="caja examen">
+<p>Tres propiedades que se confunden. <b>Origen del registro</b>: es del <b>formulario o informe</b> (qué tabla o consulta usa).
+<b>Origen del control</b>: es del <b>control</b> (en qué campo se guarda). <b>Origen de la fila</b>: es del <b>cuadro combinado o de
+lista</b> (qué opciones muestra).</p>
+</div>
+<p>El <b>cuadro combinado</b> ocupa una línea y permite escribir o desplegar; el <b>cuadro de lista</b> muestra siempre varias
+filas y puede admitir selección múltiple. Con <b>Limitar a la lista</b> en Sí, el combinado solo acepta valores existentes. La
+<b>Columna dependiente</b> indica cuál de sus columnas se guarda: es habitual mostrar el nombre y guardar el código.</p>
+<p>Un formulario también tiene <b>eventos</b>: momentos en los que puede ejecutarse una macro o un procedimiento. Los más usados son
+<b>Al hacer clic</b>, <b>Al abrir</b>, <b>Al cargar</b>, <b>Al activar registro</b>, <b>Antes de actualizar</b> (permite
+validar y cancelar) y <b>Después de actualizar</b>.</p>
+
+<h2>Informes</h2>
+<p>Un informe presenta los datos con formato y totales, para imprimirlos o exportarlos a PDF. Se diferencia de un formulario en
+que <b>no permite modificar los datos</b> y en que está pensado para <b>agrupar y resumir</b>. Tiene cuatro vistas: <b>Informe</b>,
+<b>Presentación</b>, <b>Diseño</b> y <b>Vista preliminar</b>, que muestra el resultado página a página.</p>
+
+<h3>Secciones de un informe</h3>
+<figure>
+<svg viewBox="0 0 680 306" width="680" xmlns="http://www.w3.org/2000/svg">
+  <g font-size="12" fill="#1f2937">
+    <g stroke="#ffffff" stroke-width="2">
+      <rect x="10" y="8" width="300" height="34" fill="#1f3a5f"/><rect x="10" y="42" width="300" height="34" fill="#2f5d8a"/>
+      <rect x="10" y="76" width="300" height="34" fill="#0f766e"/><rect x="10" y="110" width="300" height="70" fill="#e3f4f1"/>
+      <rect x="10" y="180" width="300" height="34" fill="#0f766e"/><rect x="10" y="214" width="300" height="34" fill="#1f3a5f"/><rect x="10" y="248" width="300" height="34" fill="#2f5d8a"/>
+    </g>
+    <g text-anchor="middle" font-weight="700" fill="#ffffff"><text x="160" y="30">Encabezado del informe</text><text x="160" y="64">Encabezado de página</text><text x="160" y="98">Encabezado de grupo</text><text x="160" y="202">Pie de grupo</text><text x="160" y="236">Pie del informe</text><text x="160" y="270">Pie de página</text></g>
+    <text x="160" y="150" text-anchor="middle" font-weight="700" fill="#0f766e">Detalle</text>
+    <text x="326" y="30">Una vez, al principio: título, logotipo</text>
+    <text x="326" y="64">En cada página: títulos de las columnas</text>
+    <text x="326" y="98">Al empezar cada grupo: «Asignatura: Estadística»</text>
+    <text x="326" y="150">Una vez por cada registro</text>
+    <text x="326" y="202">Al acabar cada grupo: subtotales y medias</text>
+    <text x="326" y="236">Una vez, al final: totales generales</text>
+    <text x="326" y="270">En cada página: número de página, fecha</text>
+    <text x="340" y="300" text-anchor="middle" font-size="11" fill="#4a5a6a">Orden de impresión en la última página. En la vista Diseño, el pie del informe aparece en último lugar.</text>
+  </g>
+</svg>
+<figcaption>Secciones de un informe y cuántas veces se imprime cada una.</figcaption>
+</figure>
+<p>La misma expresión da resultados distintos <b>según la sección</b> en que se coloca. <code>=Promedio([satisfaccion])</code>
+en el <b>pie de grupo</b> calcula la media del grupo; en el <b>pie del informe</b>, la media general; en el <b>pie de página</b>
+produce un <b>error</b>, porque las funciones de agregado no funcionan en esa sección.</p>
+<div class="caja ejemplo" data-titulo="Informe de satisfacción agrupado por asignatura">
+<p>Con la tabla T_RESP, agrupada por asignatura:</p>
+<table class="compacta">
+<thead><tr><th>Grupo</th><th>Registros: <code>=Cuenta(*)</code></th><th>Media: <code>=Promedio([satisfaccion])</code></th></tr></thead>
+<tbody>
+<tr><td>Álgebra</td><td>3</td><td>(2 + 3)/2 = 2,5</td></tr>
+<tr><td>Cálculo</td><td>1</td><td>5</td></tr>
+<tr><td>Estadística</td><td>4</td><td>(4 + 3 + 5 + 4)/4 = 4</td></tr>
+<tr><td><b>Pie del informe</b></td><td><b>8</b></td><td><b>26/7 = 3,71</b></td></tr>
+</tbody>
+</table>
+<p>La media general (3,71) <b>no es la media de las medias</b>: \((2{,}5+5+4)/3 \approx 3{,}83\). Cada asignatura tiene un
+número distinto de respuestas, y la media general las pondera.</p>
+</div>
+<p>Otras propiedades útiles:</p>
+<ul>
+<li><b>Agrupar, ordenar y total</b>: panel para definir hasta 10 niveles de agrupación, con su encabezado y su pie. Se puede
+elegir <b>Mantener junto</b> para que un grupo no se parta entre páginas.</li>
+<li><b>Suma continua</b>: acumula los valores <b>Sobre el grupo</b> (empieza de cero en cada uno) o <b>Sobre todo</b>. Un cuadro
+de texto con <code>=1</code> y Suma continua <b>numera</b> los registros.</li>
+<li>Numeración de páginas: <code>="Página " &amp; [Página] &amp; " de " &amp; [Páginas]</code>.</li>
+<li><b>Subinformes</b>: un informe dentro de otro, como los subformularios.</li>
+<li><b>Informes de etiquetas</b>: un asistente prepara etiquetas para correo.</li>
+</ul>
+
+<h2>Macros y módulos</h2>
+
+<h3>Tipos de macros</h3>
+<table class="compacta">
+<thead><tr><th>Tipo</th><th>Dónde está</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td><b>Independiente</b></td><td>Es un objeto del panel de navegación</td><td>Puede llamarse desde varios sitios</td></tr>
+<tr><td><b>Incrustada</b></td><td>Dentro de un evento de un formulario, informe o control; no aparece en el panel</td><td>Forma parte del objeto y se copia con él</td></tr>
+<tr><td><b>De datos</b></td><td>Asociada a los eventos de una <b>tabla</b></td><td>Equivale a un <b>disparador</b> (<i>trigger</i>): se ejecuta al insertar, actualizar o eliminar, sea cual sea el formulario usado</td></tr>
+</tbody>
+</table>
+<p>Los eventos de las macros de datos son <b>Antes del cambio</b>, <b>Antes de eliminar</b>, <b>Después de insertar</b>,
+<b>Después de actualizar</b> y <b>Después de eliminar</b>. También hay macros de datos <b>con nombre</b>, que se llaman desde otras.</p>
+<div class="caja clave" data-titulo="Dos nombres reservados">
+<ul>
+<li><b>AutoExec</b>: se ejecuta <b>automáticamente al abrir</b> la base de datos. Se evita manteniendo pulsada la tecla
+<b>Mayús</b> durante la apertura.</li>
+<li><b>AutoKeys</b>: asigna macros a <b>combinaciones de teclas</b>. Por ejemplo, <code>^E</code> es Ctrl+E.</li>
+</ul>
+</div>
+<p>Acciones frecuentes: <b>AbrirFormulario</b>, <b>AbrirInforme</b>, <b>AbrirConsulta</b>, <b>CerrarVentana</b>,
+<b>IrARegistro</b>, <b>CuadroMsj</b> (muestra un mensaje), <b>EstablecerValor</b>, <b>AplicarFiltro</b>, <b>EjecutarMacro</b>,
+<b>EjecutarSQL</b> (solo consultas de acción o de definición de datos) e <b>ImportarOExportarHojaDeCálculo</b>. La lógica se
+expresa con bloques <b>Si… Si no es así… Fin si</b>.</p>
+
+<h3>Módulos y VBA</h3>
+<p>Los <b>módulos</b> contienen código VBA. Pueden ser <b>estándar</b> (procedimientos disponibles para toda la base) o <b>de clase</b>,
+como los que acompañan a un formulario o informe. Un procedimiento <b>Sub</b> ejecuta acciones; un procedimiento
+<b>Function</b> devuelve un valor y puede usarse en una consulta. El objeto <b>DoCmd</b> ejecuta las mismas acciones que las
+macros; <b>DAO</b> y <b>ADO</b> son bibliotecas para recorrer datos.</p>
+<pre><code>Public Function Nivel(media As Variant) As String
+    If IsNull(media) Then
+        Nivel = "Sin datos"
+    ElseIf media &gt;= 4 Then
+        Nivel = "Alto"
+    ElseIf media &gt;= 3 Then
+        Nivel = "Medio"
+    Else
+        Nivel = "Bajo"
+    End If
+End Function</code></pre>
+<p>Guardada en un módulo estándar, la función puede usarse en una consulta: <code>nivel: Nivel([media])</code>. Para Álgebra (2,5)
+devuelve «Bajo» y para Estadística (4), «Alto».</p>
+<p>Se prefiere una <b>macro</b> para tareas sencillas, y <b>VBA</b> cuando hay bucles, tratamiento de errores o acceso a
+otros programas. Una macro puede convertirse en código VBA con una opción de la pestaña Diseño.</p>
+
+<h2>Explotación: datos externos, rendimiento y seguridad</h2>
+
+<h3>Importar, vincular y exportar</h3>
+<table class="compacta">
+<thead><tr><th></th><th>Importar</th><th>Vincular</th></tr></thead>
+<tbody>
+<tr><td>Dónde quedan los datos</td><td>Se <b>copian</b> dentro de Access</td><td>Siguen <b>en su origen</b>; Access guarda solo la conexión</td></tr>
+<tr><td>Cambios posteriores en el origen</td><td>No se reflejan</td><td><b>Se ven</b></td></tr>
+<tr><td>Cambio de la estructura desde Access</td><td>Posible</td><td>No, en general</td></tr>
+<tr><td>Ocupa espacio en el archivo</td><td>Sí</td><td>Apenas</td></tr>
+<tr><td>Cuándo conviene</td><td>Carga única o trabajo independiente</td><td>Datos vivos mantenidos por otro sistema</td></tr>
+</tbody>
+</table>
+<p>Access importa o vincula otras bases de Access, <b>Excel</b>, archivos de texto (<b>delimitados</b> o de <b>ancho fijo</b>),
+XML, carpetas de Outlook, listas de SharePoint y servidores como SQL Server u Oracle mediante <b>ODBC</b>. Las <b>hojas de Excel
+vinculadas son de solo lectura</b> desde Access. Los pasos de una importación pueden guardarse para repetirla.</p>
+<div class="caja error">
+<p><b>Importar sin revisar los tipos.</b> Access deduce el tipo de cada columna de Excel a partir de las primeras filas. Si
+las primeras son números y después hay texto, los valores que no encajan se pierden y se anotan en una tabla de
+<b>errores de importación</b>. También desaparecen los ceros iniciales de los códigos leídos como números.</p>
+</div>
+<p>Se puede <b>exportar</b> a Excel, texto, XML, PDF o XPS, correo electrónico, otra base de Access u ODBC. El resultado de
+una consulta se puede llevar a SPSS o a R mediante Excel, un archivo de texto o una conexión ODBC.</p>
+
+<h3>Trabajo en grupo: dividir la base de datos</h3>
+<figure>
+<svg viewBox="0 0 680 214" width="680" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="t4ac2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5a6a"/></marker></defs>
+  <g font-size="12" fill="#1f2937" text-anchor="middle">
+    <g fill="#e8f0f8" stroke="#2f5d8a"><rect x="16" y="10" width="250" height="54" rx="8"/><rect x="16" y="78" width="250" height="54" rx="8"/><rect x="16" y="146" width="250" height="54" rx="8"/></g>
+    <g font-weight="700" fill="#1f3a5f"><text x="141" y="32">Puesto 1 · aplicación (front-end)</text><text x="141" y="100">Puesto 2 · aplicación (front-end)</text><text x="141" y="168">Puesto 3 · aplicación (front-end)</text></g>
+    <g font-size="11"><text x="141" y="51">consultas, formularios, informes, macros</text><text x="141" y="119">consultas, formularios, informes, macros</text><text x="141" y="187">consultas, formularios, informes, macros</text></g>
+    <g stroke="#4a5a6a" stroke-width="1.6" fill="none"><path d="M268 37 L436 90" marker-start="url(#t4ac2)" marker-end="url(#t4ac2)"/><path d="M268 105 L436 105" marker-start="url(#t4ac2)" marker-end="url(#t4ac2)"/><path d="M268 173 L436 120" marker-start="url(#t4ac2)" marker-end="url(#t4ac2)"/></g>
+    <text x="352" y="98" font-size="11" fill="#4a5a6a">tablas vinculadas</text>
+    <rect x="440" y="60" width="224" height="92" rx="8" fill="#1f3a5f"/><text x="552" y="90" fill="#fff" font-weight="700">Carpeta compartida de red</text><text x="552" y="112" fill="#fff">base de datos (back-end)</text><text x="552" y="132" fill="#fff" font-size="11">solo las TABLAS</text>
+  </g>
+</svg>
+<figcaption>Base de datos dividida. Cada persona usa su copia de la aplicación; los datos están una sola vez en la red.</figcaption>
+</figure>
+<p>El <b>Divisor de base de datos</b> separa el archivo en dos: el <b>back-end</b>, que contiene solo las tablas, y el
+<b>front-end</b>, con los demás objetos y las tablas vinculadas. Ventajas: menos tráfico por la red, menor riesgo de daños,
+posibilidad de actualizar la aplicación sin tocar los datos y 2 GB completos para los datos.</p>
+<p>Opciones de <b>bloqueo de registros</b> para evitar que dos personas se pisen los cambios:</p>
+<table class="compacta">
+<thead><tr><th>Opción</th><th>Qué hace</th><th>Estrategia</th></tr></thead>
+<tbody>
+<tr><td><b>Sin bloquear</b></td><td>Todos pueden editar. Si hay conflicto, avisa al guardar.</td><td>Optimista</td></tr>
+<tr><td><b>Registro modificado</b></td><td>Bloquea el registro mientras alguien lo edita.</td><td>Pesimista</td></tr>
+<tr><td><b>Todos los registros</b></td><td>Bloquea todos los registros del objeto mientras está abierto.</td><td>La más restrictiva</td></tr>
+</tbody>
+</table>
+<p>Una base se puede abrir en modo <b>compartido</b> o <b>exclusivo</b>, y en modo de <b>solo lectura</b>.</p>
+
+<h3>Mantenimiento y rendimiento</h3>
+<ul>
+<li><b>Compactar y reparar</b>: recupera el espacio de los objetos y registros borrados, que Access no libera por sí solo, y
+corrige daños. Debe hacerse con una copia previa y sin otros usuarios conectados. Se puede activar al cerrar.</li>
+<li><b>Copia de seguridad</b>: desde Archivo &gt; Guardar como.</li>
+<li><b>Documentador</b>: imprime la descripción de los objetos.</li>
+<li><b>Analizar rendimiento</b>: propone mejoras, como crear índices.</li>
+<li><b>Analizar tabla</b>: asistente que busca datos repetidos y propone dividir la tabla, es decir, <b>normalizarla</b>.</li>
+<li><b>Dependencias del objeto</b>: muestra qué objetos usan otro, antes de modificarlo.</li>
+</ul>
+
+<h3>Seguridad</h3>
+<ul>
+<li><b>Cifrar con contraseña</b>: protege el archivo completo. Para ponerla o quitarla hay que abrir la base en modo
+<b>exclusivo</b>. Si se olvida, los datos no se pueden recuperar.</li>
+<li>La <b>seguridad por usuarios y grupos</b> (archivo .mdw) solo existía en el formato .mdb; los archivos .accdb <b>no la admiten</b>.
+Los permisos por persona se resuelven con las carpetas de red o con un servidor como SQL Server.</li>
+<li><b>Ubicaciones de confianza</b> y barra de mensajes: las macros y el código están deshabilitados hasta que se confía en el archivo.</li>
+<li><b>Convertir en .accde</b>: protege el diseño y el código.</li>
+<li>Opciones de inicio: ocultar el panel de navegación y abrir un formulario al iniciar. Es comodidad, no seguridad real:
+se salta con la tecla Mayús.</li>
+</ul>
+<div class="caja ley" data-titulo="Conexión con el tema 3">
+<p>Un archivo de Access con encuestas identificadas contiene datos personales. Una copia en una memoria USB sin cifrar
+puede ser una brecha de seguridad. Conviene guardar el archivo en una carpeta corporativa con permisos, cifrarlo con contraseña y
+eliminar los identificadores que no hagan falta.</p>
+</div>
+
+<h3>Caso completo: de las encuestas al informe</h3>
+<div class="caja ejemplo" data-titulo="Construir la base paso a paso">
+<ol class="pasos">
+<li><b>Tablas.</b> Las siete tablas en tercera forma normal: TITULACION, ASIGNATURA, DEPARTAMENTO, PROFESOR, ENCUESTA,
+ITEM y RESPUESTA.</li>
+<li><b>Campos de RESPUESTA.</b> <code>id_enc</code> (Número, Entero largo), <code>cod_item</code> (Texto corto, 5) y
+<code>puntuacion</code> (Número, Byte; regla <code>Entre 1 Y 5</code>; texto «La puntuación va de 1 a 5»). Clave principal
+compuesta: <code>id_enc</code> + <code>cod_item</code>. Así nadie responde dos veces al mismo ítem en un cuestionario.</li>
+<li><b>Relaciones.</b> ENCUESTA 1–∞ RESPUESTA, con integridad y eliminación en cascada (si se anula un cuestionario, sus respuestas no
+tienen sentido). ITEM 1–∞ RESPUESTA, con integridad y <b>sin</b> cascada.</li>
+<li><b>Carga.</b> Se importan los archivos a tablas temporales y se pasan a las definitivas con consultas de datos anexados, primero
+las tablas principales y después las relacionadas.</li>
+<li><b>Control de calidad.</b> Asistente de no coincidentes: cuestionarios sin ninguna respuesta. Asistente de duplicados.</li>
+<li><b>Consulta de totales.</b> Media y número de respuestas por asignatura e ítem.</li>
+<li><b>Referencias cruzadas.</b> Filas: asignatura; columnas: curso; valor: promedio.</li>
+<li><b>Informe.</b> Agrupado por titulación y asignatura, con la media en el pie de grupo, y oculto si hay menos de cinco
+respuestas: <code>=SiInm(Cuenta(*)&lt;5;"n&lt;5";Promedio([puntuacion]))</code>.</li>
+<li><b>Automatización.</b> Un botón con una macro incrustada que pide el curso y exporta el informe a PDF.</li>
+</ol>
+</div>
+
+<h2>Síntesis final</h2>
+<h3>Parejas que se confunden</h3>
+<table class="compacta">
+<thead><tr><th>A</th><th>B</th><th>Diferencia</th></tr></thead>
+<tbody>
+<tr><td>Independencia física</td><td>Independencia lógica</td><td>Cambia el nivel interno / cambia el conceptual</td></tr>
+<tr><td>Grado</td><td>Cardinalidad</td><td>Columnas / filas</td></tr>
+<tr><td>Selección (σ)</td><td>Proyección (π)</td><td>Filas / columnas</td></tr>
+<tr><td>Integridad de entidad</td><td>Integridad referencial</td><td>Clave primaria sin nulos / clave ajena existente o nula</td></tr>
+<tr><td>2FN</td><td>3FN</td><td>Sin dependencias parciales / sin transitivas</td></tr>
+<tr><td>Formato</td><td>Máscara de entrada</td><td>Cómo se ve / cómo se escribe</td></tr>
+<tr><td>Nulo</td><td>Cadena de longitud cero</td><td>Dato desconocido / dato conocido y vacío</td></tr>
+<tr><td>Dónde</td><td>Criterio sobre un total</td><td>Antes de agrupar / después</td></tr>
+<tr><td>Datos anexados</td><td>Creación de tabla</td><td>Tabla existente / tabla nueva</td></tr>
+<tr><td>Importar</td><td>Vincular</td><td>Copia / conexión</td></tr>
+<tr><td>Macro incrustada</td><td>Macro de datos</td><td>Evento de un formulario o informe / evento de una tabla</td></tr>
+<tr><td>AutoExec</td><td>AutoKeys</td><td>Al abrir / teclas</td></tr>
+<tr><td>Pie del informe</td><td>Pie de página</td><td>Una vez, con totales / en cada página, sin totales</td></tr>
+<tr><td>Front-end</td><td>Back-end</td><td>Aplicación / tablas</td></tr>
+</tbody>
+</table>
+
+<h3>Autoevaluación</h3>
+<ol>
+<li>Una tabla tiene clave (A, B) y B → C. ¿En qué forma normal está, como máximo? <i>En 1FN: hay una dependencia parcial.</i></li>
+<li>¿Cuántas tablas produce una relación N:M entre dos entidades? <i>Tres: las dos entidades y la de unión.</i></li>
+<li>Si R tiene grado 4 y cardinalidad 10, y S, grado 3 y cardinalidad 5, ¿qué dimensiones tiene R × S? <i>Grado 7 y cardinalidad 50.</i></li>
+<li>¿Qué tipo debe tener la clave ajena que apunta a una Autonumeración? <i>Número, Entero largo.</i></li>
+<li>¿Acepta la máscara <code>0009</code> el valor 123? <i>Sí: el cuarto dígito es opcional.</i></li>
+<li>¿Qué consulta convierte los valores de un campo en columnas? <i>La de referencias cruzadas.</i></li>
+<li>¿Dónde se coloca la media de cada grupo en un informe? <i>En el encabezado o en el pie de grupo.</i></li>
+<li>¿Qué hay que hacer para poner contraseña a una base? <i>Abrirla en modo exclusivo.</i></li>
+</ol>
