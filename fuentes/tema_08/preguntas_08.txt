@@ -1,0 +1,249 @@
+### 176
+Q: En una celda, la frecuencia observada es 30 y la esperada 25. ¿Cuál es su residuo tipificado?
+A) 5
+B) 0,2
+C) 1
+D) 1,2
+ANS: C
+EXP: \((30-25)/\sqrt{25} = 1\) (C).
+5 (A) es la diferencia sin tipificar; 0,2 (B) divide entre 25; 1,2 (D) es el cociente 30/25.
+
+### 177
+Q: ¿Qué medida de asociación es adecuada para dos variables ordinales y tiene signo?
+A) Gamma.
+B) Phi.
+C) V de Cramer.
+D) Coeficiente de contingencia.
+ANS: A
+EXP: Gamma, tau-b y d de Somers usan pares concordantes y discordantes, e indican el sentido de la relación (A).
+Phi (B), como raíz de la ji cuadrado, V de Cramer (C) y el coeficiente de contingencia (D) no indican un sentido creciente o decreciente.
+
+### 178
+Q: En una tabla 2×2 con 100 casos, \(\chi^2 = 4\). ¿Cuánto vale phi?
+A) 0,04
+B) 0,20
+C) 0,02
+D) 2
+ANS: B
+EXP: \(\sqrt{4/100} = 0{,}20\) (B).
+0,04 (A) olvida la raíz; 0,02 (C) divide la raíz de 4 entre 100; 2 (D) es la raíz de la ji cuadrado sin dividir entre n.
+
+### 179
+Q: Aprueba el 60 % de quienes asisten a tutorías y el 40 % de quienes no asisten. ¿Cuál es el riesgo relativo de aprobar?
+A) 2,25
+B) 0,20
+C) 0,67
+D) 1,5
+ANS: D
+EXP: Es el cociente de probabilidades: 0,60/0,40 = 1,5 (D).
+2,25 (A) es la odds ratio, 1,5/0,667; 0,20 (B) es la diferencia de proporciones; 0,67 (C) invierte el cociente.
+
+### 180
+Q: ¿Cuántas dimensiones tiene como máximo un análisis de correspondencias de una tabla de 5 filas y 4 columnas?
+A) 3
+B) 4
+C) 5
+D) 12
+ANS: A
+EXP: \(\min(5-1,\ 4-1) = 3\) (A).
+4 (B) y 5 (C) no restan 1 o toman el mayor; 12 (D) son los grados de libertad de la ji cuadrado.
+
+### 181
+Q: ¿Qué distancia usa el análisis de correspondencias entre perfiles?
+A) La euclídea ordinaria.
+B) La de Manhattan.
+C) La distancia ji cuadrado.
+D) La de Jaccard.
+ANS: C
+EXP: Da más peso a las diferencias en las categorías poco frecuentes (C).
+Las otras medidas (A, B y D) se usan en el análisis de conglomerados.
+
+### 182
+Q: En un mapa de correspondencias, una titulación aparece junto al origen. ¿Qué indica?
+A) Que no tiene estudiantes.
+B) Que su perfil se parece al perfil medio.
+C) Que es la más satisfecha.
+D) Que es un error.
+ANS: B
+EXP: El origen representa el perfil medio (B).
+No informa del número de casos (A) ni de un nivel alto de satisfacción (C), y no señala ningún error (D).
+
+### 183
+Q: ¿Qué función de R ajusta un análisis discriminante lineal?
+A) aov()
+B) hclust()
+C) prcomp()
+D) lda()
+ANS: D
+EXP: lda() está en el paquete MASS, junto con qda() (D).
+aov (A) es para el ANOVA; hclust (B), para conglomerados jerárquicos; prcomp (C), para componentes principales.
+
+### 184
+Q: ¿En qué menú de SPSS se encuentra el análisis discriminante?
+A) Analizar → Clasificar.
+B) Analizar → Comparar medias.
+C) Analizar → Reducción de dimensiones.
+D) Analizar → Correlaciones.
+ANS: A
+EXP: En Clasificar están también los conglomerados (A).
+Comparar medias (B) contiene la t y el ANOVA; Reducción de dimensiones (C), el factorial y las correspondencias; Correlaciones (D), los coeficientes bivariados.
+
+### 185
+Q: ¿Qué función de R ajusta una regresión logística binaria?
+A) lm(y ~ x)
+B) kmeans(x)
+C) glm(y ~ x, family = binomial)
+D) TukeyHSD(modelo)
+ANS: C
+EXP: glm con la familia binomial (C).
+lm (A) ajusta una regresión lineal; kmeans (B), conglomerados; TukeyHSD (D), comparaciones múltiples.
+
+### 186
+Q: En una salida, la prueba de Bartlett tiene 28 grados de libertad. ¿Cuántas variables hay?
+A) 28
+B) 7
+C) 14
+D) 8
+ANS: D
+EXP: Los grados de libertad son \(p(p-1)/2\), que vale 28 con p = 8 (D).
+28 (A) son los grados de libertad; con 7 (B) serían 21; con 14 (C), 91.
+
+### 187
+Q: Un ANOVA tiene 5 grados de libertad entre grupos y 59 totales. ¿Cuántos grupos y cuántos casos hay?
+A) 6 y 60
+B) 5 y 59
+C) 5 y 60
+D) 6 y 54
+ANS: A
+EXP: Grupos = 5 + 1 = 6; casos = 59 + 1 = 60 (A).
+La (B) olvida sumar 1; la (C) solo lo hace con los casos; 54 (D) son los grados de libertad de dentro.
+
+### 188
+Q: El análisis de regresión múltiple es una técnica de:
+A) interdependencia.
+B) dependencia, con una variable dependiente cuantitativa.
+C) agrupación de casos.
+D) reducción de categorías.
+ANS: B
+EXP: Explica o predice una variable cuantitativa a partir de varias (B).
+La interdependencia (A) no distingue variables dependientes; agrupar casos (C) es propio de los conglomerados; la (D) no es una familia de técnicas.
+
+### 189
+Q: Se quieren comparar tres campus en docencia, recursos y gestión a la vez. ¿Qué técnica corresponde?
+A) ANCOVA.
+B) Ji cuadrado.
+C) MANOVA.
+D) Friedman.
+ANS: C
+EXP: Hay varias variables dependientes cuantitativas y un factor (C).
+El ANCOVA (A) tiene una dependiente y una covariable; la ji cuadrado (B) es para variables categóricas; Friedman (D), para medidas relacionadas.
+
+### 190
+Q: ¿Qué es un factor latente?
+A) Una variable perdida en la base de datos.
+B) Una variable categórica con dos niveles.
+C) Un caso atípico.
+D) Una variable no observable que explica las correlaciones entre los ítems.
+ANS: D
+EXP: Por ejemplo, la «calidad docente percibida» (D).
+No es un dato ausente (A), ni una variable binaria (B), ni un individuo extremo (C).
+
+### 191
+Q: ¿Qué rotación ortogonal simplifica las filas y tiende a producir un factor general?
+A) Varimax.
+B) Quartimax.
+C) Promax.
+D) Oblimin directo.
+ANS: B
+EXP: Quartimax simplifica las variables (filas) (B).
+Varimax (A) simplifica los factores (columnas); promax (C) y oblimin (D) son oblicuas.
+
+### 192
+Q: Después de una rotación varimax, la comunalidad de un ítem:
+A) no cambia.
+B) aumenta siempre.
+C) disminuye siempre.
+D) pasa a valer 1.
+ANS: A
+EXP: La rotación ortogonal redistribuye las cargas, pero conserva la suma de sus cuadrados por fila (A).
+Por eso ni aumenta (B) ni disminuye (C), y solo valdría 1 (D) si los factores explicaran toda la varianza.
+
+### 193
+Q: Un ítem tiene cargas de 0,52 y 0,55 en dos factores rotados. ¿Qué conviene hacer?
+A) Asignarlo siempre al segundo factor sin más.
+B) Eliminar todos los demás ítems.
+C) Revisarlo, porque no discrimina entre los dos factores.
+D) Multiplicar las cargas.
+ANS: C
+EXP: Un ítem con cargas altas en dos factores es candidato a revisión (C).
+La diferencia es demasiado pequeña para asignarlo sin más (A); el problema no está en los otros ítems (B); multiplicar (D) no tiene sentido.
+
+### 194
+Q: ¿Cuál es el tamaño de muestra orientativo mínimo para un análisis factorial de 20 ítems, con el criterio de 10 casos por variable?
+A) 20
+B) 50
+C) 100
+D) 200
+ANS: D
+EXP: \(20\cdot10 = 200\) (D).
+20 (A) equivale a un caso por ítem; 50 (B) queda por debajo de cualquiera de los dos criterios; 100 (C) corresponde a 5 casos por variable.
+
+### 195
+Q: ¿Qué diferencia hay entre los métodos jerárquicos aglomerativos y los divisivos?
+A) Los aglomerativos parten de un grupo por caso y van uniendo; los divisivos parten de un único grupo y van dividiendo.
+B) Los aglomerativos necesitan fijar k.
+C) Los divisivos no usan distancias.
+D) Ninguna.
+ANS: A
+EXP: Recorren la jerarquía en sentidos opuestos (A).
+Ninguno exige fijar k (B), los dos se apoyan en la disimilitud entre casos (C) y, por tanto, sí se diferencian (D).
+
+### 196
+Q: Un modelo discriminante clasifica bien 45 de 60 casos. ¿Cuál es su tasa de error?
+A) 75 %
+B) 25 %
+C) 15 %
+D) 45 %
+ANS: B
+EXP: Se equivoca en 15 de 60: 25 % (B).
+75 % (A) es el porcentaje de aciertos; 15 (C) y 45 (D) son números de casos, no porcentajes.
+
+### 197
+Q: ¿Qué prueba de normalidad es adecuada con muestras pequeñas?
+A) M de Box.
+B) Levene.
+C) Shapiro–Wilk.
+D) Bartlett de esfericidad.
+ANS: C
+EXP: Shapiro–Wilk es la recomendada para muestras pequeñas (C).
+La M de Box (A) compara matrices de covarianzas; Levene (B), varianzas; la de esfericidad (D) se refiere a la matriz de correlaciones.
+
+### 198
+Q: ¿Cuál es el valor máximo que puede tomar la lambda de Wilks y qué significa?
+A) Infinito: máxima separación.
+B) 0: medias iguales.
+C) 100: porcentaje de aciertos.
+D) 1: los grupos tienen las mismas medias.
+ANS: D
+EXP: Es la proporción de variabilidad no explicada por los grupos: 1 significa que no explican nada (D).
+No es infinita (A); próxima a 0 (B) indicaría máxima separación; no es un porcentaje de aciertos (C).
+
+### 199
+Q: En una rotación oblicua, los factores pueden:
+A) estar correlacionados entre sí.
+B) ser más numerosos que las variables.
+C) tener varianza negativa.
+D) eliminar el error de medida.
+ANS: A
+EXP: Los ejes dejan de ser perpendiculares; en las encuestas de satisfacción suele ser más realista (A).
+No puede haber más factores que variables (B), ni varianzas negativas (C), ni desaparece el error (D).
+
+### 200
+Q: Se sospecha que un cuestionario mide dos dimensiones, pero no se sabe qué ítems corresponden a cada una. ¿Qué técnica es la más adecuada?
+A) El análisis factorial confirmatorio.
+B) El análisis factorial exploratorio.
+C) La regresión logística.
+D) La prueba de McNemar.
+ANS: B
+EXP: El exploratorio propone una estructura sin hipótesis previa sobre los ítems (B).
+El confirmatorio (A) exige indicar de antemano qué ítems miden cada factor; la logística (C) predice una categoría; McNemar (D) compara respuestas emparejadas.

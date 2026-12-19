@@ -1,0 +1,253 @@
+### 151
+Q: En un paso por referencia, ¿qué recibe el subprograma?
+A) Una copia del dato.
+B) El nombre de la variable como texto.
+C) La dirección del dato original.
+D) El tipo del dato.
+ANS: C
+EXP: Por eso las modificaciones afectan a la variable original (C).
+La copia (A) es el paso por valor; no se envía el nombre (B) ni solo el tipo (D).
+
+### 152
+Q: Un procedimiento duplica su parámetro x. Se llama con a = 6 por referencia. ¿Cuánto vale a después?
+A) 12.
+B) 6.
+C) 0.
+D) 36.
+ANS: A
+EXP: Por referencia, x es otro nombre de a, que pasa a valer 12 (A).
+6 (B) sería el resultado del paso por valor; 0 (C) no tiene relación con la operación; 36 (D) sería elevar al cuadrado.
+
+### 153
+Q: ¿Qué paso de parámetros usa VBA si no se indica nada?
+A) Por valor.
+B) Por nombre.
+C) Por copia y restauración.
+D) Por referencia.
+ANS: D
+EXP: ByRef es el predeterminado en VBA (D).
+Para pasar por valor (A) hay que escribir ByVal; las opciones (B) y (C) no son las formas que ofrece VBA.
+
+### 154
+Q: ¿Cuál es el peor tipo de acoplamiento entre módulos?
+A) El de datos.
+B) El de contenido.
+C) El funcional.
+D) El de parámetros.
+ANS: B
+EXP: Un módulo accede al interior de otro, de modo que cualquier cambio lo afecta (B).
+El de datos (A), que equivale a comunicarse solo mediante parámetros (D), es el mejor; «funcional» (C) es un tipo de cohesión, el mejor.
+
+### 155
+Q: ¿Qué devuelve una función de Python que no tiene return?
+A) 0.
+B) Un error.
+C) None.
+D) El último valor calculado.
+ANS: C
+EXP: En Python todos los subprogramas son funciones y, sin return, devuelven el valor especial None (C).
+No es 0 (A) ni un error (B); devolver la última expresión (D) es el comportamiento de R.
+
+### 156
+Q: ¿Qué calcula esta función?
+<pre><code>def f(n):
+    if n < 10:
+        return n
+    return n % 10 + f(n // 10)</code></pre>
+A) La suma de las cifras de n.
+B) El número de cifras de n.
+C) El factorial de n.
+D) La última cifra de n.
+ANS: A
+EXP: Suma la última cifra y aplica lo mismo al resto del número: f(472) = 13 (A).
+Para contar cifras (B) sumaría 1 en cada llamada; el factorial (C) multiplicaría; la última cifra (D) es solo n % 10.
+
+### 157
+Q: ¿Qué es la recursividad indirecta?
+A) Una función que no tiene caso base.
+B) Un bucle dentro de otro.
+C) Una función que se llama a sí misma dos veces.
+D) Una función que llama a otra que, a su vez, llama a la primera.
+ANS: D
+EXP: f llama a g, y g, a f (D).
+Sin caso base (A) hay un error, sea del tipo que sea; los bucles anidados (B) son iteración; llamarse dos veces (C) es recursividad múltiple.
+
+### 158
+Q: ¿Qué técnica evita que el Fibonacci recursivo repita los mismos cálculos?
+A) La búsqueda binaria.
+B) La memoización.
+C) El encapsulamiento.
+D) La coerción.
+ANS: B
+EXP: Guardar los resultados ya calculados evita repetir subproblemas (B).
+La búsqueda binaria (A) localiza elementos; el encapsulamiento (C) es de la POO; la coerción (D), una conversión de tipos.
+
+### 159
+Q: Dado F(0) = 0, F(1) = 1 y F(n) = F(n − 1) + F(n − 2), ¿cuánto vale F(7)?
+A) 8.
+B) 21.
+C) 13.
+D) 7.
+ANS: C
+EXP: Cada término es la suma de los dos anteriores: 0, 1, 1, 2, 3, 5, 8, 13. Empezando en F(0), F(7) = 13 (C).
+8 (A) es F(6); 21 (B), F(8); 7 (D) es el valor de n.
+
+### 160
+Q: ¿Qué ventaja tiene una lista enlazada frente a un array?
+A) Insertar o borrar no obliga a desplazar los demás elementos.
+B) Acceder a la posición i es inmediato.
+C) Ocupa menos memoria por elemento.
+D) Sus elementos están contiguos.
+ANS: A
+EXP: Basta con cambiar punteros (A).
+El acceso directo (B) y la contigüidad (D) son propios del array; cada nodo ocupa más, porque guarda también un puntero (C).
+
+### 161
+Q: ¿Qué estructura permite insertar y extraer por los dos extremos?
+A) Una pila.
+B) Una cola simple.
+C) Un árbol binario.
+D) Una cola doble (deque).
+ANS: D
+EXP: La deque admite operaciones en ambos extremos (D).
+La pila (A) usa solo la cima; la cola (B) inserta por el final y extrae por el frente; el árbol (C) no es lineal.
+
+### 162
+Q: Se intenta desapilar de una pila vacía. ¿Qué se produce?
+A) Una colisión.
+B) Un subdesbordamiento (underflow).
+C) Un desbordamiento (overflow).
+D) Una excepción de tipos.
+ANS: B
+EXP: Extraer de una estructura vacía es un underflow (B).
+La colisión (A) es de tablas hash; el overflow (C), añadir a una estructura llena; no hay problema de tipos (D).
+
+### 163
+Q: Un árbol tiene 25 nodos. ¿Cuántas aristas tiene?
+A) 25.
+B) 26.
+C) 24.
+D) 50.
+ANS: C
+EXP: Un árbol con n nodos tiene n − 1 aristas: todos los nodos, salvo la raíz, tienen una que los une a su padre (C).
+25 (A) y 26 (B) exigirían un ciclo o una arista de más; 50 (D) duplica el número de nodos.
+
+### 164
+Q: En un árbol binario de búsqueda se insertan, en este orden, 50, 30, 70, 60 y 80. ¿Cuál es su recorrido en postorden?
+A) 30, 60, 80, 70, 50
+B) 30, 50, 60, 70, 80
+C) 50, 30, 70, 60, 80
+D) 50, 70, 80, 60, 30
+ANS: A
+EXP: Izquierda (30), derecha (60, 80, 70) y, por último, la raíz (50) (A).
+La (B) es el inorden; la (C), el preorden; la (D) no corresponde a ninguno de los tres recorridos.
+
+### 165
+Q: ¿Qué inconveniente tiene insertar valores ya ordenados en un árbol binario de búsqueda sin equilibrar?
+A) Se pierden datos.
+B) El recorrido inorden deja de estar ordenado.
+C) Aparecen ciclos.
+D) Cada nodo tiene un solo hijo y buscar es tan lento como en una lista.
+ANS: D
+EXP: El árbol degenera y la búsqueda pasa a O(n) (D). Los árboles equilibrados lo evitan.
+No se pierde información (A), el inorden sigue ordenado (B) y un árbol nunca tiene ciclos (C).
+
+### 166
+Q: ¿Qué estructura auxiliar usa el recorrido en anchura de un grafo?
+A) Una pila.
+B) Una cola.
+C) Un árbol AVL.
+D) Una matriz de adyacencia.
+ANS: B
+EXP: BFS visita primero los vecinos más próximos, en orden de llegada: una cola (B).
+La pila (A) se usa en el recorrido en profundidad; el AVL (C) es un árbol equilibrado; la matriz (D) es una forma de representar el grafo.
+
+### 167
+Q: ¿Cuánto suman los grados de todos los vértices de un grafo no dirigido con 14 aristas?
+A) 14.
+B) 7.
+C) 28.
+D) 13.
+ANS: C
+EXP: Cada arista aporta 1 al grado de cada uno de sus extremos: 2·14 = 28 (C).
+14 (A) cuenta cada arista una vez; 7 (B) divide en vez de multiplicar; 13 (D) aplica la fórmula n − 1 de los árboles.
+
+### 168
+Q: Con 10 posiciones y h(k) = k mod 10, ¿qué par de claves produce una colisión?
+A) 34 y 84.
+B) 21 y 12.
+C) 40 y 45.
+D) 17 y 71.
+ANS: A
+EXP: 34 y 84 acaban en 4 y van a la misma posición (A).
+Las demás parejas van a posiciones distintas: 1 y 2 (B), 0 y 5 (C), 7 y 1 (D).
+
+### 169
+Q: ¿Qué calcula el algoritmo de Dijkstra?
+A) La ordenación de un vector.
+B) El recorrido de un árbol binario.
+C) El número de aristas de un grafo.
+D) El camino más corto desde un vértice, con pesos no negativos.
+ANS: D
+EXP: Obtiene los caminos mínimos desde un vértice origen (D).
+No ordena vectores (A) ni es un recorrido de árbol (B), y contar aristas (C) no requiere un algoritmo de caminos.
+
+### 170
+Q: ¿De dónde procede la palabra «algoritmo»?
+A) Del griego «número» y «ritmo».
+B) Del nombre latinizado del matemático Al-Juarismi.
+C) De una marca comercial de IBM.
+D) Del álgebra de Boole.
+ANS: B
+EXP: Procede de Al-Juarismi, matemático persa del siglo IX (B).
+Las otras opciones (A, C y D) son etimologías sin fundamento.
+
+### 171
+Q: ¿Qué representa el romboide en un diagrama de flujo?
+A) Una decisión.
+B) El inicio o el fin.
+C) Una operación de entrada o salida.
+D) Un proceso.
+ANS: C
+EXP: El romboide o paralelogramo indica lectura o escritura de datos (C).
+La decisión (A) es el rombo; el inicio y el fin (B), el óvalo; el proceso (D), el rectángulo.
+
+### 172
+Q: ¿Qué técnica de diseño construye la solución paso a paso y retrocede cuando una vía no sirve?
+A) Vuelta atrás (backtracking).
+B) Programación dinámica.
+C) Algoritmo voraz.
+D) Fuerza bruta.
+ANS: A
+EXP: El backtracking abandona las vías sin salida, como en el sudoku o en las ocho reinas (A).
+La programación dinámica (B) guarda subproblemas repetidos; el voraz (C) nunca reconsidera; la fuerza bruta (D) prueba todas las posibilidades.
+
+### 173
+Q: Con monedas de 4, 3 y 1, ¿cuántas monedas usa el algoritmo voraz para devolver 6?
+A) 2.
+B) 1.
+C) 6.
+D) 3.
+ANS: D
+EXP: Toma 4 y después 1 y 1: tres monedas (D). El óptimo es 3 + 3, lo que muestra que el voraz no siempre acierta.
+2 (A) es el óptimo; con una moneda (B) no se puede devolver 6; seis monedas (C) sería usar solo las de 1.
+
+### 174
+Q: En una búsqueda secuencial sobre 99 elementos, si el buscado está y todas las posiciones son igual de probables, ¿cuántas comparaciones se hacen de media?
+A) 99.
+B) 50.
+C) 7.
+D) 49,5.
+ANS: B
+EXP: (n + 1)/2 = 100/2 = 50 (B).
+99 (A) es el peor caso; 7 (C), el máximo de la búsqueda binaria; 49,5 (D) es n/2, sin sumar 1.
+
+### 175
+Q: ¿Cuántas comparaciones hace la ordenación por burbuja sin bandera con 8 elementos?
+A) 64.
+B) 56.
+C) 28.
+D) 7.
+ANS: C
+EXP: Son 7 + 6 + … + 1 comparaciones, es decir, n(n − 1)/2 = 8·7/2 = 28 (C).
+64 (A) es n²; 56 (B) olvida dividir entre 2; 7 (D) es el número de pasadas.

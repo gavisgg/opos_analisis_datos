@@ -1,0 +1,249 @@
+### 151
+Q: Dos estratos: \(N_1 = 600\), \(S_1 = 1\); \(N_2 = 300\), \(S_2 = 2\). Con una muestra de 120 y afijación óptima, ¿cuántas encuestas corresponden al estrato 2?
+A) 60
+B) 40
+C) 80
+D) 30
+ANS: A
+EXP: \(N_1S_1 = 600\) y \(N_2S_2 = 600\): a cada uno le toca la mitad, 60 (A).
+40 (B) es la afijación proporcional; 80 (C) reparte solo según la dispersión; 30 (D) no corresponde a ningún criterio.
+
+### 152
+Q: Una muestra de 600 personas tiene un efecto de diseño de 1,5. ¿A qué tamaño de muestra aleatoria simple equivale?
+A) 900
+B) 600
+C) 598
+D) 400
+ANS: D
+EXP: Es el tamaño efectivo, n dividido entre el efecto de diseño: \(600/1{,}5 = 400\) (D).
+900 (A) multiplica en lugar de dividir; 600 (B) ignora el efecto; 598 (C) lo resta.
+
+### 153
+Q: De 900 encuestados, el 80 % está satisfecho. ¿Cuál es el margen de error al 95 %, aproximadamente?
+A) ±1,3 puntos
+B) ±3,3 puntos
+C) ±2,6 puntos
+D) ±5,2 puntos
+ANS: C
+EXP: \(1{,}96\sqrt{0{,}8\cdot0{,}2/900} = 1{,}96\cdot0{,}0133 = 0{,}026\) (C).
+1,3 (A) es el error típico; 3,3 (B) usa p = 0,5; 5,2 (D) es el doble.
+
+### 154
+Q: Con un 95 % de confianza, p = q = 0,5 y población muy grande, ¿qué tamaño hace falta para un error de ±3 %?
+A) 385
+B) 1.068
+C) 664
+D) 2.401
+ANS: B
+EXP: \(0{,}9604/0{,}0009 = 1.067{,}1\), que se redondea hacia arriba (B).
+385 (A) es para ±5 %; 664 (C), para ±5 % con el 99 %; 2.401 (D), para ±2 %.
+
+### 155
+Q: Se necesitan 300 respuestas y se espera una tasa del 25 %. ¿A cuántas personas hay que invitar?
+A) 1.200
+B) 375
+C) 400
+D) 75
+ANS: A
+EXP: Las respuestas necesarias se dividen entre la tasa esperada: \(300/0{,}25 = 1.200\) (A).
+375 (B) añade un 25 %; 400 (C) divide entre 0,75; 75 (D) calcula el 25 % de 300.
+
+### 156
+Q: ¿Qué hay de falso en la regla «basta con encuestar al 10 % de la población»?
+A) Que debería ser el 20 %.
+B) Que solo vale para conglomerados.
+C) Que solo vale para medias.
+D) Que el tamaño necesario no es un porcentaje fijo de la población.
+ANS: D
+EXP: Con 100 estudiantes hacen falta 80 para ±5 %; con 100.000 personas, 383 (D).
+Ningún otro porcentaje fijo (A) lo arregla, y tampoco es válido para un tipo de muestreo (B) o de estimador (C).
+
+### 157
+Q: Con 400 encuestas el error global es de ±4,9 %. ¿Cuál es el error en un subgrupo de 100 de ellas?
+A) ±4,9 %
+B) ±2,5 %
+C) ±9,8 %
+D) ±19,6 %
+ANS: C
+EXP: Con la cuarta parte de casos el error se duplica (C).
+4,9 (A) es el del total; 2,5 (B) lo reduce a la mitad; 19,6 (D) lo multiplica por 4, sin tener en cuenta la raíz.
+
+### 158
+Q: Se invita a todos los estudiantes y responden todos. ¿Cuánto vale el error de muestreo?
+A) ±5 %
+B) 0
+C) 1,96
+D) ±1 %
+ANS: B
+EXP: Con n = N el factor de corrección es 0: no hay error de muestreo (B).
+Los demás valores (A, C y D) no tienen en cuenta que se ha observado a toda la población; podría haber, eso sí, errores de medida.
+
+### 159
+Q: ¿Cuál es la función de la validación y la doble grabación de los datos?
+A) Reducir el error de procesamiento.
+B) Reducir el error de muestreo.
+C) Aumentar la tasa de respuesta.
+D) Corregir la infracobertura.
+ANS: A
+EXP: Evitan fallos de grabación y codificación (A).
+El error de muestreo (B) se reduce con más muestra; la tasa (C), con recordatorios; la cobertura (D), depurando el listado.
+
+### 160
+Q: ¿Qué enseña el caso del Literary Digest de 1936?
+A) Que las encuestas telefónicas son siempre válidas.
+B) Que hay que encuestar a millones de personas.
+C) Que una muestra enorme, pero mal seleccionada, puede fallar.
+D) Que no se pueden predecir elecciones.
+ANS: C
+EXP: Con más de dos millones de respuestas predijo mal, por sesgos de selección y no respuesta (C).
+Usó listines telefónicos, causa del error (A); el tamaño no bastó (B); Gallup sí acertó (D).
+
+### 161
+Q: Una persona contesta la encuesta, pero deja en blanco dos preguntas. Es:
+A) no respuesta total, que se trata con ponderación.
+B) no respuesta parcial, que se trata con imputación.
+C) error de cobertura.
+D) error de muestreo.
+ANS: B
+EXP: Falta parte de la información, no el cuestionario entero (B).
+La total (A) es no contestar nada; no hay un problema de marco (C) ni de azar en la selección (D).
+
+### 162
+Q: Responde el 60 %, con una media de 4,2; los que no responden tendrían 3,7. ¿Cuánto vale el sesgo de no respuesta?
+A) 0,50
+B) 0,30
+C) 4,00
+D) 0,20
+ANS: D
+EXP: \((1-0{,}6)(4{,}2-3{,}7) = 0{,}4\cdot0{,}5 = 0{,}20\) (D).
+0,50 (A) es la diferencia entre grupos; 0,30 (B) usa la tasa de respuesta; 4,00 (C) es la media del conjunto.
+
+### 163
+Q: Un grupo tiene un peso de postestratificación de 0,7. ¿Qué significa?
+A) Que está sobrerrepresentado en la muestra.
+B) Que está infrarrepresentado.
+C) Que representa el 70 % de la población.
+D) Que ha respondido el 70 %.
+ANS: A
+EXP: Un peso menor que 1 reduce la influencia de un grupo con demasiados casos (A).
+Infrarrepresentado (B) tendría un peso mayor que 1; el peso no es una proporción de la población (C) ni una tasa (D).
+
+### 164
+Q: ¿Qué técnica ajusta los pesos a varias variables a la vez mediante iteraciones sobre los marginales?
+A) El hot-deck.
+B) La eliminación por lista.
+C) El raking.
+D) La kappa.
+ANS: C
+EXP: Se ajusta sucesivamente a cada marginal hasta que todos coinciden (C).
+El hot-deck (A) imputa datos; la eliminación por lista (B) descarta casos; la kappa (D) mide acuerdo.
+
+### 165
+Q: Un fallo informático borra respuestas al azar. El mecanismo de pérdida es:
+A) MAR.
+B) MCAR.
+C) MNAR.
+D) una no respuesta intencionada.
+ANS: B
+EXP: La pérdida no depende de nada: completamente al azar (B).
+MAR (A) depende de otras variables observadas; MNAR (C), del propio valor que falta; no interviene la voluntad de la persona (D).
+
+### 166
+Q: ¿Qué método de tratamiento de perdidos se recomienda cuando los datos son MAR?
+A) La eliminación por lista.
+B) Sustituir por la media.
+C) Asignar un cero.
+D) La imputación múltiple.
+ANS: D
+EXP: Genera varios ficheros completos, los analiza y combina, reflejando la incertidumbre (D).
+La eliminación por lista (A) solo es correcta con MCAR; la media (B) reduce la varianza; el cero (C) inventa un dato.
+
+### 167
+Q: En la teoría clásica de los tests, ¿cuál es un supuesto sobre los errores?
+A) Que su media es 0.
+B) Que aumentan con la puntuación verdadera.
+C) Que son siempre positivos.
+D) Que son iguales a la puntuación verdadera.
+ANS: A
+EXP: Además, no se correlacionan con las puntuaciones verdaderas ni entre aplicaciones (A).
+La (B) contradice la falta de correlación; si fueran siempre positivos (C) su media no sería 0; la (D) confunde los componentes del modelo.
+
+### 168
+Q: La varianza verdadera es 24 y la de los errores, 8. ¿Cuánto vale el coeficiente de fiabilidad?
+A) 0,33
+B) 0,67
+C) 0,75
+D) 3
+ANS: C
+EXP: \(24/(24+8) = 24/32 = 0{,}75\) (C).
+0,33 (A) y 3 (D) son cocientes entre verdadera y error; 0,67 (B) resta el error a la varianza verdadera: 16/24.
+
+### 169
+Q: ¿Qué fiabilidad se exige, como orientación, para tomar decisiones individuales importantes?
+A) 0,50
+B) 0,90 o más
+C) 0,60
+D) 0,70
+ANS: B
+EXP: Un error de medida alto perjudicaría a la persona (B).
+0,70 (D) basta para resultados de grupo; 0,50 (A) y 0,60 (C) son insuficientes o cuestionables.
+
+### 170
+Q: En un grupo con varianza 20, la fiabilidad es 0,70. Con el mismo error de medida, ¿cuál sería en otro grupo con varianza 40?
+A) 0,85
+B) 0,35
+C) 0,70
+D) 1,40
+ANS: A
+EXP: \(1 - \frac{20}{40}(1-0{,}70) = 0{,}85\) (A).
+0,35 (B) divide por 2; 0,70 (C) ignora la variabilidad del grupo; 1,40 (D) es imposible: la fiabilidad no supera 1.
+
+### 171
+Q: ¿Qué método correlaciona dos versiones equivalentes de un cuestionario?
+A) El test-retest.
+B) El alfa de Cronbach.
+C) La kappa de Cohen.
+D) Las formas paralelas.
+ANS: D
+EXP: Proporciona el coeficiente de equivalencia (D).
+El test-retest (A) repite el mismo instrumento; alfa (B) usa una sola aplicación; kappa (C) mide el acuerdo entre jueces.
+
+### 172
+Q: Una escala de 8 ítems tiene fiabilidad 0,60. ¿Cuántos ítems equivalentes debería tener para alcanzar 0,75?
+A) 10
+B) 12
+C) 16
+D) 24
+ANS: C
+EXP: \(k = \frac{0{,}75\cdot0{,}40}{0{,}60\cdot0{,}25} = 2\): el doble, 16 ítems (C).
+10 (A) aplica la proporción 0,75/0,60; 12 (B) y 24 (D) corresponden a multiplicar por 1,5 y por 3.
+
+### 173
+Q: ¿Cuánto vale el alfa estandarizada de una escala de 5 ítems con una correlación media entre ítems de 0,50?
+A) 0,50
+B) 0,83
+C) 2,50
+D) 0,71
+ANS: B
+EXP: \(5\cdot0{,}5/(1+4\cdot0{,}5) = 2{,}5/3 = 0{,}83\) (B).
+0,50 (A) es la correlación media; 2,50 (C), solo el numerador; 0,71 (D), la raíz de 0,50.
+
+### 174
+Q: El alfa de una escala sale −0,35. ¿Qué conviene sospechar primero?
+A) Que hay ítems invertidos sin recodificar.
+B) Que la escala es perfecta.
+C) Que sobran encuestados.
+D) Que la muestra es probabilística.
+ANS: A
+EXP: Las covarianzas negativas entre ítems hacen negativa alfa (A).
+Un valor negativo no es una buena señal (B), y no se debe a tener más casos (C) ni al tipo de muestreo (D).
+
+### 175
+Q: Cuatro ítems tienen cargas 0,9; 0,7; 0,6 y 0,8. ¿Cuánto vale omega, aproximadamente?
+A) 0,75
+B) 0,58
+C) 0,90
+D) 0,84
+ANS: D
+EXP: La suma es 3, y \(9/(9 + 1{,}70) = 0{,}84\), con \(\sum(1-\lambda^2) = 0{,}19+0{,}51+0{,}64+0{,}36\) (D).
+0,75 (A) es la carga media; 0,58 (B), la AVE, 2,30/4; 0,90 (C), la carga mayor.

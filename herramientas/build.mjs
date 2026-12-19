@@ -131,6 +131,7 @@ function montarTeoria(t, src) {
 }
 
 // ---------------------------------------------------------------- Preguntas
+const N_PREG = 200; // preguntas por tema (bloques de 100)
 function leerPreguntas(t) {
   const d = dirTema(t);
   if (!fs.existsSync(d)) return null;
@@ -160,12 +161,15 @@ function leerPreguntas(t) {
   }
   out.sort((a, b) => a.num - b.num);
   const numsVistos = out.map(p => p.num);
-  for (let k = 1; k <= 100; k++) if (!numsVistos.includes(k)) error(`${donde}: falta la pregunta nº ${k}`);
+  for (let k = 1; k <= N_PREG; k++) if (!numsVistos.includes(k)) error(`${donde}: falta la pregunta nº ${k}`);
   if (new Set(numsVistos).size !== numsVistos.length) error(`${donde}: hay números de pregunta repetidos`);
-  if (out.length !== 100) error(`${donde}: hay ${out.length} preguntas válidas y deben ser exactamente 100`);
+  if (out.length !== N_PREG) error(`${donde}: hay ${out.length} preguntas válidas y deben ser exactamente ${N_PREG}`);
   const dist = [0, 1, 2, 3].map(i => out.filter(p => p.correcta === i).length);
   console.log(`  preguntas: ${out.length} · reparto de correctas A/B/C/D = ${dist.join('/')}`);
-  if (out.length >= 80 && dist.some(x => x < 18 || x > 32)) aviso(`${donde}: reparto de letras correctas desequilibrado (${dist.join('/')}); debe quedar entre 18 y 32 por letra`);
+  for (let b = 0; b < N_PREG; b += 100) {
+    const db = [0, 1, 2, 3].map(i => out.filter(p => p.num > b && p.num <= b + 100 && p.correcta === i).length);
+    if (db.some(x => x < 18 || x > 32)) aviso(`${donde}: reparto de letras correctas desequilibrado en ${b + 1}-${b + 100} (${db.join('/')}); debe quedar entre 18 y 32 por letra`);
+  }
   const vistos = new Map();
   for (const p of out) { const k = p.enunciado.toLowerCase().replace(/\s+/g, ' '); if (vistos.has(k)) aviso(`${donde}: enunciado duplicado en nº ${vistos.get(k)} y nº ${p.num}`); vistos.set(k, p.num); }
   return out;
@@ -177,21 +181,25 @@ function montarEjercicios(t, ps) {
   const donde = `Tema ${t.n} ejercicios`;
   const cuerpo = ps.map(p => `<div class="preg"><div class="enun"><span class="np">${p.num}</span>${enLinea(p.enunciado)}</div><ol class="ops">${p.opciones.map((o, i) => `<li><span class="lt">${'ABCD'[i]})</span>${enLinea(o)}</li>`).join('')}</ol></div>`).join('\n');
   const instr = `<div class="instrucciones"><h2 class="sin-num">Instrucciones</h2>
-<p>Este cuaderno contiene <b>100 preguntas tipo test</b> del Tema ${t.n}, con cuatro respuestas alternativas (A, B, C, D) de las que <b>solo una es correcta</b>, con el mismo formato que la prueba de la convocatoria (Annex II).</p>
+<p>Este cuaderno contiene <b>${N_PREG} preguntas tipo test</b> del Tema ${t.n}, con cuatro respuestas alternativas (A, B, C, D) de las que <b>solo una es correcta</b>, con el mismo formato que la prueba de la convocatoria (Annex II).</p>
 <p><b>Calificación oficial:</b> \\( N = \\dfrac{A - \\frac{E}{d-1}}{n} \\times 10 \\), con \\(d = 4\\): cada error descuenta \\(1/3\\) de acierto y las preguntas en blanco no puntúan. Se aprueba con \\(N \\ge 5{,}000\\).</p>
-<p><b>Ritmo recomendado:</b> 1 min 30 s por pregunta (150 minutos el cuaderno completo, o cuatro tandas de 25 preguntas en 37 min 30 s). Las soluciones razonadas están en el cuaderno <i>Tema_${dd(t.n)}_Soluciones.pdf</i>.</p></div>`;
+<p><b>Ritmo recomendado:</b> 1 min 30 s por pregunta (37 min 30 s cada tanda de 25 preguntas; el cuaderno completo son ocho tandas, 300 minutos en total). Las preguntas 1 a 100 y las 101 a 200 forman dos vueltas completas al tema, de modo que puedes hacer la segunda como repaso. Las soluciones razonadas están en el cuaderno <i>Tema_${dd(t.n)}_Soluciones.pdf</i>.</p></div>`;
   return plantilla({ titulo: `Tema ${dd(t.n)} · ${t.corto} · Ejercicios`, cabIzq: `Tema ${dd(t.n)} · ${t.corto}`, cabDer: 'Ejercicios tipo test',
-    cuerpo: portada(t, 'Cuaderno de ejercicios · 100 preguntas tipo test', 'Cuatro alternativas · una sola correcta · cada error descuenta 1/3') + mates(instr + cuerpo, donde) });
+    cuerpo: portada(t, `Cuaderno de ejercicios · ${N_PREG} preguntas tipo test`, 'Cuatro alternativas · una sola correcta · cada error descuenta 1/3') + mates(instr + cuerpo, donde) });
 }
 function montarSoluciones(t, ps) {
   const donde = `Tema ${t.n} soluciones`;
-  let filas = '';
-  for (let f = 0; f < 10; f++) { filas += '<tr>'; for (let c = 0; c < 10; c++) { const p = ps[c * 10 + f]; filas += p ? `<td>${p.num} · <b>${'ABCD'[p.correcta]}</b></td>` : '<td></td>'; } filas += '</tr>'; }
-  const plant = `<div class="instrucciones"><h2 class="sin-num">Plantilla de respuestas correctas</h2><table class="plantilla"><tbody>${filas}</tbody></table>
-<p class="nota">Corrige con la fórmula oficial: \\( N = \\dfrac{A - E/3}{n} \\times 10 \\)</p><p class="nota">Ejemplo con el cuaderno completo (\\(n=100\\)): 70 aciertos, 21 errores y 9 en blanco dan \\( N = \\dfrac{70 - 21/3}{100}\\times 10 = 6{,}300 \\)</p></div>`;
+  let tablas = '';
+  for (let b = 0; b < N_PREG; b += 100) {
+    tablas += `<p class="nota"><b>Preguntas ${b + 1} a ${b + 100}</b></p><table class="plantilla"><tbody>`;
+    for (let f = 0; f < 10; f++) { tablas += '<tr>'; for (let c = 0; c < 10; c++) { const p = ps[b + c * 10 + f]; tablas += p ? `<td>${p.num} · <b>${'ABCD'[p.correcta]}</b></td>` : '<td></td>'; } tablas += '</tr>'; }
+    tablas += '</tbody></table>';
+  }
+  const plant = `<div class="instrucciones"><h2 class="sin-num">Plantilla de respuestas correctas</h2>${tablas}
+<p class="nota">Corrige con la fórmula oficial: \\( N = \\dfrac{A - E/3}{n} \\times 10 \\)</p><p class="nota">Ejemplo con una vuelta de 100 preguntas (\\(n=100\\)): 70 aciertos, 21 errores y 9 en blanco dan \\( N = \\dfrac{70 - 21/3}{100}\\times 10 = 6{,}300 \\)</p></div>`;
   const cuerpo = ps.map(p => `<div class="sol"><div class="cab"><span class="np">${p.num}</span><span class="resp">Respuesta correcta: ${'ABCD'[p.correcta]}</span></div><div class="enun-mini">${enLinea(p.enunciado)}</div><div class="correcta-txt"><b>${'ABCD'[p.correcta]})</b> ${enLinea(p.opciones[p.correcta])}</div><div class="exp">${bloque(p.explicacion)}</div></div>`).join('\n');
   return plantilla({ titulo: `Tema ${dd(t.n)} · ${t.corto} · Soluciones`, cabIzq: `Tema ${dd(t.n)} · ${t.corto}`, cabDer: 'Soluciones razonadas',
-    cuerpo: portada(t, 'Soluciones razonadas · 100 preguntas', 'Letra correcta y explicación de por qué lo es y por qué fallan las otras tres') + mates(plant + cuerpo, donde) });
+    cuerpo: portada(t, `Soluciones razonadas · ${N_PREG} preguntas`, 'Letra correcta y explicación de por qué lo es y por qué fallan las otras tres') + mates(plant + cuerpo, donde) });
 }
 
 // ---------------------------------------------------------------- PDF

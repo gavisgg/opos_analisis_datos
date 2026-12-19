@@ -1,0 +1,249 @@
+### 176
+Q: En un máster se matriculan 5 000 créditos, se presentan 4 500 y se superan 4 050. ¿Qué valores toman las tasas de evaluación, éxito y rendimiento, en ese orden?
+A) 90 %, 90 % y 81 %.
+B) 81 %, 90 % y 90 %.
+C) 90 %, 81 % y 90 %.
+D) 90 %, 81 % y 73 %.
+ANS: A
+EXP: Evaluación = 4 500/5 000 = 90 %; éxito = 4 050/4 500 = 90 %; rendimiento = 4 050/5 000 = 81 % (A). Se comprueba que 0,90 × 0,90 = 0,81.
+La (B) intercambia evaluación y rendimiento; la (C) intercambia éxito y rendimiento; la (D) parte de un éxito erróneo del 81 % y lo multiplica otra vez por la evaluación.
+
+### 177
+Q: Un título tiene una tasa de rendimiento del 63 % y una tasa de evaluación del 84 %. ¿Cuál es su tasa de éxito?
+A) 52,9 %.
+B) 70 %.
+C) 75 %.
+D) 79 %.
+ANS: C
+EXP: Éxito = rendimiento / evaluación = 0,63/0,84 = 0,75, es decir, 75 % (C).
+La (A) multiplica las dos tasas (0,63 × 0,84 = 0,529) en lugar de dividirlas; la (D) resulta de restar al 100 % la diferencia entre ambas (100 − 21); la (B) no corresponde a ninguna relación entre las tasas.
+
+### 178
+Q: Un informe publica para un mismo título y curso una tasa de rendimiento del 82 % y una tasa de éxito del 79 %. ¿Qué cabe concluir?
+A) Que muchos estudiantes no se presentaron.
+B) Que hay un error, porque el rendimiento nunca puede superar al éxito.
+C) Que la tasa de evaluación fue del 96 %.
+D) Que se contabilizaron solo créditos obligatorios.
+ANS: B
+EXP: Rendimiento = éxito × evaluación y la evaluación no puede pasar de 1, luego el rendimiento es siempre menor o igual que el éxito: hay un error (B).
+Si muchos no se hubieran presentado (A), el rendimiento sería aún menor que el éxito; la (C) divide las tasas al revés (79/82 = 0,96): el cociente correcto, 82/79, daría una evaluación superior al 100 %, que es imposible; restringirse a créditos obligatorios (D) no altera la desigualdad.
+
+### 179
+Q: En un curso se matriculan 8 000 créditos, de los que 1 000 no se presentan a evaluación, y se suspenden 1 400. ¿Cuál es la tasa de éxito?
+A) 70 %.
+B) 82,5 %.
+C) 87,5 %.
+D) 80 %.
+ANS: D
+EXP: Presentados: 8 000 − 1 000 = 7 000. Superados: 7 000 − 1 400 = 5 600. Éxito = 5 600/7 000 = 80 % (D).
+El 70 % (A) es el rendimiento, 5 600/8 000; el 87,5 % (C) es la evaluación, 7 000/8 000; el 82,5 % (B) es 100 menos 1 400/8 000, que ignora a los no presentados.
+
+### 180
+Q: ¿Qué unidad de cómputo utilizan, respectivamente, la tasa de rendimiento y la tasa de graduación?
+A) Créditos y personas.
+B) Personas y créditos.
+C) Créditos en ambos casos.
+D) Personas en ambos casos.
+ANS: A
+EXP: El rendimiento relaciona créditos superados y matriculados de un curso; la graduación cuenta personas de una cohorte de ingreso (A).
+La (B) invierte las unidades; la (C) sería válida para rendimiento y eficiencia, no para graduación; la (D), para graduación e idoneidad, no para rendimiento.
+
+### 181
+Q: En un grado de 240 créditos, ¿cuál es el último curso en que deben titularse quienes ingresaron en 2023-24 para computar en la tasa de idoneidad?
+A) 2025-26.
+B) 2027-28.
+C) 2026-27.
+D) 2028-29.
+ANS: C
+EXP: El grado dura n = 4 cursos: 2023-24, 2024-25, 2025-26 y 2026-27. La idoneidad cuenta a quienes se titulan en n cursos o antes, hasta 2026-27 (C).
+2025-26 (A) es el tercer curso; 2027-28 (B) es el límite de la graduación (n + 1); 2028-29 (D) excede ambos.
+
+### 182
+Q: De una cohorte de 150 estudiantes de un grado de cuatro años, 60 se titulan en cuatro cursos o antes, 30 en el quinto y 12 en el sexto. ¿Cuál es la tasa de graduación?
+A) 40 %.
+B) 68 %.
+C) 20 %.
+D) 60 %.
+ANS: D
+EXP: La graduación cuenta a los titulados en n + 1 cursos o antes: 60 + 30 = 90; 90/150 = 60 % (D).
+El 40 % (A) es la idoneidad, 60/150; el 68 % (B) añade indebidamente a los 12 del sexto curso; el 20 % (C) cuenta solo a los del quinto y olvida que la graduación incluye a los de idoneidad.
+
+### 183
+Q: En una cohorte de 200 estudiantes, el abandono del estudio es del 14 %, el 8 % y el 3 % en los tres primeros años. ¿Cuántas personas han abandonado el estudio en total?
+A) 25.
+B) 50.
+C) 17.
+D) 28.
+ANS: B
+EXP: Las tres tasas parciales tienen como denominador la cohorte inicial y pueden sumarse: 14 + 8 + 3 = 25 %, y el 25 % de 200 son 50 personas (B).
+25 (A) es el porcentaje, no el número de personas; 17 (C) es la suma 14 + 3; 28 (D) son los abandonos solo del primer año, 14 % de 200.
+
+### 184
+Q: En un curso académico X, ¿cuándo se conoce por primera vez el abandono de primer año de la cohorte X?
+A) En el curso X + 2.
+B) Al acabar el curso X.
+C) En el curso X + 1.
+D) En el curso X + 4.
+ANS: A
+EXP: Hay que comprobar dos cursos seguidos sin matrícula, X + 1 y X + 2, por lo que el dato no se conoce hasta X + 2 (A).
+Al acabar X (B) no hay información sobre la matrícula posterior; en X + 1 (C) solo se ha observado un curso; esperar a X + 4 (D) no es necesario para el primer año.
+
+### 185
+Q: En una cohorte, la tasa global de abandono del estudio es del 34 % y la de abandono del SUE, del 21 %. ¿Cuánto vale la tasa de cambio de estudio?
+A) 55 %.
+B) 21 %.
+C) 13 %.
+D) 61,8 %.
+ANS: C
+EXP: Abandono del estudio = abandono del SUE + cambio de estudio; por tanto, cambio = 34 − 21 = 13 % (C).
+La (A) suma las tasas en lugar de restarlas; la (B) repite el abandono del SUE; la (D) divide 21 entre 34, que es la proporción de abandonos que dejan el sistema, no la tasa de cambio.
+
+### 186
+Q: En un máster de 60 créditos se titulan 30 personas que, en conjunto, se matricularon de 2 000 créditos. ¿Cuál es la tasa de eficiencia?
+A) 111,1 %.
+B) 66,7 %.
+C) 60 %.
+D) 90 %.
+ANS: D
+EXP: Créditos teóricos: 30 × 60 = 1 800. Eficiencia = 1 800/2 000 = 90 % (D).
+La (A) invierte numerador y denominador; la (B) es 2 000/30 = 66,7, los créditos medios matriculados por persona y no un porcentaje; la (C) son los créditos del máster.
+
+### 187
+Q: ¿Para qué restringe el SIIU las tasas de idoneidad y graduación a la llamada población óptima?
+A) Para elevar artificialmente los resultados.
+B) Para que la comparación sea justa, excluyendo a quienes tienen muchos créditos reconocidos o, en grado, no estudian a tiempo completo.
+C) Para contar solo a quienes ya se han titulado.
+D) Para excluir a quienes accedieron con una nota baja.
+ANS: B
+EXP: Quien llega con muchos créditos reconocidos acabaría antes, y quien estudia a tiempo parcial, después: excluirlos hace comparables los títulos (B).
+No se pretende inflar resultados (A); el denominador sigue siendo el estudiantado de nuevo ingreso, titulado o no (C); la nota de acceso (D) no es criterio de exclusión.
+
+### 188
+Q: Un grado oferta 80 plazas y recibe 200 solicitudes en primera opción y 120 en segunda. ¿Cuánto vale la relación oferta-demanda?
+A) 4.
+B) 2,5.
+C) 1,5.
+D) 0,25.
+ANS: A
+EXP: La relación oferta-demanda suma las solicitudes en primera y segunda opción: (200 + 120)/80 = 4 (A).
+2,5 (B) es la preinscripción en primera opción por plaza, 200/80; 1,5 (C) es la segunda opción por plaza, 120/80; 0,25 (D) es el cociente invertido.
+
+### 189
+Q: Un título ofrece 50 plazas y se matriculan 53 personas de nuevo ingreso. ¿Qué tasa de matriculación u ocupación resulta?
+A) No puede calcularse, porque supera el 100 %.
+B) 94,3 %.
+C) 100 %, porque es el valor máximo.
+D) 106 %.
+ANS: D
+EXP: Ocupación = matriculados de nuevo ingreso / plazas = 53/50 = 106 % (D). Puede superar el 100 % cuando se admite a más personas que plazas ofertadas.
+Superar el 100 % no impide el cálculo (A) ni obliga a truncarlo (C); el 94,3 % (B) invierte el cociente.
+
+### 190
+Q: ¿Cómo se calcula la tasa de transición de grado a máster del catálogo SIIU?
+A) Como porcentaje de plazas de máster ocupadas por titulados de la propia universidad.
+B) Como cociente entre titulados en máster y titulados en grado del mismo curso.
+C) Como porcentaje de titulados en grado que empiezan un máster en el curso inmediatamente posterior.
+D) Como porcentaje de estudiantes de máster que proceden de un grado.
+ANS: C
+EXP: El denominador son los titulados en grado y el numerador, quienes de ellos inician un máster en el curso siguiente (C).
+La (A) mide la procedencia en las plazas de máster; la (B) compara dos grupos de personas distintos; la (D) usa como denominador a los estudiantes de máster.
+
+### 191
+Q: La satisfacción media de un ítem pasa de 3,0 a 3,6 sobre 5. ¿Cuál es el incremento relativo?
+A) 6 %.
+B) 20 %.
+C) 12 %.
+D) 16,7 %.
+ANS: B
+EXP: Incremento relativo = (3,6 − 3,0)/3,0 = 0,6/3,0 = 20 % (B). El incremento absoluto es de 0,6 puntos de la escala.
+El 6 % (A) confunde 0,6 puntos con un porcentaje; el 12 % (C) divide 0,6 entre 5, el máximo de la escala; el 16,7 % (D) divide entre el valor final, 3,6.
+
+### 192
+Q: ¿Qué se entiende por efecto perverso de un indicador?
+A) Que, al convertirse en objetivo, se tienda a manipularlo en lugar de mejorar la realidad.
+B) Que su valor dependa del tamaño del grupo.
+C) Que no pueda calcularse hasta pasados varios cursos.
+D) Que esté correlacionado con otro indicador.
+ANS: A
+EXP: El ejemplo típico es subir el porcentaje de aprobados bajando el nivel: se mejora el número, no la enseñanza (A). Por eso se usan baterías de indicadores.
+La (B) es el problema de los grupos pequeños; la (C), el de las cohortes incompletas; la (D) describe una asociación, que no implica causa ni manipulación.
+
+### 193
+Q: ¿Cuándo se encuesta en la UV a las personas egresadas dentro del procedimiento RE2?
+A) Un año después de titularse.
+B) Al finalizar el primer curso.
+C) Al hacer el depósito del título.
+D) Cada tres años, por Aula Virtual.
+ANS: C
+EXP: Las personas egresadas responden un formulario web al hacer el depósito del título (C).
+No se espera un año (A); el final del primer curso (B) corresponde a la encuesta inicial del estudiantado de grado; cada tres años por Aula Virtual (D) es el pase del PTGAS.
+
+### 194
+Q: ¿Con qué periodicidad se recoge la satisfacción del profesorado con la titulación?
+A) Cada tres años.
+B) Solo en los años de evaluación externa.
+C) Cada cuatro años.
+D) Al final de cada curso.
+ANS: D
+EXP: El profesorado responde a finales de cada curso, por cada titulación, en línea y de forma anónima (D).
+Cada tres años (A) es la periodicidad del PTGAS; en los años de evaluación externa (B) se elabora el informe global, pero las encuestas al profesorado son anuales; cada cuatro años (C) se revisa el manual.
+
+### 195
+Q: ¿Cuáles son los cinco índices que resume el indicador I.RE2.01?
+A) Satisfacción con las aulas, los laboratorios, las bibliotecas, la web y la secretaría.
+B) Estudiantado con el título, con el profesorado y con los recursos; profesorado con el título; personas egresadas con la formación recibida.
+C) Rendimiento, éxito, evaluación, abandono y graduación.
+D) Satisfacción del estudiantado, el PDI, el PTGAS, los empleadores y las administraciones.
+ANS: B
+EXP: I.RE2.01 reúne tres índices del estudiantado (título, profesorado y recursos), uno del profesorado y uno de las personas egresadas (B).
+La (A) desglosa instalaciones y servicios; la (C) enumera tasas de rendimiento académico, propias de RE1; la (D) lista grupos de interés, pero los empleadores y las administraciones no tienen índice propio en ese indicador.
+
+### 196
+Q: ¿Cuántas horas como mínimo debe impartir un profesor en un grupo para que se le pase la encuesta de evaluación docente?
+A) 10.
+B) 5.
+C) 20.
+D) 30.
+ANS: A
+EXP: RE3 evalúa al PDI que imparte 10 horas o más en el grupo (A).
+5 (B) es el número mínimo de encuestas, no de horas; 20 (C) es el porcentaje mínimo de participación; 30 (D) no es un umbral del procedimiento.
+
+### 197
+Q: ¿Entre qué límites de duración debe permanecer abierta la encuesta docente si el profesorado modifica las fechas propuestas?
+A) Entre uno y tres días.
+B) Entre dos y cuatro meses.
+C) Entre una y seis semanas.
+D) Sin límite, hasta alcanzar el 20 %.
+ANS: C
+EXP: La encuesta debe estar abierta entre una y seis semanas, en periodo lectivo y con al menos el 70 % de la docencia impartida (C).
+Unos días (A) no bastan según la regla; varios meses (B) exceden el máximo; el 20 % (D) es una condición de validez, no un criterio de duración.
+
+### 198
+Q: ¿En qué plazo recibe el profesorado sus resultados individuales de la encuesta docente y de cuánto tiempo dispone para alegar?
+A) 6 meses desde el cierre de las actas y 15 días.
+B) 15 días desde el cierre de las actas y 2 meses.
+C) 1 mes desde el final del curso y 10 días.
+D) 2 meses desde el cierre de las actas y 15 días.
+ANS: D
+EXP: Los resultados individuales se entregan en 2 meses desde el cierre de las actas y hay 15 días para alegar ante el Comité de Evaluación de la Actividad Docente (D).
+Los 6 meses (A) son el plazo de los departamentos; la (B) intercambia los dos plazos; la (C) no corresponde a los previstos en RE3.
+
+### 199
+Q: Una titulación tiene dos grupos: uno con 30 encuestas y media 4,2, y otro con 10 encuestas y media 3,0. ¿Cuál es la valoración media según la definición de RE3?
+A) 3,6.
+B) 3,9.
+C) 4,2.
+D) 3,3.
+ANS: B
+EXP: La valoración media se pondera por el número de encuestas válidas: (30 × 4,2 + 10 × 3,0)/40 = (126 + 30)/40 = 3,9 (B).
+3,6 (A) es la media simple; 4,2 (C) es la del grupo mayor; 3,3 (D) resulta de intercambiar los pesos de los grupos.
+
+### 200
+Q: «El profesorado explica con claridad y atiende bien las tutorías». ¿Qué defecto tiene este ítem de encuesta?
+A) Es una doble pregunta: contiene dos contenidos distintos.
+B) Utiliza una escala desequilibrada.
+C) Provoca autoselección.
+D) No garantiza el anonimato.
+ANS: A
+EXP: Quien valore bien la claridad y mal las tutorías no sabrá qué responder: son dos contenidos en un solo ítem, y la solución es separarlos (A).
+El enunciado no dice nada de la escala (B); la autoselección (C) se refiere a quién decide contestar, no a la redacción; el anonimato (D) depende del pase y del tratamiento, no del texto del ítem.

@@ -1,0 +1,249 @@
+### 101
+Q: ¿Cuáles son las tres grandes finalidades de las técnicas multivariantes?
+A) Grabar, depurar y archivar datos.
+B) Reducir la dimensión, clasificar individuos y explicar o predecir variables.
+C) Calcular medias, medianas y modas.
+D) Diseñar cuestionarios, seleccionar muestras y redactar informes.
+ANS: B
+EXP: Pasar de muchas variables a pocas, formar o predecir grupos y explicar unas variables con otras (B).
+La (A) describe tareas de gestión de datos; la (C), estadística univariante; la (D), fases de una encuesta.
+
+### 102
+Q: ¿Qué es una variable ficticia o dummy?
+A) Una variable con datos inventados.
+B) Una variable que se elimina del análisis.
+C) Una variable latente no observable.
+D) Una variable que vale 0 o 1 e indica si se pertenece a una categoría.
+ANS: D
+EXP: Permite incluir una variable categórica en un modelo numérico, como una regresión (D).
+No contiene datos falsos (A), sí se usa en el análisis (B) y es observable, a diferencia de un factor latente (C).
+
+### 103
+Q: ¿Cuántas variables ficticias hacen falta para representar un factor con cuatro categorías en una regresión con constante?
+A) 3
+B) 4
+C) 1
+D) 5
+ANS: A
+EXP: Una menos que el número de categorías: la restante es la de referencia (A).
+Con 4 (B) habría multicolinealidad perfecta con la constante; con 1 (C) solo se distinguen dos grupos; 5 (D) supera incluso el número de categorías.
+
+### 104
+Q: ¿Qué contiene la diagonal de una matriz de covarianzas?
+A) Unos.
+B) Ceros.
+C) Las varianzas de las variables.
+D) Las medias.
+ANS: C
+EXP: La covarianza de una variable consigo misma es su varianza (C).
+Los unos (A) están en la matriz de correlaciones; los ceros (B) no aparecen salvo en variables constantes; las medias (D) forman el centroide.
+
+### 105
+Q: ¿Cuánto vale la traza de una matriz de correlaciones de 7 variables?
+A) 1
+B) 7
+C) 0
+D) 49
+ANS: B
+EXP: La diagonal tiene siete unos: la traza es el número de variables (B).
+1 (A) es cada elemento de la diagonal; 0 (C) sería posible solo con ceros en la diagonal; 49 (D) es el número de elementos de la matriz.
+
+### 106
+Q: ¿Qué indica un determinante de la matriz de correlaciones muy próximo a 0?
+A) Que las variables no están correlacionadas.
+B) Que hay errores de grabación.
+C) Que la muestra es muy grande.
+D) Que hay correlaciones fuertes o redundancia entre variables.
+ANS: D
+EXP: Si alguna variable es casi combinación de otras, el determinante tiende a 0: multicolinealidad (D).
+Sin correlaciones (A) el determinante vale 1; no informa de errores (B) ni del tamaño muestral (C).
+
+### 107
+Q: Una matriz de covarianzas 2×2 tiene autovalores 9 y 4. ¿Cuánto valen su traza y su determinante?
+A) 13 y 36
+B) 36 y 13
+C) 5 y 13
+D) 6,5 y 36
+ANS: A
+EXP: La suma de los autovalores es la traza (13) y su producto, el determinante (36) (A).
+La (B) invierte los resultados; la (C) resta en lugar de sumar; la (D) da la media de los autovalores como traza.
+
+### 108
+Q: ¿Cuál es el determinante de \(\begin{pmatrix}5&2\\2&4\end{pmatrix}\)?
+A) 24
+B) 9
+C) 16
+D) 20
+ANS: C
+EXP: \(5\cdot4 - 2\cdot2 = 16\) (C).
+24 (A) suma los dos productos; 9 (B) es la traza; 20 (D) olvida restar el producto de la otra diagonal.
+
+### 109
+Q: ¿Qué es la potencia de un contraste?
+A) La probabilidad de rechazar una hipótesis nula verdadera.
+B) La probabilidad de rechazar una hipótesis nula falsa.
+C) El tamaño de la muestra.
+D) El valor crítico.
+ANS: B
+EXP: Es \(1-\beta\), la capacidad de detectar un efecto que existe (B).
+La (A) es \(\alpha\), el riesgo de error de tipo I; el tamaño (C) influye en la potencia, pero no es lo mismo; el valor crítico (D) delimita la región de rechazo.
+
+### 110
+Q: ¿Cómo pueden reducirse a la vez los errores de tipo I y de tipo II?
+A) Aumentando \(\alpha\).
+B) Reduciendo \(\alpha\).
+C) Cambiando de programa.
+D) Aumentando el tamaño de la muestra.
+ANS: D
+EXP: Con más datos se puede mantener \(\alpha\) bajo y disminuir \(\beta\) (D).
+Aumentar \(\alpha\) (A) eleva el error I; reducirlo (B) eleva el error II si no cambia nada más; el programa (C) no influye.
+
+### 111
+Q: ¿Dónde está la región de rechazo en un ANOVA?
+A) En la cola derecha de la distribución F.
+B) En las dos colas de la distribución F.
+C) En la cola izquierda.
+D) Alrededor de 1.
+ANS: A
+EXP: Solo los valores grandes de F contradicen la igualdad de medias (A).
+Las dos colas (B) son propias de un contraste t bilateral; un F pequeño (C) o próximo a 1 (D) es compatible con la hipótesis nula.
+
+### 112
+Q: ¿Quién desarrolló el análisis de la varianza?
+A) Karl Pearson.
+B) Charles Spearman.
+C) Ronald A. Fisher.
+D) Harold Hotelling.
+ANS: C
+EXP: Fisher lo desarrolló en los años veinte del siglo XX; de su inicial toma nombre la F (C).
+Pearson (A) y Hotelling (D) se asocian a las componentes principales; Spearman (B), al análisis factorial.
+
+### 113
+Q: ¿Cómo se llama la variable independiente categórica de un ANOVA?
+A) Covariable.
+B) Factor.
+C) Residuo.
+D) Componente.
+ANS: B
+EXP: El factor define los grupos, y sus categorías son los niveles o tratamientos (B).
+La covariable (A) es cuantitativa; el residuo (C) es la parte no explicada; la componente (D) es del ACP.
+
+### 114
+Q: Se hacen 6 contrastes independientes al 5 %. ¿Cuál es, aproximadamente, la probabilidad de cometer al menos un error de tipo I si todas las hipótesis nulas son ciertas?
+A) 0,05
+B) 0,30
+C) 0,008
+D) 0,265
+ANS: D
+EXP: \(1 - 0{,}95^6 = 0{,}265\) (D).
+0,05 (A) es el riesgo de uno solo; 0,30 (B) suma los seis riesgos; 0,008 (C) es \(0{,}05/6\), el nivel de Bonferroni.
+
+### 115
+Q: Cinco grupos de 8 personas. ¿Cuántos grados de libertad tiene la suma de cuadrados dentro de los grupos?
+A) 39
+B) 4
+C) 35
+D) 40
+ANS: C
+EXP: Son los casos menos los grupos: \(n - k = 40 - 5 = 35\) (C).
+39 (A) son los totales; 4 (B), los de entre grupos; 40 (D) es el número de casos.
+
+### 116
+Q: La suma de cuadrados entre grupos es 48 con 4 grados de libertad, y la de dentro, 120 con 30. ¿Cuánto vale F?
+A) 3
+B) 0,4
+C) 2,5
+D) 12
+ANS: A
+EXP: \((48/4)/(120/30) = 12/4 = 3\) (A).
+0,4 (B) divide las sumas de cuadrados sin usar los grados de libertad; 2,5 (C) invierte ese cociente; 12 (D) es la media cuadrática entre grupos.
+
+### 117
+Q: En un ANOVA con 3 grupos y 15 casos, F vale 3,5 y el valor crítico al 5 % es 3,89. ¿Qué se concluye?
+A) Se rechaza la igualdad de medias.
+B) Se demuestra que las medias son iguales.
+C) Hay que repetir con 4 grupos.
+D) No se rechaza la igualdad de medias.
+ANS: D
+EXP: 3,5 no alcanza el valor crítico: no hay evidencia suficiente de diferencias (D).
+Para rechazar (A) debería superarlo; no rechazar no equivale a demostrar la igualdad (B); la (C) carece de sentido.
+
+### 118
+Q: ¿Qué estima la media cuadrática dentro de los grupos?
+A) La media de la población.
+B) La varianza del error, \(\sigma^2\).
+C) El tamaño del efecto.
+D) La varianza de las medias.
+ANS: B
+EXP: Recoge solo la variabilidad debida al azar dentro de cada grupo (B).
+No es una media de puntuaciones (A); el tamaño del efecto (C) se mide con eta cuadrado; la variación de las medias (D) está en la media cuadrática entre grupos.
+
+### 119
+Q: ¿Cuál es el incumplimiento más grave de los supuestos del ANOVA?
+A) La falta de independencia de las observaciones.
+B) Una ligera asimetría con grupos grandes.
+C) Tener grupos del mismo tamaño.
+D) Que la variable dependiente tenga decimales.
+ANS: A
+EXP: Obliga a usar otro modelo, como medidas repetidas o multinivel (A).
+Ante una ligera asimetría (B) el ANOVA es robusto; los grupos iguales (C) son una ventaja; los decimales (D) no afectan.
+
+### 120
+Q: ¿Qué prueba de comparaciones múltiples se usa para comparar cada grupo solo con un grupo de control?
+A) Tukey.
+B) Scheffé.
+C) Dunnett.
+D) Games–Howell.
+ANS: C
+EXP: Dunnett está diseñada para ese fin y es más potente en él (C).
+Tukey (A) y Games–Howell (D) comparan todas las parejas; Scheffé (B) sirve para cualquier contraste y es la más conservadora.
+
+### 121
+Q: ¿Cuál es la prueba post hoc más liberal, porque no corrige la acumulación de error?
+A) Bonferroni.
+B) LSD (DMS) de Fisher.
+C) Scheffé.
+D) Tukey HSD.
+ANS: B
+EXP: LSD equivale a hacer varias pruebas t sin corregir el nivel de significación (B).
+Bonferroni (A), Scheffé (C) y Tukey (D) sí controlan el error global.
+
+### 122
+Q: Un intervalo de confianza de Tukey para la diferencia entre dos centros va de −0,4 a 3,1. ¿Qué se concluye?
+A) Que la diferencia es significativa.
+B) Que la diferencia es exactamente 0.
+C) Que el intervalo está mal calculado.
+D) Que la diferencia no es significativa, porque el intervalo contiene el 0.
+ANS: D
+EXP: El 0 es un valor compatible con los datos (D).
+Para ser significativa (A) el intervalo debería excluir el 0; no demuestra que la diferencia sea nula (B), y un límite negativo es posible (C).
+
+### 123
+Q: Según la orientación de Cohen, ¿qué valor de eta cuadrado corresponde a un efecto grande?
+A) 0,14
+B) 0,01
+C) 0,06
+D) 0,001
+ANS: A
+EXP: Los valores de referencia son 0,01 pequeño, 0,06 medio y 0,14 grande (A).
+0,01 (B) es pequeño y 0,06 (C), medio; 0,001 (D) sería insignificante.
+
+### 124
+Q: ¿Qué corrige omega cuadrado respecto de eta cuadrado?
+A) La falta de normalidad.
+B) La correlación entre variables dependientes.
+C) La sobrestimación del efecto en la población.
+D) El número de decimales.
+ANS: C
+EXP: Eta cuadrado tiende a sobrestimar el efecto poblacional; omega cuadrado es algo menor (C).
+No arregla la normalidad (A) ni trata varias variables dependientes (B), y no es un problema de redondeo (D).
+
+### 125
+Q: ¿Qué prueba no paramétrica corresponde a tres o más medidas relacionadas?
+A) Kruskal–Wallis.
+B) Friedman.
+C) U de Mann–Whitney.
+D) Wilcoxon.
+ANS: B
+EXP: Friedman es la alternativa al ANOVA de medidas repetidas (B).
+Kruskal–Wallis (A) es para grupos independientes; Mann–Whitney (C), para dos grupos independientes; Wilcoxon (D), para dos medidas relacionadas.

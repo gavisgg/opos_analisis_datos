@@ -1,0 +1,249 @@
+### 176
+Q: ¿Qué índice crea Access automáticamente al definir la clave principal?
+A) Uno con duplicados, llamado Índice1.
+B) Uno sin duplicados, llamado PrimaryKey.
+C) Ninguno, hay que crearlo a mano.
+D) Uno por cada campo de la tabla.
+ANS: B
+EXP: Access crea el índice PrimaryKey, sin duplicados y sin nulos (B).
+No admite duplicados (A); la creación es automática (C) y afecta solo a la clave, no a todos los campos (D).
+
+### 177
+Q: En Access, se relacionan dos campos y ninguno es clave principal ni tiene índice único. ¿Qué tipo de relación resulta?
+A) Uno a uno.
+B) Uno a varios.
+C) Varios a varios con integridad.
+D) Indeterminada, sin posibilidad de exigir integridad referencial.
+ANS: D
+EXP: Access deduce el tipo a partir de los índices; sin ninguno único, es indeterminada (D).
+Uno a uno (A) exige que los dos sean únicos; uno a varios (B), que lo sea uno; la relación directa varios a varios (C) no existe en Access.
+
+### 178
+Q: ¿Qué efecto tiene «Actualizar en cascada» cuando la clave principal es una Autonumeración?
+A) Ninguno, porque su valor no puede modificarse.
+B) Borra los registros relacionados.
+C) Renumera toda la tabla.
+D) Impide crear la relación.
+ANS: A
+EXP: La opción propaga cambios de la clave, y la Autonumeración no se puede cambiar (A).
+Borrar relacionados (B) es la otra cascada; no renumera (C) ni impide la relación (D).
+
+### 179
+Q: ¿Puede exigirse la integridad referencial, desde una base de datos que las vincula, entre dos tablas vinculadas?
+A) Sí, siempre.
+B) Sí, si son de Excel.
+C) No: se define en el archivo donde residen las tablas.
+D) No, porque las tablas vinculadas carecen de clave.
+ANS: C
+EXP: La integridad se define en la base donde están las tablas, no en la que las vincula (C).
+Por ello no es posible siempre (A), y menos con hojas de Excel (B); las tablas vinculadas sí pueden tener clave en su origen (D).
+
+### 180
+Q: ¿Cómo se simula en Access una combinación externa completa (FULL JOIN)?
+A) Con la opción 3 de las propiedades de la combinación.
+B) Con una consulta de unión de una combinación izquierda y otra derecha.
+C) Con una consulta de eliminación.
+D) No hace falta: Access admite FULL JOIN.
+ANS: B
+EXP: Se unen los resultados de LEFT JOIN y RIGHT JOIN con UNION (B).
+La opción 3 (A) es solo la combinación derecha; una consulta de eliminación (C) borra registros; Access no admite FULL JOIN (D).
+
+### 181
+Q: ¿Qué instrucción SQL corresponde a una consulta de creación de tabla de Access?
+A) INSERT INTO.
+B) CREATE VIEW.
+C) UPDATE … SET.
+D) SELECT … INTO.
+ANS: D
+EXP: SELECT … INTO guarda el resultado en una tabla nueva (D).
+INSERT INTO (A) anexa a una tabla existente; CREATE VIEW (B) no es una consulta de acción de Access; UPDATE (C) cambia valores.
+
+### 182
+Q: ¿Qué asistente de Access sirve para localizar cuestionarios sin ninguna respuesta asociada?
+A) El de búsqueda de no coincidentes.
+B) El de búsqueda de duplicados.
+C) El de tablas de referencias cruzadas.
+D) El de etiquetas.
+ANS: A
+EXP: Encuentra registros de una tabla sin pareja en otra (A).
+El de duplicados (B) localiza valores repetidos; el de referencias cruzadas (C) crea tablas de doble entrada; el de etiquetas (D), informes para correo.
+
+### 183
+Q: En la fila Criterios de «asignatura» se escribe "Estadística" y en la de «curso», "2025-26"; en la fila «o» se escribe solo "Álgebra" bajo «asignatura». ¿Qué devuelve la consulta?
+A) Estadística y Álgebra, ambas solo de 2025-26.
+B) Solo Estadística de 2025-26.
+C) Estadística de 2025-26 y Álgebra de cualquier curso.
+D) Ningún registro, porque los criterios se contradicen.
+ANS: C
+EXP: Cada fila es una condición Y; entre filas se aplica O. El curso no se repite en la fila «o», así que no limita a Álgebra (C).
+Para obtener la (A) habría que repetir el curso en la segunda fila; la (B) olvida la fila «o»; no hay contradicción (D), porque las filas se unen con O.
+
+### 184
+Q: ¿Qué criterio devuelve los códigos que empiezan por A o por B?
+A) Como "A-B*".
+B) Como "[AB]*".
+C) Como "[!AB]*".
+D) = "AB*".
+ANS: B
+EXP: Los corchetes indican un carácter de la lista, y el asterisco, cualquier continuación (B).
+La (A) busca el texto literal «A-B»; la (C), con el signo !, devuelve los que no empiezan por A ni por B; con el signo igual (D) el asterisco se busca literalmente.
+
+### 185
+Q: ¿Cómo se escribe en la vista SQL de Access la fecha 15 de enero de 2026?
+A) '15/01/2026'.
+B) "2026-01-15".
+C) [15/01/2026].
+D) #1/15/2026#.
+ANS: D
+EXP: En el SQL de Access las fechas van entre almohadillas y en formato mes/día/año (D).
+Entre comillas (A y B) serían textos; entre corchetes (C), el nombre de un campo o un parámetro.
+
+### 186
+Q: ¿Qué devuelve SiInm([nota]>=5; "Apto"; "No apto") para una nota de 4,9?
+A) "No apto".
+B) "Apto".
+C) Un error.
+D) Un nulo.
+ANS: A
+EXP: La condición es falsa, así que devuelve el tercer argumento (A).
+"Apto" (B) requeriría una nota de 5 o más; no hay error de sintaxis (C) ni valor nulo implicado (D).
+
+### 187
+Q: El campo «apellido2» es nulo. ¿Qué devuelve [nombre] & " " & [apellido2] si el nombre es «Ana»?
+A) Un nulo.
+B) Un error.
+C) «Ana» seguido de un espacio.
+D) «Ana Nulo».
+ANS: C
+EXP: El operador & trata el nulo como cadena vacía (C).
+Con el operador + el resultado sería nulo (A); no hay error (B) ni se escribe la palabra «Nulo» (D).
+
+### 188
+Q: ¿Qué función de Access devuelve el número de días entre dos fechas?
+A) AgregFecha.
+B) DifFecha.
+C) Ahora.
+D) Longitud.
+ANS: B
+EXP: DifFecha("d"; f1; f2) devuelve la diferencia en días (B).
+AgregFecha (A) suma un intervalo a una fecha; Ahora (C) da la fecha y la hora actuales; Longitud (D), el número de caracteres de un texto.
+
+### 189
+Q: En una tabla de 8 registros con un nulo en «satisfaccion», ¿qué devuelven Cuenta(*) y Cuenta([satisfaccion])?
+A) 8 y 8.
+B) 7 y 7.
+C) 7 y 8.
+D) 8 y 7.
+ANS: D
+EXP: Cuenta(*) cuenta registros y Cuenta(campo), solo los valores no nulos (D).
+La (A) ignora el nulo; la (B) lo excluye también de Cuenta(*); la (C) intercambia los resultados.
+
+### 190
+Q: ¿Cuántos encabezados de columna admite una consulta de referencias cruzadas en Access?
+A) Uno solo.
+B) Hasta tres.
+C) Tantos como de fila.
+D) Ninguno.
+ANS: A
+EXP: Admite uno o varios encabezados de fila, pero un solo encabezado de columna y un solo valor (A).
+Las opciones (B) y (C) aplican a las columnas lo que solo vale para las filas; sin encabezado de columna (D) no habría tabla de doble entrada.
+
+### 191
+Q: ¿Cuál de estas consultas permite editar los datos de las tablas desde su hoja de datos?
+A) La de totales.
+B) La de selección sencilla sobre una tabla.
+C) La de referencias cruzadas.
+D) La de unión.
+ANS: B
+EXP: Una selección sencilla es actualizable (B).
+Las de totales (A), referencias cruzadas (C) y unión (D) son de solo lectura, porque sus filas no corresponden a un único registro.
+
+### 192
+Q: Una consulta con Valores superiores = 3 devuelve 4 registros. ¿Cuál es la explicación más probable?
+A) Un error de Access.
+B) Que la tabla solo tiene 4 registros.
+C) Que hay un empate en el tercer puesto, y Access incluye todos los empatados.
+D) Que hay un registro nulo.
+ANS: C
+EXP: TOP n incluye todos los registros empatados en el último puesto (C).
+No es un error (A); el tamaño de la tabla (B) no explica que se exceda el límite; los nulos (D) no añaden filas por sí solos.
+
+### 193
+Q: ¿Qué propiedad de un cuadro combinado indica qué opciones muestra en la lista?
+A) Origen del control.
+B) Origen del registro.
+C) Limitar a la lista.
+D) Origen de la fila.
+ANS: D
+EXP: Origen de la fila define las opciones de la lista (D).
+Origen del control (A) indica en qué campo se guarda el valor; Origen del registro (B) es del formulario; Limitar a la lista (C) impide escribir valores que no estén en ella.
+
+### 194
+Q: ¿Qué tipo de formulario muestra a la vez la vista Formulario y la vista Hoja de datos sincronizadas?
+A) El dividido.
+B) El modal.
+C) El de navegación.
+D) El independiente.
+ANS: A
+EXP: El formulario dividido presenta las dos vistas sobre el mismo origen (A).
+El modal (B) bloquea el resto de objetos hasta cerrarse; el de navegación (C) tiene pestañas; el independiente (D) no tiene origen del registro.
+
+### 195
+Q: ¿Qué evento de un formulario permite validar los datos y cancelar el guardado?
+A) Después de actualizar.
+B) Al abrir.
+C) Antes de actualizar.
+D) Al hacer clic.
+ANS: C
+EXP: Antes de actualizar se produce previamente al guardado y puede cancelarse (C).
+Después de actualizar (A) ya es tarde; Al abrir (B) ocurre al iniciar el formulario; Al hacer clic (D), al pulsar un control.
+
+### 196
+Q: ¿Qué ocurre si se coloca =Promedio([satisfaccion]) en el pie de página de un informe?
+A) Calcula la media de la página.
+B) Produce un error, porque las funciones de agregado no funcionan en esa sección.
+C) Calcula la media del grupo.
+D) Calcula la media general.
+ANS: B
+EXP: Los agregados se calculan en el pie de grupo o en el pie del informe, no en el de página (B).
+No hay media por página (A); la media del grupo (C) va en el pie de grupo y la general (D), en el pie del informe.
+
+### 197
+Q: ¿Qué expresión numera las páginas de un informe como «Página 2 de 10»?
+A) =Cuenta([Páginas]).
+B) =[Páginas] & [Página].
+C) ="Página " + Suma(1).
+D) ="Página " & [Página] & " de " & [Páginas].
+ANS: D
+EXP: [Página] es la página actual y [Páginas], el total (D).
+La (A) cuenta registros; la (B) invierte el orden y omite los textos; la (C) no usa las variables de página.
+
+### 198
+Q: ¿Cómo se evita que se ejecute la macro AutoExec al abrir una base de datos?
+A) Manteniendo pulsada la tecla Mayús durante la apertura.
+B) Pulsando F11.
+C) Abriendo el archivo como .accde.
+D) Borrando el archivo .laccdb.
+ANS: A
+EXP: La tecla Mayús omite AutoExec y las opciones de inicio (A).
+F11 (B) muestra u oculta el panel de navegación; .accde (C) protege el diseño, pero ejecuta la macro; el .laccdb (D) es el archivo de bloqueo.
+
+### 199
+Q: ¿Qué ventaja NO proporciona dividir una base de Access en front-end y back-end?
+A) Menos tráfico por la red.
+B) Actualizar la aplicación sin tocar los datos.
+C) Convertir Access en un SGBD cliente-servidor.
+D) Reservar los 2 GB del archivo para los datos.
+ANS: C
+EXP: Aunque se divida, el motor se sigue ejecutando en cada puesto sobre un archivo compartido: no es cliente-servidor (C).
+Reducir el tráfico (A), actualizar la aplicación por separado (B) y disponer de todo el archivo para datos (D) sí son ventajas de la división.
+
+### 200
+Q: Se importa una hoja de Excel cuya columna «código postal» contiene 08034 y el dato llega a Access como 8034. ¿Cuál es la causa?
+A) Access limita los códigos a cuatro cifras.
+B) La columna se leyó como número y se perdió el cero inicial.
+C) La tabla no tenía clave principal.
+D) La máscara de entrada de Excel lo eliminó.
+ANS: B
+EXP: Los ceros iniciales desaparecen si el dato se interpreta como numérico; debe importarse como Texto corto (B).
+No hay tal límite (A); la clave principal (C) no influye en el tipo; Excel no tiene máscaras de entrada de Access (D).

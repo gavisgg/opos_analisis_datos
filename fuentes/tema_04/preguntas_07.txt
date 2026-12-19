@@ -1,0 +1,249 @@
+### 151
+Q: ¿Qué fase del diseño produce el diagrama entidad-relación?
+A) El diseño conceptual.
+B) El diseño lógico.
+C) El diseño físico.
+D) El análisis de requisitos.
+ANS: A
+EXP: El diagrama E/R es el resultado del diseño conceptual, independiente del SGBD (A).
+El lógico (B) produce las tablas normalizadas; el físico (C), los tipos, índices y almacenamiento de un producto; el análisis (D), la especificación de requisitos.
+
+### 152
+Q: Un diagrama tiene 4 entidades fuertes, 1 relación N:M, 3 relaciones 1:N sin atributos y 1 atributo multivaluado. ¿Cuántas tablas resultan?
+A) 4.
+B) 9.
+C) 6.
+D) 5.
+ANS: C
+EXP: 4 de las entidades, 1 de la relación N:M y 1 del atributo multivaluado: 6 (C). Las 1:N se resuelven propagando la clave.
+4 (A) olvida la N:M y el multivaluado; 9 (B) cuenta una tabla por cada relación 1:N; 5 (D) olvida el atributo multivaluado.
+
+### 153
+Q: La entidad débil GRUPO depende en identificación de ASIGNATURA (clave cod_asig) y su discriminante es «letra». ¿Cuál es la clave primaria de la tabla GRUPO?
+A) letra.
+B) cod_asig.
+C) Una Autonumeración obligatoria.
+D) (cod_asig, letra).
+ANS: D
+EXP: La clave se forma con la de la entidad fuerte y el discriminante (D).
+«letra» (A) se repite en muchas asignaturas; «cod_asig» (B) permitiría un solo grupo por asignatura; el diseño no obliga a una clave artificial (C).
+
+### 154
+Q: En una relación 1:1 en la que DEPARTAMENTO participa obligatoriamente (siempre tiene director) y PROFESOR de forma opcional, ¿dónde conviene la clave ajena?
+A) En PROFESOR.
+B) En DEPARTAMENTO, como campo único.
+C) En una tabla nueva, obligatoriamente.
+D) En ambas tablas.
+ANS: B
+EXP: Se pone en la tabla de participación obligatoria para evitar nulos, y sin repetidos por ser 1:1 (B).
+En PROFESOR (A) quedaría nula en casi todas las filas; no hace falta otra tabla (C); duplicarla (D) introduce redundancia.
+
+### 155
+Q: Una jerarquía PERSONA con subtipos ESTUDIANTE y PROFESOR es parcial. ¿Qué transformación NO es válida porque perdería ocurrencias?
+A) Una tabla para el supertipo y una por subtipo.
+B) Una sola tabla con un atributo discriminante.
+C) Solo una tabla por cada subtipo.
+D) Las tres son válidas.
+ANS: C
+EXP: Sin tabla del supertipo no habría dónde guardar a quienes no son de ningún subtipo (C).
+La solución general (A) sirve para cualquier jerarquía; la tabla única (B) también los admite, con nulos; la (D) es falsa por la razón indicada.
+
+### 156
+Q: Si \(X \rightarrow Y\) y \(Y \rightarrow Z\), entonces \(X \rightarrow Z\). ¿Qué axioma de Armstrong es?
+A) Transitividad.
+B) Reflexividad.
+C) Aumentatividad.
+D) Descomposición.
+ANS: A
+EXP: Es la transitividad (A).
+La reflexividad (B) parte de que Y está contenido en X; la aumentatividad (C) añade el mismo atributo a ambos lados; la descomposición (D) es una regla derivada que separa el lado derecho.
+
+### 157
+Q: R(A, B, C, D) tiene las dependencias \(A \rightarrow B\) y \(C \rightarrow D\). ¿Cuál es su única clave candidata?
+A) A.
+B) (A, B).
+C) (B, D).
+D) (A, C).
+ANS: D
+EXP: El cierre de {A, C} es {A, B, C, D}, y ni A ni C por separado lo consiguen: A da {A, B} y C da {C, D} (D).
+A (A) no determina C ni D; (A, B) (B) tiene el mismo problema; B y D (C) no determinan nada.
+
+### 158
+Q: MATRICULA(id_est, cod_asig, nota, nombre_est) tiene clave (id_est, cod_asig) e id_est → nombre_est. ¿Cuál es la forma normal más alta que cumple?
+A) No cumple la 1FN.
+B) 1FN.
+C) 2FN.
+D) 3FN.
+ANS: B
+EXP: Los valores son atómicos, pero nombre_est depende de una parte de la clave: no cumple la 2FN, así que está en 1FN (B).
+No hay grupos repetitivos, luego sí cumple la 1FN (A); la dependencia parcial impide la 2FN (C) y, con ella, la 3FN (D).
+
+### 159
+Q: Una tabla en 1FN cuya clave primaria tiene un solo atributo está automáticamente en:
+A) 3FN.
+B) FNBC.
+C) 2FN.
+D) 4FN.
+ANS: C
+EXP: Con clave simple no puede haber dependencias parciales, de modo que cumple la 2FN (C).
+Pueden existir dependencias transitivas, que impedirían la 3FN (A) y la FNBC (B), o multivaluadas, relevantes para la 4FN (D).
+
+### 160
+Q: ¿Qué elimina la cuarta forma normal?
+A) Las dependencias multivaluadas no triviales.
+B) Las dependencias parciales.
+C) Las dependencias transitivas.
+D) Los grupos repetitivos.
+ANS: A
+EXP: La 4FN exige estar en FNBC y no tener dependencias multivaluadas no triviales (A).
+Las parciales (B) las elimina la 2FN; las transitivas (C), la 3FN; los grupos repetitivos (D), la 1FN.
+
+### 161
+Q: TUTORIA(estudiante, asignatura, profesor) cumple (estudiante, asignatura) → profesor y profesor → asignatura. ¿Qué forma normal NO cumple?
+A) 1FN.
+B) 2FN.
+C) 3FN.
+D) FNBC.
+ANS: D
+EXP: El determinante «profesor» no es clave candidata, así que no está en FNBC (D).
+Los tres atributos son primos, por lo que no hay atributos no primos que incumplan la 2FN (B) ni la 3FN (C); los valores son atómicos (A).
+
+### 162
+Q: Al borrar la única encuesta de una asignatura se pierde también el nombre de la asignatura. ¿De qué anomalía se trata?
+A) De inserción.
+B) De borrado.
+C) De modificación.
+D) De concurrencia.
+ANS: B
+EXP: Al eliminar un dato se pierde otro sin querer: anomalía de borrado (B).
+La de inserción (A) impide dar de alta un dato sin otro ajeno; la de modificación (C) obliga a cambiar muchas filas; la concurrencia (D) no es una anomalía de diseño.
+
+### 163
+Q: ¿Qué significa que una descomposición sea «sin pérdida de información»?
+A) Que ninguna tabla tiene nulos.
+B) Que se hizo una copia de seguridad antes.
+C) Que al combinar las tablas resultantes se recupera exactamente la original, sin filas de más ni de menos.
+D) Que se conservan todos los índices.
+ANS: C
+EXP: Es la propiedad de reunión sin pérdida (C).
+No se refiere a los nulos (A), a las copias (B) ni a los índices (D), que son estructuras físicas.
+
+### 164
+Q: ¿Para qué búsqueda es inútil un índice de tipo hash?
+A) Para búsquedas por rangos, como notas entre 5 y 7.
+B) Para búsquedas exactas por DNI.
+C) Para comprobar si existe un código concreto.
+D) Para ninguna: es el mejor en todos los casos.
+ANS: A
+EXP: La dispersión no conserva el orden, así que no sirve para rangos; para ellos se usa el árbol B (A).
+Es muy rápido en búsquedas exactas (B y C), pero no es el mejor en todos los casos (D).
+
+### 165
+Q: ¿Sobre qué columna es menos recomendable crear un índice?
+A) La clave ajena de una tabla grande.
+B) El DNI, usado en las búsquedas.
+C) El código de asignatura, usado en las combinaciones.
+D) Un campo Sí/No con solo dos valores.
+ANS: D
+EXP: Con tan pocos valores distintos, el índice apenas reduce las filas que hay que leer (D).
+Las claves ajenas (A) y las columnas de búsqueda (B) o de combinación (C), con muchos valores distintos, son las que conviene indexar.
+
+### 166
+Q: ¿Cuántos índices agrupados (clustered) puede tener una tabla?
+A) Ninguno.
+B) Uno.
+C) 32.
+D) Tantos como columnas.
+ANS: B
+EXP: Las filas solo pueden almacenarse físicamente en un orden, por lo que solo cabe uno (B).
+Puede haber al menos uno (A); 32 (C) es el máximo de índices de una tabla de Access; la (D) ignora esa limitación física.
+
+### 167
+Q: ¿Cuál es el nombre del motor de base de datos actual de Access?
+A) Jet.
+B) ODBC.
+C) ACE.
+D) VBA.
+ANS: C
+EXP: ACE, Access Connectivity Engine, sustituyó al antiguo Jet (C).
+Jet (A) es el motor anterior; ODBC (B), una interfaz de conexión; VBA (D), el lenguaje de programación.
+
+### 168
+Q: ¿Qué archivo crea Access al abrir una base de datos en modo compartido?
+A) Uno con extensión .laccdb.
+B) Uno con extensión .accde.
+C) Uno con extensión .accdt.
+D) Uno con extensión .mdw.
+ANS: A
+EXP: El .laccdb es el archivo de bloqueo, que se elimina cuando cierra el último usuario (A).
+.accde (B) es la base compilada; .accdt (C), una plantilla; .mdw (D), el archivo de seguridad por usuarios del formato antiguo.
+
+### 169
+Q: ¿Cuántos caracteres puede tener, como máximo, el nombre de un campo en Access?
+A) 255.
+B) 32.
+C) 128.
+D) 64.
+ANS: D
+EXP: Los nombres de objetos y campos admiten hasta 64 caracteres (D).
+255 (A) es el máximo del Texto corto y de campos por tabla; 32 (B), el de índices por tabla y de tablas por consulta; 128 (C) no es un límite estudiado.
+
+### 170
+Q: ¿Cuántos campos puede incluir, como máximo, una clave principal compuesta en Access?
+A) 2.
+B) 10.
+C) 16.
+D) 32.
+ANS: B
+EXP: Un índice o clave principal admite hasta 10 campos (B).
+2 (A) es lo habitual, pero no el límite; 16 (C) son los bytes de un Id. de réplica; 32 (D) es el número máximo de índices.
+
+### 171
+Q: ¿Qué tipo de datos conviene para importes económicos, porque evita errores de redondeo?
+A) Simple.
+B) Texto corto.
+C) Moneda.
+D) Byte.
+ANS: C
+EXP: Moneda guarda 15 dígitos enteros y 4 decimales de forma exacta (C).
+Simple (A) es un tipo de coma flotante con unas 7 cifras significativas; con texto (B) no se calcula; Byte (D) solo admite enteros de 0 a 255.
+
+### 172
+Q: ¿Qué valor máximo admite un campo Número de tamaño Entero?
+A) 32 767.
+B) 255.
+C) 65 535.
+D) 2 147 483 647.
+ANS: A
+EXP: Usa 16 bits con signo: de −32 768 a 32 767 (A).
+255 (B) es el máximo de Byte; 65 535 (C) es el máximo de 16 bits sin signo; 2 147 483 647 (D), el de Entero largo.
+
+### 173
+Q: ¿Qué efecto tiene, sobre un campo que contiene 3,456, aplicar un formato que muestra un decimal?
+A) Se guarda 3,5.
+B) Se guarda 3,4.
+C) Se elimina el registro.
+D) Se muestra 3,5, pero sigue almacenado 3,456.
+ANS: D
+EXP: Formato afecta a la presentación, no al dato almacenado (D).
+No redondea (A) ni trunca (B) lo guardado, ni afecta a la existencia del registro (C).
+
+### 174
+Q: ¿Qué diferencia hay entre un nulo y una cadena de longitud cero en un campo de texto?
+A) Ninguna.
+B) El nulo indica dato desconocido o no aplicable; la cadena vacía, que se sabe que no hay contenido.
+C) El nulo ocupa más espacio.
+D) La cadena vacía solo existe en campos numéricos.
+ANS: B
+EXP: «Permitir longitud cero» controla si se admite la cadena "", que no equivale a un nulo (B).
+No son lo mismo (A); la diferencia no es de espacio (C); la cadena vacía es propia de los campos de texto (D).
+
+### 175
+Q: ¿Qué máscara de entrada acepta «AB1234» y rechaza «A11234»?
+A) 000000.
+B) ??9999.
+C) LL0000.
+D) AA0000.
+ANS: C
+EXP: Dos letras obligatorias y cuatro dígitos obligatorios: en «A11234» el segundo carácter no es letra (C).
+La (A) solo admite dígitos; la (B) aceptaría también textos con menos caracteres, porque sus símbolos son opcionales; la (D) admite letra o dígito en las dos primeras posiciones y aceptaría «A11234».

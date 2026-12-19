@@ -1,0 +1,249 @@
+### 101
+Q: ¿Cuál es el orden de la pirámide DIKW, de la base a la cúspide?
+A) Información, datos, conocimiento, sabiduría.
+B) Datos, conocimiento, información, sabiduría.
+C) Sabiduría, conocimiento, información, datos.
+D) Datos, información, conocimiento, sabiduría.
+ANS: D
+EXP: DIKW son las siglas de Data, Information, Knowledge y Wisdom, en ese orden ascendente (D).
+La (A) y la (B) alteran peldaños intermedios: la información es el dato procesado y el conocimiento, la información asimilada; la (C) recorre la pirámide de arriba abajo.
+
+### 102
+Q: «La información llega cuando la decisión ya se ha tomado». ¿Qué cualidad de la información falla?
+A) La exactitud.
+B) La oportunidad.
+C) La concisión.
+D) La completitud.
+ANS: B
+EXP: La oportunidad exige que la información llegue a tiempo para decidir (B).
+La exactitud (A) es la ausencia de errores; la concisión (C), la brevedad sin perder lo necesario; la completitud (D), que no falte nada relevante.
+
+### 103
+Q: ¿Cuál de los siguientes NO es uno de los cinco componentes de un sistema de información?
+A) Las personas.
+B) Los procedimientos.
+C) El presupuesto.
+D) Los datos.
+ANS: C
+EXP: Los componentes son personas, datos, procedimientos, hardware y software (a los que suelen añadirse las redes); el presupuesto no lo es (C).
+Las personas (A), los procedimientos (B) y los datos (D) sí forman parte de la lista, lo que muestra que el sistema de información es más que el sistema informático.
+
+### 104
+Q: Un simulador interactivo que combina datos y modelos para estimar cuántos grupos abrir según la previsión de matrícula es un:
+A) DSS.
+B) TPS.
+C) MIS.
+D) OAS.
+ANS: A
+EXP: Es un sistema de apoyo a la decisión: interactivo, con modelos y análisis «¿qué pasaría si…?» (A).
+Un TPS (B) registra operaciones rutinarias; un MIS (C) emite informes periódicos predefinidos; un OAS (D) es la ofimática.
+
+### 105
+Q: El cuadro de mando del equipo rectoral, muy agregado y gráfico y con posibilidad de profundizar en el detalle, corresponde a un sistema de tipo:
+A) TPS.
+B) KWS.
+C) MIS.
+D) EIS.
+ANS: D
+EXP: Los EIS o ESS se dirigen a la alta dirección, con información muy agregada y drill-down (D).
+El TPS (A) es operativo; el KWS (B) apoya a quienes crean conocimiento, como ingenieros o investigadores; el MIS (C) sirve a los mandos intermedios con informes periódicos.
+
+### 106
+Q: ¿Qué cuatro rasgos definen un almacén de datos según W. H. Inmon?
+A) Normalizado, volátil, departamental y en línea.
+B) Orientado a temas, integrado, no volátil y variable en el tiempo.
+C) Distribuido, replicado, flexible y eventual.
+D) Atómico, consistente, aislado y duradero.
+ANS: B
+EXP: Es la definición clásica: orientado a temas, integrado, no volátil e historiado (B).
+Un almacén suele estar desnormalizado y no es volátil (A); la (C) evoca rasgos de sistemas NoSQL; la (D) son las propiedades ACID de las transacciones.
+
+### 107
+Q: ¿Qué significan las siglas ETL?
+A) Entrada, tratamiento y listado.
+B) Estructura, tabla y lenguaje.
+C) Extracción, transformación y carga.
+D) Evaluación, test y logro.
+ANS: C
+EXP: Extract, Transform, Load: los procesos con que se carga un almacén de datos desde los sistemas operacionales (C).
+Las opciones (A), (B) y (D) combinan palabras que encajan con las iniciales, pero no describen ese proceso.
+
+### 108
+Q: ¿Cómo se llama un almacén de datos parcial, limitado a un área o departamento?
+A) Data mart.
+B) Minería de datos.
+C) ERP.
+D) OLTP.
+ANS: A
+EXP: Un data mart cubre un área o departamento (A).
+La minería de datos (B) busca patrones en grandes volúmenes; un ERP (C) integra la gestión de toda la organización; OLTP (D) designa los sistemas operacionales.
+
+### 109
+Q: En el enfoque de ficheros, cambiar la longitud de un campo obliga a modificar todos los programas que lo usan. ¿Qué problema ilustra?
+A) La redundancia.
+B) La falta de seguridad.
+C) La concurrencia.
+D) La dependencia entre datos y programas.
+ANS: D
+EXP: La estructura está descrita dentro de cada programa, de modo que un cambio los afecta a todos: dependencia datos-programas (D).
+La redundancia (A) es repetir datos; la seguridad (B), controlar quién accede; la concurrencia (C), el acceso simultáneo de varios usuarios.
+
+### 110
+Q: ¿Qué diferencia hay entre una base de datos y un sistema de bases de datos?
+A) Son lo mismo.
+B) El segundo comprende la base de datos, el SGBD, las aplicaciones, el hardware y los usuarios.
+C) El primero es el software, y el segundo, los datos.
+D) El segundo solo existe en servidores.
+ANS: B
+EXP: La base de datos son los datos y su descripción; el sistema de bases de datos es el conjunto con el SGBD, las aplicaciones, el hardware y los usuarios (B).
+No son sinónimos (A); la (C) atribuye a la base de datos lo que es el SGBD; puede haber sistemas de escritorio (D).
+
+### 111
+Q: ¿Cuál de las siguientes sentencias pertenece al TCL?
+A) ALTER TABLE.
+B) UPDATE.
+C) SAVEPOINT.
+D) REVOKE.
+ANS: C
+EXP: COMMIT, ROLLBACK y SAVEPOINT controlan transacciones: son TCL (C).
+ALTER TABLE (A) es DDL; UPDATE (B), DML; REVOKE (D), DCL.
+
+### 112
+Q: ¿Qué diferencia a DELETE de TRUNCATE en la clasificación de SQL?
+A) DELETE es DML y TRUNCATE se clasifica como DDL.
+B) DELETE borra la tabla entera y TRUNCATE solo filas sueltas.
+C) Ambas son DCL.
+D) DELETE es DDL y TRUNCATE, DML.
+ANS: A
+EXP: DELETE borra filas y es DML; TRUNCATE vacía la tabla conservando su estructura y se clasifica como DDL (A).
+Eliminar la tabla entera (B) es DROP; ninguna gestiona permisos (C); la (D) invierte la clasificación.
+
+### 113
+Q: ¿Qué quiere decir que SQL es un lenguaje declarativo?
+A) Que el usuario indica cómo recorrer los registros uno a uno.
+B) Que exige declarar las variables antes de usarlas.
+C) Que solo sirve para definir estructuras.
+D) Que el usuario indica qué datos quiere y el SGBD decide cómo obtenerlos.
+ANS: D
+EXP: En un lenguaje no procedimental se expresa el resultado deseado y el optimizador elige el plan (D).
+Recorrer registros uno a uno (A) es propio de los lenguajes procedimentales; la declaración de variables (B) es otro concepto; SQL también manipula y controla (C).
+
+### 114
+Q: ¿En qué año propuso el comité ANSI/X3/SPARC su arquitectura de tres niveles?
+A) 1970.
+B) 1975.
+C) 1985.
+D) 1999.
+ANS: B
+EXP: La propuesta es de 1975, con informe final publicado en 1978 (B).
+1970 (A) es el año del modelo relacional de Codd; 1985 (C), el de sus doce reglas; 1999 (D), el de la versión del estándar SQL con rasgos objeto-relacionales.
+
+### 115
+Q: ¿En qué correspondencia de la arquitectura ANSI/SPARC se apoya la independencia física?
+A) En la externo-conceptual.
+B) En la externo-externo.
+C) En la conceptual-interna.
+D) En ninguna; depende del sistema operativo.
+ANS: C
+EXP: Al cambiar el esquema interno basta con ajustar la correspondencia conceptual-interna, sin tocar el esquema conceptual (C).
+La externo-conceptual (A) sostiene la independencia lógica; la (B) no existe en la arquitectura; la independencia la proporciona el SGBD, no el sistema operativo (D).
+
+### 116
+Q: ¿Qué módulo del SGBD elige el plan de ejecución de menor coste para una consulta?
+A) El optimizador.
+B) El gestor de ficheros.
+C) El compilador de DDL.
+D) El gestor de memoria intermedia.
+ANS: A
+EXP: El optimizador, parte del procesador de consultas, compara planes usando estadísticas (A).
+El gestor de ficheros (B) asigna el espacio en disco; el compilador de DDL (C) traduce definiciones y las registra en el diccionario; el gestor de memoria intermedia (D) trae los datos del disco a la memoria.
+
+### 117
+Q: ¿Quién decide, desde un perfil de gestión y no técnico, qué datos se guardan y con qué políticas de uso?
+A) El administrador de la base de datos (DBA).
+B) El usuario paramétrico.
+C) El programador de aplicaciones.
+D) El administrador de datos.
+ANS: D
+EXP: El administrador de datos fija políticas y normas (D).
+El DBA (A) es el responsable técnico; el usuario paramétrico (B) usa formularios ya hechos; el programador (C) desarrolla las aplicaciones.
+
+### 118
+Q: ¿Qué propiedad ACID se incumple si una transferencia ya confirmada desaparece tras un corte de luz?
+A) La atomicidad.
+B) La durabilidad.
+C) El aislamiento.
+D) La consistencia.
+ANS: B
+EXP: Lo confirmado debe persistir aunque falle el sistema: es la durabilidad (B).
+La atomicidad (A) se refiere a ejecutar todo o nada; el aislamiento (C), a no interferir con otras transacciones; la consistencia (D), a pasar de un estado válido a otro.
+
+### 119
+Q: Dos técnicos leen a la vez el valor 10. Uno guarda 12 y después el otro guarda 11, sin conocer el primer cambio. ¿Qué anomalía se ha producido?
+A) Lectura fantasma.
+B) Lectura sucia.
+C) Actualización perdida.
+D) Interbloqueo.
+ANS: C
+EXP: La segunda escritura pisa la primera, que se pierde (C).
+En la lectura fantasma (A) aparecen o desaparecen filas al repetir una consulta; en la sucia (B) se lee un dato no confirmado; en el interbloqueo (D) las transacciones se esperan mutuamente.
+
+### 120
+Q: ¿Qué combinación de bloqueos sobre un mismo dato es compatible entre dos transacciones?
+A) Compartido y compartido.
+B) Compartido y exclusivo.
+C) Exclusivo y compartido.
+D) Exclusivo y exclusivo.
+ANS: A
+EXP: Varias transacciones pueden leer a la vez: dos bloqueos compartidos son compatibles (A).
+En cuanto uno es exclusivo (B, C y D), la segunda transacción debe esperar.
+
+### 121
+Q: En el protocolo de bloqueo en dos fases, una transacción que ya ha liberado un bloqueo:
+A) puede pedir todos los que necesite.
+B) debe reiniciarse.
+C) puede pedir solo bloqueos compartidos.
+D) no puede pedir ninguno más.
+ANS: D
+EXP: Tras la fase de crecimiento comienza la de decrecimiento, en la que solo se liberan bloqueos (D); así se garantiza la seriabilidad.
+Pedir más (A), aunque fueran compartidos (C), incumpliría el protocolo; no exige reiniciar la transacción (B).
+
+### 122
+Q: ¿Qué nivel de aislamiento evita la lectura sucia, pero permite la no repetible y la fantasma?
+A) READ UNCOMMITTED.
+B) READ COMMITTED.
+C) REPEATABLE READ.
+D) SERIALIZABLE.
+ANS: B
+EXP: READ COMMITTED solo lee datos confirmados, pero el mismo dato puede cambiar entre dos lecturas (B).
+READ UNCOMMITTED (A) permite las tres anomalías; REPEATABLE READ (C) solo permite la fantasma; SERIALIZABLE (D) las evita todas.
+
+### 123
+Q: ¿Qué copia de seguridad guarda lo modificado desde la última copia completa?
+A) La completa.
+B) La incremental.
+C) La diferencial.
+D) La lógica.
+ANS: C
+EXP: La diferencial acumula los cambios desde la última completa (C).
+La completa (A) guarda toda la base; la incremental (B), lo cambiado desde la última copia de cualquier tipo; «lógica» (D) no es una de las tres clases estudiadas.
+
+### 124
+Q: Tras una caída del sistema, ¿qué hace el gestor de recuperación con los cambios de las transacciones confirmadas que aún no estaban en los ficheros de datos?
+A) Los rehace (redo) con las imágenes posteriores del diario.
+B) Los deshace (undo) con las imágenes anteriores.
+C) Los descarta.
+D) Pide al usuario que los repita.
+ANS: A
+EXP: Lo confirmado debe permanecer, así que se rehace a partir del diario (A).
+Deshacer (B) se aplica a las transacciones no confirmadas; descartarlos (C) o repetirlos a mano (D) vulneraría la durabilidad.
+
+### 125
+Q: ¿Qué establece la regla de escritura anticipada (WAL)?
+A) Que los datos se escriben en disco antes que en el diario.
+B) Que la copia de seguridad se hace antes de abrir la base.
+C) Que las consultas de escritura tienen prioridad.
+D) Que la anotación se escribe en el diario antes que el cambio en los ficheros de datos.
+ANS: D
+EXP: Write-Ahead Logging: primero el diario, después los datos, para poder recuperar tras un fallo (D).
+La (A) invierte el orden; las opciones (B) y (C) no tienen que ver con esta regla.

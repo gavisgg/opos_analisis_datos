@@ -1,0 +1,249 @@
+### 176
+Q: ¿Qué fichero se usa para exportar solo un grupo de preguntas?
+A) .lsg
+B) .lsq
+C) .lsl
+D) .sav
+ANS: A
+EXP: La «g» es de group, y el fichero contiene solo ese grupo (A).
+.lsq (B) es una pregunta; .lsl (C), un conjunto de etiquetas; .sav (D), datos de SPSS.
+
+### 177
+Q: ¿Qué ficheros genera la exportación a R?
+A) Un solo fichero .sav.
+B) Un PDF.
+C) Uno de sintaxis y otro de datos.
+D) Un fichero .lss.
+ANS: C
+EXP: Se guardan en la misma carpeta y se ejecuta la sintaxis con <code>source()</code> (C).
+.sav (A) es de SPSS; el PDF (B) sirve para leer; .lss (D) es la estructura.
+
+### 178
+Q: ¿Qué NO incluye un archivo .lsa?
+A) La estructura.
+B) Los ficheros subidos por los encuestados.
+C) Las respuestas.
+D) Los participantes.
+ANS: B
+EXP: Esos ficheros deben descargarse aparte (B).
+La estructura (A), las respuestas (C) y los participantes (D) sí forman parte del archivo.
+
+### 179
+Q: ¿Qué formato genera cuestionarios en papel preparados para escanear?
+A) VV
+B) JSON
+C) Stata
+D) queXML
+ANS: D
+EXP: Debe tenerse en cuenta que no exporta las condiciones (D).
+VV (A) sirve para editar respuestas en bloque; JSON (B), para intercambiar datos; Stata (C), para análisis estadístico.
+
+### 180
+Q: ¿Qué función de la API cierra la sesión cuando se han terminado las llamadas?
+A) release_session_key
+B) get_summary
+C) list_surveys
+D) activate_survey
+ANS: A
+EXP: Libera la clave obtenida al principio (A).
+get_summary (B) devuelve recuentos; list_surveys (C), la lista de encuestas; activate_survey (D) activa una encuesta.
+
+### 181
+Q: ¿Cómo devuelve la función <code>export_responses</code> de la API el fichero de datos?
+A) Impreso.
+B) Por correo postal.
+C) Codificado en Base64.
+D) Como una imagen.
+ANS: C
+EXP: Es un texto que hay que descodificar antes de guardarlo como fichero (C).
+Las opciones (A), (B) y (D) no son formas de respuesta de una API.
+
+### 182
+Q: ¿Qué permisos tiene un programa que se conecta por la API RemoteControl 2?
+A) Siempre los de superadministrador.
+B) Los del usuario con el que se conecta.
+C) Ninguno.
+D) Los del participante.
+ANS: B
+EXP: Se aplican los permisos de ese usuario (B).
+No obtiene un acceso total por defecto (A); puede actuar dentro de sus permisos (C); los participantes no acceden a la API (D).
+
+### 183
+Q: Al leer en R un CSV de LimeSurvey, la columna <code>SATIS[SQ001]</code> aparece como <code>SATIS.SQ001.</code> porque:
+A) el fichero está dañado.
+B) la encuesta es anónima.
+C) falta la fecha de envío.
+D) R sustituye los corchetes por puntos en los nombres.
+ANS: D
+EXP: Los corchetes no son válidos en un nombre de columna ordinario de R (D).
+No hay daño (A), y ni el anonimato (B) ni la fecha (C) afectan a los nombres.
+
+### 184
+Q: Con pandas, ¿qué instrucción deja solo las respuestas completas?
+A) <code>d = d[d["submitdate"].notna()]</code>
+B) <code>d = d.mean()</code>
+C) <code>d = d["token"]</code>
+D) <code>d = d.columns</code>
+ANS: A
+EXP: Las respuestas completas tienen fecha de envío (A).
+La (B) calcula medias; la (C) selecciona una columna; la (D) obtiene los nombres de las columnas.
+
+### 185
+Q: ¿Quién ofrece la aplicación de encuestas basada en LimeSurvey en la Universitat de València?
+A) LimeSurvey GmbH.
+B) La Agencia de Protección de Datos.
+C) El Servei d'Informàtica (SIUV).
+D) Cada estudiante en su ordenador.
+ANS: C
+EXP: Está instalada en los servidores de la propia universidad (C).
+No es la nube de la empresa (A), ni un servicio de la Agencia (B), ni una instalación individual (D).
+
+### 186
+Q: En un cuestionario de satisfacción, ¿por qué conviene que los códigos de las opciones sean 1, 2, 3, 4 y 5 en lugar de A1 a A5?
+A) Porque ocupan más columnas.
+B) Porque así se pueden calcular sumas y medias con ellos.
+C) Porque A1 no está permitido.
+D) Porque impide el anonimato.
+ANS: B
+EXP: Con códigos de texto, sum() no puede operar (B).
+El número de columnas es el mismo (A), A1 es el código por defecto (C) y los códigos no afectan al anonimato (D).
+
+### 187
+Q: ¿Qué preguntas debe contestar obligatoriamente una persona en una encuesta con condiciones?
+A) Todas las obligatorias, aunque estén ocultas.
+B) Ninguna.
+C) Solo las de texto.
+D) Las obligatorias que se le muestran.
+ANS: D
+EXP: A lo que no procede no se le exige respuesta (D).
+Una pregunta oculta no bloquea el avance (A); las visibles obligatorias sí (B), sea cual sea su tipo (C).
+
+### 188
+Q: ¿Cuántas columnas genera una opción múltiple con comentarios de 4 casillas, sin «Otro»?
+A) 8
+B) 4
+C) 5
+D) 1
+ANS: A
+EXP: Dos por casilla: la marca y el comentario (A).
+4 (B) corresponde a la opción múltiple sin comentarios; 5 (C) añadiría solo uno; 1 (D) es propio de una lista.
+
+### 189
+Q: ¿Qué ajuste dirige al participante a otra página al terminar, sin mostrar la pantalla final?
+A) Mostrar barra de progreso.
+B) Enlazar en la página pública.
+C) Cargar automáticamente la URL al completar la encuesta.
+D) Guardar URL de referencia.
+ANS: C
+EXP: Usa la URL de finalización (C).
+La barra (A) indica el avance; enlazar (B) publica la encuesta en la lista del sitio; la URL de referencia (D) registra de dónde llegó la persona.
+
+### 190
+Q: ¿Qué es la URL de referencia que puede guardar LimeSurvey?
+A) La dirección de la pantalla final.
+B) La página desde la que llegó el encuestado.
+C) El enlace personal.
+D) La dirección del servidor de correo.
+ANS: B
+EXP: Es útil para saber por qué vía se accedió (B).
+La final (A) es la URL de finalización; el enlace personal (C) lleva el código; el correo (D) se configura aparte.
+
+### 191
+Q: ¿Qué se consigue con «Enviar notificación detallada al administrador»?
+A) Un recordatorio a los participantes.
+B) Una copia de la base de datos.
+C) La traducción de las respuestas.
+D) Un correo por cada respuesta enviada, con las contestaciones.
+ANS: D
+EXP: La notificación básica avisa sin incluir las respuestas (D).
+Los recordatorios (A) van a los participantes; la copia (B) y la traducción (C) son funciones distintas.
+
+### 192
+Q: ¿Qué tipo de permiso se concede a una traductora para que solo traduzca los textos de una encuesta?
+A) El permiso de encuesta «Traducción rápida».
+B) El permiso global de superadministración.
+C) El permiso de activación.
+D) El permiso de participantes.
+ANS: A
+EXP: Es un permiso independiente dentro de cada encuesta (A).
+El superadministrador (B) tiene acceso a todo; activar (C) y gestionar participantes (D) exceden la tarea.
+
+### 193
+Q: ¿Qué identificador numérico corresponde a una pregunta?
+A) SID
+B) GID
+C) QID
+D) LDAP
+ANS: C
+EXP: La Q es de question (C).
+SID (A) identifica la encuesta; GID (B), el grupo de preguntas; LDAP (D) es un protocolo de directorio.
+
+### 194
+Q: Para que la participación en una encuesta cerrada quede limitada a una respuesta por persona basta con:
+A) dejar en 1 los «usos restantes».
+B) listar la encuesta públicamente.
+C) activar el formato todo en uno.
+D) poner prefijos a las preguntas.
+ANS: A
+EXP: Es el valor por defecto: cada envío resta un uso (A).
+La lista pública (B), el formato (C) y los prefijos (D) no controlan el número de respuestas.
+
+### 195
+Q: ¿Qué es más adecuado para guardar la puntuación media de una persona junto a sus respuestas?
+A) Mostrar texto.
+B) Una pregunta ecuación oculta.
+C) Una cuota.
+D) Un mensaje de despedida.
+ANS: B
+EXP: La ecuación calcula y guarda el valor aunque no se vea (B).
+Mostrar texto (A) y la despedida (D) no guardan nada; la cuota (C) limita el número de respuestas.
+
+### 196
+Q: Una matriz de 20 filas se lee mal en el móvil. ¿Qué solución mejora el cuestionario?
+A) Añadir 10 filas más.
+B) Pasar toda la encuesta a un solo texto largo.
+C) Dividirla en matrices más cortas por temas.
+D) Ocultarla a quienes usan móvil.
+ANS: C
+EXP: Reduce el cansancio y la respuesta en línea recta (C).
+Más filas (A) lo empeora; un texto largo (B) impide comparar; ocultarla (D) produce datos incompletos y sesgo.
+
+### 197
+Q: ¿Qué pantalla de LimeSurvey conviene revisar cuando una condición no funciona?
+A) La lista de encuestas.
+B) La página de rebotes.
+C) El espacio ocupado.
+D) La vista de la lógica de la encuesta.
+ANS: D
+EXP: Muestra las expresiones y señala en rojo los errores (D).
+La lista (A) solo enumera encuestas; los rebotes (B) son del correo; el almacenamiento (C) no informa de la lógica.
+
+### 198
+Q: ¿Qué ocurre si en el texto de una pregunta se escribe <code>{CURSO.shown}</code> y CURSO se pregunta más adelante?
+A) Se muestra igualmente la respuesta futura.
+B) No se puede mostrar, porque todavía no se ha contestado.
+C) El programa reordena las preguntas.
+D) Se envía un correo.
+ANS: B
+EXP: Solo pueden usarse respuestas anteriores (B).
+No puede conocer una respuesta futura (A), no cambia el orden (C) ni envía avisos (D).
+
+### 199
+Q: ¿Qué es el modo de mantenimiento de la configuración global?
+A) Un ajuste que restringe el uso del sitio mientras se realizan trabajos.
+B) Un tipo de pregunta.
+C) Una plantilla de correo.
+D) Un formato de exportación.
+ANS: A
+EXP: Se encuentra en la pestaña General de la configuración global (A).
+No es una pregunta (B), ni una plantilla (C), ni un formato de datos (D).
+
+### 200
+Q: Se invitó a 150 personas y 60 completaron la encuesta. Tras el recordatorio se suman 30 más. ¿Cuál es la tasa final?
+A) 40 %
+B) 20 %
+C) 60 %
+D) 90 %
+ANS: C
+EXP: \((60+30)/150 = 60\,\%\) (C).
+40 % (A) es la tasa antes del recordatorio; 20 % (B), lo que este aportó; 90 (D) es el número de respuestas, no el porcentaje.

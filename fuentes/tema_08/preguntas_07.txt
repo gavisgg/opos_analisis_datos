@@ -1,0 +1,249 @@
+### 151
+Q: ¿Cuánto vale la correlación canónica de una función discriminante con autovalor 3?
+A) 0,866
+B) 0,75
+C) 1,732
+D) 0,25
+ANS: A
+EXP: \(\sqrt{3/(1+3)} = \sqrt{0{,}75} = 0{,}866\) (A).
+0,75 (B) es su cuadrado; 1,732 (C) es \(\sqrt{3}\), imposible para una correlación; 0,25 (D) es la lambda de Wilks.
+
+### 152
+Q: Dos funciones discriminantes tienen autovalores 1 y 0,25. ¿Cuánto vale la lambda de Wilks conjunta?
+A) 0,50
+B) 0,80
+C) 1,30
+D) 0,40
+ANS: D
+EXP: \(\frac{1}{1+1}\cdot\frac{1}{1+0{,}25} = 0{,}5\cdot0{,}8 = 0{,}40\) (D).
+0,50 (A) solo considera la primera y 0,80 (B), la segunda; 1,30 (C) las suma, y lambda no puede superar 1.
+
+### 153
+Q: ¿Qué efecto tiene introducir probabilidades previas en una clasificación discriminante?
+A) Cambia el número de variables.
+B) Desplaza el punto de corte a favor del grupo más frecuente.
+C) Elimina los errores de clasificación.
+D) Hace iguales las matrices de covarianzas.
+ANS: B
+EXP: Si un grupo es raro, se exige más evidencia para asignar un caso a él (B).
+Las variables son las mismas (A); siempre puede haber errores (C); las covarianzas no cambian (D).
+
+### 154
+Q: Con tres grupos de igual tamaño, un modelo acierta el 36 %. ¿Cómo se valora?
+A) Excelente.
+B) Perfecto, porque supera el 30 %.
+C) Apenas mejora el azar, que acertaría el 33,3 %.
+D) No puede valorarse sin la media.
+ANS: C
+EXP: Con tres grupos iguales, la asignación al azar acierta un tercio (C).
+No es un buen resultado (A y B), y la referencia es el azar, no una media (D).
+
+### 155
+Q: ¿En qué consiste la validación dejando uno fuera (leave-one-out)?
+A) En eliminar los casos atípicos.
+B) En quitar una variable del modelo.
+C) En usar la mitad de la muestra.
+D) En clasificar cada caso con una regla calculada sin él.
+ANS: D
+EXP: Evita evaluar la regla con los mismos casos con los que se construyó (D).
+No elimina atípicos (A) ni variables (B); dividir la muestra (C) es otra forma de validación.
+
+### 156
+Q: ¿Qué ocurre en el discriminante cuadrático (QDA)?
+A) Las fronteras son curvas, porque admite covarianzas distintas en cada grupo.
+B) Las variables se elevan al cuadrado antes de medirlas.
+C) Solo admite cuatro grupos.
+D) Necesita menos casos que el lineal.
+ANS: A
+EXP: Estima una matriz de covarianzas por grupo (A).
+No cambia la medida de las variables (B) ni limita los grupos (C), y necesita muestras mayores, porque estima más parámetros (D).
+
+### 157
+Q: ¿Qué representa el logit en una regresión logística?
+A) La probabilidad del suceso.
+B) El porcentaje de aciertos.
+C) El logaritmo neperiano de la odds.
+D) La odds ratio.
+ANS: C
+EXP: \(\ln\frac{p}{1-p} = b_0 + b_1x\) (C).
+La probabilidad (A) se obtiene transformando el logit; la odds ratio (D) es \(e^{b_1}\); los aciertos (B) son una medida de ajuste.
+
+### 158
+Q: En el modelo \(\text{logit}(p) = -3 + 0{,}5x\), ¿para qué valor de x es \(p = 0{,}5\)?
+A) 0,5
+B) 6
+C) 3
+D) 1,5
+ANS: B
+EXP: Con p = 0,5 el logit es 0: \(x = 3/0{,}5 = 6\) (B).
+0,5 (A) es el coeficiente; 3 (C), la constante sin signo; 1,5 (D) multiplica en lugar de dividir.
+
+### 159
+Q: Una odds ratio de 0,6 para la variable «horas de trabajo remunerado» indica que, al aumentar esas horas:
+A) la odds del suceso se reduce un 40 %.
+B) la probabilidad aumenta un 60 %.
+C) no hay relación.
+D) la odds se reduce un 60 %.
+ANS: A
+EXP: Cada unidad multiplica la odds por 0,6: baja un 40 % (A).
+Una OR menor que 1 no aumenta (B); sin relación (C) valdría 1; la (D) confunde lo que queda con lo que se pierde.
+
+### 160
+Q: ¿Qué prueba de ajuste de la regresión logística interesa que NO sea significativa?
+A) La de Bartlett.
+B) La de Friedman.
+C) La de Tukey.
+D) La de Hosmer–Lemeshow.
+ANS: D
+EXP: Contrasta que el modelo se ajusta bien: interesa p > 0,05 (D).
+Bartlett (A) es del análisis factorial o de las varianzas; Friedman (B), de medidas relacionadas; Tukey (C), de comparaciones por pares.
+
+### 161
+Q: ¿Cuál es la distancia Manhattan entre (2, 3) y (5, 7)?
+A) 5
+B) 7
+C) 25
+D) 4
+ANS: B
+EXP: \(|5-2| + |7-3| = 3 + 4 = 7\) (B).
+5 (A) es la euclídea; 25 (C), la euclídea al cuadrado; 4 (D), la de Chebyshev, el máximo.
+
+### 162
+Q: ¿Cuál es la distancia de Chebyshev entre (1, 9) y (6, 2)?
+A) 12
+B) 8,6
+C) 7
+D) 74
+ANS: C
+EXP: Es la mayor diferencia en una variable: \(\max(5, 7) = 7\) (C).
+12 (A) es la Manhattan; 8,6 (B), la euclídea; 74 (D), la euclídea al cuadrado.
+
+### 163
+Q: ¿Qué coeficiente de similitud combina variables cuantitativas, nominales y binarias?
+A) Gower.
+B) Jaccard.
+C) Concordancia simple.
+D) Pearson.
+ANS: A
+EXP: El coeficiente de Gower admite variables de distinto tipo (A).
+Jaccard (B) y la concordancia simple (C) son para variables binarias; Pearson (D), para cuantitativas.
+
+### 164
+Q: De 10 servicios, dos estudiantes coinciden en usar 4 y en no usar 3; en los otros 3 difieren. ¿Cuánto vale la concordancia simple?
+A) 0,40
+B) 0,57
+C) 0,30
+D) 0,70
+ANS: D
+EXP: \((4+3)/10 = 0{,}70\), contando las ausencias comunes (D).
+0,40 (A) solo cuenta las presencias; 0,57 (B) es Jaccard, 4/7; 0,30 (C) es la proporción de diferencias.
+
+### 165
+Q: ¿Qué problema se asocia al enlace simple?
+A) Solo forma dos grupos.
+B) El encadenamiento: grupos alargados cuyos extremos pueden ser muy distintos.
+C) No puede usarse con distancias euclídeas.
+D) Exige fijar el número de grupos.
+ANS: B
+EXP: Basta con que dos casos estén próximos para unir dos grupos (B).
+No limita el número de grupos (A) ni la distancia (C), y, como método jerárquico, no exige fijar k de antemano (D).
+
+### 166
+Q: ¿Cómo se decide dónde cortar un dendrograma?
+A) Siempre en tres grupos.
+B) Donde la altura es 1.
+C) Donde hay un salto grande entre dos fusiones consecutivas.
+D) En la primera fusión.
+ANS: C
+EXP: El salto indica que se empiezan a unir grupos muy distintos (C).
+No hay un número fijo de grupos (A) ni una altura universal (B), y cortar en la primera fusión (D) dejaría casi tantos grupos como casos.
+
+### 167
+Q: ¿Qué medida representa el centro de un grupo en k-medias?
+A) El centroide: la media de sus casos en cada variable.
+B) El caso más antiguo.
+C) La mediana global.
+D) El caso más alejado.
+ANS: A
+EXP: Se recalcula en cada iteración (A).
+Usar un caso real como centro (B y D) es propio de k-medoides, aunque no con esos criterios; la mediana global (C) no distingue entre grupos.
+
+### 168
+Q: ¿Qué método de agrupación usa como centro un caso real y es más robusto a los atípicos?
+A) k-medias.
+B) Ward.
+C) El enlace simple.
+D) k-medoides (PAM).
+ANS: D
+EXP: El medoide es el caso más representativo del grupo (D).
+En k-medias (A) el centro es una media, sensible a los extremos; Ward (B) y el enlace simple (C) son jerárquicos.
+
+### 169
+Q: ¿Qué característica tiene DBSCAN?
+A) Solo forma grupos esféricos.
+B) Se basa en la densidad y puede etiquetar casos como ruido.
+C) Necesita fijar k.
+D) Es un método jerárquico.
+ANS: B
+EXP: Usa un radio y un número mínimo de puntos, y encuentra grupos de cualquier forma (B).
+Por eso no se limita a grupos esféricos (A), no necesita k (C) ni es jerárquico (D).
+
+### 170
+Q: Un caso tiene silueta −0,3. ¿Qué indica?
+A) Que está perfectamente clasificado.
+B) Que hay solo un grupo.
+C) Que probablemente está asignado a un grupo equivocado.
+D) Que está en el centro de su grupo.
+ANS: C
+EXP: Está, de media, más cerca de otro conglomerado que del suyo (C).
+Un valor próximo a 1 (A y D) indica una buena clasificación; la silueta necesita al menos dos grupos (B).
+
+### 171
+Q: ¿Por qué las F de la tabla ANOVA que SPSS ofrece en k-medias son solo descriptivas?
+A) Porque los grupos se han formado para maximizar esas diferencias.
+B) Porque solo hay un grupo.
+C) Porque las variables son categóricas.
+D) Porque el programa no las calcula bien.
+ANS: A
+EXP: Es circular contrastar diferencias entre grupos construidos con las mismas variables (A).
+Hay varios grupos (B), las variables son cuantitativas (C) y el cálculo es correcto, aunque no tenga valor inferencial (D).
+
+### 172
+Q: ¿Cuál es una forma adecuada de validar una solución de conglomerados?
+A) Aumentar k hasta el número de casos.
+B) Calcular la media de los grupos.
+C) Elegir la que tenga más grupos.
+D) Repetirla con otra muestra o método y comparar los grupos con variables no usadas.
+ANS: D
+EXP: Se comprueba si los perfiles se mantienen y tienen sentido externo (D).
+Con un grupo por caso (A) no hay resumen; las medias (B) describen, pero no validan; más grupos (C) no significa mejor solución.
+
+### 173
+Q: En una tabla con n = 400, el total de una fila es 100 y el de una columna, 160. ¿Cuál es la frecuencia esperada bajo independencia?
+A) 65
+B) 40
+C) 260
+D) 64
+ANS: B
+EXP: \(100\cdot160/400 = 40\) (B).
+65 (A) divide la suma de los totales entre 4; 260 (C) es esa suma; 64 (D) multiplica 160 por 0,4.
+
+### 174
+Q: ¿Cuántas celdas pueden tener frecuencia esperada menor que 5 para que la ji cuadrado sea fiable, según la regla habitual?
+A) Ninguna.
+B) La mitad.
+C) Como máximo el 20 %, y ninguna menor que 1.
+D) Todas, si n es grande.
+ANS: C
+EXP: Es la regla habitual; si no se cumple, se agrupan categorías o se usa Fisher (C).
+No se exige que no haya ninguna (A); la mitad (B) o todas (D) harían poco fiable la aproximación.
+
+### 175
+Q: ¿Qué prueba compara proporciones en las mismas personas antes y después de una intervención, con respuesta sí/no?
+A) McNemar.
+B) Kruskal–Wallis.
+C) Levene.
+D) Ji cuadrado de independencia.
+ANS: A
+EXP: McNemar es para datos categóricos emparejados (A).
+Kruskal–Wallis (B) compara grupos independientes; Levene (C), varianzas; la ji cuadrado (D) supone observaciones independientes.

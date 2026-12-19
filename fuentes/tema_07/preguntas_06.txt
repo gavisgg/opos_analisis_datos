@@ -1,0 +1,249 @@
+### 126
+Q: ¿Qué mide el factor de mentira (lie factor) de Tufte?
+A) El cociente entre el efecto mostrado en el gráfico y el efecto real en los datos.
+B) El porcentaje de datos falsos.
+C) La diferencia entre la media y la mediana.
+D) El número de colores del gráfico.
+ANS: A
+EXP: Un gráfico honrado tiene un factor próximo a 1 (A).
+No detecta datos falsos (B), no compara medidas de centro (C) ni cuenta elementos decorativos (D).
+
+### 127
+Q: ¿Por qué no deben unirse con una línea las tasas de éxito de distintas titulaciones?
+A) Porque las líneas exigen porcentajes menores de 50.
+B) Porque la línea solo sirve para frecuencias absolutas.
+C) Porque obliga a truncar el eje.
+D) Porque sugiere una continuidad entre categorías nominales que no existe.
+ANS: D
+EXP: Las titulaciones no tienen orden ni valores intermedios: corresponde un diagrama de barras (D).
+No hay límites de porcentaje (A), el tipo de frecuencia no es el problema (B) y el eje no tiene por qué truncarse (C).
+
+### 128
+Q: La media de 8 datos es 5. Se descubre que un dato anotado como 4 era en realidad 12. ¿Cuál es la media correcta?
+A) 5,5
+B) 6
+C) 13
+D) 7
+ANS: B
+EXP: La suma pasa de 40 a 48, y 48/8 = 6 (B).
+5,5 (A) suma la mitad de la corrección; 13 (C) añade los 8 puntos a la media sin repartirlos; 7 (D) reparte 16 puntos en lugar de 8.
+
+### 129
+Q: ¿Cuál de estas medidas hace mínima la suma \(\sum |x_i - c|\)?
+A) La media aritmética.
+B) La moda.
+C) La mediana.
+D) La media geométrica.
+ANS: C
+EXP: La mediana minimiza la suma de las desviaciones en valor absoluto (C).
+La media (A) minimiza la suma de los cuadrados; la moda (B) y la media geométrica (D) no tienen ninguna de esas dos propiedades.
+
+### 130
+Q: Una valoración media de 4 en una escala de 1 a 5 se transforma a la escala de 0 a 10 con \(y = 2{,}5(x-1)\). ¿Qué media resulta?
+A) 7,5
+B) 8
+C) 10
+D) 6
+ANS: A
+EXP: \(2{,}5\cdot(4-1) = 7{,}5\): la media se transforma como los datos (A).
+8 (B) multiplica por 2 sin corregir el origen; 10 (C) es 2,5 · 4; 6 (D) es 2 · 3.
+
+### 131
+Q: ¿Qué característica tiene la media aritmética?
+A) Siempre coincide con alguno de los datos.
+B) No le afectan los valores extremos.
+C) Puede calcularse para variables nominales.
+D) Está siempre entre el menor y el mayor de los datos.
+ANS: D
+EXP: Es un punto de equilibrio y no puede salirse del recorrido de los datos (D).
+Puede no coincidir con ningún dato (A), es muy sensible a los extremos (B) y exige al menos una escala de intervalo (C).
+
+### 132
+Q: ¿Cuál es la media cuadrática de 1 y 7?
+A) 4
+B) 5
+C) 25
+D) 2,65
+ANS: B
+EXP: \(\sqrt{(1+49)/2} = \sqrt{25} = 5\) (B).
+4 (A) es la media aritmética; 25 (C) es la media de los cuadrados, sin la raíz; 2,65 (D) es la geométrica, \(\sqrt{7}\).
+
+### 133
+Q: Un operador graba 600 cuestionarios a 20 por hora y otros 600 a 30 por hora. ¿Cuál es su ritmo medio?
+A) 25 por hora.
+B) 50 por hora.
+C) 24 por hora.
+D) 12 por hora.
+ANS: C
+EXP: Es la media armónica: 1.200 cuestionarios en 30 + 20 = 50 horas, 24 por hora (C).
+25 (A) es la aritmética, que exigiría el mismo tiempo a cada ritmo; 50 (B) son las horas; 12 (D) es la mitad del resultado.
+
+### 134
+Q: ¿Qué ocurre con la media geométrica si uno de los datos vale 0?
+A) Vale 0.
+B) No cambia.
+C) Es igual a la aritmética.
+D) Vale 1.
+ANS: A
+EXP: El producto es 0 y su raíz también (A).
+Sí cambia (B); no tiene por qué igualar a la aritmética (C), que será positiva si hay algún dato positivo; para valer 1 (D) el producto debería ser 1.
+
+### 135
+Q: ¿Qué es una media recortada al 5 %?
+A) La que elimina el 5 % de los datos más altos.
+B) La que resta un 5 % a la media.
+C) La media del 5 % central de los datos.
+D) La que elimina el 5 % más bajo y el 5 % más alto antes de promediar.
+ANS: D
+EXP: Se recorta la misma proporción en cada extremo, un 10 % en total (D).
+No se recorta un solo extremo (A), ni se modifica la media ya calculada (B), ni se usa solo el centro (C).
+
+### 136
+Q: ¿En qué se diferencia la media winsorizada de la recortada?
+A) La winsorizada usa la mediana.
+B) La winsorizada sustituye los valores extremos por el más próximo que se conserva.
+C) La winsorizada elimina todos los datos.
+D) En nada.
+ANS: B
+EXP: No elimina datos, sino que los sustituye (B).
+Sigue siendo una media (A); conserva el número de datos (C); la recortada, en cambio, los descarta, por lo que sí se diferencian (D).
+
+### 137
+Q: ¿Cuál es la mediana de 4, 9, 2, 7, 11 y 6?
+A) 4,5
+B) 7
+C) 6,5
+D) 6
+ANS: C
+EXP: Ordenados son 2, 4, 6, 7, 9 y 11; la mediana es (6 + 7)/2 = 6,5 (C).
+4,5 (A) promedia el tercero y el cuarto sin ordenar, 2 y 7; 7 (B) y 6 (D) toman solo uno de los dos centrales.
+
+### 138
+Q: Se sabe la mediana de las notas del grupo de mañana y la del grupo de tarde. ¿Puede calcularse la mediana conjunta?
+A) No, hacen falta los datos o su distribución.
+B) Sí, es la media de las dos medianas.
+C) Sí, ponderando por el número de estudiantes.
+D) Sí, es la mayor de las dos.
+ANS: A
+EXP: La mediana no se obtiene a partir de las medianas de los subgrupos (A).
+Ponderar (C) es válido para las medias, no para las medianas; promediar (B) o elegir la mayor (D) no tienen fundamento.
+
+### 139
+Q: ¿Cómo se llama una distribución con dos máximos claros?
+A) Amodal.
+B) Simétrica.
+C) Leptocúrtica.
+D) Bimodal.
+ANS: D
+EXP: Suele indicar que se han mezclado dos grupos distintos (D).
+Amodal (A) es la que no tiene moda; la simetría (B) es una propiedad independiente; leptocúrtica (C) describe el apuntamiento.
+
+### 140
+Q: En una tabla con intervalos de amplitud distinta, ¿cuál es el intervalo modal?
+A) El más ancho.
+B) El de mayor densidad de frecuencia.
+C) El de mayor frecuencia absoluta.
+D) El que contiene la mediana.
+ANS: B
+EXP: Con amplitudes distintas, la comparación correcta es frecuencia entre amplitud (B).
+El más ancho (A) puede tener mucha frecuencia solo por su anchura, problema que afecta también a la (C); el que contiene la mediana (D) es el intervalo mediano.
+
+### 141
+Q: Según la relación empírica de Pearson, si la media es 20 y la mediana 18, ¿cuál es aproximadamente la moda?
+A) 16
+B) 19
+C) 14
+D) 22
+ANS: C
+EXP: \(\bar{x} - Mo \approx 3(\bar{x} - Me) = 6\), luego \(Mo \approx 14\) (C).
+16 (A) multiplica la diferencia por 2; 19 (B) es el punto medio; 22 (D) sitúa la moda al otro lado de la media.
+
+### 142
+Q: ¿Cuántos quintiles hay?
+A) Cuatro.
+B) Cinco.
+C) Veinte.
+D) Tres.
+ANS: A
+EXP: Para dividir en cinco partes hacen falta cuatro puntos de corte (A).
+Cinco (B) es el número de partes; tres (D) son los cuartiles; veinte (C) es el porcentaje que hay en cada parte.
+
+### 143
+Q: Con intervalos [0, 4), [4, 8), [8, 12), [12, 16), [16, 20] y frecuencias 4, 10, 14, 8 y 4, ¿cuánto vale \(D_3\)?
+A) 3,2
+B) 12
+C) 8
+D) 7,2
+ANS: D
+EXP: 3n/10 = 12; en [4, 8): \(4 + \frac{12-4}{10}\cdot 4 = 7{,}2\) (D).
+3,2 (A) olvida sumar el límite inferior; 12 (B) es la cantidad buscada en las acumuladas; 8 (C) es el límite superior del intervalo.
+
+### 144
+Q: Una persona está en el percentil 30 de una prueba. ¿Qué significa?
+A) Que ha acertado el 30 %.
+B) Que supera aproximadamente al 30 % del grupo.
+C) Que supera al 70 % del grupo.
+D) Que ocupa el puesto número 30.
+ANS: B
+EXP: El percentil indica el porcentaje que queda por debajo (B).
+No es un porcentaje de aciertos (A) ni un puesto (D); el 70 % (C) es el que queda por encima.
+
+### 145
+Q: Los datos ordenados son 2, 4, 5, 6, 6, 7, 7, 7, 8 y 8. ¿Cuánto vale \(Q_1\) con la posición \((n+1)p\)?
+A) 5
+B) 5,25
+C) 4,75
+D) 4
+ANS: C
+EXP: Posición 11 · 0,25 = 2,75: \(4 + 0{,}75\cdot(5-4) = 4{,}75\) (C).
+5 (A) es el resultado con la mediana de la mitad inferior; 5,25 (B), el de la posición \(1+(n-1)p\); 4 (D) toma el segundo dato sin interpolar.
+
+### 146
+Q: En un ítem con frecuencias acumuladas 2, 6, 14, 30 y 40 para los valores 1 a 5, ¿cuánto vale \(Q_3\)?
+A) 4,5
+B) 4
+C) 5
+D) 3,75
+ANS: A
+EXP: 3n/4 = 30 coincide con una acumulada, así que se promedia ese valor con el siguiente: (4 + 5)/2 = 4,5 (A).
+4 (B) y 5 (C) toman solo uno de los dos valores; 3,75 (D) calcula tres cuartas partes de 5.
+
+### 147
+Q: ¿Qué par de medidas es robusto frente a los valores atípicos?
+A) Media y desviación típica.
+B) Media y rango.
+C) Varianza y coeficiente de variación.
+D) Mediana y recorrido intercuartílico.
+ANS: D
+EXP: Dependen del orden y de la parte central de los datos (D).
+La media (A y B), la desviación típica (A), el rango (B), la varianza y el coeficiente de variación (C) cambian mucho con un solo dato extremo.
+
+### 148
+Q: ¿En qué unidades se mide la varianza de unos tiempos en minutos?
+A) En minutos.
+B) En minutos al cuadrado.
+C) No tiene unidades.
+D) En horas.
+ANS: B
+EXP: Es una media de cuadrados (B).
+En minutos (A) se mide la desviación típica; sin unidades (C) están el coeficiente de variación o las puntuaciones z; la unidad no cambia a horas (D).
+
+### 149
+Q: ¿Cuál es la varianza (divisor \(n\)) de 2, 4, 4 y 6?
+A) 2,67
+B) 1,41
+C) 2
+D) 8
+ANS: C
+EXP: La media es 4, los cuadrados de las desviaciones suman 4 + 0 + 0 + 4 = 8 y 8/4 = 2 (C).
+2,67 (A) divide entre 3 y es la cuasivarianza; 1,41 (B) es la desviación típica; 8 (D) es la suma sin dividir.
+
+### 150
+Q: Un grupo de 10 datos tiene varianza 9 (divisor \(n\)). ¿Cuánto vale su cuasivarianza?
+A) 10
+B) 8,1
+C) 9,9
+D) 3
+ANS: A
+EXP: \(\frac{n}{n-1}s^2 = \frac{10}{9}\cdot 9 = 10\) (A).
+8,1 (B) multiplica por 9/10; 9,9 (C) aumenta un 10 % en lugar de aplicar el factor; 3 (D) es la desviación típica.

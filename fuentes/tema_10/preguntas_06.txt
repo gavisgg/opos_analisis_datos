@@ -1,0 +1,249 @@
+### 126
+Q: Una encuesta está activa, pero su fecha de inicio es mañana. Si alguien abre hoy el enlace:
+A) puede responder con normalidad.
+B) se desactiva la encuesta.
+C) se borran los participantes.
+D) todavía no puede responder.
+ANS: D
+EXP: Activar y abrir el plazo son cosas distintas (D).
+La fecha de inicio impide responder antes (A), y no altera el estado (B) ni la lista (C).
+
+### 127
+Q: ¿Para qué sirve el CAPTCHA en una encuesta?
+A) Para frenar respuestas automatizadas.
+B) Para calcular la puntuación.
+C) Para cifrar las respuestas.
+D) Para traducir los textos.
+ANS: A
+EXP: Pide teclear el código de una imagen (A).
+Las puntuaciones (B) son del modo de evaluación; el cifrado (C) y la traducción (D) son otras funciones.
+
+### 128
+Q: ¿Por qué una encuesta con muchísimas preguntas puede dar error al activarse?
+A) Porque LimeSurvey solo admite 50 preguntas.
+B) Porque faltan participantes.
+C) Porque la tabla de respuestas supera el límite de columnas o tamaño de la base de datos.
+D) Porque no tiene cuotas.
+ANS: C
+EXP: Se crea una columna por pregunta o subpregunta (C).
+No existe ese máximo (A), y la lista de participantes (B) y las cuotas (D) son opcionales.
+
+### 129
+Q: En una encuesta activa, ¿qué ocurre con las respuestas ya recogidas si se recodifica una opción de respuesta?
+A) Se actualizan al código nuevo.
+B) Conservan el código antiguo.
+C) Se borran.
+D) Se convierten en incompletas.
+ANS: B
+EXP: El programa no modifica los datos ya guardados, por lo que conviene evitar ese cambio (B).
+No se actualizan solas (A), ni se borran (C), ni cambia su estado (D).
+
+### 130
+Q: Se desactivó por error una encuesta con 200 respuestas. ¿Qué procede hacer?
+A) Reactivarla sin cambiarla e importar las respuestas de la tabla archivada.
+B) Crear una encuesta nueva y pedir que se responda otra vez.
+C) Nada: las respuestas se han borrado.
+D) Reinstalar LimeSurvey.
+ANS: A
+EXP: Las respuestas están archivadas, no borradas (A).
+Por eso no hace falta repetir la encuesta (B), no es cierto que se hayan perdido (C) y reinstalar (D) no guarda relación.
+
+### 131
+Q: Al importar respuestas archivadas, las de una pregunta que se eliminó:
+A) crean de nuevo la pregunta.
+B) impiden la importación.
+C) pasan a otra pregunta.
+D) se ignoran.
+ANS: D
+EXP: La compatibilidad se decide por nombres y tipos de columna (D).
+No se recrea la pregunta (A), no se bloquea todo el proceso (B) ni se asignan a otra (C).
+
+### 132
+Q: ¿Qué tipo de pregunta conviene para elegir la titulación entre 60?
+A) Lista (radio).
+B) Opción múltiple.
+C) Lista desplegable.
+D) Clasificación.
+ANS: C
+EXP: Ocupa poco espacio y guarda una sola respuesta (C).
+Con 60 botones (A) la página sería muy larga; la múltiple (B) permite varias; la clasificación (D) pide ordenar.
+
+### 133
+Q: ¿Cuántas columnas de datos genera una lista con comentario?
+A) 1
+B) 2
+C) 3
+D) Una por opción
+ANS: B
+EXP: Una para el código de la opción y otra para el comentario (B).
+Una sola (A) genera la lista radio sin «Otro»; tres (C) no corresponde a este tipo; una por opción (D) es propia de la opción múltiple.
+
+### 134
+Q: ¿Cuántas columnas genera una matriz de números con 4 filas y 3 columnas?
+A) 12
+B) 7
+C) 4
+D) 3
+ANS: A
+EXP: Cada celda es un dato: \(4\cdot3 = 12\) (A).
+7 (B) suma filas y columnas; 4 (C) sería el resultado en una matriz ordinaria; 3 (D), el número de columnas visibles.
+
+### 135
+Q: ¿Qué guarda la matriz «Sí/No/No sabe» cuando se marca «No sabe»?
+A) N
+B) Un espacio
+C) 0
+D) U
+ANS: D
+EXP: Los códigos son Y, N y U, de uncertain (D).
+N (A) corresponde a «No»; el vacío (B) sería no contestar; 0 (C) no es un código de este tipo.
+
+### 136
+Q: Se quiere saber, para cada persona, el orden de preferencia de cinco mejoras. ¿Qué tipo conviene?
+A) Matriz de escala dual.
+B) Texto largo.
+C) Clasificación (ranking).
+D) Opción múltiple con comentarios.
+ANS: C
+EXP: Guarda una columna por posición (C).
+La escala dual (A) pide dos valoraciones; el texto (B) habría que codificarlo; la múltiple (D) no ordena.
+
+### 137
+Q: ¿Qué diferencia hay entre texto largo y texto enorme?
+A) El enorme admite imágenes.
+B) El tamaño inicial del cuadro.
+C) El largo solo admite números.
+D) El enorme no se guarda.
+ANS: B
+EXP: Los dos recogen comentarios de varias líneas (B).
+Ninguno está pensado para imágenes (A), los dos admiten cualquier texto (C) y los dos se guardan (D).
+
+### 138
+Q: ¿Qué tipo de pregunta se usa para mostrar unas instrucciones sin recoger ningún dato?
+A) Mostrar texto.
+B) Ecuación.
+C) Texto corto.
+D) Sí/No.
+ANS: A
+EXP: No pregunta nada ni guarda resultado (A).
+La ecuación (B) guarda el valor calculado; el texto corto (C) y el sí/no (D) piden una respuesta.
+
+### 139
+Q: ¿Qué implica que una pregunta de opción múltiple tenga un porcentaje total del 180 % al sumar sus opciones?
+A) Que hay un error de exportación.
+B) Que la encuesta es anónima.
+C) Que faltan respuestas.
+D) Que cada persona ha marcado, de media, 1,8 opciones.
+ANS: D
+EXP: Los porcentajes se calculan sobre personas y cada una puede marcar varias casillas (D).
+No es un error (A), ni tiene relación con el anonimato (B) ni con datos ausentes (C).
+
+### 140
+Q: Los códigos de grupo tienen una letra mayúscula seguida de tres cifras, como B204. ¿Qué expresión regular los valida?
+A) <code>/^[0-9]{4}$/</code>
+B) <code>/[A-Z]/</code>
+C) <code>/^[A-Z][0-9]{3}$/</code>
+D) <code>/^[A-Z]{3}[0-9]$/</code>
+ANS: C
+EXP: Exige, de principio a fin, una letra mayúscula y exactamente tres cifras (C).
+La (A) pide cuatro cifras; la (B) acepta cualquier texto que contenga una mayúscula; la (D) pide tres letras y una cifra.
+
+### 141
+Q: ¿Qué hace el atributo de filtro de exclusión (array_filter_exclude)?
+A) Muestra solo las filas marcadas antes.
+B) Muestra solo las filas que no se marcaron en la pregunta anterior.
+C) Excluye a la persona de la encuesta.
+D) Borra las respuestas vacías.
+ANS: B
+EXP: Es el inverso del filtro de matriz (B).
+La (A) describe array_filter; excluir personas (C) es propio de una cuota con límite 0; no borra datos (D).
+
+### 142
+Q: ¿Para qué sirve «Ocultar siempre esta pregunta» si nunca se ve?
+A) Para que reciba un valor desde la URL o desde una ecuación.
+B) Para que solo la vea el administrador.
+C) Para que se conteste por correo.
+D) Para borrarla al activar.
+ANS: A
+EXP: Permite guardar, por ejemplo, el centro precargado en el enlace (A).
+No hay una vista especial del administrador (B), ni respuesta por correo (C), ni se elimina (D).
+
+### 143
+Q: En una opción múltiple, al marcar «Ninguna de las anteriores» se desactivan las demás casillas. ¿Qué atributo lo consigue?
+A) Orden aleatorio.
+B) Prefijo.
+C) Valor por defecto.
+D) Opción excluyente.
+ANS: D
+EXP: Evita combinaciones contradictorias (D).
+El orden aleatorio (A) cambia la posición; el prefijo (B) añade un texto; el valor por defecto (C) preselecciona.
+
+### 144
+Q: ¿Qué ocurre si una pregunta tiene una condición del diseñador y después se escribe a mano otra expresión?
+A) Se aplican las dos con Y.
+B) Se aplican las dos con O.
+C) La última guardada sustituye a la anterior.
+D) La encuesta se desactiva.
+ANS: C
+EXP: Las dos vías escriben la misma ecuación de relevancia (C).
+No se combinan (A y B) ni cambia el estado de la encuesta (D).
+
+### 145
+Q: En el diseñador de condiciones se eligen tres opciones de la misma pregunta. Se combinan con:
+A) Y: deben darse las tres.
+B) O: basta con una.
+C) NO: no debe darse ninguna.
+D) una suma de puntos.
+ANS: B
+EXP: En una lista solo se puede elegir una, de modo que la unión lógica es O (B).
+Con Y (A) no se cumpliría nunca; no es una negación (C) ni un cálculo (D).
+
+### 146
+Q: ¿Qué pasa si una persona vuelve atrás y cambia la respuesta de un filtro, de modo que otras preguntas dejan de proceder?
+A) Las respuestas de esas preguntas se borran al avanzar.
+B) Se conservan las dos versiones.
+C) Se bloquea la encuesta.
+D) Se envía un aviso al administrador.
+ANS: A
+EXP: Así los datos son coherentes con el recorrido final (A).
+No se guardan versiones (B), ni se bloquea el avance (C), ni se genera un aviso (D).
+
+### 147
+Q: ¿Qué ocurre si ninguna pregunta de un grupo es relevante?
+A) Aparece el grupo vacío con un error.
+B) La encuesta termina.
+C) Se muestran todas.
+D) El grupo se salta.
+ANS: D
+EXP: El programa pasa al siguiente grupo con algo que mostrar (D).
+No hay error (A), la encuesta no termina por ello (B) y las condiciones siguen aplicándose (C).
+
+### 148
+Q: ¿Qué es la personalización (piping) en ExpressionScript?
+A) Cambiar los colores del tema.
+B) Enviar correos por lotes.
+C) Insertar en un texto datos o respuestas anteriores.
+D) Ordenar preguntas al azar.
+ANS: C
+EXP: Por ejemplo, <code>Nos dijo que estudia {TITU.shown}</code> (C).
+Los colores (A) son del tema; los lotes (B), de la configuración de correo; el orden (D), de la aleatorización.
+
+### 149
+Q: ¿Qué devuelve <code>{round(7.256, 1)}</code>?
+A) 7.2
+B) 7.3
+C) 7
+D) 8
+ANS: B
+EXP: El segundo argumento indica los decimales; 7,256 redondeado a uno pasa a 7,3 (B).
+7.2 (A) trunca; 7 (C) sería floor; 8 (D), ceil.
+
+### 150
+Q: ¿Qué condición muestra una pregunta a quienes valoran SATIS con 4 o más y tienen menos de 30 años?
+A) <code>SATIS.NAOK &gt;= 4 and EDAD.NAOK &lt; 30</code>
+B) <code>SATIS.NAOK &gt; 4 and EDAD.NAOK &lt; 30</code>
+C) <code>SATIS.NAOK &gt;= 4 or EDAD.NAOK &lt; 30</code>
+D) <code>SATIS.NAOK = 4 and EDAD.NAOK &lt; 30</code>
+ANS: A
+EXP: Deben cumplirse las dos condiciones y el 4 se incluye (A).
+La (B) deja fuera el 4; la (C) basta con una; la (D) usa una asignación en lugar de una comparación.

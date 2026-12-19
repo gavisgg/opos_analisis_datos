@@ -1,0 +1,249 @@
+### 101
+Q: ¿Cuál es la idea esencial de la arquitectura de Von Neumann?
+A) Que cada programa tiene su propio procesador.
+B) Que el programa se guarda en la misma memoria que los datos.
+C) Que los datos se representan en decimal.
+D) Que no existe memoria volátil.
+ANS: B
+EXP: Es el concepto de programa almacenado: instrucciones y datos comparten memoria, codificados en binario (B).
+Un mismo procesador ejecuta distintos programas (A); la codificación es binaria (C); la memoria principal sí es volátil (D).
+
+### 102
+Q: ¿Cuál es el orden del ciclo de instrucción del procesador?
+A) Ejecución, búsqueda, decodificación.
+B) Decodificación, búsqueda, ejecución.
+C) Búsqueda, ejecución, decodificación.
+D) Búsqueda, decodificación, ejecución.
+ANS: D
+EXP: Se lee la instrucción, se interpreta y se realiza: fetch, decode, execute (D).
+No se puede ejecutar lo que aún no se ha leído (A), ni decodificar antes de buscar (B), ni ejecutar antes de decodificar (C).
+
+### 103
+Q: ¿Qué es el firmware?
+A) Software grabado en la memoria no volátil de un dispositivo.
+B) Un virus que ataca la memoria.
+C) La parte física del ordenador.
+D) Un programa de contabilidad.
+ANS: A
+EXP: Es un caso intermedio entre hardware y software, como la BIOS o UEFI (A).
+No es un programa malicioso (B); la parte física (C) es el hardware; la contabilidad (D) es software de aplicación.
+
+### 104
+Q: ¿Qué característica tiene la memoria RAM?
+A) Conserva su contenido al apagar el equipo.
+B) Solo permite el acceso secuencial.
+C) Es volátil y de acceso directo.
+D) Forma parte de la unidad de control.
+ANS: C
+EXP: Pierde su contenido al apagarse y cada celda tiene una dirección (C).
+Conservar los datos (A) es propio de la memoria secundaria; el acceso no es secuencial (B); la unidad de control (D) está en la CPU.
+
+### 105
+Q: ¿Qué relación hay entre las instrucciones de ensamblador y las de lenguaje máquina?
+A) Una instrucción de ensamblador equivale a muchas de máquina.
+B) En general, una a una.
+C) Ninguna; el ensamblador no se traduce.
+D) Muchas de ensamblador equivalen a una de máquina.
+ANS: B
+EXP: Cada mnemónico se corresponde con una instrucción de máquina (B).
+Una a muchas (A) es la relación de los lenguajes de alto nivel; el ensamblador sí se traduce (C); la relación inversa (D) no se da.
+
+### 106
+Q: ¿Cuál fue el primer lenguaje de alto nivel?
+A) Pascal.
+B) Java.
+C) C.
+D) Fortran.
+ANS: D
+EXP: Fortran, de 1957, se considera el primer lenguaje de alto nivel (D).
+Pascal (A) y C (C) son de los años setenta, y Java (B), de los noventa.
+
+### 107
+Q: ¿A qué generación de lenguajes pertenece el ensamblador?
+A) A la segunda.
+B) A la primera.
+C) A la tercera.
+D) A la cuarta.
+ANS: A
+EXP: La 2GL es la de los lenguajes ensambladores, con mnemónicos (A).
+La primera (B) es el lenguaje máquina; la tercera (C), los lenguajes de alto nivel procedimentales; la cuarta (D), los no procedimentales, como SQL.
+
+### 108
+Q: ¿Qué fase de la compilación comprueba que no se sume un número con una fecha?
+A) El análisis léxico.
+B) El análisis sintáctico.
+C) El análisis semántico.
+D) La optimización.
+ANS: C
+EXP: La compatibilidad de tipos es una comprobación de significado: análisis semántico (C).
+El léxico (A) forma los tokens; el sintáctico (B) comprueba la gramática; la optimización (D) mejora el código intermedio.
+
+### 109
+Q: ¿Qué guarda la tabla de símbolos de un compilador?
+A) Los mensajes de error traducidos.
+B) Cada identificador con su tipo, su ámbito y su dirección.
+C) El código ejecutable.
+D) Los comentarios del programa.
+ANS: B
+EXP: La usan todas las fases para consultar los datos de cada identificador (B).
+Los errores (A) los trata el gestor de errores; el ejecutable (C) lo genera el enlazador; los comentarios (D) se eliminan en el análisis léxico.
+
+### 110
+Q: ¿Qué hace el cargador (loader)?
+A) Traduce el código fuente.
+B) Une los módulos objeto.
+C) Detecta los errores lógicos.
+D) Copia el ejecutable del disco a la memoria y le cede el control.
+ANS: D
+EXP: Es la parte del sistema operativo que pone el programa en memoria para ejecutarlo (D).
+Traducir (A) corresponde al compilador; unir módulos (B), al enlazador; los errores lógicos (C) se buscan con pruebas y depuración.
+
+### 111
+Q: ¿Qué es la compilación JIT?
+A) La traducción a código máquina, durante la ejecución, de los fragmentos más usados.
+B) La compilación para un procesador distinto del propio.
+C) La traducción de un lenguaje de alto nivel a otro.
+D) La comprobación previa de la sintaxis.
+ANS: A
+EXP: Just in time: la máquina virtual compila sobre la marcha las partes más usadas del bytecode (A).
+Compilar para otra plataforma (B) es la compilación cruzada; traducir entre lenguajes de alto nivel (C), la transpilación; la sintaxis (D) se comprueba en el análisis.
+
+### 112
+Q: ¿Cuál es el inconveniente principal de un intérprete frente a un compilador?
+A) No permite probar el programa de forma interactiva.
+B) Genera ejecutables demasiado grandes.
+C) La ejecución suele ser más lenta, porque traduce mientras ejecuta.
+D) Solo funciona en una plataforma.
+ANS: C
+EXP: Cada ejecución exige traducir de nuevo, lo que resta velocidad (C).
+La interactividad (A) es su ventaja; no genera ejecutables (B); el mismo código fuente funciona donde haya intérprete (D).
+
+### 113
+Q: ¿Cuántos bytes tiene un kibibyte (KiB)?
+A) 1000.
+B) 1024.
+C) 512.
+D) 8192.
+ANS: B
+EXP: El prefijo binario kibi equivale a 2¹⁰ = 1024 (B).
+1000 (A) es un kilobyte decimal (kB); 512 (C) es 2⁹; 8192 (D) son los bits de un KiB.
+
+### 114
+Q: ¿Cuál es el valor decimal de \(\text{1F}_{16}\)?
+A) 16.
+B) 25.
+C) 115.
+D) 31.
+ANS: D
+EXP: 1·16 + 15 = 31 (D).
+16 (A) olvida la F; 25 (B) toma la F como 9; 115 (C) yuxtapone 1 y 15 en lugar de aplicar los pesos.
+
+### 115
+Q: ¿Cuál es el valor octal de \(110101_2\)?
+A) 65.
+B) 35.
+C) 53.
+D) 311.
+ANS: A
+EXP: Se agrupan de tres en tres: 110 = 6 y 101 = 5, es decir, \(65_8\) (A).
+35 (B) corresponde a 11 0101 en hexadecimal; 53 (C) es el valor en decimal; 311 (D) resulta de agrupar de dos en dos.
+
+### 116
+Q: ¿Cuál es el resultado de \(1011_2 + 0110_2\)?
+A) \(1101_2\)
+B) \(11101_2\)
+C) \(10001_2\)
+D) \(10011_2\)
+ANS: C
+EXP: 11 + 6 = 17, que en binario es 10001 (C).
+1101 (A) vale 13, resultado de ignorar los acarreos; 11101 (B) vale 29; 10011 (D) vale 19.
+
+### 117
+Q: ¿Cuántos bits dedica a la mantisa el formato de simple precisión de IEEE 754?
+A) 8.
+B) 23.
+C) 32.
+D) 52.
+ANS: B
+EXP: Los 32 bits se reparten en 1 de signo, 8 de exponente y 23 de mantisa (B).
+8 (A) son los del exponente; 32 (C), el total; 52 (D), los de la mantisa en doble precisión.
+
+### 118
+Q: En la norma IEEE 754, ¿qué representa NaN?
+A) El cero negativo.
+B) El valor más grande posible.
+C) Un dato ausente en una tabla.
+D) El resultado de una operación indefinida, como 0/0.
+ANS: D
+EXP: Not a Number: el resultado de operaciones sin sentido numérico (D).
+Existe el cero negativo (A), pero es otro valor; el mayor valor (B) es infinito o el máximo representable; el dato ausente (C) es NA o NULL, un concepto distinto.
+
+### 119
+Q: ¿Cuál es el valor decimal de \(0{,}11_2\)?
+A) 0,75.
+B) 0,11.
+C) 0,3.
+D) 0,5.
+ANS: A
+EXP: Los pesos a la derecha de la coma son 0,5 y 0,25, que suman 0,75 (A).
+0,11 (B) lee el número como si fuera decimal; 0,3 (C) convierte los dos unos en 3 y les pone coma; 0,5 (D) solo cuenta la primera cifra.
+
+### 120
+Q: ¿Qué diferencia hay entre Unicode y UTF-8?
+A) Ninguna: son sinónimos.
+B) Unicode es una fuente tipográfica.
+C) Unicode asigna un número a cada carácter; UTF-8 es una forma de guardarlo en bytes.
+D) UTF-8 solo incluye el alfabeto inglés.
+ANS: C
+EXP: Unicode es el catálogo, y UTF-8, una de sus codificaciones, con 1 a 4 bytes por carácter (C).
+No son sinónimos (A) ni se trata de tipos de letra (B); el alfabeto inglés con 128 caracteres (D) es ASCII.
+
+### 121
+Q: Un CSV muestra «MatemÃ¡ticas» en lugar de «Matemáticas». ¿Cuál es la causa?
+A) El fichero está dañado.
+B) Un fichero UTF-8 se ha leído con una codificación de un byte, como Latin-1.
+C) El fichero está cifrado.
+D) Un error del teclado.
+ANS: B
+EXP: La á ocupa dos bytes en UTF-8 y, al leerse de uno en uno, aparecen dos caracteres extraños (B).
+No hay daño (A) ni cifrado (C), porque el resto del texto es correcto; el síntoma no depende del teclado (D).
+
+### 122
+Q: En una encuesta, 'Z' aparece antes que 'a' al ordenar por código ASCII. ¿Por qué?
+A) Porque la Z es una vocal.
+B) Porque ASCII ordena de mayor a menor.
+C) Porque 'a' no existe en ASCII.
+D) Porque las mayúsculas tienen códigos menores que las minúsculas.
+ANS: D
+EXP: 'Z' es 90 y 'a' es 97: todas las mayúsculas van antes (D).
+La Z no es vocal (A); la ordenación es ascendente por código (B); 'a' sí pertenece a ASCII (C).
+
+### 123
+Q: ¿Qué es una constante en un programa?
+A) Un dato con nombre cuyo valor no puede cambiar durante la ejecución.
+B) Un valor escrito directamente en el código, sin nombre.
+C) Una variable global.
+D) Una variable que se incrementa en 1.
+ANS: A
+EXP: Se define una vez y mantiene su valor, como NOTA_CORTE = 5 (A).
+Un valor sin nombre (B) es un literal; una variable global (C) puede cambiar; la que se incrementa en 1 (D) es un contador.
+
+### 124
+Q: ¿Qué identificador NO es válido en la mayoría de los lenguajes?
+A) nota2
+B) _nota
+C) 2nota
+D) notaFinal
+ANS: C
+EXP: Un identificador no puede empezar por una cifra (C).
+Puede contener cifras después (A), empezar por guion bajo (B) y combinar mayúsculas y minúsculas (D).
+
+### 125
+Q: ¿Cuál es el uso de una variable bandera (flag)?
+A) Sumar cantidades variables.
+B) Guardar la dirección de otro dato.
+C) Contar las vueltas de un bucle.
+D) Recordar, con un valor lógico, si ha ocurrido algo.
+ANS: D
+EXP: Es un interruptor: encontrado ← verdadero (D).
+Sumar cantidades (A) es función de un acumulador; guardar una dirección (B), de un puntero; contar vueltas (C), de un contador.

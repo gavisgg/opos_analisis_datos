@@ -1,0 +1,249 @@
+### 101
+Q: ¿Con qué nombre nació LimeSurvey en 2003?
+A) LimeService
+B) PHPSurveyor
+C) KoboToolbox
+D) SurveyJS
+ANS: B
+EXP: Cambió a LimeSurvey en 2007 (B).
+LimeService (A) fue el nombre inicial del servicio de alojamiento; KoboToolbox (C) y SurveyJS (D) son otros proyectos distintos.
+
+### 102
+Q: La «libertad 1» del software libre, la de estudiar y modificar el programa, requiere:
+A) que el programa sea gratuito.
+B) que el autor lo autorice en cada caso.
+C) tener una cuenta en la nube.
+D) acceso al código fuente.
+ANS: D
+EXP: Sin código fuente no se puede estudiar ni adaptar el programa (D).
+Libre no significa gratuito (A); la licencia ya concede el permiso (B) y no hace falta ningún servicio en la nube (C).
+
+### 103
+Q: ¿Cuál de estas licencias es permisiva, es decir, permite reutilizar el código en programas propietarios?
+A) MIT
+B) GPL v3
+C) AGPL
+D) GPL v2
+ANS: A
+EXP: MIT, BSD y Apache solo exigen condiciones mínimas, como mantener el aviso de autoría (A).
+Las GPL (B y D) y la AGPL (C) tienen copyleft fuerte.
+
+### 104
+Q: ¿Qué añade la licencia AGPL respecto de la GPL?
+A) Prohíbe el uso comercial.
+B) Elimina el copyleft.
+C) Extiende la obligación de ofrecer el código al uso del programa como servicio en red.
+D) Solo es válida en Europa.
+ANS: C
+EXP: Evita que un programa modificado se ofrezca en la web sin compartir los cambios (C).
+No prohíbe el uso comercial (A), refuerza el copyleft en lugar de eliminarlo (B) y no tiene límite territorial (D).
+
+### 105
+Q: ¿Qué herramienta libre está pensada sobre todo para recoger datos en campo con móviles y sin conexión?
+A) Google Forms
+B) KoboToolbox
+C) Qualtrics
+D) SurveyMonkey
+ANS: B
+EXP: KoboToolbox y ODK usan formularios XLSForm y permiten trabajar sin conexión (B).
+Google Forms (A), Qualtrics (C) y SurveyMonkey (D) son propietarias y se usan en la nube del proveedor.
+
+### 106
+Q: ¿Qué riesgo es mayor en una encuesta web de enlace abierto que en una con códigos de acceso individuales?
+A) La autoselección: no se controla quién responde ni cuántas veces.
+B) Los errores de grabación.
+C) El efecto del entrevistador.
+D) El coste de impresión.
+ANS: A
+EXP: Cualquiera que tenga el enlace puede participar (A).
+La respuesta se graba sola (B), no hay entrevistador (C) ni papel (D) en ninguno de los dos casos.
+
+### 107
+Q: ¿Cuál de estas bases de datos NO figura entre las admitidas por LimeSurvey?
+A) MariaDB
+B) PostgreSQL
+C) Microsoft SQL Server
+D) Microsoft Access
+ANS: D
+EXP: Access no es un sistema admitido (D).
+LimeSurvey funciona con MySQL, MariaDB (A), PostgreSQL (B) y Microsoft SQL Server (C).
+
+### 108
+Q: ¿Sobre qué tres directorios necesita permiso de escritura el servidor web en LimeSurvey?
+A) /admin, /docs y /locale
+B) /themes, /vendor y /assets
+C) /tmp, /upload y /application/config
+D) /bin, /etc y /var
+ANS: C
+EXP: Son los de ficheros temporales, ficheros subidos y configuración (C).
+El resto de carpetas del programa puede ser de solo lectura (A y B); las de la (D) son del sistema operativo.
+
+### 109
+Q: Si se pierde el fichero <code>security.php</code> de una instalación con datos cifrados:
+A) se regenera con las mismas claves.
+B) los datos cifrados son irrecuperables.
+C) solo se pierde el logotipo.
+D) basta con reiniciar el servidor.
+ANS: B
+EXP: Contiene las claves de cifrado (B).
+Al regenerarlo se crearían otras claves (A); no guarda elementos visuales (C) y reiniciar (D) no recupera el fichero.
+
+### 110
+Q: ¿Qué extensión opcional de PHP permite importar participantes desde el directorio corporativo?
+A) LDAP
+B) GD
+C) IMAP
+D) Intl
+ANS: A
+EXP: LDAP sirve para consultar el directorio y para autenticar a los administradores (A).
+GD (B) genera gráficos y CAPTCHA; IMAP (C) lee los correos rebotados; Intl (D) ordena según el idioma.
+
+### 111
+Q: ¿Para qué sirve en LimeSurvey un grupo de usuarios?
+A) Para ordenar las preguntas de una encuesta.
+B) Para guardar un conjunto de permisos globales.
+C) Para reunir a los participantes de una encuesta.
+D) Para tratar a varias personas a la vez, por ejemplo al darles permisos sobre una encuesta.
+ANS: D
+EXP: Es una lista de usuarios de administración, sin permisos propios (D).
+Las preguntas se organizan en grupos de preguntas (A); los permisos globales, en roles (B); los participantes, en su lista (C).
+
+### 112
+Q: ¿Quién tiene por defecto todos los permisos sobre una encuesta recién creada?
+A) Todos los usuarios de la instalación.
+B) Los participantes invitados.
+C) Su propietario, que por defecto es quien la crea.
+D) Nadie, hasta que se activa.
+ANS: C
+EXP: También accede el superadministrador (C).
+Los demás usuarios necesitan que se les concedan permisos (A); los participantes no son usuarios de administración (B); la activación no influye (D).
+
+### 113
+Q: Si a un usuario se le asigna un rol, ¿qué ocurre con sus permisos globales individuales?
+A) Se suman a los del rol.
+B) Se ignoran: se aplican los del rol.
+C) Se duplican.
+D) Se convierten en permisos de encuesta.
+ANS: B
+EXP: Con uno o varios roles, los permisos globales son los de esos roles (B).
+No se suman (A) ni se duplican (C), y los permisos de encuesta (D) se gestionan aparte.
+
+### 114
+Q: ¿Cómo se personaliza a fondo un tema del núcleo de LimeSurvey, como Fruity TwentyThree?
+A) Extendiéndolo: se crea una copia hija y se modifica esta.
+B) Editando directamente sus ficheros originales.
+C) Cambiando el tipo de pregunta.
+D) Desde la lista de participantes.
+ANS: A
+EXP: El tema hijo hereda todo y las actualizaciones no pisan los cambios (A).
+Los temas del núcleo no se editan directamente (B); ni el tipo de pregunta (C) ni los participantes (D) afectan al tema.
+
+### 115
+Q: ¿Qué ventaja tiene programar una función adicional como complemento (plugin)?
+A) Que no requiere PHP.
+B) Que convierte el programa en propietario.
+C) Que evita tener que activar la encuesta.
+D) Que amplía el programa sin modificar el núcleo, y las actualizaciones no lo pisan.
+ANS: D
+EXP: Los complementos se enganchan a eventos del programa (D).
+Se escriben en PHP (A), no cambian la licencia (B) ni el ciclo de vida de la encuesta (C).
+
+### 116
+Q: Si un texto no se ha traducido a uno de los idiomas adicionales, el encuestado ve:
+A) un mensaje de error.
+B) una página vacía siempre.
+C) el texto en el idioma base.
+D) una traducción automática obligatoria.
+ANS: C
+EXP: El idioma base sirve de respaldo (C).
+No se interrumpe la encuesta (A) ni aparece una página vacía (B), y el programa no traduce por su cuenta (D).
+
+### 117
+Q: Para activar una encuesta hacen falta, como mínimo:
+A) diez preguntas.
+B) un grupo con una pregunta.
+C) una lista de participantes.
+D) dos idiomas.
+ANS: B
+EXP: La encuesta debe tener al menos un grupo y una pregunta (B).
+No hay un mínimo de diez (A); la lista de participantes (C) y el segundo idioma (D) son opcionales.
+
+### 118
+Q: ¿Qué ocurre al modificar un conjunto de etiquetas que ya se cargó en tres preguntas?
+A) Las preguntas no cambian, porque al cargarlo se hizo una copia.
+B) Cambian las tres preguntas.
+C) Se borran las respuestas.
+D) Se desactiva la encuesta.
+ANS: A
+EXP: El conjunto solo afecta a las preguntas en las que se cargue después (A).
+No hay vínculo que actualice las anteriores (B), ni efecto sobre las respuestas (C) o el estado (D).
+
+### 119
+Q: ¿Qué extensión tiene el fichero de un conjunto de etiquetas exportado?
+A) .lsq
+B) .lsg
+C) .lsa
+D) .lsl
+ANS: D
+EXP: La «l» final es de label, etiqueta (D).
+.lsq (A) es una pregunta; .lsg (B), un grupo; .lsa (C), el archivo completo de la encuesta.
+
+### 120
+Q: ¿Qué se guarda en la base de datos cuando alguien elige «Bastante satisfecho», con código A4?
+A) El texto completo.
+B) La posición en pantalla.
+C) El código A4.
+D) El número de pregunta.
+ANS: C
+EXP: Las expresiones y los datos trabajan con códigos (C).
+El texto (A) se añade al exportar, si se pide; ni la posición (B) ni el número (D) identifican la respuesta.
+
+### 121
+Q: ¿Cómo se llama la variable que contiene el texto de la opción «Otro» de la pregunta CURSO?
+A) CURSO_comment
+B) CURSO_other
+C) CURSO.shown
+D) other_CURSO
+ANS: B
+EXP: Se añade el sufijo _other al código (B).
+_comment (A) es el comentario de una lista con comentario; .shown (C) devuelve el texto de la opción elegida; la (D) invierte el orden.
+
+### 122
+Q: En el formato «todo en uno», ¿qué ocurre con la bienvenida?
+A) Aparece en la misma página que las preguntas.
+B) Se envía por correo.
+C) Se elimina el texto de la base de datos.
+D) Se muestra después de cada grupo.
+ANS: A
+EXP: Todo el cuestionario se muestra en una sola página, sin pantalla de bienvenida separada (A).
+No se envía por correo (B), ni se borra (C), ni se repite (D).
+
+### 123
+Q: ¿Qué permite el índice de preguntas en modo incremental?
+A) Saltar a cualquier grupo.
+B) Ver las respuestas de otros participantes.
+C) Cambiar el tipo de pregunta.
+D) Saltar solo a grupos ya visitados.
+ANS: D
+EXP: El modo completo, en cambio, permite ir a cualquiera (D).
+La (A) describe el modo completo; el índice no muestra datos ajenos (B) ni modifica el cuestionario (C).
+
+### 124
+Q: ¿Qué diferencia hay entre «continuar más tarde» y la persistencia basada en el participante?
+A) Ninguna.
+B) La primera exige encuesta anónima.
+C) La primera usa un nombre y una contraseña que elige el encuestado; la segunda funciona con el enlace personal.
+D) La segunda solo funciona en encuestas abiertas.
+ANS: C
+EXP: La persistencia exige lista de participantes y respuestas no anonimizadas (C).
+No son iguales (A); la primera puede usarse en cualquier encuesta (B); la segunda necesita una encuesta cerrada (D).
+
+### 125
+Q: ¿Qué hace la opción de anonimizar la dirección IP?
+A) No guarda nada.
+B) Guarda la IP con el último tramo puesto a 0.
+C) Sustituye la IP por el correo.
+D) Oculta la IP solo al encuestado.
+ANS: B
+EXP: Se conserva la IP incompleta (B).
+No guardar nada (A) se consigue dejando desactivado «Guardar dirección IP»; las opciones (C) y (D) no existen.

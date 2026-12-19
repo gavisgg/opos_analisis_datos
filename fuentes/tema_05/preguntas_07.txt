@@ -1,0 +1,249 @@
+### 151
+Q: ¿Qué función de agregación NO ignora los nulos?
+A) COUNT(*).
+B) SUM(x).
+C) MAX(x).
+D) COUNT(x).
+ANS: A
+EXP: COUNT(*) cuenta filas, tengan o no valores nulos (A).
+SUM (B), MAX (C) y COUNT de una columna (D) solo tienen en cuenta los valores no nulos.
+
+### 152
+Q: ¿A qué equivale siempre <code>AVG(nota)</code>?
+A) A SUM(nota) / COUNT(*).
+B) A SUM(nota) / COUNT(nota).
+C) A (MIN(nota) + MAX(nota)) / 2.
+D) A AVG(COALESCE(nota, 0)).
+ANS: B
+EXP: Los nulos no entran ni en la suma ni en el recuento (B).
+Las opciones (A) y (D) harían contar los nulos en el denominador; la (C) es el punto medio del rango, no la media.
+
+### 153
+Q: ¿Qué ocurre con <code>SELECT MAX(nombre) FROM estudiante</code>?
+A) Da error: MAX solo admite números.
+B) Devuelve el nombre más largo.
+C) Devuelve el último nombre en orden alfabético.
+D) Devuelve todos los nombres.
+ANS: C
+EXP: MIN y MAX admiten cadenas y usan el orden alfabético (C).
+Los que exigen números son SUM y AVG (A); no se compara la longitud (B); una función de agregación devuelve un único valor (D).
+
+### 154
+Q: Las matrículas de una asignatura tienen notas 8, 6, NULL y 4. ¿Qué devuelve <code>SUM(nota) / COUNT(*)</code>?
+A) 6.
+B) NULL.
+C) 9.
+D) 4,5.
+ANS: D
+EXP: La suma es 18 y hay 4 filas: 18/4 = 4,5 (D).
+6 (A) es AVG(nota) = 18/3; SUM ignora el nulo, por lo que no da NULL (B); 9 (C) resulta de dividir entre 2.
+
+### 155
+Q: ¿Qué puede aparecer en la lista del SELECT de una consulta con <code>GROUP BY cod</code>?
+A) La columna cod y funciones de agregación.
+B) Cualquier columna de la tabla.
+C) Solo funciones de agregación.
+D) Solo la columna cod.
+ANS: A
+EXP: Cada grupo produce una fila, así que solo caben las columnas agrupadas y los resúmenes (A).
+Otra columna (B) podría tener varios valores en el grupo; las opciones (C) y (D) excluyen sin motivo uno de los dos elementos permitidos.
+
+### 156
+Q: ¿Es válida <code>SELECT COUNT(*) FROM matricula GROUP BY cod</code>?
+A) No, porque cod no está en el SELECT.
+B) Sí: las columnas del GROUP BY no tienen que mostrarse.
+C) No, porque falta HAVING.
+D) Sí, pero devuelve una sola fila.
+ANS: B
+EXP: La regla funciona en un solo sentido: lo mostrado debe agruparse, pero lo agrupado no tiene que mostrarse (B).
+Por eso no hay error (A); HAVING es opcional (C); devuelve una fila por código, no una sola (D).
+
+### 157
+Q: ¿Qué efecto tiene HAVING en una consulta sin GROUP BY?
+A) Da siempre un error.
+B) Se comporta como un ORDER BY.
+C) Trata toda la tabla como un único grupo.
+D) Filtra fila a fila.
+ANS: C
+EXP: Es legal y la condición se aplica al grupo formado por todas las filas (C).
+No es un error (A), no ordena (B) y el filtro de filas (D) corresponde al WHERE.
+
+### 158
+Q: ¿Dónde conviene poner la condición <code>curso = 1</code> en una consulta agrupada por curso?
+A) En HAVING, porque hay GROUP BY.
+B) En el ORDER BY.
+C) En el SELECT.
+D) En WHERE, para descartar filas antes de agrupar.
+ANS: D
+EXP: Es una condición sobre filas; en WHERE reduce antes el trabajo de agrupación (D).
+En HAVING (A) sería válida, pero menos eficiente; ORDER BY (B) y SELECT (C) no filtran.
+
+### 159
+Q: Las asignaturas A, B y C tienen 3, 1 y 2 aprobados, y 3, 4 y 2 matrículas. ¿Qué devuelve la consulta agrupada por asignatura con <code>WHERE nota >= 5</code> y <code>HAVING COUNT(*) >= 2</code>?
+A) A y C.
+B) A, B y C.
+C) Solo B.
+D) Solo A.
+ANS: A
+EXP: El WHERE deja solo los aprobados (3, 1 y 2) y el HAVING exige al menos 2: A y C (A).
+Las tres (B) saldrían contando todas las matrículas; solo B (C) es la excluida; C también tiene 2 aprobados, así que la (D) es incompleta.
+
+### 160
+Q: ¿Qué subtotales genera <code>GROUP BY CUBE (a, b)</code> que no genera <code>ROLLUP (a, b)</code>?
+A) El total general.
+B) Los subtotales por b.
+C) Los subtotales por a.
+D) Los grupos (a, b).
+ANS: B
+EXP: CUBE genera todas las combinaciones: (a, b), (a), (b) y el total; ROLLUP no da (b) (B).
+El total (A), los subtotales por a (C) y los grupos detallados (D) los producen los dos.
+
+### 161
+Q: ¿Qué ocurre si se escribe <code>FROM estudiante, titulacion</code> sin condición en el WHERE?
+A) Un error de sintaxis.
+B) Un INNER JOIN por la clave ajena.
+C) El producto cartesiano de las dos tablas.
+D) Solo las filas de estudiante.
+ANS: C
+EXP: Es la sintaxis antigua; sin condición, se emparejan todas las filas con todas (C).
+Es sintácticamente válido (A); el gestor no deduce la condición de combinación a partir de la clave ajena (B); intervienen las dos tablas (D).
+
+### 162
+Q: ¿Qué diferencia hay entre <code>JOIN … ON</code> y <code>JOIN … USING</code>?
+A) USING solo funciona en combinaciones externas.
+B) ON exige que las columnas se llamen igual.
+C) Ninguna.
+D) USING exige que la columna se llame igual en las dos tablas y la muestra una sola vez.
+ANS: D
+EXP: USING(x) es un atajo para columnas homónimas (D).
+Funciona en cualquier tipo de combinación (A); ON admite nombres distintos (B); hay diferencias de requisitos y de resultado (C).
+
+### 163
+Q: Entre A y B hay 10 parejas coincidentes; en A hay 3 filas sin pareja y en B, 2. ¿Cuántas filas devuelve <code>A LEFT JOIN B</code>?
+A) 13.
+B) 12.
+C) 10.
+D) 15.
+ANS: A
+EXP: Parejas más las filas de la izquierda sin pareja: 10 + 3 = 13 (A).
+12 (B) es el RIGHT JOIN; 10 (C), el INNER JOIN; 15 (D), el FULL JOIN.
+
+### 164
+Q: ¿A qué equivale <code>A LEFT JOIN B</code>, salvo el orden de las columnas?
+A) <code>A RIGHT JOIN B</code>
+B) <code>B RIGHT JOIN A</code>
+C) <code>B LEFT JOIN A</code>
+D) <code>A FULL JOIN B</code>
+ANS: B
+EXP: En las dos se conservan todas las filas de A (B).
+A RIGHT JOIN B (A) y B LEFT JOIN A (C) conservan las de B; el FULL JOIN (D), las de ambas.
+
+### 165
+Q: ¿Por qué un filtro sobre la tabla de la derecha en el WHERE anula un LEFT JOIN?
+A) Porque el WHERE se evalúa antes que el FROM.
+B) Porque el WHERE no admite columnas de la derecha.
+C) Porque elimina las filas en las que esas columnas son nulas.
+D) Porque convierte el LEFT en un CROSS JOIN.
+ANS: C
+EXP: Las filas sin pareja tienen nulos en esas columnas y la condición resulta desconocida, por lo que se descartan (C).
+El WHERE se evalúa después del FROM (A) y admite esas columnas (B); el resultado se parece a un INNER JOIN, no a un producto (D).
+
+### 166
+Q: Una asignatura tiene 5 matrículas y 4 respuestas de encuesta. Si se combinan las tres tablas por la asignatura, ¿cuánto vale COUNT(*) para ella?
+A) 9.
+B) 5.
+C) 4.
+D) 20.
+ANS: D
+EXP: Cada matrícula se empareja con cada respuesta: 5 · 4 = 20 (D).
+9 (A) sería la suma; 5 (B) y 4 (C), los recuentos de cada tabla por separado. Para evitarlo se agrega cada tabla antes de combinar.
+
+### 167
+Q: ¿Qué devuelve una subconsulta escalar?
+A) Una sola fila y una sola columna.
+B) Varias filas y una columna.
+C) Varias columnas y varias filas.
+D) Solo valores lógicos.
+ANS: A
+EXP: Un único valor, utilizable donde cabe un valor (A).
+Varias filas de una columna (B) se usan con IN, ANY o ALL; una tabla (C), en el FROM; EXISTS (D) da un valor lógico, pero no es una subconsulta escalar.
+
+### 168
+Q: ¿Qué ocurre con <code>WHERE nota = (SELECT nota FROM matricula)</code> si la subconsulta devuelve varias filas?
+A) Se usa la primera.
+B) El estándar da un error.
+C) Se comparan todas, como con IN.
+D) Se usa la media.
+ANS: B
+EXP: El operador = exige un único valor; varias filas provocan un error (B).
+No se elige una al azar (A) ni se calcula la media (D); para compararlas todas hay que escribir IN (C).
+
+### 169
+Q: ¿A qué equivale <code>x = ANY (subconsulta)</code>?
+A) A x > ALL (subconsulta).
+B) A x NOT IN (subconsulta).
+C) A x IN (subconsulta).
+D) A EXISTS (subconsulta).
+ANS: C
+EXP: Es verdadera si x coincide con alguno de los valores, como IN (C).
+x > ALL (A) exige ser mayor que todos; NOT IN (B) es la negación, equivalente a <> ALL; EXISTS (D) no compara valores.
+
+### 170
+Q: ¿Qué resultado tiene <code>x > ALL (subconsulta)</code> si la subconsulta no devuelve ninguna fila?
+A) Falso.
+B) Desconocido.
+C) Error.
+D) Verdadero.
+ANS: D
+EXP: No hay ningún valor que incumpla la comparación, así que es verdadera (D).
+ANY sobre una lista vacía sí es falsa (A); el resultado no es desconocido (B) ni un error (C).
+
+### 171
+Q: ¿Cómo se expresa «estudiantes matriculados en TODAS las asignaturas de una titulación»?
+A) Con un doble NOT EXISTS.
+B) Con un CROSS JOIN.
+C) Con COUNT(*) > 0.
+D) Con un IN sencillo.
+ANS: A
+EXP: Es la división relacional: no existe ninguna asignatura de la titulación en la que no esté matriculado (A).
+El CROSS JOIN (B) combina todo con todo; COUNT(*) > 0 (C) e IN (D) solo exigen alguna asignatura.
+
+### 172
+Q: ¿Qué requisito tiene una subconsulta usada en el FROM?
+A) No puede llevar GROUP BY.
+B) Debe llevar un alias.
+C) Debe devolver una sola fila.
+D) No puede tener columnas calculadas.
+ANS: B
+EXP: La tabla derivada necesita un nombre para referirse a ella (B).
+Puede llevar GROUP BY (A), devolver varias filas (C) y tener columnas calculadas (D); de hecho, se usa para agregar en dos pasos.
+
+### 173
+Q: ¿Dónde se escribe el ORDER BY en una consulta con UNION?
+A) En la primera consulta.
+B) En cada una de las consultas.
+C) Una sola vez, al final.
+D) No se puede ordenar.
+ANS: C
+EXP: El ORDER BY es único y se aplica al resultado completo de la unión (C).
+No va en la primera (A) ni en cada una (B); ordenar sí es posible (D).
+
+### 174
+Q: X devuelve {1001, 1002} e Y, {1001, 1003, 1004}. ¿Qué devuelve <code>X INTERSECT Y</code>?
+A) {1002}.
+B) {1001, 1002, 1003, 1004}.
+C) {1003, 1004}.
+D) {1001}.
+ANS: D
+EXP: INTERSECT devuelve las filas comunes a las dos consultas, y solo 1001 está en ambas (D).
+{1002} (A) es X EXCEPT Y; las cuatro filas (B), la UNION; {1003, 1004} (C), Y EXCEPT X.
+
+### 175
+Q: ¿Cómo se llama en Oracle el operador EXCEPT?
+A) MINUS.
+B) DIFFERENCE.
+C) NOT UNION.
+D) DISTINCT.
+ANS: A
+EXP: Oracle usa MINUS para la diferencia de conjuntos (A).
+DIFFERENCE (B) y NOT UNION (C) no son operadores de SQL; DISTINCT (D) elimina filas duplicadas.

@@ -1,0 +1,249 @@
+### 176
+Q: ¿Por qué <code>CASE nota WHEN NULL THEN 'NP' ELSE 'Con nota' END</code> no detecta los nulos?
+A) Porque CASE no admite textos.
+B) Porque falta un segundo WHEN.
+C) Porque la forma simple compara con =, y nota = NULL es desconocido.
+D) Porque NULL debe ir entre comillas.
+ANS: C
+EXP: Hay que usar la forma buscada: CASE WHEN nota IS NULL THEN … (C).
+CASE sí devuelve textos (A) y funciona con un solo WHEN (B); entre comillas (D), 'NULL' sería una cadena.
+
+### 177
+Q: En <code>100 * SUM(aprob) / COUNT(*)</code>, ¿por qué suele escribirse 100.0 en lugar de 100?
+A) Para forzar la división decimal y no perder los decimales.
+B) Para evitar la división por cero.
+C) Para redondear el resultado.
+D) Porque el estándar prohíbe los enteros.
+ANS: A
+EXP: En muchos gestores la división entre enteros trunca: 1/2 da 0 (A).
+La división por cero (B) se evita con NULLIF; redondear (C) es cosa de ROUND; los enteros son válidos (D).
+
+### 178
+Q: ¿Cuáles son las dos partes de una CTE recursiva?
+A) Un INSERT y un DELETE.
+B) Un caso base y una parte recursiva, unidos por UNION ALL.
+C) Dos tablas físicas.
+D) Un GROUP BY y un HAVING.
+ANS: B
+EXP: La parte recursiva se repite hasta que no produce filas nuevas; sirve para recorrer jerarquías (B).
+No modifica datos (A) ni crea tablas físicas (C), y no necesita agrupación (D).
+
+### 179
+Q: ¿Qué reconoce a una función de ventana en una consulta?
+A) La cláusula HAVING.
+B) La palabra DISTINCT.
+C) La cláusula FETCH.
+D) La cláusula OVER.
+ANS: D
+EXP: <code>función() OVER (…)</code> define la ventana sobre la que se calcula (D).
+HAVING (A) filtra grupos; DISTINCT (B) elimina duplicados; FETCH (C) limita filas.
+
+### 180
+Q: Las puntuaciones, de mayor a menor, son 10, 8, 8, 8 y 5. ¿Qué valor da <code>DENSE_RANK()</code> a la puntuación 5?
+A) 5.
+B) 4.
+C) 3.
+D) 2.
+ANS: C
+EXP: DENSE_RANK no deja huecos: 10 es 1, los tres 8 son 2 y 5 es 3 (C).
+5 (A) es el valor de RANK y de ROW_NUMBER; 4 (B) no corresponde a ninguna de las tres funciones; 2 (D) es el puesto de los 8.
+
+### 181
+Q: ¿Qué hace <code>NTILE(4)</code>?
+A) Reparte las filas ordenadas en cuatro grupos de tamaño lo más parecido posible.
+B) Devuelve la cuarta fila.
+C) Multiplica el valor por cuatro.
+D) Muestra las cuatro primeras filas.
+ANS: A
+EXP: Es la función para formar cuartiles (A).
+No selecciona una fila (B), no opera con los valores (C) ni limita el resultado (D).
+
+### 182
+Q: ¿Qué calcula <code>SUM(valor) OVER (ORDER BY fecha)</code>?
+A) La suma total en cada fila.
+B) La suma acumulada hasta cada fila.
+C) La media móvil.
+D) La diferencia con la fila anterior.
+ANS: B
+EXP: Un agregado con ORDER BY en la ventana produce un acumulado (B).
+Sin ORDER BY sería el total en cada fila (A); la media móvil (C) necesita AVG y un marco; la diferencia con la anterior (D), LAG.
+
+### 183
+Q: ¿Qué efecto tiene el ORDER BY escrito dentro de OVER?
+A) Ordena el resultado final de la consulta.
+B) Elimina los duplicados.
+C) Agrupa las filas.
+D) Ordena cada partición para el cálculo, no el resultado final.
+ANS: D
+EXP: Para ordenar el resultado hace falta otro ORDER BY al final de la consulta (D).
+Por eso la (A) es falsa; no elimina duplicados (B) ni agrupa (C), función análoga a la de PARTITION BY.
+
+### 184
+Q: ¿Qué devuelve <code>EXTRACT(YEAR FROM DATE '2026-11-09')</code>?
+A) 11.
+B) '2026-11'.
+C) 2026.
+D) 9.
+ANS: C
+EXP: Extrae el año de la fecha (C).
+11 (A) sería EXTRACT(MONTH …); 9 (D), EXTRACT(DAY …); la función devuelve un número, no parte del texto (B).
+
+### 185
+Q: ¿Qué función convierte la cadena '7' en un número entero?
+A) CAST('7' AS INTEGER).
+B) TRIM('7').
+C) COUNT('7').
+D) UPPER('7').
+ANS: A
+EXP: CAST es la función estándar que cambia el tipo de una expresión (A).
+TRIM (B) quita espacios; COUNT (C) cuenta filas; UPPER (D) pasa a mayúsculas.
+
+### 186
+Q: Se ejecuta <code>INSERT INTO titulacion VALUES (5, 'Grado en Historia')</code> y la tabla tiene cuatro columnas. ¿Qué ocurre?
+A) Las columnas que faltan toman NULL.
+B) Falla: sin lista de columnas, hay que dar un valor para todas.
+C) Se añaden dos filas.
+D) Se crea la tabla de nuevo.
+ANS: B
+EXP: Si se omite la lista, deben darse todos los valores en el orden de definición (B).
+Tomar el valor por defecto o NULL (A) exige nombrar las columnas que sí se informan; es una sola fila (C) y no cambia la estructura (D).
+
+### 187
+Q: Los valores de (a, b) son (1, 2). ¿Qué contiene la fila después de <code>UPDATE t SET a = b, b = a</code> en SQL estándar?
+A) (2, 2).
+B) (1, 1).
+C) (1, 2).
+D) (2, 1).
+ANS: D
+EXP: Las expresiones usan los valores anteriores a la modificación, de modo que las columnas se intercambian (D).
+(2, 2) (A) es lo que daría MySQL, que evalúa de izquierda a derecha; las opciones (B) y (C) no corresponden a ninguna de las dos formas.
+
+### 188
+Q: ¿Por qué es errónea <code>DELETE nota FROM matricula WHERE nia = 1001</code>?
+A) Porque falta el GROUP BY.
+B) Porque DELETE solo admite claves ajenas.
+C) Porque DELETE elimina filas completas, no valores de una columna.
+D) Porque debería usarse TRUNCATE.
+ANS: C
+EXP: Para vaciar un campo se usa UPDATE … SET nota = NULL (C).
+DELETE no lleva GROUP BY (A) ni depende de las claves ajenas (B); TRUNCATE (D) vaciaría toda la tabla.
+
+### 189
+Q: ¿Qué diferencia hay entre DELETE sin WHERE y TRUNCATE respecto a los disparadores de borrado por filas?
+A) DELETE los activa y TRUNCATE no.
+B) TRUNCATE los activa y DELETE no.
+C) Los activan los dos.
+D) No los activa ninguno.
+ANS: A
+EXP: DELETE elimina fila a fila y dispara los triggers; TRUNCATE no (A).
+La (B) invierte el comportamiento; las opciones (C) y (D) los igualan.
+
+### 190
+Q: ¿Con qué sentencia se ejecuta un procedimiento almacenado en el estándar?
+A) SELECT.
+B) CALL.
+C) FETCH.
+D) TRIGGER.
+ANS: B
+EXP: Los procedimientos se invocan con CALL (B).
+SELECT (A) sirve para usar una función dentro de una expresión; FETCH (C) lee filas de un cursor; un disparador (D) se ejecuta solo, al producirse el evento.
+
+### 191
+Q: ¿Qué sentencia deshace solo lo realizado después de un punto de guardado, sin cerrar la transacción?
+A) ROLLBACK.
+B) COMMIT.
+C) DROP SAVEPOINT.
+D) ROLLBACK TO SAVEPOINT.
+ANS: D
+EXP: La transacción sigue abierta y conserva lo anterior al punto (D).
+ROLLBACK (A) deshace toda la transacción; COMMIT (B) la confirma; DROP SAVEPOINT (C) no es la sentencia estándar.
+
+### 192
+Q: En Oracle se borra una fila, después se crea una tabla y por último se ejecuta ROLLBACK. ¿Qué ocurre con la fila?
+A) Se recupera.
+B) Se recupera solo si tenía clave primaria.
+C) Sigue borrada: la sentencia DDL provocó un COMMIT implícito.
+D) Se duplica.
+ANS: C
+EXP: En Oracle y MySQL, una sentencia DDL confirma lo pendiente (C).
+Por eso ROLLBACK ya no la recupera (A), tenga o no clave (B); un ROLLBACK no duplica filas (D).
+
+### 193
+Q: ¿Qué nivel de aislamiento permite como única anomalía la lectura fantasma, según el estándar?
+A) REPEATABLE READ.
+B) READ UNCOMMITTED.
+C) READ COMMITTED.
+D) SERIALIZABLE.
+ANS: A
+EXP: REPEATABLE READ evita la lectura sucia y la no repetible, pero no la fantasma (A).
+READ UNCOMMITTED (B) permite las tres; READ COMMITTED (C), la no repetible y la fantasma; SERIALIZABLE (D), ninguna.
+
+### 194
+Q: ¿Qué privilegio se necesita para crear claves ajenas que apunten a una tabla de otro propietario?
+A) USAGE.
+B) EXECUTE.
+C) INSERT.
+D) REFERENCES.
+ANS: D
+EXP: REFERENCES autoriza a referenciar la tabla desde una clave ajena (D).
+USAGE (A) es para dominios y secuencias; EXECUTE (B), para procedimientos y funciones; INSERT (C), para añadir filas.
+
+### 195
+Q: ¿Qué efecto tiene <code>REVOKE SELECT ON encuesta FROM ana CASCADE</code>?
+A) Retira el permiso a ana y borra la tabla.
+B) Retira el permiso a ana y también a quienes ana se lo había concedido.
+C) Retira todos los permisos de ana sobre la base.
+D) Se rechaza si ana había concedido el permiso.
+ANS: B
+EXP: CASCADE propaga la retirada a las concesiones derivadas (B).
+REVOKE no borra tablas (A) y afecta solo al privilegio indicado (C); el rechazo (D) es propio de RESTRICT.
+
+### 196
+Q: ¿Qué sentencia permite modificar solo la columna «estado» de la tabla encuesta al rol analista?
+A) GRANT UPDATE (estado) ON encuesta TO analista
+B) GRANT estado ON encuesta TO analista
+C) GRANT UPDATE ON encuesta.estado FROM analista
+D) REVOKE UPDATE (estado) ON encuesta TO analista
+ANS: A
+EXP: El privilegio UPDATE puede limitarse a columnas concretas (A).
+En la (B) falta el privilegio; en la (C), la columna está mal situada y GRANT lleva TO; REVOKE (D) retira permisos y lleva FROM.
+
+### 197
+Q: ¿A qué gestor corresponde la sintaxis <code>SELECT TOP 5 …</code>?
+A) A MySQL.
+B) A PostgreSQL.
+C) A Access y SQL Server.
+D) Al estándar ISO.
+ANS: C
+EXP: TOP es propio de Access y SQL Server (C).
+MySQL (A) y PostgreSQL (B) usan LIMIT; el estándar (D), FETCH FIRST n ROWS ONLY.
+
+### 198
+Q: ¿Cómo debe escribirse en Access una consulta que combina tres tablas?
+A) Con NATURAL JOIN.
+B) Con FULL JOIN.
+C) No es posible.
+D) Anidando los INNER JOIN entre paréntesis.
+ANS: D
+EXP: Access exige paréntesis: FROM (a INNER JOIN b ON …) INNER JOIN c ON … (D).
+Access no admite FULL JOIN (B), y NATURAL JOIN (A) no es la solución descrita; combinar más de dos tablas es posible (C).
+
+### 199
+Q: ¿Qué condición NO puede aprovechar un índice ordinario sobre apellido?
+A) apellido = 'Soler'
+B) apellido LIKE '%soler'
+C) apellido LIKE 'Soler%'
+D) apellido BETWEEN 'S' AND 'T'
+ANS: B
+EXP: Si el patrón empieza por comodín, no se sabe por dónde entrar en el índice ordenado (B).
+La igualdad (A), el prefijo conocido (C) y el rango (D) sí permiten localizar el tramo del índice.
+
+### 200
+Q: ¿Qué muestra EXPLAIN?
+A) El plan de ejecución de una consulta.
+B) La documentación de una tabla.
+C) Los permisos de un usuario.
+D) El significado de un error.
+ANS: A
+EXP: Permite ver, por ejemplo, si se recorre la tabla entera o se usa un índice (A).
+No documenta tablas (B), no informa de permisos (C) ni explica mensajes de error (D).

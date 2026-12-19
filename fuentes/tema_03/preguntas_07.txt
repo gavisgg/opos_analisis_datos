@@ -1,0 +1,249 @@
+### 151
+Q: Al diseñar una encuesta se decide no guardar la dirección IP ni la hora de cada respuesta. ¿Qué obligación del RGPD se está aplicando?
+A) La consulta previa.
+B) La protección de datos desde el diseño y por defecto.
+C) La portabilidad.
+D) La certificación.
+ANS: B
+EXP: Se integran garantías al determinar los medios del tratamiento, para aplicar la minimización: artículo 25 del RGPD (B).
+La consulta previa (A) se hace a la autoridad cuando subsiste un alto riesgo; la portabilidad (C) es un derecho del interesado; la certificación (D) es voluntaria.
+
+### 152
+Q: ¿A quién se exime, en principio, de llevar el registro de actividades de tratamiento, según el artículo 30.5 del RGPD?
+A) A las organizaciones de menos de 250 personas, si el tratamiento es ocasional, sin riesgo y sin datos especiales o penales.
+B) A todas las administraciones públicas.
+C) A las organizaciones con delegado de protección de datos.
+D) A las entidades que solo tratan datos en papel.
+ANS: A
+EXP: La excepción exige menos de 250 empleados y que no concurra ninguna de las circunstancias citadas (A); en la práctica casi nadie queda exento.
+Las administraciones (B) tienen incluso una obligación reforzada, el inventario público; tener delegado (C) no exime, y además hay que comunicarle los cambios del registro; el soporte en papel (D) no es causa de exención.
+
+### 153
+Q: ¿A quién debe comunicarse cualquier adición, modificación o exclusión en el contenido del registro de actividades?
+A) A los afectados.
+B) Al Defensor del Pueblo.
+C) A la Agencia, en diez días.
+D) Al delegado de protección de datos, si se ha designado.
+ANS: D
+EXP: Lo dispone el artículo 31.1 de la LO 3/2018 (D).
+No hay que avisar a los afectados (A) ni al Defensor del Pueblo, que recibe las actuaciones sobre entidades del artículo 77 (B); los diez días a la Agencia (C) son para comunicar la designación o el cese del delegado.
+
+### 154
+Q: Durante el bloqueo, ¿para qué pueden usarse los datos?
+A) Para estadísticas internas.
+B) Para atender nuevas solicitudes comerciales.
+C) Solo para ponerlos a disposición de jueces, Ministerio Fiscal o administraciones competentes, para exigir posibles responsabilidades.
+D) Para cualquier fin compatible.
+ANS: C
+EXP: El artículo 32.2 limita el uso a esa puesta a disposición y solo durante el plazo de prescripción (C).
+No pueden tratarse para ninguna finalidad distinta (art. 32.3), lo que excluye las estadísticas (A), los fines comerciales (B) y otros fines, aunque fueran compatibles (D).
+
+### 155
+Q: ¿Qué debe hacerse si el sistema informático no permite el bloqueo de los datos o este exige un esfuerzo desproporcionado?
+A) Un copiado seguro que acredite autenticidad, fecha del bloqueo y no manipulación.
+B) Destruirlos de inmediato.
+C) Mantenerlos en uso normal.
+D) Publicarlos de forma anonimizada.
+ANS: A
+EXP: El artículo 32.4 prevé ese copiado seguro con evidencia digital (A).
+Destruirlos (B) impediría exigir responsabilidades; mantenerlos en uso (C) incumple la obligación; la publicación (D) no guarda relación con el bloqueo.
+
+### 156
+Q: ¿Cuál es la norma que regula actualmente el Esquema Nacional de Seguridad?
+A) El Real Decreto 3/2010.
+B) El Real Decreto 311/2022.
+C) El Real Decreto 389/2021.
+D) La Ley 11/2023.
+ANS: B
+EXP: El ENS vigente se regula en el Real Decreto 311/2022, de 3 de mayo (B).
+El Real Decreto 3/2010 (A) es el anterior, sustituido por aquel; el 389/2021 (C) aprueba el Estatuto de la Agencia; la Ley 11/2023 (D) modificó la LO 3/2018.
+
+### 157
+Q: Un ataque informático cifra durante dos días la base de datos de matrícula, sin que conste extracción de datos. ¿De qué tipo de brecha se trata principalmente?
+A) No es una brecha, porque nadie accedió a los datos.
+B) De confidencialidad.
+C) De exactitud.
+D) De disponibilidad.
+ANS: D
+EXP: La pérdida de acceso, aunque sea temporal, es una brecha de disponibilidad (D).
+Sí es brecha (A), porque no hace falta acceso de terceros; la confidencialidad (B) exigiría acceso o comunicación no autorizados; «de exactitud» (C) no es una de las clases, que son confidencialidad, integridad y disponibilidad.
+
+### 158
+Q: ¿Qué debe hacer el encargado del tratamiento que tiene conocimiento de una brecha?
+A) Notificarla directamente a los afectados.
+B) Resolverla y guardar silencio si no es grave.
+C) Notificarla sin dilación indebida al responsable.
+D) Esperar a la auditoría anual.
+ANS: C
+EXP: El artículo 33.2 del RGPD obliga al encargado a avisar sin dilación indebida al responsable (C); no hacerlo es infracción grave.
+La comunicación a los afectados (A) corresponde al responsable; no puede callarla (B) ni aplazarla (D).
+
+### 159
+Q: Una brecha en la que es improbable cualquier riesgo para las personas:
+A) debe documentarse, aunque no haya que notificarla a la autoridad.
+B) no exige ninguna actuación.
+C) debe comunicarse a los afectados.
+D) debe notificarse a la autoridad en 72 horas en todo caso.
+ANS: A
+EXP: El responsable documentará cualquier brecha, se notifique o no (art. 33.5 RGPD) (A).
+Por ello no es cierto que no exija nada (B); la comunicación a los afectados (C) requiere alto riesgo; la notificación (D) se excluye precisamente cuando el riesgo es improbable.
+
+### 160
+Q: ¿Cuál de los siguientes contenidos es obligatorio en una evaluación de impacto?
+A) El presupuesto de la unidad.
+B) La evaluación de la necesidad y proporcionalidad de las operaciones respecto de su finalidad.
+C) La aprobación del Consejo de Gobierno.
+D) El consentimiento de los representantes sindicales.
+ANS: B
+EXP: El artículo 35.7 del RGPD exige descripción de las operaciones y fines, evaluación de necesidad y proporcionalidad, evaluación de riesgos y medidas previstas (B).
+El presupuesto (A), la aprobación del órgano de gobierno (C) y el consentimiento sindical (D) no forman parte del contenido mínimo.
+
+### 161
+Q: ¿Qué plazo máximo, incluida la prórroga, tiene la autoridad de control para asesorar por escrito en una consulta previa?
+A) Ocho semanas.
+B) Seis semanas.
+C) Seis meses.
+D) Catorce semanas.
+ANS: D
+EXP: El plazo es de ocho semanas, prorrogable seis más: 14 en total (D).
+Ocho (A) es el plazo sin prórroga; seis (B), solo la prórroga; seis meses (C) es el plazo de otros procedimientos de la Agencia.
+
+### 162
+Q: ¿Puede un departamento de la universidad ordenar al delegado de protección de datos el sentido de sus informes?
+A) Sí, si es su superior jerárquico.
+B) Sí, cuando el delegado es personal laboral.
+C) No: no recibe instrucciones en el desempeño de sus funciones y rinde cuentas al más alto nivel jerárquico.
+D) No, porque el delegado debe ser siempre externo.
+ANS: C
+EXP: El artículo 38.3 del RGPD garantiza su independencia (C).
+La jerarquía (A) o el tipo de vínculo (B) no permiten darle instrucciones; puede pertenecer a la plantilla o prestar servicios por contrato (D).
+
+### 163
+Q: Un afectado acude al delegado de protección de datos antes de reclamar ante la Agencia. ¿En qué plazo máximo debe comunicarle el delegado la decisión adoptada?
+A) Dos meses.
+B) Un mes.
+C) Diez días.
+D) Seis meses.
+ANS: A
+EXP: El artículo 37.1 fija un máximo de dos meses desde la recepción de la reclamación (A).
+Un mes (B) es el plazo cuando es la Agencia quien remite la reclamación al delegado; diez días (C), el de comunicar su designación; seis meses (D), el del procedimiento por falta de atención de derechos.
+
+### 164
+Q: ¿Cuándo puede ser removido o sancionado el delegado de protección de datos integrado en la organización por el desempeño de sus funciones?
+A) Cuando sus recomendaciones sean contrarias al criterio de la dirección.
+B) Solo si incurre en dolo o negligencia grave.
+C) Libremente, al ser un puesto de confianza.
+D) Cada dos años.
+ANS: B
+EXP: El artículo 36.2 garantiza su indemnidad salvo dolo o negligencia grave (B).
+Discrepar de la dirección (A) forma parte de su función; no es un cargo de libre remoción (C) ni hay un plazo de cese bienal (D).
+
+### 165
+Q: ¿Es obligatorio que el delegado de protección de datos tenga una certificación?
+A) Sí, expedida por la Agencia.
+B) Sí, expedida por ENAC.
+C) Sí, en las universidades públicas.
+D) No: es un medio voluntario de demostrar la cualificación.
+ANS: D
+EXP: El artículo 35 prevé mecanismos voluntarios de certificación, que tendrán en cuenta la titulación universitaria (D).
+La Agencia no expide un título obligatorio (A); ENAC acredita a las entidades de certificación (B); no hay regla especial para las universidades (C).
+
+### 166
+Q: ¿Qué característica tienen los códigos de conducta en la LO 3/2018?
+A) Son vinculantes para quienes se adhieran a ellos.
+B) Son obligatorios para todo el sector.
+C) Solo pueden promoverlos empresas privadas.
+D) Los aprueba el Ministerio de Justicia.
+ANS: A
+EXP: Son instrumentos de autorregulación vinculantes para los adheridos (A).
+No obligan a quien no se adhiere (B); también pueden promoverlos los responsables del artículo 77.1, como las universidades públicas (C); los aprueba la Agencia o la autoridad autonómica competente (D).
+
+### 167
+Q: En la escala de instrumentos de las transferencias internacionales, ¿qué se utiliza si no existe decisión de adecuación para el país de destino?
+A) Nada: la transferencia está prohibida siempre.
+B) La mera buena fe del destinatario.
+C) Garantías adecuadas, como las cláusulas contractuales tipo o las normas corporativas vinculantes.
+D) La autorización del delegado de protección de datos.
+ANS: C
+EXP: El segundo peldaño del Capítulo V del RGPD son las garantías adecuadas, y solo en su defecto se acude a las excepciones (C).
+No hay prohibición absoluta (A); la buena fe (B) no es una garantía; el delegado (D) no autoriza transferencias.
+
+### 168
+Q: Una universidad pública quiere fundar una transferencia a un país sin decisión de adecuación en un memorando de entendimiento con una universidad pública de ese país. ¿Qué exige la LO 3/2018?
+A) Solo informar a los afectados.
+B) La autorización previa de la autoridad de protección de datos.
+C) Un acuerdo del Consejo de Ministros.
+D) Nada, por ser ambas entidades públicas.
+ANS: B
+EXP: El artículo 42.1.b) exige autorización previa para las transferencias de los sujetos del artículo 77.1 fundadas en acuerdos no normativos, incluidos los memorandos (B).
+Informar a los afectados (A) no basta; el Consejo de Ministros (C) no interviene; la naturaleza pública de las partes (D) no exime.
+
+### 169
+Q: ¿A través de qué ministerio se relaciona la Agencia Española de Protección de Datos con el Gobierno?
+A) El de Universidades.
+B) El del Interior.
+C) El de Hacienda.
+D) El de Justicia.
+ANS: D
+EXP: El artículo 44 establece la relación a través del Ministerio de Justicia (D).
+Las opciones (A), (B) y (C) citan ministerios que no tienen atribuida esa relación, que en todo caso no resta independencia a la Agencia.
+
+### 170
+Q: ¿Qué mayoría exige, en primera votación, la ratificación parlamentaria de la persona propuesta para la Presidencia de la Agencia?
+A) Tres quintos de la Comisión de Justicia del Congreso.
+B) Mayoría simple del Pleno del Congreso.
+C) Dos tercios del Senado.
+D) Unanimidad de la Comisión de Justicia.
+ANS: A
+EXP: Tres quintos en primera votación o mayoría absoluta en segunda, con votos de al menos dos grupos parlamentarios (A).
+No decide el Pleno por mayoría simple (B), ni interviene el Senado (C), ni se exige unanimidad (D).
+
+### 171
+Q: ¿Ante qué órgano judicial se recurren las resoluciones de la Presidencia de la Agencia Española de Protección de Datos?
+A) El Tribunal Superior de Justicia de Madrid.
+B) Los Juzgados Centrales de lo Contencioso-administrativo.
+C) La Sala de lo Contencioso-administrativo de la Audiencia Nacional.
+D) El Tribunal Constitucional.
+ANS: C
+EXP: Ponen fin a la vía administrativa y son recurribles directamente ante la Audiencia Nacional (C).
+Ni el Tribunal Superior de Justicia (A) ni los Juzgados Centrales (B) son los designados por el artículo 48; el Tribunal Constitucional (D) no conoce de recursos contencioso-administrativos.
+
+### 172
+Q: ¿Qué representante relacionado con las universidades forma parte del Consejo Consultivo de la Agencia?
+A) Un rector elegido por el Congreso.
+B) Un experto propuesto por la Conferencia de Rectores de las Universidades Españolas.
+C) Un representante de cada universidad pública.
+D) Ninguno.
+ANS: B
+EXP: El artículo 49 incluye un experto propuesto por la CRUE (B).
+No hay un rector elegido por el Congreso (A), que designa a un diputado; tampoco una representación por universidad (C); la (D) contradice el artículo.
+
+### 173
+Q: ¿Desde cuándo son obligatorias las circulares de la Agencia?
+A) Desde su firma por la Presidencia.
+B) Desde que las ratifica el Congreso.
+C) A los seis meses de su aprobación.
+D) Una vez publicadas en el BOE.
+ANS: D
+EXP: El artículo 55 las declara obligatorias una vez publicadas en el BOE (D).
+No basta la firma (A), no necesitan ratificación parlamentaria (B) ni hay un plazo diferido de seis meses (C).
+
+### 174
+Q: ¿Cuánto pueden durar, como máximo, las actuaciones previas de investigación de la Agencia?
+A) Dieciocho meses.
+B) Doce meses.
+C) Seis meses.
+D) Tres meses.
+ANS: A
+EXP: El artículo 67.2, tras la Ley 11/2023, fija dieciocho meses (A).
+Doce (B) era el plazo anterior a la reforma y es hoy la duración máxima del procedimiento sancionador; seis (C) corresponde a los procedimientos de derechos y de apercibimiento; tres (D), a la decisión de admisión a trámite.
+
+### 175
+Q: ¿Qué sucede si la Agencia no notifica en tres meses su decisión sobre la admisión a trámite de una reclamación?
+A) Se entiende archivada.
+B) Se entiende estimada.
+C) Se entiende que prosigue la tramitación.
+D) Debe presentarse de nuevo.
+ANS: C
+EXP: El artículo 65 prevé que, sin notificación en ese plazo, prosigue la tramitación (C).
+No equivale a archivo (A) ni a estimación (B), efecto que se reserva a los seis meses del procedimiento de derechos; no hay que repetir la reclamación (D).

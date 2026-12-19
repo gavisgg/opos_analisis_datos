@@ -1,0 +1,249 @@
+### 126
+Q: ¿Qué ocurre al añadir una columna NOT NULL sin valor por defecto a una tabla que ya tiene filas?
+A) Las filas existentes reciben un cero.
+B) Se borran las filas existentes.
+C) Se crea, pero con nulos en las filas existentes.
+D) La sentencia falla, porque esas filas quedarían con un nulo prohibido.
+ANS: D
+EXP: Las filas existentes recibirían NULL en la columna nueva, lo que incumple NOT NULL (D).
+No se asigna un cero (A) sin DEFAULT; ALTER TABLE no borra filas (B); no puede admitir nulos una columna que los prohíbe (C).
+
+### 127
+Q: ¿Qué hace <code>DROP TABLE encuesta RESTRICT</code>?
+A) Rechaza el borrado si otros objetos dependen de la tabla.
+B) Borra solo las filas.
+C) Borra la tabla y los objetos que dependen de ella.
+D) Impide consultar la tabla.
+ANS: A
+EXP: RESTRICT protege frente al borrado de objetos con dependencias, como vistas o claves ajenas (A).
+Borrar solo filas (B) es DELETE o TRUNCATE; borrar también los dependientes (C) es CASCADE; no es una cuestión de permisos (D).
+
+### 128
+Q: ¿Para qué columna es menos útil un índice?
+A) Una clave ajena usada en combinaciones.
+B) Una columna «activo» con solo dos valores.
+C) El NIA de los estudiantes.
+D) El correo electrónico.
+ANS: B
+EXP: La selectividad de una columna con dos valores es muy baja: el índice apenas descarta filas (B).
+Las claves ajenas (A) y las columnas con muchos valores distintos, como el NIA (C) o el correo (D), son buenas candidatas.
+
+### 129
+Q: ¿Qué afirmación sobre CREATE INDEX es correcta?
+A) Es obligatorio para cada tabla.
+B) Forma parte del estándar ISO desde 1986.
+C) No pertenece al estándar ISO, aunque los gestores lo implementan con sintaxis parecida.
+D) Obliga a reescribir las consultas.
+ANS: C
+EXP: Los índices son del nivel físico, que el estándar deja a cada fabricante (C).
+No es obligatorio (A) ni está en el estándar (B); es transparente para las consultas (D).
+
+### 130
+Q: ¿Para qué columnas crea el gestor índices automáticamente?
+A) Para todas.
+B) Solo para las de tipo fecha.
+C) Para ninguna.
+D) Para las definidas como PRIMARY KEY o UNIQUE.
+ANS: D
+EXP: Los necesita para comprobar con rapidez la unicidad (D).
+No lo hace para todas las columnas (A) ni en función del tipo (B); la (C) ignora esa creación automática.
+
+### 131
+Q: ¿Qué diferencia hay entre una vista y una vista materializada?
+A) La materializada almacena el resultado y hay que refrescarlo.
+B) La ordinaria almacena los datos y la materializada no.
+C) La materializada es obligatoria en el estándar.
+D) Ninguna.
+ANS: A
+EXP: La materializada guarda los datos de la última actualización, con lecturas más rápidas (A).
+La (B) invierte los conceptos; la materializada es una extensión de algunos gestores (C); no son iguales (D).
+
+### 132
+Q: La vista v se define con <code>WHERE creditos = 240 WITH CHECK OPTION</code>. ¿Qué ocurre al ejecutar <code>UPDATE v SET creditos = 180 WHERE id_tit = 3</code>?
+A) Se modifica la fila y sigue viéndose en la vista.
+B) Se rechaza, porque la fila dejaría de cumplir la condición de la vista.
+C) Se modifica la fila y desaparece de la vista.
+D) Se borra la fila de la tabla.
+ANS: B
+EXP: WITH CHECK OPTION rechaza cambios cuyo resultado no sea visible en la vista (B).
+La fila no cumpliría el filtro, luego no seguiría viéndose (A); desaparecería (C) sin esa opción; un UPDATE no borra filas (D).
+
+### 133
+Q: ¿Qué ocurre con los datos al ejecutar <code>DROP VIEW v_expediente</code>?
+A) Se borran los datos que muestra la vista.
+B) Se borran las tablas base.
+C) No se pierde ninguno, porque están en las tablas base.
+D) Se copian en una tabla nueva.
+ANS: C
+EXP: La vista ordinaria solo guardaba su definición en el catálogo, no los datos (C).
+No se borran datos (A) ni tablas (B), ni se crea una copia (D).
+
+### 134
+Q: ¿Qué es INFORMATION_SCHEMA?
+A) Una tabla con contraseñas.
+B) Un diagrama entidad-relación.
+C) Un tipo de índice.
+D) El esquema estándar de vistas que describe los objetos de la base de datos.
+ANS: D
+EXP: Permite consultar los metadatos con SELECT, por ejemplo INFORMATION_SCHEMA.TABLES (D).
+No guarda contraseñas (A), no es un diagrama (B) ni una estructura de acceso (C).
+
+### 135
+Q: ¿Para qué sirve <code>CREATE DOMAIN</code>?
+A) Para definir un tipo con nombre y restricciones, reutilizable en varias tablas.
+B) Para crear un servidor de bases de datos.
+C) Para agrupar tablas de un propietario.
+D) Para conceder permisos.
+ANS: A
+EXP: Un dominio es un tipo de dato con nombre, como d_nota entre 0 y 10 (A).
+No crea servidores (B); agrupar objetos (C) es CREATE SCHEMA; los permisos (D) se dan con GRANT.
+
+### 136
+Q: ¿Por qué pueden aparecer huecos en los valores generados por una secuencia?
+A) Porque las secuencias son aleatorias.
+B) Porque un número consumido por una transacción deshecha no se reutiliza.
+C) Porque solo generan números pares.
+D) Porque se reinician cada día.
+ANS: B
+EXP: La secuencia avanza aunque la inserción se deshaga, así que no garantiza números consecutivos (B).
+No es aleatoria (A), el incremento lo fija quien la crea (C) y no se reinicia a diario (D).
+
+### 137
+Q: ¿Qué ocurre si se indica un valor para una columna <code>GENERATED ALWAYS AS IDENTITY</code>?
+A) Se usa el valor indicado.
+B) Se usa el valor indicado si es mayor que el último.
+C) El gestor lo rechaza.
+D) Se guarda un nulo.
+ANS: C
+EXP: Con ALWAYS el valor lo genera siempre el gestor (C).
+Aceptar el valor del usuario (A) es lo que permite BY DEFAULT; no depende del tamaño (B); la columna no queda nula (D).
+
+### 138
+Q: ¿Qué cláusulas son obligatorias en una consulta SELECT según el estándar?
+A) SELECT y WHERE.
+B) SELECT, FROM y ORDER BY.
+C) SELECT, FROM y WHERE.
+D) SELECT y FROM.
+ANS: D
+EXP: Las demás cláusulas son opcionales (D).
+Una consulta sin WHERE (A y C) devuelve todas las filas, y sin ORDER BY (B), en un orden no garantizado.
+
+### 139
+Q: ¿Por qué puede usarse en ORDER BY un alias definido en el SELECT?
+A) Porque el ORDER BY se evalúa después del SELECT.
+B) Porque el ORDER BY se evalúa antes del FROM.
+C) Porque los alias se aplican a toda la consulta desde el principio.
+D) No puede usarse.
+ANS: A
+EXP: En el orden lógico, el SELECT precede a la ordenación, así que el alias ya existe (A).
+El FROM es lo primero que se evalúa (B); si el alias existiera desde el principio (C), valdría también en el WHERE, y no es así; la (D) es falsa.
+
+### 140
+Q: ¿Qué devuelve <code>SELECT COUNT(*) FROM asignatura WHERE creditos BETWEEN 7 AND 5</code>?
+A) El número de asignaturas con 5, 6 o 7 créditos.
+B) 0, porque ningún valor es a la vez mayor o igual que 7 y menor o igual que 5.
+C) Un error de sintaxis.
+D) El total de asignaturas.
+ANS: B
+EXP: BETWEEN 7 AND 5 equivale a x >= 7 AND x <= 5, imposible, y COUNT(*) sobre cero filas da 0 (B).
+Los límites no se reordenan (A); la sintaxis es correcta (C); el filtro descarta todas las filas (D).
+
+### 141
+Q: ¿Qué valor NO cumple la condición <code>cod LIKE 'MAT___'</code>?
+A) MAT101.
+B) MATABC.
+C) MAT1.
+D) MAT999.
+ANS: C
+EXP: Cada guion bajo exige exactamente un carácter: hacen falta tres tras MAT, y «MAT1» solo tiene uno (C).
+MAT101 (A), MATABC (B) y MAT999 (D) tienen los tres caracteres, sean cifras o letras.
+
+### 142
+Q: ¿Cómo se buscan los textos que contienen literalmente el símbolo %?
+A) LIKE '%%%'.
+B) = '%'.
+C) LIKE '_%_'.
+D) LIKE '%!%%' ESCAPE '!'.
+ANS: D
+EXP: El carácter de escape hace que el % siguiente se lea literalmente (D).
+'%%%' (A) coincide con cualquier cadena; = '%' (B) solo con la cadena «%»; '_%_' (C), con las de dos o más caracteres.
+
+### 143
+Q: ¿Cuál es el resultado de <code>TRUE OR UNKNOWN</code>?
+A) TRUE.
+B) FALSE.
+C) UNKNOWN.
+D) Un error.
+ANS: A
+EXP: OR devuelve el mayor de los dos en el orden Falso < Desconocido < Verdadero: verdadero (A).
+Basta un operando verdadero, así que no es falso (B) ni desconocido (C); la expresión es válida (D).
+
+### 144
+Q: ¿Cuál es el resultado de <code>NOT UNKNOWN</code>?
+A) TRUE.
+B) UNKNOWN.
+C) FALSE.
+D) NULL convertido en cero.
+ANS: B
+EXP: La negación de algo desconocido sigue siendo desconocida (B).
+No se puede afirmar ni que sea verdadera (A) ni falsa (C); no hay conversión a cero (D).
+
+### 145
+Q: La subconsulta devuelve los valores 1, 2 y NULL. ¿Cuándo es verdadera la condición <code>x NOT IN (subconsulta)</code>?
+A) Cuando x es 3.
+B) Cuando x es nulo.
+C) Nunca.
+D) Siempre.
+ANS: C
+EXP: Si x está en la lista es falsa, y si no está, la comparación con NULL la hace desconocida (C).
+Con x = 3 (A) o con x nulo (B) el resultado es desconocido; la (D) es lo contrario de lo que ocurre.
+
+### 146
+Q: ¿Qué devuelve <code>NULLIF(5, 3)</code>?
+A) NULL.
+B) 3.
+C) 2.
+D) 5.
+ANS: D
+EXP: NULLIF devuelve nulo solo si los dos argumentos son iguales; si no, el primero (D).
+NULL (A) sería NULLIF(5, 5); 3 (B) es el segundo argumento; la función no resta (C).
+
+### 147
+Q: ¿Qué función NO es equivalente a COALESCE con dos argumentos?
+A) DECODE de Oracle con un solo valor.
+B) NVL de Oracle.
+C) IFNULL de MySQL.
+D) Nz de Access.
+ANS: A
+EXP: DECODE es una función condicional que compara valores, como CASE, no una sustitución de nulos (A).
+NVL (B), IFNULL (C) y Nz (D) sustituyen un nulo por el valor indicado.
+
+### 148
+Q: ¿Qué significa <code>ORDER BY 2</code>?
+A) Ordenar dos veces.
+B) Ordenar por la segunda columna de la lista del SELECT.
+C) Mostrar solo dos filas.
+D) Ordenar por la columna que se llama «2» de la tabla.
+ANS: B
+EXP: Un número en ORDER BY indica la posición en la lista del SELECT (B).
+No es una repetición (A) ni un límite de filas (C), y no se refiere a un nombre de columna (D).
+
+### 149
+Q: ¿Qué cláusula devuelve las filas 11 a 20 de un resultado ordenado?
+A) FETCH FIRST 20 ROWS ONLY
+B) OFFSET 11 ROWS FETCH FIRST 20 ROWS ONLY
+C) OFFSET 10 ROWS FETCH FIRST 10 ROWS ONLY
+D) OFFSET 20 ROWS FETCH FIRST 10 ROWS ONLY
+ANS: C
+EXP: Se saltan las 10 primeras y se toman las 10 siguientes (C).
+La (A) devuelve las filas 1 a 20; la (B), de la 12 a la 31; la (D), de la 21 a la 30.
+
+### 150
+Q: Una consulta limita a 5 filas sin ORDER BY. ¿Qué devuelve?
+A) Las cinco filas con mayor clave.
+B) Las cinco primeras insertadas, siempre.
+C) Un error.
+D) Cinco filas cualesquiera, sin garantía de cuáles.
+ANS: D
+EXP: Sin ordenación, el resultado no es determinista (D).
+No hay criterio de mayor clave (A) ni garantía del orden de inserción (B); la consulta es válida (C).

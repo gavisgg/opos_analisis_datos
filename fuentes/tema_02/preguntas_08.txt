@@ -1,0 +1,249 @@
+### 176
+Q: En DOCENTIA-UV, ¿qué calificación corresponde a 174 puntos?
+A) Notable.
+B) Mejorable.
+C) Satisfactorio.
+D) Excelente.
+ANS: C
+EXP: Los tramos son: mejorable desde 100, satisfactorio desde 150, notable desde 175 y excelente desde 190; 174 está en satisfactorio (C).
+Para notable (A) falta un punto; mejorable (B) termina antes de 150; excelente (D) exige 190.
+
+### 177
+Q: Un profesor obtiene el nivel básico favorable y 18, 22, 30 y 24 puntos en las cuatro dimensiones, en su orden. ¿Qué calificación final tiene?
+A) Excelente, con 194 puntos.
+B) Notable, con 189 puntos.
+C) Satisfactorio, con 94 puntos.
+D) Excelente, con 200 puntos.
+ANS: A
+EXP: Ninguna dimensión supera su máximo (20, 25, 35 y 30): 18 + 22 + 30 + 24 = 94; 100 + 94 = 194, excelente (A).
+La (B) suma mal; la (C) olvida los 100 puntos del nivel básico; la (D) aplica el tope de 200, que solo se alcanza con 100 o más puntos en el nivel avanzado.
+
+### 178
+Q: Un profesor suma, antes de topes, 26, 27, 38 y 33 puntos en las cuatro dimensiones. Con el nivel básico favorable, ¿cuál es su puntuación final?
+A) 224.
+B) 210.
+C) 190.
+D) 200.
+ANS: D
+EXP: Cada dimensión se recorta a su máximo: 20 + 25 + 35 + 30 = 110; la suma se recorta a 100, y 100 + 100 = 200 (D).
+224 (A) no aplica ningún tope; 210 (B) aplica solo el tope por dimensión; 190 (C) es el umbral de excelente, no el resultado.
+
+### 179
+Q: ¿Cuántos puntos obtiene en el criterio 1.1 quien imparte 12 créditos, si el máximo (10 puntos) se alcanza con 24 y se parte de 0 con 8?
+A) 5.
+B) 2,5.
+C) 4.
+D) 1,67.
+ANS: B
+EXP: 10 · (12 − 8)/(24 − 8) = 10 · 4/16 = 2,5 (B).
+5 (A) es 10 · 12/24, sin descontar los 8 créditos iniciales; 4 (C) son los créditos por encima de 8; 1,67 (D) divide los 4 créditos entre 24.
+
+### 180
+Q: Con el modelo de grupo de 50, el criterio de estudiantes atendidos va de 0 puntos (10 estudiantes) a 10 puntos (45 estudiantes). ¿Qué puntuación corresponde a una media de 31 estudiantes?
+A) 6,89.
+B) 3,50.
+C) 6,00.
+D) 4,20.
+ANS: C
+EXP: 10 · (31 − 10)/(45 − 10) = 10 · 21/35 = 6 (C).
+6,89 (A) es 31/45 · 10, sin restar el punto de partida; 3,50 (B) usa M = 70 (21/60 · 10 = 3,5), que es el del modelo de 80; 4,20 (D) divide 21 entre 50.
+
+### 181
+Q: Una profesora dirige trabajos finales por un total de 3 créditos y tiene 15 créditos de otra docencia. ¿Cuántos créditos computa en el criterio 1.1?
+A) 21.
+B) 18.
+C) 16,5.
+D) 15.
+ANS: A
+EXP: Los créditos de dirección de TFG y TFM cuentan doble: 15 + 2 × 3 = 21 (A).
+18 (B) los suma sin duplicar; 16,5 (C) los cuenta a la mitad; 15 (D) los excluye.
+
+### 182
+Q: ¿Cuántos puntos se obtienen en el criterio 1.3 por impartir por primera vez siete asignaturas durante el quinquenio?
+A) 3,5.
+B) 7.
+C) 5.
+D) 2,5.
+ANS: D
+EXP: 7 × 0,5 = 3,5, pero el criterio tiene un máximo de 2,5 puntos (D).
+3,5 (A) olvida el tope; 7 (B) asigna 1 punto por asignatura; 5 (C) es el tope de los encargos institucionales de coordinación.
+
+### 183
+Q: ¿Cuántos puntos aporta coordinar un título, con reducción de créditos, durante tres cursos del quinquenio?
+A) 1,5.
+B) 3.
+C) 5.
+D) 6.
+ANS: B
+EXP: El criterio 1.4 da 1 punto por encargo y curso, con un máximo de 5: tres cursos son 3 puntos (B).
+1,5 (A) aplica los 0,5 puntos de las «otras tareas»; 5 (C) es el máximo del criterio; 6 (D) otorga 2 puntos por curso.
+
+### 184
+Q: Un profesor ha participado en 4 proyectos-curso de innovación y ha presentado 3 comunicaciones en jornadas. ¿Cuántos puntos obtiene en el criterio 2.2?
+A) 4,8.
+B) 8.
+C) 6,3.
+D) 5,1.
+ANS: C
+EXP: 4 × 1,2 + 3 × 0,5 = 4,8 + 1,5 = 6,3, por debajo del máximo de 8 (C).
+4,8 (A) olvida las comunicaciones; 8 (B) es el tope; 5,1 (D) valora las comunicaciones como simples asistencias (0,1 cada una).
+
+### 185
+Q: Un docente ha publicado 3 materiales en abierto y mantiene 8 asignaturas-año en Aula Virtual. ¿Cuántos puntos obtiene en materiales propios (máximo 6)?
+A) 6.
+B) 8.
+C) 2.
+D) 4.
+ANS: A
+EXP: 3 × 2 + 8 × 0,25 = 6 + 2 = 8, que se recorta al máximo de 6 (A).
+8 (B) no aplica el tope; 2 (C) cuenta solo el Aula Virtual; 4 (D) no resulta de las reglas del baremo.
+
+### 186
+Q: En la dimensión de planificación, ¿cuántos puntos se asignan por la ausencia de incidencias de coordinación en los informes?
+A) 2.
+B) 10.
+C) 3.
+D) 5.
+ANS: D
+EXP: El criterio 2.5 otorga 5 puntos por la ausencia de incidencias y hasta 2 más por la encuesta (D).
+2 (A) es el máximo de la encuesta de coordinación; 10 (B) es la suma de las dos ausencias de incidencias (planificación y desarrollo); 3 (C) es el máximo de la encuesta sobre la guía docente.
+
+### 187
+Q: Una media de 3,1 en los cuatro bloques de encuesta de la dimensión de desarrollo (5 puntos cada uno), ¿cuántos puntos proporciona en total?
+A) 12,4.
+B) 6.
+C) 1,5.
+D) 10,5.
+ANS: B
+EXP: Cada bloque aporta 5 · (3,1 − 2,5)/2 = 1,5 puntos; los cuatro, 6 (B).
+12,4 (A) multiplica 3,1 por 4; 1,5 (C) es un solo bloque; 10,5 (D) toma como origen de la escala el 1 en lugar de 2,5: 20 · (3,1 − 1)/4.
+
+### 188
+Q: La media en satisfacción global de una profesora es 4,7. ¿Cuántos puntos obtiene en el criterio 4.1 (máximo 25)?
+A) 27,5.
+B) 23,5.
+C) 25.
+D) 18,8.
+ANS: C
+EXP: Desde 4,5 se alcanza el máximo, de modo que 4,7 da 25 puntos (C).
+27,5 (A) aplica la recta sin el tope: 25 · 2,2/2; 23,5 (B) es una proporción directa, 25 · 4,7/5; 18,8 (D) no corresponde a la regla.
+
+### 189
+Q: ¿Cuál es la media mínima de encuesta para obtener el 80 % de la puntuación de un indicador en DOCENTIA-UV?
+A) 4,1.
+B) 4,0.
+C) 3,6.
+D) 4,5.
+ANS: A
+EXP: (x − 2,5)/2 = 0,8, luego x = 2,5 + 1,6 = 4,1 (A).
+4,0 (B) es el 80 % de 5, pero la escala de conversión va de 2,5 a 4,5 y da solo el 75 %; 3,6 (C) da el 55 %; 4,5 (D) da el 100 %.
+
+### 190
+Q: Un profesor con un periodo evaluado de cuatro años ha recibido 32 horas de formación docente. ¿Cuántos puntos obtiene en el criterio 2.1 tras el recálculo?
+A) 3,2.
+B) 6.
+C) 2,56.
+D) 4.
+ANS: D
+EXP: 32 × 0,1 = 3,2; como el periodo es inferior a cinco años, se multiplica por 5/4: 3,2 × 1,25 = 4 (D).
+3,2 (A) omite el recálculo; 6 (B) es el máximo; 2,56 (C) multiplica por 4/5, al revés de lo que corresponde.
+
+### 191
+Q: Una tasa de éxito de los grupos de un profesor a −0,4 desviaciones típicas de la referencia, ¿cuántos puntos da en el criterio 4.3?
+A) 5.
+B) 3.
+C) 1.
+D) 0.
+ANS: B
+EXP: Entre 0 y −0,5 desviaciones típicas se asignan 3 puntos (B).
+5 (A) exige superar la referencia; 1 (C) corresponde al tramo entre −0,5 y −1; 0 (D), a desviaciones inferiores a −1.
+
+### 192
+Q: ¿Cuál es el máximo del criterio 4.2 y cuánto vale cada premio institucional?
+A) 5 puntos en total; 0,5 por premio.
+B) 25 puntos en total; 5 por premio.
+C) 10 puntos en total; 5 por premio.
+D) 10 puntos en total; 2 por premio.
+ANS: C
+EXP: El criterio de premios y reconocimientos tiene un máximo de 10 puntos, con 5 por premio institucional y 0,5 por curso con felicitaciones oficiales (C).
+0,5 (A) es el valor por curso con felicitaciones; 25 (B) es el máximo de la satisfacción global; 2 puntos (D) se asignan a cada material publicado, en otro criterio.
+
+### 193
+Q: ¿Cuántos puntos del nivel avanzado dependen, como máximo, de las encuestas del estudiantado en DOCENTIA-UV?
+A) 53.
+B) 25.
+C) 30.
+D) 45.
+ANS: A
+EXP: Materiales 3, guía 3, coordinación 2, desarrollo 20 y satisfacción global 25: 53 puntos (A).
+25 (B) es solo la satisfacción global; 30 (C) es el máximo de la dimensión de resultados y el porcentaje mínimo de la guía; 45 (D) olvida los 8 puntos de la dimensión de planificación.
+
+### 194
+Q: En el caso resuelto en el tema, una profesora obtiene 182,28 puntos. Si subiera su satisfacción global de 3,6 a 4,0 (máximo 25), ¿qué calificación tendría?
+A) Excelente, porque supera 190.
+B) Satisfactorio, porque la encuesta no cambia el tramo.
+C) No puede calcularse sin repetir toda la evaluación.
+D) Notable: sube 5 puntos, hasta 187,28.
+ANS: D
+EXP: El incremento es 25 · 0,4/2 = 5 puntos: 187,28, que sigue en notable, entre 175 y 190 (D).
+No alcanza los 190 de excelente (A); la calificación de partida ya era notable, no satisfactorio (B); basta con sumar la variación, porque la dimensión de resultados pasa de 17,75 a 22,75 y no llega a su tope (C).
+
+### 195
+Q: ¿Qué consecuencia prevé el Reglamento para una calificación «mejorable»?
+A) La pérdida del quinquenio ya reconocido.
+B) Un plan de formación personalizado.
+C) La repetición de la evaluación al año siguiente.
+D) Ninguna, porque el nivel básico es favorable.
+ANS: B
+EXP: El artículo 28 prevé un plan de formación personalizado para quien obtiene «mejorable» (B), igual que el artículo 23 para la evaluación no favorable.
+No se pierde el quinquenio, porque el básico está superado (A); no se prevé repetir la evaluación anualmente (C); sí hay consecuencia (D), y es formativa.
+
+### 196
+Q: ¿Para cuál de estos fines prevé el Manual usar la puntuación del nivel avanzado?
+A) Para fijar el salario base.
+B) Para abrir expedientes disciplinarios.
+C) Para los Premios a la Excelencia Docente del Consell Social.
+D) Para conceder sexenios de investigación.
+ANS: C
+EXP: El Manual menciona los Premios a la Excelencia Docente del Consell Social y, de forma progresiva, contratación, promoción, sabáticos, estancias y asignación económica de los departamentos (C).
+No determina el salario base (A), no tiene función disciplinaria (B) y los sexenios se refieren a la investigación, evaluada por un órgano estatal (D).
+
+### 197
+Q: ¿A quién se entrega el informe individual de evaluación docente en la UV?
+A) Solo a la persona evaluada.
+B) A la dirección del departamento y al decanato.
+C) Al estudiantado de la titulación.
+D) Se publica en la web de la Unitat de Qualitat.
+ANS: A
+EXP: El informe individual solo se entrega a la persona evaluada; se publican los resultados agregados por titulación, centro y departamento (A).
+Por ello no se distribuye al departamento o al decanato (B), ni al estudiantado (C), ni se publica en la web (D).
+
+### 198
+Q: En el curso 2024-25 se evaluó en la UV a 649 personas y el 1,2 % no superó el nivel básico. ¿Aproximadamente a cuántas personas equivale?
+A) A 16.
+B) A 12.
+C) A 78.
+D) A 8.
+ANS: D
+EXP: 0,012 × 649 = 7,8, es decir, unas 8 personas (D). Las 16 que no pudieron evaluarse son el 2,5 %.
+16 (A) corresponde a quienes no pudieron evaluarse; 12 (B) confunde el porcentaje con el número; 78 (C) desplaza la coma decimal (12 %).
+
+### 199
+Q: El informe externo de 2026 destaca como dato positivo que, del profesorado de la UV evaluado por segunda vez, mejoró el:
+A) 74 %.
+B) 63 %.
+C) 96,3 %.
+D) 30 %.
+ANS: B
+EXP: El 63 % de las personas evaluadas por segunda vez mejoró su resultado (B).
+El 74 % (A) es la cobertura, señalada como insuficiente; el 96,3 % (C), el porcentaje con nivel básico favorable en 2024-25; el 30 % (D), un mínimo de la guía del programa.
+
+### 200
+Q: ¿Cuál es la causa principal del efecto techo en los resultados del nivel avanzado de la UV?
+A) Que las encuestas tienen una escala de 1 a 5.
+B) Que la evaluación es obligatoria.
+C) Que hay criterios que consigue casi todo el mundo y que los topes permiten compensar.
+D) Que los subcomités se reparten por áreas.
+ANS: C
+EXP: Indicadores como la ausencia de incidencias puntúan al máximo a casi la totalidad, y la suma de 110 con tope de 100 permite compensar (C): la categoría excelente deja de distinguir.
+La escala de la encuesta (A) y la obligatoriedad (B) no explican la concentración en la categoría superior; el reparto por áreas (D) puede plantear diferencias entre subcomités, que es otra debilidad.

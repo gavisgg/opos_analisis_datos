@@ -1,0 +1,260 @@
+### 126
+Q: ¿Qué diferencia hay entre un array y un registro?
+A) El array es heterogéneo y el registro homogéneo.
+B) El array agrupa elementos del mismo tipo por índice; el registro, datos de distinto tipo por nombre de campo.
+C) El registro solo admite números.
+D) Ninguna.
+ANS: B
+EXP: El array es homogéneo y el registro, heterogéneo (B).
+La (A) invierte las características; un registro admite tipos variados (C); son estructuras distintas (D).
+
+### 127
+Q: ¿Qué es un puntero?
+A) El cursor de la pantalla.
+B) Un tipo de bucle.
+C) Un error de ejecución.
+D) Una variable cuyo valor es la dirección de memoria de otro dato.
+ANS: D
+EXP: Permite acceder indirectamente a un dato a través de su dirección (D).
+No tiene que ver con la pantalla (A), ni es una estructura de control (B) o un error (C).
+
+### 128
+Q: JavaScript permite <code>"12" * 3</code> y devuelve 36. ¿Qué característica ilustra?
+A) El tipado débil.
+B) El tipado estático.
+C) El tipado fuerte.
+D) La compilación cruzada.
+ANS: A
+EXP: El lenguaje convierte el texto en número sin pedirlo: tipado débil (A).
+El estático (B) se refiere a cuándo se comprueban los tipos; el fuerte (C) daría un error; la compilación cruzada (D) es otro concepto.
+
+### 129
+Q: ¿Qué lenguaje combina tipado estático y fuerte?
+A) Python.
+B) JavaScript.
+C) Java.
+D) PHP.
+ANS: C
+EXP: Java comprueba los tipos al compilar y no mezcla tipos incompatibles (C).
+Python (A) es dinámico y fuerte; JavaScript (B) y PHP (D), dinámicos y débiles.
+
+### 130
+Q: ¿Qué escribe este programa en Python?
+<pre><code>x = 7
+def f():
+    x = 2
+    return x * 3
+print(f(), x)</code></pre>
+A) 21 7
+B) 6 7
+C) 6 2
+D) 6 6
+ANS: B
+EXP: La x de la función es local: 2·3 = 6, y la global sigue valiendo 7 (B).
+21 (A) usaría la x global dentro de la función; 2 (C) y 6 (D) suponen que la global se ha modificado.
+
+### 131
+Q: ¿Qué zona de memoria guarda las variables locales y las direcciones de retorno de las llamadas?
+A) El montículo.
+B) La memoria secundaria.
+C) La zona estática.
+D) La pila.
+ANS: D
+EXP: Cada llamada reserva espacio en la pila y lo libera al volver (D).
+El montículo (A) contiene la memoria dinámica; la secundaria (B), los ficheros; la estática (C), las variables globales.
+
+### 132
+Q: ¿Qué hace un recolector de basura (garbage collector)?
+A) Libera automáticamente la memoria dinámica que ya no se usa.
+B) Borra ficheros temporales del disco.
+C) Elimina los comentarios del código.
+D) Corrige los errores lógicos.
+ANS: A
+EXP: Existe en Java, Python o R; en C, la memoria dinámica se libera a mano (A).
+No actúa sobre el disco (B), ni sobre el código fuente (C), ni sobre los errores (D).
+
+### 133
+Q: ¿Cuánto vale <code>2 ** 3 ** 2</code> en Python?
+A) 64.
+B) 36.
+C) 512.
+D) 81.
+ANS: C
+EXP: La potencia se asocia por la derecha: 3² = 9 y 2⁹ = 512 (C).
+64 (A) resulta de operar de izquierda a derecha, 8²; 36 (B) es 6²; 81 (D) es 9².
+
+### 134
+Q: ¿Cuánto vale <code>-7 % 3</code> en Python?
+A) −1.
+B) 2.
+C) 1.
+D) −2.
+ANS: B
+EXP: Python redondea el cociente hacia abajo (−3) y el resto es −7 − (−9) = 2 (B).
+−1 (A) es el resultado en C, Java o VBA, que truncan hacia cero; 1 (C) es 7 % 3; −2 (D) no corresponde a ninguno de los dos criterios.
+
+### 135
+Q: ¿Cuál es el valor de <code>NO (3 > 5) Y (2 = 2 O 1 > 4)</code>?
+A) Falso.
+B) Un número.
+C) Un error.
+D) Verdadero.
+ANS: D
+EXP: NO falso es verdadero; verdadero O falso es verdadero; verdadero Y verdadero es verdadero (D).
+No es falso (A), y una expresión lógica bien formada no da un número (B) ni un error (C).
+
+### 136
+Q: ¿Cuántas filas tiene la tabla de verdad de una expresión con cuatro variables lógicas?
+A) 16.
+B) 8.
+C) 4.
+D) 32.
+ANS: A
+EXP: Con n variables hay 2ⁿ combinaciones de verdadero y falso; con cuatro, 2⁴ = 16 (A).
+8 (B) es para tres variables, 4 (C), para dos, y 32 (D), para cinco.
+
+### 137
+Q: ¿Cuándo es verdadero <code>p XOR q</code>?
+A) Cuando los dos son verdaderos.
+B) Cuando los dos son falsos.
+C) Cuando exactamente uno de los dos es verdadero.
+D) Siempre que p sea verdadero.
+ANS: C
+EXP: La O exclusiva es verdadera si los valores son distintos (C).
+Con los dos iguales, sean verdaderos (A) o falsos (B), es falsa; si p es verdadero, depende de q (D).
+
+### 138
+Q: ¿Qué expresa la ley de absorción del álgebra de Boole?
+A) p Y (NO p) = F
+B) p O (p Y q) = p
+C) NO (NO p) = p
+D) p Y q = q Y p
+ANS: B
+EXP: Si p es verdadero, el resultado es verdadero; si es falso, p Y q también es falso: queda p (B).
+La (A) es la del complemento; la (C), la doble negación; la (D), la conmutativa.
+
+### 139
+Q: ¿Por qué <code>n != 0 and total / n > 5</code> no provoca un error cuando n es 0?
+A) Porque Python ignora las divisiones por cero.
+B) Porque total también es 0.
+C) Porque and convierte los números en texto.
+D) Porque la evaluación en cortocircuito no calcula la segunda parte.
+ANS: D
+EXP: Si la primera condición es falsa, el resultado ya está decidido y la división no se realiza (D).
+Python sí da error al dividir por cero (A); no se sabe cuánto vale total (B); no hay conversión a texto (C).
+
+### 140
+Q: ¿Qué resultado da <code>int(3.9)</code> en Python?
+A) 3.
+B) 4.
+C) 3.9.
+D) Un error.
+ANS: A
+EXP: int() trunca, es decir, elimina los decimales (A).
+4 (B) sería redondear; el resultado es entero, no 3.9 (C); la conversión de un real es válida (D).
+
+### 141
+Q: Al leer datos de un formulario, <code>"12" + "3"</code> da «123». ¿Qué ha faltado?
+A) Declarar una constante.
+B) Usar un bucle.
+C) Convertir los textos en números.
+D) Compilar el programa.
+ANS: C
+EXP: Los datos leídos como texto se concatenan; hay que usar int("12") + int("3") (C).
+Ni las constantes (A) ni los bucles (B) cambian el tipo; compilar (D) tampoco convierte los datos.
+
+### 142
+Q: ¿Cuándo se promociona un entero a real de forma implícita?
+A) Nunca.
+B) Al operar un entero con un real, como 3 + 2.0.
+C) Al guardar un real en una variable de tipo entero.
+D) Al comparar dos enteros.
+ANS: B
+EXP: Es un ensanchamiento, sin pérdida de información: el resultado es 5.0 (B).
+Sí ocurre (A); pasar de real a entero (C) es un estrechamiento, que puede perder información; al comparar enteros (D) no hace falta conversión.
+
+### 143
+Q: ¿Qué instrucción criticó Dijkstra en su carta de 1968?
+A) El bucle FOR.
+B) La selección doble.
+C) La asignación.
+D) El salto incondicional GOTO.
+ANS: D
+EXP: «Go To Statement Considered Harmful» (D). La programación estructurada la hace innecesaria.
+Los bucles (A) y las selecciones (B) son las estructuras que la sustituyen; la asignación (C) es una operación básica.
+
+### 144
+Q: ¿Qué diferencia hay entre una cadena if/elif y varios if independientes?
+A) En la primera se ejecuta como máximo una rama; en los segundos pueden ejecutarse varias.
+B) Ninguna.
+C) Los if independientes nunca se ejecutan.
+D) La cadena ejecuta siempre todas las ramas.
+ANS: A
+EXP: La cadena se detiene en la primera condición verdadera (A).
+Por eso no son equivalentes (B); los if independientes se evalúan todos (C); la cadena no recorre todas las ramas (D).
+
+### 145
+Q: ¿Qué ocurre en un switch de C si se omite break en un caso?
+A) Error de compilación.
+B) No se ejecuta ningún caso.
+C) La ejecución continúa en el caso siguiente.
+D) El bucle se hace infinito.
+ANS: C
+EXP: Es el fall-through: sin break, se siguen ejecutando las instrucciones de los casos posteriores (C).
+El programa compila (A) y sí ejecuta el caso elegido (B); no interviene ningún bucle (D).
+
+### 146
+Q: ¿Qué escribe este programa en Python?
+<pre><code>s = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        continue
+    s = s + i
+print(s)</code></pre>
+A) 15
+B) 9
+C) 6
+D) 5
+ANS: B
+EXP: Se suman solo los impares de 1 a 5: 1 + 3 + 5 = 9 (B).
+15 (A) suma todos; 6 (C), los pares; 5 (D) es el último valor de i.
+
+### 147
+Q: ¿Qué genera <code>range(2, 11, 3)</code> en Python?
+A) 2, 5, 8, 11
+B) 3, 6, 9
+C) 2, 3, 4, …, 10
+D) 2, 5, 8
+ANS: D
+EXP: Empieza en 2, avanza de 3 en 3 y excluye el 11 (D).
+Python excluye el extremo final (A); la (B) empieza en 3; la (C) ignora el paso.
+
+### 148
+Q: ¿Qué es un centinela en un bucle de lectura?
+A) Un valor especial que indica el final de los datos.
+B) El primer dato válido.
+C) Una variable que cuenta las vueltas.
+D) Un subprograma de vigilancia.
+ANS: A
+EXP: Por ejemplo, −1 para terminar de introducir notas; no debe ser un valor posible ni procesarse (A).
+No es un dato válido (B); contar vueltas (C) es función de un contador; no es un subprograma (D).
+
+### 149
+Q: ¿Cuándo se ejecuta el bloque finally de una estructura try … except … finally?
+A) Solo si hay error.
+B) Solo si no hay error.
+C) Siempre.
+D) Nunca, si hay un return.
+ANS: C
+EXP: Se ejecuta haya error o no, y sirve para cerrar ficheros o conexiones (C).
+No depende de que se produzca el error (A y B), y se ejecuta incluso si antes hay un return (D).
+
+### 150
+Q: Se escribe un bucle «mientras» sin actualizar la variable de la condición. ¿Qué suele ocurrir?
+A) El bucle no se ejecuta nunca.
+B) El bucle no termina.
+C) El bucle se ejecuta una sola vez.
+D) El compilador lo corrige.
+ANS: B
+EXP: Si la condición era verdadera, lo seguirá siendo siempre: bucle infinito (B).
+La (A) ocurriría si fuera falsa desde el principio; no hay motivo para una única vuelta (C); el compilador no corrige errores lógicos (D).
