@@ -1,0 +1,262 @@
+### 251
+Q: En VBA, ¿qué ocurre con una variable que se usa sin declarar su tipo y qué instrucción obliga a declararlas todas?
+A) Da error siempre; no existe ninguna instrucción.
+B) Es Integer; Option Base.
+C) Es de tipo Variant; Option Explicit obliga a declararlas con Dim.
+D) Es String; Option Compare.
+ANS: C
+EXP: Sin tipo declarado la variable es Variant (admite cualquier valor); Option Explicit al principio del módulo obliga a declarar todas con Dim y evita errores por nombres mal tecleados (C).
+Las opciones (A), (B) y (D) no describen el comportamiento de VBA.
+
+### 252
+Q: ¿Qué escribe este programa en Python?
+<pre><code>for i in range(1, 7):
+    if i == 3:
+        continue
+    if i == 5:
+        break
+    print(i, end=" ")</code></pre>
+A) 1 2 3 4
+B) 1 2 4
+C) 1 2 4 6
+D) 1 2
+ANS: B
+EXP: continue salta la vuelta del 3 sin escribirlo y break sale del bucle al llegar al 5: se escriben 1, 2 y 4 (B).
+La (A) ignora el continue; la (C) ignora el break; la (D) trata el continue como si fuera un break.
+
+### 253
+Q: ¿En qué zona de memoria se guardan los datos creados durante la ejecución, como objetos y listas que crecen?
+A) En la zona estática
+B) En la pila
+C) En los registros de la CPU
+D) En el montículo (heap)
+ANS: D
+EXP: La memoria dinámica está en el montículo, gestionada a mano en C (malloc/free) o por un recolector de basura en Java, Python y R (D).
+La zona estática (A) guarda globales y constantes; la pila (B), variables locales y direcciones de retorno; los registros (C) no son una zona de datos del programa.
+
+### 254
+Q: ¿Por qué se recomienda minimizar las variables globales?
+A) Porque cualquier subprograma puede modificarlas, lo que crea efectos laterales y aumenta el acoplamiento.
+B) Porque ocupan más memoria que las locales.
+C) Porque no pueden ser de tipo numérico.
+D) Porque desaparecen al salir del subprograma.
+ANS: A
+EXP: Las globales crean dependencias ocultas (efectos laterales) y aumentan el acoplamiento; la comunicación debe hacerse con parámetros (A).
+La (B) no es el motivo; la (C) es falsa; quienes desaparecen al salir (D) son las locales.
+
+### 255
+Q: En Python, ¿cuánto valen 7 // 2 y -2 ** 2?
+A) 3,5 y 4
+B) 3 y 4
+C) 3 y −4
+D) 4 y −4
+ANS: C
+EXP: // es la división entera (7 // 2 = 3) y la potencia va antes que el signo, así que -2 ** 2 = −(2²) = −4 (C).
+3,5 (A) sería la división real; 4 (A y B) exigiría escribir (-2) ** 2; 4 (D) redondea la división.
+
+### 256
+Q: ¿Cuánto vale 10 - 4 - 3?
+A) 9
+B) 3
+C) −3
+D) 17
+ANS: B
+EXP: La resta se asocia de izquierda a derecha: (10 − 4) − 3 = 3 (B).
+9 (A) sería 10 − (4 − 3); −3 (C) y 17 (D) no corresponden a ninguna agrupación válida.
+
+### 257
+Q: En Python, ¿cuánto vale -7 // 2?
+A) −3
+B) −3,5
+C) 3
+D) −4
+ANS: D
+EXP: Python redondea el cociente hacia abajo (hacia −∞): −3,5 pasa a −4 (D).
+−3 (A) es el resultado de C, Java y VBA, que truncan hacia cero; −3,5 (B) es la división real; 3 (C) pierde el signo.
+
+### 258
+Q: ¿Qué devuelven 1234 mod 10 y 1234 div 10?
+A) 4 y 123
+B) 123 y 4
+C) 1 y 234
+D) 4 y 123,4
+ANS: A
+EXP: n mod 10 da la última cifra (4) y n div 10 la quita (123) (A).
+La (B) los invierte; la (C) toma la primera cifra; div es la división entera, no da 123,4 (D).
+
+### 259
+Q: Según el álgebra de Boole, ¿cuánto vale p Y (NO p)?
+A) p
+B) Verdadero
+C) Falso
+D) NO p
+ANS: C
+EXP: Es la ley del complemento: p Y (NO p) es siempre falso, y p O (NO p) siempre verdadero (C).
+Las opciones (A) y (D) no corresponden a esta ley; verdadero (B) es el resultado de la disyunción.
+
+### 260
+Q: ¿Qué ley del álgebra de Boole expresa que p O V = V?
+A) Elemento neutro
+B) Idempotencia
+C) Absorción
+D) Elemento absorbente (dominación)
+ANS: D
+EXP: Con O, el verdadero es el elemento absorbente o de dominación: p O V = V; con Y, lo es el falso (D).
+El elemento neutro (A) sería p O F = p; la idempotencia (B), p O p = p; la absorción (C), p O (p Y q) = p.
+
+### 261
+Q: ¿Cuál es la condición contraria de nota > 5?
+A) nota < 5
+B) nota <= 5
+C) nota >= 5
+D) nota <> 5
+ANS: B
+EXP: Lo contrario de > es <=: si la nota no es mayor que 5, es menor o igual (B).
+La (A) olvida el 5; la (C) incluye valores que cumplen la original; la (D) incluye los mayores que 5.
+
+### 262
+Q: Un bucle de validación debe repetir la lectura mientras la nota no esté entre 0 y 10. ¿Qué condición se escribe?
+A) Mientras nota >= 0 Y nota <= 10
+B) Mientras nota < 0 Y nota > 10
+C) Mientras nota < 0 O nota > 10
+D) Mientras nota > 0 O nota < 10
+ANS: C
+EXP: Por De Morgan, la negación de (nota >= 0 Y nota <= 10) es (nota < 0 O nota > 10) (C).
+La (A) repetiría con los datos correctos; la (B) nunca se cumple; la (D) es casi siempre verdadera.
+
+### 263
+Q: ¿Qué operadores NO evalúan en cortocircuito?
+A) and y or de Python
+B) && y || de Java
+C) && y || de R
+D) And y Or de VBA
+ANS: D
+EXP: And y Or de VBA no evalúan en cortocircuito, como tampoco & y | de R, que operan elemento a elemento (D).
+Los de (A), (B) y (C) sí se detienen cuando el resultado ya está decidido.
+
+### 264
+Q: ¿Qué devuelven en Python round(2.5) y round(3.5)?
+A) 2 y 4, porque los empates se redondean al par más cercano
+B) 3 y 4
+C) 2 y 3
+D) 3 y 3
+ANS: A
+EXP: Python, R y la función Round de VBA aplican el redondeo «del banquero»: a mitad se va al par más cercano, 2 y 4 (A).
+3 y 4 (B) es el redondeo escolar, como el de REDONDEAR en la hoja de Excel; las opciones (C) y (D) truncan o redondean mal.
+
+### 265
+Q: ¿Qué función de VBA convierte explícitamente un valor a entero?
+A) as.integer()
+B) int()
+C) CInt()
+D) (int) x
+ANS: C
+EXP: En VBA el casting se hace con CInt(), CDbl() o CStr() (C).
+as.integer() (A) es de R; int() (B), de Python; (int) x (D), de C y Java.
+
+### 266
+Q: ¿Qué escribe este fragmento?
+<pre><code>n ← 472
+suma ← 0
+Mientras n > 0 hacer
+    suma ← suma + (n mod 10)
+    n ← n div 10
+FinMientras
+Escribir suma</code></pre>
+A) 13
+B) 472
+C) 2
+D) 47
+ANS: A
+EXP: El bucle suma las cifras: 2 + 7 + 4 = 13, en tres vueltas (A).
+472 (B) es el número inicial; 2 (C) solo cuenta la primera vuelta; 47 (D) es el valor de n tras la primera vuelta.
+
+### 267
+Q: En el bucle anterior (n = 472, tres vueltas), ¿cuántas veces se evalúa la condición n > 0?
+A) 3
+B) 2
+C) 4
+D) 1
+ANS: C
+EXP: La condición se comprueba antes de cada vuelta y una vez más, cuando 0 > 0 es falsa y el bucle termina: 4 veces (C).
+3 (A) son las vueltas del cuerpo; 2 (B) y 1 (D) no corresponden.
+
+### 268
+Q: ¿Qué lista genera list(range(5, 0, -2)) en Python?
+A) [5, 3, 1, 0]
+B) [5, 3]
+C) [0, 2, 4]
+D) [5, 3, 1]
+ANS: D
+EXP: Con paso −2 se empieza en 5 y se desciende sin llegar al 0, que se excluye: [5, 3, 1] (D).
+La (A) incluye el extremo excluido; la (B) se detiene antes de tiempo; la (C) va en sentido ascendente.
+
+### 269
+Q: ¿Cuántas veces se ejecuta la instrucción interior si i va de 1 a 6 y, dentro, j va de 1 a i?
+A) 36
+B) 21
+C) 12
+D) 6
+ANS: B
+EXP: El total es 1 + 2 + … + 6 = n(n + 1)/2 = 6 · 7/2 = 21 (B).
+36 (A) supondría bucles independientes de 6 vueltas; 12 (C) y 6 (D) no corresponden.
+
+### 270
+Q: ¿Qué afirmación sobre la conversión entre bucles es correcta?
+A) Todo «para» puede escribirse como un «mientras», porque es un «mientras» con contador.
+B) Un «mientras» no puede reescribirse nunca.
+C) «Repetir A hasta que c» equivale a «mientras c hacer A».
+D) Todo «mientras» puede escribirse siempre como un «para» de vueltas fijas.
+ANS: A
+EXP: Un «para» es un «mientras» con contador; lo contrario no siempre es posible si el «para» tiene vueltas fijas (A).
+La (B) es falsa; «repetir A hasta que c» equivale a «A; mientras no c hacer A», no a la (C); la (D) es lo que no siempre es posible.
+
+### 271
+Q: ¿Qué mecanismo de R corresponde al try … except de Python para tratar excepciones?
+A) On Error
+B) tryCatch
+C) finally
+D) next
+ANS: B
+EXP: En R las excepciones se tratan con tryCatch; en VBA, con On Error (B).
+On Error (A) es de VBA; finally (C) es el bloque que se ejecuta siempre; next (D) es el continue de R.
+
+### 272
+Q: ¿Qué devuelve una función de R?
+A) Siempre NULL.
+B) Nada, porque en R solo hay procedimientos.
+C) El valor de la última expresión evaluada.
+D) El primer argumento.
+ANS: C
+EXP: En R todos los subprogramas son funciones y devuelven el valor de la última expresión evaluada (C).
+NULL (A) no es la regla; en R no hay procedimientos (B); la (D) no tiene base.
+
+### 273
+Q: ¿Cuántas características de calidad del producto tiene la versión de 2023 de la norma ISO/IEC 25010?
+A) Ocho, las mismas que en 2011
+B) Siete
+C) Diez
+D) Nueve: añade la safety (protección frente a daños a personas o bienes)
+ANS: D
+EXP: La versión de 2011 tenía ocho características; la de 2023 tiene nueve, porque añade la safety, y además renombra la usabilidad (capacidad de interacción) y la portabilidad (flexibilidad) (D).
+Ocho (A) es la versión de 2011; las opciones (B) y (C) no corresponden a ninguna versión.
+
+### 274
+Q: ¿Cuál es el mejor nivel de cohesión de un módulo y cuál el peor?
+A) Mejor la funcional; peor la coincidental
+B) Mejor la coincidental; peor la funcional
+C) Mejor la de datos; peor la de contenido
+D) Mejor la de contenido; peor la de datos
+ANS: A
+EXP: La mejor cohesión es la funcional (un módulo, una tarea) y la peor, la coincidental (A).
+La (B) los invierte; datos y contenido (C, D) son niveles de acoplamiento, no de cohesión.
+
+### 275
+Q: ¿Cómo se clasifica la recursividad de Fibonacci, F(n) = F(n − 1) + F(n − 2)?
+A) Lineal, porque hace una sola llamada
+B) Múltiple, porque hace varias llamadas
+C) Indirecta
+D) Iterativa
+ANS: B
+EXP: Fibonacci hace dos llamadas en cada paso: recursividad múltiple; el factorial, con una sola llamada, es lineal (B).
+La lineal (A) es la del factorial; la indirecta (C) es f → g → f; iterativa (D) no es un tipo de recursividad.

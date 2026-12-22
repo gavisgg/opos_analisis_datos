@@ -1,0 +1,249 @@
+### 276
+Q: En una encuesta presencial, un entrevistador sugiere sin darse cuenta las respuestas con su tono de voz. Según el enfoque del error total de encuesta, ¿qué tipo de error es?
+A) De muestreo.
+B) De medida.
+C) De cobertura.
+D) De procesamiento.
+ANS: B
+EXP: El error de medida se produce cuando la respuesta no refleja el valor verdadero por la redacción, el entrevistador, el informante o el modo; se reduce con pretest, buena redacción y formación (B).
+El de muestreo se debe a observar solo una parte (A); el de cobertura, a un marco que no coincide con la población (C), y el de procesamiento, a la grabación o la codificación (D).
+
+### 277
+Q: ¿Qué diferencia hay entre los errores aleatorios y los sistemáticos de una encuesta?
+A) Los aleatorios producen sesgo; los sistemáticos se compensan.
+B) Los dos se eliminan aumentando la muestra.
+C) Los sistemáticos solo aparecen en el muestreo no probabilístico.
+D) Los aleatorios se compensan y aumentan la varianza; los sistemáticos van siempre en el mismo sentido y producen sesgo.
+ANS: D
+EXP: Los errores aleatorios van unas veces por exceso y otras por defecto: se compensan y aumentan la varianza. Los sistemáticos van siempre en el mismo sentido y producen sesgo. Ambos se resumen en \(ECM = \text{varianza} + \text{sesgo}^2\) (D).
+(A) invierte las definiciones. Más muestra no corrige un sesgo (B), y los sistemáticos pueden aparecer en cualquier diseño, por ejemplo por no respuesta (C).
+
+### 278
+Q: Se selecciona una muestra de 1.000 personas; 50 resultan no elegibles porque ya no pertenecen a la población, y se obtienen 380 cuestionarios válidos. ¿Cuál es la tasa de respuesta?
+A) 40 %.
+B) 38 %.
+C) 43 %.
+D) 62 %.
+ANS: A
+EXP: Tasa de respuesta = cuestionarios válidos / personas elegibles de la muestra × 100 = \(380/(1.000 - 50) = 380/950 = 40\,\%\) (A).
+38 % divide entre toda la muestra, incluidas las no elegibles (B); 43 % no corresponde a la fórmula (C), y 62 % es aproximadamente el porcentaje de no respuesta sobre la muestra total (D).
+
+### 279
+Q: En la población hay un 50 % de estudiantes de grado y un 50 % de máster, pero entre quienes responden son el 80 % y el 20 %. Las medias son 4,2 en grado y 3,4 en máster. ¿Cuál es la media ponderada?
+A) 4,04.
+B) 3,4.
+C) 3,8.
+D) 4,2.
+ANS: C
+EXP: La ponderación devuelve a cada grupo su peso en la población: \(0{,}5\cdot4{,}2 + 0{,}5\cdot3{,}4 = 3{,}8\). Los pesos son \(0{,}5/0{,}8 = 0{,}625\) para grado y \(0{,}5/0{,}2 = 2{,}5\) para máster (C).
+4,04 es la media sin ponderar, \(0{,}8\cdot4{,}2 + 0{,}2\cdot3{,}4\) (A); 3,4 y 4,2 son las medias de cada grupo por separado (B, D).
+
+### 280
+Q: ¿Qué limitación tiene la ponderación por postestratificación?
+A) Solo puede aplicarse con una variable.
+B) No corrige que dentro de cada grupo respondan los más descontentos, y los pesos muy grandes aumentan la varianza.
+C) Elimina siempre el sesgo de no respuesta.
+D) Exige que todos los pesos sean mayores que 1.
+ANS: B
+EXP: La ponderación corrige las diferencias de composición entre grupos, pero no que dentro de cada grupo respondan, por ejemplo, los más descontentos; además, los pesos muy grandes aumentan la varianza (B).
+Con varias variables se usa el raking (A). Por esa limitación no elimina siempre el sesgo (C), y los pesos son menores que 1 en los grupos sobrerrepresentados (D).
+
+### 281
+Q: Los estudiantes de primer curso dejan más a menudo en blanco las preguntas sobre prácticas, y el curso de cada estudiante es conocido. ¿Qué mecanismo de pérdida de datos es?
+A) MCAR (completamente al azar).
+B) MNAR (no al azar).
+C) No es un mecanismo de pérdida.
+D) MAR (al azar).
+ANS: D
+EXP: En el mecanismo MAR la pérdida depende de otras variables observadas (el curso), no del valor que falta (D).
+En el MCAR la pérdida no depende de nada, como un fallo informático (A); en el MNAR depende del propio valor que falta, como cuando los muy insatisfechos no contestan la satisfacción (B). Sí hay pérdida de datos (C).
+
+### 282
+Q: ¿En qué situación es correcta la eliminación por lista (listwise), que excluye a quien le falte algún dato?
+A) Solo cuando los datos faltan completamente al azar (MCAR).
+B) Siempre, porque es la más sencilla.
+C) Solo cuando los datos son MNAR.
+D) Nunca, porque reduce la varianza.
+ANS: A
+EXP: La eliminación por lista es sencilla y pierde muestra; solo es correcta cuando los datos faltan completamente al azar (MCAR) (A).
+Que sea sencilla no la hace siempre correcta (B). Con MNAR produce sesgo (C), y lo que reduce artificialmente la varianza es la imputación por la media (D).
+
+### 283
+Q: ¿En qué consiste la imputación por donante (hot-deck)?
+A) En sustituir el valor perdido por la media de la variable.
+B) En generar varios ficheros completos y combinar sus análisis.
+C) En copiar el valor de una persona parecida que sí ha respondido.
+D) En eliminar a quien no ha respondido a todas las preguntas.
+ANS: C
+EXP: La imputación por donante (hot-deck) copia el valor de una persona parecida; como la imputación por regresión, es mejor que la media, pero subestima la incertidumbre si se hace una sola vez (C).
+Sustituir por la media es la imputación por la media (A); generar varios ficheros, la imputación múltiple (B), y eliminar a quien no responde todo, la eliminación por lista (D).
+
+### 284
+Q: Según la concepción actual (Messick), ¿cómo debe entenderse la validez?
+A) Como tres tipos de validez distintos e independientes: contenido, criterio y constructo.
+B) Como un concepto unitario, cuestión de grado, con distintas fuentes de evidencia.
+C) Como una propiedad que el cuestionario tiene o no tiene, de todo o nada.
+D) Como sinónimo de fiabilidad.
+ANS: B
+EXP: La validez es un concepto unitario (Messick): no hay «tipos», sino distintas fuentes de evidencia; además es cuestión de grado y se refiere a la interpretación de las puntuaciones para un uso (B).
+La clasificación clásica en contenido, criterio y constructo sigue usándose, pero no como tipos independientes (A). No es de todo o nada (C) ni sinónimo de fiabilidad (D).
+
+### 285
+Q: En la teoría clásica de los tests, ¿qué es la puntuación verdadera V?
+A) La puntuación más alta que obtiene la persona.
+B) La puntuación observada menos la media del grupo.
+C) La puntuación obtenida en la primera aplicación.
+D) La media que tendría la persona si se la midiera infinitas veces en las mismas condiciones.
+ANS: D
+EXP: En el modelo \(X = V + E\), la puntuación verdadera es la media que tendría la persona si se la midiera infinitas veces en las mismas condiciones (D).
+No es la puntuación máxima (A); restar la media del grupo da una desviación, no la puntuación verdadera (B), y la primera aplicación también contiene error (C).
+
+### 286
+Q: Una escala tiene una varianza observada de 36 y un coeficiente de fiabilidad de 0,84. ¿Cuánto vale la varianza de los errores?
+A) 30,24.
+B) 5,76.
+C) 2,4.
+D) 6.
+ANS: B
+EXP: Como \(r = 1 - s_E^2/s_X^2\), la varianza de error es \(s_X^2(1-r) = 36\cdot0{,}16 = 5{,}76\); el 16 % de la varianza es error (B).
+30,24 es la varianza verdadera, \(36\cdot0{,}84\) (A); 2,4 es el error típico de medida, la raíz de 5,76 (C), y 6 es la desviación típica observada (D).
+
+### 287
+Q: Una escala de satisfacción obtiene una fiabilidad de 0,97. ¿Qué conviene sospechar?
+A) Que hay ítems redundantes.
+B) Que hay ítems invertidos sin recodificar.
+C) Que la escala no es fiable.
+D) Que el grupo es demasiado homogéneo.
+ANS: A
+EXP: Por encima de 0,95 conviene sospechar que hay ítems redundantes, que repiten lo mismo con otras palabras (A).
+Los ítems invertidos sin recodificar bajan la fiabilidad, incluso por debajo de 0 (B). Un 0,97 es una fiabilidad muy alta (C), y un grupo homogéneo la reduciría (D).
+
+### 288
+Q: De 10 expertos, exactamente 5 consideran esencial un ítem. ¿Cuánto vale su razón de validez de contenido (CVR) de Lawshe?
+A) 0,5.
+B) 1.
+C) 0.
+D) −1.
+ANS: C
+EXP: \(CVR = \frac{n_e - N/2}{N/2} = \frac{5 - 5}{5} = 0\): la CVR vale 0 cuando lo considera esencial exactamente la mitad de los expertos (C).
+0,5 es la proporción de expertos, no la CVR (A). La CVR vale 1 si todos lo consideran esencial (B) y −1 si no lo considera ninguno (D).
+
+### 289
+Q: ¿Por qué debe calcularse e informarse la fiabilidad en cada aplicación de un cuestionario?
+A) Porque cambia cada vez que se modifica la redacción del informe.
+B) Porque no es una propiedad del cuestionario, sino de las puntuaciones obtenidas en un grupo concreto.
+C) Porque la normativa obliga a cambiar el cuestionario cada año.
+D) Porque solo puede calcularse con test-retest.
+ANS: B
+EXP: La fiabilidad depende, entre otros factores, de la variabilidad del grupo: no es una propiedad del cuestionario, sino de las puntuaciones obtenidas en una aplicación concreta (B).
+El informe no influye en ella (A); no hay obligación de cambiar el cuestionario cada año, y eso dificultaría las comparaciones (C). Puede estimarse con varios métodos, como alfa (D).
+
+### 290
+Q: En el método test-retest, ¿qué intervalo es el habitual entre las dos aplicaciones y para qué características es apropiado?
+A) Un día; para cualquier característica.
+B) Seis meses; para características que cambian rápidamente.
+C) Ningún intervalo: las dos aplicaciones son simultáneas.
+D) De dos a cuatro semanas; solo para características estables.
+ANS: D
+EXP: Lo habitual son dos a cuatro semanas: con un intervalo corto se recuerdan las respuestas y la fiabilidad se infla; con uno largo la característica puede cambiar de verdad. Solo es apropiado para características estables (D).
+Un día favorece el recuerdo (A); seis meses dejan cambiar la característica (B), y sin intervalo no hay estabilidad que estimar (C).
+
+### 291
+Q: Una escala de satisfacción con la tutoría obtiene puntuaciones claramente más altas entre quienes han usado la tutoría que entre quienes no, como predice la teoría. ¿Qué evidencia aporta?
+A) Evidencia de validez de constructo por grupos conocidos.
+B) Fiabilidad test-retest.
+C) Validez aparente.
+D) Validez de contenido.
+ANS: A
+EXP: Entre las evidencias de validez de constructo figura la de grupos conocidos: el cuestionario diferencia grupos que en teoría deben diferir (A).
+El test-retest mide la estabilidad de las puntuaciones (B). La validez aparente es la impresión de quien contesta (C), y la de contenido se estudia con el juicio de expertos (D).
+
+### 292
+Q: Una escala de 20 ítems tiene una fiabilidad de 0,80. Si se reduce a 10 ítems equivalentes, ¿qué fiabilidad cabe esperar según Spearman-Brown?
+A) 0,40.
+B) 0,80.
+C) 0,67.
+D) 0,89.
+ANS: C
+EXP: Con \(k = 0{,}5\): \(R = \frac{kr}{1+(k-1)r} = \frac{0{,}5\cdot0{,}8}{1 - 0{,}5\cdot0{,}8} = \frac{0{,}4}{0{,}6} = 0{,}67\). Acortar la escala reduce la fiabilidad, pero menos que a la mitad (C).
+0,40 divide la fiabilidad por dos (A); 0,80 supone que no cambia (B), y 0,89 es la fiabilidad de duplicar la escala, no de reducirla (D).
+
+### 293
+Q: En el método de las dos mitades, la varianza de la diferencia entre mitades es 5 y la varianza del total, 25. ¿Cuánto vale la fiabilidad con la fórmula de Rulon?
+A) 0,2.
+B) 0,8.
+C) 0,89.
+D) 5.
+ANS: B
+EXP: La fórmula de Rulon es \(1 - \frac{s_d^2}{s_X^2} = 1 - \frac{5}{25} = 0{,}8\); no exige varianzas iguales en las mitades y da el mismo resultado que la de Guttman–Flanagan (B).
+0,2 es el cociente sin restarlo de 1 (A); 0,89 aplica después Spearman-Brown, que Rulon no necesita (C), y 5 es el cociente invertido (D).
+
+### 294
+Q: Si los ítems de una escala no tuvieran ninguna relación entre sí, ¿cuánto valdría el alfa de Cronbach?
+A) 1.
+B) \(k/(k-1)\).
+C) 0,5.
+D) 0.
+ANS: D
+EXP: La varianza del total es la suma de las varianzas de los ítems más las covarianzas. Sin relación, las covarianzas son 0, \(s_T^2 = \sum s_i^2\) y \(\alpha = \frac{k}{k-1}(1 - 1) = 0\) (D).
+Alfa se acerca a 1 cuanto más varían juntos los ítems (A). \(k/(k-1)\) es solo el factor de la fórmula (B), y 0,5 no corresponde a este caso (C).
+
+### 295
+Q: Un cuestionario mide tres dimensiones distintas (docencia, organización e instalaciones). ¿Cómo debe calcularse el alfa de Cronbach?
+A) Un alfa para cada dimensión, no uno global.
+B) Un único alfa con todos los ítems.
+C) Solo para la dimensión con más ítems.
+D) No puede calcularse alfa en cuestionarios multidimensionales.
+ANS: A
+EXP: Si el cuestionario tiene varias dimensiones se calcula un alfa para cada una, no uno global: con muchos ítems, un alfa global puede salir alto aunque mezcle dimensiones (A).
+Por eso no conviene un único alfa (B). Hay que calcularlo para todas las dimensiones (C), y sí se puede calcular, dimensión a dimensión (D).
+
+### 296
+Q: En un análisis factorial confirmatorio, el factor A tiene AVE = 0,49 y el B, AVE = 0,64; la correlación entre ellos es 0,75. ¿Qué indica el criterio de Fornell-Larcker?
+A) Hay validez discriminante, porque las dos AVE son positivas.
+B) Hay validez discriminante, porque √AVE de B (0,80) supera 0,75.
+C) No hay validez discriminante, porque √AVE de A (0,70) no supera la correlación (0,75).
+D) El criterio no se aplica a dos factores.
+ANS: C
+EXP: El criterio exige que la raíz de la AVE de cada factor supere la correlación entre ellos. \(\sqrt{0{,}49} = 0{,}70\) es menor que 0,75 para A, así que no hay validez discriminante. Además, la AVE de A no llega a 0,50 (C).
+Que sean positivas no basta (A), y no basta que cumpla uno de los factores (B). El criterio se aplica precisamente a pares de factores (D).
+
+### 297
+Q: Dos codificadoras obtienen una kappa de Cohen de −0,10 al clasificar comentarios. ¿Qué significa?
+A) Que el acuerdo es casi perfecto.
+B) Que el acuerdo es peor que el esperable por azar.
+C) Que hay un error de cálculo, porque kappa no puede ser negativa.
+D) Que el acuerdo es exactamente el esperable por azar.
+ANS: B
+EXP: Kappa vale 1 con acuerdo perfecto, 0 si el acuerdo es el esperable por azar, y es negativa si el acuerdo es peor que el del azar (B).
+Por eso no indica un acuerdo casi perfecto (A). Kappa sí puede ser negativa (C), y el acuerdo igual al azar corresponde a 0 (D).
+
+### 298
+Q: En la Universitat de València, ¿con qué periodicidad se encuesta al personal técnico, de gestión y de administración y servicios (PTGAS), y cuál es su riesgo principal?
+A) Cada tres años; los grupos pequeños comprometen el anonimato.
+B) Cada curso; el doble papel de informante y evaluado.
+C) Al depositar el título; la memoria y la localización posterior.
+D) Al inicio, a mitad y al final de los estudios; la no respuesta.
+ANS: A
+EXP: El PTGAS se encuesta cada tres años, y el riesgo principal son los grupos pequeños, que comprometen el anonimato (A).
+Cada curso, y con el doble papel de informante y evaluado, se encuesta al profesorado (B). Al depositar el título, a las personas egresadas (C), y al inicio, a mitad y al final, al estudiantado de grado (D).
+
+### 299
+Q: En el análisis de ítems, uno de ellos tiene una correlación elemento-total corregida de 0,25. Según la orientación habitual, ¿qué se hace?
+A) Se conserva sin más, porque supera 0.
+B) Se elimina obligatoriamente.
+C) Se recodifica como ítem invertido.
+D) Se revisa: entre 0,20 y 0,30 el ítem es dudoso.
+ANS: D
+EXP: Se pide una correlación elemento-total corregida de al menos 0,30; entre 0,20 y 0,30 el ítem se revisa, y por debajo de 0,20 se elimina (D).
+Superar 0 no basta (A). La eliminación corresponde a valores menores que 0,20 (B), y la recodificación se plantea ante correlaciones negativas, no ante una positiva baja (C).
+
+### 300
+Q: En una evaluación docente, responden 10 estudiantes de un grupo de 50. ¿Cuál es aproximadamente el margen de error al 95 % de una proporción, con p = 0,5 y la corrección por población finita?
+A) ±5 %.
+B) ±10 %.
+C) ±28 %.
+D) ±50 %.
+ANS: C
+EXP: \(e = 1{,}96\sqrt{\frac{0{,}25}{10}}\sqrt{\frac{40}{49}} = 1{,}96\cdot0{,}158\cdot0{,}904 = 0{,}28\): unos ±28 puntos porcentuales, suponiendo además que respondieran al azar (C).
+±5 % exigiría unas 385 respuestas en una población grande (A). ±10 % y ±50 % no corresponden a la fórmula (B, D). El umbral del 20 % y las 5 encuestas es administrativo, no estadístico.

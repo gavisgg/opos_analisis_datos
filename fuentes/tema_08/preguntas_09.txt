@@ -1,0 +1,249 @@
+### 201
+Q: Estudiar la correlación entre la nota de acceso y la nota media del primer curso, sin ninguna otra variable, es un análisis:
+A) Univariante, porque solo hay una población.
+B) Bivariante, porque analiza la relación entre dos variables.
+C) Multivariante, porque intervienen al menos dos variables.
+D) De interdependencia multivariante, como el análisis factorial.
+ANS: B
+EXP: El análisis bivariante estudia la relación entre dos variables (una correlación, una tabla de contingencia); el multivariante exige tres o más variables analizadas a la vez (B).
+El univariante analiza una sola variable (A); con dos variables no se habla aún de multivariante (C) ni de una técnica de interdependencia como el factorial (D).
+
+### 202
+Q: En las encuestas de satisfacción, ¿cuándo se tratan habitualmente como cuantitativos los ítems de tipo Likert, que en rigor son ordinales?
+A) Nunca: siempre deben analizarse como nominales.
+B) Solo cuando tienen dos categorías.
+C) Cuando tienen cinco o más categorías.
+D) Solo cuando se ha comprobado que siguen una distribución normal.
+ANS: C
+EXP: Los ítems Likert (1–5 o 0–10) son en rigor ordinales, pero en la práctica de las encuestas se tratan como cuantitativos cuando tienen cinco o más categorías (C).
+No son nominales (A); con dos categorías la variable es dicotómica (B), y la práctica descrita no depende de un contraste de normalidad (D).
+
+### 203
+Q: Se recogen 8 variables de satisfacción en 120 estudiantes. ¿De qué orden es la matriz de datos X?
+A) 8 × 120.
+B) 120 × 120.
+C) 8 × 8.
+D) 120 × 8.
+ANS: D
+EXP: La matriz de datos tiene una fila por individuo (\(n = 120\)) y una columna por variable (\(p = 8\)): es de orden \(n\times p = 120\times 8\) (D).
+8 × 120 invierte filas y columnas (A); 120 × 120 no corresponde a nada (B), y 8 × 8 es el orden de las matrices de covarianzas o correlaciones (C).
+
+### 204
+Q: Una matriz de covarianzas de tres variables tiene en la diagonal 4, 9 y 2, y fuera de ella las covarianzas 1,5; −2 y 0,8. ¿Cuál es la varianza total?
+A) 15.
+B) 15,6.
+C) 3.
+D) 5.
+ANS: A
+EXP: La varianza total es la traza de S, la suma de su diagonal, que contiene las varianzas: \(4 + 9 + 2 = 15\) (A).
+15,6 suma también las covarianzas, que no forman parte de la traza (B); 3 es el número de variables, la traza de R (C), y 5 es la media de las varianzas (D).
+
+### 205
+Q: ¿Qué relación existe entre la matriz de correlaciones R y la de covarianzas S?
+A) R es la inversa de S.
+B) R es la matriz de covarianzas de las variables tipificadas.
+C) R se obtiene dividiendo S por el número de casos.
+D) R es la traspuesta de S.
+ANS: B
+EXP: R es la matriz de covarianzas de las variables tipificadas; por eso analizar R equivale a dar a todas las variables la misma importancia (B).
+R no es la inversa de S (A), no resulta de dividir S por \(n\) (C), y la traspuesta de S es la propia S, porque es simétrica (D).
+
+### 206
+Q: ¿Cuál es la inversa de la matriz \(A = \begin{pmatrix}4&2\\1&3\end{pmatrix}\)?
+A) \(\dfrac{1}{10}\begin{pmatrix}4&-2\\-1&3\end{pmatrix}\)
+B) \(\dfrac{1}{14}\begin{pmatrix}3&-2\\-1&4\end{pmatrix}\)
+C) \(\dfrac{1}{10}\begin{pmatrix}3&-2\\-1&4\end{pmatrix}\)
+D) \(\dfrac{1}{10}\begin{pmatrix}3&2\\1&4\end{pmatrix}\)
+ANS: C
+EXP: El determinante es \(ad - bc = 12 - 2 = 10\); la inversa intercambia a y d y cambia el signo de b y c: \(\frac{1}{10}\begin{pmatrix}3&-2\\-1&4\end{pmatrix}\) (C).
+(A) no intercambia la diagonal; (B) usa \(ad + bc = 14\) como determinante, y (D) no cambia el signo de los elementos de fuera de la diagonal.
+
+### 207
+Q: ¿Qué afirmación sobre las operaciones con matrices es correcta?
+A) El producto de matrices es siempre conmutativo.
+B) El producto de una matriz por su inversa es la matriz nula.
+C) En general, el producto \(AB\) no es igual a \(BA\).
+D) Solo pueden multiplicarse matrices cuadradas.
+ANS: C
+EXP: El producto de matrices no es conmutativo: en general \(AB \ne BA\) (C).
+Por eso es falso que sea siempre conmutativo (A). \(AA^{-1}\) es la identidad \(I\), que hace el papel del 1, no la matriz nula (B), y también se multiplican matrices rectangulares, como una matriz por un vector (D).
+
+### 208
+Q: El determinante de una matriz de correlaciones es exactamente 0. ¿Qué consecuencia tiene?
+A) Las variables no están correlacionadas entre sí.
+B) La matriz es la identidad.
+C) Todas las correlaciones son negativas.
+D) La matriz es singular: no tiene inversa (multicolinealidad perfecta).
+ANS: D
+EXP: Si \(|R| = 0\) la matriz es singular: no tiene inversa y muchas técnicas no se pueden aplicar. Es el caso de la multicolinealidad perfecta, cuando alguna variable es combinación de otras (D).
+Variables incorrelacionadas dan \(|R| = 1\) (A), igual que la identidad (B); un determinante nulo nada dice del signo de las correlaciones (C).
+
+### 209
+Q: ¿Cuáles son los autovalores de la matriz \(\begin{pmatrix}5&2\\2&2\end{pmatrix}\)?
+A) 6 y 1.
+B) 5 y 2.
+C) 7 y 6.
+D) 4 y 3.
+ANS: A
+EXP: La ecuación característica es \((5-\lambda)(2-\lambda) - 4 = \lambda^2 - 7\lambda + 6 = 0\), con raíces 6 y 1. Comprobación: suman 7, la traza, y su producto es 6, el determinante (A).
+5 y 2 son los elementos de la diagonal (B); 7 y 6 son la traza y el determinante (C), y 4 y 3 suman 7 pero su producto no es 6 (D).
+
+### 210
+Q: El primer autovector de una matriz de covarianzas tiene la dirección (3, 4). ¿Cómo se expresa con longitud uno?
+A) (3; 4).
+B) (0,6; 0,8).
+C) (0,75; 1).
+D) (0,43; 0,57).
+ANS: B
+EXP: Se divide cada coordenada por la longitud, \(\sqrt{3^2+4^2} = 5\): (0,6; 0,8). Comprobación: \(0{,}36 + 0{,}64 = 1\) (B).
+(3; 4) tiene longitud 5 (A); (0,75; 1) divide por 4 (C), y (0,43; 0,57) divide por la suma 7: sus coordenadas suman 1, pero no la de sus cuadrados (D).
+
+### 211
+Q: En un ACP de dos variables, el primer autovector unitario es (0,6; 0,8). ¿Cuál es el segundo?
+A) (0,6; −0,8).
+B) (0,8; 0,6).
+C) (−0,6; −0,8).
+D) (0,8; −0,6).
+ANS: D
+EXP: Los autovectores de una matriz simétrica son perpendiculares: su producto escalar debe ser cero. \(0{,}6\cdot0{,}8 + 0{,}8\cdot(-0{,}6) = 0\) (D).
+(A) da \(0{,}36 - 0{,}64 = -0{,}28\), y (B), \(0{,}48 + 0{,}48 = 0{,}96\); ninguno es perpendicular. (C) es el mismo vector cambiado de signo: la misma dirección.
+
+### 212
+Q: ¿Qué propiedad tienen los autovalores de una matriz de covarianzas o de correlaciones?
+A) Su suma es igual al determinante de la matriz.
+B) Nunca son negativos.
+C) Siempre son mayores que 1.
+D) Son todos iguales entre sí.
+ANS: B
+EXP: Los autovalores de una matriz de covarianzas o correlaciones nunca son negativos, porque son varianzas de combinaciones lineales (B).
+Su suma es la traza; el determinante es su producto (A). Pueden ser menores que 1, como los que descarta el criterio de Kaiser (C), y solo son iguales en casos especiales (D).
+
+### 213
+Q: Con una sola variable, de media 70 y desviación típica 5, ¿cuánto vale la distancia de Mahalanobis al cuadrado \(D^2\) de un caso con valor 80?
+A) 2.
+B) 10.
+C) 4.
+D) 20.
+ANS: C
+EXP: Con una variable, \(D^2 = \frac{(x-\bar{x})^2}{s^2} = z^2 = \frac{10^2}{25} = 4\): la Mahalanobis generaliza la puntuación típica (C).
+2 es la puntuación típica \(z\), no su cuadrado (A); 10 es la diferencia sin dividir (B), y 20 divide el cuadrado de la diferencia por la desviación típica en lugar de por la varianza (D).
+
+### 214
+Q: Con la matriz de covarianzas \(S = \begin{pmatrix}4&0\\0&1\end{pmatrix}\), ¿cuál es la distancia de Mahalanobis al cuadrado de un caso cuya diferencia respecto del centroide es (2, 1)?
+A) 2.
+B) 5.
+C) 17.
+D) 1,5.
+ANS: A
+EXP: Como S es diagonal, \(S^{-1}\) tiene en la diagonal 1/4 y 1: \(D^2 = \frac{2^2}{4} + \frac{1^2}{1} = 1 + 1 = 2\) (A).
+5 es la distancia euclídea al cuadrado, que ignora las varianzas (B); 17 multiplica por S en lugar de por su inversa (C), y 1,5 no corresponde a la fórmula (D).
+
+### 215
+Q: Para detectar casos atípicos multivariantes, ¿con qué distribución se compara la distancia de Mahalanobis al cuadrado bajo normalidad?
+A) Con una F de 1 y \(n\) grados de libertad.
+B) Con una t de Student.
+C) Con la normal tipificada.
+D) Con una ji cuadrado de \(p\) grados de libertad, siendo \(p\) el número de variables.
+ANS: D
+EXP: Bajo normalidad, \(D^2\) sigue aproximadamente una ji cuadrado con \(p\) grados de libertad, y así se detectan los atípicos multivariantes (D).
+No se compara con una F (A), una t (B) ni la normal tipificada (C): \(D^2\) es una suma de cuadrados, siempre positiva, como la ji cuadrado.
+
+### 216
+Q: ¿Cuándo coincide la distancia de Mahalanobis con la euclídea?
+A) Siempre que haya solo dos variables.
+B) Cuando las variables están tipificadas y no correlacionadas.
+C) Cuando la correlación entre las variables es 1.
+D) Cuando el tamaño de la muestra es grande.
+ANS: B
+EXP: La Mahalanobis corrige las unidades y las correlaciones. Si las variables están tipificadas y son incorrelacionadas, no hay nada que corregir y coincide con la euclídea (B).
+Con dos variables puede diferir mucho, como en el ejemplo P y Q (A). Con correlación 1 la matriz es singular (C), y el tamaño muestral no influye (D).
+
+### 217
+Q: Un ANOVA no rechaza la hipótesis nula de igualdad de medias (p = 0,30). ¿Qué puede afirmarse?
+A) Queda demostrado que las medias poblacionales son iguales.
+B) La probabilidad de que las medias sean iguales es 0,70.
+C) No se ha demostrado que sean iguales: puede faltar muestra.
+D) Se ha cometido un error de tipo I.
+ANS: C
+EXP: No rechazar \(H_0\) no demuestra que sea verdadera: puede que el efecto exista y falte muestra para detectarlo (C).
+Por eso no queda demostrada la igualdad (A). El p-valor no es la probabilidad de \(H_0\) (B), y el error de tipo I solo puede cometerse al rechazar (D).
+
+### 218
+Q: Concluir que no hay diferencias entre los centros cuando en la población sí las hay es:
+A) Un error de tipo I, de probabilidad α.
+B) Un error de tipo II, de probabilidad β.
+C) La potencia del contraste.
+D) El nivel de confianza.
+ANS: B
+EXP: No rechazar una hipótesis nula falsa es el error de tipo II, o falso negativo, de probabilidad β (B).
+El tipo I consiste en rechazar una \(H_0\) cierta (A). La potencia (\(1-\beta\)) es acertar al rechazar una nula falsa (C), y el nivel de confianza (\(1-\alpha\)), acertar al no rechazar una verdadera (D).
+
+### 219
+Q: Si, con la misma muestra, se reduce el nivel de significación de 0,05 a 0,01, ¿qué ocurre?
+A) La probabilidad de error de tipo II disminuye.
+B) La potencia aumenta.
+C) La probabilidad de error de tipo II aumenta.
+D) Disminuyen los dos tipos de error.
+ANS: C
+EXP: Reducir α desplaza el valor crítico a la derecha: es más difícil rechazar y aumenta β, la probabilidad de error de tipo II (C).
+Por eso β no disminuye (A) y la potencia (\(1-\beta\)) baja (B). La única manera de reducir ambos errores a la vez es aumentar el tamaño de la muestra (D).
+
+### 220
+Q: En un contraste, la probabilidad de no rechazar la hipótesis nula cuando es cierta se llama nivel de confianza y vale:
+A) β.
+B) \(1-\beta\).
+C) α.
+D) \(1-\alpha\).
+ANS: D
+EXP: No rechazar una \(H_0\) cierta es un acierto de probabilidad \(1-\alpha\), el nivel de confianza (D).
+β es la probabilidad del error de tipo II (A); \(1-\beta\), la potencia (B), y α, la probabilidad del error de tipo I, rechazar la nula siendo cierta (C).
+
+### 221
+Q: ¿Qué distribución se caracteriza por tener dos valores de grados de libertad, los del numerador y los del denominador?
+A) La F de Snedecor.
+B) La t de Student.
+C) La ji cuadrado.
+D) La normal tipificada.
+ANS: A
+EXP: La F de Snedecor tiene dos valores de grados de libertad, numerador y denominador; aparece en el ANOVA, Levene, la M de Box y la regresión (A).
+La t de Student (B) y la ji cuadrado (C) tienen un solo valor de grados de libertad, y la normal tipificada no tiene ninguno (D).
+
+### 222
+Q: Un ANOVA da F = 2,9 con 3 y 20 grados de libertad. En la tabla, el valor crítico al 5 % de F(3, 20) es 3,10 y el de F(3, 60), 2,76. ¿Qué se concluye?
+A) Se rechaza \(H_0\), porque 2,9 supera 2,76.
+B) Se rechaza \(H_0\), porque F es mayor que 1.
+C) No puede decidirse sin conocer las medias.
+D) No se rechaza \(H_0\), porque 2,9 no alcanza 3,10.
+ANS: D
+EXP: El valor crítico se busca con los grados de libertad del contraste, 3 y 20: 3,10. Como \(2{,}9 < 3{,}10\), el valor observado no entra en la región de rechazo, situada en la cola derecha (D).
+2,76 corresponde a 60 grados de libertad en el denominador (A); F debe superar el valor crítico, no 1 (B), y para decidir basta la tabla, sin las medias (C).
+
+### 223
+Q: En el modelo del ANOVA de un factor \(y_{ij} = \mu + \alpha_i + \varepsilon_{ij}\), ¿qué representa \(\alpha_i\)?
+A) El efecto de pertenecer al grupo \(i\), es decir, \(\mu_i - \mu\).
+B) El nivel de significación del contraste.
+C) La desviación del individuo respecto de la media de su grupo.
+D) La media general de todas las observaciones.
+ANS: A
+EXP: \(\alpha_i\) es el efecto del grupo \(i\), la diferencia \(\mu_i - \mu\); la hipótesis nula dice que todos los efectos \(\alpha_i\) son cero (A).
+Aquí no es el nivel de significación, aunque comparta letra (B). La desviación individual es el error \(\varepsilon_{ij}\) (C), y la media general, \(\mu\) (D).
+
+### 224
+Q: Tres grupos de 4 personas tienen medias 4, 6 y 8; la media global es 6. ¿Cuánto vale la suma de cuadrados entre grupos?
+A) 8.
+B) 32.
+C) 16.
+D) 24.
+ANS: B
+EXP: \(SC_{Entre} = \sum n_i(\bar{y}_i - \bar{y})^2 = 4(4-6)^2 + 4(6-6)^2 + 4(8-6)^2 = 16 + 0 + 16 = 32\) (B).
+8 olvida multiplicar por el tamaño de cada grupo (A). 16 recoge solo uno de los dos grupos alejados de la media (C), y 24 no corresponde a la fórmula (D).
+
+### 225
+Q: Las puntuaciones de un grupo son 2, 4, 6 y 8. ¿Cuál es su aportación a la suma de cuadrados dentro de los grupos?
+A) 6,67.
+B) 5.
+C) 20.
+D) 26.
+ANS: C
+EXP: La media del grupo es 5; la suma de cuadrados dentro es \((2-5)^2 + (4-5)^2 + (6-5)^2 + (8-5)^2 = 9 + 1 + 1 + 9 = 20\) (C).
+6,67 es la cuasivarianza del grupo, que divide 20 entre 3 (A); 5 es la media (B), y 26 no corresponde a la fórmula (D).

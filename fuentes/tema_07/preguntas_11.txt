@@ -1,0 +1,249 @@
+### 251
+Q: En el ítem Likert del tema, \(\sum x_i n_i = 148\) y \(\sum x_i^2 n_i = 596\) con \(n = 40\). ¿Cuánto vale la varianza?
+A) 14,9
+B) 1,1
+C) 13,69
+D) 1,21
+ANS: D
+EXP: Media 148/40 = 3,7; media de los cuadrados 596/40 = 14,9; varianza \(14{,}9 - 3{,}7^2 = 14{,}9 - 13{,}69 = 1{,}21\) (D).
+14,9 (A) es la media de los cuadrados; 1,1 (B), la desviación típica; 13,69 (C), el cuadrado de la media.
+
+### 252
+Q: En los tiempos agrupados, \(\sum x_i n_i = 392\) y \(\sum x_i^2 n_i = 4.640\) con \(n = 40\). ¿Cuánto vale la varianza?
+A) 116
+B) 19,96
+C) 4,47
+D) 96,04
+ANS: B
+EXP: Media 392/40 = 9,8; varianza \(4640/40 - 9{,}8^2 = 116 - 96{,}04 = 19{,}96\) minutos² (B).
+116 (A) es la media de los cuadrados; 4,47 (C), la desviación típica; 96,04 (D), el cuadrado de la media.
+
+### 253
+Q: Con 1.000 datos, ¿por qué número hay que multiplicar la varianza para obtener la cuasivarianza?
+A) Por 1,001, aproximadamente
+B) Por 1,25
+C) Por 2
+D) Por 1.000
+ANS: A
+EXP: La cuasivarianza es \(\frac{n}{n-1}\) veces la varianza: con \(n = 1000\), 1000/999 ≈ 1,001; la diferencia se hace insignificante cuando \(n\) crece (A).
+1,25 (B) es el factor con \(n = 5\); las opciones (C) y (D) no corresponden.
+
+### 254
+Q: ¿Cómo se llama el divisor \(n - 1\) de la cuasivarianza, que indica cuántas desviaciones pueden variar libremente?
+A) Tamaño muestral
+B) Sesgo
+C) Error de agrupamiento
+D) Grados de libertad
+ANS: D
+EXP: Como las \(n\) desviaciones deben sumar cero, conocidas \(n-1\) la última queda obligada: el divisor \(n-1\) son los grados de libertad (D).
+El tamaño muestral (A) es \(n\); el sesgo (B) es lo que corrige ese divisor; el error de agrupamiento (C) procede de usar marcas de clase.
+
+### 255
+Q: En la población {1, 3, 5} (\(\sigma^2 = 2{,}667\)) se toman todas las muestras de tamaño 2 con reposición. ¿Cuánto vale el promedio de las varianzas con divisor \(n\)?
+A) 2,667
+B) 1,333, la mitad de la varianza poblacional
+C) 4
+D) 0
+ANS: B
+EXP: El promedio de las varianzas con divisor \(n\) es 12/9 = 1,333, que se queda corto; el de las cuasivarianzas es 24/9 = 2,667, igual a \(\sigma^2\) (B).
+2,667 (A) es el promedio de las cuasivarianzas; las opciones (C) y (D) no corresponden.
+
+### 256
+Q: ¿Qué comprobación de sentido propone el tema sobre la desviación típica?
+A) Que no puede ser mayor que la media.
+B) Que siempre es mayor que el rango.
+C) Que no puede ser mayor que la mitad del rango.
+D) Que siempre vale menos de 1.
+ANS: C
+EXP: Como comprobación, la desviación típica no puede ser mayor que la mitad del rango (C).
+La (A) no es una regla general; la (B) es falsa; la (D) depende de las unidades.
+
+### 257
+Q: ¿Qué valor orientativo toman muchos manuales como frontera entre distribuciones homogéneas y dispersas según el coeficiente de variación?
+A) El 30 %, aunque es un convenio y no una regla matemática
+B) El 5 %
+C) El 50 %
+D) El 100 %
+ANS: A
+EXP: Muchos manuales toman un CV del 30 % como frontera, pero es un convenio, no una regla matemática (A).
+Las opciones (B), (C) y (D) no son la orientación que da el tema.
+
+### 258
+Q: ¿Cómo se define el recorrido relativo?
+A) \(x_{\max}/x_{\min}\)
+B) \((Q_3 - Q_1)/Me\)
+C) \(s/\bar{x}\)
+D) \(R/\bar{x}\)
+ANS: D
+EXP: El recorrido relativo es el rango dividido por la media, \(R/\bar{x}\) (D).
+\(x_{\max}/x_{\min}\) (A) es el coeficiente de apertura; \((Q_3 - Q_1)/Me\) (B), el recorrido intercuartílico relativo; \(s/\bar{x}\) (C), el coeficiente de variación.
+
+### 259
+Q: En los once tiempos (3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 21), con mediana 7, ¿cuánto vale la MAD (mediana de las desviaciones absolutas respecto de la mediana)?
+A) 4
+B) 2
+C) 4,65
+D) 14
+ANS: B
+EXP: Las distancias a 7, ordenadas, son 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 14; la 6.ª es 2: MAD = 2, sin influencia del 21 (B).
+4 (A) es el RIC; 4,65 (C), la desviación típica; 14 (D), la distancia del atípico.
+
+### 260
+Q: En datos con forma de campana, ¿qué criterio habitual de valor atípico se basa en la puntuación típica?
+A) \(|z| > 3\)
+B) \(|z| > 0{,}5\)
+C) \(z = 0\)
+D) \(|z| < 1\)
+ANS: A
+EXP: En datos acampanados se suele considerar atípico un dato con \(|z| > 3\); es distinto del criterio de las vallas \(1{,}5\cdot RIC\) y pueden no coincidir (A).
+\(|z| > 0{,}5\) (B) señalaría muchísimos datos; \(z = 0\) (C) es la media; \(|z| < 1\) (D) es la zona central.
+
+### 261
+Q: Según la desigualdad de Chebyshev, ¿qué proporción mínima de datos hay a menos de 1,5 desviaciones típicas de la media?
+A) 75 %
+B) 88,9 %
+C) 55,6 %
+D) 44,4 %
+ANS: C
+EXP: \(1 - 1/1{,}5^2 = 1 - 1/2{,}25 = 0{,}556\): al menos el 55,6 % (C).
+75 % (A) corresponde a \(k = 2\); 88,9 % (B), a \(k = 3\); 44,4 % (D) es la proporción máxima fuera del intervalo.
+
+### 262
+Q: ¿Qué informa la desigualdad de Chebyshev sobre el intervalo \(\bar{x} \pm s\) (\(k = 1\))?
+A) Que contiene al menos el 68 %.
+B) Que contiene al menos el 50 %.
+C) Que contiene el 100 %.
+D) Nada útil, porque \(1 - 1/1 = 0\).
+ANS: D
+EXP: Con \(k = 1\), la cota es \(1 - 1/1^2 = 0\): Chebyshev no informa nada sobre ese intervalo (D).
+El 68 % (A) es la regla empírica, solo para distribuciones normales; las opciones (B) y (C) no se deducen.
+
+### 263
+Q: En el lenguaje de los momentos, ¿cómo se expresa la fórmula abreviada de la varianza?
+A) \(m_2 = a_2 - a_1^2\)
+B) \(m_2 = a_1 - a_2\)
+C) \(m_2 = a_2 + a_1^2\)
+D) \(m_2 = a_3 - 3a_1 a_2\)
+ANS: A
+EXP: La varianza es el momento central de orden 2 y es igual a la media de los cuadrados menos el cuadrado de la media: \(m_2 = a_2 - a_1^2\) (A).
+Las opciones (B) y (C) alteran la fórmula; la (D) es parte de la expresión de \(m_3\).
+
+### 264
+Q: ¿Qué valor calculan para la curtosis Excel (función CURTOSIS) y SPSS?
+A) \(m_4/s^4\), sin restar 3
+B) La curtosis en exceso (ya restan 3), con una corrección para muestras
+C) La asimetría de Fisher
+D) Siempre el valor 3 en datos reales
+ANS: B
+EXP: SPSS y Excel ya restan 3 (curtosis en exceso) y aplican una corrección para muestras, por lo que difieren algo del cálculo a mano con \(n\) pequeño (B).
+La (A) es la definición de algunos libros; la (C) es otra medida; la (D) no tiene sentido.
+
+### 265
+Q: Si todos los salarios de una plantilla suben un 5 % (se multiplican por 1,05), ¿qué ocurre con el índice de Gini?
+A) Sube un 5 %.
+B) Baja.
+C) No cambia.
+D) Pasa a valer 1.
+ANS: C
+EXP: El Gini no cambia si todos los valores se multiplican por la misma constante, porque la desigualdad relativa se mantiene (C).
+Bajar (B) es lo que ocurre si se suma a todos una cantidad positiva; las opciones (A) y (D) no tienen base.
+
+### 266
+Q: En el reparto del presupuesto (10, 20, 30, 40, 100), el Gini geométrico vale 0,40 y el de la fórmula discreta \(\sum (p_i - q_i)/\sum p_i\), 0,50. ¿Por qué difieren?
+A) Por un error de cálculo.
+B) Porque una usa porcentajes y la otra, tantos por uno.
+C) Porque la fórmula discreta no ordena los datos.
+D) Porque la discreta alcanza el 1 con pocos individuos y la geométrica solo llega a \(1 - 1/n\); con individuos sueltos, \(I_G = \frac{n}{n-1}G\).
+ANS: D
+EXP: Con individuos sueltos, \(I_G = \frac{n}{n-1}G = \frac54\cdot 0{,}4 = 0{,}5\); con muchos individuos ambas son prácticamente iguales (D).
+No hay error (A); las unidades (B) no explican la diferencia; ambas exigen ordenar (C).
+
+### 267
+Q: En el reparto del presupuesto entre cinco departamentos (10, 20, 30, 40 y 100), la mediana es 30. ¿Cuánto vale la mediala?
+A) 40, porque los departamentos con hasta 40 reúnen justo el 50 % del total
+B) 30
+C) 100
+D) 20
+ANS: A
+EXP: La mediala divide en dos mitades el total acumulado: hasta 40 se acumulan 100 de 200, el 50 % (A).
+30 (B) es la mediana, que divide a los individuos; 100 (C) y 20 (D) no corresponden. Cuanto más se separan mediala y mediana, mayor concentración.
+
+### 268
+Q: ¿Qué medida de relación es propia de dos variables ordinales, junto con la correlación de Spearman?
+A) La V de Cramer
+B) La covarianza
+C) La tau de Kendall
+D) El índice de Gini
+ANS: C
+EXP: Para ordinal × ordinal se usan la correlación de Spearman y la tau de Kendall (C).
+La V de Cramer (A) es para dos cualitativas; la covarianza (B), para dos cuantitativas; el Gini (D) mide concentración.
+
+### 269
+Q: Para relacionar una variable cualitativa (titulación) con una cuantitativa (nota), ¿qué medida y qué gráfico propone el tema?
+A) La correlación de Pearson y el diagrama de dispersión
+B) La comparación de medias, η² y diagramas de caja por grupo
+C) El ji cuadrado y los sectores
+D) El índice de Gini y la curva de Lorenz
+ANS: B
+EXP: Cualitativa × cuantitativa se describe con diagramas de caja por grupo y con la comparación de medias y η² (ANOVA, tema 8) (B).
+Pearson y la dispersión (A) son para dos cuantitativas; ji cuadrado (C), para dos cualitativas; Gini y Lorenz (D), para la concentración.
+
+### 270
+Q: ¿Cuánto vale la covarianza de una variable consigo misma, \(s_{xx}\)?
+A) 0
+B) 1
+C) La media al cuadrado
+D) Su varianza, \(s_x^2\)
+ANS: D
+EXP: La covarianza de una variable consigo misma es su varianza: \(s_{xx} = s_x^2\) (D).
+0 (A) y 1 (B) no son la regla general; la media al cuadrado (C) no es una medida de dispersión.
+
+### 271
+Q: ¿Qué es el coeficiente de correlación de Pearson visto desde las variables tipificadas?
+A) La covarianza de las variables tipificadas
+B) La varianza de la suma
+C) La diferencia de medias
+D) El cociente de las desviaciones típicas
+ANS: A
+EXP: Si se tipifican las dos variables, la media de los productos \(u_i v_i\) es precisamente \(r\): la correlación es la covarianza de las variables tipificadas (A).
+Las opciones (B), (C) y (D) no corresponden a esa propiedad.
+
+### 272
+Q: Si una de las dos variables se multiplica por un número negativo, ¿qué le ocurre al coeficiente de correlación?
+A) No cambia.
+B) Se anula.
+C) Cambia de signo, pero no de valor absoluto.
+D) Se multiplica por ese número.
+ANS: C
+EXP: \(r\) es invariante ante cambios de escala positivos; con un factor negativo cambia de signo y conserva su valor absoluto (C).
+La (A) solo vale para factores positivos; las opciones (B) y (D) son falsas, porque \(r\) siempre está entre −1 y 1.
+
+### 273
+Q: Con la recta \(\hat{y} = 4{,}2 + 0{,}3x\), ¿cuál es el residuo del estudiante que estudia 4 horas y obtiene un 6?
+A) 5,4
+B) 0,6
+C) −0,6
+D) 1,2
+ANS: B
+EXP: La predicción es \(4{,}2 + 0{,}3\cdot 4 = 5{,}4\) y el residuo, \(e = y - \hat{y} = 6 - 5{,}4 = 0{,}6\): ha sacado 0,6 puntos más de lo previsto (B).
+5,4 (A) es la predicción; −0,6 (C) invierte la resta; 1,2 (D) es el producto de la pendiente por las horas.
+
+### 274
+Q: En el ejemplo de horas y notas, \(s_y^2 = 1{,}2\) y \(r^2 = 0{,}6\). ¿Cuánto vale la varianza residual de la recta de regresión?
+A) 0,72
+B) 1,2
+C) 0,48
+D) 0,6
+ANS: C
+EXP: La varianza residual es \(s_y^2(1 - r^2) = 1{,}2\cdot 0{,}4 = 0{,}48\) (C).
+0,72 (A) es la varianza explicada, \(s_y^2 r^2\); 1,2 (B), la varianza total; 0,6 (D), \(R^2\).
+
+### 275
+Q: Con \(s_{xy} = 2{,}4\), \(s_x^2 = 8\) y \(s_y^2 = 1{,}2\), ¿cuánto vale la pendiente de la recta de regresión de \(x\) sobre \(y\)?
+A) 0,3
+B) 0,6
+C) 0,775
+D) 2
+ANS: D
+EXP: La pendiente de \(x\) sobre \(y\) es \(b' = s_{xy}/s_y^2 = 2{,}4/1{,}2 = 2\); no es la primera recta despejada (D).
+0,3 (A) es la pendiente de \(y\) sobre \(x\); 0,6 (B), el producto de pendientes (\(r^2\)); 0,775 (C), \(r\).

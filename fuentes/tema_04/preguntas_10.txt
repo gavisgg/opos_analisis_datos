@@ -1,0 +1,249 @@
+### 226
+Q: Se produce un corte de luz en el servidor de la base de datos. ¿Qué tipo de fallo es y qué se pierde?
+A) Un fallo del sistema: se pierde la memoria principal, pero no el disco.
+B) Un fallo del soporte: se pierde todo lo almacenado.
+C) Un fallo de la transacción: solo se pierde un error lógico.
+D) Un fallo de diseño: se pierde el esquema.
+ANS: A
+EXP: La caída del servidor o el corte de luz es un fallo del sistema, en el que se pierde la memoria principal pero no el disco (A).
+El fallo del soporte (B) es la rotura del disco; el de transacción (C), un error lógico o un interbloqueo; el «fallo de diseño» (D) no es una categoría de la recuperación.
+
+### 227
+Q: ¿Qué copia de seguridad guarda lo cambiado desde la última copia de cualquier tipo?
+A) La completa
+B) La incremental
+C) La diferencial
+D) La espejo
+ANS: B
+EXP: La incremental guarda lo cambiado desde la última copia de cualquier tipo, y la diferencial, lo cambiado desde la última completa (B).
+La completa (A) guarda toda la base; la diferencial (C) se refiere solo a la última completa; la «espejo» (D) no figura en el tema.
+
+### 228
+Q: ¿Para qué sirven los puntos de control (checkpoints) en la recuperación?
+A) Para cifrar el diario.
+B) Para crear índices.
+C) Para que, tras un fallo, solo haya que revisar el diario desde el último punto de control.
+D) Para conceder permisos a los usuarios.
+ANS: C
+EXP: En un punto de control el SGBD vuelca a disco lo pendiente y lo anota en el diario, de modo que la recuperación parte de ese punto (C).
+No cifran el diario (A), no crean índices (B) ni gestionan permisos (D).
+
+### 229
+Q: Tras una caída del sistema, ¿qué información usa el gestor de recuperación para deshacer (undo) los cambios de las transacciones no confirmadas?
+A) La imagen posterior
+B) El diccionario de datos
+C) El esquema externo
+D) La imagen anterior
+ANS: D
+EXP: Para deshacer (recuperación hacia atrás) se usan las imágenes anteriores; para rehacer (hacia delante), las posteriores (D).
+La imagen posterior (A) sirve para rehacer; el diccionario (B) y el esquema externo (C) no contienen valores de los datos.
+
+### 230
+Q: ¿Qué control de acceso asigna permisos según niveles de clasificación de los datos y de los usuarios?
+A) El control de acceso obligatorio (MAC)
+B) El control de acceso discrecional (DAC)
+C) La auditoría
+D) La compactación
+ANS: A
+EXP: El MAC funciona por niveles de clasificación; el DAC, mediante privilegios sobre objetos concedidos con GRANT y retirados con REVOKE (A).
+El DAC (B) no usa niveles; la auditoría (C) registra quién hace qué; la compactación (D) es mantenimiento.
+
+### 231
+Q: ¿Qué son los disparadores (triggers)?
+A) Copias de seguridad automáticas.
+B) Procedimientos que se ejecutan automáticamente ante una inserción, modificación o borrado.
+C) Índices de árbol B.
+D) Vistas materializadas.
+ANS: B
+EXP: Los disparadores son procedimientos que el SGBD ejecuta automáticamente ante inserciones, modificaciones o borrados, y ayudan a garantizar la integridad (B).
+No son copias (A), índices (C) ni vistas (D).
+
+### 232
+Q: En una arquitectura cliente-servidor de dos capas, si la mayor parte del proceso recae en el cliente se habla de:
+A) cliente ligero (thin client).
+B) servidor de aplicaciones.
+C) cliente pesado (fat client).
+D) arquitectura centralizada.
+ANS: C
+EXP: Si la mayor parte del proceso recae en el cliente es un cliente pesado; si recae en el servidor, un cliente ligero (C).
+El cliente ligero (A) es lo contrario; el servidor de aplicaciones (B) aparece en tres capas; la centralizada (D) usa terminales sin proceso.
+
+### 233
+Q: En una base de datos distribuida, ¿qué significa la «transparencia de distribución»?
+A) Que todos los nodos usan el mismo SGBD.
+B) Que los datos están cifrados.
+C) Que no hay réplicas.
+D) Que, aunque los datos estén repartidos entre varios nodos, se presenta al usuario como una sola base de datos.
+ANS: D
+EXP: La base distribuida reparte los datos entre nodos con su propio SGBD, pero se presenta al usuario como una sola (D).
+Que todos usen el mismo SGBD (A) la hace homogénea; el cifrado (B) y la ausencia de réplicas (C) no definen la transparencia.
+
+### 234
+Q: ¿Cómo puede Access trabajar con datos guardados en un servidor SQL Server?
+A) No puede.
+B) Actuando como cliente (front-end) y vinculando sus tablas mediante ODBC.
+C) Convirtiéndose en un SGBD cliente-servidor.
+D) Solo importando una copia mensual.
+ANS: B
+EXP: Access no es un SGBD cliente-servidor, pero puede actuar como cliente de un servidor como SQL Server vinculando sus tablas por ODBC (B).
+La (A) es falsa; Access no se convierte en servidor (C); no está limitado a importar copias (D).
+
+### 235
+Q: ¿Cuál de los siguientes SGBD es de código abierto?
+A) Oracle Database
+B) Microsoft SQL Server
+C) PostgreSQL
+D) IBM Db2
+ANS: C
+EXP: Por su licencia, PostgreSQL, MySQL/MariaDB y SQLite son de código abierto (C).
+Oracle (A), SQL Server (B) y Db2 (D) son propietarios, igual que Access.
+
+### 236
+Q: ¿Cuáles son las tres componentes de todo modelo de datos?
+A) Tablas, filas y columnas.
+B) Una parte estática o estructural, una parte dinámica (operadores) y las reglas de integridad.
+C) Hardware, software y personas.
+D) Esquema externo, conceptual e interno.
+ANS: B
+EXP: Todo modelo de datos tiene estructuras y restricciones (parte estática), operadores (parte dinámica) y reglas de integridad (B).
+La (A) describe una tabla; la (C), componentes de un sistema de información; la (D), los niveles ANSI/SPARC.
+
+### 237
+Q: ¿A qué tipo de modelo de datos pertenecen los diagramas de clases UML?
+A) A los modelos conceptuales
+B) A los modelos lógicos
+C) A los modelos físicos
+D) A los modelos NoSQL
+ANS: A
+EXP: Los modelos conceptuales, como el E/R y los diagramas de clases UML, describen la realidad con independencia del SGBD (A).
+Los lógicos (B) son el jerárquico, el red, el relacional y el OO; los físicos (C) dependen del producto; NoSQL (D) es una familia de SGBD.
+
+### 238
+Q: ¿Qué inconveniente tiene el modelo jerárquico al borrar un registro padre?
+A) No permite borrarlo.
+B) Borra también a sus hijos.
+C) Convierte a los hijos en raíz.
+D) Duplica al padre.
+ANS: B
+EXP: En el modelo jerárquico, borrar un padre borra a sus hijos; además el acceso debe empezar por la raíz y no representa bien las relaciones N:M (B).
+Las opciones (A), (C) y (D) no describen el comportamiento del modelo jerárquico.
+
+### 239
+Q: En el modelo en red de CODASYL, ¿cómo se llama la estructura básica que une un registro propietario con varios registros miembro?
+A) Tupla
+B) Árbol
+C) Conjunto (set)
+D) Documento
+ANS: C
+EXP: La estructura básica del modelo en red es el conjunto (set), que une un registro propietario con varios miembros (C).
+La tupla (A) es la fila relacional; el árbol (B), la estructura jerárquica; el documento (D), la unidad de las bases documentales.
+
+### 240
+Q: ¿Qué rasgo tienen las bases de datos orientadas a objetos respecto de la identidad de los objetos?
+A) Los identifican por su clave primaria.
+B) No tienen identidad.
+C) Los identifican por su posición en el disco.
+D) Cada objeto tiene un identificador (OID) independiente de sus valores.
+ANS: D
+EXP: Las bases OO almacenan objetos con atributos y métodos, organizados en clases con herencia y con una identidad de objeto (OID) independiente de sus valores (D).
+La clave primaria (A) es propia del modelo relacional; las opciones (B) y (C) no describen el modelo OO.
+
+### 241
+Q: ¿Qué estándar incorporó a SQL los rasgos objeto-relacionales, como los tipos definidos por el usuario y la herencia de tablas?
+A) SQL:1999
+B) ODMG
+C) CODASYL
+D) ANSI/SPARC
+ANS: A
+EXP: Los SGBD objeto-relacionales siguen el estándar SQL:1999, que añade tipos definidos por el usuario, herencia y tipos complejos (A).
+ODMG (B) es el estándar de las bases OO puras; CODASYL (C), del modelo en red; ANSI/SPARC (D), una arquitectura.
+
+### 242
+Q: ¿Qué significan las propiedades BASE asociadas a muchos sistemas NoSQL?
+A) Atomicidad, consistencia, aislamiento y durabilidad.
+B) Basically Available, Soft state, Eventual consistency (coherencia eventual).
+C) Backup, Audit, Security, Encryption.
+D) Bloqueo, aislamiento, seriabilidad y equilibrio.
+ANS: B
+EXP: Muchos sistemas NoSQL renuncian a ACID completo a favor de la disponibilidad: básicamente disponibles, estado flexible y coherencia eventual (B).
+La (A) es ACID; las opciones (C) y (D) son inventadas.
+
+### 243
+Q: Redis y Amazon DynamoDB son ejemplos de bases de datos NoSQL de tipo:
+A) documental.
+B) de grafos.
+C) clave-valor.
+D) de columnas.
+ANS: C
+EXP: Redis y DynamoDB guardan pares (clave, valor) a los que se accede solo por la clave (C).
+Las documentales (A) son MongoDB o CouchDB; las de grafos (B), Neo4j; las de columnas (D), Cassandra o HBase.
+
+### 244
+Q: ¿Cómo se titulaba el artículo de 1970 en que Codd propuso el modelo relacional?
+A) The Entity-Relationship Model
+B) A Relational Model of Data for Large Shared Data Banks
+C) Building the Data Warehouse
+D) Twelve Rules for a Relational Database
+ANS: B
+EXP: Codd publicó en 1970 «A Relational Model of Data for Large Shared Data Banks» (B).
+El modelo E/R (A) es de Chen; el almacén de datos (C) se asocia a Inmon; las reglas (D) son de 1985.
+
+### 245
+Q: En el modelo E/R, ¿qué diferencia el tipo de entidad de la ocurrencia?
+A) No hay diferencia.
+B) El tipo es un atributo y la ocurrencia, una relación.
+C) El tipo es la clase (ESTUDIANTE) y la ocurrencia, un ejemplar concreto (la estudiante Ana Pérez).
+D) El tipo es la clave y la ocurrencia, el dominio.
+ANS: C
+EXP: El tipo de entidad es la clase y la ocurrencia o ejemplar, cada objeto concreto de esa clase (C).
+Las opciones (A), (B) y (D) confunden conceptos distintos del modelo.
+
+### 246
+Q: La dirección formada por calle, número y código postal es, en el modelo E/R, un atributo:
+A) compuesto.
+B) multivaluado.
+C) derivado.
+D) identificador.
+ANS: A
+EXP: Un atributo compuesto se divide en partes con significado propio, como la dirección (A).
+El multivaluado (B) tiene varios valores; el derivado (C) se calcula; el identificador (D) distingue cada ocurrencia.
+
+### 247
+Q: En la notación de Chen, ¿cómo se representa un atributo derivado, como la edad?
+A) Con una elipse doble
+B) Con un rombo
+C) Con un triángulo
+D) Con una elipse discontinua
+ANS: D
+EXP: El atributo derivado se dibuja con una elipse discontinua, y el multivaluado, con una elipse doble (D).
+La elipse doble (A) es el multivaluado; el rombo (B), una relación; el triángulo (C), una jerarquía.
+
+### 248
+Q: PROFESOR tiene dos claves candidatas, {dni} y {email_institucional}, y se elige {dni} como primaria. ¿Qué es {email_institucional}?
+A) Una clave ajena
+B) Una superclave no mínima
+C) Una clave alternativa (o secundaria)
+D) Un atributo derivado
+ANS: C
+EXP: Las claves candidatas no elegidas como primaria son claves alternativas o secundarias (C).
+No es clave ajena (A), porque no referencia otra tabla; es mínima (B); no se calcula (D).
+
+### 249
+Q: La nota de un estudiante en una asignatura, en el modelo E/R, pertenece:
+A) a la entidad ESTUDIANTE.
+B) a la entidad ASIGNATURA.
+C) a la relación «se matricula», como atributo propio de la relación.
+D) a ninguna, porque es un dato derivado.
+ANS: C
+EXP: Una relación puede tener atributos propios: la nota pertenece a la matrícula de un estudiante en una asignatura, no a uno solo de ellos (C).
+Las opciones (A) y (B) la asignan a una entidad aislada; no es derivada (D).
+
+### 250
+Q: «Un profesor imparte una asignatura a un grupo» es una relación de grado:
+A) 1
+B) 2
+C) 4
+D) 3
+ANS: D
+EXP: Participan tres entidades (profesor, asignatura y grupo), así que es una relación ternaria, de grado 3 (D).
+El grado 1 (A) es la reflexiva; el 2 (B), la binaria; no participan cuatro entidades (C).

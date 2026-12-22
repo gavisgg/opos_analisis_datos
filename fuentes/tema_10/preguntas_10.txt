@@ -1,0 +1,249 @@
+### 226
+Q: En una actualización manual de LimeSurvey, ¿qué hay que conservar al sustituir los ficheros?
+A) Solo la carpeta tmp.
+B) Ningún fichero: se reinstala desde cero.
+C) Solo la licencia GPL.
+D) Los ficheros config.php y security.php y la carpeta upload, tras hacer copia de ficheros y base de datos.
+ANS: D
+EXP: La actualización manual, gratuita, consiste en copiar ficheros y base de datos, sustituir los ficheros conservando config.php, security.php y la carpeta upload, y ejecutar el actualizador de la base de datos (D).
+La carpeta tmp contiene temporales (A). Reinstalar desde cero perdería la configuración y las claves (B), y la licencia no es lo que hay que conservar (C).
+
+### 227
+Q: En la configuración de correo de LimeSurvey, ¿cuáles son por defecto el tamaño del lote de envío y la pausa entre lotes?
+A) 500 correos y 10 segundos.
+B) 50 correos y 60 segundos.
+C) 15 correos y 1 segundo.
+D) Sin límite y sin pausa.
+ANS: B
+EXP: En la pestaña de correo de la configuración global, el tamaño del lote es por defecto de 50 correos y la pausa entre lotes, de 60 segundos; así no se satura el servidor de correo (B).
+500 y 10 (A) o 15 y 1 (C) no son los valores por defecto, y enviar sin límite ni pausa es precisamente lo que se evita (D).
+
+### 228
+Q: Por defecto, ¿quién puede usar la vista previa de una encuesta que aún no está activa?
+A) Cualquier persona con el enlace.
+B) Solo los participantes con código de acceso.
+C) Solo los usuarios de administración, según un ajuste global de seguridad.
+D) Nadie, hasta que se active.
+ANS: C
+EXP: Un ajuste de la pestaña de seguridad de la configuración global hace que, por defecto, la vista previa de una encuesta inactiva solo esté disponible para usuarios de administración (C).
+Por eso no la usa cualquiera (A) ni los participantes (B), y sí puede usarse antes de activar; precisamente sirve para probar (D).
+
+### 229
+Q: ¿Qué es un grupo de encuestas (survey group) en LimeSurvey?
+A) Una carpeta que organiza encuestas y fija ajustes y permisos comunes.
+B) Una sección de un cuestionario que agrupa preguntas.
+C) Una lista de usuarios de administración.
+D) Un conjunto de etiquetas compartido.
+ANS: A
+EXP: El grupo de encuestas es una carpeta que organiza encuestas y fija ajustes y permisos comunes, en la cadena de herencia global → grupo de encuestas → encuesta (A).
+La sección de un cuestionario es un grupo de preguntas (B); la lista de usuarios, un grupo de usuarios (C), y el conjunto de etiquetas, una lista de códigos y textos (D).
+
+### 230
+Q: ¿Quién puede conceder el permiso de superadministrador en LimeSurvey?
+A) El propietario de cualquier encuesta.
+B) Cualquier usuario con el permiso global Encuestas → Crear.
+C) Un participante con código de acceso.
+D) Solo otro superadministrador.
+ANS: D
+EXP: El superadministrador tiene acceso total a toda la aplicación, y solo otro superadministrador puede conceder ese permiso (D).
+Ser propietario de una encuesta solo da permisos sobre ella (A); el permiso de crear encuestas no permite conceder la superadministración (B), y los participantes no tienen cuenta de administración (C).
+
+### 231
+Q: ¿En qué orden se evalúan los permisos globales y los permisos de encuesta?
+A) Los de encuesta anulan siempre a los globales.
+B) Los permisos globales se evalúan antes que los de encuesta.
+C) Se evalúan a la vez y se elige el más restrictivo.
+D) Solo existen permisos de encuesta.
+ANS: B
+EXP: Los permisos globales, concedidos para toda la instalación, se evalúan antes que los de encuesta, concedidos sobre una encuesta concreta (B).
+Los de encuesta no anulan a los globales (A); el texto no describe una elección del más restrictivo (C), y existen los dos niveles de permisos (D).
+
+### 232
+Q: ¿En qué formato se exportan e importan los roles de usuario de LimeSurvey?
+A) .lss
+B) CSV
+C) XML
+D) .lsl
+ANS: C
+EXP: Un rol es un conjunto guardado de permisos globales que se asigna a usuarios, y los roles se exportan e importan en XML (C).
+.lss es la estructura de una encuesta (A); CSV se usa, entre otras cosas, para importar participantes (B), y .lsl, para los conjuntos de etiquetas (D).
+
+### 233
+Q: ¿Qué complemento de autenticación de administradores delega en el servidor web y resulta útil con sistemas de inicio de sesión único?
+A) Authwebserver.
+B) Authdb.
+C) AuthLDAP.
+D) AuditLog.
+ANS: A
+EXP: La autenticación se hace con complementos: base de datos interna (Authdb), LDAP (AuthLDAP) o delegada en el servidor web (Authwebserver), útil con inicio de sesión único (A).
+Authdb usa la base de datos interna (B), y AuthLDAP, un directorio LDAP (C). AuditLog es un registro de auditoría, no un método de autenticación (D).
+
+### 234
+Q: ¿Qué tres clases de temas distingue LimeSurvey?
+A) Temas de encuesta, de participantes y de cuotas.
+B) Temas claros, oscuros y de alto contraste.
+C) Plantillas, complementos y etiquetas.
+D) Temas de encuesta, de administración y de pregunta.
+ANS: D
+EXP: Hay temas de encuesta (lo que ve el encuestado), de administración y de pregunta, que son variantes visuales de un tipo de pregunta, como los «botones» (D).
+Participantes y cuotas no tienen temas (A); claro, oscuro y alto contraste no son las clases de temas (B), y plantillas era el nombre antiguo de los temas, no una clase (C).
+
+### 235
+Q: ¿Qué complemento de serie de LimeSurvey proporciona un registro de auditoría?
+A) Authwebserver.
+B) AuditLog.
+C) ComfortUpdate.
+D) Twig.
+ANS: B
+EXP: Entre los complementos de serie figuran los de autenticación, el registro de auditoría AuditLog, la exportación a R, Stata y SPSS y la autenticación en dos pasos (B).
+Authwebserver es de autenticación (A); ComfortUpdate es el actualizador de pago, no un complemento de auditoría (C), y Twig es el motor de plantillas de los temas (D).
+
+### 236
+Q: ¿Qué objetivo práctico de accesibilidad recoge la norma europea EN 301 549 que se tiene en cuenta en las páginas de encuesta de LimeSurvey?
+A) WCAG 1.0 nivel A.
+B) Ningún nivel: la accesibilidad depende solo del navegador.
+C) WCAG 2.1 nivel AA.
+D) WCAG 3.0 nivel AAA.
+ANS: C
+EXP: Las páginas de encuesta se han construido teniendo en cuenta las pautas WCAG; el objetivo práctico que recoge la norma europea EN 301 549 es WCAG 2.1 nivel AA. Aun así, el diseñador puede hacer inaccesible un cuestionario (C).
+WCAG 1.0 nivel A (A) y WCAG 3.0 nivel AAA (D) no son ese objetivo, y la accesibilidad depende también del diseño del cuestionario (B).
+
+### 237
+Q: Para mejorar la accesibilidad de una encuesta, ¿qué recomienda el manual de LimeSurvey?
+A) Evitar, si hay alternativa, la subida de ficheros, el mapa, la clasificación, los deslizadores y las matrices grandes, y preferir listas de botones, opción múltiple y texto corto.
+B) Transmitir la información solo con colores.
+C) Usar siempre matrices de muchas filas.
+D) Quitar el texto alternativo de las imágenes.
+ANS: A
+EXP: El manual recomienda evitar, cuando haya alternativa, la subida de ficheros, el mapa, la clasificación, los deslizadores y las matrices grandes; preferir listas de botones, opción múltiple y texto corto, y comprobar el uso con teclado y lector de pantalla (A).
+No se debe transmitir información solo con el color (B); las matrices grandes perjudican la accesibilidad (C), y las imágenes deben llevar texto alternativo (D).
+
+### 238
+Q: Si una universidad usa un servicio de encuestas en la nube de un proveedor externo, ¿qué exige el RGPD?
+A) Nada, porque los datos de encuesta no son personales.
+B) Que el proveedor sea responsable del tratamiento en lugar de la universidad.
+C) Que los datos se cifren con Sodium.
+D) Que el proveedor actúe como encargado del tratamiento y se firme el contrato del artículo 28 del RGPD.
+ANS: D
+EXP: Con un servicio en la nube, el proveedor es encargado del tratamiento y hace falta el contrato que exige el artículo 28 del RGPD. Con la edición CE alojada en servidores propios no hay encargado externo (D).
+Las encuestas pueden contener datos personales (A); la universidad sigue siendo la responsable (B), y el RGPD no exige una biblioteca concreta de cifrado (C).
+
+### 239
+Q: Una universidad aloja LimeSurvey en sus propios servidores. ¿Qué sigue siendo necesario si la encuesta recoge datos personales?
+A) Nada, porque el alojamiento propio exime del RGPD.
+B) Base jurídica, información al interesado y medidas de seguridad.
+C) Contratar ComfortUpdate.
+D) Usar el modo de acceso abierto.
+ANS: B
+EXP: El alojamiento propio no exime del RGPD: si la encuesta recoge datos personales siguen haciendo falta base jurídica, información al interesado y medidas de seguridad (B).
+Por eso el alojamiento propio no exime de nada (A). ComfortUpdate es un actualizador de pago (C), y el modo de acceso no tiene relación con estas obligaciones (D).
+
+### 240
+Q: Desde la versión 4, ¿qué puede cifrarse en la base de datos de LimeSurvey?
+A) Solo las contraseñas de los administradores.
+B) Los ficheros de los temas.
+C) Los datos personales de los participantes (nombre, apellidos, correo, atributos) y las respuestas de las preguntas marcadas como «Cifrada».
+D) Toda la base de datos, incluida la estructura de las encuestas.
+ANS: C
+EXP: Desde la versión 4 pueden cifrarse los datos personales de los participantes y las respuestas de las preguntas marcadas como «Cifrada»; las claves están en security.php y, si se pierden, los datos son irrecuperables (C).
+El cifrado no se limita a las contraseñas (A), no se aplica a los temas (B) y no abarca toda la estructura de las encuestas (D).
+
+### 241
+Q: ¿Qué características tiene el código de una opción de respuesta en LimeSurvey?
+A) Lo elige el diseñador (por defecto A1, A2… o AO01…), tiene hasta 5 caracteres y es lo que se guarda en la base de datos.
+B) Lo asigna el programa como un número interno, como el QID.
+C) Se guarda solo el texto de la opción, no su código.
+D) Debe coincidir con el SID de la encuesta.
+ANS: A
+EXP: El código de la opción lo elige el diseñador (por defecto A1, A2… o AO01…), tiene hasta 5 caracteres y es lo que se guarda en la base de datos, no el texto (A).
+El QID es un identificador interno de la pregunta (B). Lo que se guarda es el código, no el texto (C), y no tiene relación con el SID (D).
+
+### 242
+Q: ¿Qué representa el identificador SGQA <code>745X35X5</code>?
+A) La opción 5 de la pregunta 35 del grupo 745.
+B) La versión 7.4.5 de LimeSurvey.
+C) El código de acceso de un participante.
+D) La pregunta 5 del grupo 35 de la encuesta 745.
+ANS: D
+EXP: SGQA significa Survey / Group / Question / Answer: los identificadores de encuesta, grupo y pregunta unidos con una X. 745X35X5 es la pregunta 5 del grupo 35 de la encuesta 745 (D).
+(A) invierte el orden de los elementos. No es un número de versión (B) ni un código de acceso, que tiene por defecto 15 caracteres (C).
+
+### 243
+Q: En LimeSurvey 7, ¿cómo se llaman las columnas de la tabla de respuestas?
+A) Con el identificador SGQA, como 745X35X5.
+B) Q seguido del identificador de la pregunta (por ejemplo Q89), y Q&lt;id&gt;_S&lt;id de subpregunta&gt; para las subpreguntas.
+C) Con el texto completo de cada pregunta.
+D) Con el código de acceso del participante.
+ANS: B
+EXP: En la versión 7 las columnas pasan a llamarse Q&lt;id de pregunta&gt;, como Q89, y Q&lt;id&gt;_S&lt;id de subpregunta&gt;; las etiquetas SGQA de encuestas importadas se convierten automáticamente (B).
+El SGQA era el nombre de las columnas hasta la versión 6 (A). No se usa el texto de la pregunta (C) ni el código de acceso (D).
+
+### 244
+Q: ¿Qué ocurre con los idiomas de una encuesta en LimeSurvey?
+A) Se puede quitar el idioma base en cualquier momento.
+B) Quitar un idioma adicional no borra sus textos.
+C) El idioma base no se puede quitar, y quitar un idioma adicional borra sus textos.
+D) Solo se admite un idioma por encuesta.
+ANS: C
+EXP: El idioma base es el de redacción y sirve de respaldo para los textos sin traducir; no se puede quitar. Quitar un idioma adicional borra sus textos (C).
+Por eso no puede quitarse el idioma base (A), y quitar un idioma adicional sí borra sus textos (B). Una encuesta admite idiomas adicionales (D).
+
+### 245
+Q: En la configuración general de una encuesta, ¿para qué sirven los campos «Administrador» y «Correo del administrador»?
+A) Son el nombre y la dirección que ven los participantes como remitente de invitaciones y recordatorios.
+B) Determinan quién es el propietario de la encuesta.
+C) Indican el buzón al que llegan los correos rebotados.
+D) Son las credenciales de acceso a la API.
+ANS: A
+EXP: El administrador y su correo son el nombre y la dirección que ven los participantes como remitente de invitaciones y recordatorios (A).
+El propietario se fija en otro campo y tiene todos los permisos sobre la encuesta (B); los avisos de entrega fallida van al correo de rebotes (C), y la API usa usuario y contraseña de administración (D).
+
+### 246
+Q: En la política de privacidad con modo emergente o plegable, ¿qué marcadores delimitan en la etiqueta de la casilla el texto que actúa como enlace?
+A) {SURVEYURL} y {OPTOUTURL}.
+B) {TOKEN} y {SID}.
+C) {TOTAL} y {PERC}.
+D) {STARTPOLICYLINK} y {ENDPOLICYLINK}.
+ANS: D
+EXP: En el modo emergente o plegable solo se ve la etiqueta de la casilla y un enlace que abre el texto; los marcadores {STARTPOLICYLINK} y {ENDPOLICYLINK} delimitan el texto que actúa como enlace (D).
+{SURVEYURL} y {OPTOUTURL} son marcadores de correo (A); {TOKEN} y {SID}, de la URL final (B), y {TOTAL} y {PERC}, de las evaluaciones (C).
+
+### 247
+Q: ¿Quién redacta el texto de la política de privacidad que se muestra en una encuesta de LimeSurvey?
+A) LimeSurvey lo genera automáticamente según el RGPD.
+B) La organización: LimeSurvey no proporciona un texto modelo.
+C) La Free Software Foundation.
+D) El propio encuestado, al aceptar la casilla.
+ANS: B
+EXP: LimeSurvey permite mostrar la política con una casilla obligatoria, pero no proporciona un texto modelo: su contenido (qué datos se recogen, para qué, dónde y durante cuánto tiempo) es responsabilidad de la organización (B).
+Por eso no se genera automáticamente (A). La FSF no tiene relación con el texto (C), y el encuestado solo lo acepta (D).
+
+### 248
+Q: ¿Qué hace el ajuste «Retardo de navegación» de la página Presentación?
+A) Retrasa el envío de las invitaciones.
+B) Fija el tiempo máximo para contestar la encuesta.
+C) Fija los segundos que tardan en habilitarse los botones «Anterior», «Siguiente» y «Enviar»; por defecto, 0.
+D) Retrasa la activación de la encuesta.
+ANS: C
+EXP: El retardo de navegación es el tiempo, en segundos, que tardan en habilitarse los botones «Anterior», «Siguiente» y «Enviar»; por defecto vale 0 (C).
+Los envíos se programan en la gestión de participantes (A); no fija un tiempo máximo de respuesta (B), y la apertura se controla con la fecha de inicio, no con este ajuste (D).
+
+### 249
+Q: ¿Para qué sirve el ajuste «Mostrar "Sin respuesta"»?
+A) Añade la opción «Sin respuesta» en las preguntas cerradas no obligatorias, para poder desmarcar una elección.
+B) Hace obligatorias todas las preguntas.
+C) Oculta las preguntas que nadie ha contestado.
+D) Cuenta las respuestas incompletas en las estadísticas.
+ANS: A
+EXP: El ajuste añade la opción «Sin respuesta» en las preguntas cerradas no obligatorias (listas de botones, matrices), de modo que se pueda desmarcar una elección; el superadministrador puede fijarlo globalmente (A).
+No hace obligatorias las preguntas: en las obligatorias esa opción desaparece (B). No oculta preguntas (C) ni cambia el recuento de las estadísticas (D).
+
+### 250
+Q: ¿Para qué situación está pensado el ajuste «Mostrar teclado en pantalla»?
+A) Para las encuestas telefónicas.
+B) Para exportar las respuestas a SPSS.
+C) Para las encuestas anonimizadas.
+D) Para quioscos o pantallas táctiles.
+ANS: D
+EXP: El teclado en pantalla está pensado para quioscos o pantallas táctiles, donde no hay teclado físico (D).
+En una encuesta telefónica el entrevistador usa su propio equipo (A); la exportación a SPSS no depende de este ajuste (B), y el anonimato tampoco (C).

@@ -1,0 +1,249 @@
+### 201
+Q: Según la clasificación habitual del software, ¿a qué grupo pertenecen los compiladores, los intérpretes y los depuradores?
+A) Software de sistema
+B) Software de aplicación
+C) Software de programación o desarrollo
+D) Firmware
+ANS: C
+EXP: El software de programación o desarrollo agrupa compiladores, intérpretes, editores y depuradores (C).
+El de sistema (A) son el sistema operativo, los controladores y las utilidades; el de aplicación (B), programas como SPSS o una hoja de cálculo; el firmware (D) está grabado en memoria no volátil.
+
+### 202
+Q: En la arquitectura de Von Neumann, ¿qué son los buses?
+A) Canales que conectan los elementos: bus de datos, de direcciones y de control
+B) Memorias muy rápidas dentro de la CPU
+C) Unidades de almacenamiento permanente
+D) Programas del sistema operativo
+ANS: A
+EXP: Los buses son los canales que conectan los componentes: bus de datos, bus de direcciones y bus de control (A).
+Las memorias rápidas de la CPU (B) son los registros; el almacenamiento permanente (C), la memoria secundaria; los buses no son programas (D).
+
+### 203
+Q: ¿Qué registro de la CPU indica la dirección de la siguiente instrucción que hay que buscar en memoria?
+A) El acumulador
+B) El registro de instrucción
+C) La ALU
+D) El contador de programa
+ANS: D
+EXP: En la fase de búsqueda se lee la instrucción cuya dirección indica el contador de programa, que después se actualiza para apuntar a la siguiente (D).
+El acumulador (A) guarda resultados; el registro de instrucción (B), la instrucción ya leída; la ALU (C) calcula.
+
+### 204
+Q: ¿Qué autor resumió la relación entre algoritmos, datos y programas en el título de su libro de 1976 «Algoritmos + Estructuras de datos = Programas»?
+A) Edsger Dijkstra
+B) Niklaus Wirth
+C) John von Neumann
+D) Donald Knuth
+ANS: B
+EXP: Niklaus Wirth lo resumió en ese título: un programa es lo que se hace (el algoritmo) más aquello sobre lo que se hace (los datos organizados) (B).
+Dijkstra (A) criticó el GOTO; Von Neumann (C) dio nombre a la arquitectura; Knuth (D) no aparece en el tema con ese libro.
+
+### 205
+Q: De los tres elementos que definen un lenguaje de programación, ¿cuál se refiere al significado de las instrucciones, a lo que hacen al ejecutarse?
+A) La semántica
+B) El léxico
+C) La sintaxis
+D) La gramática
+ANS: A
+EXP: La semántica es el significado: lo que hacen las instrucciones al ejecutarse (A).
+El léxico (B) es el vocabulario de palabras y símbolos válidos; la sintaxis (C), y su «gramática» (D), son las reglas de combinación.
+
+### 206
+Q: ¿De qué partes consta una instrucción en lenguaje máquina?
+A) Un nombre y un tipo
+B) Una condición y una acción
+C) Un código de operación y unos operandos
+D) Un token y un árbol sintáctico
+ANS: C
+EXP: Una instrucción máquina tiene un código de operación (qué hay que hacer) y unos operandos (con qué datos o direcciones) (C).
+Las opciones (A) y (B) describen variables y reglas; tokens y árboles (D) son productos de las fases del compilador.
+
+### 207
+Q: ¿Qué lenguaje se cita a veces como «de nivel medio» por permitir manipular direcciones de memoria y bits casi como el ensamblador?
+A) Python
+B) SQL
+C) Prolog
+D) C
+ANS: D
+EXP: C es de alto nivel, pero permite manipular punteros y bits casi como el ensamblador; por eso se habla a veces de lenguaje de nivel medio (D).
+Python (A) es de alto nivel e interpretado; SQL (B) es de cuarta generación; Prolog (C) se asocia a la quinta.
+
+### 208
+Q: ¿A qué generación de lenguajes se asocia Prolog?
+A) Tercera (3GL)
+B) Quinta (5GL)
+C) Cuarta (4GL)
+D) Segunda (2GL)
+ANS: B
+EXP: La quinta generación agrupa los lenguajes de inteligencia artificial y programación lógica, que describen hechos, reglas y restricciones: Prolog, Mercury, OPS5 (B).
+La tercera (A) son los procedimentales como C; la cuarta (C), SQL o SAS; la segunda (D), los ensambladores.
+
+### 209
+Q: ¿Qué diferencia hay entre el enlace estático y el dinámico?
+A) En el estático el código de la biblioteca se copia dentro del ejecutable; en el dinámico se enlaza al ejecutar (.dll, .so).
+B) El estático lo hace el cargador y el dinámico, el compilador.
+C) El estático es propio de los intérpretes.
+D) No hay diferencia.
+ANS: A
+EXP: En el enlace estático el código de la biblioteca se incorpora al ejecutable; en el dinámico se enlaza al ejecutar, con ficheros .dll en Windows o .so en Linux (A).
+Los dos los hace el enlazador, no como dice (B); los intérpretes no generan ejecutable (C); sí hay diferencia (D).
+
+### 210
+Q: En C, ¿qué programa resuelve, antes de la compilación, las directivas que empiezan por #, como #include o #define?
+A) El enlazador
+B) El cargador
+C) El preprocesador
+D) La máquina virtual
+ANS: C
+EXP: En C, antes de compilar actúa el preprocesador, que resuelve las directivas # (#include, #define) (C).
+El enlazador (A) une módulos objeto; el cargador (B) lleva el ejecutable a memoria; la máquina virtual (D) ejecuta bytecode.
+
+### 211
+Q: ¿Cuál es el orden completo desde el código fuente hasta la ejecución de un programa compilado?
+A) Compilación → edición → carga → enlace → ejecución
+B) Edición → enlace → compilación → carga → ejecución
+C) Edición → carga → compilación → enlace → ejecución
+D) Edición → compilación → enlace → carga → ejecución
+ANS: D
+EXP: Se edita el fuente, se compila, se enlaza con las bibliotecas, el cargador lo lleva a memoria y se ejecuta (D).
+Las demás opciones alteran el orden: no se puede enlazar antes de compilar (B) ni cargar antes de enlazar (C), y la edición es lo primero (A).
+
+### 212
+Q: ¿Qué ejecuta el lenguaje intermedio CIL al que se compilan los programas de C# y .NET?
+A) La JVM
+B) El CLR
+C) CPython
+D) El enlazador
+ANS: B
+EXP: C# y .NET se compilan a un lenguaje intermedio (CIL) que ejecuta el CLR (B).
+La JVM (A) ejecuta el bytecode de Java; CPython (C), el bytecode de Python; el enlazador (D) no ejecuta programas.
+
+### 213
+Q: ¿Qué hace internamente la implementación habitual de Python (CPython)?
+A) Traduce directamente a lenguaje máquina y genera un .exe.
+B) Interpreta el texto fuente carácter a carácter, sin compilar nada.
+C) Compila cada módulo a bytecode (.pyc), que ejecuta una máquina virtual.
+D) Lo traduce a Java.
+ANS: C
+EXP: Aunque se clasifica como interpretado, CPython compila cada módulo a bytecode (.pyc) y lo ejecuta una máquina virtual, sin que el usuario vea ese paso (C).
+No genera un ejecutable nativo (A), sí compila a bytecode (B) y no traduce a Java (D).
+
+### 214
+Q: ¿Cómo se llama el traductor que pasa de un lenguaje de alto nivel a otro de alto nivel, como de TypeScript a JavaScript?
+A) Transpilador
+B) Compilador cruzado
+C) Ensamblador
+D) Cargador
+ANS: A
+EXP: El transpilador traduce entre lenguajes de alto nivel, como de TypeScript a JavaScript (A).
+El compilador cruzado (B) genera código para una plataforma distinta de la suya; el ensamblador (C) traduce ensamblador a máquina; el cargador (D) no traduce.
+
+### 215
+Q: ¿Qué es un compilador cruzado?
+A) El que compila y ejecuta a la vez.
+B) El que traduce de alto nivel a alto nivel.
+C) El que une módulos objeto.
+D) El que genera código para una plataforma distinta de aquella en la que se ejecuta el propio compilador.
+ANS: D
+EXP: El compilador cruzado genera código para una plataforma distinta de la suya (D).
+La (A) describe un intérprete; la (B), un transpilador; la (C), un enlazador.
+
+### 216
+Q: ¿Qué produce la fase de generación de código intermedio?
+A) Los tokens.
+B) Una versión del programa en un lenguaje sencillo e independiente de la máquina, como el código de tres direcciones.
+C) El ejecutable final.
+D) La tabla de símbolos.
+ANS: B
+EXP: Esta fase produce el programa en un lenguaje sencillo e independiente de la máquina, por ejemplo código de tres direcciones (B).
+Los tokens (A) los produce el análisis léxico; el ejecutable (C) lo produce el enlazador; la tabla de símbolos (D) acompaña a todas las fases.
+
+### 217
+Q: ¿Qué fase del compilador elimina cálculos repetidos y código que nunca se ejecuta, sin cambiar lo que hace el programa?
+A) La optimización de código
+B) El análisis semántico
+C) El análisis léxico
+D) La generación de código objeto
+ANS: A
+EXP: La optimización mejora el código intermedio para que sea más rápido o más pequeño sin cambiar lo que hace (A).
+El análisis semántico (B) comprueba tipos; el léxico (C) produce tokens; la generación de código objeto (D) traduce al lenguaje máquina de destino.
+
+### 218
+Q: El identificador 2nota está mal formado porque empieza por una cifra. ¿Qué fase del compilador detecta ese error?
+A) El análisis sintáctico
+B) La optimización
+C) El análisis léxico
+D) El enlazado
+ANS: C
+EXP: El análisis léxico detecta caracteres no permitidos e identificadores mal formados como 2nota (C).
+El sintáctico (A) detecta, por ejemplo, paréntesis sin cerrar; la optimización (B) no busca errores; el enlazado (D) no es una fase del compilador.
+
+### 219
+Q: ¿Qué afirmación sobre el enlazado es correcta?
+A) Es la primera fase del compilador.
+B) Es la fase de síntesis que asigna registros.
+C) Lo realiza el analizador sintáctico.
+D) No es una fase del compilador: lo hace después otro programa, el enlazador.
+ANS: D
+EXP: El enlazado no forma parte de las seis fases del compilador; lo hace después el enlazador o montador (D).
+La primera fase es la léxica (A); asignar registros (B) corresponde a la generación de código objeto; el sintáctico (C) construye el árbol.
+
+### 220
+Q: ¿Cuántos bits tiene un nibble o cuarteto?
+A) 2
+B) 4
+C) 8
+D) 16
+ANS: B
+EXP: Un nibble tiene 4 bits, lo que equivale a una cifra hexadecimal (B).
+2 bits (A) no tienen nombre propio en el tema; 8 bits (C) forman un byte; 16 (D) no son un nibble.
+
+### 221
+Q: ¿Qué es la «palabra» de un procesador?
+A) El número de bits que el procesador maneja de una vez (hoy, 64 en los ordenadores personales)
+B) Un byte
+C) Una instrucción de ensamblador
+D) Un carácter Unicode
+ANS: A
+EXP: La palabra es el número de bits que el procesador maneja de una vez; en los ordenadores personales actuales, 64 (A).
+El byte (B) son 8 bits; la instrucción (C) y el carácter (D) son otros conceptos.
+
+### 222
+Q: ¿Cuántos bytes tiene un mebibyte (MiB)?
+A) 1 000 000
+B) 1 024 000
+C) 1 048 576
+D) 1 000 024
+ANS: C
+EXP: 1 MiB = 2²⁰ = 1 048 576 bytes; es un prefijo binario de la IEC de 1998 (C).
+1 000 000 (A) es el megabyte decimal (MB); las opciones (B) y (D) no corresponden a ninguna unidad.
+
+### 223
+Q: ¿Cómo se llama la fórmula \( N = d_k b^k + \dots + d_1 b^1 + d_0 b^0 \), que da el valor de un número en un sistema posicional?
+A) Teorema de Böhm y Jacopini
+B) Ley de De Morgan
+C) Complemento a dos
+D) Teorema fundamental de la numeración
+ANS: D
+EXP: Es el teorema fundamental de la numeración: cada cifra se multiplica por la potencia de la base de su posición (D).
+Böhm y Jacopini (A) se refiere a las estructuras de control; De Morgan (B), a la negación lógica; el complemento a dos (C), a los negativos.
+
+### 224
+Q: ¿Cuál es el valor decimal de \(234_8\)?
+A) 234
+B) 156
+C) 128
+D) 92
+ANS: B
+EXP: Con los pesos 64, 8 y 1: \(2\cdot 64 + 3\cdot 8 + 4 = 128 + 24 + 4 = 156\) (B).
+234 (A) lo lee como decimal; 128 (C) solo suma la primera cifra; 92 (D) no corresponde.
+
+### 225
+Q: ¿Cómo se escribe el número decimal 100 en hexadecimal?
+A) 64
+B) 100
+C) 144
+D) A0
+ANS: A
+EXP: 100 = 6 · 16 + 4, así que en hexadecimal es 64; en binario, 1100100 (A).
+100 (B) es el decimal sin convertir; 144 (C) es su valor en octal; A0 (D) vale 160.

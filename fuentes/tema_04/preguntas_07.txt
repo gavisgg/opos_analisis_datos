@@ -156,7 +156,7 @@ C) 32.
 D) Tantos como columnas.
 ANS: B
 EXP: Las filas solo pueden almacenarse físicamente en un orden, por lo que solo cabe uno (B).
-Puede haber al menos uno (A); 32 (C) es el máximo de índices de una tabla de Access; la (D) ignora esa limitación física.
+(A) falla porque una tabla sí puede tener uno; 32 (C) es el máximo de índices de una tabla de Access; la (D) ignora esa limitación física.
 
 ### 167
 Q: ¿Cuál es el nombre del motor de base de datos actual de Access?

@@ -1,0 +1,249 @@
+### 226
+Q: ¿Cuál es el valor decimal de \(777_8\)?
+A) 777
+B) 343
+C) 511
+D) 512
+ANS: C
+EXP: \(7\cdot 64 + 7\cdot 8 + 7 = 448 + 56 + 7 = 511\), es decir, \(8^3 - 1\) (C).
+777 (A) lo lee como decimal; 343 (B) es \(7^3\); 512 (D) es \(8^3\), uno más de la cuenta.
+
+### 227
+Q: ¿Cuánto vale \(1111111_2\), siete unos seguidos?
+A) 127
+B) 128
+C) 255
+D) 63
+ANS: A
+EXP: n unos seguidos valen \(2^n - 1\): con siete, \(2^7 - 1 = 127\) (A).
+128 (B) es \(2^7\), un 1 seguido de siete ceros; 255 (C) son ocho unos; 63 (D), seis.
+
+### 228
+Q: ¿Cuál de los siguientes NO puede ser un número octal?
+A) 17
+B) 777
+C) 0
+D) 289
+ANS: D
+EXP: En octal solo existen las cifras de 0 a 7, así que un «número octal» con un 8 o un 9, como 289, es imposible (D).
+17 (A), 777 (B) y 0 (C) solo usan cifras de 0 a 7.
+
+### 229
+Q: ¿Qué inconveniente comparten la representación en signo y magnitud y el complemento a uno?
+A) Que no pueden representar negativos.
+B) Que tienen dos ceros (+0 y −0).
+C) Que su rango es de −128 a 127 en 8 bits.
+D) Que solo funcionan con 16 bits.
+ANS: B
+EXP: Ambos convenios tienen dos ceros y un rango de −127 a +127 con 8 bits; el complemento a dos no tiene ese problema (B).
+Sí representan negativos (A); −128 a 127 (C) es el rango del complemento a dos; la (D) es falsa.
+
+### 230
+Q: ¿Cuál es el complemento a uno de 00100101 (+37)?
+A) 11011011
+B) 10100101
+C) 00100110
+D) 11011010
+ANS: D
+EXP: El complemento a uno invierte todos los bits: 00100101 → 11011010 (D).
+11011011 (A) es el complemento a dos (se suma 1); 10100101 (B) es signo y magnitud; 00100110 (C) solo suma 1.
+
+### 231
+Q: ¿Qué valor representa 11111111 en complemento a dos de 8 bits?
+A) 255
+B) −127
+C) −1
+D) −128
+ANS: C
+EXP: El bit de la izquierda pesa −128 y los demás suman 127: −128 + 127 = −1 (C).
+255 (A) es la lectura sin signo; −127 (B) sería en signo y magnitud; −128 (D) es 10000000.
+
+### 232
+Q: En 8 bits con signo (complemento a dos), ¿qué resultado se obtiene al sumar 127 + 1?
+A) 10000000, que se lee como −128: un desbordamiento
+B) 128
+C) 0
+D) Un error de sintaxis
+ANS: A
+EXP: 128 no cabe en 8 bits con signo: el resultado, 10000000, se lee como −128; es un desbordamiento (overflow) (A).
+128 (B) no es representable; 0 (C) no es el resultado; no es un error de sintaxis (D).
+
+### 233
+Q: En VBA, se asigna el valor 40 000 a una variable Integer. ¿Qué ocurre?
+A) Se guarda sin problema.
+B) Se redondea a 32 767.
+C) Se convierte en Long automáticamente.
+D) Se produce el error «Desbordamiento», porque un Integer de VBA es de 16 bits.
+ANS: D
+EXP: Un Integer de VBA tiene 16 bits (de −32 768 a 32 767), así que 40 000 provoca el error «Desbordamiento» (D).
+No cabe (A), no se recorta (B) ni se convierte en Long (C); los enteros de Python, en cambio, crecen sin límite.
+
+### 234
+Q: En el formato de doble precisión de IEEE 754, ¿cuántos bits ocupa el exponente y cuál es su sesgo?
+A) 8 bits y sesgo 127
+B) 11 bits y sesgo 1023
+C) 52 bits y sesgo 1023
+D) 23 bits y sesgo 127
+ANS: B
+EXP: La doble precisión (64 bits) tiene 1 bit de signo, 11 de exponente con sesgo 1023 y 52 de mantisa (B).
+8 bits y sesgo 127 (A) son de la simple precisión; 52 (C) son los bits de la mantisa doble; 23 (D), los de la mantisa simple.
+
+### 235
+Q: Al representar −6,75 en simple precisión, el exponente real es 2. ¿Qué valor se almacena en el campo del exponente?
+A) 2
+B) 127
+C) 129
+D) 125
+ANS: C
+EXP: El exponente se guarda sumándole el sesgo: 2 + 127 = 129 = 10000001 (C).
+2 (A) olvida el sesgo; 127 (B) es solo el sesgo; 125 (D) lo resta en lugar de sumarlo.
+
+### 236
+Q: ¿Por qué no se almacena el «1,» inicial de la mantisa en IEEE 754?
+A) Porque en binario normalizado siempre es 1.
+B) Porque siempre es 0.
+C) Porque lo guarda el exponente.
+D) Porque se guarda en el bit de signo.
+ANS: A
+EXP: En binario normalizado delante de la coma queda siempre un 1, así que no hace falta guardarlo (A).
+No es 0 (B); el exponente (C) y el signo (D) tienen otra función.
+
+### 237
+Q: ¿Cuál de estos números se representa EXACTAMENTE en coma flotante binaria?
+A) 0,1
+B) 0,2
+C) 0,3
+D) 0,75
+ANS: D
+EXP: Son exactas las fracciones cuyo denominador es una potencia de 2: 0,75 = 0,5 + 0,25 = 0,11₂ (D).
+0,1 (A), 0,2 (B) y 0,3 (C) son periódicas en binario y solo se guardan de forma aproximada.
+
+### 238
+Q: ¿Cómo deben compararse dos números reales en un programa?
+A) Con igualdad exacta (==).
+B) Comprobando que la diferencia sea menor que una tolerancia, por ejemplo con math.isclose en Python o all.equal en R.
+C) Convirtiéndolos a texto.
+D) Multiplicándolos por cero.
+ANS: B
+EXP: Por los errores de redondeo nunca se comparan reales con igualdad exacta: se comprueba que la diferencia sea menor que una tolerancia (B).
+La (A) falla con 0,1 + 0,2; las opciones (C) y (D) no son métodos válidos.
+
+### 239
+Q: Según IEEE 754, ¿qué resulta de dividir un número real positivo entre cero?
+A) +∞
+B) NaN
+C) 0
+D) NA
+ANS: A
+EXP: IEEE 754 reserva +∞ y −∞, que resultan, por ejemplo, de dividir un real entre cero (A).
+NaN (B) resulta de operaciones indefinidas como 0/0; 0 (C) no es el resultado; NA (D) es el valor ausente de R, ajeno a la norma.
+
+### 240
+Q: ¿Qué aporta ISO 8859-15 respecto a ISO 8859-1 (Latin-1)?
+A) Los emojis
+B) Los caracteres chinos
+C) El símbolo €
+D) Los 128 caracteres de ASCII
+ANS: C
+EXP: ISO 8859-15 es una variante de Latin-1 que añade el símbolo del euro (C).
+Los emojis (A) y los caracteres chinos (B) solo están en Unicode; los 128 de ASCII (D) ya los incluía Latin-1.
+
+### 241
+Q: ¿Qué código de caracteres de 8 bits usaban los grandes ordenadores (mainframes) de IBM?
+A) UTF-8
+B) EBCDIC
+C) ASCII de 7 bits
+D) UTF-16
+ANS: B
+EXP: EBCDIC es el código de 8 bits y 256 caracteres de los mainframes de IBM (B).
+UTF-8 (A) y UTF-16 (D) son codificaciones de Unicode; ASCII (C) tiene 7 bits.
+
+### 242
+Q: ¿Cuántas posiciones posibles (puntos de código) tiene Unicode?
+A) 65 536
+B) 256
+C) 128
+D) 1 114 112, de U+0000 a U+10FFFF
+ANS: D
+EXP: Unicode tiene 1 114 112 posiciones, de U+0000 a U+10FFFF (D).
+65 536 (A) sería solo el primer plano; 256 (B) son los caracteres de Latin-1; 128 (C), los de ASCII.
+
+### 243
+Q: En ASCII, la 'A' tiene el código 65. ¿Qué código tiene la 'a'?
+A) 66
+B) 97
+C) 48
+D) 32
+ANS: B
+EXP: Entre una mayúscula y su minúscula hay una diferencia de 32: 'a' = 65 + 32 = 97 (B).
+66 (A) es la 'B'; 48 (C) es el carácter '0'; 32 (D) es el espacio.
+
+### 244
+Q: ¿Qué codificación de Unicode usan internamente Windows, Java y JavaScript?
+A) UTF-16
+B) UTF-8
+C) UTF-32
+D) ASCII
+ANS: A
+EXP: UTF-16, con 2 o 4 bytes por carácter, es la que usan internamente Windows, Java y JavaScript (A).
+UTF-8 (B) domina en la web y en los ficheros de datos; UTF-32 (C) usa 4 bytes fijos; ASCII (D) no es una codificación de Unicode.
+
+### 245
+Q: ¿Qué devuelve en Python la expresión len('año'), len('año'.encode('utf-8'))?
+A) (3, 3)
+B) (4, 4)
+C) (3, 4)
+D) (3, 6)
+ANS: C
+EXP: La palabra tiene 3 caracteres, pero en UTF-8 la ñ ocupa 2 bytes, así que la codificación ocupa 4 (C).
+(3, 3) (A) supondría 1 byte por carácter; (4, 4) (B) cuenta mal los caracteres; (3, 6) (D) supondría 2 bytes por carácter.
+
+### 246
+Q: ¿Qué es un literal?
+A) Un valor escrito directamente en el código, como 5, 3.14 o "Valencia"
+B) Una variable global
+C) Una palabra reservada
+D) Un parámetro formal
+ANS: A
+EXP: Un literal es un valor escrito tal cual en el código: 5, 3.14, "Valencia", True (A).
+La variable global (B), la palabra reservada (C) y el parámetro formal (D) son conceptos distintos.
+
+### 247
+Q: Sobre una variable, ¿qué diferencia hay entre declararla e inicializarla?
+A) Son sinónimos.
+B) Declarar es darle valor; inicializar, darle nombre.
+C) La declaración solo existe en Python.
+D) Declarar es anunciar que existe (y, con tipado estático, su tipo); inicializar es darle su primer valor.
+ANS: D
+EXP: La declaración anuncia la variable y, en los lenguajes de tipado estático, su tipo; la inicialización le da su primer valor; la asignación guarda un valor nuevo (D).
+No son sinónimos (A); la (B) los invierte; Python no declara tipos (C).
+
+### 248
+Q: ¿A qué valor se inicializa un acumulador que va multiplicando cantidades?
+A) 0
+B) −1
+C) 1
+D) Al primer dato leído siempre
+ANS: C
+EXP: El acumulador de sumas se inicializa a 0 y el de productos, a 1, que es el elemento neutro de la multiplicación (C).
+Con 0 (A) el producto sería siempre 0; −1 (B) cambiaría el signo; la (D) no es la regla del tema.
+
+### 249
+Q: ¿Qué tipo simple NO es ordinal?
+A) Entero
+B) Real
+C) Carácter
+D) Lógico
+ANS: B
+EXP: Son ordinales los tipos cuyos valores tienen un anterior y un siguiente definidos: entero, carácter, lógico y enumerado; el real no lo es (B).
+Las opciones (A), (C) y (D) son tipos ordinales.
+
+### 250
+Q: ¿Qué es un tipo abstracto de datos (TAD)?
+A) Un tipo definido por las operaciones que admite, sin decir cómo se implementa por dentro
+B) Un tipo sin valores
+C) Un array de registros
+D) Una variable de tipo Variant
+ANS: A
+EXP: El TAD se define por sus operaciones (la pila: apilar, desapilar, cima), sin fijar la implementación; es el antecedente de las clases (A).
+La (B) no tiene sentido; el array de registros (C) es una estructura concreta; Variant (D) es un tipo de VBA.

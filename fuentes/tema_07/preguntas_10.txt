@@ -1,0 +1,249 @@
+### 226
+Q: ¿Para qué es especialmente útil el polígono de frecuencias frente al histograma?
+A) Para representar variables nominales
+B) Para calcular la moda exacta
+C) Para superponer varias distribuciones en un mismo gráfico
+D) Para leer los cuartiles
+ANS: C
+EXP: El polígono de frecuencias permite superponer varias distribuciones en un mismo gráfico, algo que con histogramas resulta confuso (C).
+No es para variables nominales (A); la moda exacta (B) no se obtiene así; los cuartiles (D) se leen en la ojiva.
+
+### 227
+Q: ¿Cómo se dibuja un diagrama de tallo y hojas para comparar dos grupos?
+A) Con dos tallos distintos y separados
+B) «Espalda con espalda»: un tallo común y las hojas de cada grupo a un lado
+C) Superponiendo las hojas de los dos grupos
+D) No puede compararse con él
+ANS: B
+EXP: Para comparar dos grupos se dibuja «espalda con espalda», con un tallo común y las hojas de cada grupo a un lado; siempre con una clave de lectura (B).
+Las opciones (A) y (C) no son la forma descrita; la (D) es falsa.
+
+### 228
+Q: En un diagrama de caja, el bigote superior es mucho más largo que el inferior. ¿Qué se puede afirmar?
+A) Que el bigote superior contiene más datos que el inferior.
+B) Que hay más de la mitad de los datos por encima de la mediana.
+C) Que la media coincide con la mediana.
+D) Que cada bigote contiene aproximadamente el 25 % de los datos, pero los del superior están más dispersos.
+ANS: D
+EXP: En cada uno de los cuatro tramos (bigote, media caja, media caja, bigote) hay aproximadamente un 25 % de los datos; un tramo más largo no contiene más datos, sino datos más dispersos (D).
+La (A) es el error que advierte el tema; la (B) contradice la definición de mediana; la (C) no se deduce.
+
+### 229
+Q: En un diagrama de caja, la mediana está más cerca de \(Q_1\) y el bigote superior es más largo. ¿Qué asimetría sugiere?
+A) Positiva (cola hacia la derecha)
+B) Negativa (cola hacia la izquierda)
+C) Ninguna
+D) Curtosis negativa
+ANS: A
+EXP: Una mediana más cercana a \(Q_1\) y un bigote superior más largo (o atípicos por arriba) indican asimetría positiva, con la cola hacia la derecha (A).
+La negativa (B) sería el caso contrario; la simetría (C) exigiría una mediana centrada; la curtosis (D) no se lee así.
+
+### 230
+Q: En un gráfico de serie temporal de la tasa de respuesta, ¿cómo se llaman las oscilaciones que se repiten cada año?
+A) Tendencia
+B) Ciclo
+C) Estacionalidad
+D) Variación irregular
+ANS: C
+EXP: Las oscilaciones que se repiten cada año son la estacionalidad (C).
+La tendencia (A) es el movimiento a largo plazo; los ciclos (B), oscilaciones de periodo más largo; las variaciones irregulares (D) no siguen un patrón.
+
+### 231
+Q: ¿Qué recomienda Tufte con la expresión «proporción tinta-dato»?
+A) Usar colores vivos y efectos tridimensionales.
+B) Maximizar la tinta que representa datos, suprimiendo adornos, sombras y tercera dimensión.
+C) Incluir siempre dos ejes verticales.
+D) Empezar siempre los ejes en el valor mínimo de los datos.
+ANS: B
+EXP: Tufte recomienda maximizar la proporción tinta-dato: suprimir lo que no aporta información, como adornos, sombras o la tercera dimensión (B).
+La (A) es lo contrario; dos ejes verticales (C) pueden sugerir coincidencias falsas; en las barras el eje debe empezar en cero (D).
+
+### 232
+Q: ¿Qué propiedad cumple el logaritmo de la media geométrica?
+A) Es la media aritmética de los logaritmos de los datos: \(\log G = \frac{1}{n}\sum \log x_i\).
+B) Es igual al logaritmo de la media aritmética.
+C) Es siempre negativo.
+D) Es la mediana de los logaritmos.
+ANS: A
+EXP: El logaritmo de la media geométrica es la media aritmética de los logaritmos de los datos (A).
+La (B) confunde \(G\) con \(\bar{x}\); la (C) es falsa; la (D) no es una propiedad de la media geométrica.
+
+### 233
+Q: ¿Qué media no puede calcularse si algún dato vale 0 y está muy influida por los valores pequeños?
+A) La aritmética
+B) La cuadrática
+C) La recortada
+D) La armónica
+ANS: D
+EXP: La media armónica usa los inversos \(1/x_i\), por lo que no puede calcularse con un 0 y está muy influida por los valores pequeños (D).
+La aritmética (A), la cuadrática (B) y la recortada (C) se calculan sin problema con un cero.
+
+### 234
+Q: ¿Qué relación hay entre la desviación típica y la media cuadrática?
+A) La desviación típica es la media armónica de los datos.
+B) No guardan relación.
+C) La desviación típica es la media cuadrática de las desviaciones respecto de la media.
+D) La media cuadrática es siempre menor que la desviación típica.
+ANS: C
+EXP: La media cuadrática es la raíz de la media de los cuadrados; aplicada a las desviaciones respecto de la media, da exactamente la desviación típica (C).
+La (A) es falsa; sí guardan relación (B); la (D) no es una propiedad general.
+
+### 235
+Q: ¿Cuál es la media armónica de 2 y 8?
+A) 5
+B) 3,2
+C) 4
+D) 5,83
+ANS: B
+EXP: \(H = 2/(1/2 + 1/8) = 2/0{,}625 = 3{,}2\) (B).
+5 (A) es la media aritmética; 4 (C), la geométrica; 5,83 (D), la cuadrática. Se cumple \(H \le G \le \bar{x} \le C\).
+
+### 236
+Q: Para dos datos positivos, ¿qué relación cumplen las medias geométrica, armónica y aritmética?
+A) \(G = H + \bar{x}\)
+B) \(G = \bar{x}/H\)
+C) \(H = G\cdot\bar{x}\)
+D) \(G^2 = H\cdot\bar{x}\)
+ANS: D
+EXP: Con dos datos se cumple \(G^2 = H\cdot\bar{x}\); con 2 y 8: \(16 = 3{,}2\cdot 5\) (D).
+Las opciones (A), (B) y (C) no se cumplen; por ejemplo, con 2 y 8, \(H\cdot\bar{x} = 16\), no 4.
+
+### 237
+Q: En Excel, ¿qué proporción de datos excluye MEDIA.ACOTADA(rango; 0,2)?
+A) El 20 % en total, repartido entre ambos extremos (10 % por cada lado)
+B) El 20 % por cada extremo
+C) El 0,2 % de los datos
+D) Los dos datos extremos
+ANS: A
+EXP: MEDIA.ACOTADA indica la proporción total excluida, que se reparte entre los dos extremos: con 0,2, un 10 % por cada lado (A).
+La (B) es el criterio de mean(x, trim) en R, que indica la proporción por cada extremo; las opciones (C) y (D) no corresponden.
+
+### 238
+Q: Un ítem tiene frecuencias 4, 6, 10, 12 y 8 para los valores 1 a 5 (acumuladas 4, 10, 20, 32, 40). ¿Cuál es la mediana?
+A) 3
+B) 4
+C) 3,5
+D) 3,7
+ANS: C
+EXP: \(n/2 = 20\) coincide con \(N_3 = 20\): el dato 20.º vale 3 y el 21.º vale 4, así que \(Me = (3+4)/2 = 3{,}5\) (C).
+3 (A) y 4 (B) solo toman uno de los dos datos centrales; 3,7 (D) no corresponde.
+
+### 239
+Q: Las notas de 50 estudiantes se agrupan en [0, 5) con 10, [5, 7) con 20, [7, 9) con 16 y [9, 10] con 4. ¿Cuánto vale la mediana?
+A) 6
+B) 7
+C) 6,25
+D) 6,5
+ANS: D
+EXP: \(n/2 = 25\); el intervalo mediano es [5, 7): \(Me = 5 + \frac{25 - 10}{20}\cdot 2 = 5 + 1{,}5 = 6{,}5\) (D).
+6 (A) es la marca de clase; 7 (B), el límite superior; 6,25 (C) no aplica bien la fórmula.
+
+### 240
+Q: Con las mismas notas agrupadas (densidades 2, 10, 8 y 4), ¿cuánto vale la moda por la fórmula de las diferencias?
+A) 6,6
+B) 6
+C) 8
+D) 9,6
+ANS: A
+EXP: Intervalo modal [5, 7): \(\Delta_1 = 10 - 2 = 8\), \(\Delta_2 = 10 - 8 = 2\); \(Mo = 5 + \frac{8}{10}\cdot 2 = 6{,}6\) (A).
+6 (B) es la marca de clase; 8 (C), la del intervalo notable; 9,6 (D), la moda de los tiempos.
+
+### 241
+Q: ¿Cuál es la moda de los datos 4, 6, 7, 8 y 10?
+A) 7
+B) No hay moda: la distribución es amodal
+C) 4 y 10
+D) 6
+ANS: B
+EXP: Si todos los valores tienen la misma frecuencia no hay moda: la distribución es amodal (B).
+7 (A) es la mediana y la media; las opciones (C) y (D) no son más frecuentes que los demás valores.
+
+### 242
+Q: En los once tiempos 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 21 (media 7,82; mediana 7), el 21 se sustituye por 210. ¿Qué ocurre?
+A) La mediana sigue siendo 7 y la media pasa a 25.
+B) La mediana pasa a 25 y la media sigue en 7,82.
+C) Las dos pasan a 25.
+D) Las dos se mantienen.
+ANS: A
+EXP: La mediana es robusta y sigue en 7; la media sube a (86 − 21 + 210)/11 = 275/11 = 25 (A).
+La (B) invierte el comportamiento; la (C) y la (D) ignoran la diferencia de sensibilidad entre ambas medidas.
+
+### 243
+Q: Se añade a un conjunto de datos un valor muy grande. ¿Qué les ocurre a las medidas de tendencia central?
+A) Las tres suben lo mismo.
+B) La moda sube y la media no cambia.
+C) La media sube, la mediana apenas cambia y la moda no cambia.
+D) La mediana sube más que la media.
+ANS: C
+EXP: La media, sensible a los extremos, sube; la mediana apenas cambia y la moda no cambia (C).
+La (A) ignora la robustez de la mediana y la moda; la (B) y la (D) invierten la sensibilidad de las medidas.
+
+### 244
+Q: ¿A qué percentil equivale el noveno decil, \(D_9\)?
+A) \(P_9\)
+B) \(P_{99}\)
+C) \(P_{75}\)
+D) \(P_{90}\)
+ANS: D
+EXP: \(D_k\) deja por debajo el \(10k\) %: \(D_9 = P_{90}\) (D).
+\(P_9\) (A) deja por debajo solo el 9 %; \(P_{99}\) (B), el 99 %; \(P_{75}\) (C) es \(Q_3\).
+
+### 245
+Q: ¿Qué porcentaje central de los datos queda entre \(P_{10}\) y \(P_{90}\)?
+A) El 50 %
+B) El 80 %
+C) El 90 %
+D) El 10 %
+ANS: B
+EXP: Por debajo de \(P_{10}\) queda el 10 % y por encima de \(P_{90}\) otro 10 %: entre ambos, el 80 % central (B).
+El 50 % (A) es el que queda entre \(Q_1\) y \(Q_3\); el 90 % (C) y el 10 % (D) no corresponden.
+
+### 246
+Q: ¿Qué posición usan para los cuartiles la función CUARTIL.INC de Excel y quantile() de R por defecto?
+A) \(1 + (n-1)\,p\)
+B) \((n+1)\,p\)
+C) \(n\,p\) sin interpolar
+D) La mediana de cada mitad
+ANS: A
+EXP: CUARTIL.INC, PERCENTIL.INC y quantile() de R por defecto (type = 7) usan la posición \(1 + (n-1)p\) (A).
+\((n+1)p\) (B) es la de SPSS y de CUARTIL.EXC; las opciones (C) y (D) son otros convenios.
+
+### 247
+Q: Diez notas ordenadas: 2, 4, 5, 6, 6, 7, 7, 7, 8, 8. ¿Cuánto vale \(Q_1\) con la posición \(1 + (n-1)p\)?
+A) 4,75
+B) 5
+C) 5,25
+D) 6
+ANS: C
+EXP: Posición \(1 + 9\cdot 0{,}25 = 3{,}25\): entre el 3.º dato (5) y el 4.º (6), \(Q_1 = 5 + 0{,}25\cdot 1 = 5{,}25\) (C).
+4,75 (A) es el resultado con la posición \((n+1)p\); 5 (B), con la mediana de la mitad inferior; 6 (D) no corresponde.
+
+### 248
+Q: En la tabla de tiempos ([0, 4) 4; [4, 8) 10; [8, 12) 14; [12, 16) 8; [16, 20] 4), ¿cuánto vale el tercer decil \(D_3\)?
+A) 6,4
+B) 7,2
+C) 8
+D) 10,86
+ANS: B
+EXP: \(3n/10 = 12\); intervalo [4, 8): \(D_3 = 4 + \frac{12 - 4}{10}\cdot 4 = 4 + 3{,}2 = 7{,}2\) (B).
+6,4 (A) es \(Q_1\); 8 (C) es un límite del intervalo; 10,86 (D) es \(P_{60}\).
+
+### 249
+Q: Con la misma tabla de tiempos, ¿qué porcentaje aproximado de estudiantes tarda menos de 10 minutos?
+A) 35 %
+B) 70 %
+C) 25 %
+D) 52,5 %
+ANS: D
+EXP: Hasta 8 hay 14; de 8 a 10 se recorre la mitad de [8, 12), que contiene 14: se añaden 7. En total 21 de 40, el 52,5 % (D).
+35 % (A) es lo acumulado hasta 8; 70 % (B), hasta 12; 25 % (C) no corresponde.
+
+### 250
+Q: ¿Qué es el recorrido semiintercuartílico?
+A) \(Q_3 - Q_1\)
+B) \(Q_2 - Q_1\)
+C) \((Q_3 - Q_1)/2\)
+D) \((Q_3 + Q_1)/2\)
+ANS: C
+EXP: Es la mitad del recorrido intercuartílico: \((Q_3 - Q_1)/2\) (C).
+\(Q_3 - Q_1\) (A) es el RIC; \(Q_2 - Q_1\) (B) es solo la mitad inferior de la caja; la (D) es un punto medio, no una dispersión.

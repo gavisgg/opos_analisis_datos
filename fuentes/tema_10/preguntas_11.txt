@@ -1,0 +1,249 @@
+### 251
+Q: ¿Qué efecto tiene el ajuste «Permitir respuestas múltiples o actualizar la respuesta con un mismo código de acceso»?
+A) Limita cada código a una sola respuesta.
+B) El participante puede volver a entrar con su enlace tras haber enviado, y se ignoran los «usos restantes».
+C) Convierte la encuesta en abierta.
+D) Activa el registro público.
+ANS: B
+EXP: Con este ajuste el participante puede volver a entrar tras enviar y se ignoran los «usos restantes». Con encuesta no anonimizada y persistencia activada actualiza su respuesta; en otro caso añade una nueva cada vez (B).
+Hace lo contrario de limitar a una respuesta (A); la encuesta sigue necesitando código de acceso (C), y el registro público es otro ajuste (D).
+
+### 252
+Q: Por defecto, ¿qué recibe un participante de la lista al completar una encuesta?
+A) Nada: los correos de confirmación están desactivados.
+B) Una copia de todas las respuestas de los demás.
+C) Un correo de confirmación, porque ese ajuste está activado por defecto.
+D) Un nuevo código de acceso.
+ANS: C
+EXP: El ajuste «Enviar correos de confirmación» está activado por defecto: al completar la encuesta, el participante de la lista recibe un correo de confirmación (C).
+Por eso no está desactivado (A). Nunca se envían las respuestas de otras personas (B), y completar no genera un código nuevo (D).
+
+### 253
+Q: ¿Qué hace el ajuste «Guardar salida por cuota», que queda bloqueado al activar la encuesta?
+A) Anota qué cuota excluyó al encuestado.
+B) Guarda el tiempo empleado en cada página.
+C) Guarda la página desde la que llegó el encuestado.
+D) Permite continuar más tarde.
+ANS: A
+EXP: «Guardar salida por cuota» anota qué cuota excluyó a cada encuestado; como otros ajustes de datos, queda bloqueado al activar la encuesta (A).
+Los tiempos por página se guardan con «Guardar tiempos» (B); la página de procedencia, con «Guardar URL de referencia» (C), y «Continuar más tarde» es otro ajuste, no bloqueado (D).
+
+### 254
+Q: ¿Cuándo aparece una encuesta en la lista pública del sitio con el ajuste «Enlazar la encuesta en la página pública de inicio»?
+A) Siempre, aunque esté inactiva.
+B) Solo mientras está en vista previa.
+C) En cuanto se crea.
+D) Solo si está activa y dentro de fechas; el ajuste está desactivado por defecto.
+ANS: D
+EXP: Con ese ajuste la encuesta aparece en la lista pública solo si está activa y dentro de sus fechas; por defecto está desactivado (D).
+No aparece si está inactiva (A), ni durante la vista previa (B), ni nada más crearse (C).
+
+### 255
+Q: Con la encuesta ya activa, el botón de vista previa pasa a llamarse «Ejecutar encuesta». ¿Qué ocurre con lo que se conteste?
+A) No se guarda nada, igual que en la vista previa.
+B) Se guarda como respuesta real.
+C) Se guarda en una tabla de pruebas separada.
+D) Se borra al cerrar el navegador.
+ANS: B
+EXP: Con la encuesta inactiva la vista previa no guarda respuestas, porque no existe tabla de respuestas; con la encuesta activa el botón pasa a «Ejecutar encuesta» y lo contestado se guarda como respuesta real (B).
+Por eso sí se guarda (A, D), y no existe una tabla de pruebas separada (C).
+
+### 256
+Q: Con la encuesta activa, ¿cuál de estos cambios NO está permitido?
+A) Modificar las condiciones de una pregunta.
+B) Corregir una errata en el texto de una pregunta.
+C) Mover una pregunta a otro grupo.
+D) Cambiar la fecha de caducidad.
+ANS: C
+EXP: Con la encuesta activa no se puede cambiar el código de una pregunta ni moverla a otro grupo, porque afectaría a la tabla de respuestas (C).
+Sí pueden modificarse las condiciones, aunque no se comprueba su coherencia con lo ya recogido (A); corregir textos (B) y cambiar las fechas (D) también está permitido.
+
+### 257
+Q: Se ha caducado una encuesta y se quiere volver a recoger respuestas. ¿Qué hay que hacer?
+A) Basta con quitar o retrasar la fecha de caducidad.
+B) Desactivarla y reactivarla.
+C) Importar las respuestas de una tabla archivada.
+D) Crear una encuesta nueva.
+ANS: A
+EXP: Caducar cierra la encuesta a los encuestados, que ven un mensaje de encuesta caducada, sin tocar los datos; la encuesta sigue activa, así que basta con quitar o retrasar la fecha de caducidad (A).
+Desactivar archivaría las respuestas (B). Importar respuestas archivadas solo procede tras desactivar (C), y no hace falta crear otra encuesta (D).
+
+### 258
+Q: Hasta la versión 6, ¿dónde se guardan las respuestas al desactivar una encuesta?
+A) Se borran definitivamente.
+B) En la tabla lime_survey_&lt;SID&gt;, sin cambios.
+C) En un fichero .lss.
+D) En una tabla de archivo, lime_old_survey_&lt;SID&gt;_&lt;fecha&gt;.
+ANS: D
+EXP: Al desactivar, las respuestas se mueven a una tabla de archivo (lime_old_survey_&lt;SID&gt;_&lt;fecha&gt;; en la versión 7, lime_old_responses_…) y dejan de verse en la interfaz hasta que se importen (D).
+No se borran: se archivan (A). La tabla de respuestas activa deja de usarse (B), y el .lss solo contiene la estructura (C).
+
+### 259
+Q: Tras desactivar una encuesta y añadirle una pregunta, se reactiva y se importan las respuestas archivadas. ¿Qué valor tendrá la pregunta nueva en esas respuestas antiguas?
+A) Se descartan todas las respuestas antiguas.
+B) El valor por defecto de la base de datos.
+C) La respuesta más frecuente de las nuevas.
+D) El texto «Sin respuesta».
+ANS: B
+EXP: La compatibilidad se decide comparando nombres y tipos de columna: una pregunta añadida queda con el valor por defecto de la base de datos en las respuestas antiguas (B).
+Las respuestas antiguas sí se importan (A). No se imputa ningún valor a partir de las nuevas (C), y «Sin respuesta» es una opción de presentación, no un valor de importación (D).
+
+### 260
+Q: Además de desactivar, ¿qué otra vía permite modificar la estructura de una encuesta en marcha sin perder sus respuestas?
+A) Editar directamente la tabla de respuestas.
+B) Cambiar el tipo de las preguntas desde la vista de lógica.
+C) Copiar la encuesta, modificar la copia, activarla e importar en ella las respuestas exportadas de la original con VVExport/VVImport.
+D) Regenerar los códigos de pregunta.
+ANS: C
+EXP: La otra vía es el par VVExport/VVImport: se copia la encuesta, se modifica la copia, se activa y se importan en ella las respuestas exportadas de la original (C).
+Editar la tabla directamente no es el procedimiento (A). La vista de lógica no cambia tipos (B), y regenerar códigos no está permitido con la encuesta activa (D).
+
+### 261
+Q: ¿Por qué se recomienda probar una encuesta activa en una sola pestaña del navegador?
+A) Porque varias pestañas comparten sesión y producen errores.
+B) Porque LimeSurvey solo admite un navegador por servidor.
+C) Porque cada pestaña consume un código de acceso.
+D) Porque las cuotas solo cuentan la primera pestaña.
+ANS: A
+EXP: Entre las buenas prácticas figura probar la encuesta activa en una sola pestaña del navegador, porque varias pestañas comparten sesión y producen errores (A).
+No existe una limitación de un navegador por servidor (B); las pestañas no consumen códigos (C), y las cuotas cuentan respuestas completas, no pestañas (D).
+
+### 262
+Q: ¿Qué limitación tiene la copia de toda la base de datos que el superadministrador puede hacer desde la configuración de LimeSurvey?
+A) Solo copia las encuestas inactivas.
+B) Solo incluye los participantes.
+C) Solo está disponible para PostgreSQL.
+D) Solo está disponible con MySQL/MariaDB.
+ANS: D
+EXP: El superadministrador puede hacer copia de toda la base de datos desde la configuración, pero solo con MySQL/MariaDB (D).
+La copia abarca toda la base de datos, no solo las encuestas inactivas (A) o los participantes (B), y no está disponible para PostgreSQL (C).
+
+### 263
+Q: Se quiere preguntar el género con más opciones que «mujer» y «hombre». ¿Qué tipo de pregunta conviene?
+A) El tipo Género (G).
+B) Una lista, porque el tipo Género no permite otras opciones.
+C) Una matriz de 5 puntos.
+D) Una pregunta Sí/No.
+ANS: B
+EXP: El tipo Género (G) viene ya preparado, guarda F o M y no permite otras opciones; si se necesitan, se usa una lista (B).
+Por eso el tipo Género no sirve (A). Una matriz de 5 puntos es una escala de valoración (C), y Sí/No solo admite dos respuestas (D).
+
+### 264
+Q: ¿Qué característica tiene el tipo «Elección de 5 puntos» (código 5)?
+A) Permite definir cualquier número de opciones.
+B) Guarda el texto de la opción elegida.
+C) Trae la escala de 1 a 5 incorporada y no admite opciones propias.
+D) Genera cinco columnas de datos.
+ANS: C
+EXP: La elección de 5 puntos sirve para valorar una cosa de 1 a 5; la escala viene incorporada y no admite opciones propias. Guarda una columna con el valor de 1 a 5 (C).
+Por eso no admite opciones propias (A), guarda el valor, no un texto (B), y ocupa una sola columna (D).
+
+### 265
+Q: En una matriz «Aumentar/Igual/Disminuir» (código E), ¿qué valores se guardan?
+A) I, S y D.
+B) 1, 2 y 3.
+C) Y, N y U.
+D) A1, A2 y A3.
+ANS: A
+EXP: La matriz Aumentar/Igual/Disminuir tiene la escala fija y guarda I, S y D (A).
+1, 2 y 3 no son sus códigos (B); Y, N y U son los de la matriz Sí/No/No sabe (C), y A1, A2 y A3 son códigos por defecto de opciones definidas por el diseñador (D).
+
+### 266
+Q: ¿Qué tiene de particular la matriz por columna (código H)?
+A) Admite dos escalas por fila.
+B) Cada celda recibe un número.
+C) Solo admite respuestas Sí/No.
+D) Intercambia los ejes: las subpreguntas aparecen como columnas.
+ANS: D
+EXP: En la matriz por columna (H) se intercambian los ejes: las subpreguntas son columnas (D).
+Dos escalas por fila son las de la matriz de escala dual (A); un número por celda, la matriz de números (B), y Sí/No/No sabe es otro tipo fijo (C).
+
+### 267
+Q: ¿Qué tipo de pregunta muestra la lista de idiomas de la encuesta y, al elegir uno, cambia el cuestionario a ese idioma?
+A) Lista desplegable.
+B) Cambio de idioma (código I).
+C) Mostrar texto (código X).
+D) Ecuación (código *).
+ANS: B
+EXP: El tipo Cambio de idioma (I) presenta la lista de idiomas de la encuesta y, al elegir uno, cambia el cuestionario (B).
+Una lista desplegable normal no cambia el idioma (A); Mostrar texto solo muestra un contenido sin pedir respuesta (C), y la Ecuación calcula y guarda un valor (D).
+
+### 268
+Q: ¿Qué tipo de pregunta se usa en LimeSurvey para la pregunta de recomendación de 0 a 10 del NPS?
+A) Elección de 5 puntos.
+B) Matriz de 10 puntos, que va de 0 a 10.
+C) No hay un tipo fijo de 0 a 10: se usa una lista radio o una matriz con 11 opciones de 0 a 10.
+D) Género.
+ANS: C
+EXP: No existe un tipo fijo de 0 a 10; para el NPS se usa una lista radio o una matriz con 11 opciones definidas de 0 a 10 (C).
+La elección de 5 puntos va de 1 a 5 (A); la matriz de 10 puntos, de 1 a 10, sin el 0 (B), y el tipo Género no tiene relación (D).
+
+### 269
+Q: ¿Qué tipo de pregunta se identifica internamente con el código <code>*</code>?
+A) Ecuación.
+B) Opción múltiple.
+C) Mostrar texto.
+D) Entrada numérica.
+ANS: A
+EXP: Cada tipo tiene un código de un carácter, que aparece en .type, en los .lss y en el formato .txt. El asterisco corresponde a la Ecuación, que calcula y guarda un valor (A).
+La opción múltiple es M (B); Mostrar texto, X (C), y la entrada numérica, N (D).
+
+### 270
+Q: ¿Qué hace una ecuación de validación de subpregunta (em_validation_sq) como <code>this &gt; 3</code>?
+A) Valida la suma de toda la pregunta.
+B) Muestra la pregunta si la anterior vale más de 3.
+C) Exige elegir más de tres casillas.
+D) Exige que cada subpregunta cumpla la condición (valer más de 3).
+ANS: D
+EXP: La ecuación de validación de subpregunta (em_validation_sq) es la expresión que debe cumplir cada subpregunta; this se refiere a cada celda de la propia pregunta (D).
+La validación del conjunto es la de pregunta (em_validation_q), por ejemplo sum(self.NAOK) == 100 (A). Mostrar u ocultar es la relevancia (B), y el número de casillas se limita con mínimo y máximo de respuestas (C).
+
+### 271
+Q: En el atributo de validación de un texto se escribe la expresión regular <code>/[0-9]{5}/</code>, sin ^ ni $. ¿Qué ocurre?
+A) Exige exactamente cinco cifras y nada más.
+B) Basta con que haya cinco cifras seguidas en cualquier parte de la respuesta.
+C) Exige que la respuesta empiece por cinco letras.
+D) La expresión no es válida en LimeSurvey.
+ANS: B
+EXP: ^ marca el inicio y $ el final; sin ellos basta con que haya cinco cifras seguidas en cualquier parte, de modo que «46010-B» la cumpliría (B).
+Para exigir exactamente cinco cifras hace falta /^[0-9]{5}$/ (A). [0-9] son cifras, no letras (C), y la expresión es válida (D).
+
+### 272
+Q: Al usar una expresión regular como operador en el diseñador de condiciones, ¿cómo se escribe?
+A) Entre llaves.
+B) Entre comillas dobles y con ^ obligatorio.
+C) Sin las barras delimitadoras.
+D) Con dos barras al principio y al final.
+ANS: C
+EXP: En el atributo de validación la expresión regular lleva barras, como /^[0-9]{5}$/; en el diseñador de condiciones, en cambio, se escribe sin las barras (C).
+Las llaves se usan para las expresiones dentro de textos (A). No se exigen comillas ni ^ (B), y no se duplican las barras (D).
+
+### 273
+Q: ¿Para qué sirve el atributo de pregunta «Escala de exportación a SPSS»?
+A) Para indicar si la variable es nominal, ordinal o de escala al exportar a SPSS.
+B) Para elegir el número de decimales en las estadísticas.
+C) Para traducir la pregunta al inglés.
+D) Para convertir la pregunta en obligatoria.
+ANS: A
+EXP: El atributo «Escala de exportación a SPSS» fija el nivel de medida de la variable en el fichero exportado: nominal, ordinal o escala (A).
+No controla los decimales de las estadísticas (B), ni la traducción, que se hace con Traducción rápida (C), ni la obligatoriedad (D).
+
+### 274
+Q: En LimeSurvey se quiere que quien conteste «sí» en la pregunta 1 pase directamente a la 5. ¿Cómo se programa?
+A) Con un salto en la pregunta 1 hacia la 5.
+B) Con una condición en la pregunta 5.
+C) Con una cuota de límite 0.
+D) Poniendo en las preguntas 2, 3 y 4 la condición de que la respuesta a la 1 no sea «sí».
+ANS: D
+EXP: LimeSurvey no usa saltos, sino mostrar u ocultar: la condición se escribe en las preguntas que pueden ocultarse. Para «saltar» a la 5, las preguntas 2, 3 y 4 llevan la condición de que la 1 no sea «sí» (D).
+No hay saltos programables desde la pregunta 1 (A); condicionar la 5 la ocultaría a quien debe verla (B), y una cuota de límite 0 excluiría a esas personas de la encuesta (C).
+
+### 275
+Q: Se reordena el cuestionario y una pregunta pasa a estar antes de otra de la que depende su condición. ¿Qué ocurre?
+A) LimeSurvey reordena automáticamente las condiciones.
+B) Hay que revisar las condiciones: el programa no avisa al mover las preguntas.
+C) La condición pasa a referirse a la pregunta siguiente.
+D) La encuesta se desactiva.
+ANS: B
+EXP: Las condiciones solo pueden usar preguntas anteriores; si se reordena el cuestionario hay que revisarlas, porque el programa no avisa al moverlas (B).
+No las reordena automáticamente (A) ni cambia la pregunta de referencia (C), y mover preguntas no desactiva la encuesta (D). La vista de la lógica ayuda a detectar variables usadas antes de declararse.

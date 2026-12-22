@@ -1,0 +1,249 @@
+### 201
+Q: Un informe de calidad incluye decenas de datos que no sirven para la decisión que debe tomar la comisión. ¿Qué cualidad de la información falla?
+A) La exactitud
+B) La relevancia
+C) La oportunidad
+D) La completitud
+ANS: B
+EXP: La relevancia exige que la información sirva para la decisión que se va a tomar; datos que no aportan a esa decisión la incumplen (B).
+La exactitud (A) es la ausencia de errores; la oportunidad (C), llegar a tiempo; la completitud (D), que no falte nada necesario.
+
+### 202
+Q: Además de entrada, almacenamiento, procesamiento y salida, ¿qué actividad se añade a las de un sistema de información?
+A) La compilación
+B) La normalización
+C) La retroalimentación (feedback)
+D) La desnormalización
+ANS: C
+EXP: La retroalimentación es la salida que vuelve al sistema para corregir o ajustar las entradas o el proceso (C).
+La compilación (A) es propia de los lenguajes; la normalización (B) y la desnormalización (D) son técnicas de diseño de bases de datos.
+
+### 203
+Q: Un archivo en papel de expedientes, con sus normas de consulta y custodia, ¿puede considerarse un sistema de información?
+A) No, porque no usa ordenadores.
+B) Solo si se digitaliza.
+C) No, porque no tiene software.
+D) Sí: un sistema de información puede existir sin ordenadores; el sistema informático es solo su parte automatizada.
+ANS: D
+EXP: El sistema informático (hardware, software y redes) es un subconjunto del sistema de información, que puede existir sin ordenadores (D).
+Las opciones (A), (B) y (C) confunden el sistema de información con el sistema informático.
+
+### 204
+Q: ¿Qué tipo de sistema imita el razonamiento de un experto humano mediante una base de conocimiento y un motor de inferencia?
+A) Un sistema experto
+B) Un TPS
+C) Un sistema ofimático (OAS)
+D) Un ERP
+ANS: A
+EXP: Los sistemas expertos combinan una base de conocimiento (reglas) con un motor de inferencia (A).
+Un TPS (B) registra transacciones; un OAS (C) agrupa herramientas de oficina; un ERP (D) integra la gestión con una base de datos única.
+
+### 205
+Q: ¿Qué sistema integra con una base de datos única todas las áreas de gestión de una organización (económica, personal, académica)?
+A) Un sistema de trabajo del conocimiento (KWS)
+B) Un ERP (Enterprise Resource Planning)
+C) Un CRM
+D) Un sistema experto
+ANS: B
+EXP: El ERP es un sistema integrado que cubre todas las áreas de gestión con una base de datos única (B).
+El KWS (A) apoya a quienes crean conocimiento; el CRM (C) gestiona la relación con clientes; el sistema experto (D) imita a un experto.
+
+### 206
+Q: En un almacén de datos con diseño multidimensional, ¿cómo se llama el esquema formado por una tabla de hechos rodeada de tablas de dimensiones?
+A) Esquema jerárquico
+B) Esquema en red
+C) Esquema en estrella
+D) Esquema conceptual
+ANS: C
+EXP: Los sistemas OLAP usan un diseño desnormalizado y multidimensional, típicamente el esquema en estrella: tabla de hechos y dimensiones (C).
+Los esquemas jerárquico (A) y en red (B) corresponden a modelos lógicos antiguos; el conceptual (D) es un nivel de ANSI/SPARC.
+
+### 207
+Q: ¿Qué técnica busca automáticamente patrones no evidentes en grandes volúmenes de datos?
+A) La normalización
+B) La minería de datos (data mining)
+C) El control de concurrencia
+D) La compactación
+ANS: B
+EXP: La minería de datos busca de forma automática patrones no evidentes en grandes volúmenes de datos (B).
+La normalización (A) elimina redundancias; el control de concurrencia (C) gestiona accesos simultáneos; la compactación (D) recupera espacio en Access.
+
+### 208
+Q: En el enfoque de ficheros, la regla «la nota está entre 0 y 10» se programa en cada aplicación y alguna la omite. ¿Qué problema ilustra?
+A) Problemas de integridad
+B) Redundancia
+C) Problemas de concurrencia
+D) Independencia de datos
+ANS: A
+EXP: En el enfoque de ficheros las reglas de integridad se programan en cada aplicación y es fácil que alguna las omita (A).
+La redundancia (B) es la repetición de datos; la concurrencia (C), el acceso simultáneo; la independencia (D) es precisamente una ventaja de las bases de datos.
+
+### 209
+Q: ¿Cuál de los siguientes es un inconveniente del enfoque de bases de datos frente al de ficheros?
+A) La inconsistencia de los datos.
+B) La dependencia entre datos y programas.
+C) La vulnerabilidad: al estar todo centralizado, un fallo afecta a todos.
+D) La imposibilidad de hacer consultas no previstas.
+ANS: C
+EXP: Entre los inconvenientes figuran el coste, la complejidad, la vulnerabilidad por la centralización y una rentabilidad a medio y largo plazo (C).
+La inconsistencia (A) y la dependencia datos-programas (B) son problemas de los ficheros; las consultas no previstas (D) son una ventaja de las bases de datos.
+
+### 210
+Q: ¿Cuál de los siguientes servicios de un SGBD completo NO figura en la lista que enumeró Codd en 1982?
+A) Catálogo accesible por los usuarios
+B) Soporte de transacciones
+C) Recuperación ante fallos
+D) Generación automática del diagrama entidad-relación
+ANS: D
+EXP: Codd enumeró el almacenamiento y la actualización, el catálogo, las transacciones, la concurrencia, la recuperación, la autorización, las comunicaciones y la integridad; no la generación de diagramas E/R (D).
+Las opciones (A), (B) y (C) sí forman parte de esa lista.
+
+### 211
+Q: Algunos autores separan SELECT en un quinto sublenguaje de SQL. ¿Cómo se llama?
+A) DQL (Data Query Language)
+B) TCL
+C) DCL
+D) DDL
+ANS: A
+EXP: Algunos autores llaman DQL al lenguaje de consulta; en la clasificación clásica, SELECT forma parte del DML (A).
+TCL (B) controla transacciones; DCL (C), permisos; DDL (D), la estructura.
+
+### 212
+Q: Un programa en Python contiene sentencias SQL para leer la base de datos. ¿Cómo se denomina ese uso del lenguaje?
+A) Uso interactivo
+B) SQL embebido (inmerso) en un lenguaje anfitrión
+C) Lenguaje de control de transacciones
+D) Consulta por ejemplo (QBE)
+ANS: B
+EXP: Un lenguaje de datos puede usarse de forma interactiva o embebido en un lenguaje anfitrión como Java, C o Python (B).
+El uso interactivo (A) es escribir directamente las sentencias; el TCL (C) es un sublenguaje; QBE (D) es la cuadrícula de Access.
+
+### 213
+Q: Los lenguajes de manipulación de los modelos jerárquico y en red, en los que el usuario indica cómo obtener los datos registro a registro, son:
+A) declarativos.
+B) no procedimentales.
+C) procedimentales.
+D) de definición.
+ANS: C
+EXP: Los lenguajes procedimentales indican qué datos se quieren y cómo obtenerlos, registro a registro, y son propios de los modelos jerárquico y en red (C).
+Los declarativos o no procedimentales (A y B), como SQL, solo indican qué se quiere; los de definición (D) describen la estructura.
+
+### 214
+Q: ¿En qué año se publicó el informe final de la arquitectura ANSI/SPARC, propuesta en 1975?
+A) 1970
+B) 1976
+C) 1985
+D) 1978
+ANS: D
+EXP: El comité ANSI/X3/SPARC propuso la arquitectura en 1975 y su informe final se publicó en 1978 (D).
+1970 (A) es el año del modelo relacional; 1976 (B), el del modelo E/R de Chen; 1985 (C), el de las reglas de Codd.
+
+### 215
+Q: ¿Por qué la independencia lógica es más difícil de conseguir que la física?
+A) Porque los índices son difíciles de crear.
+B) Porque los programas dependen mucho de la estructura lógica de los datos que manejan.
+C) Porque el nivel interno tiene varios esquemas.
+D) Porque el SGBD no tiene diccionario.
+ANS: B
+EXP: El tema explica que los programas dependen mucho de la estructura lógica de los datos, por lo que es más difícil aislarlos de los cambios conceptuales (B).
+Crear índices (A) es un cambio físico sencillo; hay un solo esquema interno (C); todo SGBD tiene diccionario (D).
+
+### 216
+Q: ¿En qué nivel de la arquitectura ANSI/SPARC se sitúan los punteros y la organización de los ficheros?
+A) En el nivel interno
+B) En el nivel conceptual
+C) En el nivel externo
+D) En ninguno
+ANS: A
+EXP: Los índices, los punteros y la organización de los ficheros son del nivel interno, el más cercano a la máquina (A).
+Situarlos en el nivel conceptual (B) es una trampa habitual; el externo (C) describe vistas de usuario.
+
+### 217
+Q: ¿Qué componente del procesador de consultas traduce las sentencias SQL incluidas en un programa escrito en otro lenguaje?
+A) El optimizador
+B) El gestor de búfer
+C) El precompilador
+D) El gestor de ficheros
+ANS: C
+EXP: El precompilador trata el SQL embebido en otro lenguaje, mientras que el optimizador elige el plan de menor coste (C).
+El optimizador (A) no traduce SQL embebido; el gestor de búfer (B) y el de ficheros (D) forman parte del gestor de almacenamiento.
+
+### 218
+Q: ¿Qué módulo del gestor de almacenamiento trae los datos del disco a la memoria principal y decide qué mantener en caché?
+A) El gestor de transacciones
+B) El compilador de DDL
+C) El gestor de autorización
+D) El gestor de memoria intermedia o búfer
+ANS: D
+EXP: El gestor de memoria intermedia o búfer mueve los datos entre el disco y la memoria y gestiona la caché (D).
+El gestor de transacciones (A) garantiza ACID; el compilador de DDL (B) registra las definiciones; el gestor de autorización (C) comprueba permisos.
+
+### 219
+Q: Un usuario del servicio de estudiantes usa formularios ya hechos sin conocer la estructura de la base de datos. ¿Qué tipo de usuario final es?
+A) Paramétrico o normal (naive)
+B) Sofisticado o casual
+C) Especializado
+D) Administrador de la base de datos
+ANS: A
+EXP: Los usuarios paramétricos o normales trabajan con formularios y programas ya hechos, sin conocer la estructura (A).
+Los sofisticados (B) escriben sus propias consultas; los especializados (C) desarrollan aplicaciones no tradicionales; el DBA (D) es el responsable técnico.
+
+### 220
+Q: ¿Quiénes acuñaron el acrónimo ACID y en qué año?
+A) Codd, en 1970
+B) Chen, en 1976
+C) Härder y Reuter, en 1983
+D) Inmon, en 1992
+ANS: C
+EXP: El término ACID lo acuñaron Härder y Reuter en 1983 (C).
+Codd (A) propuso el modelo relacional; Chen (B), el modelo E/R; Inmon (D) definió el almacén de datos.
+
+### 221
+Q: ¿Para qué sirve la sentencia SAVEPOINT?
+A) Para confirmar definitivamente una transacción.
+B) Para marcar un punto intermedio al que se puede volver sin deshacer toda la transacción.
+C) Para conceder permisos.
+D) Para crear un índice.
+ANS: B
+EXP: SAVEPOINT marca un punto intermedio dentro de una transacción al que se puede volver sin deshacerla entera (B).
+Confirmar es COMMIT (A); conceder permisos es GRANT (C); crear un índice es una sentencia DDL (D).
+
+### 222
+Q: ¿Qué efecto tiene usar una granularidad de bloqueo más fina (por fila en lugar de por tabla)?
+A) Menos concurrencia y menos coste de gestión.
+B) Ningún efecto.
+C) Más concurrencia, pero más coste de gestión.
+D) Impide los bloqueos compartidos.
+ANS: C
+EXP: Cuanto más fino es el grano del bloqueo, más concurrencia admite el sistema, pero mayor es el coste de gestionar los bloqueos (C).
+La (A) invierte el efecto; la (B) lo niega; la (D) no tiene relación con la granularidad.
+
+### 223
+Q: ¿Cómo detecta un SGBD un interbloqueo?
+A) Por un ciclo en el grafo de esperas.
+B) Por el tamaño del diario.
+C) Por la cantidad de índices.
+D) Por el número de usuarios conectados.
+ANS: A
+EXP: El interbloqueo se detecta como un ciclo en el grafo de esperas, y se resuelve abortando una transacción víctima, previniéndolo o con tiempos de espera (A).
+El diario (B), los índices (C) o el número de usuarios (D) no indican un interbloqueo.
+
+### 224
+Q: ¿Qué técnica guarda varias versiones de cada fila para que los lectores no bloqueen a los escritores?
+A) El bloqueo en dos fases
+B) La granularidad gruesa
+C) La escritura anticipada (WAL)
+D) El control de concurrencia multiversión (MVCC)
+ANS: D
+EXP: El MVCC mantiene varias versiones de cada fila, de modo que las lecturas no bloquean las escrituras (D).
+El 2PL (A) se basa en bloqueos; la granularidad (B) es el tamaño de lo bloqueado; la WAL (C) es una regla de recuperación.
+
+### 225
+Q: ¿Qué nivel de aislamiento evita la lectura sucia y la no repetible, pero sigue permitiendo la lectura fantasma?
+A) READ UNCOMMITTED
+B) READ COMMITTED
+C) REPEATABLE READ
+D) SERIALIZABLE
+ANS: C
+EXP: REPEATABLE READ evita la lectura sucia y la no repetible, pero no la fantasma; solo SERIALIZABLE evita las tres (C).
+READ UNCOMMITTED (A) no evita ninguna; READ COMMITTED (B) solo la sucia; SERIALIZABLE (D) las evita todas.

@@ -1,0 +1,249 @@
+### 251
+Q: Un préstamo de la biblioteca no puede existir sin el estudiante que lo pide, pero tiene su propio número que lo identifica. ¿Qué tipo de dependencia tiene respecto de ESTUDIANTE?
+A) Dependencia en identificación
+B) Dependencia en existencia
+C) Dependencia funcional transitiva
+D) Ninguna: es una entidad fuerte
+ANS: B
+EXP: En la dependencia en existencia la entidad débil no puede existir sin la fuerte, pero tiene clave propia que la identifica por sí sola (B).
+En la dependencia en identificación (A) necesitaría la clave de la fuerte; la transitiva (C) es un concepto de normalización; la (D) ignora la dependencia.
+
+### 252
+Q: En la notación de Chen, ¿cómo se representa la relación identificadora de una entidad débil?
+A) Con un rombo doble
+B) Con una elipse doble
+C) Con un triángulo
+D) Con un rectángulo simple
+ANS: A
+EXP: La entidad débil se dibuja con rectángulo doble y su relación identificadora con rombo doble; el discriminante se subraya con línea discontinua (A).
+La elipse doble (B) es un atributo multivaluado; el triángulo (C), una jerarquía; el rectángulo simple (D), una entidad fuerte.
+
+### 253
+Q: ¿Qué mecanismo del E/R extendido permite tratar «profesor imparte asignatura» como un todo que se relaciona a su vez con ENCUESTA?
+A) La generalización
+B) La especialización
+C) La agregación
+D) La normalización
+ANS: C
+EXP: La agregación trata una relación, junto con las entidades que une, como una entidad de nivel superior que puede relacionarse con otras (C).
+La generalización (A) y la especialización (B) construyen jerarquías; la normalización (D) es una técnica del diseño lógico.
+
+### 254
+Q: En la notación de pata de gallo, ¿qué indica el símbolo más cercano a la entidad en el extremo de una línea?
+A) La cardinalidad mínima
+B) El nombre de la relación
+C) El atributo clave
+D) La cardinalidad máxima
+ANS: D
+EXP: En la pata de gallo el símbolo más cercano a la entidad es el máximo y el más alejado, el mínimo (D).
+El mínimo (A) es el más alejado; el nombre de la relación (B) y la clave (C) no se indican con esos símbolos.
+
+### 255
+Q: En la notación de pata de gallo, ¿cómo se dibuja una relación N:M con atributos propios?
+A) Con un rombo con atributos.
+B) Como una entidad intermedia, porque las relaciones son líneas sin rombo.
+C) Con una elipse doble.
+D) No puede representarse.
+ANS: B
+EXP: En la pata de gallo las relaciones son líneas sin rombo, así que una N:M con atributos se dibuja como una entidad intermedia (B).
+El rombo (A) no existe en esta notación; la elipse doble (C) es de Chen; sí puede representarse (D).
+
+### 256
+Q: ¿Cuál de los siguientes NO es uno de los tres objetivos con que Codd formuló el modelo relacional en 1970?
+A) Independencia física
+B) Independencia lógica
+C) Sencillez y uniformidad
+D) Navegación por punteros registro a registro
+ANS: D
+EXP: Codd buscaba independencia física, independencia lógica y sencillez con lenguajes que operan sobre conjuntos de filas, no registro a registro (D).
+Las opciones (A), (B) y (C) son precisamente sus tres objetivos.
+
+### 257
+Q: ¿Por qué toda relación tiene al menos una clave candidata?
+A) Porque, al no haber tuplas duplicadas, en el peor caso el conjunto de todos sus atributos la identifica.
+B) Porque el SGBD la crea automáticamente.
+C) Porque siempre existe un atributo Autonumeración.
+D) Porque lo exige la regla de integridad referencial.
+ANS: A
+EXP: Una relación es un conjunto sin tuplas repetidas, de modo que, en el peor caso, todos sus atributos juntos identifican cada tupla (A).
+El SGBD no la crea (B), no siempre hay Autonumeración (C) y la integridad referencial (D) no es la razón.
+
+### 258
+Q: ¿Qué son las instantáneas (snapshots) o vistas materializadas?
+A) Relaciones base con nombre propio.
+B) Vistas que no almacenan datos.
+C) Como las vistas, pero con los datos almacenados y refrescados periódicamente.
+D) Copias de seguridad incrementales.
+ANS: C
+EXP: Las instantáneas se definen como vistas, pero almacenan los datos y se refrescan cada cierto tiempo (C).
+Las relaciones base (A) se definen por sí mismas; las vistas (B) no guardan datos; no son copias de seguridad (D).
+
+### 259
+Q: En Access, ¿qué objeto desempeña el papel de las vistas del modelo relacional?
+A) Las consultas de selección guardadas
+B) Los informes
+C) Las macros
+D) Los módulos
+ANS: A
+EXP: En Access las consultas de selección guardadas hacen de vistas: guardan la instrucción, no el resultado (A).
+Los informes (B) presentan datos; las macros (C) y los módulos (D) automatizan tareas.
+
+### 260
+Q: ¿Cómo se llaman los atributos que forman parte de alguna clave candidata?
+A) Atributos derivados
+B) Atributos primos (o principales)
+C) Atributos multivaluados
+D) Atributos compuestos
+ANS: B
+EXP: Los atributos que forman parte de alguna clave candidata son primos; los demás, no primos, distinción esencial para la normalización (B).
+Los derivados (A), multivaluados (C) y compuestos (D) son clasificaciones del modelo E/R.
+
+### 261
+Q: EMPLEADO tiene un campo «jefe» que referencia a EMPLEADO.id. ¿Qué es «jefe»?
+A) Una clave primaria compuesta.
+B) Un atributo derivado.
+C) Una clave alternativa.
+D) Una clave ajena reflexiva.
+ANS: D
+EXP: Una clave ajena puede referenciar a la misma relación: es una clave ajena reflexiva (D).
+No es clave primaria (A), no se calcula (B) ni es clave candidata (C).
+
+### 262
+Q: ¿Cuál es el resultado de comparar un valor nulo con otro valor en SQL?
+A) Verdadero
+B) Falso
+C) Desconocido, según la lógica de tres valores
+D) Cero
+ANS: C
+EXP: Las comparaciones con nulos no dan verdadero ni falso, sino desconocido, y para preguntar por ellos se usa IS NULL (C).
+Las opciones (A), (B) y (D) ignoran la lógica de tres valores.
+
+### 263
+Q: ¿Qué opción de integridad referencial pone a nulo la clave ajena de las filas hijas al borrar la fila padre?
+A) SET NULL (puesta a nulos)
+B) CASCADE
+C) RESTRICT
+D) SET DEFAULT
+ANS: A
+EXP: SET NULL pone a nulo la clave ajena de las filas hijas, si admite nulos; Access no la ofrece en la ventana Relaciones (A).
+CASCADE (B) propaga el borrado; RESTRICT (C) lo rechaza; SET DEFAULT (D) asigna el valor predeterminado.
+
+### 264
+Q: ¿Qué establece la regla 0 de Codd, la regla fundamental?
+A) Que todo dato es accesible con tabla, clave y columna.
+B) Que un SGBD relacional debe gestionar la base de datos exclusivamente con sus capacidades relacionales.
+C) Que el catálogo se guarda en tablas.
+D) Que las vistas actualizables se pueden actualizar.
+ANS: B
+EXP: La regla 0 exige que el SGBD gestione la base de datos exclusivamente con sus capacidades relacionales (B).
+La (A) es la regla 2; la (C), la 4; la (D), la 6.
+
+### 265
+Q: ¿Qué regla de Codd exige que las restricciones de integridad se definan con el sublenguaje de datos y se guarden en el catálogo, no en los programas?
+A) La regla 8
+B) La regla 11
+C) La regla 10, de independencia de la integridad
+D) La regla 7
+ANS: C
+EXP: La regla 10 es la de independencia de la integridad: las restricciones se definen en el sublenguaje y se almacenan en el catálogo (C).
+La 8 (A) es la independencia física; la 11 (B), la independencia de la distribución; la 7 (D), las operaciones de alto nivel sobre conjuntos.
+
+### 266
+Q: ¿Qué exige la regla 7 de Codd?
+A) Que las inserciones, modificaciones y borrados operen sobre conjuntos de filas, no solo fila a fila.
+B) Que existan valores nulos.
+C) Que los datos estén distribuidos.
+D) Que haya un lenguaje de bajo nivel.
+ANS: A
+EXP: La regla 7 extiende a la inserción, la modificación y el borrado la operación sobre conjuntos de filas que ya tiene la consulta (A).
+Los nulos (B) son la regla 3; la distribución (C), la 11; la regla 12 limita los lenguajes de bajo nivel (D).
+
+### 267
+Q: ¿Qué significa que los operadores del álgebra relacional cumplan la propiedad de cierre?
+A) Que no pueden encadenarse.
+B) Que siempre devuelven otra relación, lo que permite encadenar operaciones.
+C) Que solo actúan sobre una relación.
+D) Que eliminan los nulos.
+ANS: B
+EXP: Cada operador toma una o dos relaciones y devuelve otra relación; por eso se pueden encadenar (B).
+La (A) es lo contrario; hay operadores binarios (C); el cierre no tiene que ver con los nulos (D).
+
+### 268
+Q: ¿Cuándo se dice que un lenguaje de consulta es «relacionalmente completo»?
+A) Cuando incluye las doce reglas de Codd.
+B) Cuando es procedimental.
+C) Cuando permite crear índices.
+D) Cuando puede expresar todo lo que expresa el álgebra relacional.
+ANS: D
+EXP: Un lenguaje es relacionalmente completo si puede expresar todo lo que expresa el álgebra relacional (D).
+Las opciones (A), (B) y (C) no definen la completitud relacional.
+
+### 269
+Q: Con la relación MATRICULA del tema (6 filas, notas 7, 9, 5, 8, 6 y 4), ¿qué cardinalidad tiene \( \sigma_{\text{nota}<6}(M) \)?
+A) 2
+B) 3
+C) 4
+D) 6
+ANS: A
+EXP: Solo las notas 5 y 4 son inferiores a 6, así que la selección devuelve 2 filas, con el mismo grado que M (A).
+3 (B) contaría también el 6, que no es menor que 6; 4 (C) y 6 (D) no corresponden.
+
+### 270
+Q: Con MATRICULA (cod_asig: A1, A2, A1, A1, A2, A3), ¿cuántas tuplas tiene la proyección \( \pi_{\text{cod\_asig}}(M) \)?
+A) 6
+B) 3
+C) 2
+D) 1
+ANS: B
+EXP: La proyección elimina los duplicados: quedan A1, A2 y A3, es decir, 3 tuplas (B).
+6 (A) sería no eliminar duplicados; 2 (C) y 1 (D) omiten valores distintos.
+
+### 271
+Q: Con ESTUDIANTE (4 filas, ids 1 a 4) y MATRICULA (matrículas de los ids 1, 2 y 3), ¿qué devuelve la semicombinación \( E \ltimes M \)?
+A) 6 tuplas con 5 atributos.
+B) 7 tuplas con 5 atributos.
+C) 3 tuplas, solo con los atributos de E.
+D) 4 tuplas con los atributos de M.
+ANS: C
+EXP: La semicombinación devuelve las tuplas de E que tienen pareja en M, solo con los atributos de E: los estudiantes 1, 2 y 3 (C).
+6 tuplas (A) es la combinación natural; 7 (B), la externa izquierda; la (D) no corresponde.
+
+### 272
+Q: R tiene grado 3 y S grado 4. ¿Qué grado tiene la equicombinación \( R \bowtie_{R.id=S.id} S \)?
+A) 6
+B) 12
+C) 1
+D) 7
+ANS: D
+EXP: En la equicombinación aparecen las dos columnas comparadas, así que el grado es 3 + 4 = 7; la combinación natural eliminaría una y daría 6 (D).
+6 (A) es el grado de la combinación natural; 12 (B) multiplica grados; 1 (C) no tiene sentido.
+
+### 273
+Q: R(A, B, C) se divide entre S(C). ¿Qué grado tiene \( R \div S \)?
+A) 1
+B) 2
+C) 3
+D) 4
+ANS: B
+EXP: El grado de la división es grado(R) − grado(S) = 3 − 1 = 2: el resultado tiene los atributos A y B (B).
+1 (A), 3 (C) y 4 (D) no aplican la regla de la división.
+
+### 274
+Q: ¿Qué operador de SQL corresponde a la diferencia del álgebra relacional?
+A) UNION
+B) INTERSECT
+C) EXCEPT (o MINUS)
+D) CROSS JOIN
+ANS: C
+EXP: La diferencia se expresa en SQL con EXCEPT o, en algunos productos, con MINUS (C).
+UNION (A) es la unión; INTERSECT (B), la intersección; CROSS JOIN (D), el producto cartesiano.
+
+### 275
+Q: ¿Cómo puede expresarse la intersección a partir de los operadores primitivos?
+A) \( R \cap S = R - (R - S) \)
+B) \( R \cap S = R \cup S \)
+C) \( R \cap S = R \times S \)
+D) \( R \cap S = \pi(R) \)
+ANS: A
+EXP: La intersección es un operador derivado: equivale a \( R - (R - S) \) (A).
+La unión (B), el producto (C) y la proyección (D) no producen las tuplas comunes.

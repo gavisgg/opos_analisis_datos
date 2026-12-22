@@ -1,0 +1,249 @@
+### 226
+Q: Un ANOVA de un factor da F = 0,8. ¿Qué se concluye?
+A) Se rechaza la hipótesis nula: hay diferencias entre las medias.
+B) Hay un error de cálculo, porque F no puede ser menor que 1.
+C) La decisión depende de si α es 0,05 o 0,01.
+D) No se rechaza la hipótesis nula: un F menor que 1 nunca lleva a rechazar.
+ANS: D
+EXP: Si \(H_0\) es cierta, las dos medias cuadráticas estiman la misma varianza y F ronda 1; la región de rechazo está en la cola derecha, así que un F menor que 1 nunca lleva a rechazar (D).
+Por eso no se rechaza (A). F puede ser menor que 1, aunque nunca negativa (B), y con F < 1 ningún nivel de significación habitual lleva a rechazar (C).
+
+### 227
+Q: ¿Por qué se prefiere la prueba de Levene a la de Bartlett para comprobar la igualdad de varianzas en un ANOVA?
+A) Porque la de Bartlett es muy sensible a la falta de normalidad, y la de Levene es robusta.
+B) Porque la de Levene contrasta la igualdad de medias.
+C) Porque la de Bartlett solo sirve con dos grupos.
+D) Porque la de Levene no necesita calcular ningún p-valor.
+ANS: A
+EXP: Las dos contrastan la homocedasticidad, pero la de Bartlett es sensible a la falta de normalidad, mientras que la de Levene es robusta (A).
+Levene no contrasta medias sino varianzas (B); la de Bartlett admite varios grupos (C), y la de Levene ofrece su p-valor (Sig.), en el que interesa un valor grande (D).
+
+### 228
+Q: Además de los gráficos Q-Q y de la prueba de Shapiro–Wilk, ¿qué prueba se emplea para comprobar la normalidad en un ANOVA?
+A) La M de Box.
+B) La de Kolmogorov–Smirnov con la corrección de Lilliefors.
+C) La de Mauchly.
+D) La de Levene.
+ANS: B
+EXP: La normalidad de los errores se comprueba con Shapiro–Wilk (muestras pequeñas), con Kolmogorov–Smirnov con la corrección de Lilliefors y con gráficos Q-Q (B).
+La M de Box contrasta la igualdad de matrices de covarianzas (A); la de Mauchly, la esfericidad en medidas repetidas (C), y la de Levene, la igualdad de varianzas (D).
+
+### 229
+Q: ¿Qué prueba de comparaciones múltiples es válida para cualquier contraste, no solo para parejas, y es la más conservadora en la comparación de pares?
+A) La LSD de Fisher.
+B) La de Dunnett.
+C) La de Scheffé.
+D) La de Tukey.
+ANS: C
+EXP: La prueba de Scheffé es válida para cualquier contraste entre medias, no solo para parejas, y es la más conservadora en la comparación de pares (C).
+La LSD es la más liberal (A); la de Dunnett compara cada grupo con un control (B), y la de Tukey compara todas las parejas y es la más habitual con grupos iguales (D).
+
+### 230
+Q: En un ANOVA, el valor del rango estudentizado es \(q = 3{,}5\), la media cuadrática dentro vale 4 y cada grupo tiene 4 personas. ¿Cuál es la diferencia mínima significativa de Tukey (HSD)?
+A) 3,5.
+B) 7.
+C) 1,75.
+D) 12,25.
+ANS: A
+EXP: \(HSD = q\sqrt{MC_{dentro}/n_i} = 3{,}5\cdot\sqrt{4/4} = 3{,}5\). Toda diferencia de medias mayor que 3,5 es significativa (A).
+7 multiplica \(q\) por la raíz de la media cuadrática sin dividirla por \(n_i\) (B); 1,75 divide \(q\) por 2 (C), y 12,25 es \(q^2\) (D).
+
+### 231
+Q: Se hacen 4 comparaciones con la corrección de Bonferroni. Una de ellas tiene un p-valor sin corregir de 0,02. Con un error global de 0,05, ¿qué se concluye?
+A) Es significativa, porque 0,02 < 0,05.
+B) No es significativa: el p corregido es \(4\cdot0{,}02 = 0{,}08 > 0{,}05\).
+C) Es significativa, porque el p corregido es \(0{,}02/4 = 0{,}005\).
+D) No se puede aplicar Bonferroni con cuatro comparaciones.
+ANS: B
+EXP: Bonferroni multiplica cada p por el número de contrastes, \(c\) (o compara con \(\alpha/c = 0{,}0125\)): \(4\cdot0{,}02 = 0{,}08\), que supera 0,05. No es significativa (B).
+Comparar con 0,05 sin corregir es la LSD (A); el p no se divide por \(c\), se multiplica (C), y la corrección vale para cualquier número de contrastes, aunque es más adecuada con pocos (D).
+
+### 232
+Q: Las comparaciones entre grupos que se deciden antes de ver los datos se denominan:
+A) Comparaciones post hoc.
+B) Efectos simples.
+C) Comparaciones de Games–Howell.
+D) Contrastes planificados o a priori.
+ANS: D
+EXP: Cuando las comparaciones de interés se deciden antes de ver los datos se llaman contrastes planificados o a priori (D).
+Las post hoc se hacen después, explorando los datos (A). Los efectos simples son los de un factor en cada nivel del otro (B), y Games–Howell es una prueba post hoc concreta (C).
+
+### 233
+Q: ¿A qué medida de la regresión equivale eta cuadrado en el ANOVA?
+A) Al coeficiente de una variable ficticia.
+B) A la constante de la recta.
+C) Al coeficiente de determinación \(R^2\).
+D) Al error típico de la estimación.
+ANS: C
+EXP: \(\eta^2\) es la proporción de la variabilidad total explicada por el factor, el equivalente del \(R^2\) de la regresión. Con dummies, la regresión da un \(R^2\) igual a \(\eta^2\) (C).
+Los coeficientes de las dummies son diferencias de medias respecto del grupo de referencia (A); la constante es la media de ese grupo (B), y el error típico no es una proporción explicada (D).
+
+### 234
+Q: En un ANOVA con 4 grupos, \(SC_{Entre} = 30\), \(SC_{Total} = 100\) y \(MC_{Dentro} = 2\). ¿Cuánto vale omega cuadrado?
+A) 0,30.
+B) 0,24.
+C) 0,265.
+D) 0,235.
+ANS: D
+EXP: \(\omega^2 = \frac{SC_E - (k-1)MC_D}{SC_T + MC_D} = \frac{30 - 3\cdot2}{100 + 2} = \frac{24}{102} = 0{,}235\); corrige la sobrestimación de \(\eta^2\) (D).
+0,30 es \(\eta^2 = 30/100\) (A); 0,24 corrige el numerador pero no suma \(MC_D\) al denominador (B), y 0,265 no corresponde a la fórmula (C).
+
+### 235
+Q: ¿Con qué distribución se compara el estadístico H de Kruskal–Wallis?
+A) Con una F de \(k-1\) y \(n-k\) grados de libertad.
+B) Con una ji cuadrado de \(k-1\) grados de libertad.
+C) Con la normal tipificada.
+D) Con una t de Student de \(n-2\) grados de libertad.
+ANS: B
+EXP: El estadístico H, calculado con las sumas de rangos de cada grupo, se compara con una ji cuadrado de \(k-1\) grados de libertad. En el ejemplo del tema, \(k = 3\) y el crítico es 5,99 (B).
+La F de \(k-1\) y \(n-k\) es la del ANOVA paramétrico (A); ni la normal (C) ni la t (D) son la referencia de esta prueba.
+
+### 236
+Q: Se quiere comparar la satisfacción, medida en una escala ordinal, de los estudiantes de dos centros independientes. ¿Qué prueba no paramétrica corresponde?
+A) La U de Mann–Whitney.
+B) La de Wilcoxon.
+C) La de Friedman.
+D) La de Kruskal–Wallis.
+ANS: A
+EXP: Para dos grupos independientes, la alternativa no paramétrica a la t de Student es la U de Mann–Whitney (A).
+Wilcoxon es para dos medidas relacionadas (B); Friedman, para tres o más medidas relacionadas (C), y Kruskal–Wallis, para tres o más grupos independientes (D).
+
+### 237
+Q: Se mide la satisfacción de los mismos estudiantes antes y después de un cambio en el plan de estudios, sin que se cumpla la normalidad. ¿Qué prueba no paramétrica se aplica?
+A) La U de Mann–Whitney.
+B) La de Kruskal–Wallis.
+C) La de Wilcoxon.
+D) La de Friedman.
+ANS: C
+EXP: Dos medidas relacionadas (las mismas personas antes y después) sin normalidad: la alternativa a la t para muestras relacionadas es la prueba de Wilcoxon (C).
+Mann–Whitney es para dos grupos independientes (A); Kruskal–Wallis, para tres o más grupos independientes (B), y Friedman, para tres o más medidas relacionadas (D).
+
+### 238
+Q: En un ANOVA de dos factores, la media de una celda es 8, la de su fila 7, la de su columna 6 y la global 6,5. ¿Cuánto vale el efecto de interacción en esa celda?
+A) 0,5.
+B) 1,5.
+C) −1,5.
+D) 2.
+ANS: B
+EXP: El efecto de interacción es lo que la celda se aparta de lo que predicen los dos efectos sumados: \(\bar{y}_{ij} - \bar{y}_{i\cdot} - \bar{y}_{\cdot j} + \bar{y} = 8 - 7 - 6 + 6{,}5 = 1{,}5\) (B).
+0,5 y 2 resultan de omitir o restar mal un término (A, D), y −1,5 cambia el signo de todo el cálculo (C).
+
+### 239
+Q: En un ANOVA de dos factores, la suma de cuadrados total es 50; la del factor A, 10; la del factor B, 15, y la de la interacción, 5. ¿Cuánto vale la suma de cuadrados del error?
+A) 30.
+B) 25.
+C) 20.
+D) 10.
+ANS: C
+EXP: Las sumas de cuadrados se suman: \(SC_T = SC_A + SC_B + SC_{AB} + SC_{error}\), luego \(SC_{error} = 50 - 10 - 15 - 5 = 20\) (C).
+30 olvida restar el factor A (A); 25 resta solo A y B (B), y 10 es la suma de cuadrados del factor A (D).
+
+### 240
+Q: En un ANOVA de dos factores (turno y tipo de asignatura), el turno no es significativo (p = 0,412) pero la interacción sí (p = 0,032). ¿Qué conclusión es correcta?
+A) No puede afirmarse que el turno no influya: su efecto depende del tipo de asignatura, y hay que analizar los efectos simples.
+B) El turno no influye en ningún tipo de asignatura.
+C) Hay que eliminar la interacción del modelo y repetir el análisis.
+D) La interacción significativa invalida el análisis de la varianza.
+ANS: A
+EXP: Con interacción significativa, los efectos principales no se interpretan aisladamente. En el ejemplo del tema, por la tarde la satisfacción baja en las teóricas y sube en las prácticas, y los efectos se compensan; se estudian los efectos simples (A).
+Por eso es engañoso afirmar que el turno no influye (B). No se elimina la interacción (C) ni el análisis queda invalidado: la interacción es lo primero que hay que mirar (D).
+
+### 241
+Q: En un ANOVA de dos factores, ¿qué es un efecto simple?
+A) El efecto principal de un factor promediado sobre los niveles del otro.
+B) El efecto de un factor cuando no hay error.
+C) El efecto de la interacción dividido por el error.
+D) El efecto de un factor en cada nivel del otro factor.
+ANS: D
+EXP: Los efectos simples son los de un factor en cada nivel del otro; se interpretan cuando la interacción es significativa (D).
+El efecto promediado sobre los niveles del otro factor es el efecto principal (A). (B) y (C) no son definiciones de ningún concepto del ANOVA.
+
+### 242
+Q: En un ANOVA de medidas repetidas, la prueba de Mauchly es significativa. ¿Qué se hace?
+A) Se sustituye por una prueba de Kruskal–Wallis.
+B) Se aplica la corrección de Greenhouse–Geisser.
+C) Se utiliza la prueba de Games–Howell.
+D) Se eliminan los sujetos con valores atípicos.
+ANS: B
+EXP: La prueba de Mauchly contrasta la esfericidad, supuesto propio de las medidas repetidas; si se rechaza, se aplica la corrección de Greenhouse–Geisser (B).
+Kruskal–Wallis es para grupos independientes; en medidas relacionadas la no paramétrica es Friedman (A). Games–Howell corresponde a varianzas desiguales en grupos independientes (C), y eliminar sujetos no corrige la esfericidad (D).
+
+### 243
+Q: Para comparar varios métodos docentes se forman grupos dentro de cada asignatura, a fin de controlar la variabilidad debida a la asignatura. ¿Qué diseño es?
+A) MANOVA.
+B) Efectos aleatorios.
+C) Bloques aleatorizados.
+D) ANCOVA.
+ANS: C
+EXP: El diseño de bloques aleatorizados añade un factor de control (el bloque, aquí la asignatura) que reduce el error (C).
+El MANOVA analiza varias variables dependientes (A); el de efectos aleatorios trata los niveles como una muestra de muchos posibles (B), y el ANCOVA introduce covariables cuantitativas (D).
+
+### 244
+Q: ¿Bajo qué nombre se agrupan el ANOVA, el ANCOVA y la regresión?
+A) Modelo lineal general.
+B) Modelo log-lineal.
+C) Análisis de interdependencia.
+D) Modelo factorial.
+ANS: A
+EXP: El ANOVA puede escribirse como una regresión con variables ficticias; por eso ANOVA, ANCOVA y regresión se agrupan bajo el nombre de modelo lineal general (A).
+El modelo log-lineal analiza frecuencias de variables categóricas (B). Las tres técnicas son de dependencia, no de interdependencia (C), y el modelo factorial es el del análisis factorial (D).
+
+### 245
+Q: ¿A quiénes se atribuye el análisis de componentes principales?
+A) A Spearman, en 1904.
+B) A Fisher, en 1936.
+C) A Benzécri.
+D) A Pearson (1901) y a Hotelling (1933).
+ANS: D
+EXP: El análisis de componentes principales se debe a Pearson (1901) y a Hotelling (1933) (D).
+Spearman formuló en 1904 el análisis factorial (A); Fisher, en 1936, la función discriminante (B), y Benzécri, el análisis de correspondencias (C).
+
+### 246
+Q: ¿Qué afirmación sobre el análisis de componentes principales es correcta?
+A) Exige normalidad multivariante.
+B) No tiene variable dependiente ni necesita suponer normalidad: es una técnica descriptiva.
+C) Requiere conocer de antemano los grupos de casos.
+D) Analiza solo la varianza común de las variables.
+ANS: B
+EXP: El ACP es una técnica descriptiva de reducción de la dimensión: no hay variable dependiente ni hace falta suponer normalidad (B).
+Por eso no exige normalidad multivariante (A). No usa grupos de casos (C), y analiza la varianza total; la común es la del análisis factorial (D).
+
+### 247
+Q: Con la matriz de covarianzas \(S = \begin{pmatrix}4&1\\1&9\end{pmatrix}\), ¿cuál es la varianza de la combinación \(Z = 0{,}6X_1 + 0{,}8X_2\)?
+A) 7,2.
+B) 13.
+C) 8,16.
+D) 6,6.
+ANS: C
+EXP: \(\text{Var}(Z) = a_1^2s_1^2 + a_2^2s_2^2 + 2a_1a_2s_{12} = 0{,}36\cdot4 + 0{,}64\cdot9 + 2\cdot0{,}6\cdot0{,}8\cdot1 = 1{,}44 + 5{,}76 + 0{,}96 = 8{,}16\) (C).
+7,2 omite el término de la covarianza (A); 13 es la traza, la varianza total (B), y 6,6 no corresponde a la fórmula (D).
+
+### 248
+Q: Se hace un ACP con la matriz de covarianzas de dos variables: los ingresos familiares, en euros, y la satisfacción, de 1 a 5. ¿Qué ocurrirá?
+A) Las dos variables pesarán lo mismo, porque el ACP no depende de las unidades.
+B) La satisfacción dominará la primera componente.
+C) No se podrá calcular ninguna componente.
+D) Los ingresos acapararán la primera componente por un efecto de las unidades; convendría usar la matriz de correlaciones.
+ANS: D
+EXP: El ACP no es invariante ante cambios de escala: la variable en euros tiene una varianza miles de veces mayor y acapara la primera componente. Se debe tipificar, es decir, usar la matriz de correlaciones (D).
+Por eso las variables no pesan lo mismo (A) ni domina la de menor varianza (B); las componentes sí se calculan, aunque reflejan las unidades (C).
+
+### 249
+Q: Un ACP sobre la matriz de covarianzas de dos variables da autovalores 6 y 1. ¿Qué porcentaje de la varianza total explica la primera componente?
+A) 85,7 %.
+B) 60 %.
+C) 6 %.
+D) 83,3 %.
+ANS: A
+EXP: La proporción explicada es el autovalor dividido por la suma de todos, que es la traza: \(6/(6+1) = 0{,}857\), el 85,7 % (A).
+60 % y 6 % confunden el divisor (B, C), y 83,3 % es \(5/6\), que no corresponde a estos autovalores (D).
+
+### 250
+Q: En un ACP, la segunda componente tiene cargas positivas en los ítems de recursos y negativas en los de docencia. ¿Cómo se denomina este tipo de componente?
+A) De tamaño o de satisfacción general.
+B) De forma o de contraste.
+C) Factor único o específico.
+D) Componente residual sin interpretación.
+ANS: B
+EXP: Una componente que opone unas variables (cargas positivas) a otras (negativas) es de forma o de contraste, como la segunda del ejemplo del tema (B).
+La de tamaño tiene todas las cargas altas y del mismo signo, como la primera (A). El factor único pertenece al modelo factorial (C), y la componente sí se interpreta (D).

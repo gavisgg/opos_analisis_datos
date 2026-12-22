@@ -1,4 +1,4 @@
-# Guía de redacción de un tema (teoría + 200 preguntas)
+# Guía de redacción de un tema (teoría + 300 preguntas)
 
 Proyecto: material de estudio **completo y único** para la bolsa de trabajo de la **Universitat de València (UV)**,
 grupo A, subgrupo A2, escala técnica media de planificación, análisis y evaluación, **subescala de evaluación y
@@ -79,9 +79,9 @@ directamente. El compilador avisa de las fórmulas inválidas: hay que corregirl
 - **Revisa cada figura**: `--figuras` guarda `herramientas/.tmp/tema_XX/fig_NN.png`; ábrelas con Read y corrige
   solapes, textos cortados o errores.
 
-## Fase 3 · 200 preguntas → `fuentes/tema_XX/preguntas_01.txt` … `preguntas_08.txt`
+## Fase 3 · 300 preguntas → `fuentes/tema_XX/preguntas_01.txt` … `preguntas_12.txt`
 
-Ocho ficheros de 25 preguntas (1–25, 26–50, …, 176–200). Formato exacto: `herramientas/EJEMPLO_preguntas.txt`.
+Doce ficheros de 25 preguntas (1–25, 26–50, …, 276–300). Formato exacto: `herramientas/EJEMPLO_preguntas.txt`.
 
 ```
 ### 37
@@ -96,7 +96,7 @@ EXP: Explicación. Párrafos separados por línea en blanco.
 
 - Los marcadores `Q:`, `A)`, `B)`, `C)`, `D)`, `ANS:`, `EXP:` van **al principio de línea**; ninguna otra línea puede
   empezar por ellos. `###` + número en su propia línea.
-- **Exactamente 200**, numeradas 1–200, 4 opciones, **una sola correcta e indiscutible**. Revisa que ninguna otra
+- **Exactamente 300**, numeradas 1–300, 4 opciones, **una sola correcta e indiscutible**. Revisa que ninguna otra
   opción pueda defenderse como correcta.
 - **Reparto de letras correctas equilibrado** (≈25 por letra en cada centena, sin patrón reconocible; el compilador exige 18–32).
 - **Mezcla** (orientativa): ~35 % teoría/conceptos, ~25 % literalidad (norma, manual o definición exacta), ~20 % casos
@@ -117,7 +117,7 @@ EXP: Explicación. Párrafos separados por línea en blanco.
 1. `node herramientas/build.mjs XX --figuras` → debe terminar con **0 errores y 0 avisos** de tu tema.
 2. Abre con Read las figuras PNG y varias páginas de `teoria/Tema_XX_*.pdf` (parámetro `pages`) para comprobar
    maquetación: nada cortado, tablas que caben, fórmulas legibles. Mira también alguna página de ejercicios y soluciones.
-3. Relee las 200 preguntas comprobando clave y explicación (que la letra de `ANS` coincida con lo que dice `EXP`).
+3. Relee las 300 preguntas comprobando clave y explicación (que la letra de `ANS` coincida con lo que dice `EXP`).
 
 ## Informe final (breve)
 

@@ -1,0 +1,249 @@
+### 201
+Q: ¿Qué versión del estándar SQL incorporó los datos temporales, con tablas con periodos de validez y tablas versionadas por el sistema?
+A) SQL:2003
+B) SQL:2008
+C) SQL:2011
+D) SQL:2016
+ANS: C
+EXP: SQL:2011 es la versión de los datos temporales: periodos de validez y tablas versionadas por el sistema, que permiten consultar «tal como estaba en la fecha…» (C).
+SQL:2003 (A) trajo ventanas y MERGE; SQL:2008 (B), TRUNCATE y FETCH FIRST; SQL:2016 (D), JSON y MATCH_RECOGNIZE.
+
+### 202
+Q: ¿Qué aportaciones caracterizan a la versión SQL:2016 del estándar?
+A) Funciones para JSON, reconocimiento de patrones en filas (MATCH_RECOGNIZE) y la función LISTAGG
+B) La sintaxis explícita de JOIN y la expresión CASE
+C) Los disparadores y los roles
+D) La sentencia TRUNCATE TABLE
+ANS: A
+EXP: SQL:2016 añadió las funciones para JSON, MATCH_RECOGNIZE y la agregación LISTAGG, que concatena las cadenas de un grupo (A).
+JOIN y CASE (B) son de SQL-92; disparadores y roles (C), de SQL:1999; TRUNCATE (D), de SQL:2008.
+
+### 203
+Q: ¿Qué versión del estándar incorporó TRUNCATE TABLE y la cláusula FETCH FIRST n ROWS ONLY?
+A) SQL-92
+B) SQL:2008
+C) SQL:1999
+D) SQL:2023
+ANS: B
+EXP: SQL:2008 añadió TRUNCATE TABLE, FETCH FIRST (con OFFSET) para limitar filas y los disparadores INSTEAD OF (B).
+SQL-92 (A) trajo JOIN y CASE; SQL:1999 (C), la recursión y los disparadores; SQL:2023 (D), la parte SQL/PGQ de grafos.
+
+### 204
+Q: ¿Qué añadió la revisión SQL-89 al primer estándar?
+A) Las funciones de ventana
+B) Los objetos grandes BLOB y CLOB
+C) El catálogo INFORMATION_SCHEMA
+D) La mejora de integridad: PRIMARY KEY, FOREIGN KEY, CHECK y DEFAULT
+ANS: D
+EXP: SQL-89 fue una revisión menor cuya aportación fue la mejora de integridad: PRIMARY KEY, FOREIGN KEY (integridad referencial), CHECK y DEFAULT (D).
+Las ventanas (A) son de SQL:2003; BLOB y CLOB (B), de SQL:1999; INFORMATION_SCHEMA (C), de SQL-92.
+
+### 205
+Q: ¿Qué tres niveles de conformidad definía el estándar SQL-92?
+A) Básico, Medio y Avanzado
+B) Core, Optional y Extended
+C) Entry, Intermediate y Full
+D) Nivel 1, Nivel 2 y Nivel 3
+ANS: C
+EXP: SQL-92 (SQL2) estableció tres niveles de conformidad: Entry, Intermediate y Full (C).
+Las opciones (A) y (D) no son los nombres del estándar; desde SQL:1999 se distingue un núcleo obligatorio (Core SQL) y características opcionales, no los nombres de (B).
+
+### 206
+Q: Desde SQL:1999, ¿qué está obligado a cumplir un producto que se declara «conforme» con el estándar?
+A) Solo el núcleo obligatorio (Core SQL)
+B) La totalidad del estándar
+C) Las características opcionales, pero no el núcleo
+D) Nada: la conformidad es voluntaria y no tiene contenido
+ANS: A
+EXP: El estándar distingue un núcleo obligatorio (Core SQL) y características opcionales; un producto conforme solo está obligado a cumplir el núcleo, de ahí la portabilidad limitada (A).
+Ningún SGBD implementa el estándar completo (B); la (C) invierte los términos; la (D) niega el núcleo obligatorio.
+
+### 207
+Q: ¿Cómo se citan las versiones del estándar SQL desde 1999?
+A) Con guion y dos cifras (SQL-99)
+B) Con dos puntos y cuatro cifras (SQL:1999, SQL:2003…)
+C) Con número romano (SQL III)
+D) Solo con el número de la norma ISO
+ANS: B
+EXP: Hasta 1992 las versiones se citaban con guion y dos cifras (SQL-86, SQL-92); desde 1999, con dos puntos y cuatro cifras (B).
+La forma (A) es la anterior a 1999; las opciones (C) y (D) no son la forma de citarlas.
+
+### 208
+Q: En el ejemplo SELECT nombre FROM estudiante WHERE id_tit = 1, ¿qué componente del SGBD decide si recorrer toda la tabla o usar un índice?
+A) El precompilador
+B) El catálogo
+C) El cursor
+D) El optimizador de consultas, que elabora un plan de ejecución
+ANS: D
+EXP: En un lenguaje declarativo se dice qué se quiere, no cómo; esa decisión la toma el optimizador de consultas, que elabora el plan de ejecución (D).
+El precompilador (A) traduce el SQL embebido; el catálogo (B) guarda metadatos; el cursor (C) recorre resultados fila a fila.
+
+### 209
+Q: ¿De qué lenguaje formal procede el carácter declarativo de SQL?
+A) Del cálculo relacional de tuplas
+B) Del álgebra relacional
+C) Del lenguaje C
+D) De SQL/PSM
+ANS: A
+EXP: SQL toma su carácter declarativo del cálculo relacional de tuplas, mientras que muchas de sus cláusulas corresponden a operadores del álgebra relacional (A).
+El álgebra (B) es procedimental; C (C) es un lenguaje imperativo; SQL/PSM (D) es la extensión procedimental.
+
+### 210
+Q: ¿A qué elemento de SQL corresponde el renombrado (ρ) del álgebra relacional?
+A) A la cláusula WHERE
+B) A AS
+C) A UNION
+D) A CROSS JOIN
+ANS: B
+EXP: El renombrado ρ se expresa en SQL con AS, que da alias a columnas y tablas (B).
+WHERE (A) corresponde a la selección σ; UNION (C), a la unión; CROSS JOIN (D), al producto cartesiano.
+
+### 211
+Q: Sobre mayúsculas y minúsculas en SQL, ¿qué afirmación es correcta?
+A) SQL distingue siempre mayúsculas y minúsculas en las palabras reservadas.
+B) Los datos de tipo cadena nunca distinguen mayúsculas.
+C) Las palabras reservadas y los nombres sin comillas no las distinguen, pero la comparación de cadenas puede distinguirlas según el gestor.
+D) Solo Access distingue mayúsculas en las palabras reservadas.
+ANS: C
+EXP: select equivale a SELECT y los nombres sin comillas no distinguen mayúsculas, pero la comparación de cadenas depende del gestor y de su intercalación (C).
+La (A) es falsa; la (B) ignora a Oracle y PostgreSQL, que sí las distinguen; la (D) no tiene base.
+
+### 212
+Q: Con la configuración por defecto, ¿en qué gestores distingue LIKE entre mayúsculas y minúsculas?
+A) En SQL Server y MySQL
+B) En Access y SQLite
+C) En todos
+D) En Oracle y PostgreSQL
+ANS: D
+EXP: Según la intercalación (collation), Oracle y PostgreSQL distinguen mayúsculas; SQL Server, MySQL, Access y SQLite, por defecto, no (D).
+Las opciones (A) y (B) citan gestores que por defecto no las distinguen; la (C) generaliza indebidamente.
+
+### 213
+Q: En SQL estándar, ¿cómo se escribe un identificador delimitado que contiene espacios, como la columna Fecha alta?
+A) Entre comillas dobles: "Fecha alta"
+B) Entre comillas simples: 'Fecha alta'
+C) Entre almohadillas: #Fecha alta#
+D) Entre llaves: {Fecha alta}
+ANS: A
+EXP: Los identificadores delimitados van entre comillas dobles, que permiten espacios y distinguen mayúsculas; Access y SQL Server usan además corchetes y MySQL, acentos graves (A).
+Las comillas simples (B) delimitan cadenas; las almohadillas (C) son las fechas de Access; las llaves (D) no se usan.
+
+### 214
+Q: En SQL embebido, ¿cómo se marcan las sentencias SQL dentro del programa y quién las traduce?
+A) Con BEGIN SQL; las traduce el optimizador.
+B) Con EXEC SQL; un precompilador las traduce a llamadas al SGBD.
+C) Con comillas dobles; las traduce el intérprete del lenguaje anfitrión.
+D) Con PREPARE; las traduce el catálogo.
+ANS: B
+EXP: En SQL embebido las sentencias van precedidas de EXEC SQL, y un precompilador las traduce a llamadas al SGBD (B).
+BEGIN SQL (A) no es la marca; las comillas (C) son propias del SQL dinámico construido como texto; PREPARE (D) pertenece al SQL dinámico.
+
+### 215
+Q: ¿Cómo se llama el problema que surge porque SQL devuelve conjuntos de filas mientras el lenguaje anfitrión procesa los datos de uno en uno?
+A) Inyección SQL
+B) Lectura fantasma
+C) Desajuste de impedancia
+D) Multiplicación de filas
+ANS: C
+EXP: Es el desajuste de impedancia, que se resuelve con cursores que recorren fila a fila el resultado (C).
+La inyección (A) es un ataque; la lectura fantasma (B), una anomalía de concurrencia; la multiplicación de filas (D), un efecto de combinar dos tablas hijas.
+
+### 216
+Q: ¿Qué sentencias manejan un cursor en SQL embebido?
+A) DECLARE CURSOR, OPEN, FETCH y CLOSE
+B) BEGIN, COMMIT y ROLLBACK
+C) GRANT y REVOKE
+D) PREPARE y EXECUTE
+ANS: A
+EXP: Un cursor se declara (DECLARE CURSOR), se abre (OPEN), se recorre fila a fila (FETCH) y se cierra (CLOSE) (A).
+La (B) es control de transacciones; la (C), de permisos; la (D) es propia del SQL dinámico.
+
+### 217
+Q: ¿A qué sublenguaje pertenece la sentencia MERGE?
+A) DDL
+B) DQL
+C) DCL
+D) DML
+ANS: D
+EXP: MERGE inserta o modifica filas, así que pertenece al DML junto con INSERT, UPDATE y DELETE (D).
+El DDL (A) define estructura; el DQL (B) consulta; el DCL (C) gestiona permisos.
+
+### 218
+Q: ¿A qué sublenguaje pertenece SET TRANSACTION ISOLATION LEVEL?
+A) DDL
+B) TCL
+C) DCL
+D) DQL
+ANS: B
+EXP: SET TRANSACTION fija el nivel de aislamiento y forma parte del TCL, con COMMIT, ROLLBACK y SAVEPOINT (B).
+El DDL (A) define objetos; el DCL (C) concede permisos; el DQL (D) es SELECT.
+
+### 219
+Q: ¿Cuál es la forma estándar de escribir el literal de fecha 15 de enero de 2026?
+A) #01/15/2026#
+B) '15/01/2026'
+C) DATE '2026-01-15'
+D) TO_DATE(15012026)
+ANS: C
+EXP: El literal de fecha estándar lleva delante el nombre del tipo y usa el formato ISO año-mes-día: DATE '2026-01-15' (C).
+La (A) es la sintaxis de Access; la (B) no es el formato ISO; la (D) no es un literal estándar.
+
+### 220
+Q: ¿Qué tipo de dato estándar representa una duración, como la diferencia entre dos fechas?
+A) INTERVAL
+B) TIMESTAMP
+C) TIME
+D) DATE
+ANS: A
+EXP: INTERVAL representa una duración, es decir, la diferencia entre dos fechas u horas (A).
+TIMESTAMP (B) es un instante con fecha y hora; TIME (C), una hora; DATE (D), una fecha.
+
+### 221
+Q: La columna nota es DECIMAL(3,1). ¿Qué valor NO cabe en ella?
+A) 9,5
+B) 10,0
+C) 99,9
+D) 100,0
+ANS: D
+EXP: DECIMAL(3,1) admite 3 dígitos en total, uno de ellos decimal: el máximo es 99,9, y 100,0 necesita cuatro dígitos (D).
+9,5 (A), 10,0 (B) y 99,9 (C) caben en tres dígitos con un decimal.
+
+### 222
+Q: ¿A qué gestor corresponden los tipos de datos VARCHAR2 y NUMBER?
+A) SQL Server
+B) Oracle
+C) Access
+D) PostgreSQL
+ANS: B
+EXP: VARCHAR2 y NUMBER son nombres propios del dialecto de Oracle (B).
+SQL Server (A) usa DATETIME y BIT; Access (C), TEXT, MEMO, CURRENCY, COUNTER y YESNO; PostgreSQL (D), TEXT y SERIAL.
+
+### 223
+Q: ¿Qué tipo estándar es adecuado para un texto muy largo, como el comentario libre de una encuesta?
+A) BLOB
+B) CHAR(255)
+C) CLOB
+D) BOOLEAN
+ANS: C
+EXP: CLOB es el objeto grande de caracteres para textos muy largos, disponible desde SQL:1999 (C).
+BLOB (A) es binario, para imágenes o documentos; CHAR(255) (B) es de longitud fija y corta; BOOLEAN (D) es lógico.
+
+### 224
+Q: ¿Cómo se crea en SQL estándar una tabla aprobados a partir del resultado de una consulta?
+A) CREATE TABLE aprobados AS SELECT …
+B) INSERT TABLE aprobados FROM SELECT …
+C) CREATE VIEW aprobados AS SELECT …
+D) ALTER TABLE aprobados ADD SELECT …
+ANS: A
+EXP: CREATE TABLE … AS SELECT es la forma estándar (SQL:2003); en Access y SQL Server se usa SELECT … INTO aprobados FROM … (A).
+La (B) no existe; la (C) crea una vista, que no almacena datos; la (D) no es una sintaxis válida.
+
+### 225
+Q: ¿Qué restricción solo puede declararse a nivel de columna?
+A) PRIMARY KEY
+B) UNIQUE
+C) CHECK
+D) NOT NULL
+ANS: D
+EXP: NOT NULL solo puede declararse a nivel de columna, detrás del tipo (D).
+PRIMARY KEY (A), UNIQUE (B) y CHECK (C) pueden escribirse también a nivel de tabla, y es obligatorio hacerlo cuando afectan a varias columnas.

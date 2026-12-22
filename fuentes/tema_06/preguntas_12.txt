@@ -1,0 +1,249 @@
+### 276
+Q: ¿Cuántas llamadas hace la versión recursiva directa de Fibonacci para calcular F(5)?
+A) 5
+B) 8
+C) 15
+D) 6
+ANS: C
+EXP: La versión recursiva repite cálculos: para F(5) hace 15 llamadas, y para F(20), 21.891 (C).
+5 (A) y 6 (D) serían más propios del factorial; 8 (B) es un valor de la sucesión.
+
+### 277
+Q: ¿Qué ocurre si a una función recursiva le falta el caso base o nunca lo alcanza?
+A) Devuelve 0.
+B) Se convierte en iterativa.
+C) El compilador la rechaza siempre.
+D) Las llamadas no terminan y se agota la pila: desbordamiento de pila (stack overflow).
+ANS: D
+EXP: Sin caso base las llamadas se acumulan en la pila hasta agotarla: stack overflow (D).
+No devuelve 0 (A), no se vuelve iterativa (B) y el compilador no siempre lo detecta (C).
+
+### 278
+Q: ¿Qué estructuras de datos son no lineales?
+A) El array y la lista
+B) El árbol y el grafo
+C) La pila y la cola
+D) El registro y el fichero
+ANS: B
+EXP: En las estructuras no lineales un elemento puede tener varios siguientes: árbol y grafo (B).
+Las de (A) y (C) son lineales, con un anterior y un siguiente; el registro y el fichero (D) no se clasifican así en el tema.
+
+### 279
+Q: En VBA, ¿cuántos elementos reserva Dim v(10)?
+A) 11, del 0 al 10
+B) 10, del 1 al 10
+C) 10, del 0 al 9
+D) 9
+ANS: A
+EXP: En VBA el primer índice es 0 por defecto, así que Dim v(10) reserva 11 elementos, del 0 al 10 (A).
+La (B) correspondería a Dim v(1 To 10); la (C) es la convención de Python para 10 elementos; la (D) no corresponde.
+
+### 280
+Q: Una matriz cuadrada tiene 5 filas. ¿Cuántos elementos forman su diagonal principal?
+A) 25
+B) 10
+C) 5
+D) 1
+ANS: C
+EXP: La diagonal principal la forman los elementos con fila = columna: en una matriz 5 × 5, 5 elementos (C).
+25 (A) es el total de elementos; 10 (B) y 1 (D) no corresponden.
+
+### 281
+Q: En un fichero de acceso secuencial, ¿qué hay que hacer para leer el registro 100?
+A) Leerlo directamente por su posición.
+B) Consultar un índice.
+C) Ordenar el fichero.
+D) Pasar por los 99 registros anteriores.
+ANS: D
+EXP: En el acceso secuencial, para llegar al registro 100 hay que pasar por los 99 anteriores (D).
+Acceder por posición (A) es el acceso directo; usar un índice (B), el indexado; ordenar (C) no es un tipo de acceso.
+
+### 282
+Q: ¿Qué es en realidad la list de Python?
+A) Una lista enlazada
+B) Un array dinámico
+C) Una tabla hash
+D) Un árbol binario
+ANS: B
+EXP: Pese a su nombre, la list de Python no es una lista enlazada, sino un array dinámico (B).
+La (A) es el error que advierte el tema; las tablas hash (C) son el dict y el set; la (D) no corresponde.
+
+### 283
+Q: ¿Qué tiene de particular una lista circular?
+A) El último nodo apunta al primero.
+B) Cada nodo apunta también al anterior.
+C) No usa punteros.
+D) Sus nodos están en posiciones contiguas.
+ANS: A
+EXP: En una lista circular el último nodo apunta al primero en lugar de a nulo (A).
+Apuntar también al anterior (B) es propio de la doblemente enlazada; las listas usan punteros (C) y sus nodos están repartidos por la memoria (D).
+
+### 284
+Q: ¿Qué estructura atiende a los elementos según su prioridad y no según su orden de llegada?
+A) La pila
+B) La cola doble (deque)
+C) La cola de prioridad
+D) El array
+ANS: C
+EXP: Una cola de prioridad atiende según la prioridad, no según la llegada (C).
+La pila (A) sigue el orden LIFO; la cola doble (B) admite entradas y salidas por los dos extremos; el array (D) no impone un orden de atención.
+
+### 285
+Q: En un árbol, ¿qué es el grado de un nodo?
+A) Su nivel
+B) El número de nodos del árbol
+C) La altura del árbol
+D) Su número de hijos
+ANS: D
+EXP: El grado de un nodo es su número de hijos; los nodos sin hijos son hojas (D).
+El nivel (A) es la profundidad del nodo; las opciones (B) y (C) describen el árbol entero.
+
+### 286
+Q: ¿Qué es un montículo (heap) como estructura de datos?
+A) Un árbol binario en el que cada padre es mayor o igual (o menor o igual) que sus hijos
+B) Una lista enlazada circular
+C) Un ABB degenerado
+D) Una tabla hash con colisiones
+ANS: A
+EXP: El montículo es un árbol binario en el que cada padre es mayor o igual (o menor o igual) que sus hijos; lo usa la ordenación por montículo (A).
+Las opciones (B), (C) y (D) son otras estructuras.
+
+### 287
+Q: ¿Qué estructura auxiliar usa el recorrido en profundidad (DFS) de un grafo?
+A) Una cola
+B) Una pila o la recursividad
+C) Una tabla hash obligatoriamente
+D) Un montículo
+ANS: B
+EXP: El recorrido en profundidad avanza todo lo posible antes de retroceder y usa una pila o recursividad (B).
+La cola (A) la usa el recorrido en anchura; las opciones (C) y (D) no son la estructura característica.
+
+### 288
+Q: ¿Qué es un árbol, visto como grafo?
+A) Un grafo dirigido con ciclos
+B) Un grafo ponderado
+C) Un grafo conexo y sin ciclos
+D) Un grafo completo
+ANS: C
+EXP: Un árbol es un caso particular de grafo: conexo y sin ciclos (C).
+No tiene ciclos (A); no tiene por qué tener pesos (B) ni ser completo (D).
+
+### 289
+Q: ¿Cuál es el coste de buscar un elemento en una tabla hash?
+A) O(log n) siempre
+B) O(n) de media
+C) O(n²)
+D) O(1) de media y O(n) en el peor caso
+ANS: D
+EXP: La tabla hash busca en O(1) de media, porque la función hash da la posición, y en O(n) en el peor caso, si hay muchas colisiones (D).
+O(log n) (A) es el coste de un ABB equilibrado; las opciones (B) y (C) no corresponden.
+
+### 290
+Q: ¿Cuántas entradas y salidas debe tener, como mínimo, un algoritmo?
+A) Cero entradas y al menos una salida
+B) Al menos una entrada y una salida
+C) Una entrada y cero salidas
+D) Ninguna de las dos
+ANS: A
+EXP: Un algoritmo puede tener cero entradas, pero debe producir al menos una salida (A).
+La (B) exige entradas que no son obligatorias; las opciones (C) y (D) olvidan la salida obligatoria.
+
+### 291
+Q: ¿Qué forma de representar algoritmos usa cajas contiguas sin flechas, que obligan a estructurar?
+A) El pseudocódigo
+B) El diagrama de Nassi-Shneiderman o de Chapin
+C) La tabla de decisión
+D) El diagrama de flujo de ISO 5807
+ANS: B
+EXP: El diagrama de Nassi-Shneiderman o de Chapin usa cajas contiguas sin flechas (B).
+El pseudocódigo (A) es texto; la tabla de decisión (C) relaciona condiciones y acciones; el diagrama de flujo (D) usa flechas.
+
+### 292
+Q: ¿Qué técnica de diseño guarda las soluciones de los subproblemas que se repiten para no recalcularlas?
+A) La técnica voraz
+B) La fuerza bruta
+C) La programación dinámica
+D) La vuelta atrás
+ANS: C
+EXP: La programación dinámica guarda las soluciones de los subproblemas repetidos (C).
+La voraz (A) elige lo mejor en cada paso; la fuerza bruta (B) prueba todo; la vuelta atrás (D) retrocede cuando una vía falla.
+
+### 293
+Q: ¿Cuál de estos algoritmos aplica la técnica de divide y vencerás?
+A) La búsqueda secuencial
+B) La ordenación por burbuja
+C) La ordenación por selección
+D) La ordenación por mezcla
+ANS: D
+EXP: Divide y vencerás divide en subproblemas del mismo tipo, los resuelve y combina: búsqueda binaria, mezcla y ordenación rápida (D).
+La búsqueda secuencial (A) y los métodos elementales (B, C) no dividen el problema.
+
+### 294
+Q: ¿Cómo queda [5, 2, 4, 1, 3] después de la primera pasada de la ordenación por inserción, de menor a mayor?
+A) [2, 5, 4, 1, 3]
+B) [1, 2, 4, 5, 3]
+C) [2, 4, 1, 3, 5]
+D) [1, 5, 4, 2, 3]
+ANS: A
+EXP: La inserción toma el segundo elemento (2) y lo coloca en su lugar entre los ya ordenados: [2, 5, 4, 1, 3] (A).
+La (B) es el resultado de la tercera pasada; la (C), de la primera pasada de la burbuja; la (D) no corresponde a ningún método.
+
+### 295
+Q: ¿Qué complejidad tiene la burbuja con bandera en el mejor caso, con los datos ya ordenados?
+A) O(n²)
+B) O(n)
+C) O(log n)
+D) O(n log n)
+ANS: B
+EXP: La burbuja con bandera se detiene si una pasada no hace intercambios: con datos ordenados basta una pasada, O(n) (B).
+O(n²) (A) es su caso medio y peor; O(log n) (C) y O(n log n) (D) no le corresponden.
+
+### 296
+Q: ¿Qué notación expresa una cota ajustada, a la vez inferior y superior, del coste de un algoritmo?
+A) O (o grande)
+B) Ω (omega)
+C) Θ (theta)
+D) log n
+ANS: C
+EXP: Θ es la cota ajustada, inferior y superior a la vez (C).
+O (A) es la cota superior; Ω (B), la inferior; log n (D) es un orden de complejidad, no una notación.
+
+### 297
+Q: ¿Qué complejidad tiene un bucle en el que la variable se duplica (o se divide entre 2) en cada vuelta?
+A) O(n)
+B) O(n²)
+C) O(1)
+D) O(log n)
+ANS: D
+EXP: Si la variable se duplica o se divide entre 2, el número de vueltas crece como el logaritmo de n: O(log n) (D).
+O(n) (A) es un bucle de 1 a n; O(n²) (B), dos anidados; O(1) (C), un número fijo de operaciones.
+
+### 298
+Q: En la programación orientada a objetos, ¿qué es un mensaje?
+A) Una petición a un objeto para que ejecute un método, como enc.abrir()
+B) Un atributo privado
+C) Una clase abstracta
+D) Un comentario del código
+ANS: A
+EXP: Un mensaje es la petición a un objeto para que ejecute uno de sus métodos (A).
+El atributo (B) describe el estado; la clase abstracta (C) no se instancia; el comentario (D) no es un concepto de la POO.
+
+### 299
+Q: ¿Qué es la sobrecarga (overloading) de métodos?
+A) Que la clase hija redefina un método heredado con los mismos parámetros.
+B) Que haya varios métodos con el mismo nombre y distintos parámetros.
+C) Que un método se llame a sí mismo.
+D) Que un objeto tenga demasiados atributos.
+ANS: B
+EXP: La sobrecarga es tener varios métodos con el mismo nombre y distintos parámetros (B).
+Redefinir lo heredado con los mismos parámetros (A) es la sobrescritura; la (C) es la recursividad; la (D) no es un concepto del tema.
+
+### 300
+Q: ¿Qué lenguajes admiten herencia múltiple, según el tema?
+A) Java y C#
+B) Solo Java
+C) C++ y Python
+D) Ninguno
+ANS: C
+EXP: La herencia múltiple (varias clases padre) la admiten C++ y Python; Java y C# solo la simple (C).
+Las opciones (A) y (B) citan lenguajes de herencia simple; la (D) es falsa.

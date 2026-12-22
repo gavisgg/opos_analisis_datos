@@ -1,0 +1,249 @@
+### 251
+Q: ¿Por qué el criterio de Kaiser conserva, con la matriz de correlaciones, las componentes de autovalor mayor que 1?
+A) Porque una componente debe explicar más varianza que una variable original, cuya varianza tipificada es 1.
+B) Porque los autovalores menores que 1 son negativos.
+C) Porque con autovalor 1 la componente explica el 100 % de la varianza.
+D) Porque así se garantiza explicar al menos el 80 % de la varianza.
+ANS: A
+EXP: Con R cada variable tipificada aporta varianza 1. Una componente que no supere ese valor explica menos que una sola variable original, y no compensa conservarla (A).
+Los autovalores menores que 1 son positivos (B); una componente de autovalor 1 explica \(1/p\) de la varianza, no el 100 % (C), y Kaiser no garantiza ningún porcentaje mínimo (D).
+
+### 252
+Q: En un biplot, un individuo aparece situado lejos del origen en la dirección de la flecha de una variable. ¿Qué indica?
+A) Que esa variable no está correlacionada con las demás.
+B) Que el individuo tiene un valor ausente en esa variable.
+C) Que el individuo es un atípico que debe eliminarse.
+D) Que el individuo tiene valores altos en esa variable.
+ANS: D
+EXP: En el biplot, los individuos son puntos y las variables, flechas; un individuo situado en la dirección de una flecha tiene valores altos en esa variable (D).
+La correlación entre variables se lee en los ángulos entre flechas, no en la posición de un individuo (A). Nada indica un valor ausente (B) ni obliga a eliminar el caso (C).
+
+### 253
+Q: En el análisis factorial, ¿qué son los residuos del modelo?
+A) Las diferencias entre las correlaciones observadas y las reproducidas por el modelo, que deben ser pequeñas.
+B) Las unicidades de cada variable.
+C) Los autovalores menores que 1.
+D) Las cargas que no superan 0,40.
+ANS: A
+EXP: Ajustar el modelo es buscar las cargas que mejor reproducen R; la diferencia entre R y la matriz reproducida son los residuos, que deben ser pequeños (orientativamente, menores de 0,05 en valor absoluto) (A).
+La unicidad es la parte propia de cada variable, \(1 - h^2\) (B); los autovalores menores que 1 se descartan con Kaiser (C), y las cargas bajas no son residuos (D).
+
+### 254
+Q: ¿Qué característica de la solución del análisis factorial hace posible la rotación?
+A) Que los factores siempre están correlacionados.
+B) Que la matriz de correlaciones tiene unos en la diagonal.
+C) Que existen infinitas soluciones equivalentes, que reproducen igual las correlaciones.
+D) Que las comunalidades cambian al girar los ejes.
+ANS: C
+EXP: En el análisis factorial hay infinitas soluciones equivalentes; la rotación elige, entre ellas, la más fácil de interpretar (C).
+Los factores pueden ser incorrelacionados, como en varimax (A); los unos en la diagonal son propios del ACP (B), y la rotación ortogonal no cambia las comunalidades (D).
+
+### 255
+Q: ¿Por qué se confunden a menudo en la práctica el ACP y el análisis factorial al usar SPSS?
+A) Porque SPSS no permite hacer análisis factorial.
+B) Porque los dos dan siempre resultados idénticos.
+C) Porque SPSS llama «análisis de conglomerados» al ACP.
+D) Porque SPSS ofrece el ACP dentro del menú de análisis factorial, como método de extracción por defecto.
+ANS: D
+EXP: Es una fuente de confusión: SPSS ofrece el ACP dentro del menú Reducción de dimensiones → Factor, como método de extracción por defecto (D).
+SPSS sí hace análisis factorial (A). Las dos técnicas no dan resultados idénticos (B): el factorial analiza solo la varianza común. SPSS no llama conglomerados al ACP (C).
+
+### 256
+Q: En una matriz de correlaciones, la suma de los cuadrados de las correlaciones simples es 6 y la de las correlaciones parciales, 2. ¿Cuánto vale el KMO y cómo se valora?
+A) 0,75; aceptable.
+B) 0,75; buena.
+C) 3; excelente.
+D) 0,25; inaceptable.
+ANS: A
+EXP: \(KMO = \frac{\sum r_{ij}^2}{\sum r_{ij}^2 + \sum a_{ij}^2} = \frac{6}{6+2} = 0{,}75\). Según la escala de Kaiser, entre 0,70 y 0,79 es aceptable (A).
+«Buena» corresponde a 0,80–0,89 (B). El KMO va de 0 a 1, de modo que 3 es imposible (C), y 0,25 resulta de poner las parciales en el numerador (D).
+
+### 257
+Q: Según la escala de Kaiser, ¿cómo se valora un KMO de 0,85?
+A) Excelente.
+B) Aceptable.
+C) Mediocre.
+D) Buena.
+ANS: D
+EXP: En la escala de Kaiser, un KMO entre 0,80 y 0,89 es bueno (D).
+«Excelente» exige 0,90 o más (A); «aceptable» corresponde a 0,70–0,79 (B), y «mediocre», a 0,60–0,69 (C).
+
+### 258
+Q: Como orientación, ¿cuántas variables debe tener, como mínimo, cada factor en un análisis factorial?
+A) 3.
+B) 1.
+C) 2.
+D) 10.
+ANS: A
+EXP: Además de un tamaño de muestra suficiente (5 o 10 casos por variable, y mejor más de 200), se pide que cada factor tenga al menos 3 variables (A).
+Un factor con una o dos variables no está bien definido (B, C). 10 no es el mínimo exigido (D); es la orientación de casos por variable.
+
+### 259
+Q: En el método de ejes principales, ¿qué estimación inicial de las comunalidades se coloca en la diagonal?
+A) Unos.
+B) Los autovalores de la matriz de correlaciones.
+C) Las cargas de la primera componente.
+D) La correlación múltiple al cuadrado de cada variable con las demás.
+ANS: D
+EXP: El método de ejes principales pone en la diagonal comunalidades estimadas, inicialmente la correlación múltiple al cuadrado de cada variable con las demás, e itera hasta que se estabilizan (D).
+Los unos son propios del método de componentes principales (A). Ni los autovalores (B) ni las cargas de la primera componente (C) son esa estimación inicial.
+
+### 260
+Q: Con el método de ejes principales, las comunalidades obtenidas son menores que las del ACP con los mismos datos. ¿Por qué?
+A) Porque se excluye la varianza única de cada variable y solo se analiza la común.
+B) Porque se han rotado los factores.
+C) Porque el ACP usa la matriz de covarianzas.
+D) Porque el método de ejes principales extrae más factores.
+ANS: A
+EXP: El análisis factorial analiza solo la varianza común y excluye la única. En el ejemplo, las comunalidades bajan a 0,74; 0,68; 0,55… frente a 0,807; 0,785… del ACP (A).
+La rotación ortogonal no cambia las comunalidades (B). La comparación se hace con la misma matriz (C), y extraer más factores las aumentaría, no las reduciría (D).
+
+### 261
+Q: Para nombrar un factor, ¿a partir de qué carga se considera, como orientación, que una variable carga en él?
+A) 0,10 en valor absoluto.
+B) 0,90 en valor absoluto.
+C) 0,40 en valor absoluto.
+D) 0,05 en valor absoluto.
+ANS: C
+EXP: Cada factor se nombra a partir de las variables que cargan en él, orientativamente con cargas de al menos 0,40 en valor absoluto (C).
+0,10 y 0,05 son cargas próximas a cero, que indican que la variable no pertenece al factor (A, D). Exigir 0,90 dejaría fuera casi todas las variables (B).
+
+### 262
+Q: Un análisis factorial confirmatorio obtiene CFI = 0,97, RMSEA = 0,04 y SRMR = 0,05. ¿Cómo se valora el ajuste?
+A) Malo, porque el RMSEA debería ser mayor que 0,08.
+B) Malo, porque el CFI debería ser menor que 0,90.
+C) No puede valorarse sin la prueba de Levene.
+D) Bueno: CFI ≥ 0,95, RMSEA ≤ 0,06 y SRMR ≤ 0,08.
+ANS: D
+EXP: Los criterios habituales son CFI y TLI ≥ 0,95 (o 0,90), RMSEA ≤ 0,06 (u 0,08) y SRMR ≤ 0,08; los tres valores los cumplen (D).
+El RMSEA es mejor cuanto menor (A) y el CFI cuanto mayor (B). La prueba de Levene es del ANOVA, no del factorial confirmatorio (C).
+
+### 263
+Q: En una unidad de calidad, ¿cómo se combinan los análisis factoriales exploratorio y confirmatorio al construir un cuestionario?
+A) El exploratorio sirve para diseñarlo y el confirmatorio, para validarlo en otra muestra (validez de constructo).
+B) El confirmatorio se aplica primero, sin hipótesis previa, y el exploratorio después.
+C) Se aplican los dos a la misma muestra y se elige el de mayor KMO.
+D) Solo se usa el exploratorio; el confirmatorio es para variables categóricas.
+ANS: A
+EXP: El análisis exploratorio propone una estructura y sirve para diseñar el cuestionario; el confirmatorio contrasta esa estructura en otra muestra y aporta evidencia de validez de constructo (A).
+El confirmatorio parte de una hipótesis previa (B). Elegir por el KMO no es el procedimiento (C), y el confirmatorio no es para categóricas (D).
+
+### 264
+Q: ¿Cuáles son los dos fines del análisis discriminante?
+A) Descriptivo (averiguar qué variables separan los grupos) y predictivo (clasificar nuevos individuos).
+B) Reducir variables y agrupar casos sin grupos previos.
+C) Contrastar la igualdad de varianzas y la normalidad.
+D) Estimar factores latentes y rotarlos.
+ANS: A
+EXP: El análisis discriminante (Fisher, 1936) es descriptivo, porque averigua qué variables separan mejor a los grupos, y predictivo, porque construye una regla para clasificar a individuos de grupo desconocido (A).
+Reducir variables es propio del ACP, y agrupar sin grupos previos, de los conglomerados (B). Contrastar supuestos no es un fin (C), y estimar factores es propio del análisis factorial (D).
+
+### 265
+Q: En el análisis discriminante, ¿cómo se descompone la matriz total de sumas de cuadrados y productos, T?
+A) \(T = B\cdot W\).
+B) \(T = B - W\).
+C) \(T = W^{-1}B\).
+D) \(T = B + W\).
+ANS: D
+EXP: \(T = B + W\), suma de la matriz entre grupos y la intragrupos: es la versión matricial de \(SC_T = SC_E + SC_D\) del ANOVA (D).
+No es un producto (A) ni una resta (B). \(W^{-1}B\) es la matriz cuyos autovectores dan las funciones discriminantes, no la matriz total (C).
+
+### 266
+Q: ¿De qué matriz son autovectores los coeficientes de las funciones discriminantes?
+A) De \(W^{-1}B\).
+B) De la matriz de correlaciones R.
+C) De la matriz total T.
+D) De la matriz intragrupos W.
+ANS: A
+EXP: La función discriminante maximiza \(\frac{w'Bw}{w'Ww}\); la solución son los autovectores de \(W^{-1}B\) (A).
+Los autovectores de R dan las componentes principales del ACP normado (B). Los de T (C) o los de W (D) por separado no maximizan la separación entre grupos.
+
+### 267
+Q: En un análisis discriminante con dos grupos, la inversa de la matriz de covarianzas conjunta es \(S_W^{-1} = \begin{pmatrix}1&0\\0&2\end{pmatrix}\) y la diferencia de centroides, (2; 1). ¿Cuáles son los coeficientes de la función discriminante?
+A) (2; 1).
+B) (4; 1).
+C) (1; 2).
+D) (2; 2).
+ANS: D
+EXP: \(w = S_W^{-1}(\bar{x}_1 - \bar{x}_2) = (1\cdot2 + 0\cdot1;\ 0\cdot2 + 2\cdot1) = (2;\ 2)\) (D).
+(2; 1) es la diferencia de centroides sin multiplicar por la inversa (A); (4; 1) eleva al cuadrado la diferencia de la primera variable (B), y (1; 2) es la diagonal de la inversa (C).
+
+### 268
+Q: Con los mismos datos (\(S_W^{-1} = \begin{pmatrix}1&0\\0&2\end{pmatrix}\), diferencia de centroides (2; 1)), ¿cuál es la distancia de Mahalanobis al cuadrado entre los centroides?
+A) 6.
+B) 5.
+C) 3.
+D) 9.
+ANS: A
+EXP: \(D^2 = (2;\ 1)\,S_W^{-1}\,(2;\ 1)' = 2\cdot2\cdot1 + 1\cdot1\cdot2 = 4 + 2 = 6\) (A).
+5 es la distancia euclídea al cuadrado, \(2^2 + 1^2\), que ignora la matriz de covarianzas (B); 3 y 9 no corresponden a la fórmula (C, D).
+
+### 269
+Q: Clasificar con la función discriminante lineal equivale a asignar cada caso:
+A) Al grupo más numeroso.
+B) Al grupo cuyo centroide está más próximo en distancia euclídea sin tipificar.
+C) Al grupo con mayor varianza.
+D) Al grupo cuyo centroide está más próximo en distancia de Mahalanobis.
+ANS: D
+EXP: La clasificación equivale a asignar cada caso al grupo cuyo centroide está más próximo en distancia de Mahalanobis, que tiene en cuenta varianzas y correlaciones (D).
+El tamaño de los grupos solo influye si se introducen probabilidades previas (A); la euclídea sin tipificar ignora las correlaciones (B), y la varianza del grupo no es el criterio (C).
+
+### 270
+Q: Una función discriminante única tiene una correlación canónica de 0,6. ¿Cuánto vale la lambda de Wilks?
+A) 0,64.
+B) 0,4.
+C) 0,36.
+D) 0,8.
+ANS: A
+EXP: Con una sola función, \(\Lambda = 1 - \eta^2 = 1 - 0{,}6^2 = 1 - 0{,}36 = 0{,}64\): el 64 % de la variabilidad de las puntuaciones no la explican los grupos (A).
+0,4 resta la correlación sin elevarla al cuadrado (B); 0,36 es \(\eta^2\), la proporción explicada (C), y 0,8 es la raíz de 0,64 (D).
+
+### 271
+Q: En una función discriminante, una variable tiene coeficiente estandarizado negativo pero correlación positiva con la función (matriz de estructura). ¿Cómo se interpreta?
+A) Es un error de cálculo y hay que repetir el análisis.
+B) La variable no debe incluirse en el modelo.
+C) Indica que los grupos tienen covarianzas distintas.
+D) Es el efecto de su correlación con otros predictores; los coeficientes estandarizados dependen de las demás variables.
+ANS: D
+EXP: Los coeficientes estandarizados miden la importancia de cada variable en presencia de las demás y les afecta la correlación entre predictores. En el ejemplo del tema, «recursos» tiene coeficiente −0,389 y correlación 0,349 por su correlación con la docencia (D).
+No es un error (A) ni obliga a excluir la variable (B), y nada dice de las covarianzas de los grupos (C).
+
+### 272
+Q: ¿Cuál de los siguientes es un requisito del análisis discriminante lineal?
+A) Que el grupo menor tenga más casos que variables predictoras.
+B) Que todos los predictores sean categóricos.
+C) Que un caso pueda pertenecer a varios grupos a la vez.
+D) Que las matrices de covarianzas de los grupos sean distintas.
+ANS: A
+EXP: Entre los supuestos figuran la ausencia de multicolinealidad y de atípicos, grupos excluyentes y más casos en el grupo menor que variables (A).
+Los predictores son cuantitativos (B); los grupos deben ser excluyentes (C), y se exige igualdad de covarianzas: si difieren, se usa el cuadrático (D).
+
+### 273
+Q: En un análisis discriminante por pasos (stepwise), ¿qué variable entra en cada paso?
+A) La que tiene mayor varianza.
+B) La que tiene menor correlación con las demás.
+C) La primera de la lista del fichero.
+D) La que más reduce la lambda de Wilks.
+ANS: D
+EXP: En la selección por pasos entra en cada paso la variable que más reduce la lambda de Wilks (criterio F para entrar, por ejemplo 3,84), y puede salir la que deja de aportar (F para salir, 2,71) (D).
+La varianza de la variable (A), su escasa correlación con las demás (B) y el orden del fichero (C) no son los criterios.
+
+### 274
+Q: ¿Qué inconveniente tiene la prueba M de Box?
+A) Es muy sensible a la falta de normalidad y al tamaño de la muestra.
+B) Solo puede aplicarse con dos variables.
+C) No ofrece p-valor.
+D) Contrasta la igualdad de medias, no de covarianzas.
+ANS: A
+EXP: La M de Box contrasta la igualdad de las matrices de covarianzas de los grupos, pero es muy sensible a la no normalidad y al tamaño muestral (A).
+Se aplica con cualquier número de variables (B), ofrece su significación, en la que interesa un valor grande (C), y contrasta covarianzas, no medias (D).
+
+### 275
+Q: ¿Por qué no se usa una recta (regresión lineal) para modelizar la probabilidad de que un estudiante abandone?
+A) Porque la recta exige que los predictores sean categóricos.
+B) Porque la recta no puede estimarse por mínimos cuadrados.
+C) Porque la recta no tiene constante.
+D) Porque daría probabilidades negativas o mayores que 1; se usa una curva en forma de S.
+ANS: D
+EXP: Una recta puede dar valores fuera del intervalo de 0 a 1, que no son probabilidades; la regresión logística emplea una curva en forma de S, \(p = 1/(1+e^{-(b_0+b_1x)})\) (D).
+La regresión lineal admite predictores cuantitativos (A), se estima por mínimos cuadrados (B) y tiene constante (C).

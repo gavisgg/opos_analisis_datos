@@ -1,0 +1,249 @@
+### 251
+Q: ¿Por qué los sesgos de respuesta (aquiescencia, deseabilidad social, halo…) no se corrigen aumentando el tamaño de la muestra?
+A) Porque solo afectan a las encuestas telefónicas.
+B) Porque son errores aleatorios que se compensan solos.
+C) Porque desaparecen al ponderar la muestra.
+D) Porque son errores sistemáticos: no se compensan al aumentar la muestra y amenazan sobre todo la validez.
+ANS: D
+EXP: Un sesgo de respuesta es una tendencia sistemática a contestar de una manera determinada con independencia del contenido; al ser sistemático, no se compensa con más muestra y amenaza sobre todo la validez (D).
+Aparecen en cualquier modo (A). Los errores aleatorios son los que se compensan (B), y la ponderación corrige diferencias de composición entre grupos, no estilos de respuesta (C).
+
+### 252
+Q: ¿Cuál de los siguientes elementos NO debe figurar en la carta o el correo de invitación a una encuesta?
+A) Para qué se hace la encuesta y cuánto tiempo lleva responder.
+B) La lista de las personas que ya han respondido.
+C) Que la participación es voluntaria y la garantía de anonimato o confidencialidad.
+D) Un contacto para dudas y el agradecimiento.
+ANS: B
+EXP: La invitación debe indicar quién realiza la encuesta, la finalidad, el tiempo de respuesta, la voluntariedad, la garantía de anonimato o confidencialidad, el plazo, un contacto y el agradecimiento. Revelar quién ha respondido vulneraría la confidencialidad (B).
+La finalidad y la duración (A), la voluntariedad y la garantía (C), y el contacto y el agradecimiento (D) sí deben figurar.
+
+### 253
+Q: Desde el punto de vista de la protección de datos, ¿qué diferencia hay entre datos anónimos y datos confidenciales?
+A) Los datos verdaderamente anónimos no son datos personales; los confidenciales sí, y se les aplica la normativa de protección de datos.
+B) Ninguna: ambos son datos personales.
+C) Los confidenciales no son datos personales porque no se publican.
+D) Los anónimos son datos personales porque proceden de personas.
+ANS: A
+EXP: Con anonimato nadie puede vincular las respuestas con la persona, y los datos verdaderamente anónimos no son personales. Con confidencialidad la identidad puede reconstruirse, aunque no se revele: son datos personales y se aplica la normativa (A).
+Por eso no son equivalentes (B). No publicar no convierte los datos en no personales (C), y la procedencia no hace personales los datos anónimos (D).
+
+### 254
+Q: En la estadística oficial, la obligación legal de no difundir datos que permitan identificar a los informantes se denomina:
+A) Anonimato.
+B) Consentimiento informado.
+C) Secreto estadístico.
+D) Confidencialidad comercial.
+ANS: C
+EXP: El secreto estadístico es la obligación legal, en la estadística oficial, de no difundir datos que permitan identificar a los informantes (C).
+El anonimato es que nadie pueda vincular respuestas y personas, no una obligación de difusión (A). El consentimiento informado no es esa obligación (B), y «confidencialidad comercial» no es el concepto del tema (D).
+
+### 255
+Q: Antes de redactar un cuestionario, se reúne a varias personas de la población para que debatan y conocer su lenguaje y los temas que les importan. ¿Qué método es?
+A) Entrevista cognitiva.
+B) Prueba piloto.
+C) Experimento de formulación (split-ballot).
+D) Grupo de discusión (focus group).
+ANS: D
+EXP: El grupo de discusión es un debate en grupo con personas de la población, normalmente antes de redactar, para conocer su lenguaje y los temas relevantes (D).
+La entrevista cognitiva es individual y examina cómo se entiende un cuestionario ya redactado (A). La prueba piloto ensaya todo el procedimiento (B), y el split-ballot compara dos versiones de una pregunta (C).
+
+### 256
+Q: Como orientación, ¿a cuántas personas se aplica un pretest del cuestionario?
+A) A una muestra pequeña, de unas 30 a 50 personas parecidas a la población.
+B) A toda la población.
+C) A 385 personas, para un error de ±5 %.
+D) A una sola persona experta.
+ANS: A
+EXP: El pretest aplica el borrador a una muestra pequeña, orientativamente de 30 a 50 personas parecidas a la población, a menudo seguida de una charla (debriefing) (A).
+Aplicarlo a toda la población sería la encuesta misma (B); 385 es el tamaño para estimar con ±5 % (C), y la revisión por especialistas es el juicio de expertos (D).
+
+### 257
+Q: ¿Qué se recomienda sobre las personas que participan en el pretest o en la prueba piloto?
+A) Deben formar el núcleo de la muestra definitiva.
+B) No deberían volver a incluirse en la muestra definitiva.
+C) Deben repetir la encuesta para calcular el test-retest.
+D) Deben ser los expertos que revisan el contenido.
+ANS: B
+EXP: Las personas que participan en el pretest o en la prueba piloto no deberían volver a incluirse en la muestra definitiva (B).
+Por eso no deben formar el núcleo de la muestra (A). El pretest no busca estimar la estabilidad temporal (C), y quienes participan deben parecerse a la población, no ser expertos (D).
+
+### 258
+Q: La entrevista cognitiva, con técnicas como pensar en voz alta y los sondeos, aporta evidencia de validez basada en:
+A) La relación con un criterio externo.
+B) La estructura interna, como el análisis factorial.
+C) El proceso de respuesta.
+D) Las consecuencias de la evaluación.
+ANS: C
+EXP: La entrevista cognitiva averigua cómo entienden las personas las preguntas y cómo elaboran la respuesta; detecta problemas de comprensión, recuerdo, juicio y ajuste a las opciones, y es evidencia basada en el proceso de respuesta (C).
+La relación con un criterio externo exige otra medida (A). La estructura interna se estudia con análisis factorial sobre los datos (B), y las consecuencias, con el uso de los resultados (D).
+
+### 259
+Q: En una encuesta se eligen al azar grupos de clase y se obtienen los datos de cada estudiante. ¿Cuáles son la unidad de muestreo y la unidad de análisis?
+A) Unidad de muestreo: el grupo de clase; unidad de análisis: el estudiante.
+B) Unidad de muestreo: el estudiante; unidad de análisis: el grupo de clase.
+C) Las dos son el grupo de clase.
+D) Las dos son la universidad.
+ANS: A
+EXP: La unidad de muestreo es lo que se selecciona en cada etapa (el grupo de clase) y la unidad de análisis, aquello de lo que se obtienen los datos (el estudiante) (A).
+(B) intercambia los conceptos. En este diseño las dos unidades no coinciden (C), y la universidad es el ámbito, no la unidad (D).
+
+### 260
+Q: Se invita a 600 estudiantes y se obtienen 240 cuestionarios válidos. ¿Cómo se llama ese conjunto de 240?
+A) Población objetivo.
+B) Marco muestral.
+C) Muestra seleccionada.
+D) Muestra efectiva.
+ANS: D
+EXP: La muestra efectiva está formada por quienes realmente responden: los 240 cuestionarios válidos (D).
+La población objetivo es el conjunto sobre el que se quieren conclusiones (A); el marco, el listado del que se extrae la muestra (B), y la muestra seleccionada, los 600 invitados (C).
+
+### 261
+Q: ¿Por qué la infracobertura es el defecto más grave de un marco muestral?
+A) Porque duplica a algunas personas de la muestra.
+B) Porque incluye a personas que ya no pertenecen a la población.
+C) Porque las unidades omitidas no tienen ninguna posibilidad de ser elegidas y el defecto no se detecta desde la propia muestra.
+D) Porque aumenta la tasa de respuesta.
+ANS: C
+EXP: La infracobertura deja fuera del marco a unidades de la población: no pueden ser elegidas y, como no aparecen en la muestra, el defecto no se detecta desde ella (C).
+Los duplicados (A) y las bajas (B) son sobrecobertura, que sí se detecta al contactar con la muestra. La infracobertura no tiene relación con la tasa de respuesta (D).
+
+### 262
+Q: De un listado de 2.000 estudiantes se extrae una muestra aleatoria simple de 400. ¿Qué probabilidad tiene cada estudiante de ser elegido?
+A) 0,04.
+B) 0,2.
+C) 0,5.
+D) 0,0005.
+ANS: B
+EXP: En el muestreo aleatorio simple todas las unidades tienen la misma probabilidad de ser elegidas, \(n/N = 400/2.000 = 0{,}2\) (B).
+0,04 no corresponde a ninguna fórmula (A); 0,5 es el valor de p en el caso más desfavorable (C), y 0,0005 es \(1/N\), la probabilidad de salir en una sola extracción (D).
+
+### 263
+Q: ¿Cuál es el motivo habitual para utilizar el muestreo por conglomerados?
+A) Mejorar la precisión con la misma muestra.
+B) Garantizar la presencia de todos los subgrupos.
+C) Obtener resultados por estrato.
+D) Reducir el coste y no necesitar el listado completo, a cambio de menor precisión.
+ANS: D
+EXP: El muestreo por conglomerados es barato y no exige el listado completo de la población, pero empeora la precisión para el mismo tamaño de muestra (D).
+Mejorar la precisión (A), garantizar todos los subgrupos (B) y dar resultados por estrato (C) son motivos del muestreo estratificado.
+
+### 264
+Q: Se eligen al azar varios centros, dentro de ellos varios grupos y, dentro de cada grupo, varios estudiantes. ¿Qué muestreo es?
+A) Polietápico.
+B) Aleatorio simple.
+C) Sistemático.
+D) Por cuotas.
+ANS: A
+EXP: El muestreo polietápico se hace en varias etapas (centros, grupos, estudiantes) y es propio de encuestas grandes y dispersas (A).
+El aleatorio simple elige directamente a las unidades de un listado (B); el sistemático toma una de cada \(k\) (C), y el de cuotas no es probabilístico (D).
+
+### 265
+Q: ¿Qué inconveniente tiene la afijación simple (el mismo número de encuestas en cada estrato)?
+A) Deja sin muestra a los estratos pequeños.
+B) Exige conocer la desviación típica de cada estrato.
+C) La muestra no es autoponderada: para estimar el total hay que ponderar.
+D) Solo puede aplicarse con dos estratos.
+ANS: C
+EXP: La afijación simple garantiza resultados para los estratos pequeños, pero sobrerrepresenta a unos y subrepresenta a otros, de modo que para el total hay que ponderar (C).
+No deja sin muestra a los pequeños, sino al contrario (A); la desviación típica la exige la afijación óptima (B), y se aplica con cualquier número de estratos (D).
+
+### 266
+Q: ¿Qué ventaja tiene la afijación proporcional?
+A) Tiene en cuenta la dispersión de cada estrato.
+B) Produce una muestra autoponderada.
+C) Asigna el mismo número de encuestas a cada estrato.
+D) Elimina la necesidad de un marco muestral.
+ANS: B
+EXP: La afijación proporcional reparte la muestra según el tamaño de cada estrato, \(n_h = nN_h/N\), y produce una muestra autoponderada (B).
+La dispersión la tiene en cuenta la afijación óptima de Neyman (A); el mismo número por estrato es la afijación simple (C), y cualquier afijación necesita marco (D).
+
+### 267
+Q: Dos estratos de 500 personas cada uno tienen desviaciones típicas 1 y 3. Con una muestra de 200 y afijación óptima de Neyman, ¿cuántas encuestas corresponden a cada estrato?
+A) 50 y 150.
+B) 100 y 100.
+C) 67 y 133.
+D) 150 y 50.
+ANS: A
+EXP: \(N_hS_h\) vale 500 y 1.500, que suman 2.000. \(200\cdot500/2.000 = 50\) y \(200\cdot1.500/2.000 = 150\): más encuestas donde hay más variabilidad (A).
+100 y 100 es la afijación proporcional, porque los estratos son iguales (B). 67 y 133 no corresponden a la fórmula (C), y 150 y 50 invierte el reparto (D).
+
+### 268
+Q: En un muestreo estratificado, el efecto de diseño suele ser menor que 1. ¿Qué significa?
+A) Que la muestra tiene menos de una persona por estrato.
+B) Que el diseño es menos preciso que el aleatorio simple.
+C) Que la correlación intraclase es negativa.
+D) Que el diseño es más preciso que un muestreo aleatorio simple del mismo tamaño.
+ANS: D
+EXP: El efecto de diseño mide cuántas veces aumenta la varianza respecto del aleatorio simple; si es menor que 1, la varianza es menor y el diseño, más preciso. Es lo habitual en el estratificado (D).
+No tiene relación con el número de personas por estrato (A). Un deff mayor que 1, propio de los conglomerados, indicaría menor precisión (B), y no se interpreta como una correlación negativa (C).
+
+### 269
+Q: Para conocer la marcha de los másteres, el equipo entrevista a los coordinadores, a quienes considera los mejor informados. ¿Qué muestreo es?
+A) Por conglomerados.
+B) Bola de nieve.
+C) Intencional (opinático o de juicio).
+D) Sistemático.
+ANS: C
+EXP: En el muestreo intencional, opinático o de juicio, el investigador elige a quienes considera representativos o informados, como los coordinadores de máster (C).
+No se eligen al azar grupos completos (A); en la bola de nieve cada persona propone a otras (B), y el sistemático es probabilístico (D).
+
+### 270
+Q: Se publica en la web de la universidad un enlace abierto para que conteste quien quiera. ¿Qué muestreo es?
+A) Aleatorio simple.
+B) Autoselección (voluntarios).
+C) Estratificado.
+D) Por cuotas.
+ANS: B
+EXP: Con un enlace abierto responde quien quiere: es un muestreo no probabilístico de autoselección o de voluntarios (B).
+No hay azar ni probabilidad conocida (A, C), y en el de cuotas se fijan cuántas personas de cada perfil hay que encuestar (D).
+
+### 271
+Q: ¿Qué valor de z corresponde a un nivel de confianza del 99 %?
+A) 2,576.
+B) 1,96.
+C) 1,645.
+D) 2.
+ANS: A
+EXP: Para el 99 % de confianza, z vale 2,576 (A).
+1,96 corresponde al 95 % (B); 1,645, al 90 % (C), y 2, al 95,5 %, el redondeo habitual de 1,96 (D).
+
+### 272
+Q: Se quiere estimar la satisfacción media con un error de ±0,1 puntos y un 95 % de confianza; una encuesta anterior dio una desviación típica de 1. ¿Cuántas respuestas hacen falta en una población grande?
+A) 196.
+B) 100.
+C) 20.
+D) 385.
+ANS: D
+EXP: Para una media, \(n_0 = (z\sigma/e)^2 = (1{,}96\cdot1/0{,}1)^2 = 19{,}6^2 = 384{,}16\), que se redondea hacia arriba: 385 (D).
+196 resulta de no elevar al cuadrado y multiplicar por 10 (A); 100 omite z (B), y 20 es aproximadamente \(z\sigma/e\) sin elevar al cuadrado (C).
+
+### 273
+Q: Una encuesta anterior indica que alrededor del 80 % del estudiantado está satisfecho. ¿Qué consecuencia tiene sobre el tamaño de muestra respecto de usar p = 0,5?
+A) Hace falta más muestra, porque pq aumenta.
+B) No cambia, porque el tamaño no depende de p.
+C) Hace falta menos muestra, porque pq vale 0,16 en lugar de 0,25.
+D) No se puede calcular el tamaño con p distinto de 0,5.
+ANS: C
+EXP: El producto pq es máximo con p = 0,5 (0,25); con p = 0,8 vale 0,16, de modo que la muestra necesaria es menor. Usar 0,5 es ponerse en el caso más desfavorable (C).
+Por eso no hace falta más muestra (A). El tamaño sí depende de p, a través de pq (B), y se puede calcular con cualquier p (D).
+
+### 274
+Q: Con un error de ±5 %, p = q = 0,5 y el redondeo z = 2 (confianza del 95,5 %), ¿qué tamaño de muestra se obtiene para una población grande?
+A) 385.
+B) 400.
+C) 1.112.
+D) 200.
+ANS: B
+EXP: \(n_0 = z^2pq/e^2 = 4\cdot0{,}25/0{,}0025 = 400\) (B).
+385 es el tamaño con z = 1,96 (A); 1.112 corresponde al ±3 % con z = 2 (C), y 200 olvida elevar z al cuadrado (D).
+
+### 275
+Q: ¿Cuándo se aplica, en la práctica, la corrección por población finita al calcular el tamaño de la muestra?
+A) Siempre, sea cual sea el tamaño de la población.
+B) Nunca: solo se usa en el muestreo por cuotas.
+C) Solo cuando la población supera las 100.000 personas.
+D) Cuando la muestra supera aproximadamente el 5 % de la población.
+ANS: D
+EXP: Cuando la población es pequeña, encuestar a una parte apreciable reduce el error; la corrección se aplica en la práctica cuando la muestra supera el 5 % de la población (D).
+En poblaciones muy grandes su efecto es despreciable (A, C), y las fórmulas de error no se aplican al muestreo por cuotas, que no es probabilístico (B).
