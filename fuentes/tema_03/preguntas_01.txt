@@ -5,9 +5,11 @@ B) Adaptar el ordenamiento español al Reglamento (UE) 2016/679 y completar sus 
 C) Regular únicamente la organización de la Agencia Española de Protección de Datos.
 D) Sustituir al Reglamento (UE) 2016/679 en el territorio español.
 ANS: B
-EXP: El objeto es doble: adaptar y completar el RGPD, y garantizar los derechos digitales (B). De ahí su nombre y su división entre los Títulos I a IX y el Título X.
+EXP: <b>Teoría.</b> El artículo 1 de la LO 3/2018 (LOPDGDD) le da un <i>objeto doble</i>: adaptar el ordenamiento español al Reglamento (UE) 2016/679 (RGPD) y completar sus disposiciones, y garantizar los derechos digitales de la ciudadanía. De ahí su estructura: Títulos I a IX para la protección de datos y Título X para los derechos digitales.
 
-La A describe la función de la derogada LO 15/1999. La C reduce la ley a una parte de su Título VII. La D es jurídicamente imposible: un reglamento europeo se aplica directamente y una ley nacional no puede sustituirlo.
+<b>Por qué la B.</b> Recoge las dos finalidades del artículo 1.
+
+<ul><li><b>A:</b> transponer la Directiva 95/46/CE fue la función de la derogada LO 15/1999.</li><li><b>C:</b> la Agencia es solo una parte de la ley (Título VII).</li><li><b>D:</b> un reglamento europeo se aplica directamente; una ley nacional lo completa, no lo sustituye.</li></ul>
 
 ### 2
 Q: ¿Desde qué fecha es aplicable el Reglamento general de protección de datos?
@@ -16,9 +18,11 @@ B) 4 de mayo de 2016.
 C) 7 de diciembre de 2018.
 D) 25 de mayo de 2018.
 ANS: D
-EXP: El artículo 99 del RGPD fijó su aplicación a partir del 25 de mayo de 2018, tras dos años de adaptación (D).
+EXP: <b>Teoría.</b> Fechas clave del RGPD: adoptado el 27-4-2016, publicado en el DOUE el 4-5-2016 y aplicable, según su artículo 99, desde el <i>25 de mayo de 2018</i>, tras dos años de adaptación. La LO 3/2018 entró en vigor el 7-12-2018. Conviene distinguir adopción, publicación, vigor y aplicación.
 
-La A es la fecha del Reglamento. La B es la de su publicación en el Diario Oficial de la Unión Europea. La C es la entrada en vigor de la LO 3/2018 en España. Las cuatro fechas son reales, de modo que hay que fijarse en si se pregunta por adopción, publicación, vigor o aplicación.
+<b>Por qué la D.</b> El RGPD es aplicable desde el 25 de mayo de 2018.
+
+<ul><li><b>A:</b> es la fecha de adopción del Reglamento.</li><li><b>B:</b> es la de su publicación en el DOUE.</li><li><b>C:</b> es la entrada en vigor de la LO 3/2018.</li></ul>
 
 ### 3
 Q: ¿En qué artículo de la Constitución se fundamenta el derecho a la protección de datos personales?
@@ -27,9 +31,11 @@ B) 18.2.
 C) 20.1.
 D) 27.10.
 ANS: A
-EXP: El artículo 18.4 ordena limitar por ley el uso de la informática para garantizar el honor, la intimidad y el pleno ejercicio de los derechos; de él dedujo el Tribunal Constitucional un derecho fundamental autónomo (A).
+EXP: <b>Teoría.</b> El artículo 18.4 de la Constitución ordena que la ley limite el uso de la informática para garantizar el honor, la intimidad y el pleno ejercicio de los derechos. A partir de él, el Tribunal Constitucional (STC 292/2000) reconoció un <i>derecho fundamental autónomo</i> a la protección de datos, distinto de la intimidad.
 
-La B protege la inviolabilidad del domicilio. La C recoge las libertades de expresión e información. La D reconoce la autonomía de las universidades.
+<b>Por qué la A.</b> El fundamento constitucional es el artículo 18.4.
+
+<ul><li><b>B:</b> el 18.2 protege la inviolabilidad del domicilio.</li><li><b>C:</b> el 20.1 recoge las libertades de expresión e información.</li><li><b>D:</b> el 27.10 reconoce la autonomía universitaria.</li></ul>
 
 ### 4
 Q: ¿Cuál de las siguientes personas es titular del derecho a la protección de datos según el RGPD?
@@ -38,9 +44,11 @@ B) Una fundación universitaria.
 C) Una persona física, aunque solo sea identificable de forma indirecta.
 D) Una facultad.
 ANS: C
-EXP: El RGPD protege solo a las personas físicas identificadas o identificables, directa o indirectamente (C).
+EXP: <b>Teoría.</b> Dato personal es toda información sobre una <i>persona física identificada o identificable</i>, directa o indirectamente (nombre, número, localización, identificador en línea…). Las personas jurídicas no son titulares del derecho, aunque sí pueden ser responsables de tratamientos; los datos de contacto de quienes trabajan en ellas sí son datos personales.
 
-La A y la B son personas jurídicas y no son titulares de este derecho, aunque pueden ser responsables de tratamientos. La D ni siquiera tiene personalidad jurídica propia: es un centro de la universidad. Los datos de contacto de las personas que trabajan en esas entidades sí son datos personales.
+<b>Por qué la C.</b> Basta que la persona física sea identificable, aunque sea indirectamente.
+
+<ul><li><b>A:</b> una sociedad anónima es persona jurídica.</li><li><b>B:</b> una fundación también es persona jurídica.</li><li><b>D:</b> una facultad es un centro de la universidad, sin personalidad propia.</li></ul>
 
 ### 5
 Q: Un fichero de encuestas en el que el DNI se ha sustituido por un código, cuya tabla de correspondencias custodia otro servicio, contiene:
@@ -49,9 +57,11 @@ B) Datos seudonimizados, sometidos al RGPD.
 C) Datos estadísticos, excluidos de la LOPDGDD.
 D) Datos de personas jurídicas.
 ANS: B
-EXP: Es la definición de seudonimización: para atribuir el dato a una persona hace falta información adicional que figura por separado. Siguen siendo datos personales (B).
+EXP: <b>Teoría.</b> <i>Seudonimizar</i> es tratar los datos de modo que ya no puedan atribuirse a una persona sin información adicional que se guarda por separado y con medidas que lo impidan. Como la reidentificación sigue siendo posible, el dato seudonimizado <i>sigue siendo personal</i>. Solo la anonimización, que hace la identificación irreversiblemente imposible, saca los datos del RGPD.
 
-La A exigiría que la identificación fuera irreversiblemente imposible. La C introduce una exclusión inexistente: los fines estadísticos tienen garantías, no exención. La D no guarda relación con el supuesto.
+<b>Por qué la B.</b> El código con tabla de correspondencias custodiada aparte es el ejemplo típico de seudonimización.
+
+<ul><li><b>A:</b> no es anónimo: la tabla permite volver al DNI.</li><li><b>C:</b> los fines estadísticos tienen garantías específicas, no una exclusión.</li><li><b>D:</b> son datos de personas físicas (estudiantes).</li></ul>
 
 ### 6
 Q: El responsable del tratamiento es quien:
@@ -60,9 +70,11 @@ B) Supervisa el cumplimiento y asesora a la organización.
 C) Recibe una comunicación de datos.
 D) Determina los fines y los medios del tratamiento, solo o junto con otros.
 ANS: D
-EXP: Lo define el artículo 4.7 del RGPD: determina para qué y cómo se tratan los datos (D).
+EXP: <b>Teoría.</b> Figuras del artículo 4 RGPD: el <i>responsable</i> determina los fines y medios del tratamiento (para qué y cómo), solo o con otros; el <i>encargado</i> trata los datos por cuenta del responsable; el <i>destinatario</i> recibe la comunicación; el <i>DPD</i> asesora y supervisa. En la universidad, la responsable es la institución, no el servicio que maneja los datos.
 
-La A define al encargado. La B describe las tareas del delegado de protección de datos, que asesora pero no decide. La C corresponde al destinatario. En la universidad, la responsable es la propia institución, con personalidad jurídica, y no el servicio o la persona que maneja los datos.
+<b>Por qué la D.</b> Es la definición del artículo 4.7.
+
+<ul><li><b>A:</b> define al encargado.</li><li><b>B:</b> describe al delegado de protección de datos.</li><li><b>C:</b> corresponde al destinatario.</li></ul>
 
 ### 7
 Q: La empresa que aloja la plataforma de encuestas de la universidad y trata los datos siguiendo sus instrucciones es:
@@ -71,9 +83,11 @@ B) Corresponsable del tratamiento.
 C) Tercera persona que recibe una cesión de datos.
 D) Delegada de protección de datos.
 ANS: A
-EXP: Trata datos por cuenta del responsable, por lo que es encargada; su acceso no se considera comunicación de datos si existe el contrato exigido (A).
+EXP: <b>Teoría.</b> El <i>encargado</i> trata datos por cuenta del responsable y siguiendo sus instrucciones, vinculado por contrato (art. 28 RGPD). Su acceso no se considera comunicación de datos. Si una entidad usa los datos para fines propios, deja de ser encargada y se convierte en responsable, con necesidad de su propia base jurídica.
 
-La B requeriría decidir conjuntamente los fines y los medios. La C supondría que usa los datos para fines propios, con necesidad de su propia base jurídica. La D asesora y supervisa, pero no presta el servicio de alojamiento.
+<b>Por qué la A.</b> La empresa presta un servicio por cuenta de la universidad y sigue sus instrucciones.
+
+<ul><li><b>B:</b> la corresponsabilidad exige decidir conjuntamente fines y medios.</li><li><b>C:</b> no hay cesión: no usa los datos para sus propios fines.</li><li><b>D:</b> el DPD asesora y supervisa; no aloja plataformas.</li></ul>
 
 ### 8
 Q: ¿Cuál de las siguientes características NO forma parte de la definición de consentimiento?
@@ -82,9 +96,11 @@ B) Específica.
 C) Tácita.
 D) Inequívoca.
 ANS: C
-EXP: El consentimiento es una manifestación libre, específica, informada e inequívoca, mediante una declaración o una clara acción afirmativa. No cabe el consentimiento tácito (C).
+EXP: <b>Teoría.</b> El consentimiento es una manifestación de voluntad <i>libre, específica, informada e inequívoca</i>, mediante una declaración o una clara acción afirmativa. Por eso no valen el silencio, la inacción ni las casillas premarcadas. Para categorías especiales se exige además que sea <i>explícito</i>.
 
-La A, la B y la D sí integran la definición, junto con «informada». Por eso no valen el silencio, la inacción ni las casillas premarcadas. Para las categorías especiales de datos se exige, además, que sea explícito.
+<b>Por qué la C.</b> El consentimiento tácito no es válido.
+
+<ul><li><b>A:</b> libre forma parte de la definición.</li><li><b>B:</b> específica también.</li><li><b>D:</b> inequívoca también.</li></ul>
 
 ### 9
 Q: ¿Cuántos títulos y artículos numerados del 1 en adelante tiene la LO 3/2018, sin contar el artículo 53 bis?
@@ -93,9 +109,11 @@ B) 10 títulos y 97 artículos.
 C) 9 títulos y 78 artículos.
 D) 10 títulos y 89 artículos.
 ANS: B
-EXP: La ley tiene diez títulos y 97 artículos, más el 53 bis añadido en 2023 (B).
+EXP: <b>Teoría.</b> La LO 3/2018 tiene <i>10 títulos y 97 artículos</i> (más el 53 bis, añadido en 2023), 23 disposiciones adicionales, 6 transitorias, 1 derogatoria y 16 finales. Los Títulos I a IX tratan la protección de datos (el IX termina en el art. 78 con el régimen sancionador) y el Título X, arts. 79 a 97, los derechos digitales.
 
-La A mezcla datos del RGPD, que tiene 99 artículos y 11 capítulos. La C se detiene en el Título IX, que termina en el artículo 78 con el régimen sancionador, y olvida el Título X. La D da un número de artículos erróneo.
+<b>Por qué la B.</b> 10 títulos y 97 artículos.
+
+<ul><li><b>A:</b> mezcla cifras del RGPD, que tiene 99 artículos y 11 capítulos.</li><li><b>C:</b> se detiene en el Título IX y olvida el Título X.</li><li><b>D:</b> el número de artículos es erróneo.</li></ul>
 
 ### 10
 Q: ¿Qué título de la LO 3/2018 regula la garantía de los derechos digitales?
@@ -104,9 +122,11 @@ B) El Título V.
 C) El Título IX.
 D) El Título X.
 ANS: D
-EXP: Los derechos digitales están en el Título X, artículos 79 a 97 (D).
+EXP: <b>Teoría.</b> Estructura de la LO 3/2018: Título III, derechos de las personas (información, acceso, rectificación…); Título V, responsable y encargado; Título VII, autoridades de protección de datos; Título IX, régimen sancionador; <i>Título X, garantía de los derechos digitales</i> (arts. 79 a 97).
 
-La A es «Derechos de las personas», que contiene los de protección de datos (información, acceso, rectificación, etc.); es el distractor más eficaz por su nombre. La B regula al responsable y al encargado. La C contiene el régimen sancionador.
+<b>Por qué la D.</b> Los derechos digitales están en el Título X.
+
+<ul><li><b>A:</b> el Título III recoge los derechos de protección de datos, no los digitales.</li><li><b>B:</b> el Título V regula al responsable y al encargado.</li><li><b>C:</b> el Título IX es el régimen sancionador.</li></ul>
 
 ### 11
 Q: ¿A cuál de los siguientes tratamientos NO se aplica la LO 3/2018, sin perjuicio de lo previsto en su artículo 3?
@@ -115,9 +135,11 @@ B) A un archivador en papel ordenado por apellidos.
 C) A una base de datos de matrícula.
 D) A las imágenes captadas por las cámaras de un campus.
 ANS: A
-EXP: El artículo 2.2.b) excluye los datos de personas fallecidas, salvo lo que dispone el artículo 3 sobre el acceso de familiares y herederos (A).
+EXP: <b>Teoría.</b> La ley se aplica al tratamiento total o parcialmente automatizado y al no automatizado de datos incluidos o destinados a un fichero. El artículo 2.2 excluye, entre otros, los <i>datos de personas fallecidas</i>, sin perjuicio del artículo 3, que permite a familiares y herederos pedir acceso, rectificación o supresión.
 
-La B es un tratamiento no automatizado de datos incluidos en un fichero, y la ley se aplica. La C es un tratamiento automatizado ordinario. La D se rige por el artículo 22, sobre videovigilancia.
+<b>Por qué la A.</b> Los fallecidos están excluidos por el artículo 2.2.b).
+
+<ul><li><b>B:</b> un archivador ordenado por apellidos es un fichero no automatizado: se aplica la ley.</li><li><b>C:</b> la matrícula es un tratamiento automatizado ordinario.</li><li><b>D:</b> la videovigilancia está regulada en el artículo 22.</li></ul>
 
 ### 12
 Q: Los herederos de una persona fallecida quieren acceder a sus datos, pero ella lo había prohibido expresamente. ¿Qué dispone el artículo 3 de la ley?
@@ -126,9 +148,11 @@ B) No pueden acceder a ningún dato, ni siquiera patrimonial.
 C) No pueden acceder, salvo a los datos de carácter patrimonial del causante.
 D) Solo pueden acceder con autorización de la Agencia Española de Protección de Datos.
 ANS: C
-EXP: La prohibición expresa del fallecido impide el acceso, pero no afecta al derecho de los herederos a conocer los datos patrimoniales (C).
+EXP: <b>Teoría.</b> Artículo 3 LOPDGDD: familiares y herederos pueden solicitar acceso, rectificación o supresión de los datos del fallecido, <i>salvo que este lo prohibiera expresamente</i> o lo establezca una ley. Esa prohibición <i>no afecta</i> al derecho de los herederos a acceder a los <i>datos patrimoniales</i> del causante.
 
-La A contradice la ley, que respeta esa voluntad. La B olvida la excepción patrimonial, que es lo que suele preguntarse. La D introduce una autorización que no existe. Los legitimados pueden pedir acceso, rectificación o supresión, pero no portabilidad.
+<b>Por qué la C.</b> La prohibición se respeta, con la excepción patrimonial.
+
+<ul><li><b>A:</b> la ley respeta la voluntad del fallecido.</li><li><b>B:</b> olvida la excepción de los datos patrimoniales.</li><li><b>D:</b> no existe autorización de la AEPD para esto.</li></ul>
 
 ### 13
 Q: ¿Cómo se computan los plazos señalados por días en el RGPD y en la LO 3/2018?
@@ -137,9 +161,11 @@ B) Días hábiles, con exclusión de sábados, domingos y festivos.
 C) Días hábiles, con inclusión de los sábados.
 D) Días naturales en el sector privado y hábiles en el público.
 ANS: B
-EXP: La disposición adicional tercera los considera hábiles y excluye sábados, domingos y festivos, tanto entre particulares como con el sector público (B).
+EXP: <b>Teoría.</b> Según la disposición adicional tercera, los plazos por días del RGPD y de la LO 3/2018 son <i>días hábiles</i>, excluidos sábados, domingos y festivos, tanto entre particulares como con el sector público. Los plazos por meses se cuentan de fecha a fecha. Las 72 horas de las brechas no son días: corren de forma continua.
 
-La A era la regla de otros ámbitos, no de este. La C incluye los sábados, expresamente excluidos. La D establece una diferencia que la ley rechaza. Las 72 horas de las brechas no son días: se cuentan de forma continua.
+<b>Por qué la B.</b> Hábiles, sin sábados, domingos ni festivos.
+
+<ul><li><b>A:</b> no son días naturales.</li><li><b>C:</b> los sábados están excluidos.</li><li><b>D:</b> la regla es la misma para el sector privado y el público.</li></ul>
 
 ### 14
 Q: Una universidad recibe una solicitud de acceso el 31 de marzo. ¿Cuándo vence, como regla, el plazo de un mes, si ese día es hábil?
@@ -148,9 +174,13 @@ B) El 1 de mayo.
 C) El 28 de abril.
 D) El 15 de mayo.
 ANS: A
-EXP: Los plazos por meses vencen el mismo día del mes de vencimiento; como abril no tiene día 31, el plazo expira el último día del mes, el 30 de abril (A).
+EXP: <b>Teoría.</b> Los plazos por meses se computan <i>de fecha a fecha</i>: vencen el mismo día del mes de vencimiento que el de inicio. Si ese día no existe en el mes, vencen el <i>último día del mes</i>. Si el último día es inhábil, se prorroga al primer día hábil siguiente.
 
-La B traslada el vencimiento al mes siguiente, algo que solo ocurriría si el 30 fuera inhábil. La C cuenta cuatro semanas. La D no se corresponde con ninguna regla. Si el día final es inhábil, se prorroga al primer día hábil.
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Inicio: 31 de marzo; plazo: un mes.</li><li>Día equivalente: 31 de abril, que no existe.</li><li>Vence el último día del mes: 30 de abril, que es hábil.</li></ol>
+
+<ul><li><b>B:</b> solo se pasaría al 1 de mayo si el 30 fuera inhábil.</li><li><b>C:</b> cuenta cuatro semanas, no un mes.</li><li><b>D:</b> no responde a ninguna regla.</li></ul>
 
 ### 15
 Q: ¿Cuál de los siguientes NO es un principio del artículo 5 del RGPD?
@@ -159,9 +189,11 @@ B) Limitación de la finalidad.
 C) Integridad y confidencialidad.
 D) Consentimiento del interesado.
 ANS: D
-EXP: El consentimiento no es un principio, sino una de las seis bases de legitimación del artículo 6 (D).
+EXP: <b>Teoría.</b> El artículo 5.1 RGPD fija seis principios: licitud, lealtad y transparencia; limitación de la finalidad; minimización; exactitud; limitación del plazo de conservación; e integridad y confidencialidad. El 5.2 añade la responsabilidad proactiva (siete en total). El <i>consentimiento</i> es una de las seis bases de licitud del artículo 6, no un principio.
 
-La A, la B y la C figuran en el artículo 5.1, junto con licitud, lealtad y transparencia; exactitud, y limitación del plazo de conservación. El apartado 2 añade la responsabilidad proactiva. La confusión procede de la antigua LO 15/1999, que giraba en torno al consentimiento.
+<b>Por qué la D.</b> El consentimiento es base de legitimación, no principio.
+
+<ul><li><b>A:</b> la minimización es principio del art. 5.1.c).</li><li><b>B:</b> la limitación de la finalidad es el 5.1.b).</li><li><b>C:</b> integridad y confidencialidad es el 5.1.f).</li></ul>
 
 ### 16
 Q: Pedir el número de la Seguridad Social en una encuesta de satisfacción con la biblioteca vulnera, ante todo, el principio de:
@@ -170,9 +202,11 @@ B) Limitación del plazo de conservación.
 C) Minimización de datos.
 D) Integridad y confidencialidad.
 ANS: C
-EXP: Los datos deben ser adecuados, pertinentes y limitados a lo necesario; ese número no hace falta para conocer la satisfacción (C).
+EXP: <b>Teoría.</b> Cada principio del artículo 5 ataca un defecto distinto: <i>minimización</i>, datos adecuados, pertinentes y limitados a lo necesario; <i>exactitud</i>, datos correctos y actualizados; <i>limitación de la conservación</i>, no guardarlos más de lo necesario; <i>integridad y confidencialidad</i>, seguridad adecuada.
 
-La A se vulneraría con datos erróneos o desfasados. La B, conservándolos más tiempo del necesario. La D, sin medidas de seguridad. El caso puede incumplir otros principios, pero la recogida de datos innecesarios es el problema característico de la minimización.
+<b>Por qué la C.</b> Recoger un dato innecesario para la finalidad (el n.º de la Seguridad Social para medir satisfacción) es el caso típico de falta de minimización.
+
+<ul><li><b>A:</b> la exactitud se vulnera con datos erróneos o desfasados.</li><li><b>B:</b> la conservación, guardándolos más tiempo del necesario.</li><li><b>D:</b> la confidencialidad, sin medidas de seguridad.</li></ul>
 
 ### 17
 Q: El uso de datos académicos recogidos para la matrícula con el fin de elaborar estadísticas agregadas:
@@ -181,9 +215,11 @@ B) No se considera incompatible con la finalidad inicial, con las garantías del
 C) Está prohibido, porque la estadística es una finalidad distinta.
 D) Solo puede hacerlo el Instituto Nacional de Estadística.
 ANS: B
-EXP: El artículo 5.1.b) dispone que el tratamiento ulterior con fines estadísticos no se considera incompatible con los fines iniciales, de acuerdo con el artículo 89.1 (B).
+EXP: <b>Teoría.</b> Por el principio de <i>limitación de la finalidad</i> (art. 5.1.b), los datos se recogen para fines determinados y no se tratan después de forma incompatible. Pero el tratamiento ulterior con fines de archivo en interés público, investigación o <i>estadística</i> no se considera incompatible, con las garantías del artículo 89.1 (p. ej., seudonimización o agregación).
 
-La A pide un consentimiento innecesario. La C ignora esa regla expresa. La D confunde la estadística oficial con el tratamiento con fines estadísticos, que puede realizar una unidad de calidad.
+<b>Por qué la B.</b> La estadística agregada es un fin ulterior compatible, con garantías.
+
+<ul><li><b>A:</b> no hace falta un nuevo consentimiento.</li><li><b>C:</b> ignora la regla expresa del 5.1.b).</li><li><b>D:</b> confunde la estadística oficial con cualquier tratamiento con fines estadísticos, que puede hacer una unidad de calidad.</li></ul>
 
 ### 18
 Q: La responsabilidad proactiva supone que el responsable del tratamiento:
@@ -192,9 +228,11 @@ B) Debe inscribir sus ficheros en la Agencia Española de Protección de Datos.
 C) Responde solo si se produce un daño.
 D) Debe obtener autorización previa para cada tratamiento.
 ANS: A
-EXP: El artículo 5.2 del RGPD exige cumplir los principios y poder demostrar ese cumplimiento (A).
+EXP: <b>Teoría.</b> La <i>responsabilidad proactiva</i> (art. 5.2 RGPD) obliga al responsable a cumplir los principios y a <i>poder demostrarlo</i>: registro de actividades, análisis de riesgos, EIPD, medidas de seguridad, documentación. Sustituye el antiguo modelo de inscripción de ficheros por la autogestión documentada del cumplimiento.
 
-La B era una obligación del régimen anterior, sustituida por el registro interno de actividades. La C describe una responsabilidad reactiva, justo la idea que el RGPD supera. La D no existe como regla general; solo en casos concretos hay consulta previa o autorización.
+<b>Por qué la A.</b> Cumplir y poder demostrarlo.
+
+<ul><li><b>B:</b> la inscripción de ficheros era del régimen anterior; hoy hay un registro interno.</li><li><b>C:</b> describe un modelo reactivo, justo lo que el RGPD supera.</li><li><b>D:</b> no hay autorización general; solo consulta previa en casos concretos.</li></ul>
 
 ### 19
 Q: El deber de confidencialidad del artículo 5 de la LO 3/2018:
@@ -203,9 +241,11 @@ B) Termina cuando finaliza la relación laboral.
 C) Sustituye al secreto profesional.
 D) Alcanza a todas las personas que intervienen en cualquier fase del tratamiento y se mantiene al terminar la relación.
 ANS: D
-EXP: Están obligados responsables, encargados y cualquier persona que intervenga, incluso cuando haya finalizado su relación con ellos (D).
+EXP: <b>Teoría.</b> Artículo 5 LOPDGDD: el <i>deber de confidencialidad</i> obliga a responsables, encargados y a <i>todas las personas</i> que intervengan en cualquier fase del tratamiento. Es complementario del secreto profesional y <i>se mantiene aunque haya terminado</i> la relación con el responsable o el encargado.
 
-La A deja fuera al personal y al encargado. La B contradice la ley: es un deber sin fecha de caducidad. La C es falsa, porque es complementario del secreto profesional. Su vulneración es infracción muy grave.
+<b>Por qué la D.</b> Alcanza a todos los intervinientes y no caduca.
+
+<ul><li><b>A:</b> deja fuera al encargado y al personal.</li><li><b>B:</b> persiste tras la relación laboral.</li><li><b>C:</b> complementa el secreto profesional, no lo sustituye.</li></ul>
 
 ### 20
 Q: ¿Cuándo NO es imputable al responsable la inexactitud de un dato, si ha adoptado medidas razonables para rectificarlo sin dilación?
@@ -214,9 +254,11 @@ B) Cuando el dato se ha deducido con un algoritmo propio.
 C) Cuando el dato lo facilitó directamente el afectado.
 D) Nunca: la inexactitud siempre es imputable.
 ANS: C
-EXP: El artículo 4.2 incluye los datos obtenidos directamente del afectado, de un mediador previsto por las normas del sector, por portabilidad o de un registro público (C).
+EXP: <b>Teoría.</b> Artículo 4.2 LOPDGDD: la inexactitud <i>no es imputable</i> al responsable, si ha adoptado medidas razonables para corregirla sin dilación, cuando los datos se obtuvieron <i>directamente del afectado</i>, de un mediador o intermediario previsto por la normativa, por portabilidad o de un registro público.
 
-La A y la B no figuran en esa lista. La D ignora el precepto. Es el caso de una dirección postal que el estudiante no actualizó: la universidad no responde del error, siempre que lo corrija al conocerlo.
+<b>Por qué la C.</b> Los datos facilitados por el propio afectado están en la lista (p. ej., una dirección que el estudiante no actualizó).
+
+<ul><li><b>A:</b> comprar datos a una empresa no figura en la lista.</li><li><b>B:</b> la deducción con un algoritmo propio tampoco.</li><li><b>D:</b> el artículo 4.2 sí prevé supuestos de no imputabilidad.</li></ul>
 
 ### 21
 Q: ¿Cuál es la base jurídica habitual para que una universidad pública gestione la matrícula y evalúe a sus estudiantes?
@@ -225,9 +267,11 @@ B) El cumplimiento de una misión en interés público o el ejercicio de poderes
 C) El interés legítimo, del artículo 6.1.f).
 D) Los intereses vitales, del artículo 6.1.d).
 ANS: B
-EXP: La educación superior es un servicio público atribuido por ley, de modo que la base natural es la letra e) (B).
+EXP: <b>Teoría.</b> Las seis bases del artículo 6.1 RGPD: a) consentimiento; b) contrato; c) obligación legal; d) intereses vitales; e) interés público o poderes públicos; f) interés legítimo. En una universidad pública, la docencia y la gestión académica son funciones atribuidas por ley, así que la base natural es la <i>e)</i>, apoyada en una norma con rango de ley (art. 8 LOPDGDD).
 
-La A es inadecuada: el estudiante no podría negarse ni retirar el consentimiento. La C no es aplicable a las autoridades públicas en el ejercicio de sus funciones. La D se reserva a situaciones de riesgo para la vida o la integridad de las personas.
+<b>Por qué la B.</b> Matrícula y evaluación son ejercicio de una misión de interés público.
+
+<ul><li><b>A:</b> el consentimiento no sería libre: el estudiante no puede negarse si quiere matricularse.</li><li><b>C:</b> el interés legítimo no está disponible para las autoridades públicas en sus funciones.</li><li><b>D:</b> los intereses vitales se reservan a riesgos para la vida o la integridad.</li></ul>
 
 ### 22
 Q: ¿Qué base de legitimación del artículo 6.1 del RGPD NO puede utilizar una autoridad pública en el ejercicio de sus funciones?
@@ -236,9 +280,11 @@ B) El contrato.
 C) El interés público.
 D) El interés legítimo.
 ANS: D
-EXP: El último párrafo del artículo 6.1 excluye la letra f), interés legítimo, para el tratamiento de las autoridades públicas en el ejercicio de sus funciones (D).
+EXP: <b>Teoría.</b> El último párrafo del artículo 6.1 RGPD excluye la letra <i>f) interés legítimo</i> para los tratamientos de las autoridades públicas en el ejercicio de sus funciones. La actuación pública debe apoyarse en una norma (obligación legal o interés público), no en una ponderación propia de intereses.
 
-La A y la C son, precisamente, las bases características del sector público. La B puede emplearse, por ejemplo, en un contrato laboral o de suministro. El legislador quiere que la actuación pública se apoye en una norma, no en una ponderación propia.
+<b>Por qué la D.</b> El interés legítimo es la base vetada a las autoridades públicas.
+
+<ul><li><b>A:</b> la obligación legal es base típica del sector público.</li><li><b>B:</b> el contrato puede usarse (laboral, suministro).</li><li><b>C:</b> el interés público es la base característica del sector público.</li></ul>
 
 ### 23
 Q: Según el artículo 8.2 de la LO 3/2018, un tratamiento solo puede fundarse en el interés público o en poderes públicos cuando derive de una competencia atribuida por:
@@ -247,9 +293,11 @@ B) Un acuerdo del órgano de gobierno de la entidad.
 C) Una orden ministerial.
 D) Una circular de la Agencia Española de Protección de Datos.
 ANS: A
-EXP: La competencia debe proceder de una norma con rango de ley (A). En la universidad, la referencia principal es la Ley Orgánica del Sistema Universitario.
+EXP: <b>Teoría.</b> Artículo 8 LOPDGDD: la base de <i>obligación legal</i> (8.1) exige una norma de Derecho de la Unión o una norma con rango de ley; la de <i>interés público o poderes públicos</i> (8.2) exige una competencia atribuida por una <i>norma con rango de ley</i>. En la universidad, la referencia principal es la Ley Orgánica del Sistema Universitario.
 
-La B y la C son insuficientes por sí solas, aunque pueden desarrollar lo previsto en una ley. La D fija criterios de la autoridad de control, pero no atribuye competencias a las universidades. En la obligación legal del artículo 8.1 vale también una norma de Derecho de la Unión.
+<b>Por qué la A.</b> La competencia debe venir de una norma con rango de ley.
+
+<ul><li><b>B:</b> un acuerdo de gobierno puede desarrollar la ley, pero no basta por sí solo.</li><li><b>C:</b> una orden ministerial no tiene rango de ley.</li><li><b>D:</b> las circulares de la AEPD no atribuyen competencias.</li></ul>
 
 ### 24
 Q: ¿A partir de qué edad puede un menor consentir por sí mismo el tratamiento de sus datos en España?
@@ -258,9 +306,11 @@ B) 13 años.
 C) 14 años.
 D) 16 años.
 ANS: C
-EXP: El artículo 7 de la LO 3/2018 fija los catorce años (C).
+EXP: <b>Teoría.</b> El artículo 8 RGPD fija en 16 años la edad para consentir en servicios de la sociedad de la información, pero permite a los Estados rebajarla hasta 13. España, en el artículo 7 LOPDGDD, la fijó en <i>14 años</i>. Por debajo, consiente quien ejerce la patria potestad o tutela.
 
-La A no aparece en la normativa. La B es el mínimo al que los Estados pueden rebajar la edad según el RGPD. La D es la edad general del artículo 8 del RGPD para los servicios de la sociedad de la información, que España redujo. Por debajo de los 14 años consiente el titular de la patria potestad o tutela.
+<b>Por qué la C.</b> 14 años en España.
+
+<ul><li><b>A:</b> 12 años no aparece en la normativa.</li><li><b>B:</b> 13 es el mínimo al que el RGPD permite bajar.</li><li><b>D:</b> 16 es la edad general del RGPD, que España redujo.</li></ul>
 
 ### 25
 Q: ¿Para cuál de los siguientes datos NO basta el solo consentimiento del afectado, si la finalidad principal del tratamiento es identificarlo?
@@ -269,6 +319,8 @@ B) La afiliación sindical.
 C) Los datos genéticos.
 D) Los datos biométricos.
 ANS: B
-EXP: El artículo 9.1 de la LO 3/2018 incluye ideología, afiliación sindical, religión, orientación sexual, creencias y origen racial o étnico (B).
+EXP: <b>Teoría.</b> Las categorías especiales (art. 9 RGPD) están prohibidas salvo excepción, como el consentimiento explícito. Pero el artículo 9.1 LOPDGDD dispone que el <i>solo consentimiento no basta</i> cuando la finalidad principal sea identificar <i>ideología, afiliación sindical, religión, orientación sexual, creencias u origen racial o étnico</i>, para evitar discriminaciones.
 
-La A, la C y la D son también categorías especiales según el RGPD, pero no figuran en esa lista española, por lo que el consentimiento explícito puede levantar la prohibición. La finalidad de la regla es evitar situaciones discriminatorias.
+<b>Por qué la B.</b> La afiliación sindical está en esa lista española.
+
+<ul><li><b>A:</b> la salud es categoría especial, pero no figura en la lista del 9.1.</li><li><b>C:</b> los datos genéticos tampoco.</li><li><b>D:</b> los biométricos tampoco.</li></ul>

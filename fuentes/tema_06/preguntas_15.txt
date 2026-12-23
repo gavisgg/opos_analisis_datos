@@ -5,8 +5,13 @@ B) El registro.
 C) La lista enlazada.
 D) La constante.
 ANS: C
-EXP: En la clasificación de las estructuras de datos, las estáticas tienen el tamaño fijado antes de ejecutar (array clásico, registro) y las dinámicas crecen y menguan durante la ejecución (lista enlazada, árbol, grafo) (C).
-(A) y (B) Son los ejemplos de estructuras estáticas del tema. (D) Una constante es un dato con nombre cuyo valor no cambia, no una estructura de datos.
+EXP: <b>Teoría.</b> Por su tamaño en memoria, las estructuras de datos pueden ser:
+<i>estáticas</i>: el tamaño se fija <i>antes de ejecutar</i>, como en el array clásico o el registro;
+<i>dinámicas</i>: <i>crecen y menguan durante la ejecución</i>, como la <i>lista enlazada</i>, el árbol o el grafo. Usan memoria del montículo y punteros.
+
+<b>Por qué la C.</b> La lista enlazada.
+
+<ul><li><b>A:</b> el array clásico es estático.</li><li><b>B:</b> el registro también.</li><li><b>D:</b> una constante no es una estructura de datos.</li></ul>
 
 ### 352
 Q: ¿A qué equivale un array de registros?
@@ -15,8 +20,11 @@ B) A una lista circular.
 C) A una tabla de datos, como un data.frame de R o una hoja con cabecera.
 D) A un árbol binario de búsqueda.
 ANS: C
-EXP: El tema explica que un registro reúne datos de distinto tipo sobre una misma entidad, a los que se accede por el nombre del campo (alumno.nota), y que un array de registros equivale a una tabla de datos, como un data.frame de R o una hoja con cabecera (C).
-(A) Una pila es una estructura LIFO. (B) Una lista circular es una lista enlazada en la que el último nodo apunta al primero. (D) Un ABB es una estructura jerárquica, no una tabla de filas y campos.
+EXP: <b>Teoría.</b> Un <i>registro</i> reúne datos de distinto tipo sobre una misma entidad, y se accede a ellos por el nombre del campo, como alumno.nota. Un <i>array de registros</i> equivale a una <i>tabla de datos</i>: cada registro es una fila y cada campo, una columna. Es lo mismo que un data.frame de R o una hoja con cabecera.
+
+<b>Por qué la C.</b> Equivale a una tabla de datos.
+
+<ul><li><b>A:</b> una pila es una estructura LIFO.</li><li><b>B:</b> una lista circular es una lista enlazada.</li><li><b>D:</b> un ABB es una estructura jerárquica.</li></ul>
 
 ### 353
 Q: Un fichero tiene un índice que relaciona cada clave con su posición. ¿Qué tipo de acceso ofrece?
@@ -25,8 +33,14 @@ B) Secuencial.
 C) Por pila.
 D) Indexado.
 ANS: D
-EXP: Según el tema, por el modo de acceso un fichero puede ser secuencial (para leer el registro 100 hay que pasar por los 99 anteriores), directo o aleatorio (se accede a una posición calculada) o indexado (un índice relaciona cada clave con su posición) (D).
-(B) En el secuencial no hay índice: se pasa por todos los registros anteriores. (C) y (A) No son tipos de acceso a ficheros.
+EXP: <b>Teoría.</b> Tipos de acceso a un fichero:
+<i>secuencial</i>: se pasa por todos los registros anteriores;
+<i>directo</i> o aleatorio: se va a una posición calculada;
+<i>indexado</i>: <i>un índice relaciona cada clave con su posición</i>.
+
+<b>Por qué la D.</b> Es un acceso indexado.
+
+<ul><li><b>A:</b> «circular» no es un tipo de acceso a ficheros.</li><li><b>B:</b> el acceso secuencial no usa índice.</li><li><b>C:</b> «por pila» tampoco es un tipo de acceso.</li></ul>
 
 ### 354
 Q: ¿Qué característica distingue a un fichero de las estructuras de datos en memoria principal?
@@ -35,8 +49,11 @@ B) Que se borra al terminar el programa.
 C) Que no puede abrirse ni cerrarse.
 D) Que es una colección de datos en memoria secundaria que persiste al terminar el programa.
 ANS: D
-EXP: El tema define el fichero o archivo como una colección de datos en memoria secundaria que persiste al terminar el programa. Sus operaciones son abrir, leer o escribir y cerrar, y puede ser de texto (legible, como un CSV) o binario (D).
-(A) Puede ser de texto o binario y contener cualquier tipo de dato. (B) Es la memoria principal (RAM) la que es volátil. (C) Abrir y cerrar son precisamente operaciones de los ficheros.
+EXP: <b>Teoría.</b> Un <i>fichero</i> es una colección de datos en <i>memoria secundaria</i> que <i>persiste al terminar el programa</i>. Sus operaciones son abrir, leer o escribir y cerrar. Puede ser de texto, legible como un CSV, o binario. Las estructuras en RAM, en cambio, se pierden al acabar.
+
+<b>Por qué la D.</b> Está en memoria secundaria y persiste.
+
+<ul><li><b>A:</b> puede contener cualquier tipo de dato.</li><li><b>B:</b> lo que se borra es la RAM.</li><li><b>C:</b> abrir y cerrar son justamente sus operaciones.</li></ul>
 
 ### 355
 Q: Según la tabla de costes del tema, ¿cuánto cuesta acceder por su posición a un elemento de una lista enlazada?
@@ -45,8 +62,13 @@ B) O(n).
 C) O(log n).
 D) O(n²).
 ANS: B
-EXP: En la tabla de costes, la lista enlazada tiene un acceso por posición O(n), porque hay que seguir los punteros desde el primer nodo; en cambio, la inserción es O(1) si ya se tiene el nodo. El array, al tener posiciones contiguas, accede por posición en O(1) (B).
-(A) O(1) es el acceso por posición de un array. (C) O(log n) es la búsqueda en un array ordenado o en un ABB equilibrado. (D) Ninguna operación de la tabla tiene ese coste.
+EXP: <b>Teoría.</b> Costes de las operaciones básicas:
+<i>array</i>: el acceso por posición es O(1), porque las posiciones son contiguas;
+<i>lista enlazada</i>: el acceso por posición es <i>O(n)</i>, porque hay que seguir los punteros desde el primer nodo; la inserción es O(1) si ya se tiene el nodo.
+
+<b>Por qué la B.</b> O(n).
+
+<ul><li><b>A:</b> O(1) es el acceso en un array.</li><li><b>C:</b> O(log n) es la búsqueda binaria o en un ABB equilibrado.</li><li><b>D:</b> ninguna operación de la tabla cuesta O(n²).</li></ul>
 
 ### 356
 Q: En un árbol, ¿cómo se llaman los nodos que no tienen hijos?
@@ -55,8 +77,11 @@ B) Vértices de grado 2.
 C) Hojas.
 D) Cimas.
 ANS: C
-EXP: El tema define el árbol como una estructura jerárquica en la que cada nodo tiene un solo padre, salvo la raíz, y llama hojas a los nodos sin hijos (C).
-(A) La raíz es el nodo que no tiene padre. (B) Un nodo de grado 2 tiene dos hijos. (D) La cima es el extremo de una pila por el que se apila y se desapila.
+EXP: <b>Teoría.</b> En un árbol, cada nodo tiene un solo padre, salvo la <i>raíz</i>, que no tiene ninguno. Los nodos <i>sin hijos</i> son las <i>hojas</i>. El grado de un nodo es su número de hijos. En una pila, la cima es el extremo por el que se apila y se desapila.
+
+<b>Por qué la C.</b> Son las hojas.
+
+<ul><li><b>A:</b> la raíz es el nodo sin padre.</li><li><b>B:</b> un nodo de grado 2 tiene dos hijos.</li><li><b>D:</b> la cima es un concepto de la pila.</li></ul>
 
 ### 357
 Q: ¿Qué tienen en común los árboles AVL, los rojo-negro y los árboles B de las bases de datos?
@@ -65,8 +90,11 @@ B) Son grafos con ciclos.
 C) Solo admiten un hijo por nodo.
 D) Son listas enlazadas circulares.
 ANS: A
-EXP: El tema explica que un ABB se degenera si se insertan los valores ya ordenados: cada nodo tiene un solo hijo y la búsqueda es tan lenta como en una lista. Los árboles equilibrados (AVL, rojo-negro, árboles B de las bases de datos) lo evitan (A).
-(B) Un árbol es un grafo conexo y sin ciclos. (C) Un solo hijo por nodo es lo que ocurre cuando el árbol se degenera. (D) No son listas: son estructuras jerárquicas.
+EXP: <b>Teoría.</b> Si en un ABB se insertan los valores ya ordenados, el árbol <i>degenera</i>: cada nodo tiene un solo hijo y buscar cuesta O(n). Los <i>árboles equilibrados</i> lo evitan: <i>AVL</i>, <i>rojo-negro</i> y los <i>árboles B</i> de las bases de datos. Mantienen la búsqueda en O(log n).
+
+<b>Por qué la A.</b> Son árboles equilibrados.
+
+<ul><li><b>B:</b> un árbol no tiene ciclos.</li><li><b>C:</b> tener un solo hijo por nodo es justo la degeneración que evitan.</li><li><b>D:</b> no son listas enlazadas.</li></ul>
 
 ### 358
 Q: ¿Cómo se llama un grafo cuyas aristas tienen pesos?
@@ -75,8 +103,15 @@ B) Conexo.
 C) Ponderado.
 D) Binario.
 ANS: C
-EXP: Según el tema, un grafo puede ser dirigido (las aristas tienen sentido) o no dirigido, y ponderado (con pesos) (C).
-(A) Dirigido significa que las aristas tienen sentido, no peso. (B) Conexo, junto con «sin ciclos», es lo que caracteriza a un árbol visto como grafo. (D) Binario se aplica a los árboles con dos hijos como máximo.
+EXP: <b>Teoría.</b> Tipos de grafos:
+<i>dirigido</i>: las aristas tienen sentido;
+<i>no dirigido</i>: las aristas no tienen sentido;
+<i>ponderado</i>: las aristas tienen <i>pesos</i>, como distancias o costes.
+Un árbol es un grafo conexo y sin ciclos.
+
+<b>Por qué la C.</b> Ponderado.
+
+<ul><li><b>A:</b> dirigido significa que las aristas tienen sentido.</li><li><b>B:</b> conexo significa que todos los vértices están unidos.</li><li><b>D:</b> binario es un término de los árboles.</li></ul>
 
 ### 359
 Q: ¿Con qué estructuras se representa habitualmente un grafo?
@@ -85,8 +120,14 @@ B) Con una matriz de adyacencia o con listas de adyacencia.
 C) Con una tabla de símbolos.
 D) Con un registro de tres campos.
 ANS: B
-EXP: El tema indica que un grafo se representa con una matriz de adyacencia o con listas de adyacencia (B).
-(A) La cola y la pila se usan para recorrerlo en anchura y en profundidad, no para representarlo. (C) La tabla de símbolos es una estructura del compilador. (D) Un registro agrupa campos de una entidad, no las conexiones de una red.
+EXP: <b>Teoría.</b> Hay dos formas de <i>representar un grafo</i>:
+<i>matriz de adyacencia</i>: una tabla de n × n con un 1, o el peso, si hay arista;
+<i>listas de adyacencia</i>: cada vértice con la lista de sus vecinos.
+Para <i>recorrerlo</i>, en cambio, se usa una cola (BFS) o una pila (DFS).
+
+<b>Por qué la B.</b> Matriz o listas de adyacencia.
+
+<ul><li><b>A:</b> la pila y la cola sirven para recorrer el grafo, no para representarlo.</li><li><b>C:</b> la tabla de símbolos es del compilador.</li><li><b>D:</b> un registro no sirve para representar conexiones.</li></ul>
 
 ### 360
 Q: ¿Qué condición deben cumplir los pesos de las aristas para aplicar el algoritmo de Dijkstra?
@@ -95,8 +136,11 @@ B) Deben ser números enteros pares.
 C) Deben ser negativos.
 D) No deben ser negativos.
 ANS: D
-EXP: El tema define el algoritmo de Dijkstra como el que calcula el camino más corto desde un vértice, con pesos no negativos (D).
-(A) Admite pesos distintos; si todos valen 1, el problema se reduce a contar aristas. (B) No exige que sean enteros ni pares. (C) Es justo lo contrario: los pesos no pueden ser negativos.
+EXP: <b>Teoría.</b> El <i>algoritmo de Dijkstra</i> calcula el camino más corto desde un vértice en un grafo ponderado. Exige que los <i>pesos no sean negativos</i>. Si todos los pesos valen 1, el problema se reduce a contar aristas.
+
+<b>Por qué la D.</b> No deben ser negativos.
+
+<ul><li><b>A:</b> admite pesos distintos.</li><li><b>B:</b> no exige pesos enteros ni pares.</li><li><b>C:</b> es justo lo contrario.</li></ul>
 
 ### 361
 Q: En una tabla hash, ¿cómo se resuelve una colisión?
@@ -105,8 +149,13 @@ B) Borrando la clave que llegó antes.
 C) Ordenando la tabla con quicksort.
 D) No puede resolverse: la segunda clave se descarta.
 ANS: A
-EXP: En el ejemplo del tema, con 10 posiciones y h(k) = k mod 10, las claves 1037 y 2047 van a la posición 7: es una colisión, que se resuelve con una lista en cada posición (encadenamiento) o buscando otra libre (direccionamiento abierto) (A).
-(B) No se pierde ninguna clave. (C) La tabla hash no se ordena para resolver colisiones. (D) Las dos claves pueden guardarse con cualquiera de los dos métodos.
+EXP: <b>Teoría.</b> En una tabla hash hay <i>colisión</i> cuando dos claves van a la misma posición. Por ejemplo, con h(k) = k mod 10, 1037 y 2047 van las dos a la posición 7. Se resuelve de dos formas:
+<i>encadenamiento</i>: una lista en cada posición;
+<i>direccionamiento abierto</i>: se busca otra posición libre.
+
+<b>Por qué la A.</b> Encadenamiento o direccionamiento abierto.
+
+<ul><li><b>B:</b> no se pierde ninguna clave.</li><li><b>C:</b> la tabla no se ordena.</li><li><b>D:</b> las dos claves se guardan.</li></ul>
 
 ### 362
 Q: ¿Qué es un conjunto (set) de Python?
@@ -115,8 +164,11 @@ B) Una colección sin duplicados ni orden, implementada como tabla hash.
 C) Un array de tamaño fijo con elementos repetidos.
 D) Una pila con acceso por los dos extremos.
 ANS: B
-EXP: El tema indica que el diccionario de Python ({"MAT101": 6.25}) y el conjunto (set, sin duplicados ni orden) son tablas hash (B).
-(A) No mantiene ningún orden ni es una lista enlazada. (C) No admite duplicados. (D) La estructura con entradas y salidas por los dos extremos es la cola doble (deque).
+EXP: <b>Teoría.</b> Una <i>tabla hash</i> calcula la posición a partir de la clave y busca en O(1) de media. En Python, el <i>diccionario</i> ({"MAT101": 6.25}) y el <i>conjunto</i> (set) son tablas hash. El set <i>no admite duplicados ni guarda orden</i>.
+
+<b>Por qué la B.</b> No tiene duplicados ni orden y es una tabla hash.
+
+<ul><li><b>A:</b> no es una lista ni guarda orden.</li><li><b>C:</b> no admite repetidos.</li><li><b>D:</b> la estructura con dos extremos es la deque.</li></ul>
 
 ### 363
 Q: Según la tabla de costes, ¿qué cuesta buscar un valor y qué cuesta insertar en un array ordenado?
@@ -125,8 +177,15 @@ B) Búsqueda O(1) e inserción O(1).
 C) Búsqueda O(log n) e inserción O(n).
 D) Búsqueda O(n log n) e inserción O(log n).
 ANS: C
-EXP: En la tabla del tema, el array ordenado tiene acceso por posición O(1), búsqueda de un valor O(log n), gracias a la búsqueda binaria, e inserción O(n), porque hay que desplazar los elementos posteriores (C).
-(A) Búsqueda O(n) corresponde al array desordenado o a la lista enlazada. (B) Solo el acceso por posición es O(1). (D) No son costes de la tabla para esas operaciones.
+EXP: <b>Teoría.</b> Costes en un <i>array ordenado</i>:
+acceso por posición: O(1);
+<i>búsqueda</i>: <i>O(log n)</i>, gracias a la búsqueda binaria;
+<i>inserción</i>: <i>O(n)</i>, porque hay que desplazar los elementos posteriores para mantener el orden.
+En un array desordenado, buscar cuesta O(n).
+
+<b>Por qué la C.</b> Búsqueda O(log n) e inserción O(n).
+
+<ul><li><b>A:</b> la búsqueda O(n) es la del array desordenado.</li><li><b>B:</b> solo el acceso por posición es O(1).</li><li><b>D:</b> esos costes no corresponden.</li></ul>
 
 ### 364
 Q: ¿Qué propiedad de un algoritmo incumple la instrucción «añadir sal al gusto»?
@@ -135,8 +194,15 @@ B) Efectivo.
 C) Salida.
 D) Preciso.
 ANS: D
-EXP: En la tabla de propiedades, un algoritmo es preciso si indica sin ambigüedad cada paso y su orden, y el ejemplo de lo que la incumple es «añadir sal al gusto» (D).
-(A) Lo incumple un bucle infinito. (B) Lo incumple pedir una operación imposible. (C) Lo incumple no producir nada.
+EXP: <b>Teoría.</b> Propiedades de un algoritmo y ejemplos que las incumplen:
+<i>finito</i>: un bucle infinito;
+<i>preciso</i>: cada paso y su orden sin ambigüedad; lo incumple <i>«añadir sal al gusto»</i>;
+<i>efectivo</i>: pedir una operación imposible;
+<i>salida</i>: no producir nada.
+
+<b>Por qué la D.</b> «Al gusto» es ambiguo, así que no es preciso.
+
+<ul><li><b>A:</b> la finitud la incumple un bucle infinito.</li><li><b>B:</b> la efectividad la incumple una operación imposible.</li><li><b>C:</b> la salida la incumple no producir nada.</li></ul>
 
 ### 365
 Q: ¿Qué son los algoritmos probabilistas?
@@ -145,8 +211,11 @@ B) Algoritmos que nunca terminan.
 C) Algoritmos sin ninguna entrada.
 D) Algoritmos que solo calculan probabilidades estadísticas.
 ANS: A
-EXP: El tema señala que los algoritmos probabilistas, que usan números aleatorios, son una ampliación del concepto clásico, en el que con los mismos datos se obtiene siempre el mismo resultado (A).
-(B) Un procedimiento que no termina incumple la finitud. (C) Un algoritmo puede tener cero entradas, pero eso no lo hace probabilista. (D) Lo que los define es el uso de números aleatorios, no la materia que calculan.
+EXP: <b>Teoría.</b> En el concepto clásico, un algoritmo es <i>definido</i>: con los mismos datos da siempre el mismo resultado. Los <i>algoritmos probabilistas</i> usan <i>números aleatorios</i> y son una <i>ampliación</i> de ese concepto.
+
+<b>Por qué la A.</b> Usan números aleatorios.
+
+<ul><li><b>B:</b> un algoritmo siempre termina.</li><li><b>C:</b> tener cero entradas no lo hace probabilista.</li><li><b>D:</b> lo que los define es el azar, no el tema que tratan.</li></ul>
 
 ### 366
 Q: ¿Qué norma regula los símbolos de los diagramas de flujo (ordinogramas)?
@@ -155,8 +224,15 @@ B) ISO 5807.
 C) IEEE 754.
 D) ISO/IEC/IEEE 12207.
 ANS: B
-EXP: El tema define el diagrama de flujo (ordinograma) como una representación gráfica con símbolos normalizados (ISO 5807) (B).
-(A) ISO/IEC 25010 es el modelo de calidad del producto software. (C) IEEE 754 regula la coma flotante. (D) ISO/IEC/IEEE 12207 define los procesos del ciclo de vida del software.
+EXP: <b>Teoría.</b> Normas que aparecen en el tema:
+<i>ISO 5807</i>: <i>símbolos de los diagramas de flujo</i>;
+IEEE 754: coma flotante;
+ISO/IEC 25010: calidad del producto software;
+ISO/IEC/IEEE 12207: procesos del ciclo de vida.
+
+<b>Por qué la B.</b> ISO 5807.
+
+<ul><li><b>A:</b> la 25010 trata de la calidad del software.</li><li><b>C:</b> IEEE 754 trata de la coma flotante.</li><li><b>D:</b> la 12207 trata del ciclo de vida.</li></ul>
 
 ### 367
 Q: ¿Qué forma de representación de algoritmos relaciona combinaciones de condiciones con acciones?
@@ -165,8 +241,16 @@ B) El diagrama de Nassi-Shneiderman.
 C) La tabla de decisión.
 D) El lenguaje natural.
 ANS: C
-EXP: Entre las formas de representación que enumera el tema, la tabla de decisión relaciona combinaciones de condiciones con acciones (C).
-(A) El pseudocódigo es un lenguaje intermedio entre el natural y el de programación. (B) El diagrama de Nassi-Shneiderman usa cajas contiguas sin flechas. (D) El lenguaje natural es fácil pero ambiguo.
+EXP: <b>Teoría.</b> Formas de representar un algoritmo:
+<i>lenguaje natural</i>: fácil, pero ambiguo;
+<i>pseudocódigo</i>: lenguaje intermedio;
+<i>diagrama de flujo</i>;
+<i>Nassi-Shneiderman</i>: cajas sin flechas;
+<i>tabla de decisión</i>: relaciona <i>combinaciones de condiciones con acciones</i>.
+
+<b>Por qué la C.</b> La tabla de decisión.
+
+<ul><li><b>A:</b> el pseudocódigo es texto estructurado.</li><li><b>B:</b> Nassi-Shneiderman usa cajas.</li><li><b>D:</b> el lenguaje natural es ambiguo.</li></ul>
 
 ### 368
 Q: ¿En qué consiste el diseño descendente (top-down)?
@@ -175,8 +259,13 @@ B) En probar todas las posibilidades.
 C) En elegir en cada paso la mejor opción inmediata.
 D) En partir del problema general y dividirlo en subproblemas mediante refinamientos sucesivos.
 ANS: D
-EXP: El tema define el diseño descendente (top-down) como el que parte del problema general y lo divide en subproblemas mediante refinamientos sucesivos; el ascendente (bottom-up) compone piezas ya resueltas (D).
-(A) Es el diseño ascendente. (B) Es la fuerza bruta. (C) Es la técnica voraz.
+EXP: <b>Teoría.</b> Dos formas de diseñar:
+<i>descendente</i> (top-down): se parte del <i>problema general</i> y se divide en subproblemas mediante <i>refinamientos sucesivos</i>;
+<i>ascendente</i> (bottom-up): se componen piezas ya resueltas.
+
+<b>Por qué la D.</b> Va de lo general a lo particular, por refinamientos sucesivos.
+
+<ul><li><b>A:</b> eso es el diseño ascendente.</li><li><b>B:</b> eso es la fuerza bruta.</li><li><b>C:</b> eso es la técnica voraz.</li></ul>
 
 ### 369
 Q: Con v = [3, 8, 12, 19, 25, 31, 44, 57, 63, 70] y la búsqueda binaria del tema (centro = (izq + der) // 2, índices desde 0), ¿cuántos pasos se necesitan para encontrar el 57?
@@ -185,8 +274,17 @@ B) 2.
 C) 3.
 D) 8.
 ANS: B
-EXP: Paso 1: izq = 0, der = 9, centro = 4, v[4] = 25; como 57 > 25, izq = 5. Paso 2: centro = (5 + 9) // 2 = 7, v[7] = 57: encontrado en la posición 7. El tema da el resultado (7, 2) (B).
-(A) En el primer paso el centro es 25, no 57. (C) Tres pasos necesita la búsqueda del 31. (D) Ocho comparaciones haría la búsqueda secuencial, que recorre los elementos uno a uno.
+EXP: <b>Teoría.</b> La <i>búsqueda binaria</i> calcula centro = (izq + der) // 2 y compara con v[centro]:
+si coincide, termina;
+si el buscado es mayor, izq = centro + 1;
+si es menor, der = centro − 1.
+Cada paso descarta la mitad del intervalo.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Paso 1: izq = 0, der = 9 y centro = 4. v[4] = 25 &lt; 57, así que izq = 5.</li><li>Paso 2: centro = (5 + 9) // 2 = 7. v[7] = 57: encontrado en 2 pasos.</li></ol>
+
+<ul><li><b>A:</b> en el primer paso aparece el 25.</li><li><b>C:</b> el 31 sí necesitaría 3 pasos.</li><li><b>D:</b> 8 serían las comparaciones de la búsqueda secuencial.</li></ul>
 
 ### 370
 Q: ¿Qué afirmación sobre la búsqueda secuencial es correcta?
@@ -195,8 +293,11 @@ B) En el mejor caso hace n comparaciones.
 C) Sirve para datos ordenados o no y, en el mejor caso, hace 1 comparación.
 D) Descarta la mitad de los elementos en cada paso.
 ANS: C
-EXP: El tema explica que la búsqueda secuencial recorre los elementos uno a uno hasta encontrar el buscado o llegar al final; sirve para datos ordenados o no, y con n elementos hace 1 comparación en el mejor caso y n en el peor (C).
-(A) Es la binaria la que exige datos ordenados. (B) n comparaciones es el peor caso. (D) Descartar la mitad en cada paso es lo propio de la búsqueda binaria.
+EXP: <b>Teoría.</b> La <i>búsqueda secuencial</i> recorre los elementos uno a uno. Sirve para <i>datos ordenados o no</i>. Hace <i>1 comparación en el mejor caso</i>, n en el peor y (n + 1)/2 de media. Es O(n). La binaria, en cambio, exige datos ordenados y descarta la mitad en cada paso.
+
+<b>Por qué la C.</b> Sirve con o sin orden, y en el mejor caso hace 1 comparación.
+
+<ul><li><b>A:</b> la que exige orden es la binaria.</li><li><b>B:</b> n comparaciones es el peor caso.</li><li><b>D:</b> descartar la mitad es propio de la binaria.</li></ul>
 
 ### 371
 Q: ¿Qué inconveniente señala el tema para la ordenación por mezcla (mergesort)?
@@ -205,8 +306,11 @@ B) Su peor caso es O(n²).
 C) No es estable.
 D) Solo funciona con datos casi ordenados.
 ANS: A
-EXP: El tema describe la ordenación por mezcla: divide la lista en dos mitades, las ordena recursivamente y las mezcla. Necesita memoria adicional (A).
-(B) Su peor caso es O(n log n); O(n²) es el peor caso de quicksort. (C) Según la tabla, la mezcla es estable. (D) El método muy eficiente con datos casi ordenados es la inserción.
+EXP: <b>Teoría.</b> La <i>ordenación por mezcla</i> (mergesort) divide la lista en dos mitades, las ordena recursivamente y las mezcla. Es O(n log n) en todos los casos y es estable. Su inconveniente es que <i>necesita memoria adicional</i> para hacer la mezcla.
+
+<b>Por qué la A.</b> Necesita memoria adicional.
+
+<ul><li><b>B:</b> su peor caso es O(n log n).</li><li><b>C:</b> sí es estable.</li><li><b>D:</b> el método que brilla con datos casi ordenados es la inserción.</li></ul>
 
 ### 372
 Q: ¿Qué método de ordenación usa un montículo para extraer sucesivamente el mayor?
@@ -215,8 +319,11 @@ B) La inserción.
 C) La ordenación por mezcla.
 D) El heapsort.
 ANS: D
-EXP: Entre los métodos rápidos, el tema describe la ordenación por montículo (heapsort), que usa un montículo para extraer sucesivamente el mayor; su complejidad es O(n log n) en el mejor caso, en el medio y en el peor, y no es estable (D).
-(A) La burbuja compara parejas contiguas y las intercambia. (B) La inserción coloca cada elemento entre los ya ordenados. (C) La mezcla divide en mitades y las combina.
+EXP: <b>Teoría.</b> La <i>ordenación por montículo</i> (heapsort) organiza los datos en un montículo, en el que cada padre es mayor o igual que sus hijos, y <i>extrae sucesivamente el mayor</i>. Es O(n log n) en todos los casos y no es estable.
+
+<b>Por qué la D.</b> El heapsort.
+
+<ul><li><b>A:</b> la burbuja intercambia elementos contiguos.</li><li><b>B:</b> la inserción coloca cada elemento entre los ya ordenados.</li><li><b>C:</b> la mezcla divide y combina.</li></ul>
 
 ### 373
 Q: ¿Qué límite señala el tema para los métodos de ordenación basados en comparaciones?
@@ -225,8 +332,11 @@ B) Que ninguno puede mejorar O(n log n) en el peor caso.
 C) Que todos son O(1) con datos ya ordenados.
 D) Que ninguno es estable.
 ANS: B
-EXP: El tema afirma que ningún método basado en comparaciones puede mejorar O(n log n) en el peor caso; la mezcla y el montículo alcanzan ese límite (B).
-(A) La mezcla, la rápida y el montículo son O(n log n) en el caso medio. (C) Incluso en el mejor caso hay que comparar los elementos: la burbuja con bandera y la inserción son O(n). (D) La burbuja, la inserción y la mezcla son estables.
+EXP: <b>Teoría.</b> Hay un <i>límite teórico</i> para los métodos de ordenación basados en comparaciones: <i>ninguno puede mejorar O(n log n) en el peor caso</i>. La mezcla y el montículo alcanzan ese límite. En el mejor caso, la burbuja con bandera y la inserción bajan a O(n).
+
+<b>Por qué la B.</b> Ninguno baja de O(n log n) en el peor caso.
+
+<ul><li><b>A:</b> hay métodos O(n log n) de media.</li><li><b>C:</b> el mejor caso es O(n), no O(1).</li><li><b>D:</b> la burbuja, la inserción y la mezcla son estables.</li></ul>
 
 ### 374
 Q: Para demostrar que \(T(n)=3n^2+5n+20\) es \(O(n^2)\), el tema escribe \(3n^2+5n+20\le 28n^2\) para \(n\ge1\). ¿Qué constantes c y n₀ de la definición de la notación O se obtienen?
@@ -235,8 +345,11 @@ B) c = 3 y n₀ = 1.
 C) c = 28 y n₀ = 20.
 D) c = 28 y n₀ = 1.
 ANS: D
-EXP: Según la definición, T(n) es O(f(n)) si existen dos constantes positivas c y n₀ tales que \(T(n)\le c\cdot f(n)\) para todo \(n\ge n_0\). Como \(3n^2+5n+20\le 3n^2+5n^2+20n^2=28n^2\) para \(n\ge1\), vale con c = 28 y n₀ = 1 (D).
-(B) Con c = 3 no se cubren los términos 5n y 20. (C) La desigualdad ya se cumple desde n = 1. (A) Intercambia los papeles de las dos constantes.
+EXP: <b>Teoría.</b> Definición de la notación O: T(n) es O(f(n)) si existen dos constantes positivas <i>c</i> y <i>\(n_0\)</i> tales que <i>\(T(n) \le c \cdot f(n)\) para todo \(n \ge n_0\)</i>. Para encontrarlas, se acota cada término por el de mayor grado.
+
+<b>Resolución (→ D).</b> Para n ≥ 1: \( 3n^2 + 5n + 20 \le 3n^2 + 5n^2 + 20n^2 = 28n^2 \). Por tanto, c = 28 y \( n_0 = 1 \).
+
+<ul><li><b>A:</b> intercambia las dos constantes.</li><li><b>B:</b> con c = 3 no se cubren 5n y 20.</li><li><b>C:</b> la desigualdad ya se cumple desde n = 1.</li></ul>
 
 ### 375
 Q: ¿A qué se refieren la complejidad temporal y la complejidad espacial de un algoritmo?
@@ -245,5 +358,8 @@ B) Las dos miden lo mismo con unidades distintas.
 C) La temporal, a las operaciones; la espacial, a la memoria.
 D) La temporal, al peor caso; la espacial, al mejor.
 ANS: C
-EXP: El tema explica que la complejidad no mide segundos, que dependen del ordenador, sino cómo crece el número de operaciones cuando crece el tamaño de la entrada; la complejidad temporal se refiere a las operaciones y la espacial, a la memoria (C).
-(A) El tiempo en segundos depende del ordenador y no es lo que mide la complejidad; la espacial se refiere a la memoria. (B) Miden recursos distintos. (D) El mejor, el peor y el caso medio se estudian para cualquiera de las dos.
+EXP: <b>Teoría.</b> La complejidad <i>no mide segundos</i>, que dependen del ordenador. Mide cómo crecen los recursos cuando crece n. La complejidad <i>temporal</i> mide las <i>operaciones</i> y la <i>espacial</i>, la <i>memoria</i>. Para cada una se estudian el mejor caso, el medio y el peor.
+
+<b>Por qué la C.</b> Operaciones y memoria.
+
+<ul><li><b>A:</b> no mide segundos ni el tamaño del código.</li><li><b>B:</b> miden recursos distintos.</li><li><b>D:</b> los casos se estudian para las dos.</li></ul>

@@ -5,8 +5,11 @@ B) Ordinal.
 C) De intervalo.
 D) De razón.
 ANS: B
-EXP: Se sabe que 4 es más que 3, pero no que las distancias sean iguales (B).
-No es nominal (A), porque las categorías tienen orden; tratarlo como de intervalo (C) es una convención; no hay cero absoluto (D).
+EXP: <b>Teoría.</b> En rigor, un ítem <i>Likert</i> aislado es <i>ordinal</i>: se sabe que 4 es más que 3, pero no que la distancia de 3 a 4 sea igual que la de 4 a 5. Para un ítem aislado, lo riguroso es usar la mediana, la moda y los porcentajes. En la práctica se trata como de intervalo, sobre todo al sumar varios ítems.
+
+<b>Por qué la B.</b> Ordinal.
+
+<ul><li><b>A:</b> las categorías tienen orden.</li><li><b>C:</b> tratarlo como de intervalo es una convención.</li><li><b>D:</b> no tiene cero absoluto.</li></ul>
 
 ### 127
 Q: La escala «excelente, muy bueno, bueno, regular, malo» es defectuosa porque:
@@ -15,8 +18,11 @@ B) usa palabras en vez de números.
 C) es una escala ordinal.
 D) está desequilibrada hacia lo positivo.
 ANS: D
-EXP: Ofrece más categorías favorables que desfavorables (D).
-Cinco categorías (A) es un número habitual; las etiquetas verbales (B) reducen la ambigüedad; ser ordinal (C) no es un defecto.
+EXP: <b>Teoría.</b> Una escala debe estar <i>equilibrada</i>: igual número de categorías favorables que desfavorables. «Excelente, muy bueno, bueno, regular, malo» tiene tres favorables y solo una desfavorable: está <i>desequilibrada hacia lo positivo</i>.
+
+<b>Por qué la D.</b> Desequilibrada.
+
+<ul><li><b>A:</b> cinco categorías es lo habitual.</li><li><b>B:</b> las etiquetas verbales reducen la ambigüedad.</li><li><b>C:</b> ser ordinal no es un defecto.</li></ul>
 
 ### 128
 Q: ¿Por qué debe ofrecerse «No procede» fuera de la escala?
@@ -25,8 +31,14 @@ B) Porque aumenta la puntuación media.
 C) Porque sustituye al punto medio.
 D) Porque lo exige la fórmula de alfa.
 ANS: A
-EXP: El punto medio es una opinión neutra; «No procede» es ausencia de opinión (A).
-No busca aumentar la media (B), no equivale al punto medio (C) y alfa (D) no impone ese formato.
+EXP: <b>Teoría.</b> Hay que distinguir dos cosas:
+<i>punto medio</i>: una <i>opinión neutra</i>;
+<i>NS/NC o «No procede»</i>: <i>ausencia de opinión</i>.
+Se ofrece fuera de la escala. Si no se ofrece, quien no ha usado el servicio marcará el punto central y lo contaminará.
+
+<b>Por qué la A.</b> Evita que se contamine el punto central.
+
+<ul><li><b>B:</b> no busca aumentar la media.</li><li><b>C:</b> no equivale al punto medio.</li><li><b>D:</b> alfa no impone ese formato.</li></ul>
 
 ### 129
 Q: ¿Qué escala presenta un concepto entre pares de adjetivos opuestos, como «lento — rápido»?
@@ -35,8 +47,11 @@ B) La de Thurstone.
 C) El diferencial semántico de Osgood.
 D) La de suma constante.
 ANS: C
-EXP: Suele tener 7 posiciones entre los adjetivos bipolares (C).
-Guttman (A) ordena ítems acumulativos; Thurstone (B) usa afirmaciones valoradas por jueces; la suma constante (D) reparte puntos.
+EXP: <b>Teoría.</b> El <i>diferencial semántico</i> (Osgood, Suci y Tannenbaum, 1957) presenta un concepto entre <i>adjetivos bipolares</i> («lento ___ rápido»), normalmente con 7 posiciones sin etiqueta. Mide el significado connotativo del concepto.
+
+<b>Por qué la C.</b> Osgood.
+
+<ul><li><b>A:</b> Guttman es acumulativa.</li><li><b>B:</b> Thurstone usa jueces.</li><li><b>D:</b> la de suma constante reparte puntos.</li></ul>
 
 ### 130
 Q: Las tres dimensiones que Osgood halló con el diferencial semántico son:
@@ -45,8 +60,14 @@ B) evaluación, potencia y actividad.
 C) básica, de rendimiento y de deleite.
 D) comprensión, juicio y respuesta.
 ANS: B
-EXP: Bueno–malo, fuerte–débil y activo–pasivo (B).
-La (A) enumera clases de validez; la (C), atributos de Kano; la (D), pasos del proceso de respuesta.
+EXP: <b>Teoría.</b> Osgood halló tres dimensiones en el diferencial semántico:
+<i>evaluación</i>: bueno–malo;
+<i>potencia</i>: fuerte–débil;
+<i>actividad</i>: activo–pasivo.
+
+<b>Por qué la B.</b> Evaluación, potencia y actividad.
+
+<ul><li><b>A:</b> es la clasificación clásica de la validez.</li><li><b>C:</b> son los atributos de Kano.</li><li><b>D:</b> son pasos del modelo de Tourangeau.</li></ul>
 
 ### 131
 Q: En la escala de Thurstone, el valor escalar de cada afirmación se obtiene:
@@ -55,8 +76,13 @@ B) de la suma de respuestas de la muestra.
 C) del coeficiente de reproductibilidad.
 D) de la correlación elemento-total.
 ANS: A
-EXP: Un grupo de jueces clasifica las afirmaciones en 11 categorías (A).
-La suma (B) es propia de Likert; la reproductibilidad (C), de Guttman; la correlación elemento-total (D), del análisis de ítems.
+EXP: <b>Teoría.</b> La escala de <i>Thurstone</i> (1928) se construye en dos etapas:
+1) muchos <i>jueces</i> clasifican las afirmaciones en 11 categorías; el <i>valor escalar</i> de cada una es la <i>mediana</i> de las categorías asignadas;
+2) la persona solo indica con qué afirmaciones está de acuerdo.
+
+<b>Por qué la A.</b> La mediana de los jueces.
+
+<ul><li><b>B:</b> la suma es propia de Likert.</li><li><b>C:</b> la reproductibilidad es propia de Guttman.</li><li><b>D:</b> la correlación elemento-total pertenece al análisis de ítems.</li></ul>
 
 ### 132
 Q: ¿Qué inconveniente tiene pedir que se ordenen 12 servicios del más al menos importante?
@@ -65,8 +91,14 @@ B) Que produce una variable continua.
 C) Que no admite anonimato.
 D) Que es fatigoso y da datos solo ordinales y dependientes entre sí.
 ANS: D
-EXP: Con más de 5 o 6 elementos la ordenación cansa, y produce datos ipsativos (D).
-Precisamente obliga a priorizar (A); los datos no son continuos (B) y el anonimato no depende del formato (C).
+EXP: <b>Teoría.</b> La <i>escala de ordenación</i> (ranking) obliga a priorizar, pero tiene inconvenientes:
+es <i>fatigosa</i> con más de 5 o 6 elementos;
+da datos <i>solo ordinales</i>;
+da datos <i>ipsativos</i>, es decir, <i>dependientes entre sí</i>: si uno sube, otro baja.
+
+<b>Por qué la D.</b> Fatiga y datos ordinales y dependientes.
+
+<ul><li><b>A:</b> precisamente obliga a priorizar.</li><li><b>B:</b> los datos no son continuos.</li><li><b>C:</b> el anonimato no depende del formato.</li></ul>
 
 ### 133
 Q: «Reparta 100 puntos entre docencia, instalaciones, horarios y trato según su importancia» es una escala:
@@ -75,8 +107,15 @@ B) acumulativa.
 C) de suma constante.
 D) de elección forzada.
 ANS: C
-EXP: El total de puntos es fijo y se distribuye entre atributos (C).
-La visual analógica (A) marca un punto en una línea; la acumulativa (B) es la de Guttman; la elección forzada (D) carece de punto medio.
+EXP: <b>Teoría.</b> Otros formatos de escala:
+<i>suma constante</i>: se <i>reparten 100 puntos</i> entre varios atributos;
+visual analógica: se marca un punto en una línea;
+ordenación: del 1.º al último;
+comparaciones por pares.
+
+<b>Por qué la C.</b> Suma constante.
+
+<ul><li><b>A:</b> la visual analógica marca un punto en una línea.</li><li><b>B:</b> la acumulativa es la de Guttman.</li><li><b>D:</b> la elección forzada es la que no tiene punto medio.</li></ul>
 
 ### 134
 Q: ¿Qué defecto tiene el ítem «No estoy en desacuerdo con que no se amplíe el horario»?
@@ -85,8 +124,11 @@ B) Doble negación.
 C) Opciones no excluyentes.
 D) Exceso de memoria.
 ANS: B
-EXP: Es difícil saber qué significa estar de acuerdo (B).
-No pregunta por dos asuntos (A), no tiene opciones que se solapen (C) ni exige recordar datos (D).
+EXP: <b>Teoría.</b> La <i>doble negación</i> («no… no…») hace <i>difícil saber qué significa estar de acuerdo</i>. Se corrige redactando en positivo: «El horario debería ampliarse».
+
+<b>Por qué la B.</b> «No estoy en desacuerdo» y «no se amplíe».
+
+<ul><li><b>A:</b> no pregunta por dos asuntos.</li><li><b>C:</b> no hay opciones que se solapen.</li><li><b>D:</b> no exige recordar nada.</li></ul>
 
 ### 135
 Q: ¿Qué defecto tiene «¿Está de acuerdo con el abusivo precio de las tasas?»?
@@ -95,8 +137,11 @@ B) Es una pregunta abierta.
 C) Tiene una doble negación.
 D) Es una pregunta de hechos.
 ANS: A
-EXP: Las palabras valorativas empujan hacia una respuesta (A).
-Es cerrada, no abierta (B), no contiene negaciones (C) y pregunta por una opinión, no por hechos (D).
+EXP: <b>Teoría.</b> Una <i>pregunta cargada</i> contiene <i>términos emotivos o valorativos</i>, como «abusivo», «lamentable» o «magnífico», que <i>inducen la respuesta</i>. Se corrige eliminándolos y redactando en términos neutros.
+
+<b>Por qué la A.</b> Cargada.
+
+<ul><li><b>B:</b> es una pregunta cerrada.</li><li><b>C:</b> no tiene negaciones.</li><li><b>D:</b> pregunta por una opinión.</li></ul>
 
 ### 136
 Q: ¿Cómo se corrige la pregunta «¿Usa la biblioteca con regularidad?»?
@@ -105,8 +150,11 @@ B) Convirtiéndola en hipotética.
 C) Ampliando el periodo a toda la carrera.
 D) Preguntando cuántas veces ha ido en el último mes.
 ANS: D
-EXP: «Con regularidad» es ambiguo; una cantidad y un periodo concretos lo resuelven (D).
-«Siempre» (A) introduce un absoluto; lo hipotético (B) predice mal; un periodo tan largo (C) exige demasiada memoria.
+EXP: <b>Teoría.</b> La <i>ambigüedad o vaguedad</i> aparece con expresiones como «con regularidad», «a menudo» o «recientemente», que cada persona entiende a su manera. Se corrige <i>concretando una cantidad y un periodo</i>: «¿Cuántas veces ha ido en el último mes?».
+
+<b>Por qué la D.</b> Concretar.
+
+<ul><li><b>A:</b> «siempre» es un absoluto.</li><li><b>B:</b> las hipotéticas predicen mal la conducta.</li><li><b>C:</b> un periodo largo exige demasiada memoria.</li></ul>
 
 ### 137
 Q: ¿Qué problema tiene preguntar «¿Con qué frecuencia usa el aula virtual?» con respuestas de «muy en desacuerdo» a «muy de acuerdo»?
@@ -115,8 +163,11 @@ B) Es un ítem invertido.
 C) La escala no corresponde a lo que se pregunta.
 D) No es exhaustiva en edades.
 ANS: C
-EXP: La frecuencia pide categorías como «nunca» o «cada semana» (C).
-No contiene términos emotivos (A), no está redactada en sentido inverso (B) ni trata de edades (D).
+EXP: <b>Teoría.</b> Hay <i>desajuste entre pregunta y escala</i> cuando las opciones no corresponden a lo que se pregunta. Una pregunta de frecuencia necesita una <i>escala de frecuencia</i> («nunca», «cada semana»…), no una de acuerdo.
+
+<b>Por qué la C.</b> La escala no corresponde a la pregunta.
+
+<ul><li><b>A:</b> no hay términos emotivos.</li><li><b>B:</b> no está redactado en sentido inverso.</li><li><b>D:</b> no trata de edades.</li></ul>
 
 ### 138
 Q: ¿Qué es la estructura en embudo de un cuestionario?
@@ -125,8 +176,16 @@ B) Ir de lo general a lo particular y de lo sencillo a lo complejo.
 C) Reducir el número de opciones en cada pregunta.
 D) Empezar por los datos sociodemográficos.
 ANS: B
-EXP: Facilita que la persona se sitúe y gane confianza (B).
-Las delicadas (A) van en la parte central o final; no se refiere a las opciones (C); los datos sociodemográficos (D) suelen ir al final.
+EXP: <b>Teoría.</b> Estructura en <i>embudo</i>: de <i>lo general a lo particular</i> y de <i>lo sencillo a lo complejo</i>:
+1) presentación;
+2) preguntas fáciles e interesantes;
+3) núcleo por bloques, con lo delicado en la parte central o final;
+4) datos sociodemográficos al final;
+5) pregunta abierta y agradecimiento.
+
+<b>Por qué la B.</b> De lo general a lo particular.
+
+<ul><li><b>A:</b> las preguntas delicadas van en la parte central o final.</li><li><b>C:</b> no se refiere a las opciones.</li><li><b>D:</b> los datos sociodemográficos van al final.</li></ul>
 
 ### 139
 Q: Tras varias preguntas críticas sobre el servicio, la valoración global baja. ¿Cómo se llama este efecto?
@@ -135,8 +194,15 @@ B) Contraste.
 C) Efecto telescopio.
 D) Efecto techo.
 ANS: A
-EXP: La respuesta posterior se acerca a las anteriores (A).
-En el contraste (B) se alejaría; el telescopio (C) es un error al situar hechos en el tiempo; el techo (D), una acumulación en el valor máximo.
+EXP: <b>Teoría.</b> Efectos de contexto, es decir, de las preguntas anteriores sobre las posteriores:
+<i>asimilación</i>: la respuesta posterior <i>se acerca</i> a las anteriores;
+contraste: se aleja;
+arrastre o halo: una valoración contagia a las siguientes;
+fatiga: las últimas preguntas se contestan peor.
+
+<b>Por qué la A.</b> Tras preguntas críticas, la global baja: se acerca a ellas.
+
+<ul><li><b>B:</b> en el contraste se alejaría.</li><li><b>C:</b> el efecto telescopio es un error al situar hechos en el tiempo.</li><li><b>D:</b> el efecto techo es la acumulación en el máximo.</li></ul>
 
 ### 140
 Q: En una escala de 0 a 10, una persona marca 3 en un ítem invertido. Una vez recodificado, su valor es:
@@ -145,8 +211,11 @@ B) 8
 C) −3
 D) 7
 ANS: D
-EXP: \(x' = (0+10) - 3 = 7\) (D).
-3 (A) no recodifica; 8 (B) aplicaría la fórmula de una escala de 1 a 10; −3 (C) solo cambia el signo.
+EXP: <b>Teoría.</b> Un ítem invertido se recodifica con <i>x′ = (mín + máx) − x</i>. Con una escala de 0 a 10, la constante es 10.
+
+<b>Resolución (→ D).</b> (0 + 10) − 3 = 7.
+
+<ul><li><b>A:</b> no recodifica.</li><li><b>B:</b> usa una escala de 1 a 10.</li><li><b>C:</b> solo cambia el signo.</li></ul>
 
 ### 141
 Q: La tendencia a estar de acuerdo con cualquier afirmación, diga lo que diga, se denomina:
@@ -155,8 +224,15 @@ B) efecto halo.
 C) aquiescencia.
 D) severidad.
 ANS: C
-EXP: Se controla con ítems invertidos y escalas equilibradas (C).
-La deseabilidad social (A) depende de lo que queda bien; el halo (B), de una impresión general; la severidad (D) es valorar por debajo de lo merecido.
+EXP: <b>Teoría.</b> Sesgos de respuesta:
+<i>aquiescencia</i>: <i>estar de acuerdo con todo</i>, diga lo que diga la afirmación; se controla con ítems invertidos;
+deseabilidad social: responder lo que queda bien;
+halo: una impresión global contamina lo concreto;
+lenidad o severidad: valorar por encima o por debajo de lo merecido.
+
+<b>Por qué la C.</b> Aquiescencia.
+
+<ul><li><b>A:</b> la deseabilidad depende de lo que queda bien.</li><li><b>B:</b> el halo depende de una impresión general.</li><li><b>D:</b> la severidad consiste en valorar por debajo de lo merecido.</li></ul>
 
 ### 142
 Q: En una encuesta web, muchas personas eligen la primera opción de una lista larga. Para reducir este efecto conviene:
@@ -165,8 +241,11 @@ B) aleatorizar el orden de las opciones.
 C) eliminar las instrucciones.
 D) pedir el nombre.
 ANS: B
-EXP: Es el efecto de primacía, propio de los modos visuales (B).
-Una lista más larga (A) lo agrava; quitar instrucciones (C) no ayuda; pedir el nombre (D) aumentaría la deseabilidad social.
+EXP: <b>Teoría.</b> El efecto de <i>primacía</i> consiste en elegir las primeras opciones. Es típico de los modos visuales, como la web o el papel. Se reduce <i>aleatorizando o rotando el orden de las opciones</i> y usando listas cortas.
+
+<b>Por qué la B.</b> Aleatorizar.
+
+<ul><li><b>A:</b> alargar la lista lo agrava.</li><li><b>C:</b> quitar instrucciones no ayuda.</li><li><b>D:</b> pedir el nombre aumenta la deseabilidad social.</li></ul>
 
 ### 143
 Q: ¿Qué método asigna al azar dos versiones de una misma pregunta a dos submuestras para comparar los resultados?
@@ -175,8 +254,11 @@ B) El grupo de discusión.
 C) El juicio de expertos.
 D) El muestreo por cuotas.
 ANS: A
-EXP: Permite medir el efecto de la redacción o del orden (A).
-El grupo de discusión (B) es un debate; el juicio de expertos (C), una revisión por especialistas; las cuotas (D), un tipo de muestreo.
+EXP: <b>Teoría.</b> En el <i>experimento de formulación (split-ballot)</i>, se <i>asignan al azar dos versiones</i> de una pregunta a dos submuestras y se comparan los resultados. Detecta los efectos de la redacción o del orden.
+
+<b>Por qué la A.</b> Split-ballot.
+
+<ul><li><b>B:</b> el grupo de discusión es un debate.</li><li><b>C:</b> el juicio de expertos es una revisión por especialistas.</li><li><b>D:</b> las cuotas son un tipo de muestreo.</li></ul>
 
 ### 144
 Q: Cuando se distinguen ambos términos, la prueba piloto se diferencia del pretest en que:
@@ -185,8 +267,13 @@ B) se hace después del informe.
 C) la realizan únicamente expertos.
 D) ensaya el procedimiento completo de la encuesta a pequeña escala.
 ANS: D
-EXP: Incluye muestreo, envío, recordatorios, grabación y análisis (D).
-El pretest se centra en el cuestionario, aunque no solo en la ortografía (A); ambos son previos al campo (B) y participan personas de la población (C).
+EXP: <b>Teoría.</b> Dos pruebas previas al campo:
+<i>pretest</i>: se aplica el borrador a 30–50 personas; se centra en el <i>cuestionario</i>;
+<i>prueba piloto</i>: <i>ensayo general de toda la encuesta</i> a pequeña escala, incluidos el muestreo, el envío, los recordatorios, la grabación y el análisis. Da una primera estimación de la tasa de respuesta y de la variabilidad.
+
+<b>Por qué la D.</b> Ensaya todo el procedimiento.
+
+<ul><li><b>A:</b> no se limita a la ortografía.</li><li><b>B:</b> se hace antes del campo.</li><li><b>C:</b> participan personas de la población.</li></ul>
 
 ### 145
 Q: ¿Cuándo es correcto prometer anonimato?
@@ -195,8 +282,11 @@ B) Cuando los resultados se publican agregados, aunque se registre el usuario.
 C) Cuando nadie puede vincular las respuestas con la persona.
 D) Cuando se usan enlaces personalizados.
 ANS: C
-EXP: Si existe alguna forma de vincularlas, lo correcto es hablar de confidencialidad (C).
-En (A), (B) y (D) la identidad puede conocerse o reconstruirse.
+EXP: <b>Teoría.</b> Solo hay <i>anonimato</i> si <i>nadie</i>, ni siquiera el equipo, puede <i>vincular las respuestas con la persona</i>. Si la identidad se conoce o puede reconstruirse, por ejemplo con enlaces personalizados o registrando al usuario, lo correcto es garantizar <i>confidencialidad</i>.
+
+<b>Por qué la C.</b> Nadie puede vincularlas.
+
+<ul><li><b>A:</b> si el equipo conoce los nombres, es confidencialidad.</li><li><b>B:</b> si se registra el usuario, también.</li><li><b>D:</b> los enlaces personalizados también permiten el vínculo.</li></ul>
 
 ### 146
 Q: El marco muestral incluye a 40 personas que ya se han dado de baja. Este defecto es:
@@ -205,8 +295,13 @@ B) sobrecobertura.
 C) no respuesta.
 D) sesgo de memoria.
 ANS: B
-EXP: El marco contiene unidades que no pertenecen a la población (B).
-La infracobertura (A) es que falten unidades; la no respuesta (C) afecta a personas elegibles; la memoria (D), a la medida.
+EXP: <b>Teoría.</b> Defectos del marco:
+infracobertura: faltan unidades de la población;
+<i>sobrecobertura</i>: el marco <i>contiene unidades que no pertenecen a la población</i>, como bajas, o duplicadas.
+
+<b>Por qué la B.</b> Sobran las bajas.
+
+<ul><li><b>A:</b> la infracobertura es que falten unidades.</li><li><b>C:</b> la no respuesta afecta a personas elegibles.</li><li><b>D:</b> la memoria afecta a la medida.</li></ul>
 
 ### 147
 Q: En un muestreo sistemático con \(k = 5\) y arranque 2, ¿qué elemento se selecciona en cuarto lugar?
@@ -215,8 +310,11 @@ B) El 20.º
 C) El 22.º
 D) El 8.º
 ANS: A
-EXP: Se parte del arranque, 2, y se suman 5 unidades cada vez: 2, 7, 12 y 17 (A).
-20 (B) es 4·5 sin arranque; 22 (C) es el quinto; 8 (D) es 2·4.
+EXP: <b>Teoría.</b> En el muestreo sistemático se elige al azar un arranque r entre 1 y k, y después se toma una unidad de cada k: r, r + k, r + 2k… El elemento número i es <i>r + (i − 1)k</i>.
+
+<b>Resolución (→ A).</b> 2, 7, 12, 17. El cuarto es 2 + 3 · 5 = 17.
+
+<ul><li><b>B:</b> no usa el arranque.</li><li><b>C:</b> es el quinto.</li><li><b>D:</b> multiplica en lugar de sumar.</li></ul>
 
 ### 148
 Q: ¿En qué situación es peligroso el muestreo sistemático?
@@ -225,8 +323,11 @@ B) Cuando la población supera las 1.000 personas.
 C) Cuando el arranque se elige al azar.
 D) Cuando la lista tiene una periodicidad que coincide con k.
 ANS: D
-EXP: La muestra quedaría formada siempre por el mismo tipo de unidad (D).
-El orden alfabético (A) no suele tener relación con lo estudiado; el tamaño (B) no es un problema; el arranque aleatorio (C) es lo correcto.
+EXP: <b>Teoría.</b> El muestreo sistemático es muy fácil de aplicar, pero es <i>peligroso si la lista tiene una periodicidad que coincide con k</i>. En ese caso la muestra queda formada siempre por el mismo tipo de unidad.
+
+<b>Por qué la D.</b> Periodicidad igual a k.
+
+<ul><li><b>A:</b> el orden alfabético no suele tener relación con lo estudiado.</li><li><b>B:</b> el tamaño no es un problema.</li><li><b>C:</b> el arranque aleatorio es lo correcto.</li></ul>
 
 ### 149
 Q: Para localizar a personas egresadas que viven en el extranjero, cada encuestada propone a otras. El muestreo es:
@@ -235,8 +336,14 @@ B) estratificado.
 C) de bola de nieve.
 D) sistemático.
 ANS: C
-EXP: Es un muestreo no probabilístico útil para poblaciones difíciles de localizar (C).
-Las cuotas (A) fijan perfiles; el estratificado (B) y el sistemático (D) son probabilísticos y exigen un marco.
+EXP: <b>Teoría.</b> Muestreos no probabilísticos:
+cuotas: se fijan perfiles y el entrevistador elige a las personas;
+<i>bola de nieve</i>: <i>cada persona propone a otras</i>; sirve para poblaciones difíciles de localizar, como egresados en el extranjero;
+conveniencia o voluntarios.
+
+<b>Por qué la C.</b> Bola de nieve.
+
+<ul><li><b>A:</b> las cuotas fijan perfiles.</li><li><b>B:</b> el estratificado es probabilístico y necesita un marco.</li><li><b>D:</b> el sistemático también.</li></ul>
 
 ### 150
 Q: Con cuatro centros y una muestra de 320, la afijación simple asigna a cada centro:
@@ -245,5 +352,11 @@ B) 80 encuestas.
 C) 320 encuestas.
 D) según su dispersión.
 ANS: B
-EXP: Reparte el mismo número en cada estrato: 320/4 = 80 (B).
-Según el tamaño (A) es la proporcional; 320 (C) es el total; tener en cuenta la dispersión (D) es propio de la óptima.
+EXP: <b>Teoría.</b> Afijación:
+<i>simple</i>: <i>el mismo número en cada estrato</i>, n/L; garantiza resultados para los estratos pequeños, pero exige ponderar el total;
+proporcional: según el tamaño;
+óptima: según el tamaño y la dispersión.
+
+<b>Resolución (→ B).</b> 320/4 = 80.
+
+<ul><li><b>A:</b> según el tamaño es la proporcional.</li><li><b>C:</b> 320 es el total.</li><li><b>D:</b> la dispersión se usa en la óptima.</li></ul>

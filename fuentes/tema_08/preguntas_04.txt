@@ -5,8 +5,11 @@ B) Que las dos variables son independientes.
 C) Que las dos variables son cuantitativas.
 D) Que la asociación entre las variables es perfecta.
 ANS: B
-EXP: Se comparan las frecuencias observadas con las que habría si no existiera relación: \(H_0\) es la independencia (B).
-La A es propia de una prueba t o de un ANOVA; con categorías no hay medias. La C no es una hipótesis, sino una descripción errónea de los datos. La D es lo contrario de la hipótesis nula.
+EXP: <b>Teoría.</b> La <i>prueba ji cuadrado de independencia</i> se aplica a dos variables categóricas. Compara las frecuencias <i>observadas</i> con las <i>esperadas</i> si no hubiera relación, \(e = \text{fila}\cdot\text{columna}/n\). <i>\(H_0\): las variables son independientes</i>. Si se rechaza, hay relación.
+
+<b>Por qué la B.</b> \(H_0\) es la independencia.
+
+<ul><li><b>A:</b> con categorías no hay medias.</li><li><b>C:</b> no es una hipótesis, y además las variables son categóricas.</li><li><b>D:</b> es lo contrario de \(H_0\).</li></ul>
 
 ### 77
 Q: ¿Cuántos grados de libertad tiene la ji cuadrado de una tabla de 4 filas y 5 columnas?
@@ -15,8 +18,13 @@ B) 20
 C) 19
 D) 9
 ANS: A
-EXP: \((f-1)(c-1) = 3\cdot4 = 12\) (A).
-La B es el número de celdas. La C es el número de celdas menos uno. La D es la suma de filas y columnas.
+EXP: <b>Teoría.</b> Fórmulas de la ji cuadrado:
+estadístico: \(\chi^2 = \sum\frac{(o - e)^2}{e}\);
+grados de libertad: <i>\((f-1)(c-1)\)</i>, porque conocidos los totales, en cada fila y cada columna la última celda queda determinada.
+
+<b>Resolución (→ A).</b> (4 − 1)(5 − 1) = 3 · 4 = 12.
+
+<ul><li><b>B:</b> es el número de celdas.</li><li><b>C:</b> es el número de celdas menos uno.</li><li><b>D:</b> suma las filas y las columnas.</li></ul>
 
 ### 78
 Q: En una celda, la frecuencia observada es 30 y la esperada 20. Su contribución a la ji cuadrado es:
@@ -25,8 +33,11 @@ B) 0,5
 C) 3,33
 D) 5
 ANS: D
-EXP: \(\frac{(30-20)^2}{20} = \frac{100}{20} = 5\) (D).
-La A es solo la diferencia. La B divide la diferencia por la esperada sin elevarla al cuadrado. La C divide el cuadrado por la frecuencia observada en lugar de por la esperada.
+EXP: <b>Teoría.</b> Cada celda aporta a la ji cuadrado <i>\((o - e)^2/e\)</i>: la diferencia al cuadrado, <i>dividida entre la esperada</i>. Las celdas con mayor aportación indican dónde está la asociación. Los residuos tipificados, \((o - e)/\sqrt{e}\), dan además el signo.
+
+<b>Resolución (→ D).</b> (30 − 20)²/20 = 100/20 = 5.
+
+<ul><li><b>A:</b> es solo la diferencia.</li><li><b>B:</b> no eleva al cuadrado.</li><li><b>C:</b> divide entre la observada.</li></ul>
 
 ### 79
 Q: Una tabla 3×2 con 200 casos da \(\chi^2 = 8\). La V de Cramer es:
@@ -35,8 +46,11 @@ B) 0,14
 C) 0,20
 D) 0,08
 ANS: C
-EXP: \(V = \sqrt{\frac{\chi^2}{n\cdot\min(f-1,c-1)}} = \sqrt{\frac{8}{200\cdot1}} = \sqrt{0{,}04} = 0{,}20\) (C).
-La A olvida la raíz cuadrada. La B utiliza un mínimo de 2 en vez de 1 (\(\sqrt{0{,}02}\)). La D no responde a la fórmula: multiplica 0,04 por 2.
+EXP: <b>Teoría.</b> La χ² dice <i>si</i> hay relación, pero no su intensidad. La intensidad se mide con la <i>V de Cramer</i>: <i>\(V = \sqrt{\frac{\chi^2}{n\cdot\min(f-1,\,c-1)}}\)</i>. Va de 0 a 1 y sirve para cualquier tabla. En tablas 2×2 se usa φ = \(\sqrt{\chi^2/n}\).
+
+<b>Resolución (→ C).</b> min(2, 1) = 1. \( \sqrt{8/200} = \sqrt{0{,}04} = 0{,}20 \): una asociación débil.
+
+<ul><li><b>A:</b> olvida la raíz.</li><li><b>B:</b> usa 2 como mínimo.</li><li><b>D:</b> no responde a la fórmula.</li></ul>
 
 ### 80
 Q: Si se duplican todos los casos de una tabla de contingencia manteniendo las proporciones:
@@ -45,8 +59,11 @@ B) Ninguna de las dos cambia.
 C) Las dos se duplican.
 D) La V de Cramer se duplica y la ji cuadrado no cambia.
 ANS: A
-EXP: La ji cuadrado crece en proporción al tamaño de la muestra; la V divide por \(n\) y lo compensa (A). Por eso la primera no sirve para medir intensidad.
-La B ignora el efecto del tamaño. La C haría que V pudiera superar 1. La D invierte el comportamiento de ambas.
+EXP: <b>Teoría.</b> La χ² <i>crece con el tamaño de la muestra</i>: con el doble de casos y las mismas proporciones, se duplica. La <i>V de Cramer</i> divide entre n y <i>no cambia</i>. Por eso la χ² no sirve para medir la intensidad de la relación.
+
+<b>Por qué la A.</b> La χ² se duplica y V no cambia.
+
+<ul><li><b>B:</b> ignora el efecto del tamaño.</li><li><b>C:</b> V podría pasar de 1.</li><li><b>D:</b> invierte el comportamiento de las dos.</li></ul>
 
 ### 81
 Q: En una tabla 2×2 con muy pocas observaciones y frecuencias esperadas menores que 5, lo adecuado es utilizar:
@@ -55,8 +72,11 @@ B) La prueba exacta de Fisher.
 C) El coeficiente de Pearson.
 D) La prueba de Levene.
 ANS: B
-EXP: La aproximación de la ji cuadrado no es fiable con esperadas pequeñas; la prueba exacta calcula directamente las probabilidades (B).
-La A requiere una variable dependiente cuantitativa. La C mide relación lineal entre variables cuantitativas. La D contrasta la igualdad de varianzas.
+EXP: <b>Teoría.</b> Condiciones de la χ²: observaciones independientes y frecuencias <i>esperadas suficientes</i>, es decir, no más del 20 % de las celdas con e &lt; 5 y ninguna con e &lt; 1. Si no se cumplen, se agrupan categorías o, en tablas 2×2 pequeñas, se usa la <i>prueba exacta de Fisher</i>. En tablas 2×2 se puede aplicar también la corrección de Yates.
+
+<b>Por qué la B.</b> Fisher exacta.
+
+<ul><li><b>A:</b> el ANOVA requiere una variable dependiente cuantitativa.</li><li><b>C:</b> Pearson es para variables cuantitativas.</li><li><b>D:</b> Levene contrasta varianzas.</li></ul>
 
 ### 82
 Q: De 60 estudiantes que asistieron a tutorías aprobaron 40; de 70 que no asistieron, 30. La odds ratio de aprobar es:
@@ -65,8 +85,13 @@ B) 1,33
 C) 0,38
 D) 2,67
 ANS: D
-EXP: Odds: \(40/20 = 2\) y \(30/40 = 0{,}75\); \(OR = 2/0{,}75 = 2{,}67\) (D).
-La A es el riesgo relativo, cociente de probabilidades (0,667/0,429). La B compara solo el número de aprobados (40/30). La C es el inverso de la odds ratio, referida a no asistir.
+EXP: <b>Teoría.</b> En una tabla 2×2, la <i>odds ratio</i> es <i>OR = ad/(bc)</i>: el cociente de las odds de los dos grupos. No es el cociente de probabilidades. Por ejemplo, OR = 2,67 significa que la ventaja de aprobar es 2,67 veces mayor, no la probabilidad.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Odds de aprobar si asisten: 40/20 = 2.</li><li>Odds de aprobar si no asisten: 30/40 = 0,75.</li><li>OR = 2/0,75 = 2,67. Es lo mismo que (40 · 40)/(20 · 30).</li></ol>
+
+<ul><li><b>A:</b> es el cociente de probabilidades, 0,667/0,429.</li><li><b>B:</b> divide los aprobados de cada grupo.</li><li><b>C:</b> es la inversa, la OR de no asistir.</li></ul>
 
 ### 83
 Q: El análisis de correspondencias se aplica a:
@@ -75,8 +100,11 @@ B) Una variable dependiente binaria.
 C) Tablas de contingencia de variables categóricas.
 D) Series temporales.
 ANS: C
-EXP: Representa en un mapa las categorías de filas y columnas de una tabla de frecuencias: es el «ACP de los datos categóricos» (C).
-La A es el terreno del ACP y del factorial. La B, el de la regresión logística. La D exige técnicas específicas ajenas al tema.
+EXP: <b>Teoría.</b> El <i>análisis de correspondencias</i> (Benzécri) es el <i>«ACP de las tablas de contingencia»</i>. Representa en un mismo plano las categorías de las filas y de las columnas. Es simple con dos variables y múltiple con más. Las categorías en la misma dirección desde el origen están asociadas.
+
+<b>Por qué la C.</b> Tablas de contingencia.
+
+<ul><li><b>A:</b> las variables cuantitativas son el terreno del ACP.</li><li><b>B:</b> una dependiente binaria es el terreno de la logística.</li><li><b>D:</b> las series temporales no son materia del tema.</li></ul>
 
 ### 84
 Q: En el análisis de correspondencias, la inercia total es igual a:
@@ -85,8 +113,11 @@ B) \(\chi^2/n\)
 C) \(n/\chi^2\)
 D) La suma de las cargas factoriales.
 ANS: B
-EXP: La inercia mide la dispersión de los perfiles y equivale a la ji cuadrado dividida por el total de casos (B).
-La A y la C alteran la operación: la primera crecería con el cuadrado del tamaño muestral y la segunda disminuiría con la asociación. La D es un concepto del análisis factorial.
+EXP: <b>Teoría.</b> En el análisis de correspondencias, la variabilidad de los perfiles se llama <i>inercia total</i> y vale <i>\(\chi^2/n\)</i>. Por ejemplo, 58,43/400 = 0,146. El número máximo de dimensiones es \(\min(f-1,\ c-1)\), y cada una explica un porcentaje de la inercia.
+
+<b>Por qué la B.</b> χ²/n.
+
+<ul><li><b>A:</b> altera la operación.</li><li><b>C:</b> también la altera.</li><li><b>D:</b> las cargas son del análisis factorial.</li></ul>
 
 ### 85
 Q: Para estudiar la relación simultánea entre tres variables categóricas sin distinguir una dependiente, se utilizan:
@@ -95,8 +126,11 @@ B) Regresión lineal simple.
 C) ANCOVA.
 D) Prueba t de Student.
 ANS: A
-EXP: Los modelos log-lineales expresan el logaritmo de las frecuencias como suma de efectos e interacciones entre variables categóricas (A).
-La B y la C exigen una variable dependiente cuantitativa. La D compara las medias de dos grupos.
+EXP: <b>Teoría.</b> Con <i>tres o más variables categóricas</i> y sin distinguir una dependiente se usan los <i>modelos log-lineales</i>. Expresan el logaritmo de las frecuencias esperadas como suma de efectos principales e interacciones, a la manera de un ANOVA: \(\ln e_{ij} = \mu + \lambda_i^A + \lambda_j^B + \lambda_{ij}^{AB}\).
+
+<b>Por qué la A.</b> Log-lineales.
+
+<ul><li><b>B:</b> la regresión exige una variable dependiente cuantitativa.</li><li><b>C:</b> el ANCOVA también.</li><li><b>D:</b> la t compara dos medias.</li></ul>
 
 ### 86
 Q: En una salida de SPSS aparece: «Entre grupos: gl = 3; Dentro de grupos: gl = 76; Sig. = ,210». Se concluye que:
@@ -105,8 +139,14 @@ B) Hay 4 grupos y las medias difieren.
 C) Hay 76 casos y no hay diferencias significativas.
 D) Hay 4 grupos, 80 casos y no se rechaza la igualdad de medias.
 ANS: D
-EXP: \(k = 3+1 = 4\); \(n = 76+4 = 80\); \(0{,}210 > 0{,}05\): no se rechaza \(H_0\) (D).
-La A toma los grados de libertad como número de grupos e interpreta mal la significación. La B acierta los grupos, pero no la decisión. La C confunde los grados de libertad con el número de casos.
+EXP: <b>Teoría.</b> De una tabla ANOVA de SPSS se deduce:
+número de grupos: k = gl entre + 1;
+número de casos: n = gl total + 1 = gl entre + gl dentro + 1;
+decisión: si Sig. &gt; 0,05, no se rechaza la igualdad de medias.
+
+<b>Resolución (→ D).</b> k = 3 + 1 = 4. n = 76 + 4 = 80. 0,210 &gt; 0,05, así que no se rechaza \(H_0\).
+
+<ul><li><b>A:</b> toma los gl por grupos e interpreta mal la significación.</li><li><b>B:</b> acierta los grupos, pero no la decisión.</li><li><b>C:</b> confunde los gl con el número de casos.</li></ul>
 
 ### 87
 Q: ¿En cuál de estas pruebas interesa, normalmente, obtener un p-valor menor que 0,05?
@@ -115,8 +155,14 @@ B) M de Box, en un discriminante.
 C) Esfericidad de Bartlett, antes de un análisis factorial.
 D) Mauchly, en un diseño de medidas repetidas.
 ANS: C
-EXP: Interesa rechazar que la matriz de correlaciones sea la identidad, porque sin correlaciones no hay factores (C).
-La A, la B y la D contrastan supuestos (varianzas iguales, covarianzas iguales y esfericidad): se desea un p-valor alto, que no obligue a rechazarlos.
+EXP: <b>Teoría.</b> Qué p-valor interesa en cada prueba:
+<i>p &lt; 0,05</i>: F del ANOVA, <i>esfericidad de Bartlett</i> en el factorial, lambda de Wilks y χ²; en todas ellas se busca un efecto;
+<i>p &gt; 0,05</i>: Levene, Shapiro–Wilk, M de Box, Mauchly y Hosmer–Lemeshow, que son pruebas de supuestos o de ajuste.
+Ojo: hay dos pruebas de Bartlett.
+
+<b>Por qué la C.</b> Interesa rechazar que R sea la identidad.
+
+<ul><li><b>A:</b> en Levene interesa p alto.</li><li><b>B:</b> en la M de Box también.</li><li><b>D:</b> en Mauchly también.</li></ul>
 
 ### 88
 Q: En SPSS, la significación de un contraste aparece como «,000». Debe interpretarse como:
@@ -125,8 +171,11 @@ B) Probabilidad cero de error.
 C) Un error del programa.
 D) Que la hipótesis nula es cierta.
 ANS: A
-EXP: El programa redondea a tres decimales; se informa como p < 0,001 (A).
-La B es falsa: siempre existe alguna probabilidad de obtener ese resultado por azar. La C no procede: es el formato habitual. La D es la conclusión contraria, ya que un p-valor tan pequeño lleva a rechazarla.
+EXP: <b>Teoría.</b> SPSS muestra la significación con tres decimales. <i>«Sig. ,000» significa p &lt; 0,0005</i>, no una probabilidad exactamente 0. Se informa como p &lt; 0,001. Indica que se rechaza \(H_0\) con mucha evidencia.
+
+<b>Por qué la A.</b> Es un redondeo.
+
+<ul><li><b>B:</b> siempre hay alguna probabilidad.</li><li><b>C:</b> es el formato habitual, no un error.</li><li><b>D:</b> es la conclusión contraria.</li></ul>
 
 ### 89
 Q: Se tienen 20 indicadores muy correlacionados y se necesitan 2 o 3 índices incorrelacionados que los resuman. La técnica indicada es:
@@ -135,8 +184,11 @@ B) Componentes principales.
 C) Análisis discriminante.
 D) Ji cuadrado.
 ANS: B
-EXP: Es exactamente el objetivo del ACP: reducción de la dimensión con componentes incorrelacionadas (B).
-La A, pese a su nombre, compara medias según varios factores; no resume variables. La C clasifica casos en grupos conocidos. La D estudia la asociación entre dos variables categóricas.
+EXP: <b>Teoría.</b> Si el objetivo es <i>resumir muchas variables correlacionadas en pocos índices incorrelacionados</i>, sin variable dependiente, la técnica es el <i>ACP</i>. Por ejemplo, resumir 20 indicadores en 2 o 3 índices.
+
+<b>Por qué la B.</b> Componentes principales.
+
+<ul><li><b>A:</b> el ANOVA factorial compara medias según varios factores.</li><li><b>C:</b> el discriminante clasifica en grupos conocidos.</li><li><b>D:</b> el ji cuadrado relaciona dos variables categóricas.</li></ul>
 
 ### 90
 Q: Se quiere predecir si un estudiante abandonará (sí/no) a partir de su nota de acceso, sexo y tipo de beca. Lo más apropiado es:
@@ -145,8 +197,14 @@ B) Análisis factorial.
 C) Conglomerados jerárquicos.
 D) Regresión logística binaria.
 ANS: D
-EXP: La variable dependiente es dicotómica y hay predictores cuantitativos y categóricos: regresión logística (D).
-La A tiene una dependiente cuantitativa. La B no predice nada. La C descubriría grupos desconocidos, y aquí el abandono es un hecho conocido en los datos. El discriminante tampoco sería ideal, por los predictores categóricos.
+EXP: <b>Teoría.</b> La técnica se elige según la variable dependiente:
+<i>Y dicotómica</i> con <i>predictores de cualquier tipo</i>: <i>regresión logística binaria</i>;
+el discriminante exigiría predictores cuantitativos;
+el ANOVA, una Y cuantitativa.
+
+<b>Por qué la D.</b> Y binaria y predictores mixtos.
+
+<ul><li><b>A:</b> el ANOVA tiene una Y cuantitativa.</li><li><b>B:</b> el factorial no predice.</li><li><b>C:</b> los conglomerados descubren grupos; aquí el abandono ya es conocido.</li></ul>
 
 ### 91
 Q: ¿Qué función de R ejecuta un análisis de componentes principales?
@@ -155,8 +213,17 @@ B) <code>hclust()</code>
 C) <code>prcomp()</code>
 D) <code>chisq.test()</code>
 ANS: C
-EXP: <code>prcomp(x, scale. = TRUE)</code> realiza el ACP; con ese argumento tipifica las variables, es decir, usa correlaciones (C).
-La A ajusta un ANOVA. La B efectúa conglomerados jerárquicos. La D, la prueba ji cuadrado.
+EXP: <b>Teoría.</b> Funciones de R del tema:
+aov(): ANOVA; TukeyHSD(): post hoc de Tukey;
+<i>prcomp(x, scale. = TRUE)</i>: <i>ACP</i>, con la matriz de correlaciones; factanal(): factorial;
+hclust(dist(x)) y kmeans(): conglomerados;
+lda() y qda(): discriminante;
+glm(…, family = binomial): logística;
+chisq.test(): ji cuadrado.
+
+<b>Por qué la C.</b> prcomp.
+
+<ul><li><b>A:</b> aov() ajusta un ANOVA.</li><li><b>B:</b> hclust() hace conglomerados jerárquicos.</li><li><b>D:</b> chisq.test() hace la ji cuadrado.</li></ul>
 
 ### 92
 Q: En un ANOVA de dos factores con 3 y 4 niveles, los grados de libertad de la interacción son:
@@ -165,8 +232,15 @@ B) 6
 C) 7
 D) 5
 ANS: B
-EXP: \((a-1)(b-1) = 2\cdot3 = 6\) (B).
-La A es el número de combinaciones de niveles. La C suma los niveles. La D suma los grados de libertad de los dos efectos principales (2 + 3).
+EXP: <b>Teoría.</b> Grados de libertad en el ANOVA de dos factores, con a y b niveles:
+factor A: a − 1;
+factor B: b − 1;
+<i>interacción AB</i>: <i>(a − 1)(b − 1)</i>;
+error: ab(r − 1), con r observaciones por celda.
+
+<b>Resolución (→ B).</b> (3 − 1)(4 − 1) = 2 · 3 = 6.
+
+<ul><li><b>A:</b> es el número de combinaciones.</li><li><b>C:</b> suma los niveles.</li><li><b>D:</b> suma los gl de los efectos principales.</li></ul>
 
 ### 93
 Q: En un ANOVA con dos factores, el error tiene \(SC = 8\) y el factor B, \(SC = 24\). El eta cuadrado parcial de B es:
@@ -175,8 +249,11 @@ B) 3
 C) 0,25
 D) 0,33
 ANS: A
-EXP: \(\eta_p^2 = \frac{SC_B}{SC_B + SC_{error}} = \frac{24}{32} = 0{,}75\) (A).
-La B es el cociente entre ambas sumas, sin sumar en el denominador. La C es la proporción complementaria, la del error. La D divide el error por la suma de B.
+EXP: <b>Teoría.</b> En los diseños factoriales, el tamaño del efecto de cada fuente se mide con el <i>eta cuadrado parcial</i>: <i>\(\eta_p^2 = \frac{SC_{efecto}}{SC_{efecto} + SC_{error}}\)</i>. Prescinde de la variabilidad de los demás efectos.
+
+<b>Resolución (→ A).</b> 24/(24 + 8) = 24/32 = 0,75.
+
+<ul><li><b>B:</b> no suma en el denominador.</li><li><b>C:</b> es la proporción del error.</li><li><b>D:</b> invierte el cociente.</li></ul>
 
 ### 94
 Q: Un resultado con \(p = 0{,}03\) y \(\eta^2 = 0{,}002\) en una encuesta a 20.000 personas se interpreta como:
@@ -185,8 +262,11 @@ B) Ausencia de diferencias significativas.
 C) Error de cálculo, porque los dos valores son incompatibles.
 D) Diferencia estadísticamente significativa, pero de magnitud irrelevante.
 ANS: D
-EXP: Con muestras enormes, diferencias minúsculas resultan significativas; el factor solo explica el 0,2 % de la variabilidad (D).
-La A confunde significación con importancia. La B es falsa: 0,03 es menor que 0,05. La C también, porque los dos valores miden cosas distintas y pueden darse juntos.
+EXP: <b>Teoría.</b> «Significativo» no quiere decir «importante». El <i>p-valor depende del tamaño de la muestra</i>: con miles de casos, diferencias minúsculas salen significativas. Por eso se informa también del <i>tamaño del efecto</i>, como η², que no depende de n.
+
+<b>Por qué la D.</b> p = 0,03 &lt; 0,05, pero el factor explica solo un 0,2 % de la variabilidad.
+
+<ul><li><b>A:</b> confunde significación con importancia.</li><li><b>B:</b> 0,03 &lt; 0,05, así que sí es significativo.</li><li><b>C:</b> miden cosas distintas y pueden darse juntos.</li></ul>
 
 ### 95
 Q: Si todas las medias de los grupos son iguales en la población, el estadístico F del ANOVA tenderá a estar próximo a:
@@ -195,8 +275,11 @@ B) −1
 C) 1
 D) 100
 ANS: C
-EXP: En ese caso, las dos medias cuadráticas estiman la misma varianza, la del error, y su cociente ronda 1 (C).
-La A exigiría que las medias muestrales fueran idénticas, cosa que el azar casi nunca permite. La B es imposible, porque F no es negativa. La D apuntaría a diferencias enormes entre grupos.
+EXP: <b>Teoría.</b> \(F = MC_{entre}/MC_{dentro}\). Si \(H_0\) es cierta, <i>las dos medias cuadráticas estiman lo mismo</i>, la varianza del error σ², así que <i>F ronda 1</i>. Si el factor influye, \(MC_{entre}\) crece y F supera 1. Una F menor que 1 nunca lleva a rechazar, y F no puede ser negativa.
+
+<b>Por qué la C.</b> F ≈ 1.
+
+<ul><li><b>A:</b> exigiría medias muestrales idénticas.</li><li><b>B:</b> F no puede ser negativa.</li><li><b>D:</b> indicaría diferencias enormes.</li></ul>
 
 ### 96
 Q: ¿Qué afirmación sobre los conglomerados jerárquicos aglomerativos es correcta?
@@ -205,8 +288,11 @@ B) Parten de un único grupo que se va dividiendo.
 C) Son los más indicados para cientos de miles de casos.
 D) Exigen fijar el número de grupos antes de empezar.
 ANS: A
-EXP: Las fusiones son irreversibles (A), uno de los inconvenientes de estos métodos frente a k-medias.
-La B describe los divisivos. La C es falsa: hay que calcular las distancias entre todos los pares. La D es propia de k-medias; aquí el número se decide al cortar el dendrograma.
+EXP: <b>Teoría.</b> Los métodos <i>jerárquicos aglomerativos</i> empiezan con tantos grupos como casos y en cada paso fusionan los dos más próximos. <i>Las fusiones son irreversibles</i>: dos casos unidos ya no se separan. No fijan k, que se decide al cortar el dendrograma, y sirven para muestras pequeñas.
+
+<b>Por qué la A.</b> Las fusiones son irreversibles.
+
+<ul><li><b>B:</b> describe los métodos divisivos.</li><li><b>C:</b> calcular todas las distancias es inviable con tantos casos.</li><li><b>D:</b> fijar k es propio de k-medias.</li></ul>
 
 ### 97
 Q: En el análisis discriminante, la correlación canónica de una función es 0,8. ¿Qué proporción de la varianza de las puntuaciones discriminantes explican los grupos?
@@ -215,8 +301,11 @@ B) 64 %
 C) 36 %
 D) 20 %
 ANS: B
-EXP: Es el cuadrado: \(0{,}8^2 = 0{,}64\) (B), equivalente a un eta cuadrado.
-La A olvida elevar al cuadrado. La C es la lambda de Wilks cuando hay una sola función, \(1-0{,}64\), la parte no explicada. La D es la diferencia entre 1 y la correlación, sin significado.
+EXP: <b>Teoría.</b> La <i>correlación canónica</i> de una función discriminante es \(\eta = \sqrt{\lambda/(1+\lambda)}\). Su <i>cuadrado</i> es la <i>proporción de varianza de las puntuaciones que explican los grupos</i>, como un η². Con una sola función, la lambda de Wilks es \(1 - \eta^2\).
+
+<b>Resolución (→ B).</b> 0,8² = 0,64, es decir, el 64 %.
+
+<ul><li><b>A:</b> olvida elevar al cuadrado.</li><li><b>C:</b> es la lambda de Wilks, la parte no explicada.</li><li><b>D:</b> no tiene significado.</li></ul>
 
 ### 98
 Q: En un análisis factorial de 5 variables, ¿cuántos grados de libertad tiene la prueba de esfericidad de Bartlett?
@@ -225,8 +314,11 @@ B) 20
 C) 4
 D) 10
 ANS: D
-EXP: \(\frac{p(p-1)}{2} = \frac{5\cdot4}{2} = 10\), el número de correlaciones distintas (D).
-La A es el número de variables. La B cuenta cada correlación dos veces. La C resta uno al número de variables, como en un ANOVA.
+EXP: <b>Teoría.</b> La prueba de esfericidad de Bartlett contrasta si R es la identidad, es decir, si todas las correlaciones distintas son nulas. Sus grados de libertad son el <i>número de correlaciones distintas</i>: <i>\(p(p-1)/2\)</i>. Al revés, en una salida de SPSS, gl = 15 indica que hay 6 variables.
+
+<b>Resolución (→ D).</b> 5 · 4/2 = 10.
+
+<ul><li><b>A:</b> es el número de variables.</li><li><b>B:</b> cuenta cada correlación dos veces.</li><li><b>C:</b> resta 1, como en un ANOVA.</li></ul>
 
 ### 99
 Q: Tras un ANOVA, Levene resulta significativa (p = 0,01). ¿Qué combinación es la más adecuada?
@@ -235,8 +327,11 @@ B) Ignorar el resultado y usar LSD.
 C) F de Welch y comparaciones de Games–Howell.
 D) Varimax y Kaiser.
 ANS: C
-EXP: Al no poder suponer varianzas iguales se recurre a la F de Welch y a Games–Howell, que no exigen ese supuesto (C).
-La A requiere homocedasticidad. La B añade, además, una prueba que no controla el error acumulado. La D mezcla conceptos del análisis factorial.
+EXP: <b>Teoría.</b> Si <i>Levene</i> es significativa, no se puede suponer que las varianzas sean iguales. Entonces se usa la <i>F de Welch</i> (o Brown–Forsythe) en lugar de la F clásica, y las comparaciones de <i>Games–Howell</i>, que no suponen varianzas iguales, en lugar de Tukey.
+
+<b>Por qué la C.</b> Welch y Games–Howell.
+
+<ul><li><b>A:</b> la F clásica y Tukey exigen homocedasticidad.</li><li><b>B:</b> LSD no controla el error acumulado.</li><li><b>D:</b> varimax y Kaiser son del análisis factorial.</li></ul>
 
 ### 100
 Q: En k-medias, al añadir un conglomerado más (aumentar \(k\)), la suma de cuadrados intragrupos óptima:
@@ -245,5 +340,8 @@ B) Siempre aumenta.
 C) Permanece constante.
 D) Se hace negativa.
 ANS: A
-EXP: Con más centros, los casos quedan igual o más cerca del suyo; con tantos grupos como casos sería 0 (A). Por eso no basta con minimizarla y se busca el codo.
-La B y la C contradicen ese razonamiento. La D es imposible en una suma de cuadrados.
+EXP: <b>Teoría.</b> La inercia intragrupos W de k-medias <i>siempre disminuye</i> (o se mantiene) al aumentar k: con más centros, cada caso queda igual de cerca o más cerca del suyo. Con k = n sería 0. Por eso no basta con minimizar W: se busca el <i>codo</i>, a partir del cual la mejora es pequeña.
+
+<b>Por qué la A.</b> Nunca aumenta.
+
+<ul><li><b>B:</b> contradice el razonamiento.</li><li><b>C:</b> también.</li><li><b>D:</b> una suma de cuadrados no puede ser negativa.</li></ul>

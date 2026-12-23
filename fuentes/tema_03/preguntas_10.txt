@@ -5,8 +5,11 @@ B) Que no es un fundamento válido cuando existe un desequilibrio claro entre el
 C) Que debe obtenerse siempre por escrito.
 D) Que puede ser tácito.
 ANS: B
-EXP: El considerando 43 advierte que el consentimiento no es un fundamento válido si hay un desequilibrio claro, en particular cuando el responsable es una autoridad pública (B).
-No es la única base (A), no se exige siempre por escrito (C) y nunca puede ser tácito (D).
+EXP: <b>Teoría.</b> El consentimiento debe ser <i>libre</i>. El considerando 43 RGPD advierte que <i>no es fundamento válido</i> cuando hay un <i>desequilibrio claro</i> entre interesado y responsable, en particular si este es una <i>autoridad pública</i>: el ciudadano difícilmente puede negarse. Por eso las Administraciones se apoyan en la obligación legal o el interés público.
+
+<b>Por qué la B.</b> El desequilibrio invalida el consentimiento como base.
+
+<ul><li><b>A:</b> no es la única base; ni siquiera la idónea.</li><li><b>C:</b> no se exige siempre por escrito.</li><li><b>D:</b> el consentimiento nunca puede ser tácito.</li></ul>
 
 ### 227
 Q: ¿Hasta qué edad mínima permite el artículo 8 del RGPD que los Estados rebajen la edad de consentimiento de los menores?
@@ -15,8 +18,11 @@ B) 12 años
 C) 13 años
 D) 16 años
 ANS: C
-EXP: El RGPD fija 16 años, pero permite a los Estados rebajarla por ley hasta un mínimo de 13; España eligió 14 (C).
-14 años (A) es la opción española; 16 (D), la regla general del RGPD; 12 (B) queda por debajo del mínimo permitido.
+EXP: <b>Teoría.</b> Artículo 8 RGPD: en servicios de la sociedad de la información, el menor consiente por sí solo desde los <i>16 años</i>; los Estados pueden rebajar esa edad por ley hasta un <i>mínimo de 13</i>. España eligió 14 (art. 7 LOPDGDD).
+
+<b>Por qué la C.</b> El mínimo permitido son 13 años.
+
+<ul><li><b>A:</b> 14 es la opción española.</li><li><b>B:</b> 12 queda por debajo del mínimo.</li><li><b>D:</b> 16 es la regla general.</li></ul>
 
 ### 228
 Q: ¿Quién puede ejercer en nombre de un menor de catorce años los derechos de acceso, rectificación, oposición y demás?
@@ -25,8 +31,11 @@ B) El centro educativo
 C) El Ministerio Fiscal en todo caso
 D) Nadie hasta que cumpla catorce años
 ANS: A
-EXP: El artículo 12.6 permite a los titulares de la patria potestad ejercer en nombre de los menores de catorce años los derechos de acceso, rectificación, oposición y cualesquiera otros (A).
-El centro (B) no los ejerce; el Ministerio Fiscal (C) interviene en otros supuestos; y sí pueden ejercerse (D).
+EXP: <b>Teoría.</b> Los derechos son <i>personalísimos</i>: los ejerce el afectado, directamente o por representante legal o voluntario (art. 12.1 LOPDGDD). Para los <i>menores de catorce años</i>, el artículo 12.6 permite que los ejerzan en su nombre los <i>titulares de la patria potestad</i> (o tutela).
+
+<b>Por qué la A.</b> Titulares de la patria potestad.
+
+<ul><li><b>B:</b> el centro educativo no representa al menor.</li><li><b>C:</b> el Ministerio Fiscal interviene en otros supuestos.</li><li><b>D:</b> sí pueden ejercerse antes de los 14.</li></ul>
 
 ### 229
 Q: ¿Qué artículos de la LOSU cita el temario como fundamento de la competencia de las universidades para tratar datos en interés público?
@@ -35,8 +44,11 @@ B) El art. 2.1 (la educación superior como servicio público) y el art. 3.2 (ve
 C) El art. 76 (complementos).
 D) El art. 87 (retribuciones laborales).
 ANS: B
-EXP: La LOSU configura la educación superior como servicio público (art. 2.1) e incluye en la autonomía la verificación de los conocimientos (art. 3.2), lo que da la competencia del art. 8.2 LOPDGDD (B).
-Los arts. 69 (A), 76 (C) y 87 (D) tratan de la acreditación y de las retribuciones del profesorado.
+EXP: <b>Teoría.</b> El artículo 8.2 LOPDGDD exige que la base de interés público derive de una <i>competencia atribuida por norma con rango de ley</i>. Para las universidades, el temario cita la <i>LOSU</i>: <i>art. 2.1</i> (la educación superior como servicio público) y <i>art. 3.2</i> (la autonomía incluye la verificación de los conocimientos del estudiantado).
+
+<b>Por qué la B.</b> Arts. 2.1 y 3.2 LOSU.
+
+<ul><li><b>A:</b> el art. 69 trata de la acreditación del profesorado.</li><li><b>C:</b> el art. 76 trata de complementos.</li><li><b>D:</b> el art. 87 trata de retribuciones.</li></ul>
 
 ### 230
 Q: ¿Cuántos supuestos enumera el artículo 9.2 del RGPD para levantar la prohibición de tratar categorías especiales de datos?
@@ -45,8 +57,11 @@ B) Siete
 C) Cuatro
 D) Diez
 ANS: D
-EXP: El artículo 9.2 recoge diez supuestos, de la letra a) (consentimiento explícito) a la j) (archivo, investigación y estadística) (D).
-Seis (A) son las bases del art. 6.1; siete (B), los principios del art. 5; cuatro (C) no corresponde.
+EXP: <b>Teoría.</b> El artículo 9.2 RGPD levanta la prohibición de tratar categorías especiales en <i>diez supuestos</i>, letras a) a j): a) consentimiento explícito; b) obligaciones laborales; c) intereses vitales sin capacidad de consentir; d) fundaciones y asociaciones; e) datos hechos manifiestamente públicos; f) reclamaciones; g) interés público esencial; h) medicina preventiva o laboral; i) salud pública; j) archivo, investigación o estadística.
+
+<b>Por qué la D.</b> Diez supuestos (a–j).
+
+<ul><li><b>A:</b> seis son las bases del art. 6.1.</li><li><b>B:</b> siete son los principios del art. 5.</li><li><b>C:</b> cuatro no corresponde.</li></ul>
 
 ### 231
 Q: ¿Qué letra del artículo 9.2 del RGPD permite tratar categorías especiales cuando el interesado ha hecho manifiestamente públicos los datos?
@@ -55,8 +70,11 @@ B) La letra a)
 C) La letra g)
 D) La letra j)
 ANS: A
-EXP: La letra e) se refiere a los datos que el interesado ha hecho manifiestamente públicos (A).
-La a) (B) es el consentimiento explícito; la g) (C), el interés público esencial; la j) (D), los fines de archivo, investigación o estadísticos.
+EXP: <b>Teoría.</b> Letras clave del art. 9.2 RGPD: <i>a)</i> consentimiento explícito; <i>e)</i> datos que el interesado ha hecho <i>manifiestamente públicos</i>; <i>g)</i> interés público esencial; <i>j)</i> archivo, investigación o estadística.
+
+<b>Por qué la A.</b> La letra e).
+
+<ul><li><b>B:</b> la a) es el consentimiento explícito.</li><li><b>C:</b> la g) es el interés público esencial.</li><li><b>D:</b> la j) es archivo, investigación y estadística.</li></ul>
 
 ### 232
 Q: Según el artículo 9.2 de la LOPDGDD, ¿qué exigen los tratamientos de las letras g), h) e i) del artículo 9.2 del RGPD fundados en el Derecho español?
@@ -65,8 +83,11 @@ B) Una autorización judicial.
 C) Estar amparados en una norma con rango de ley, que podrá establecer requisitos adicionales.
 D) La inscripción en la Agencia.
 ANS: C
-EXP: El interés público esencial, la medicina preventiva o laboral y la salud pública fundados en el Derecho español requieren una norma con rango de ley (C).
-No requieren consentimiento (A), autorización judicial (B) ni inscripción (D).
+EXP: <b>Teoría.</b> Artículo 9.2 LOPDGDD: los tratamientos de categorías especiales basados en las letras <i>g) interés público esencial</i>, <i>h) medicina preventiva o laboral</i> e <i>i) salud pública</i> del art. 9.2 RGPD, cuando se funden en Derecho español, deben estar amparados en una <i>norma con rango de ley</i>, que puede añadir requisitos de seguridad y confidencialidad.
+
+<b>Por qué la C.</b> Norma con rango de ley.
+
+<ul><li><b>A:</b> no requieren consentimiento.</li><li><b>B:</b> no requieren autorización judicial.</li><li><b>D:</b> no hay inscripción.</li></ul>
 
 ### 233
 Q: Fuera de los supuestos con base legal, ¿quién puede tratar datos de condenas e infracciones penales según el artículo 10.3 de la LOPDGDD?
@@ -75,8 +96,11 @@ B) Las universidades para sus encuestas.
 C) Los medios de comunicación sin límite.
 D) Los abogados y procuradores, para recoger la información de sus clientes en el ejercicio de sus funciones.
 ANS: D
-EXP: Fuera de los casos amparados por normas de rango legal, solo los abogados y procuradores pueden tratar esos datos para el ejercicio de sus funciones (D).
-Las opciones (A), (B) y (C) no figuran entre los supuestos del artículo 10.
+EXP: <b>Teoría.</b> Artículo 10 LOPDGDD (datos penales): solo pueden tratarse si lo ampara el Derecho de la Unión, la LO 7/2021 u otra norma con rango de ley. Fuera de esos casos, el 10.3 solo permite que <i>abogados y procuradores</i> recojan la información de sus clientes para el ejercicio de sus funciones.
+
+<b>Por qué la D.</b> Abogados y procuradores.
+
+<ul><li><b>A:</b> el interés legítimo de una empresa no basta.</li><li><b>B:</b> las encuestas universitarias no están previstas.</li><li><b>C:</b> los medios no figuran en el artículo 10.</li></ul>
 
 ### 234
 Q: Según la disposición adicional duodécima de la LOPDGDD, ¿qué pueden tratar los registros de personal del sector público?
@@ -85,8 +109,11 @@ B) Cualquier dato de salud sin límite.
 C) Los datos de afiliación sindical para hacer perfiles.
 D) Ningún dato sancionador.
 ANS: A
-EXP: La disposición adicional duodécima permite a esos registros tratar datos penales y de infracciones y sanciones administrativas, limitándose a los estrictamente necesarios (A).
-Las opciones (B) y (C) carecen de límites que la ley exige; la (D) contradice la disposición.
+EXP: <b>Teoría.</b> Disposición adicional duodécima LOPDGDD: los <i>registros de personal del sector público</i> pueden tratar datos de <i>infracciones y condenas penales</i> e <i>infracciones y sanciones administrativas</i>, limitándose a los <i>estrictamente necesarios</i> para sus fines (minimización).
+
+<b>Por qué la A.</b> Datos sancionadores estrictamente necesarios.
+
+<ul><li><b>B:</b> la salud sin límites vulnera la minimización.</li><li><b>C:</b> perfiles de afiliación sindical no están amparados.</li><li><b>D:</b> contradice la disposición.</li></ul>
 
 ### 235
 Q: Cuando los datos no se obtienen del propio interesado, ¿en qué caso no hace falta informarle según el artículo 14 del RGPD?
@@ -95,8 +122,11 @@ B) Cuando resulte imposible o exija un esfuerzo desproporcionado, en particular 
 C) Cuando los datos sean de categoría especial.
 D) Nunca hay excepciones.
 ANS: B
-EXP: El art. 14 exime cuando informar sea imposible o exija un esfuerzo desproporcionado, cuando la obtención esté establecida por el Derecho o cuando el interesado ya disponga de la información (B).
-Ser universidad (A) no exime; los datos especiales (C) no son una excepción; y sí hay excepciones (D).
+EXP: <b>Teoría.</b> Artículo 14.5 RGPD: si los datos no proceden del interesado, no hay que informarle cuando ya dispone de la información, cuando informar sea <i>imposible o exija un esfuerzo desproporcionado</i> (en particular en archivo, investigación o estadística), o cuando la obtención esté expresamente establecida por el Derecho.
+
+<b>Por qué la B.</b> Imposibilidad o esfuerzo desproporcionado.
+
+<ul><li><b>A:</b> ser universidad no exime.</li><li><b>C:</b> los datos especiales no son excepción.</li><li><b>D:</b> sí hay excepciones.</li></ul>
 
 ### 236
 Q: Si el responsable decide no dar curso a la solicitud de un derecho, ¿qué debe hacer según el artículo 12.4 del RGPD?
@@ -105,8 +135,11 @@ B) Remitirla a la Agencia.
 C) Informar al interesado sin dilación, y a más tardar en un mes, de las razones y de la posibilidad de reclamar ante la autoridad y de acudir a los tribunales.
 D) Esperar a que el interesado la reitere.
 ANS: C
-EXP: Si no da curso a la solicitud, el responsable debe informar en un mes como máximo de los motivos y de las vías de reclamación administrativa y judicial (C).
-No puede archivarla sin más (A), no la remite a la Agencia (B) ni espera una reiteración (D).
+EXP: <b>Teoría.</b> Artículo 12.4 RGPD: si el responsable <i>no da curso</i> a la solicitud, informa al interesado sin dilación y <i>a más tardar en un mes</i> de las <i>razones</i> y de la posibilidad de <i>reclamar ante la autoridad</i> de control y de ejercer acciones judiciales. Nunca se deja una solicitud sin respuesta.
+
+<b>Por qué la C.</b> Motivos y vías de reclamación en un mes.
+
+<ul><li><b>A:</b> no puede archivarla sin más.</li><li><b>B:</b> no se remite a la Agencia.</li><li><b>D:</b> no se espera a que la reitere.</li></ul>
 
 ### 237
 Q: ¿Puede el encargado del tratamiento tramitar las solicitudes de ejercicio de derechos?
@@ -115,8 +148,11 @@ B) Sí, siempre, sin necesidad de acuerdo.
 C) Solo si es una administración pública.
 D) Sí, por cuenta del responsable, si así lo establece el contrato o acto jurídico que les vincule (art. 12.3 LOPDGDD).
 ANS: D
-EXP: Los derechos se ejercen ante el responsable, pero el encargado puede tramitar las solicitudes por su cuenta si lo prevé el contrato o acto jurídico que los vincula (D).
-La (A) y la (B) son extremas; la (C) añade una condición que la ley no recoge.
+EXP: <b>Teoría.</b> Los derechos se ejercen ante el <i>responsable</i>, pero el artículo 12.3 LOPDGDD permite que el <i>encargado</i> tramite las solicitudes <i>por cuenta del responsable</i> si así lo establece el contrato o acto jurídico que los vincula.
+
+<b>Por qué la D.</b> Sí, si lo prevé el contrato.
+
+<ul><li><b>A:</b> es posible si el contrato lo prevé.</li><li><b>B:</b> necesita previsión contractual.</li><li><b>C:</b> la ley no exige que sea una Administración.</li></ul>
 
 ### 238
 Q: En el derecho de acceso, ¿cuántas copias de los datos facilita gratuitamente el responsable?
@@ -125,8 +161,11 @@ B) Ninguna: siempre se cobra.
 C) Tres por año.
 D) Ilimitadas.
 ANS: A
-EXP: El artículo 15.3 RGPD obliga a facilitar una copia de los datos; por cualquier otra puede percibirse un canon razonable basado en los costes administrativos (A).
-Las opciones (B), (C) y (D) no recogen la regla del artículo 15.3.
+EXP: <b>Teoría.</b> Artículo 15.3 RGPD: el responsable facilita <i>una copia</i> de los datos objeto de tratamiento; por <i>cualquier otra copia</i> que pida el interesado puede cobrar un <i>canon razonable</i> basado en los costes administrativos.
+
+<b>Por qué la A.</b> Una gratuita; las demás pueden cobrarse.
+
+<ul><li><b>B:</b> la primera es gratuita.</li><li><b>C:</b> no hay un cupo anual.</li><li><b>D:</b> no son ilimitadas.</li></ul>
 
 ### 239
 Q: Si un responsable trata una gran cantidad de datos de un afectado que pide el acceso sin concretar, ¿qué puede hacer según el artículo 13 de la LOPDGDD?
@@ -135,8 +174,11 @@ B) Pedirle, antes de facilitar la información, que especifique los datos o acti
 C) Cobrarle un canon fijo.
 D) Remitirle al encargado.
 ANS: B
-EXP: Ante una gran cantidad de datos, el responsable puede pedir al afectado que especifique los datos o actividades a que se refiere su solicitud (B).
-No puede denegar el acceso (A), cobrar por ello (C) ni remitirle al encargado (D).
+EXP: <b>Teoría.</b> Artículo 13.1 LOPDGDD: si el responsable trata una <i>gran cantidad de datos</i> del afectado y este pide el acceso sin concretar, puede <i>solicitarle, antes de facilitar la información</i>, que especifique los datos o actividades de tratamiento a que se refiere.
+
+<b>Por qué la B.</b> Pedirle que concrete.
+
+<ul><li><b>A:</b> no puede denegar el acceso.</li><li><b>C:</b> no puede cobrar por ello.</li><li><b>D:</b> no puede remitirle al encargado.</li></ul>
 
 ### 240
 Q: Un afectado elige para ejercer el acceso un medio distinto del ofrecido que supone un coste desproporcionado. ¿Qué consecuencia tiene?
@@ -145,8 +187,11 @@ B) El responsable asume el coste.
 C) La solicitud se considera excesiva y el afectado asume el exceso de costes.
 D) Se transforma en una reclamación ante la Agencia.
 ANS: C
-EXP: El artículo 13 de la LOPDGDD considera excesiva esa solicitud y hace que el afectado asuma el exceso de costes (C).
-No se inadmite (A), el responsable no asume el exceso (B) y no se convierte en reclamación (D).
+EXP: <b>Teoría.</b> Artículo 13.4 LOPDGDD: si el afectado elige un medio distinto del ofrecido y supone un <i>coste desproporcionado</i>, la solicitud se considera <i>excesiva</i> y el afectado asume el <i>exceso de costes</i>; el responsable solo debe satisfacer el acceso sin dilaciones indebidas.
+
+<b>Por qué la C.</b> Solicitud excesiva y el afectado paga el exceso.
+
+<ul><li><b>A:</b> no se inadmite.</li><li><b>B:</b> el responsable no asume el exceso.</li><li><b>D:</b> no se convierte en reclamación.</li></ul>
 
 ### 241
 Q: Un estudiante pide copia de todo el expediente administrativo de un procedimiento selectivo en el que es interesado. ¿Por qué norma se rige ese acceso?
@@ -155,8 +200,11 @@ B) Por el artículo 53 de la Ley 39/2015, no por el derecho de acceso del RGPD.
 C) Por la Ley 12/1989 de la Función Estadística Pública.
 D) Por el artículo 96 de la LOPDGDD.
 ANS: B
-EXP: El acceso al expediente como interesado se rige por el artículo 53 de la Ley 39/2015; el RGPD solo da acceso a los propios datos y la Ley 19/2013, a la información pública (B).
-La (A) confunde los tres derechos; la Ley 12/1989 (C) regula la estadística; el art. 96 (D), el testamento digital.
+EXP: <b>Teoría.</b> Tres accesos distintos: el <i>art. 15 RGPD</i> da acceso a los <i>propios datos</i>; el <i>art. 53 Ley 39/2015</i>, al <i>expediente</i> de un procedimiento en el que se es interesado; la <i>Ley 19/2013</i>, a la <i>información pública</i>. Pedir copia del expediente selectivo como interesado es el segundo.
+
+<b>Por qué la B.</b> Artículo 53 de la Ley 39/2015.
+
+<ul><li><b>A:</b> confunde los tres derechos.</li><li><b>C:</b> la Ley 12/1989 regula la estadística.</li><li><b>D:</b> el art. 96 es el testamento digital.</li></ul>
 
 ### 242
 Q: Cuando la supresión deriva de la oposición a la mercadotecnia directa, ¿qué puede conservar el responsable según el artículo 15.2 de la LOPDGDD?
@@ -165,8 +213,11 @@ B) Nada.
 C) Los datos de consumo del afectado.
 D) Los datos identificativos necesarios para impedir tratamientos futuros con ese fin.
 ANS: D
-EXP: El responsable puede conservar los datos identificativos imprescindibles para no volver a dirigir publicidad al afectado (D).
-No puede conservarlos todos (A) ni los de consumo (C), y la ley sí permite conservar esos datos mínimos (B).
+EXP: <b>Teoría.</b> Artículo 15.2 LOPDGDD: cuando la supresión deriva de la <i>oposición a la mercadotecnia directa</i>, el responsable puede conservar los <i>datos identificativos</i> necesarios para <i>impedir tratamientos futuros</i> con ese fin (una lista de exclusión interna).
+
+<b>Por qué la D.</b> Datos identificativos mínimos para no volver a enviarle publicidad.
+
+<ul><li><b>A:</b> no puede conservarlos todos.</li><li><b>B:</b> la ley sí permite conservar esos datos mínimos.</li><li><b>C:</b> los de consumo no.</li></ul>
 
 ### 243
 Q: ¿En cuál de estos casos NO se aplica el derecho de supresión según el artículo 17.3 del RGPD?
@@ -175,8 +226,11 @@ B) Cuando el interesado retire el consentimiento y no haya otra base.
 C) Cuando los datos se hayan tratado ilícitamente.
 D) Cuando los datos ya no sean necesarios.
 ANS: A
-EXP: El artículo 17.3 excluye la supresión, entre otros casos, cuando el tratamiento sea necesario por razones de salud pública (A).
-Las opciones (B), (C) y (D) son, al contrario, supuestos en que procede la supresión (art. 17.1).
+EXP: <b>Teoría.</b> Artículo 17 RGPD. Supuestos de supresión (17.1): datos innecesarios, retirada del consentimiento sin otra base, oposición estimada, tratamiento ilícito… Excepciones (17.3): libertad de expresión, obligación legal o interés público, <i>razones de salud pública</i>, archivo/investigación/estadística, reclamaciones.
+
+<b>Por qué la A.</b> La salud pública es una excepción del 17.3.
+
+<ul><li><b>B:</b> es un supuesto en que procede suprimir.</li><li><b>C:</b> también.</li><li><b>D:</b> también.</li></ul>
 
 ### 244
 Q: ¿Cómo define el artículo 4.3 del RGPD la limitación del tratamiento?
@@ -185,8 +239,11 @@ B) Como la identificación y reserva de los datos para impedir su tratamiento.
 C) Como el marcado de los datos conservados con el fin de limitar su tratamiento en el futuro.
 D) Como la anonimización de los datos.
 ANS: C
-EXP: La limitación es el «marcado» de los datos conservados para limitar su tratamiento futuro: se conservan, pero no se usan (C).
-La destrucción (A) es posterior al bloqueo; la (B) es la definición del bloqueo del art. 32 LOPDGDD; la anonimización (D) es otra técnica.
+EXP: <b>Teoría.</b> <i>Limitación</i> (art. 4.3 RGPD): <i>marcado</i> de los datos conservados para limitar su tratamiento futuro; se conservan pero no se usan. <i>Bloqueo</i> (art. 32 LOPDGDD): identificación y reserva para impedir el tratamiento, hasta la prescripción. Son figuras diferentes.
+
+<b>Por qué la C.</b> Es la definición del 4.3.
+
+<ul><li><b>A:</b> la destrucción no es limitación.</li><li><b>B:</b> es la definición del bloqueo.</li><li><b>D:</b> la anonimización es otra técnica.</li></ul>
 
 ### 245
 Q: El tratamiento es ilícito, pero el interesado se opone a la supresión de sus datos. ¿Qué puede pedir?
@@ -195,8 +252,11 @@ B) La portabilidad.
 C) Una indemnización automática.
 D) Nada.
 ANS: A
-EXP: Uno de los cuatro supuestos del artículo 18 RGPD es que el tratamiento sea ilícito y el interesado se oponga a la supresión y pida en su lugar la limitación (A).
-La portabilidad (B) exige consentimiento o contrato; la indemnización (C) no es automática; y sí puede pedir algo (D).
+EXP: <b>Teoría.</b> Supuestos de limitación (art. 18 RGPD): exactitud impugnada; <i>tratamiento ilícito con oposición del interesado a la supresión</i>, que pide limitar; datos necesarios para reclamaciones; verificación de una oposición. Permite conservar datos que el interesado quiere preservar sin que se sigan usando.
+
+<b>Por qué la A.</b> Puede pedir limitar en lugar de suprimir.
+
+<ul><li><b>B:</b> la portabilidad exige consentimiento o contrato.</li><li><b>C:</b> la indemnización no es automática.</li><li><b>D:</b> sí puede pedir algo.</li></ul>
 
 ### 246
 Q: Mientras los datos están limitados, ¿para qué pueden tratarse, además de conservarse?
@@ -205,8 +265,11 @@ B) Para enviar publicidad.
 C) Para elaborar perfiles.
 D) Con el consentimiento del interesado, para reclamaciones, para proteger los derechos de otra persona o por razones de interés público importante.
 ANS: D
-EXP: Durante la limitación los datos solo pueden tratarse con consentimiento, para reclamaciones, para proteger derechos ajenos o por un interés público importante (D).
-Las opciones (A), (B) y (C) ignoran el carácter restrictivo de la limitación.
+EXP: <b>Teoría.</b> Artículo 18.2 RGPD: los datos limitados solo pueden, además de conservarse, tratarse con el <i>consentimiento</i> del interesado, para <i>reclamaciones</i>, para proteger los <i>derechos de otra persona</i> o por razones de <i>interés público importante</i>.
+
+<b>Por qué la D.</b> Esos cuatro usos.
+
+<ul><li><b>A:</b> no vale cualquier finalidad.</li><li><b>B:</b> la publicidad no está permitida.</li><li><b>C:</b> los perfiles tampoco.</li></ul>
 
 ### 247
 Q: ¿En qué formato debe recibir los datos el interesado que ejerce la portabilidad?
@@ -215,8 +278,11 @@ B) En un formato estructurado, de uso común y lectura mecánica.
 C) En el formato propio del responsable.
 D) Solo en PDF.
 ANS: B
-EXP: El artículo 20 RGPD exige un formato estructurado, de uso común y de lectura mecánica, que permita transmitir los datos a otro responsable (B).
-El papel (A), un formato propietario (C) o un PDF (D) no garantizan la reutilización.
+EXP: <b>Teoría.</b> La <i>portabilidad</i> (art. 20 RGPD) busca la reutilización: el interesado recibe sus datos en un formato <i>estructurado, de uso común y de lectura mecánica</i>, y puede transmitirlos a otro responsable o pedir la transmisión directa si es técnicamente posible.
+
+<b>Por qué la B.</b> Estructurado, de uso común y lectura mecánica.
+
+<ul><li><b>A:</b> el papel no se procesa mecánicamente.</li><li><b>C:</b> un formato propio impide reutilizar.</li><li><b>D:</b> un PDF no es estructurado.</li></ul>
 
 ### 248
 Q: Una persona se opone a que sus datos se usen en un estudio estadístico de la universidad. Según el artículo 21.6 del RGPD:
@@ -225,8 +291,11 @@ B) nunca cabe oposición en fines estadísticos.
 C) puede oponerse salvo que el tratamiento sea necesario para el cumplimiento de una misión realizada por razones de interés público.
 D) debe pedir primero la portabilidad.
 ANS: C
-EXP: En tratamientos con fines de investigación o estadísticos el interesado puede oponerse, salvo que sea necesario para una misión realizada por razones de interés público (C).
-La oposición incondicionada (A) es la de la mercadotecnia directa; la (B) es falsa; la (D) carece de sentido.
+EXP: <b>Teoría.</b> Artículo 21.6 RGPD: en tratamientos con <i>fines de investigación o estadísticos</i>, el interesado puede oponerse por su situación particular, <i>salvo que el tratamiento sea necesario para una misión realizada por razones de interés público</i>. La oposición incondicionada es solo frente a la mercadotecnia directa.
+
+<b>Por qué la C.</b> Puede oponerse, salvo misión de interés público.
+
+<ul><li><b>A:</b> incondicionada es solo en mercadotecnia.</li><li><b>B:</b> sí cabe oposición.</li><li><b>D:</b> no hay que pedir primero la portabilidad.</li></ul>
 
 ### 249
 Q: ¿Qué derechos permite excepcionar el artículo 89 del RGPD en tratamientos con fines de investigación o estadísticos, cuando sea probable que imposibiliten u obstaculicen gravemente esos fines?
@@ -235,8 +304,11 @@ B) Solo el de información.
 C) Los de portabilidad y supresión.
 D) Ninguno.
 ANS: A
-EXP: El artículo 89 permite excepcionar los derechos de acceso, rectificación, limitación y oposición en esos tratamientos (A).
-Las opciones (B), (C) y (D) no corresponden a la lista del artículo 89.
+EXP: <b>Teoría.</b> Artículo 89 RGPD: en tratamientos con fines de investigación o estadísticos, el Derecho de la Unión o nacional puede establecer excepciones a los derechos de <i>acceso (15), rectificación (16), limitación (18) y oposición (21)</i> cuando sea probable que imposibiliten u obstaculicen gravemente esos fines. Los organismos estadísticos pueden además denegar solicitudes amparadas por el secreto estadístico.
+
+<b>Por qué la A.</b> Arts. 15, 16, 18 y 21.
+
+<ul><li><b>B:</b> no se limita a la información.</li><li><b>C:</b> portabilidad y supresión no son la lista del art. 89.</li><li><b>D:</b> sí permite excepciones.</li></ul>
 
 ### 250
 Q: ¿Qué permite el artículo 23 del RGPD respecto de los derechos de los interesados?
@@ -245,5 +317,8 @@ B) Que se cobren siempre.
 C) Que los ejerza solo el delegado.
 D) Que una medida legislativa los limite para salvaguardar, entre otros fines, la seguridad pública, la prevención de infracciones penales o los derechos de otros.
 ANS: D
-EXP: Los derechos no son absolutos: el art. 23 permite que una medida legislativa los limite para salvaguardar fines como la seguridad pública o los derechos de terceros (D).
-El responsable no puede suspenderlos a su voluntad (A); son gratuitos como regla (B); los ejerce el interesado (C).
+EXP: <b>Teoría.</b> Los derechos no son absolutos. El artículo 23 RGPD permite que una <i>medida legislativa</i> los limite para salvaguardar, entre otros fines, la <i>seguridad pública</i>, la <i>prevención de infracciones penales</i> o la <i>protección de los derechos de otros</i>.
+
+<b>Por qué la D.</b> Limitación por ley para esos fines.
+
+<ul><li><b>A:</b> el responsable no puede suspenderlos a voluntad.</li><li><b>B:</b> son gratuitos como regla.</li><li><b>C:</b> los ejerce el interesado.</li></ul>

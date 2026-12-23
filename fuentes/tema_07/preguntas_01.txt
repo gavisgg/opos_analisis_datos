@@ -5,8 +5,14 @@ B) Un estadístico, porque se calcula con los datos de una muestra.
 C) Un parámetro, porque la encuesta se envió a toda la población.
 D) Una variable estadística cuantitativa continua.
 ANS: B
-EXP: Las 900 personas que han respondido son una muestra de las 4.000, y toda medida calculada con datos muestrales es un estadístico (B). Cambiaría si hubiera respondido otro grupo.
-La A es falsa: resumir datos lo hacen ambos; lo que distingue al parámetro es referirse a la población completa. La C confunde a quién se envió con quién respondió. La D confunde la variable (la satisfacción de cada persona) con una medida que la resume.
+EXP: <b>Teoría.</b> Hay que distinguir dos pares de conceptos:
+<i>población</i> (tamaño N): el conjunto completo; un número que la resume es un <i>parámetro</i> (μ, σ), fijo y normalmente desconocido;
+<i>muestra</i> (tamaño n): la parte que se observa; un número calculado con ella es un <i>estadístico</i> (\(\bar{x}\), s), conocido y variable de una muestra a otra.
+Regla para recordarlo: Parámetro–Población; eStadístico–mueStra.
+
+<b>Por qué la B.</b> Quienes han respondido (900) son una muestra de los 4.000, así que la media es un estadístico.
+
+<ul><li><b>A:</b> lo que distingue al parámetro es que se refiere a toda la población, no que resuma datos.</li><li><b>C:</b> lo que cuenta es quién responde, no a quién se envía la encuesta.</li><li><b>D:</b> la variable es la satisfacción de cada persona; la media es un resumen de esa variable.</li></ul>
 
 ### 2
 Q: ¿Cuál de las siguientes variables es cuantitativa discreta?
@@ -15,8 +21,14 @@ B) La titulación en la que se está matriculado.
 C) El grado de acuerdo con una afirmación, de «nada» a «mucho».
 D) El número de asignaturas matriculadas.
 ANS: D
-EXP: El número de asignaturas se obtiene contando y solo toma valores aislados (0, 1, 2…): es cuantitativa discreta (D).
-La A es cuantitativa continua: entre dos tiempos cualesquiera siempre cabe otro intermedio. La B es cualitativa nominal, porque sus modalidades son categorías sin orden. La C es cualitativa ordinal: hay orden entre las categorías, pero no una cantidad medida.
+EXP: <b>Teoría.</b> Hay dos tipos de variables:
+<i>cualitativa</i>: toma categorías, que pueden ser nominales (sin orden) u ordinales (con orden);
+<i>cuantitativa</i>: toma números, que pueden ser discretos o continuos.
+Las <i>discretas</i> surgen de <i>contar</i> y toman valores aislados. Las <i>continuas</i> surgen de <i>medir</i>: entre dos valores siempre cabe otro.
+
+<b>Por qué la D.</b> Las asignaturas se cuentan (0, 1, 2…), así que es cuantitativa discreta.
+
+<ul><li><b>A:</b> el tiempo se mide, así que es continua.</li><li><b>B:</b> la titulación es cualitativa nominal.</li><li><b>C:</b> el grado de acuerdo es cualitativo ordinal.</li></ul>
 
 ### 3
 Q: La temperatura en grados centígrados se mide en una escala:
@@ -25,8 +37,16 @@ B) De razón, porque admite decimales.
 C) Ordinal, porque solo permite decir qué día hace más calor.
 D) De razón, porque existe el valor cero.
 ANS: A
-EXP: En grados centígrados tiene sentido la diferencia (de 10 a 20 hay lo mismo que de 20 a 30), pero el 0 es un convenio y no significa «ausencia de temperatura»; por eso 20 °C no es «el doble de calor» que 10 °C. Es una escala de intervalo (A).
-La B es falsa: los decimales no definen la escala. La C se queda corta, porque las diferencias también son interpretables. La D confunde que exista un cero con que el cero sea absoluto.
+EXP: <b>Teoría.</b> Escalas de Stevens (NOIR):
+<i>nominal</i>: igual o distinto;
+<i>ordinal</i>: además, orden;
+<i>de intervalo</i>: además, las diferencias tienen sentido, pero el <i>cero es arbitrario</i>;
+<i>de razón</i>: además, hay cero absoluto y los cocientes tienen sentido.
+°C y °F son de intervalo; los kelvin, de razón.
+
+<b>Por qué la A.</b> En °C las diferencias tienen sentido, pero 0 °C no es ausencia de temperatura: 20 °C no es «el doble» que 10 °C.
+
+<ul><li><b>B:</b> que haya decimales no define la escala.</li><li><b>C:</b> además del orden, las diferencias tienen sentido.</li><li><b>D:</b> que exista un cero no basta: tiene que ser un cero absoluto.</li></ul>
 
 ### 4
 Q: ¿Qué medida de tendencia central es válida para una variable medida en escala nominal?
@@ -35,8 +55,15 @@ B) La mediana.
 C) La moda.
 D) La media geométrica.
 ANS: C
-EXP: En una escala nominal solo se puede decir si dos individuos pertenecen o no a la misma categoría; basta con contar para hallar la categoría más frecuente, la moda (C).
-La A necesita sumar valores, es decir, escala de intervalo como mínimo. La B necesita ordenar los datos, lo que exige escala ordinal. La D exige escala de razón, porque se basa en multiplicaciones y proporciones.
+EXP: <b>Teoría.</b> Medida de tendencia central válida según la escala:
+<i>moda</i>: desde la nominal. Es la <i>única válida en escala nominal</i>;
+<i>mediana</i>: desde la ordinal, porque exige ordenar;
+<i>media</i>: desde la de intervalo, porque exige sumar;
+<i>media geométrica</i>: solo en la de razón.
+
+<b>Por qué la C.</b> La moda solo exige contar.
+
+<ul><li><b>A:</b> la media exige al menos escala de intervalo.</li><li><b>B:</b> la mediana exige ordenar.</li><li><b>D:</b> la media geométrica exige escala de razón.</li></ul>
 
 ### 5
 Q: En una variable con escala de razón es correcto afirmar que:
@@ -45,8 +72,11 @@ B) Solo se permiten la moda y la mediana.
 C) El cero se fija de forma arbitraria.
 D) El cociente entre dos valores tiene significado.
 ANS: D
-EXP: La escala de razón tiene cero absoluto, y por eso los cocientes son interpretables: 120 créditos son el doble que 60 (D).
-La A es falsa: hereda todas las operaciones de las escalas inferiores, incluida la resta. La B describe lo que permite una escala ordinal. La C define precisamente la escala de intervalo, no la de razón.
+EXP: <b>Teoría.</b> La <i>escala de razón</i> tiene todo lo de las anteriores y además un <i>cero absoluto</i>, que significa ausencia de la característica. Por eso los <i>cocientes</i> tienen sentido: 40 años es el doble que 20, y 6 créditos son la mitad que 12. Las escalas son acumulativas: la de razón admite todos los estadísticos.
+
+<b>Por qué la D.</b> El cociente tiene significado.
+
+<ul><li><b>A:</b> la escala de razón también admite diferencias.</li><li><b>B:</b> limitarse a la moda y la mediana es propio de la ordinal.</li><li><b>C:</b> un cero arbitrario define la escala de intervalo.</li></ul>
 
 ### 6
 Q: Para \(x_1 = 2,\ x_2 = 5,\ x_3 = 3\), ¿cuánto vale \(\sum x_i^2 - \left(\sum x_i\right)^2\)?
@@ -55,8 +85,11 @@ B) 0
 C) 62
 D) 38
 ANS: A
-EXP: \(\sum x_i^2 = 4 + 25 + 9 = 38\) y \(\left(\sum x_i\right)^2 = 10^2 = 100\). La diferencia es \(38 - 100 = -62\) (A).
-La B supone, erróneamente, que la suma de los cuadrados es igual al cuadrado de la suma. La C hace la resta en el orden contrario. La D solo calcula el primer término y olvida restar el segundo.
+EXP: <b>Teoría.</b> \(\sum x_i^2\) significa elevar cada dato al cuadrado y después sumar. \(\left(\sum x_i\right)^2\) significa sumar primero y elevar después. Son <i>distintos</i>, y confundirlos es el error más habitual al calcular varianzas.
+
+<b>Resolución (→ A).</b> \( \sum x_i^2 = 4 + 25 + 9 = 38 \) y \( (\sum x_i)^2 = 10^2 = 100 \). La diferencia es \( 38 - 100 = -62 \).
+
+<ul><li><b>B:</b> trata las dos expresiones como si fueran iguales.</li><li><b>C:</b> resta en el orden contrario.</li><li><b>D:</b> calcula solo el primer término.</li></ul>
 
 ### 7
 Q: Si \(\sum_{i=1}^{10} x_i = 50\), ¿cuánto vale \(\sum_{i=1}^{10} (2x_i + 3)\)?
@@ -65,8 +98,15 @@ B) 130
 C) 53
 D) 100
 ANS: B
-EXP: El sumatorio se reparte y las constantes salen fuera: \(2\sum x_i + \sum 3 = 2\cdot 50 + 10\cdot 3 = 130\) (B). Sumar una constante diez veces es multiplicarla por diez.
-La A suma el 3 una sola vez. La C olvida el factor 2 y además suma el 3 una única vez. La D olvida por completo la constante 3.
+EXP: <b>Teoría.</b> Tres propiedades del sumatorio:
+una constante sumada n veces: \(\sum c = n\,c\);
+una constante que multiplica sale fuera: \(\sum c\,x_i = c \sum x_i\);
+el sumatorio se reparte en una suma: \(\sum (x_i + y_i) = \sum x_i + \sum y_i\).
+Combinadas: \(\sum (a + b\,x_i) = n\,a + b\sum x_i\).
+
+<b>Resolución (→ B).</b> \( 2 \cdot 50 + 10 \cdot 3 = 100 + 30 = 130 \).
+
+<ul><li><b>A:</b> suma el 3 una sola vez.</li><li><b>C:</b> olvida el 2 y suma el 3 una sola vez.</li><li><b>D:</b> olvida el 3.</li></ul>
 
 ### 8
 Q: En una tabla de 50 datos, el valor \(x_3\) tiene frecuencia absoluta 8 y la frecuencia absoluta acumulada del valor anterior es \(N_2 = 12\). ¿Cuál es la frecuencia relativa acumulada \(F_3\)?
@@ -75,8 +115,16 @@ B) 0,24
 C) 0,40
 D) 20
 ANS: C
-EXP: \(N_3 = N_2 + n_3 = 12 + 8 = 20\) y \(F_3 = N_3/n = 20/50 = 0{,}40\) (C): el 40 % de los datos es menor o igual que \(x_3\).
-La A es \(f_3 = 8/50\), la frecuencia relativa sin acumular. La B es \(F_2 = 12/50\), la del valor anterior. La D es \(N_3\), la acumulada absoluta: una frecuencia relativa no puede superar 1.
+EXP: <b>Teoría.</b> Las cuatro frecuencias:
+<i>absoluta</i> \(n_i\): cuántos tienen ese valor;
+<i>relativa</i> \(f_i = n_i/n\);
+<i>absoluta acumulada</i> \(N_i = N_{i-1} + n_i\): cuántos tienen un valor menor o igual;
+<i>relativa acumulada</i> \(F_i = N_i/n\).
+Una frecuencia relativa está siempre entre 0 y 1.
+
+<b>Resolución (→ C).</b> \( N_3 = 12 + 8 = 20 \) y \( F_3 = 20/50 = 0{,}40 \).
+
+<ul><li><b>A:</b> es \( f_3 \), sin acumular.</li><li><b>B:</b> es \( F_2 \).</li><li><b>D:</b> es \( N_3 \); una frecuencia relativa no puede pasar de 1.</li></ul>
 
 ### 9
 Q: ¿Cuál de estas igualdades se cumple siempre en una tabla de frecuencias con \(k\) valores distintos y \(n\) datos?
@@ -85,8 +133,16 @@ B) \(N_k = 1\)
 C) \(\sum N_i = n\)
 D) \(F_k = 1\)
 ANS: D
-EXP: La última frecuencia relativa acumulada reúne a todos los datos: \(F_k = N_k/n = n/n = 1\) (D).
-La A es falsa porque las frecuencias relativas suman 1; las que suman \(n\) son las absolutas \(n_i\). La B confunde la acumulada absoluta, que termina en \(n\), con la relativa. La C carece de sentido: las acumuladas no se suman, es la última la que vale \(n\).
+EXP: <b>Teoría.</b> Propiedades de las frecuencias:
+\(\sum n_i = n\);
+\(\sum f_i = 1\);
+la última acumulada es el total: <i>\(N_k = n\) y \(F_k = 1\)</i>;
+las acumuladas nunca decrecen;
+las frecuencias simples se recuperan restando acumuladas: \(n_i = N_i - N_{i-1}\).
+
+<b>Por qué la D.</b> \( F_k = N_k/n = n/n = 1 \).
+
+<ul><li><b>A:</b> las relativas suman 1, no n.</li><li><b>B:</b> la acumulada absoluta termina en n, no en 1.</li><li><b>C:</b> las acumuladas no se suman entre sí.</li></ul>
 
 ### 10
 Q: Una encuesta con respuestas de 1 a 5 da las frecuencias absolutas 2, 4, 8, 16 y 10, respectivamente. ¿Qué porcentaje ha respondido 4 o más?
@@ -95,8 +151,15 @@ B) 40 %
 C) 75 %
 D) 26 %
 ANS: A
-EXP: El total es \(2+4+8+16+10 = 40\). Han respondido 4 o 5 \(16 + 10 = 26\) personas: \(26/40 = 0{,}65 = 65\,\%\) (A).
-La B cuenta solo a quienes respondieron exactamente 4 (16/40). La C es el porcentaje acumulado hasta 4, es decir, «4 o menos» (30/40). La D presenta la frecuencia absoluta como si fuera un porcentaje.
+EXP: <b>Teoría.</b> En una tabla de frecuencias:
+la acumulada \(N_i\) cuenta los que tienen un valor «<i>menor o igual</i>» que \(x_i\);
+«al menos \(x_i\)» es \(n - N_{i-1}\);
+«más de \(x_i\)» es \(n - N_i\).
+El porcentaje de respuestas 4 o 5 (top-two box) es el indicador de satisfacción más habitual.
+
+<b>Resolución (→ A).</b> n = 40. Respondieron 4 o 5: 16 + 10 = 26. Porcentaje: 26/40 = 65 %.
+
+<ul><li><b>B:</b> cuenta solo a quienes respondieron 4.</li><li><b>C:</b> es «4 o menos» (30/40).</li><li><b>D:</b> da la frecuencia absoluta como si fuera un porcentaje.</li></ul>
 
 ### 11
 Q: Según la regla de Sturges, \(k \approx 1 + 3{,}322\,\log_{10} n\), ¿cuántos intervalos corresponden aproximadamente a 100 datos?
@@ -105,8 +168,14 @@ B) 5
 C) 8
 D) 33
 ANS: C
-EXP: \(\log_{10} 100 = 2\), de modo que \(k \approx 1 + 3{,}322\cdot 2 = 7{,}644\), que se redondea a 8 (C).
-La A procede de otra regla, la raíz cuadrada del número de datos (\(\sqrt{100} = 10\)), no de la de Sturges. La B resulta de usar un solo 3,322 y redondear al alza. La D multiplica el coeficiente por 10, confundiendo el logaritmo con la raíz.
+EXP: <b>Teoría.</b> Reglas orientativas para el número de intervalos k:
+<i>Sturges</i> (1926): \(k = 1 + 3{,}322 \log_{10} n\);
+raíz cuadrada: \(k = \sqrt{n}\).
+Con muestras pequeñas dan resultados parecidos; con muestras grandes, la raíz cuadrada da muchos más intervalos.
+
+<b>Resolución (→ C).</b> \( 1 + 3{,}322 \cdot 2 = 7{,}64 \approx 8 \).
+
+<ul><li><b>A:</b> aplica la regla de la raíz cuadrada.</li><li><b>B:</b> usa el logaritmo como si valiera 1.</li><li><b>D:</b> multiplica el coeficiente por 10.</li></ul>
 
 ### 12
 Q: ¿Cuál es la marca de clase del intervalo [12, 18)?
@@ -115,8 +184,11 @@ B) 15
 C) 12
 D) 18
 ANS: B
-EXP: La marca de clase es el punto medio del intervalo: \((12 + 18)/2 = 15\) (B). Representa a todos los datos del intervalo en los cálculos.
-La A es la amplitud, \(18 - 12 = 6\). La C y la D son los límites inferior y superior, el primero incluido y el segundo excluido según la notación [12, 18).
+EXP: <b>Teoría.</b> La <i>marca de clase</i> es el <i>punto medio</i> del intervalo: \((L_{\text{inf}} + L_{\text{sup}})/2\). En los cálculos con datos agrupados, sustituye a todos los datos del intervalo, porque se supone que se reparten de forma uniforme. La amplitud es límite superior menos límite inferior.
+
+<b>Resolución (→ B).</b> \( (12 + 18)/2 = 15 \).
+
+<ul><li><b>A:</b> es la amplitud.</li><li><b>C:</b> es el límite inferior.</li><li><b>D:</b> es el límite superior.</li></ul>
 
 ### 13
 Q: En un histograma con intervalos de distinta amplitud, la altura de cada rectángulo debe ser:
@@ -125,8 +197,11 @@ B) La frecuencia acumulada \(N_i\).
 C) La marca de clase.
 D) La densidad de frecuencia \(n_i/a_i\).
 ANS: D
-EXP: En el histograma es el área la que representa la frecuencia. Como área = base × altura, la altura ha de ser frecuencia dividida por amplitud, la densidad (D).
-La A solo es válida si todas las amplitudes son iguales; en otro caso exagera los intervalos anchos. La B corresponde a la ojiva. La C es un valor del eje horizontal, no una altura.
+EXP: <b>Teoría.</b> En un histograma, la frecuencia está representada por el <i>área</i> de cada rectángulo. Como área = base × altura y la base es la amplitud \(a_i\), la altura ha de ser la <i>densidad</i> \(d_i = n_i/a_i\). Si todas las amplitudes son iguales, se puede usar directamente \(n_i\).
+
+<b>Por qué la D.</b> La densidad de frecuencia.
+
+<ul><li><b>A:</b> la frecuencia solo sirve como altura si las amplitudes son iguales; si no, exagera los intervalos anchos.</li><li><b>B:</b> la frecuencia acumulada se representa con la ojiva.</li><li><b>C:</b> la marca de clase está en el eje horizontal.</li></ul>
 
 ### 14
 Q: Un intervalo [20, 25) tiene 40 datos y otro [25, 45) tiene 60. ¿Cuál tiene mayor densidad de frecuencia?
@@ -135,8 +210,11 @@ B) El segundo, con 60 frente a 40.
 C) Tienen la misma.
 D) El segundo, con 3 frente a 8.
 ANS: A
-EXP: Densidad = frecuencia/amplitud. Primero: \(40/5 = 8\); segundo: \(60/20 = 3\). En el primero hay más datos por unidad (A), aunque tenga menos datos en total.
-La B compara frecuencias absolutas sin tener en cuenta que el segundo intervalo es cuatro veces más ancho. La C no responde a ningún cálculo. La D calcula bien los números pero invierte la conclusión.
+EXP: <b>Teoría.</b> La <i>densidad de frecuencia</i> \(d_i = n_i/a_i\) mide cuántos datos hay por unidad de amplitud. Cuando las amplitudes son distintas, sirve para comparar intervalos y para localizar el <i>intervalo modal</i>, que es el de mayor densidad, no el de mayor frecuencia.
+
+<b>Resolución (→ A).</b> Primer intervalo: 40/5 = 8. Segundo intervalo: 60/20 = 3. El primero tiene más densidad.
+
+<ul><li><b>B:</b> compara frecuencias sin tener en cuenta la amplitud.</li><li><b>C:</b> las densidades no son iguales.</li><li><b>D:</b> asigna los valores al revés.</li></ul>
 
 ### 15
 Q: En un diagrama de sectores de 200 encuestas, ¿qué ángulo corresponde a una categoría con 50 respuestas?
@@ -145,8 +223,11 @@ B) 50°
 C) 90°
 D) 72°
 ANS: C
-EXP: El ángulo es la frecuencia relativa por 360°: \(50/200\cdot 360° = 0{,}25\cdot 360° = 90°\) (C), un cuarto del círculo.
-La A da el porcentaje (25 %) como si fueran grados. La B toma directamente la frecuencia absoluta. La D correspondería a una frecuencia relativa de 0,20, es decir, a 40 respuestas.
+EXP: <b>Teoría.</b> En un diagrama de sectores, el ángulo de cada sector es proporcional a su frecuencia: <i>ángulo = \(f_i \cdot 360°\)</i>. Este gráfico solo se recomienda para variables cualitativas con pocas categorías, cuando se quieren mostrar las partes de un todo.
+
+<b>Resolución (→ C).</b> \( 50/200 = 0{,}25 \), y \( 0{,}25 \cdot 360° = 90° \).
+
+<ul><li><b>A:</b> toma el porcentaje como si fueran grados.</li><li><b>B:</b> toma la frecuencia absoluta como si fueran grados.</li><li><b>D:</b> correspondería a una frecuencia relativa de 0,20.</li></ul>
 
 ### 16
 Q: ¿Cuál es la diferencia esencial entre un diagrama de barras y un histograma?
@@ -155,8 +236,13 @@ B) El de barras se usa con variables cualitativas o discretas; el histograma, co
 C) El histograma solo admite frecuencias relativas.
 D) En el de barras, la frecuencia está representada por el área, y en el histograma, por la altura.
 ANS: B
-EXP: Las barras, separadas, representan categorías o valores aislados; los rectángulos del histograma van unidos porque la variable es continua (B).
-La A es falsa: la orientación es una cuestión de estilo. La C también, pues el histograma admite absolutas, relativas o densidades. La D invierte los papeles: en las barras cuenta la altura, y en el histograma, el área.
+EXP: <b>Teoría.</b> Hay dos gráficos de barras que conviene no confundir:
+<i>diagrama de barras</i>: para variables cualitativas o discretas; las barras van <i>separadas</i> y su <i>altura</i> es la frecuencia;
+<i>histograma</i>: para variables <i>continuas agrupadas</i>; los rectángulos van <i>juntos</i> y su <i>área</i> es la frecuencia.
+
+<b>Por qué la B.</b> Las barras son para variables cualitativas o discretas; el histograma, para continuas agrupadas.
+
+<ul><li><b>A:</b> la orientación es una cuestión de estilo.</li><li><b>C:</b> el histograma admite frecuencias absolutas, relativas o densidades.</li><li><b>D:</b> asigna altura y área al revés.</li></ul>
 
 ### 17
 Q: El polígono de frecuencias acumuladas (ojiva) de una variable agrupada en intervalos se dibuja uniendo los puntos situados sobre:
@@ -165,8 +251,14 @@ B) Los límites inferiores de los intervalos.
 C) Los valores de la moda de cada intervalo.
 D) Los extremos superiores de los intervalos.
 ANS: D
-EXP: La frecuencia acumulada \(N_i\) solo se alcanza con seguridad al terminar el intervalo, por lo que cada punto se sitúa sobre el extremo superior (D).
-La A corresponde al polígono de frecuencias simples, que une los puntos medios superiores del histograma. La B atribuiría al principio del intervalo datos que aún no se han acumulado. La C no se utiliza en ningún gráfico de este tipo.
+EXP: <b>Teoría.</b> Cada polígono se apoya en puntos distintos:
+<i>polígono de frecuencias</i>: puntos sobre las <i>marcas de clase</i>, a la altura de cada frecuencia;
+<i>ojiva</i> (frecuencias acumuladas): puntos sobre el <i>límite superior</i> de cada intervalo, porque es al final del intervalo cuando se han acumulado todos sus datos.
+La ojiva no decrece nunca y sirve para leer la mediana y los cuartiles.
+
+<b>Por qué la D.</b> Sobre los extremos superiores.
+
+<ul><li><b>A:</b> las marcas de clase son las del polígono de frecuencias.</li><li><b>B:</b> en el límite inferior aún no se han acumulado los datos del intervalo.</li><li><b>C:</b> no se usa la moda de cada intervalo.</li></ul>
 
 ### 18
 Q: En un diagrama de tallo y hojas, la fila «6 | 1 3 4 4 7» (clave: 6 | 1 = 61) representa:
@@ -175,8 +267,11 @@ B) Seis datos: 6, 1, 3, 4, 4 y 7.
 C) Un dato con frecuencia 6.
 D) Cuatro datos distintos, porque el 4 repetido se cuenta una vez.
 ANS: A
-EXP: El tallo (6) son las decenas y cada hoja, una unidad: cada hoja es un dato. Los cinco son 61, 63, 64, 64 y 67 (A).
-La B cuenta el tallo como un dato más e ignora la clave. La C confunde el tallo con una frecuencia. La D pierde la repetición: el valor 64 aparece dos veces porque hay dos individuos con ese resultado.
+EXP: <b>Teoría.</b> El <i>diagrama de tallo y hojas</i> (Tukey) divide cada dato en dos partes: el <i>tallo</i> (todas las cifras menos la última) y la <i>hoja</i> (la última cifra). <i>Cada hoja es un dato</i>. Conserva los valores originales, los deja ordenados y tiene la forma de un histograma tumbado.
+
+<b>Resolución (→ A).</b> Con el tallo 6 y las hojas 1, 3, 4, 4 y 7, los datos son 61, 63, 64, 64 y 67: cinco datos.
+
+<ul><li><b>B:</b> cuenta el tallo como si fuera un dato.</li><li><b>C:</b> confunde el tallo con una frecuencia.</li><li><b>D:</b> pierde el dato repetido.</li></ul>
 
 ### 19
 Q: En un diagrama de caja, \(Q_1 = 12\) y \(Q_3 = 20\). Con el criterio habitual de \(1{,}5\cdot RIC\), ¿a partir de qué valor un dato alto se considera atípico?
@@ -185,8 +280,14 @@ B) Mayor que 32.
 C) Mayor que 20.
 D) Mayor que 30.
 ANS: B
-EXP: \(RIC = 20 - 12 = 8\); la valla superior es \(Q_3 + 1{,}5\cdot RIC = 20 + 12 = 32\) (B).
-La A suma solo una vez el recorrido intercuartílico. La C toma el propio tercer cuartil, que por definición supera una cuarta parte de los datos. La D suma 10 al tercer cuartil, cantidad que no es 1,5 veces el recorrido intercuartílico (12).
+EXP: <b>Teoría.</b> Criterio de Tukey para detectar atípicos:
+\(RIC = Q_3 - Q_1\);
+<i>vallas</i>: \(Q_1 - 1{,}5 \cdot RIC\) y <i>\(Q_3 + 1{,}5 \cdot RIC\)</i>.
+Un dato fuera de las vallas es atípico. Con 3 · RIC se obtienen las vallas exteriores, que separan los atípicos extremos.
+
+<b>Resolución (→ B).</b> RIC = 8, así que 1,5 · 8 = 12 y la valla superior es 20 + 12 = 32.
+
+<ul><li><b>A:</b> suma un solo RIC.</li><li><b>C:</b> se queda en Q₃.</li><li><b>D:</b> suma 10, que no es 1,5 · RIC.</li></ul>
 
 ### 20
 Q: En un diagrama de caja y bigotes, los bigotes llegan (criterio habitual de Tukey) hasta:
@@ -195,8 +296,15 @@ B) La media más y menos una desviación típica.
 C) El dato más extremo que no sea atípico, a cada lado.
 D) Los percentiles 25 y 75.
 ANS: C
-EXP: Los bigotes terminan en datos reales: el menor y el mayor de los que quedan dentro de las vallas (C). Los que quedan fuera se dibujan como puntos aislados.
-La A es el error más extendido: las vallas son un límite teórico que normalmente no se dibuja. La B mezcla medidas que el diagrama de caja no usa. La D describe los bordes de la caja, no los bigotes.
+EXP: <b>Teoría.</b> Cómo se dibuja un diagrama de caja:
+la <i>caja</i> va de \(Q_1\) a \(Q_3\), con una línea en la mediana;
+los <i>bigotes</i> llegan hasta el <i>dato más alejado que sigue dentro de las vallas</i>, no hasta la valla;
+los <i>atípicos</i> se marcan uno a uno con un punto.
+Las vallas no se dibujan.
+
+<b>Por qué la C.</b> Hasta el dato más extremo que no sea atípico.
+
+<ul><li><b>A:</b> las vallas no se dibujan; el bigote termina en un dato real.</li><li><b>B:</b> el diagrama de caja no usa la media ni la desviación típica.</li><li><b>D:</b> P25 y P75 son los bordes de la caja.</li></ul>
 
 ### 21
 Q: ¿Qué gráfico es el más adecuado para mostrar la evolución de la tasa de respuesta de una encuesta durante los últimos diez cursos?
@@ -205,8 +313,15 @@ B) Un diagrama de sectores.
 C) Un diagrama de tallo y hojas.
 D) Un histograma.
 ANS: A
-EXP: Para una serie temporal se usa un gráfico de líneas: el eje horizontal lleva el tiempo y la pendiente muestra subidas y bajadas (A).
-La B sirve para repartir un total en partes, y las tasas de distintos años no suman un total. La C muestra la distribución de un conjunto pequeño de datos y pierde el orden temporal. La D representa la distribución de una variable continua, no su evolución.
+EXP: <b>Teoría.</b> Qué gráfico usar según el objetivo:
+<i>evolución en el tiempo</i>: <i>gráfico de líneas</i>, con el tiempo en el eje horizontal; muestra la tendencia y las oscilaciones;
+partes de un todo: sectores;
+distribución de una variable continua: histograma;
+pocos datos: tallo y hojas.
+
+<b>Por qué la A.</b> Un gráfico de líneas.
+
+<ul><li><b>B:</b> los sectores reparten un total, y las tasas de distintos años no suman un total.</li><li><b>C:</b> el tallo y hojas pierde el orden temporal.</li><li><b>D:</b> el histograma muestra una distribución, no una evolución.</li></ul>
 
 ### 22
 Q: Un gráfico de barras compara dos valoraciones medias, 3,9 y 4,1, con el eje vertical comenzando en 3,8. ¿Qué efecto produce?
@@ -215,8 +330,11 @@ B) Reduce visualmente la diferencia.
 C) Es obligatorio cuando los valores son próximos.
 D) Exagera visualmente la diferencia: una barra parece el triple de la otra.
 ANS: D
-EXP: Desde 3,8, las alturas visibles son 0,1 y 0,3: la segunda barra parece tres veces mayor, cuando la diferencia real es de un 5 % (D). En las barras, la longitud comunica la cantidad y el eje debe empezar en 0.
-La A ignora que la impresión visual domina sobre la etiqueta. La B dice lo contrario de lo que ocurre. La C es falsa: si interesa el detalle, es preferible un gráfico de puntos.
+EXP: <b>Teoría.</b> En un diagrama de barras, la <i>altura</i> representa la cantidad. Si se trunca el eje vertical, es decir, si no empieza en 0, se <i>exageran las diferencias</i>. Es la manipulación gráfica más común. La impresión visual pesa más que la etiqueta numérica.
+
+<b>Resolución (→ D).</b> Desde 3,8, las alturas visibles son 0,1 y 0,3: una barra parece el triple que la otra, aunque la diferencia real es de un 5 %.
+
+<ul><li><b>A:</b> la impresión visual domina sobre la etiqueta.</li><li><b>B:</b> ocurre lo contrario: la diferencia parece mayor.</li><li><b>C:</b> en un diagrama de barras el eje debe empezar en 0.</li></ul>
 
 ### 23
 Q: Una encuesta pregunta el nivel de satisfacción con las opciones «muy bajo, bajo, medio, alto, muy alto». La variable es:
@@ -225,8 +343,11 @@ B) Cualitativa ordinal.
 C) Cualitativa nominal.
 D) Cuantitativa continua.
 ANS: B
-EXP: Las modalidades son categorías (cualitativa) con un orden natural (ordinal), sin que la distancia entre «bajo» y «medio» tenga que ser igual a la que hay entre «alto» y «muy alto» (B).
-La A confunde que haya un número finito de categorías con contar cantidades. La C olvida el orden. La D exigiría medir una magnitud con infinitos valores posibles.
+EXP: <b>Teoría.</b> Una variable <i>cualitativa ordinal</i> tiene categorías con un <i>orden natural</i>, pero sin una distancia definida entre ellas. Ejemplos: el nivel de satisfacción o un ítem Likert. Admite la moda, la mediana y los cuartiles. En rigor, la media no es adecuada.
+
+<b>Por qué la B.</b> Son categorías con orden.
+
+<ul><li><b>A:</b> tener cinco categorías no significa que se estén contando cantidades.</li><li><b>C:</b> olvida que hay orden.</li><li><b>D:</b> no se mide ninguna magnitud.</li></ul>
 
 ### 24
 Q: En una tabla de intervalos, el 35 % de los datos es menor que 10 y el 80 % es menor que 20. ¿Qué porcentaje está en [10, 20)?
@@ -235,8 +356,11 @@ B) 55 %
 C) 45 %
 D) 20 %
 ANS: C
-EXP: La frecuencia de un intervalo es la diferencia entre las acumuladas de sus extremos: \(80\,\% - 35\,\% = 45\,\%\) (C).
-La A es el porcentaje acumulado hasta 20, que incluye también a los menores de 10. La B no resulta de restar las acumuladas, sino de un error de cálculo. La D es el porcentaje de datos iguales o superiores a 20 (100 − 80).
+EXP: <b>Teoría.</b> La frecuencia de un intervalo es la <i>diferencia entre las acumuladas</i> de sus extremos: \(n_i = N_i - N_{i-1}\). Con porcentajes se razona igual: los datos entre a y b son % (&lt; b) − % (&lt; a).
+
+<b>Resolución (→ C).</b> 80 % − 35 % = 45 %.
+
+<ul><li><b>A:</b> es el porcentaje acumulado hasta 20.</li><li><b>B:</b> no sale de restar las acumuladas.</li><li><b>D:</b> es el porcentaje de datos de 20 en adelante.</li></ul>
 
 ### 25
 Q: Se quiere comparar cómo se distribuyen las respuestas (de 1 a 5) en tres grados con 40, 50 y 400 encuestas. Lo más adecuado es:
@@ -245,5 +369,8 @@ B) Tres pictogramas con símbolos de distinto tamaño.
 C) Una única ojiva con los 490 datos.
 D) Barras apiladas al 100 %, con frecuencias relativas.
 ANS: D
-EXP: Los tamaños son muy distintos, así que solo son comparables los porcentajes; las barras apiladas al 100 % dan a cada grado la misma longitud (D).
-La A haría que el grado de 400 encuestas aplastara visualmente a los otros dos. La B añade la distorsión de las áreas al problema de los tamaños. La C mezcla los tres grados e impide compararlos.
+EXP: <b>Teoría.</b> Para comparar distribuciones de grupos de <i>distinto tamaño</i> hay que usar <i>frecuencias relativas</i>. Las <i>barras apiladas al 100 %</i> dan a cada grupo la misma longitud, y cada tramo es un porcentaje. Es la forma habitual de presentar ítems Likert por grupos.
+
+<b>Por qué la D.</b> Barras al 100 % con porcentajes.
+
+<ul><li><b>A:</b> con frecuencias absolutas, el grupo de 400 aplastaría a los otros dos.</li><li><b>B:</b> los pictogramas de distinto tamaño distorsionan las áreas.</li><li><b>C:</b> una sola ojiva mezcla los tres grupos.</li></ul>

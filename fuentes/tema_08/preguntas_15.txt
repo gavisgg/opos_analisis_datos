@@ -5,8 +5,11 @@ B) Por 7, el número de casos menos uno.
 C) Por 6, el número de casos menos el número de grupos (\(n - g\)).
 D) Por 2, el número de grupos.
 ANS: C
-EXP: En el ejemplo del tema, la covarianza conjunta se obtiene dividiendo por \(n - g = 8 - 2 = 6\) (C): se pierde un grado de libertad por cada grupo al estimar su centroide, igual que los \(n - k\) del ANOVA.
-(A) Dividir por \(n\) no descuenta las medias estimadas. (B) \(n - 1\) es el divisor de la covarianza de una sola muestra, sin grupos. (D) El número de grupos no es el divisor de una covarianza.
+EXP: <b>Teoría.</b> La <i>covarianza conjunta</i> \(S_W\) se obtiene dividiendo la matriz intragrupos W por <i>n − g</i>. Se pierde un grado de libertad por cada grupo, porque se estima su centroide. Es la misma lógica que los n − k gl dentro del ANOVA.
+
+<b>Resolución (→ C).</b> 8 − 2 = 6.
+
+<ul><li><b>A:</b> dividir por n no descuenta las medias estimadas.</li><li><b>B:</b> n − 1 es el divisor de una sola muestra.</li><li><b>D:</b> g no es un divisor.</li></ul>
 
 ### 352
 Q: Con \(g\) grupos y \(p\) variables, el análisis discriminante obtiene hasta \(\min(g-1,\ p)\) funciones. ¿Qué propiedades tienen esas funciones?
@@ -15,8 +18,11 @@ B) Están todas perfectamente correlacionadas.
 C) Todas separan los grupos exactamente igual.
 D) Cada una corresponde a una variable original.
 ANS: A
-EXP: El tema indica que las funciones discriminantes son no correlacionadas y están ordenadas por capacidad de separación: la primera es la que más separa (A). En el ejemplo, la primera explica el 98,4 % y la segunda el 1,6 %.
-(B) Son incorrelacionadas, no correlacionadas. (C) Se ordenan de mayor a menor separación, como muestran sus autovalores (0,998 y 0,017). (D) Cada función es una combinación lineal de todas las variables.
+EXP: <b>Teoría.</b> Con g grupos y p variables se obtienen como máximo min(g − 1, p) funciones discriminantes. Son <i>no correlacionadas</i> y están <i>ordenadas por capacidad de separación</i>, según su autovalor. En el ejemplo del tema, la primera explica el 98,4 % y la segunda, el 1,6 %.
+
+<b>Por qué la A.</b> Incorrelacionadas y ordenadas.
+
+<ul><li><b>B:</b> no están correlacionadas.</li><li><b>C:</b> separan de forma distinta.</li><li><b>D:</b> cada función combina todas las variables.</li></ul>
 
 ### 353
 Q: ¿Qué hipótesis nula se contrasta con la lambda de Wilks en un análisis discriminante?
@@ -25,8 +31,11 @@ B) Que las variables siguen una distribución normal.
 C) Que la matriz de correlaciones es la identidad.
 D) Que los centroides de los grupos son iguales; el estadístico se transforma en una ji cuadrado y se rechaza si el p-valor es pequeño.
 ANS: D
-EXP: En el contraste asociado a la lambda de Wilks, \(H_0\) es que los centroides de los grupos son iguales; se transforma en una χ² y se rechaza si el p-valor es pequeño, lo que indica que las funciones discriminan (D).
-(A) La igualdad de matrices de covarianzas la contrasta la M de Box. (B) La normalidad se comprueba con otras pruebas, como Shapiro–Wilk. (C) Que R sea la identidad es la hipótesis nula de la esfericidad de Bartlett, en el análisis factorial.
+EXP: <b>Teoría.</b> La <i>lambda de Wilks</i> contrasta que <i>los centroides de los grupos son iguales</i>. Se transforma en una χ², y un p pequeño indica que las funciones discriminan. A diferencia de las pruebas de supuestos, aquí interesa rechazar.
+
+<b>Por qué la D.</b> Centroides iguales.
+
+<ul><li><b>A:</b> la igualdad de covarianzas se contrasta con la M de Box.</li><li><b>B:</b> la normalidad se contrasta con Shapiro–Wilk.</li><li><b>C:</b> que R sea la identidad se contrasta con la esfericidad de Bartlett.</li></ul>
 
 ### 354
 Q: En las puntuaciones de una función discriminante, la suma de cuadrados entre grupos es 200 y la suma de cuadrados dentro, 80. ¿Cuánto vale su autovalor?
@@ -35,8 +44,11 @@ B) 2,5
 C) 0,714
 D) 280
 ANS: B
-EXP: El autovalor de una función discriminante es \(\lambda = SC_{entre}/SC_{dentro}\) de sus puntuaciones: \(200/80 = 2{,}5\) (B). Cuanto mayor, más separa la función. En el ejemplo del tema, la correlación canónica es \(\sqrt{2{,}5/3{,}5} = 0{,}845\).
-(A) 0,4 es el cociente invertido (80/200). (C) 0,714 es \(200/280\), la proporción explicada por los grupos, que equivale a \(\eta^2 = \lambda/(1+\lambda)\). (D) 280 es la suma total de cuadrados.
+EXP: <b>Teoría.</b> El <i>autovalor</i> de una función discriminante es <i>\(\lambda = SC_{entre}/SC_{dentro}\)</i> de sus puntuaciones. Cuanto mayor es, más separa la función. A partir de él se obtienen η² = λ/(1 + λ) y Wilks = 1/(1 + λ).
+
+<b>Resolución (→ B).</b> 200/80 = 2,5.
+
+<ul><li><b>A:</b> invierte el cociente.</li><li><b>C:</b> es η², 200/280.</li><li><b>D:</b> es la SC total.</li></ul>
 
 ### 355
 Q: Un análisis discriminante con tres grupos obtiene dos funciones con autovalores 3 y 1. ¿Qué porcentaje de la varianza discriminante explica la primera?
@@ -45,8 +57,11 @@ B) 75 %
 C) 25 %
 D) 300 %
 ANS: B
-EXP: El porcentaje de varianza de cada función es su autovalor dividido por la suma de los autovalores: \(3/(3+1) = 75\,\%\) (B). Así se obtienen el 98,4 % y el 1,6 % de la tabla del tema (\(0{,}998/1{,}015\) y \(0{,}017/1{,}015\)).
-(A) 50 % supondría autovalores iguales. (C) 25 % es el porcentaje de la segunda función. (D) 300 % divide el autovalor de la primera por el de la segunda; un porcentaje de la varianza no puede pasar del 100 %.
+EXP: <b>Teoría.</b> El <i>porcentaje de varianza</i> de cada función discriminante es su <i>autovalor dividido por la suma de todos los autovalores</i>. Así se ve qué parte de la separación aporta cada función.
+
+<b>Resolución (→ B).</b> 3/(3 + 1) = 0,75, es decir, 75 %.
+
+<ul><li><b>A:</b> supondría autovalores iguales.</li><li><b>C:</b> es el porcentaje de la segunda.</li><li><b>D:</b> un porcentaje no puede superar el 100 %.</li></ul>
 
 ### 356
 Q: En la salida de un análisis discriminante aparecen 2 funciones discriminantes, con 4 variables predictoras. ¿Cuántos grupos hay, como mínimo?
@@ -55,8 +70,11 @@ B) 4
 C) 3
 D) 5
 ANS: C
-EXP: El número de funciones es \(\min(g-1,\ p)\). Con 4 variables, obtener 2 funciones exige \(g - 1 = 2\), es decir, 3 grupos (C). El tema lo aplica en la lectura de la Salida 3: «Hay 2 funciones: 3 grupos como mínimo».
-(A) Con 2 grupos se obtiene siempre una sola función. (B) Con 4 grupos y 4 variables habría \(\min(3, 4) = 3\) funciones. (D) Con 5 grupos habría \(\min(4, 4) = 4\).
+EXP: <b>Teoría.</b> Número de funciones discriminantes: <i>min(g − 1, p)</i>. Leyendo la salida al revés, si hay f funciones y p &gt; f, hacen falta <i>g − 1 = f</i>, es decir, <i>g = f + 1 grupos</i>.
+
+<b>Resolución (→ C).</b> min(g − 1, 4) = 2, así que g − 1 = 2 y g = 3.
+
+<ul><li><b>A:</b> con 2 grupos hay una sola función.</li><li><b>B:</b> con 4 grupos habría 3 funciones.</li><li><b>D:</b> con 5 grupos habría 4 funciones.</li></ul>
 
 ### 357
 Q: En el ejemplo de dos grupos del tema, usando solo la primera variable los grupos se solapan, pero con la función \(z = x_1 + 2x_2\) quedan separados. ¿Qué ilustra este hecho?
@@ -65,8 +83,11 @@ B) Que siempre basta una sola variable para separar los grupos.
 C) Que la segunda variable debe eliminarse.
 D) Que los grupos no se conocían de antemano.
 ANS: A
-EXP: El eje discriminante es la dirección sobre la que las proyecciones de los dos grupos quedan mejor separadas. Con \(x_1\) sola hay solapamiento (un 6 en ambos grupos); la combinación lineal los separa (A). Es la ventaja de analizar las variables conjuntamente.
-(B) El ejemplo muestra lo contrario: una variable sola no basta. (C) La segunda variable recibe un peso mayor (2) y es esencial para la separación. (D) En el discriminante los grupos se conocen de antemano; si no se conocieran, se usaría el análisis de conglomerados.
+EXP: <b>Teoría.</b> El <i>eje discriminante</i> es la dirección sobre la que <i>las proyecciones de los grupos quedan mejor separadas</i>. Combinar las variables puede separar grupos que una sola variable no separa. En el ejemplo, con x₁ sola hay un 6 en ambos grupos; con \(z = x_1 + 2x_2\) quedan separados, con el corte en 17.
+
+<b>Por qué la A.</b> Combina las variables en la mejor dirección.
+
+<ul><li><b>B:</b> el ejemplo muestra lo contrario.</li><li><b>C:</b> la segunda variable tiene un peso mayor.</li><li><b>D:</b> en el discriminante los grupos son conocidos.</li></ul>
 
 ### 358
 Q: En un análisis discriminante por pasos (<i>stepwise</i>), ¿qué valores de F para entrar y para salir pone el tema como ejemplo?
@@ -75,8 +96,14 @@ B) 1,96 para entrar y 1,64 para salir.
 C) 0,05 para entrar y 0,10 para salir.
 D) 3,84 para entrar y 2,71 para salir.
 ANS: D
-EXP: En la selección por pasos entra en cada paso la variable que más reduce la lambda de Wilks (criterio de F para entrar, por ejemplo 3,84) y puede salir la que deja de aportar (F para salir, 2,71) (D). El valor de salida es menor que el de entrada para que una variable no entre y salga continuamente.
-(A) Invierte los dos valores. (B) 1,96 y 1,64 son valores críticos de la normal, no los criterios F citados. (C) 0,05 y 0,10 son niveles de significación (probabilidades), no valores de F.
+EXP: <b>Teoría.</b> En la selección <i>por pasos</i>:
+<i>entra</i> la variable que más reduce Wilks si supera la <i>F para entrar</i>, por ejemplo <i>3,84</i>;
+<i>sale</i> la que deja de aportar si queda por debajo de la <i>F para salir</i>, por ejemplo <i>2,71</i>.
+El valor de salida es menor que el de entrada para que una variable no entre y salga continuamente.
+
+<b>Por qué la D.</b> 3,84 para entrar y 2,71 para salir.
+
+<ul><li><b>A:</b> invierte los valores.</li><li><b>B:</b> son valores críticos de la normal.</li><li><b>C:</b> son niveles de significación, no valores de F.</li></ul>
 
 ### 359
 Q: En el modelo logístico \(\text{logit}(p) = -4{,}2 + 0{,}9x\), un egresado tiene una satisfacción \(x = 7\). Sabiendo que \(e^{-2{,}1} = 0{,}1225\), ¿cuál es su probabilidad de recomendar la titulación?
@@ -85,8 +112,16 @@ B) 0,5
 C) 2,1
 D) 0,109
 ANS: A
-EXP: El logit vale \(-4{,}2 + 0{,}9\cdot7 = -4{,}2 + 6{,}3 = 2{,}1\), y \(p = 1/(1 + e^{-2{,}1}) = 1/1{,}1225 = 0{,}891\) (A), como en el ejemplo del tema.
-(B) 0,5 corresponde a un logit igual a cero, que se da en \(x = 4{,}2/0{,}9 = 4{,}67\). (C) 2,1 es el logit, no la probabilidad: una probabilidad no puede superar 1. (D) 0,109 es la probabilidad de no recomendar (\(1 - 0{,}891\)).
+EXP: <b>Teoría.</b> Para pasar del logit a la probabilidad:
+1) se calcula el logit, \(b_0 + b_1x\);
+2) se aplica \(p = 1/(1 + e^{-\text{logit}})\).
+El resultado siempre queda entre 0 y 1.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Logit = −4,2 + 0,9 · 7 = −4,2 + 6,3 = 2,1.</li><li>\(e^{-2{,}1} = 0{,}1225\).</li><li>p = 1/1,1225 = 0,891.</li></ol>
+
+<ul><li><b>B:</b> 0,5 correspondería a un logit de 0.</li><li><b>C:</b> es el logit.</li><li><b>D:</b> es 1 − p.</li></ul>
 
 ### 360
 Q: En una regresión logística, la odds ratio de la satisfacción es \(e^{0{,}9} = 2{,}46\). Un egresado tiene una odds de recomendar igual a 2. ¿Cuál sería su odds con un punto más de satisfacción?
@@ -95,8 +130,11 @@ B) 2,46
 C) 4,92
 D) 0,81
 ANS: C
-EXP: Subir \(x\) una unidad multiplica la odds por la odds ratio \(e^{b_1}\): \(2\cdot2{,}46 = 4{,}92\) (C). Lo que se multiplica es la odds, no la probabilidad.
-(A) 4,46 suma la odds ratio a la odds en lugar de multiplicarla. (B) 2,46 confunde la odds ratio con la nueva odds. (D) 0,81 divide la odds entre la odds ratio (\(2/2{,}46\)): sería la odds con un punto menos de satisfacción; una OR mayor que 1 aumenta la odds al subir \(x\).
+EXP: <b>Teoría.</b> Subir x una unidad <i>multiplica la odds por la odds ratio</i> \(e^{b_1}\). Lo que se multiplica es la odds, no la probabilidad.
+
+<b>Resolución (→ C).</b> 2 · 2,46 = 4,92.
+
+<ul><li><b>A:</b> suma en vez de multiplicar.</li><li><b>B:</b> es la OR.</li><li><b>D:</b> divide, lo que correspondería a un punto menos.</li></ul>
 
 ### 361
 Q: ¿Cuál de las siguientes NO es una medida de ajuste de la regresión logística, según la tabla comparativa del tema?
@@ -105,8 +143,13 @@ B) Los R² de Cox–Snell y de Nagelkerke.
 C) La curva ROC.
 D) La lambda de Wilks.
 ANS: D
-EXP: La tabla discriminante/logística asigna a la logística como medidas de ajuste el −2 log verosimilitud, Hosmer–Lemeshow (interesa p > 0,05), los R² de Cox–Snell y Nagelkerke y la curva ROC. La lambda de Wilks, junto al porcentaje de aciertos, es la medida del análisis discriminante (D).
-(A) Hosmer–Lemeshow es la prueba de ajuste de la logística. (B) Los R² de Cox–Snell y Nagelkerke también figuran. (C) La curva ROC también figura entre las medidas de ajuste de la logística.
+EXP: <b>Teoría.</b> Medidas de ajuste:
+<i>discriminante</i>: <i>lambda de Wilks</i> y porcentaje de aciertos;
+<i>logística</i>: −2 log verosimilitud, Hosmer–Lemeshow (interesa p &gt; 0,05), los R² de Cox–Snell y Nagelkerke y la curva ROC.
+
+<b>Por qué la D.</b> Wilks es del discriminante.
+
+<ul><li><b>A:</b> Hosmer–Lemeshow es de la logística.</li><li><b>B:</b> los R² de Cox–Snell y Nagelkerke, también.</li><li><b>C:</b> la curva ROC, también.</li></ul>
 
 ### 362
 Q: ¿Qué persigue el análisis de conglomerados al formar los grupos?
@@ -115,8 +158,14 @@ B) Que los miembros de un mismo grupo sean muy parecidos entre sí (homogeneidad
 C) Que cada grupo contenga casos de todos los perfiles.
 D) Reproducir unos grupos conocidos de antemano.
 ANS: B
-EXP: El tema define el análisis de conglomerados como el que forma grupos de casos (o de variables) de manera que los miembros de un mismo grupo sean muy parecidos entre sí (homogeneidad interna) y muy distintos de los de otros grupos (heterogeneidad externa) (B).
-(A) El tamaño de los grupos no se fija; algunos métodos, como Ward, tienden a tamaños similares, pero no es el objetivo. (C) Mezclar perfiles en cada grupo es lo contrario de la homogeneidad interna. (D) Con grupos conocidos de antemano se usaría el análisis discriminante.
+EXP: <b>Teoría.</b> El análisis de conglomerados forma grupos de casos (o de variables) con dos objetivos:
+<i>homogeneidad interna</i>: los miembros de un grupo se parecen mucho;
+<i>heterogeneidad externa</i>: los grupos se distinguen mucho entre sí.
+Los grupos no se conocen de antemano: la técnica los descubre.
+
+<b>Por qué la B.</b> Homogeneidad interna y heterogeneidad externa.
+
+<ul><li><b>A:</b> el tamaño de los grupos no se fija.</li><li><b>C:</b> es lo contrario de la homogeneidad.</li><li><b>D:</b> con grupos conocidos se usa el discriminante.</li></ul>
 
 ### 363
 Q: ¿Cuál de las siguientes NO es una de las decisiones que, según el tema, hay que tomar en un análisis de conglomerados?
@@ -125,8 +174,17 @@ B) Qué distancia se emplea.
 C) Qué algoritmo se aplica y cuántos grupos se forman.
 D) Qué variable dependiente se va a predecir.
 ANS: D
-EXP: Las decisiones que enumera el tema son: qué variables, si se tipifican, qué distancia, qué algoritmo y cuántos grupos. El análisis de conglomerados es de interdependencia: no tiene variable dependiente (D).
-(A) Elegir las variables y decidir si se tipifican son las dos primeras decisiones. (B) La medida de distancia o similitud es otra decisión. (C) El algoritmo y el número de grupos completan la lista.
+EXP: <b>Teoría.</b> Decisiones en un análisis de conglomerados:
+qué variables se usan;
+si se tipifican;
+qué distancia se emplea;
+qué algoritmo se aplica;
+cuántos grupos se forman.
+Es una técnica de interdependencia, así que <i>no hay variable dependiente</i>.
+
+<b>Por qué la D.</b> No hay Y.
+
+<ul><li><b>A:</b> es una de las decisiones.</li><li><b>B:</b> también.</li><li><b>C:</b> también.</li></ul>
 
 ### 364
 Q: Según la tabla para memorizar del tema, ¿qué supuesto distribucional exige el análisis de conglomerados?
@@ -135,8 +193,11 @@ B) Igualdad de las matrices de covarianzas (M de Box).
 C) Ninguno distribucional, aunque conviene tipificar las variables si sus unidades difieren.
 D) Frecuencias esperadas mayores o iguales que 5.
 ANS: C
-EXP: La tabla para memorizar indica para los conglomerados: «Ninguno distribucional; tipificar» (C). Es una técnica exploratoria, sin hipótesis nula, y lo que sí importa es que ninguna variable domine la distancia por sus unidades.
-(A) La normalidad multivariante es un supuesto del análisis discriminante. (B) La M de Box también corresponde al discriminante (y al MANOVA). (D) Las frecuencias esperadas de al menos 5 son la condición de la ji cuadrado.
+EXP: <b>Teoría.</b> Los conglomerados <i>no tienen supuestos distribucionales</i>: son exploratorios y no contrastan hipótesis. Lo que sí importa es <i>tipificar</i> si las unidades difieren. Si una variable va de 0 a 3.000 y otra de 0 a 10, la primera domina la distancia.
+
+<b>Por qué la C.</b> Ninguno, pero conviene tipificar.
+
+<ul><li><b>A:</b> la normalidad multivariante es un supuesto del discriminante.</li><li><b>B:</b> la M de Box es del discriminante y del MANOVA.</li><li><b>D:</b> las esperadas de al menos 5 son una condición de la χ².</li></ul>
 
 ### 365
 Q: ¿Cuál es la distancia de Minkowski de orden \(r = 3\) entre los puntos (1, 1) y (5, 6)?
@@ -145,8 +206,11 @@ B) 6,40
 C) 9
 D) 189
 ANS: A
-EXP: \(\left(|5-1|^3 + |6-1|^3\right)^{1/3} = (64 + 125)^{1/3} = 189^{1/3} = 5{,}74\) (A), como en la tabla de distancias del tema.
-(B) 6,40 es la euclídea (\(r = 2\)). (C) 9 es la Manhattan (\(r = 1\)). (D) 189 es la suma de los cubos, sin extraer la raíz cúbica.
+EXP: <b>Teoría.</b> La distancia de <i>Minkowski</i> de orden r es \(\left(\sum|x_i-y_i|^r\right)^{1/r}\). Con r = 1 es la Manhattan, y con r = 2, la euclídea.
+
+<b>Resolución (→ A).</b> Las diferencias son 4 y 5. 4³ + 5³ = 64 + 125 = 189. \(189^{1/3} = 5{,}74\).
+
+<ul><li><b>B:</b> es la euclídea.</li><li><b>C:</b> es la Manhattan.</li><li><b>D:</b> no hace la raíz cúbica.</li></ul>
 
 ### 366
 Q: Con los mismos datos, un conglomerado jerárquico con enlace simple une E en último lugar al resto, y con enlace completo une E con {C, D} antes de unir {A, B}. ¿Qué conclusión saca el tema?
@@ -155,8 +219,11 @@ B) Que el mismo conjunto de datos produce árboles diferentes según el método 
 C) Que el enlace no influye en el dendrograma.
 D) Que el enlace completo no puede aplicarse con cinco casos.
 ANS: B
-EXP: Tras comparar los dos procedimientos, el tema concluye: «El mismo conjunto de datos produce árboles diferentes según el enlace» (B). Por eso el método de enlace es una de las decisiones del análisis.
-(A) Los dos cálculos son correctos: cada enlace mide de forma distinta la distancia entre grupos (mínimo o máximo). (C) El ejemplo demuestra lo contrario. (D) Cualquier enlace puede aplicarse con pocos casos.
+EXP: <b>Teoría.</b> Cada método de enlace mide de forma distinta la distancia entre grupos: el simple usa el mínimo, el completo el máximo y el medio la media. Por eso <i>el mismo conjunto de datos produce árboles diferentes según el enlace</i>, y elegir el enlace es una decisión del análisis.
+
+<b>Por qué la B.</b> Árboles distintos según el enlace.
+
+<ul><li><b>A:</b> los dos cálculos son correctos.</li><li><b>C:</b> el ejemplo demuestra lo contrario.</li><li><b>D:</b> cualquier enlace sirve con pocos casos.</li></ul>
 
 ### 367
 Q: En el historial de conglomeración de SPSS, ¿dónde se ve el salto que indica dónde cortar el dendrograma?
@@ -165,8 +232,11 @@ B) En la columna de coeficientes: un salto grande entre dos fusiones consecutiva
 C) En la columna de autovalores.
 D) En la columna de la lambda de Wilks.
 ANS: B
-EXP: El corte se elige donde hay un salto grande entre dos fusiones consecutivas, que indica que se están uniendo grupos ya muy distintos. En el historial de conglomeración de SPSS ese salto se ve en la columna de coeficientes (B).
-(A) Las frecuencias esperadas pertenecen a la ji cuadrado. (C) Los autovalores son propios del ACP, el factorial y el discriminante. (D) La lambda de Wilks se usa en el discriminante y el MANOVA.
+EXP: <b>Teoría.</b> Para cortar el dendrograma se busca un <i>salto grande entre dos fusiones consecutivas</i>, que indica que se están uniendo grupos ya muy distintos. En el <i>historial de conglomeración</i> de SPSS, ese salto se ve en la <i>columna de coeficientes</i>.
+
+<b>Por qué la B.</b> Columna de coeficientes.
+
+<ul><li><b>A:</b> las frecuencias esperadas son de la χ².</li><li><b>C:</b> los autovalores son del ACP, el factorial y el discriminante.</li><li><b>D:</b> la lambda de Wilks es del discriminante.</li></ul>
 
 ### 368
 Q: ¿A quién se atribuye el algoritmo de k-medias, según el tema?
@@ -175,8 +245,15 @@ B) A Benzécri.
 C) A Gower.
 D) A MacQueen, en 1967.
 ANS: D
-EXP: El tema presenta el algoritmo de k-medias como obra de MacQueen (1967) (D): exige fijar previamente el número de grupos \(k\) y minimiza la inercia intragrupos.
-(A) Ward da nombre a un método jerárquico de enlace. (B) Benzécri desarrolló el análisis de correspondencias. (C) Gower da nombre a un coeficiente de similitud para variables de distinto tipo.
+EXP: <b>Teoría.</b> Nombres propios de los conglomerados y técnicas afines:
+<i>k-medias</i>: <i>MacQueen, 1967</i>;
+Ward: un método de enlace jerárquico;
+Gower: una similitud para variables mixtas;
+Benzécri: el análisis de correspondencias.
+
+<b>Por qué la D.</b> MacQueen.
+
+<ul><li><b>A:</b> Ward da nombre a un método de enlace.</li><li><b>B:</b> Benzécri se asocia a las correspondencias.</li><li><b>C:</b> Gower da nombre a una similitud.</li></ul>
 
 ### 369
 Q: ¿Qué magnitud minimiza el algoritmo de k-medias?
@@ -185,8 +262,11 @@ B) La distancia entre los centros de los grupos.
 C) El número de grupos.
 D) La lambda de Wilks.
 ANS: A
-EXP: k-medias minimiza la variabilidad interna, la inercia intragrupos \(W = \sum_k\sum_{i\in k} d^2(x_i, c_k)\) (A).
-(B) Interesa que los centros estén separados, no reducir su distancia. (C) El número de grupos \(k\) se fija antes de empezar; no lo optimiza el algoritmo. (D) La lambda de Wilks es un estadístico del discriminante y del MANOVA.
+EXP: <b>Teoría.</b> k-medias exige fijar k antes de empezar y <i>minimiza la inercia intragrupos</i>: <i>\(W = \sum_k\sum_{i\in k} d^2(x_i, c_k)\)</i>, la suma de las distancias al cuadrado de cada caso al centro de su grupo.
+
+<b>Por qué la A.</b> La inercia intragrupos.
+
+<ul><li><b>B:</b> interesa que los centros estén separados.</li><li><b>C:</b> k se fija antes.</li><li><b>D:</b> Wilks es del discriminante.</li></ul>
 
 ### 370
 Q: ¿Cuándo termina el algoritmo de k-medias?
@@ -195,8 +275,15 @@ B) Después de exactamente diez iteraciones.
 C) Cuando ningún caso cambia de grupo al repetir la asignación y el recálculo de los centros.
 D) Cuando solo queda un grupo.
 ANS: C
-EXP: El algoritmo elige \(k\) semillas, asigna cada caso al centro más próximo, recalcula cada centro como la media de sus casos y repite estos dos pasos hasta que ningún caso cambia de grupo (C). En el ejemplo del tema termina en la iteración 3.
-(A) Los grupos no tienen por qué tener el mismo tamaño. (B) El número de iteraciones no está fijado de antemano. (D) Terminar con un solo grupo es lo que hacen los métodos jerárquicos aglomerativos; k-medias mantiene los \(k\) grupos fijados.
+EXP: <b>Teoría.</b> Algoritmo de k-medias:
+1) se eligen k semillas;
+2) cada caso se asigna al centro más próximo;
+3) cada centro se recalcula como la media de sus casos;
+4) se repiten 2 y 3 <i>hasta que ningún caso cambia de grupo</i>.
+
+<b>Por qué la C.</b> Cuando nadie cambia.
+
+<ul><li><b>A:</b> los grupos no tienen por qué ser iguales.</li><li><b>B:</b> no hay un número fijo de iteraciones.</li><li><b>D:</b> eso es lo que hacen los jerárquicos aglomerativos.</li></ul>
 
 ### 371
 Q: ¿Cómo evoluciona la inercia intragrupos \(W\) a lo largo de las iteraciones de k-medias?
@@ -205,8 +292,11 @@ B) Aumenta en cada iteración.
 C) Permanece constante.
 D) Oscila sin tendencia.
 ANS: A
-EXP: La figura sobre la convergencia de k-medias del tema muestra que la inercia intragrupos disminuye en cada iteración. En el ejemplo de seis casos, pasa de 37,6 a 19,25 y el algoritmo se detiene cuando nadie cambia de grupo (A).
-(B) Si aumentara, el algoritmo empeoraría su propio criterio. (C) Cambia mientras haya casos que cambian de grupo. (D) No oscila: reasignar casos y recalcular centros nunca aumenta W.
+EXP: <b>Teoría.</b> Convergencia de k-medias: la <i>inercia intragrupos disminuye en cada iteración</i>. Asignar cada caso al centro más cercano y recalcular las medias nunca aumenta W. En el ejemplo del tema pasa de 37,6 a 19,25.
+
+<b>Por qué la A.</b> Disminuye.
+
+<ul><li><b>B:</b> no aumenta.</li><li><b>C:</b> cambia mientras haya reasignaciones.</li><li><b>D:</b> no oscila.</li></ul>
 
 ### 372
 Q: Se ejecuta k-medias con \(k = 2\) dos veces, con semillas distintas. Una ejecución converge con \(W = 19{,}25\) y la otra con \(W = 29\). ¿Qué se hace?
@@ -215,8 +305,11 @@ B) Se promedian las dos soluciones.
 C) Se descartan las dos y se usa otro método.
 D) Se conserva la de menor \(W\) (19,25): k-medias solo garantiza un óptimo local, que depende de las semillas.
 ANS: D
-EXP: En el ejemplo del tema, con las semillas D y E el algoritmo converge a una solución peor (\(W = 29\)). k-medias solo garantiza un óptimo local, que depende de las semillas; por eso se ejecuta con varias y se conserva la de menor \(W\) (D).
-(A) Más variabilidad interna significa grupos menos homogéneos: es peor. (B) Promediar dos particiones distintas no tiene sentido. (C) Que las semillas den soluciones distintas es normal; se resuelve con varias ejecuciones, sin abandonar el método.
+EXP: <b>Teoría.</b> k-medias solo garantiza un <i>óptimo local</i>, que <i>depende de las semillas</i>. Por eso se ejecuta con varias semillas y se conserva la solución de <i>menor W</i>. En el ejemplo del tema, las semillas D y E dan W = 29, una solución peor que 19,25.
+
+<b>Por qué la D.</b> La de menor W.
+
+<ul><li><b>A:</b> más W significa grupos menos homogéneos.</li><li><b>B:</b> dos particiones no se promedian.</li><li><b>C:</b> es normal; basta con hacer varias ejecuciones.</li></ul>
 
 ### 373
 Q: ¿Por qué los métodos jerárquicos se recomiendan para muestras pequeñas (cientos de casos) y k-medias para muestras grandes (miles)?
@@ -225,8 +318,11 @@ B) Porque k-medias no admite variables cuantitativas.
 C) Porque los jerárquicos exigen fijar antes el número de grupos.
 D) Porque k-medias produce un dendrograma.
 ANS: A
-EXP: La tabla comparativa del tema indica para los jerárquicos: «Pequeña (cientos): hay que calcular todas las distancias», frente a k-medias, adecuada para muestras grandes (miles) (A).
-(B) k-medias trabaja precisamente con variables cuantitativas (calcula medias). (C) Es al revés: los jerárquicos no fijan el número de grupos antes; k-medias sí. (D) El dendrograma es el resultado de los jerárquicos; k-medias da los centros finales y la pertenencia.
+EXP: <b>Teoría.</b> Los métodos <i>jerárquicos</i> necesitan <i>calcular todas las distancias entre pares de casos</i>: con n casos hay n(n − 1)/2. Por eso son para muestras pequeñas, de cientos de casos. k-medias solo calcula distancias a k centros, así que sirve para miles.
+
+<b>Por qué la A.</b> Calculan todas las distancias.
+
+<ul><li><b>B:</b> k-medias trabaja con variables cuantitativas.</li><li><b>C:</b> es al revés: quien fija k es k-medias.</li><li><b>D:</b> el dendrograma es propio de los jerárquicos.</li></ul>
 
 ### 374
 Q: ¿Qué parámetros necesita el método DBSCAN?
@@ -235,8 +331,11 @@ B) Un radio ε y un número mínimo de puntos.
 C) El método de enlace y la distancia de corte.
 D) Las probabilidades previas de cada grupo.
 ANS: B
-EXP: DBSCAN, basado en la densidad, encuentra grupos de forma arbitraria, no necesita \(k\) y etiqueta el ruido. Sus parámetros son un radio ε y un número mínimo de puntos (B); con ellos distingue puntos núcleo, puntos frontera y ruido.
-(A) Fijar \(k\) y las semillas es propio de k-medias. (C) El método de enlace es propio de los jerárquicos. (D) Las probabilidades previas se usan en la clasificación del análisis discriminante.
+EXP: <b>Teoría.</b> <i>DBSCAN</i> se basa en la densidad y tiene dos parámetros: un <i>radio ε</i> y un <i>número mínimo de puntos</i>. Con ellos distingue puntos núcleo, puntos frontera y ruido. No necesita k y encuentra grupos de forma arbitraria.
+
+<b>Por qué la B.</b> ε y mínimo de puntos.
+
+<ul><li><b>A:</b> k y semillas son de k-medias.</li><li><b>C:</b> el enlace es de los jerárquicos.</li><li><b>D:</b> las probabilidades previas son del discriminante.</li></ul>
 
 ### 375
 Q: En R, un conglomerado jerárquico se ejecuta con <code>hclust(dist(x))</code>. ¿Qué hace la función <code>dist(x)</code>?
@@ -245,5 +344,11 @@ B) Calcula los autovalores de la matriz de correlaciones.
 C) Calcula la matriz de distancias entre los casos, a partir de la cual <code>hclust</code> realiza las fusiones.
 D) Fija el número de grupos.
 ANS: C
-EXP: La tabla de SPSS y R asigna a los conglomerados las funciones <code>hclust(dist(x))</code> y <code>kmeans()</code>. El método jerárquico parte de las distancias entre todos los pares de casos: <code>dist(x)</code> las calcula y <code>hclust</code> va fusionando los grupos más próximos (C).
-(A) La logística se ajusta con <code>glm(y ~ x, family = binomial)</code>. (B) Los autovalores del ACP se obtienen con <code>prcomp()</code>. (D) El número de grupos no se fija antes en un jerárquico: se decide al cortar el dendrograma.
+EXP: <b>Teoría.</b> Funciones de R para conglomerados:
+<i>dist(x)</i>: calcula la <i>matriz de distancias</i> entre todos los casos;
+<i>hclust()</i>: hace las fusiones jerárquicas a partir de esa matriz;
+kmeans(): hace k-medias.
+
+<b>Por qué la C.</b> La matriz de distancias.
+
+<ul><li><b>A:</b> la logística se ajusta con glm().</li><li><b>B:</b> el ACP se calcula con prcomp().</li><li><b>D:</b> en un jerárquico, k no se fija antes.</li></ul>

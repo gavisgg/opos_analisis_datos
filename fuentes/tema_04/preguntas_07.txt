@@ -5,8 +5,11 @@ B) El diseño lógico.
 C) El diseño físico.
 D) El análisis de requisitos.
 ANS: A
-EXP: El diagrama E/R es el resultado del diseño conceptual, independiente del SGBD (A).
-El lógico (B) produce las tablas normalizadas; el físico (C), los tipos, índices y almacenamiento de un producto; el análisis (D), la especificación de requisitos.
+EXP: <b>Teoría.</b> Cada fase del diseño tiene su resultado. <i>Análisis</i>: especificación de requisitos. <i>Conceptual</i>: diagrama E/R, independiente del SGBD. <i>Lógico</i>: tablas con claves primarias y ajenas, normalizadas; depende del tipo de SGBD. <i>Físico</i>: tipos, índices y almacenamiento; depende del producto concreto.
+
+<b>Por qué la A.</b> El E/R es el resultado del diseño conceptual.
+
+<ul><li><b>B:</b> el lógico produce las tablas.</li><li><b>C:</b> el físico adapta el diseño al producto.</li><li><b>D:</b> el análisis produce los requisitos.</li></ul>
 
 ### 152
 Q: Un diagrama tiene 4 entidades fuertes, 1 relación N:M, 3 relaciones 1:N sin atributos y 1 atributo multivaluado. ¿Cuántas tablas resultan?
@@ -15,8 +18,13 @@ B) 9.
 C) 6.
 D) 5.
 ANS: C
-EXP: 4 de las entidades, 1 de la relación N:M y 1 del atributo multivaluado: 6 (C). Las 1:N se resuelven propagando la clave.
-4 (A) olvida la N:M y el multivaluado; 9 (B) cuenta una tabla por cada relación 1:N; 5 (D) olvida el atributo multivaluado.
+EXP: <b>Teoría.</b> Reglas para contar tablas. Cada <i>entidad fuerte</i> da una tabla. Cada relación <i>N:M</i> da una tabla de unión. Cada <i>atributo multivaluado</i> da una tabla nueva (clave de la entidad + atributo). Las relaciones <i>1:N</i> no dan tabla: se propaga la clave al lado N.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Entidades: 4 tablas.</li><li>N:M: +1.</li><li>Multivaluado: +1.</li><li>1:N: +0.</li><li>Total: 6.</li></ol>
+
+<ul><li><b>A:</b> olvida la N:M y el multivaluado.</li><li><b>B:</b> crea tabla para cada 1:N.</li><li><b>D:</b> olvida el multivaluado.</li></ul>
 
 ### 153
 Q: La entidad débil GRUPO depende en identificación de ASIGNATURA (clave cod_asig) y su discriminante es «letra». ¿Cuál es la clave primaria de la tabla GRUPO?
@@ -25,8 +33,11 @@ B) cod_asig.
 C) Una Autonumeración obligatoria.
 D) (cod_asig, letra).
 ANS: D
-EXP: La clave se forma con la de la entidad fuerte y el discriminante (D).
-«letra» (A) se repite en muchas asignaturas; «cod_asig» (B) permitiría un solo grupo por asignatura; el diseño no obliga a una clave artificial (C).
+EXP: <b>Teoría.</b> Una entidad débil con <i>dependencia en identificación</i> da una tabla cuya clave primaria es la <i>clave de la fuerte más el discriminante</i>. La parte heredada es además clave ajena hacia la fuerte, normalmente con borrado en cascada.
+
+<b>Por qué la D.</b> (cod_asig, letra).
+
+<ul><li><b>A:</b> la letra se repite en muchas asignaturas.</li><li><b>B:</b> solo permitiría un grupo por asignatura.</li><li><b>C:</b> el diseño no obliga a usar una clave artificial.</li></ul>
 
 ### 154
 Q: En una relación 1:1 en la que DEPARTAMENTO participa obligatoriamente (siempre tiene director) y PROFESOR de forma opcional, ¿dónde conviene la clave ajena?
@@ -35,8 +46,11 @@ B) En DEPARTAMENTO, como campo único.
 C) En una tabla nueva, obligatoriamente.
 D) En ambas tablas.
 ANS: B
-EXP: Se pone en la tabla de participación obligatoria para evitar nulos, y sin repetidos por ser 1:1 (B).
-En PROFESOR (A) quedaría nula en casi todas las filas; no hace falta otra tabla (C); duplicarla (D) introduce redundancia.
+EXP: <b>Teoría.</b> Una relación <i>1:1</i> no genera tabla: se propaga la clave de una tabla a la otra como clave ajena <i>única</i>. Si una entidad participa de forma obligatoria y la otra opcional, la clave ajena va en la de <i>participación obligatoria</i>, para evitar nulos. Si ambas son obligatorias, pueden fusionarse.
+
+<b>Por qué la B.</b> DEPARTAMENTO es obligatoria: dni del director como clave ajena única.
+
+<ul><li><b>A:</b> quedaría nula en casi todos los profesores.</li><li><b>C:</b> no hace falta otra tabla.</li><li><b>D:</b> duplicaría el dato.</li></ul>
 
 ### 155
 Q: Una jerarquía PERSONA con subtipos ESTUDIANTE y PROFESOR es parcial. ¿Qué transformación NO es válida porque perdería ocurrencias?
@@ -45,8 +59,11 @@ B) Una sola tabla con un atributo discriminante.
 C) Solo una tabla por cada subtipo.
 D) Las tres son válidas.
 ANS: C
-EXP: Sin tabla del supertipo no habría dónde guardar a quienes no son de ningún subtipo (C).
-La solución general (A) sirve para cualquier jerarquía; la tabla única (B) también los admite, con nulos; la (D) es falsa por la razón indicada.
+EXP: <b>Teoría.</b> Tres formas de pasar una jerarquía a tablas. (A) <i>Una tabla</i> con discriminante: genera nulos. (B) <i>Supertipo + una tabla por subtipo</i>: sirve para cualquier jerarquía. (C) <i>Solo los subtipos</i>: válida únicamente si la jerarquía es <i>total</i> (y mejor si es exclusiva), porque no hay tabla para quien no tenga subtipo.
+
+<b>Por qué la C.</b> Siendo parcial, las personas sin subtipo se perderían.
+
+<ul><li><b>A:</b> es la solución general.</li><li><b>B:</b> las admite con nulos.</li><li><b>D:</b> la C no es válida.</li></ul>
 
 ### 156
 Q: Si \(X \rightarrow Y\) y \(Y \rightarrow Z\), entonces \(X \rightarrow Z\). ¿Qué axioma de Armstrong es?
@@ -55,8 +72,11 @@ B) Reflexividad.
 C) Aumentatividad.
 D) Descomposición.
 ANS: A
-EXP: Es la transitividad (A).
-La reflexividad (B) parte de que Y está contenido en X; la aumentatividad (C) añade el mismo atributo a ambos lados; la descomposición (D) es una regla derivada que separa el lado derecho.
+EXP: <b>Teoría.</b> Los <i>axiomas de Armstrong</i> son tres. <i>Reflexividad</i>: si Y ⊆ X, entonces X → Y. <i>Aumentatividad</i>: si X → Y, entonces XZ → YZ. <i>Transitividad</i>: si X → Y e Y → Z, entonces X → Z. De ellos se derivan la unión, la descomposición y la pseudotransitividad.
+
+<b>Por qué la A.</b> Es la transitividad.
+
+<ul><li><b>B:</b> la reflexividad parte de Y ⊆ X.</li><li><b>C:</b> la aumentatividad añade Z a ambos lados.</li><li><b>D:</b> la descomposición es derivada y separa el lado derecho.</li></ul>
 
 ### 157
 Q: R(A, B, C, D) tiene las dependencias \(A \rightarrow B\) y \(C \rightarrow D\). ¿Cuál es su única clave candidata?
@@ -65,8 +85,13 @@ B) (A, B).
 C) (B, D).
 D) (A, C).
 ANS: D
-EXP: El cierre de {A, C} es {A, B, C, D}, y ni A ni C por separado lo consiguen: A da {A, B} y C da {C, D} (D).
-A (A) no determina C ni D; (A, B) (B) tiene el mismo problema; B y D (C) no determinan nada.
+EXP: <b>Teoría.</b> Para encontrar claves se usa el cierre: X es superclave si \( X^{+} \) contiene todos los atributos, y clave candidata si ningún subconjunto lo consigue. Atajo: los atributos que no aparecen en ningún lado derecho tienen que estar en toda clave.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>A y C no están en ningún lado derecho, así que ambos van en la clave.</li><li>\( \{A,C\}^{+} \): A → B y C → D dan {A, B, C, D}, todos los atributos.</li><li>\( A^{+} = \{A,B\} \) y \( C^{+} = \{C,D\} \): ninguno basta solo. Es mínima.</li></ol>
+
+<ul><li><b>A:</b> A no determina C ni D.</li><li><b>B:</b> (A, B) tampoco.</li><li><b>C:</b> B y D no determinan nada.</li></ul>
 
 ### 158
 Q: MATRICULA(id_est, cod_asig, nota, nombre_est) tiene clave (id_est, cod_asig) e id_est → nombre_est. ¿Cuál es la forma normal más alta que cumple?
@@ -75,8 +100,11 @@ B) 1FN.
 C) 2FN.
 D) 3FN.
 ANS: B
-EXP: Los valores son atómicos, pero nombre_est depende de una parte de la clave: no cumple la 2FN, así que está en 1FN (B).
-No hay grupos repetitivos, luego sí cumple la 1FN (A); la dependencia parcial impide la 2FN (C) y, con ella, la 3FN (D).
+EXP: <b>Teoría.</b> Para saber la forma normal más alta se sube por la escalera. ¿Valores atómicos? → 1FN. Con clave compuesta, ¿algún atributo no clave depende solo de una parte? → si es así, no hay 2FN. ¿Algún no clave depende de otro no clave? → si es así, no hay 3FN.
+
+<b>Resolución (→ B).</b> Los valores son atómicos: 1FN. Pero id_est → nombre_est depende de parte de la clave (dependencia parcial), así que no hay 2FN. Máximo: 1FN.
+
+<ul><li><b>A:</b> los valores son atómicos.</li><li><b>C:</b> la dependencia parcial impide la 2FN.</li><li><b>D:</b> sin 2FN no hay 3FN.</li></ul>
 
 ### 159
 Q: Una tabla en 1FN cuya clave primaria tiene un solo atributo está automáticamente en:
@@ -85,8 +113,11 @@ B) FNBC.
 C) 2FN.
 D) 4FN.
 ANS: C
-EXP: Con clave simple no puede haber dependencias parciales, de modo que cumple la 2FN (C).
-Pueden existir dependencias transitivas, que impedirían la 3FN (A) y la FNBC (B), o multivaluadas, relevantes para la 4FN (D).
+EXP: <b>Teoría.</b> Una <i>dependencia parcial</i> exige que el atributo dependa de una <i>parte</i> de la clave, y eso solo es posible si la clave es compuesta. Por eso, una tabla en 1FN con clave simple está automáticamente en <i>2FN</i>. Puede seguir teniendo dependencias transitivas o multivaluadas.
+
+<b>Por qué la C.</b> Con clave simple está en 2FN.
+
+<ul><li><b>A:</b> puede haber dependencias transitivas.</li><li><b>B:</b> tampoco está garantizada.</li><li><b>D:</b> puede haber dependencias multivaluadas.</li></ul>
 
 ### 160
 Q: ¿Qué elimina la cuarta forma normal?
@@ -95,8 +126,11 @@ B) Las dependencias parciales.
 C) Las dependencias transitivas.
 D) Los grupos repetitivos.
 ANS: A
-EXP: La 4FN exige estar en FNBC y no tener dependencias multivaluadas no triviales (A).
-Las parciales (B) las elimina la 2FN; las transitivas (C), la 3FN; los grupos repetitivos (D), la 1FN.
+EXP: <b>Teoría.</b> Qué elimina cada forma normal: <i>1FN</i>, los grupos repetitivos (valores no atómicos); <i>2FN</i>, las dependencias parciales; <i>3FN</i>, las transitivas; <i>FNBC</i>, los determinantes que no son clave candidata; <i>4FN</i>, las <i>multivaluadas</i> no triviales; <i>5FN</i>, las de reunión.
+
+<b>Por qué la A.</b> La 4FN elimina las multivaluadas.
+
+<ul><li><b>B:</b> las parciales las elimina la 2FN.</li><li><b>C:</b> las transitivas, la 3FN.</li><li><b>D:</b> los grupos repetitivos, la 1FN.</li></ul>
 
 ### 161
 Q: TUTORIA(estudiante, asignatura, profesor) cumple (estudiante, asignatura) → profesor y profesor → asignatura. ¿Qué forma normal NO cumple?
@@ -105,8 +139,11 @@ B) 2FN.
 C) 3FN.
 D) FNBC.
 ANS: D
-EXP: El determinante «profesor» no es clave candidata, así que no está en FNBC (D).
-Los tres atributos son primos, por lo que no hay atributos no primos que incumplan la 2FN (B) ni la 3FN (C); los valores son atómicos (A).
+EXP: <b>Teoría.</b> La 2FN y la 3FN solo se fijan en los atributos <i>no primos</i>. La <i>FNBC</i> exige que <i>todo</i> determinante sea clave candidata. Por eso una tabla con todos sus atributos primos puede estar en 3FN y no en FNBC.
+
+<b>Resolución (→ D).</b> Las claves candidatas son (estudiante, asignatura) y (estudiante, profesor), así que los tres atributos son primos y la tabla está en 3FN. Pero en profesor → asignatura el determinante no es clave candidata: no está en FNBC.
+
+<ul><li><b>A:</b> los valores son atómicos.</li><li><b>B:</b> no hay atributos no primos que fallen.</li><li><b>C:</b> por la misma razón, se cumple.</li></ul>
 
 ### 162
 Q: Al borrar la única encuesta de una asignatura se pierde también el nombre de la asignatura. ¿De qué anomalía se trata?
@@ -115,8 +152,11 @@ B) De borrado.
 C) De modificación.
 D) De concurrencia.
 ANS: B
-EXP: Al eliminar un dato se pierde otro sin querer: anomalía de borrado (B).
-La de inserción (A) impide dar de alta un dato sin otro ajeno; la de modificación (C) obliga a cambiar muchas filas; la concurrencia (D) no es una anomalía de diseño.
+EXP: <b>Teoría.</b> Las anomalías de una tabla sin normalizar son tres. De <i>inserción</i>: no se puede dar de alta un dato sin otro ajeno. De <i>borrado</i>: al eliminar un dato se pierde otro sin querer. De <i>modificación</i>: un cambio obliga a tocar muchas filas.
+
+<b>Por qué la B.</b> Se borra la encuesta y se pierde el nombre de la asignatura.
+
+<ul><li><b>A:</b> la de inserción impide dar de alta.</li><li><b>C:</b> la de modificación obliga a cambiar muchas filas.</li><li><b>D:</b> la concurrencia no es una anomalía de diseño.</li></ul>
 
 ### 163
 Q: ¿Qué significa que una descomposición sea «sin pérdida de información»?
@@ -125,8 +165,11 @@ B) Que se hizo una copia de seguridad antes.
 C) Que al combinar las tablas resultantes se recupera exactamente la original, sin filas de más ni de menos.
 D) Que se conservan todos los índices.
 ANS: C
-EXP: Es la propiedad de reunión sin pérdida (C).
-No se refiere a los nulos (A), a las copias (B) ni a los índices (D), que son estructuras físicas.
+EXP: <b>Teoría.</b> Toda descomposición debe cumplir dos propiedades. Debe ser <i>sin pérdida de información</i> (lossless join): al combinar las tablas resultantes se recupera exactamente la original, sin filas de más ni de menos. Y, si es posible, debe <i>conservar las dependencias</i>. Hasta la 3FN siempre se pueden cumplir las dos; en FNBC a veces se pierden dependencias.
+
+<b>Por qué la C.</b> Es la definición.
+
+<ul><li><b>A:</b> no trata de los nulos.</li><li><b>B:</b> no trata de las copias de seguridad.</li><li><b>D:</b> los índices son estructuras físicas.</li></ul>
 
 ### 164
 Q: ¿Para qué búsqueda es inútil un índice de tipo hash?
@@ -135,8 +178,11 @@ B) Para búsquedas exactas por DNI.
 C) Para comprobar si existe un código concreto.
 D) Para ninguna: es el mejor en todos los casos.
 ANS: A
-EXP: La dispersión no conserva el orden, así que no sirve para rangos; para ellos se usa el árbol B (A).
-Es muy rápido en búsquedas exactas (B y C), pero no es el mejor en todos los casos (D).
+EXP: <b>Teoría.</b> Hay tres estructuras de índice. El <i>árbol B</i> (B+) es el más habitual y sirve para búsquedas exactas y por rangos. El <i>hash</i> (dispersión) es muy rápido en búsquedas exactas, pero <i>inútil para rangos</i>, porque no conserva el orden. El <i>mapa de bits</i> se usa en columnas con pocos valores, en almacenes de datos.
+
+<b>Por qué la A.</b> Los rangos necesitan orden, y el hash no lo conserva.
+
+<ul><li><b>B:</b> la búsqueda exacta es su punto fuerte.</li><li><b>C:</b> también.</li><li><b>D:</b> falla en los rangos.</li></ul>
 
 ### 165
 Q: ¿Sobre qué columna es menos recomendable crear un índice?
@@ -145,8 +191,11 @@ B) El DNI, usado en las búsquedas.
 C) El código de asignatura, usado en las combinaciones.
 D) Un campo Sí/No con solo dos valores.
 ANS: D
-EXP: Con tan pocos valores distintos, el índice apenas reduce las filas que hay que leer (D).
-Las claves ajenas (A) y las columnas de búsqueda (B) o de combinación (C), con muchos valores distintos, son las que conviene indexar.
+EXP: <b>Teoría.</b> Conviene indexar la clave primaria, las claves ajenas y las columnas usadas en búsquedas, ordenaciones o combinaciones que tengan <i>muchos valores distintos</i>. No conviene indexar las tablas pequeñas, las columnas con <i>muy pocos valores distintos</i> (un Sí/No) ni las que se actualizan continuamente.
+
+<b>Por qué la D.</b> Con dos valores, el índice apenas filtra.
+
+<ul><li><b>A:</b> conviene indexar las claves ajenas.</li><li><b>B:</b> conviene indexar las columnas de búsqueda.</li><li><b>C:</b> conviene indexar las columnas de combinación.</li></ul>
 
 ### 166
 Q: ¿Cuántos índices agrupados (clustered) puede tener una tabla?
@@ -155,8 +204,11 @@ B) Uno.
 C) 32.
 D) Tantos como columnas.
 ANS: B
-EXP: Las filas solo pueden almacenarse físicamente en un orden, por lo que solo cabe uno (B).
-(A) falla porque una tabla sí puede tener uno; 32 (C) es el máximo de índices de una tabla de Access; la (D) ignora esa limitación física.
+EXP: <b>Teoría.</b> En un índice <i>agrupado</i> (clustered), las filas de la tabla se almacenan físicamente en el orden del índice. Como solo puede haber un orden físico, <i>solo cabe uno por tabla</i>. Los demás índices son no agrupados.
+
+<b>Por qué la B.</b> Uno.
+
+<ul><li><b>A:</b> una tabla sí puede tener uno.</li><li><b>C:</b> 32 es el máximo de índices de una tabla de Access.</li><li><b>D:</b> ignora el límite físico.</li></ul>
 
 ### 167
 Q: ¿Cuál es el nombre del motor de base de datos actual de Access?
@@ -165,8 +217,11 @@ B) ODBC.
 C) ACE.
 D) VBA.
 ANS: C
-EXP: ACE, Access Connectivity Engine, sustituyó al antiguo Jet (C).
-Jet (A) es el motor anterior; ODBC (B), una interfaz de conexión; VBA (D), el lenguaje de programación.
+EXP: <b>Teoría.</b> Access incluye en un mismo programa el motor de base de datos y las herramientas de la aplicación. Su motor actual es <i>ACE</i> (Access Connectivity Engine), que sustituyó al antiguo <i>Jet</i>. ODBC es una interfaz de conexión y VBA, el lenguaje de programación.
+
+<b>Por qué la C.</b> ACE.
+
+<ul><li><b>A:</b> Jet es el motor anterior.</li><li><b>B:</b> ODBC es una interfaz de conexión.</li><li><b>D:</b> VBA es el lenguaje de programación.</li></ul>
 
 ### 168
 Q: ¿Qué archivo crea Access al abrir una base de datos en modo compartido?
@@ -175,8 +230,11 @@ B) Uno con extensión .accde.
 C) Uno con extensión .accdt.
 D) Uno con extensión .mdw.
 ANS: A
-EXP: El .laccdb es el archivo de bloqueo, que se elimina cuando cierra el último usuario (A).
-.accde (B) es la base compilada; .accdt (C), una plantilla; .mdw (D), el archivo de seguridad por usuarios del formato antiguo.
+EXP: <b>Teoría.</b> El <i>.laccdb</i> es el archivo de bloqueo. Se crea al abrir la base en modo compartido y se elimina cuando la cierra el último usuario (antes era .ldb). Otras extensiones: .accde (solo ejecución), .accdt (plantilla) y .mdw (seguridad por usuarios del formato .mdb).
+
+<b>Por qué la A.</b> .laccdb.
+
+<ul><li><b>B:</b> .accde es la base compilada.</li><li><b>C:</b> .accdt es una plantilla.</li><li><b>D:</b> .mdw es la seguridad del formato antiguo.</li></ul>
 
 ### 169
 Q: ¿Cuántos caracteres puede tener, como máximo, el nombre de un campo en Access?
@@ -185,8 +243,11 @@ B) 32.
 C) 128.
 D) 64.
 ANS: D
-EXP: Los nombres de objetos y campos admiten hasta 64 caracteres (D).
-255 (A) es el máximo del Texto corto y de campos por tabla; 32 (B), el de índices por tabla y de tablas por consulta; 128 (C) no es un límite estudiado.
+EXP: <b>Teoría.</b> Límites de Access que se cruzan en el examen. Nombre de objeto o campo: <i>64</i> caracteres. 255: campos por tabla, caracteres de Texto corto, usuarios y campos de una consulta. 32: índices por tabla y tablas por consulta. 10: campos por clave o índice.
+
+<b>Por qué la D.</b> 64 caracteres.
+
+<ul><li><b>A:</b> 255 son los campos o los caracteres de Texto corto.</li><li><b>B:</b> 32 son los índices o las tablas por consulta.</li><li><b>C:</b> no es un límite de Access.</li></ul>
 
 ### 170
 Q: ¿Cuántos campos puede incluir, como máximo, una clave principal compuesta en Access?
@@ -195,8 +256,11 @@ B) 10.
 C) 16.
 D) 32.
 ANS: B
-EXP: Un índice o clave principal admite hasta 10 campos (B).
-2 (A) es lo habitual, pero no el límite; 16 (C) son los bytes de un Id. de réplica; 32 (D) es el número máximo de índices.
+EXP: <b>Teoría.</b> Una clave principal compuesta se crea seleccionando varios campos con Ctrl antes de pulsar la llave, hasta un máximo de <i>10 campos</i> (el mismo límite que para un índice). En una clave compuesta cada campo puede repetirse por separado; lo que no se repite es la combinación.
+
+<b>Por qué la B.</b> 10 campos.
+
+<ul><li><b>A:</b> es lo habitual, no el límite.</li><li><b>C:</b> 16 son los bytes de un Id. de réplica.</li><li><b>D:</b> 32 son los índices por tabla.</li></ul>
 
 ### 171
 Q: ¿Qué tipo de datos conviene para importes económicos, porque evita errores de redondeo?
@@ -205,8 +269,11 @@ B) Texto corto.
 C) Moneda.
 D) Byte.
 ANS: C
-EXP: Moneda guarda 15 dígitos enteros y 4 decimales de forma exacta (C).
-Simple (A) es un tipo de coma flotante con unas 7 cifras significativas; con texto (B) no se calcula; Byte (D) solo admite enteros de 0 a 255.
+EXP: <b>Teoría.</b> El tipo <i>Moneda</i> está pensado para importes: guarda 15 dígitos enteros y 4 decimales y <i>evita errores de redondeo</i>. Simple y Doble son de coma flotante (unas 7 y 15 cifras significativas), y Byte, Entero y Entero largo no admiten decimales.
+
+<b>Por qué la C.</b> Moneda.
+
+<ul><li><b>A:</b> la coma flotante redondea.</li><li><b>B:</b> con texto no se puede calcular.</li><li><b>D:</b> Byte solo admite enteros de 0 a 255.</li></ul>
 
 ### 172
 Q: ¿Qué valor máximo admite un campo Número de tamaño Entero?
@@ -215,8 +282,11 @@ B) 255.
 C) 65 535.
 D) 2 147 483 647.
 ANS: A
-EXP: Usa 16 bits con signo: de −32 768 a 32 767 (A).
-255 (B) es el máximo de Byte; 65 535 (C) es el máximo de 16 bits sin signo; 2 147 483 647 (D), el de Entero largo.
+EXP: <b>Teoría.</b> Con n bits caben \( 2^n \) valores. El tamaño <i>Entero</i> usa 16 bits con signo: \( 2^{16} = 65\,536 \) valores, de \( -2^{15} = -32\,768 \) a \( 2^{15}-1 = 32\,767 \). Byte llega a 255 y Entero largo, a 2 147 483 647.
+
+<b>Resolución (→ A).</b> El máximo es \( 2^{15} - 1 = 32\,767 \).
+
+<ul><li><b>B:</b> es el máximo de Byte.</li><li><b>C:</b> sería el máximo de 16 bits sin signo.</li><li><b>D:</b> es el máximo de Entero largo.</li></ul>
 
 ### 173
 Q: ¿Qué efecto tiene, sobre un campo que contiene 3,456, aplicar un formato que muestra un decimal?
@@ -225,8 +295,11 @@ B) Se guarda 3,4.
 C) Se elimina el registro.
 D) Se muestra 3,5, pero sigue almacenado 3,456.
 ANS: D
-EXP: Formato afecta a la presentación, no al dato almacenado (D).
-No redondea (A) ni trunca (B) lo guardado, ni afecta a la existencia del registro (C).
+EXP: <b>Teoría.</b> La propiedad <i>Formato</i> cambia cómo se muestra un dato, pero <i>no lo almacenado</i>. Los <i>Lugares decimales</i> también son de presentación. Lo que sí puede perder datos es reducir el Tamaño del campo.
+
+<b>Por qué la D.</b> Se muestra 3,5 y sigue guardado 3,456.
+
+<ul><li><b>A:</b> no cambia lo guardado.</li><li><b>B:</b> no trunca.</li><li><b>C:</b> no afecta al registro.</li></ul>
 
 ### 174
 Q: ¿Qué diferencia hay entre un nulo y una cadena de longitud cero en un campo de texto?
@@ -235,8 +308,11 @@ B) El nulo indica dato desconocido o no aplicable; la cadena vacía, que se sabe
 C) El nulo ocupa más espacio.
 D) La cadena vacía solo existe en campos numéricos.
 ANS: B
-EXP: «Permitir longitud cero» controla si se admite la cadena "", que no equivale a un nulo (B).
-No son lo mismo (A); la diferencia no es de espacio (C); la cadena vacía es propia de los campos de texto (D).
+EXP: <b>Teoría.</b> Un <i>nulo</i> es un dato desconocido o no aplicable. Una <i>cadena de longitud cero</i> ("") es un dato conocido y vacío: se sabe que no hay contenido. La propiedad «Permitir longitud cero» decide si un campo de texto admite "".
+
+<b>Por qué la B.</b> Desconocido frente a conocido y vacío.
+
+<ul><li><b>A:</b> no son lo mismo.</li><li><b>C:</b> la diferencia no está en el espacio.</li><li><b>D:</b> la cadena vacía es propia de los campos de texto.</li></ul>
 
 ### 175
 Q: ¿Qué máscara de entrada acepta «AB1234» y rechaza «A11234»?
@@ -245,5 +321,8 @@ B) ??9999.
 C) LL0000.
 D) AA0000.
 ANS: C
-EXP: Dos letras obligatorias y cuatro dígitos obligatorios: en «A11234» el segundo carácter no es letra (C).
-La (A) solo admite dígitos; la (B) aceptaría también textos con menos caracteres, porque sus símbolos son opcionales; la (D) admite letra o dígito en las dos primeras posiciones y aceptaría «A11234».
+EXP: <b>Teoría.</b> Símbolos obligatorios de una máscara: 0 (dígito), L (letra), A (letra o dígito) y &amp;. Opcionales: 9, #, ? (letra), a y C. LL0000 exige dos letras seguidas de cuatro dígitos.
+
+<b>Resolución (→ C).</b> «AB1234» tiene letra, letra y cuatro dígitos: lo acepta. En «A11234», el segundo carácter es «1» donde la máscara exige una letra: lo rechaza.
+
+<ul><li><b>A:</b> solo admite dígitos.</li><li><b>B:</b> sus símbolos son opcionales.</li><li><b>D:</b> A admite dígitos, así que aceptaría «A11234».</li></ul>

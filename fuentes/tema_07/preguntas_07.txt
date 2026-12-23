@@ -5,8 +5,14 @@ B) Son iguales.
 C) La desviación típica es el cuadrado de la media.
 D) La desviación media es menor o igual que la típica.
 ANS: D
-EXP: Al elevar al cuadrado pesan más las desviaciones grandes: \(D_{\bar{x}} \le s\) (D). Con 4, 6, 7, 8 y 10 son 1,6 y 2.
-Por tanto no puede ser mayor (A); solo coinciden en casos particulares (B); la (C) no tiene fundamento.
+EXP: <b>Teoría.</b> Dos maneras de evitar que las desviaciones se cancelen:
+<i>desviación media</i>: \(D_{\bar{x}} = \sum |x_i - \bar{x}|/n\), con valores absolutos;
+<i>desviación típica</i>: \(s\), con cuadrados y raíz.
+Al elevar al cuadrado, las desviaciones grandes pesan más, por eso <i>siempre se cumple \(D_{\bar{x}} \le s\)</i>.
+
+<b>Por qué la D.</b> Por ejemplo, con 4, 6, 7, 8 y 10 salen 1,6 y 2.
+
+<ul><li><b>A:</b> invierte la desigualdad.</li><li><b>B:</b> solo coinciden en casos particulares.</li><li><b>C:</b> esa relación no tiene fundamento.</li></ul>
 
 ### 152
 Q: Las notas de un grupo tienen media 5 y desviación típica 2. Todas se multiplican por 1,2. ¿Cuánto valen la nueva media y la nueva desviación típica?
@@ -15,8 +21,14 @@ B) 6 y 2,4
 C) 6 y 2,88
 D) 5 y 2,4
 ANS: B
-EXP: Las dos se multiplican por 1,2: 6 y 2,4 (B).
-La desviación típica sí cambia (A); 2,88 (C) multiplica por 1,44, que es el factor de la varianza; la media también cambia (D).
+EXP: <b>Teoría.</b> Si \(y = a + b\,x\):
+<i>la media se transforma igual que los datos</i>: \(\bar{y} = a + b\,\bar{x}\);
+<i>la desviación típica solo se multiplica por \(|b|\)</i>, porque sumar una constante no cambia la dispersión;
+la varianza se multiplica por \(b^2\).
+
+<b>Resolución (→ B).</b> Media: 5 · 1,2 = 6. Desviación típica: 2 · 1,2 = 2,4.
+
+<ul><li><b>A:</b> la desviación típica sí cambia con un cambio de escala.</li><li><b>C:</b> aplica \(b^2 = 1{,}44\), que es el factor de la varianza.</li><li><b>D:</b> la media también cambia.</li></ul>
 
 ### 153
 Q: Dos grupos del mismo tamaño tienen varianzas 4 y 6 y medias iguales. ¿Cuál es la varianza del conjunto?
@@ -25,8 +37,14 @@ B) 24
 C) 5
 D) 2
 ANS: C
-EXP: Si las medias coinciden, la varianza entre grupos es 0 y queda la media de las varianzas: 5 (C).
-10 (A) las suma; 24 (B) las multiplica; 2 (D) las resta.
+EXP: <b>Teoría.</b> Con varios grupos, la <i>varianza total = dentro + entre</i>:
+<i>dentro</i>: la media de las varianzas, ponderada por los tamaños;
+<i>entre</i>: la varianza de las medias de los grupos.
+Si las <i>medias coinciden</i>, la parte entre es 0 y la total es <i>la media de las varianzas</i>.
+
+<b>Resolución (→ C).</b> (4 + 6)/2 = 5, porque los tamaños son iguales.
+
+<ul><li><b>A:</b> suma las varianzas.</li><li><b>B:</b> las multiplica.</li><li><b>D:</b> las resta.</li></ul>
 
 ### 154
 Q: ¿Qué es la MAD?
@@ -35,8 +53,11 @@ B) La media de los datos atípicos.
 C) La diferencia entre el máximo y la mediana.
 D) La desviación típica dividida por la media.
 ANS: A
-EXP: \(Me(|x_i - Me|)\) es una medida de dispersión robusta (A).
-No usa solo los atípicos (B); la (C) es una sola distancia; la (D) define el coeficiente de variación.
+EXP: <b>Teoría.</b> La <i>MAD</i> (median absolute deviation) lleva la idea de la mediana a la dispersión: <i>\(MAD = Me(|x_i - Me|)\)</i>, la mediana de las distancias a la mediana. Es robusta: un atípico apenas la altera, mientras que puede duplicar la desviación típica.
+
+<b>Por qué la A.</b> Es su definición.
+
+<ul><li><b>B:</b> no usa solo los atípicos.</li><li><b>C:</b> es una sola distancia, no una mediana de distancias.</li><li><b>D:</b> es el coeficiente de variación.</li></ul>
 
 ### 155
 Q: Una variable tiene media 50 y desviación típica 5. Si se suma 50 a todos los datos, ¿qué ocurre con el coeficiente de variación?
@@ -45,8 +66,11 @@ B) Se duplica.
 C) Pasa a ser 0.
 D) Baja del 10 % al 5 %.
 ANS: D
-EXP: La desviación sigue siendo 5 y la media pasa a 100: 5/100 = 5 % (D).
-No es invariante ante cambios de origen (A); al aumentar la media, disminuye (B); para valer 0 (C) la desviación debería ser 0.
+EXP: <b>Teoría.</b> El <i>coeficiente de variación</i> es \(CV = s/\bar{x}\): la dispersión relativa a la media, sin unidades. Cambiar de escala no lo altera. En cambio, <i>sumar una constante sí lo cambia</i>: s se mantiene, pero la media se mueve. Por eso exige una escala de razón.
+
+<b>Resolución (→ D).</b> Antes: 5/50 = 10 %. Después: 5/100 = 5 %.
+
+<ul><li><b>A:</b> el CV no es invariante ante cambios de origen.</li><li><b>B:</b> baja, no se duplica.</li><li><b>C:</b> para valer 0, s tendría que ser 0.</li></ul>
 
 ### 156
 Q: ¿Cuándo no está definido el coeficiente de variación?
@@ -55,8 +79,11 @@ B) Cuando la media es 0.
 C) Cuando hay más de 100 datos.
 D) Cuando la variable es de razón.
 ANS: B
-EXP: La media está en el denominador (B).
-Con desviación 0 (A) vale 0; el número de datos (C) no influye; la escala de razón (D) es justamente la adecuada.
+EXP: <b>Teoría.</b> En \(CV = s/\bar{x}\), la media está en el <i>denominador</i>: si \(\bar{x} = 0\), el CV no está definido, y si la media está cerca de 0, el CV se dispara. Por eso solo tiene sentido en <i>escalas de razón</i> con valores positivos.
+
+<b>Por qué la B.</b> No se puede dividir entre 0.
+
+<ul><li><b>A:</b> si s = 0, CV = 0, que sí está definido.</li><li><b>C:</b> el número de datos no influye.</li><li><b>D:</b> la escala de razón es justamente la adecuada.</li></ul>
 
 ### 157
 Q: ¿Qué valor tiene una puntuación de \(z = -1{,}5\) en una variable con media 80 y desviación típica 12?
@@ -65,8 +92,11 @@ B) 78,5
 C) 62
 D) 68
 ANS: C
-EXP: \(80 - 1{,}5\cdot 12 = 62\) (C).
-98 (A) suma en vez de restar; 78,5 (B) resta 1,5 sin multiplicar por la desviación; 68 (D) resta solo una desviación típica.
+EXP: <b>Teoría.</b> La <i>puntuación típica</i> es \(z = (x - \bar{x})/s\): cuántas desviaciones típicas se aleja un dato de la media, y hacia qué lado. Despejando se pasa de z al valor original: <i>\(x = \bar{x} + z\,s\)</i>.
+
+<b>Resolución (→ C).</b> \( 80 + (-1{,}5) \cdot 12 = 80 - 18 = 62 \).
+
+<ul><li><b>A:</b> suma en vez de restar.</li><li><b>B:</b> no multiplica por s.</li><li><b>D:</b> resta una sola desviación típica.</li></ul>
 
 ### 158
 Q: ¿Qué efecto tiene tipificar una variable sobre la forma de su distribución?
@@ -75,8 +105,11 @@ B) La convierte en normal.
 C) La hace simétrica.
 D) Elimina los atípicos.
 ANS: A
-EXP: Es una transformación lineal y no altera la forma (A).
-Por eso ni la normaliza (B), ni la hace simétrica (C), ni hace desaparecer los valores extremos (D).
+EXP: <b>Teoría.</b> Tipificar es una <i>transformación lineal</i>: resta la media y divide entre s. Da media 0 y s = 1, pero <i>no cambia la forma</i>: si los datos eran asimétricos o tenían atípicos, las z también. <i>Tipificar no convierte los datos en normales.</i>
+
+<b>Por qué la A.</b> La forma se mantiene.
+
+<ul><li><b>B:</b> no normaliza.</li><li><b>C:</b> no simetriza.</li><li><b>D:</b> los atípicos siguen siéndolo.</li></ul>
 
 ### 159
 Q: En una escala con media 100 y desviación típica 15, ¿qué puntuación corresponde a \(z = 2\)?
@@ -85,8 +118,11 @@ B) 120
 C) 115
 D) 130
 ANS: D
-EXP: \(100 + 15\cdot 2 = 130\) (D).
-102 (A) suma z directamente; 120 (B) usa una desviación de 10; 115 (C) corresponde a z = 1.
+EXP: <b>Teoría.</b> Las <i>escalas derivadas</i> transforman z para evitar negativos y decimales: <i>nueva = media elegida + s elegida · z</i>. Ejemplos: T = 50 + 10z; CI = 100 + 15z.
+
+<b>Resolución (→ D).</b> \( 100 + 15 \cdot 2 = 130 \).
+
+<ul><li><b>A:</b> suma z directamente.</li><li><b>B:</b> usa s = 10.</li><li><b>C:</b> corresponde a z = 1.</li></ul>
 
 ### 160
 Q: Según Chebyshev, ¿qué proporción de datos puede haber, como mucho, a 4 o más desviaciones típicas de la media?
@@ -95,8 +131,11 @@ B) 6,25 %
 C) 93,75 %
 D) 4 %
 ANS: B
-EXP: Como mucho \(1/k^2 = 1/16 = 6{,}25\,\%\) (B).
-25 % (A) es el máximo para k = 2; 93,75 % (C) es la proporción mínima dentro del intervalo; 4 % (D) corresponde a k = 5.
+EXP: <b>Teoría.</b> La <i>desigualdad de Chebyshev</i> vale para <i>cualquier</i> distribución: a menos de k desviaciones típicas de la media está, como mínimo, \(1 - 1/k^2\) de los datos. Por tanto, a k o más está, <i>como máximo, \(1/k^2\)</i>.
+
+<b>Resolución (→ B).</b> k = 4: 1/16 = 6,25 %.
+
+<ul><li><b>A:</b> es el máximo para k = 2.</li><li><b>C:</b> es el mínimo dentro del intervalo.</li><li><b>D:</b> 1/25 corresponde a k = 5.</li></ul>
 
 ### 161
 Q: En una distribución normal de media 60 y desviación típica 8, ¿qué porcentaje aproximado está entre 60 y 76?
@@ -105,8 +144,11 @@ B) 34 %
 C) 47,5 %
 D) 2,5 %
 ANS: C
-EXP: 76 está a 2 desviaciones de la media; la mitad del 95 % es 47,5 % (C).
-95 % (A) es el intervalo completo de 44 a 76; 34 % (B), de 60 a 68; 2,5 % (D), la proporción por encima de 76.
+EXP: <b>Teoría.</b> La <i>regla empírica</i> vale solo para distribuciones normales o con forma de campana. Entre ±1s está ≈ 68 % de los datos; entre ±2s, ≈ 95 %; entre ±3s, ≈ 99,7 %. Como la normal es <i>simétrica</i>, cada mitad del intervalo contiene la mitad del porcentaje.
+
+<b>Resolución (→ C).</b> z = (76 − 60)/8 = 2. Solo se pide el lado derecho: 95/2 = 47,5 %.
+
+<ul><li><b>A:</b> es el intervalo completo, de 44 a 76.</li><li><b>B:</b> es el porcentaje entre 60 y 68 (1s).</li><li><b>D:</b> es el porcentaje por encima de 76.</li></ul>
 
 ### 162
 Q: Unos ingresos tienen media 20 y desviación típica 15 (miles de euros). ¿Qué sugiere que \(\bar{x} - 2s\) sea negativo?
@@ -115,8 +157,11 @@ B) Que hay ingresos negativos.
 C) Que la media está mal calculada.
 D) Que la muestra es pequeña.
 ANS: A
-EXP: En una variable que no puede ser negativa, es un indicio de asimetría, y la regla empírica no es aplicable (A).
-Los ingresos no tienen por qué ser negativos (B), ni hay error de cálculo (C), ni depende del tamaño (D).
+EXP: <b>Teoría.</b> Los ingresos o los tiempos suelen ser <i>muy asimétricos</i>, y en ellos no se cumple la regla 68-95-99,7. Una señal rápida: si <i>\(\bar{x} - 2s\) sale negativo</i> en una variable que no puede serlo, la distribución <i>no es acampanada</i>.
+
+<b>Resolución (→ A).</b> 20 − 30 = −10. Es imposible que el 95 % de los datos esté en ese intervalo: hay asimetría positiva.
+
+<ul><li><b>B:</b> la variable no tiene por qué tener ingresos negativos.</li><li><b>C:</b> no hay ningún error de cálculo.</li><li><b>D:</b> el tamaño de la muestra no es la causa.</li></ul>
 
 ### 163
 Q: ¿Por qué el coeficiente de Fisher usa la tercera potencia de las desviaciones?
@@ -125,8 +170,11 @@ B) Porque elimina los datos extremos.
 C) Porque la distribución normal tiene tres parámetros.
 D) Porque el cubo conserva el signo y da más peso a los datos alejados.
 ANS: D
-EXP: Así el resultado es positivo o negativo según el lado de la cola larga (D).
-El cubo puede ser negativo (A) y amplifica los extremos en vez de eliminarlos (B); la normal tiene dos parámetros (C).
+EXP: <b>Teoría.</b> El coeficiente de asimetría de Fisher es \(g_1 = m_3/s^3\). Usa el <i>cubo</i> porque, a diferencia del cuadrado, <i>conserva el signo</i> y hace <i>pesar mucho los datos alejados</i>. Si la cola larga está a la derecha, dominan los cubos positivos y \(g_1 &gt; 0\).
+
+<b>Por qué la D.</b> Signo más amplificación.
+
+<ul><li><b>A:</b> el cubo puede ser negativo.</li><li><b>B:</b> el cubo amplifica los extremos, no los elimina.</li><li><b>C:</b> el número de parámetros de la normal no es la razón.</li></ul>
 
 ### 164
 Q: Media 30, mediana 33 y desviación típica 6. ¿Cuánto vale el coeficiente de asimetría de Pearson con la mediana?
@@ -135,8 +183,11 @@ B) −1,5
 C) −0,5
 D) −9
 ANS: B
-EXP: \(3(30-33)/6 = -1{,}5\), asimetría negativa (B).
-1,5 (A) cambia el signo; −0,5 (C) olvida el factor 3; −9 (D) no divide entre la desviación típica.
+EXP: <b>Teoría.</b> Cuando la moda no es fiable, el coeficiente de asimetría de Pearson se calcula <i>con la mediana</i>: <i>\(A_P' = 3(\bar{x} - Me)/s\)</i>. Se basa en la relación empírica \(\bar{x} - Mo \approx 3(\bar{x} - Me)\). Si la media queda por debajo de la mediana, la asimetría es negativa.
+
+<b>Resolución (→ B).</b> \( 3 \cdot (30 - 33)/6 = -9/6 = -1{,}5 \).
+
+<ul><li><b>A:</b> cambia el signo.</li><li><b>C:</b> olvida el factor 3.</li><li><b>D:</b> no divide entre s.</li></ul>
 
 ### 165
 Q: ¿Entre qué valores está siempre el coeficiente de asimetría de Bowley?
@@ -145,8 +196,11 @@ B) Entre −3 y 3.
 C) Entre −1 y 1.
 D) No tiene límites.
 ANS: C
-EXP: El numerador, diferencia entre las dos mitades de la caja, nunca supera en valor absoluto al denominador (C).
-Puede ser negativo (A); las opciones (B) y (D) no corresponden a un cociente acotado por el RIC.
+EXP: <b>Teoría.</b> En el coeficiente de Bowley, \(A_B = \frac{(Q_3 - Me) - (Me - Q_1)}{Q_3 - Q_1}\), el numerador es la diferencia entre las dos mitades de la caja y el denominador, su suma (el RIC). Una diferencia nunca supera en valor absoluto a la suma, así que <i>\(-1 \le A_B \le 1\)</i>.
+
+<b>Por qué la C.</b> Está acotado entre −1 y 1.
+
+<ul><li><b>A:</b> puede ser negativo.</li><li><b>B:</b> no corresponde a un cociente acotado por el RIC.</li><li><b>D:</b> sí tiene límites.</li></ul>
 
 ### 166
 Q: ¿Cómo se denomina una distribución con \(g_2 = -0{,}95\)?
@@ -155,8 +209,14 @@ B) Leptocúrtica.
 C) Mesocúrtica.
 D) Simétrica.
 ANS: A
-EXP: Es más aplanada que la normal, con colas ligeras (A).
-Leptocúrtica (B) exige un valor positivo; mesocúrtica (C), cero; la curtosis no informa de la simetría (D).
+EXP: <b>Teoría.</b> La <i>curtosis</i>, \(g_2 = m_4/s^4 - 3\), se compara con la normal, que da 0:
+<i>&lt; 0</i>: <i>platicúrtica</i>, más aplanada y con colas ligeras;
+= 0: mesocúrtica;
+&gt; 0: leptocúrtica.
+
+<b>Por qué la A.</b> −0,95 &lt; 0.
+
+<ul><li><b>B:</b> leptocúrtica exige un valor positivo.</li><li><b>C:</b> mesocúrtica exige 0.</li><li><b>D:</b> la curtosis no informa de la simetría.</li></ul>
 
 ### 167
 Q: ¿Cómo se comporta el índice de Gini si a todos los salarios se les suma la misma cantidad positiva?
@@ -165,8 +225,13 @@ B) Aumenta.
 C) Se duplica.
 D) Disminuye.
 ANS: D
-EXP: El reparto se hace más igualitario en términos relativos (D).
-No cambia (A) al multiplicar todos por una constante; no aumenta (B) ni se duplica (C), porque la desigualdad relativa se reduce.
+EXP: <b>Teoría.</b> El <i>índice de Gini</i> mide la desigualdad <i>relativa</i>:
+<i>multiplicar</i> todos los valores por una constante <i>no lo cambia</i>: subir a todos un 5 % mantiene los porcentajes;
+<i>sumar</i> a todos la misma cantidad positiva <i>lo reduce</i>: la cantidad añadida pesa más, en proporción, para quien tiene menos.
+
+<b>Por qué la D.</b> El reparto se hace relativamente más igualitario.
+
+<ul><li><b>A:</b> describe lo que pasa al multiplicar.</li><li><b>B:</b> la desigualdad relativa baja, no sube.</li><li><b>C:</b> tampoco se duplica.</li></ul>
 
 ### 168
 Q: ¿Qué es la mediala?
@@ -175,8 +240,11 @@ B) El valor que divide en dos mitades el total acumulado de la variable.
 C) El punto medio del recorrido.
 D) La mediana de las frecuencias.
 ANS: B
-EXP: Corresponde a q = 50 % en la curva de Lorenz (B).
-No promedia cuartiles (A) ni extremos (C), y no se calcula sobre las frecuencias (D).
+EXP: <b>Teoría.</b> La <i>mediala</i> es el valor de la variable que <i>divide en dos mitades el total acumulado</i>: el punto con q = 50 % en la curva de Lorenz. La <i>mediana</i>, en cambio, divide en dos mitades a los <i>individuos</i>. Cuanto más se separan mediala y mediana, más concentración hay.
+
+<b>Por qué la B.</b> Es su definición.
+
+<ul><li><b>A:</b> no promedia cuartiles.</li><li><b>C:</b> el punto medio del recorrido es otra cosa.</li><li><b>D:</b> no se calcula sobre las frecuencias.</li></ul>
 
 ### 169
 Q: Cuatro becas valen 10, 10, 20 y 60. ¿Qué porcentaje del total reúne el 75 % de las becas, ordenadas de menor a mayor?
@@ -185,8 +253,11 @@ B) 75 %
 C) 40 %
 D) 20 %
 ANS: C
-EXP: Las tres menores suman 40 de un total de 100 (C).
-60 % (A) es el de la mayor; 75 % (B) correspondería a un reparto igualitario; 20 % (D) es el de las dos menores.
+EXP: <b>Teoría.</b> En el análisis de la concentración se <i>ordena de menor a mayor</i> y se acumula: el p % de individuos con menos valor reúne el q % del total. Siempre se cumple q ≤ p, y cuanto mayor es la diferencia p − q, más concentración hay.
+
+<b>Resolución (→ C).</b> Total: 100. Las tres menores son el 75 % de las becas y suman 10 + 10 + 20 = 40, es decir, el 40 %.
+
+<ul><li><b>A:</b> es el porcentaje de la beca mayor.</li><li><b>B:</b> sería el reparto igualitario.</li><li><b>D:</b> es el porcentaje de las dos menores.</li></ul>
 
 ### 170
 Q: En una tabla con 140 estudiantes de grado, 75 están satisfechos; hay 200 en total y 120 satisfechos. ¿Qué porcentaje de los satisfechos es de grado?
@@ -195,8 +266,11 @@ B) 53,6 %
 C) 37,5 %
 D) 70 %
 ANS: A
-EXP: 75/120 = 62,5 % (A).
-53,6 % (B) es 75/140, los satisfechos entre los de grado; 37,5 % (C) es 75/200, la proporción conjunta; 70 % (D) es 140/200.
+EXP: <b>Teoría.</b> Para obtener una <i>condicionada</i>, el denominador es el total de la condición: la frase «de los X…» indica que X es el denominador. «De los satisfechos, ¿qué % es de grado?» se calcula sobre los satisfechos. «De los de grado, ¿qué % está satisfecho?» se calcula sobre los de grado.
+
+<b>Resolución (→ A).</b> 75/120 = 62,5 %.
+
+<ul><li><b>B:</b> es 75/140, la condicionada al revés.</li><li><b>C:</b> es 75/200, la conjunta.</li><li><b>D:</b> es 140/200, la marginal de grado.</li></ul>
 
 ### 171
 Q: ¿Cuándo son independientes dos variables cualitativas en una tabla de contingencia?
@@ -205,8 +279,11 @@ B) Cuando la suma de filas es igual a la de columnas.
 C) Cuando alguna celda vale 0.
 D) Cuando las distribuciones condicionadas coinciden entre sí.
 ANS: D
-EXP: Conocer una variable no modifica los porcentajes de la otra (D).
-Pueden ser independientes con celdas distintas (A); las filas y las columnas suman siempre lo mismo, n (B); un 0 (C) no es señal de independencia.
+EXP: <b>Teoría.</b> Dos variables son <i>independientes</i> si conocer una no cambia la distribución de la otra: <i>todas las distribuciones condicionadas son iguales</i> entre sí y a la marginal. De forma equivalente, cada celda es igual a fila × columna / n.
+
+<b>Por qué la D.</b> Las condicionadas coinciden.
+
+<ul><li><b>A:</b> las celdas pueden ser distintas aunque haya independencia.</li><li><b>B:</b> filas y columnas suman siempre n.</li><li><b>C:</b> un 0 no es señal de independencia.</li></ul>
 
 ### 172
 Q: ¿Qué ocurre con la covarianza si se suma 10 a todos los valores de X?
@@ -215,8 +292,11 @@ B) No cambia.
 C) Se multiplica por 10.
 D) Se anula.
 ANS: B
-EXP: Es invariante ante cambios de origen, porque la media se desplaza lo mismo (B).
-Solo los cambios de escala la modifican, multiplicándola (C); no se suma la constante (A) ni se hace 0 (D).
+EXP: <b>Teoría.</b> La covarianza usa desviaciones respecto de las medias. Si se suma una constante a X, la media se desplaza lo mismo y las <i>desviaciones no cambian</i>: la covarianza es <i>invariante ante cambios de origen</i>. Ante cambios de escala sí cambia: si X se multiplica por b, \(s_{xy}\) también.
+
+<b>Por qué la B.</b> No cambia.
+
+<ul><li><b>A:</b> no se le suma la constante.</li><li><b>C:</b> multiplicar por 10 es lo que ocurriría con un cambio de escala.</li><li><b>D:</b> no se anula.</li></ul>
 
 ### 173
 Q: Con \(s_{xy} = 12\), \(s_x^2 = 16\) y \(s_y^2 = 25\), ¿cuánto vale \(r\)?
@@ -225,8 +305,11 @@ B) 0,75
 C) 0,6
 D) 0,48
 ANS: C
-EXP: \(12/(4\cdot 5) = 0{,}6\) (C).
-0,03 (A) divide entre las varianzas; 0,75 (B) es la pendiente, 12/16; 0,48 (D) es 12/25, la pendiente de X sobre Y.
+EXP: <b>Teoría.</b> El coeficiente de correlación es \(r = s_{xy}/(s_x\,s_y)\). Atención: en el denominador van las <i>desviaciones típicas</i>, es decir, las raíces de las varianzas. Las pendientes, en cambio, dividen entre varianzas: \(b = s_{xy}/s_x^2\).
+
+<b>Resolución (→ C).</b> \( s_x = 4 \), \( s_y = 5 \). \( r = 12/20 = 0{,}6 \).
+
+<ul><li><b>A:</b> divide entre el producto de las varianzas.</li><li><b>B:</b> es la pendiente de Y sobre X.</li><li><b>D:</b> es la pendiente de X sobre Y.</li></ul>
 
 ### 174
 Q: La recta de Y sobre X tiene pendiente 0,8 y la de X sobre Y, 0,5. ¿Cuánto vale \(r\)?
@@ -235,8 +318,11 @@ B) 0,40
 C) 0,65
 D) 1,30
 ANS: A
-EXP: \(r^2 = 0{,}8\cdot 0{,}5 = 0{,}40\), y \(r = \sqrt{0{,}40} = 0{,}63\), con signo positivo como las pendientes (A).
-0,40 (B) es \(r^2\); 0,65 (C) es la media de las pendientes; 1,30 (D) es su suma, imposible para una correlación.
+EXP: <b>Teoría.</b> Hay <i>dos rectas</i>: Y sobre X, con \(b = s_{xy}/s_x^2\), y X sobre Y, con \(b' = s_{xy}/s_y^2\). Su producto es <i>\(b\,b' = r^2\)</i>. Las dos pendientes y r tienen el mismo signo, que es el de la covarianza.
+
+<b>Resolución (→ A).</b> \( r^2 = 0{,}8 \cdot 0{,}5 = 0{,}40 \). \( r = +\sqrt{0{,}40} \approx 0{,}63 \).
+
+<ul><li><b>B:</b> es \(r^2\).</li><li><b>C:</b> es la media de las pendientes.</li><li><b>D:</b> es su suma, mayor que 1 e imposible.</li></ul>
 
 ### 175
 Q: ¿Por qué punto pasa siempre la recta de regresión de mínimos cuadrados?
@@ -245,5 +331,8 @@ B) Por el primer dato.
 C) Por el punto de las medianas.
 D) Por el punto de las medias \((\bar{x}, \bar{y})\).
 ANS: D
-EXP: Se deduce de \(a = \bar{y} - b\bar{x}\) (D).
-Solo pasa por el origen (A) si a = 0; no tiene por qué pasar por ningún dato (B) ni por las medianas (C).
+EXP: <b>Teoría.</b> La recta de mínimos cuadrados tiene ordenada <i>\(a = \bar{y} - b\,\bar{x}\)</i>. Por tanto, para \(x = \bar{x}\) la predicción es \(\hat{y} = \bar{y}\): la recta <i>pasa siempre por el punto de medias</i>. Las dos rectas de regresión se cortan en ese punto.
+
+<b>Por qué la D.</b> Por \((\bar{x}, \bar{y})\).
+
+<ul><li><b>A:</b> solo pasa por el origen si a = 0.</li><li><b>B:</b> no tiene por qué pasar por ningún dato.</li><li><b>C:</b> no pasa necesariamente por el punto de las medianas.</li></ul>

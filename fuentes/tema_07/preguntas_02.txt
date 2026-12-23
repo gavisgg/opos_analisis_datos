@@ -5,8 +5,14 @@ B) 6
 C) 7
 D) 5,5
 ANS: B
-EXP: La suma es \(5+7+3+8+7+6 = 36\), y \(36/6 = 6\) (B).
-La A es la mediana: ordenados 3, 5, 6, 7, 7, 8, la media de los dos centrales es 6,5. La C es la moda, el valor que más se repite. La D es el punto medio entre el mínimo y el máximo, \((3+8)/2\), que no es ninguna de las tres medidas pedidas.
+EXP: <b>Teoría.</b> Las tres medidas de tendencia central:
+<i>media aritmética</i>: suma de los datos dividida entre n; es el reparto a partes iguales;
+<i>mediana</i>: el valor central de los datos <i>ordenados</i>;
+<i>moda</i>: el valor más frecuente.
+
+<b>Resolución (→ B).</b> \( (5+7+3+8+7+6)/6 = 36/6 = 6 \).
+
+<ul><li><b>A:</b> es la mediana: (6 + 7)/2.</li><li><b>C:</b> es la moda.</li><li><b>D:</b> es el punto medio entre el mínimo y el máximo.</li></ul>
 
 ### 27
 Q: ¿Cuál es la mediana de los datos 12, 3, 8, 5, 20, 9 y 7?
@@ -15,8 +21,11 @@ B) 9,14
 C) 8
 D) 9
 ANS: C
-EXP: Primero se ordenan: 3, 5, 7, 8, 9, 12, 20. Con siete datos, el central es el cuarto: 8 (C).
-La A es el cuarto dato de la lista sin ordenar, el error más frecuente. La B es la media (\(64/7 = 9{,}14\)), que el 20 arrastra hacia arriba. La D es el quinto dato ordenado, no el cuarto.
+EXP: <b>Teoría.</b> Para calcular la <i>mediana</i>, primero se <i>ordenan</i> los datos. Si n es impar, es el dato que ocupa la posición \((n+1)/2\). Si n es par, es la media de los dos centrales. La mediana es <i>robusta</i>: los valores extremos no le afectan.
+
+<b>Resolución (→ C).</b> Ordenados: 3, 5, 7, 8, 9, 12, 20. La posición es (7 + 1)/2 = 4, y el 4.º dato es 8.
+
+<ul><li><b>A:</b> toma el 4.º dato sin ordenar.</li><li><b>B:</b> es la media, que el 20 arrastra hacia arriba.</li><li><b>D:</b> toma el 5.º dato.</li></ul>
 
 ### 28
 Q: Una empresa de encuestas tarda 10, 12, 14, 16 y 98 minutos en cinco cuestionarios. ¿Qué medida representa mejor el tiempo típico?
@@ -25,8 +34,11 @@ B) La media, 30 minutos.
 C) La media, 14 minutos.
 D) El rango, 88 minutos.
 ANS: A
-EXP: El 98 es un valor atípico que dispara la media hasta \(150/5 = 30\), cifra que no se parece a ninguno de los cinco tiempos. La mediana, 14, no se ve afectada (A).
-La B calcula bien la media, pero no es representativa: cuatro de los cinco datos están muy por debajo. La C atribuye a la media el valor de la mediana. La D es una medida de dispersión, no de tendencia central.
+EXP: <b>Teoría.</b> La <i>media</i> es muy sensible a los valores extremos. La <i>mediana</i> no: es robusta. Por eso, para el «tiempo típico» o el «salario típico», y en distribuciones asimétricas o con atípicos, se prefiere la mediana.
+
+<b>Resolución (→ A).</b> Media: 150/5 = 30, que no se parece a ningún dato. Mediana: 14.
+
+<ul><li><b>B:</b> la media está bien calculada, pero el atípico la distorsiona.</li><li><b>C:</b> 14 es la mediana, no la media.</li><li><b>D:</b> el rango mide dispersión.</li></ul>
 
 ### 29
 Q: Un ítem con valores de 1 a 5 tiene frecuencias absolutas 2, 4, 8, 16 y 10. ¿Cuánto vale la media?
@@ -35,8 +47,11 @@ B) 8
 C) 4
 D) 3,7
 ANS: D
-EXP: \(\bar{x} = \frac{1\cdot2 + 2\cdot4 + 3\cdot8 + 4\cdot16 + 5\cdot10}{40} = \frac{148}{40} = 3{,}7\) (D).
-La A es la media de los valores 1, 2, 3, 4 y 5 sin ponderar por sus frecuencias. La B divide el número de datos por el número de categorías (40/5), que es la frecuencia media. La C es la moda y la mediana de la distribución, no la media.
+EXP: <b>Teoría.</b> Con una tabla de frecuencias, la media es <i>\(\bar{x} = \sum x_i n_i / n\)</i>: cada valor se multiplica por su frecuencia y la suma se divide entre el total. Si las frecuencias son distintas, no basta con promediar los valores posibles.
+
+<b>Resolución (→ D).</b> \( 1 \cdot 2 + 2 \cdot 4 + 3 \cdot 8 + 4 \cdot 16 + 5 \cdot 10 = 148 \), y \( 148/40 = 3{,}7 \).
+
+<ul><li><b>A:</b> promedia los valores de 1 a 5 sin ponderar.</li><li><b>B:</b> es la frecuencia media (40/5).</li><li><b>C:</b> es la moda y la mediana.</li></ul>
 
 ### 30
 Q: Si a todos los datos de una distribución de media 12 se les resta 2 y el resultado se multiplica por 3, la nueva media es:
@@ -45,8 +60,11 @@ B) 30
 C) 36
 D) 12
 ANS: B
-EXP: La media se transforma como los datos: \(3\,(12 - 2) = 30\) (B).
-La A multiplica primero y resta después (\(3\cdot 12 - 2 = 34\)), alterando el orden indicado. La C olvida la resta. La D supone que la media no cambia, propiedad que no cumple ninguna medida de posición ante una transformación de este tipo.
+EXP: <b>Teoría.</b> La media se transforma igual que los datos. Si \(y = a + b\,x\), entonces <i>\(\bar{y} = a + b\,\bar{x}\)</i>. Las operaciones se aplican a la media en el mismo orden en que se aplican a los datos.
+
+<b>Resolución (→ B).</b> \( (12 - 2) \cdot 3 = 30 \).
+
+<ul><li><b>A:</b> multiplica primero y resta después.</li><li><b>C:</b> olvida la resta.</li><li><b>D:</b> la media sí cambia.</li></ul>
 
 ### 31
 Q: Un grupo de 30 estudiantes tiene media 6 y otro de 20 tiene media 8. ¿Cuál es la media del conjunto?
@@ -55,8 +73,11 @@ B) 7,2
 C) 6,8
 D) 14
 ANS: C
-EXP: Hay que ponderar por el tamaño: \(\frac{30\cdot 6 + 20\cdot 8}{50} = \frac{340}{50} = 6{,}8\) (C). Queda más cerca de 6 porque ese grupo es mayor.
-La A es la media simple de las dos medias, válida solo si los grupos fueran iguales. La B intercambia los pesos (\(\frac{20\cdot6+30\cdot8}{50}\)). La D suma las medias.
+EXP: <b>Teoría.</b> La media de varios grupos juntos es la <i>media de las medias ponderada por los tamaños</i>: \(\bar{x} = \sum n_j \bar{x}_j / \sum n_j\). Solo coincide con la media simple de las medias si los grupos tienen el mismo tamaño.
+
+<b>Resolución (→ C).</b> \( (30 \cdot 6 + 20 \cdot 8)/50 = 340/50 = 6{,}8 \).
+
+<ul><li><b>A:</b> es la media simple de las dos medias.</li><li><b>B:</b> intercambia los pesos.</li><li><b>D:</b> suma las medias.</li></ul>
 
 ### 32
 Q: La nota final se calcula con examen (60 %), prácticas (30 %) y participación (10 %). Una estudiante obtiene 5, 8 y 10. ¿Cuál es su nota?
@@ -65,8 +86,11 @@ B) 7,67
 C) 5,4
 D) 5,9
 ANS: A
-EXP: Media ponderada: \(0{,}6\cdot 5 + 0{,}3\cdot 8 + 0{,}1\cdot 10 = 3 + 2{,}4 + 1 = 6{,}4\) (A).
-La B es la media aritmética simple, \(23/3\), que da el mismo peso a las tres partes. La C omite la participación (3 + 2,4). La D puntúa la participación con un 5 en lugar de un 10 (3 + 2,4 + 0,5). Comprobación: la nota debe acercarse más al examen, que pesa el 60 %.
+EXP: <b>Teoría.</b> En la <i>media ponderada</i> \(\sum w_i x_i / \sum w_i\), cada dato pesa según su importancia. Si los pesos son porcentajes que suman el 100 %, basta con sumar peso · nota. Comprobación rápida: el resultado debe quedar cerca de la nota que más pesa.
+
+<b>Resolución (→ A).</b> \( 0{,}6 \cdot 5 + 0{,}3 \cdot 8 + 0{,}1 \cdot 10 = 3 + 2{,}4 + 1 = 6{,}4 \).
+
+<ul><li><b>B:</b> es la media simple, 23/3.</li><li><b>C:</b> omite la participación.</li><li><b>D:</b> pone un 5 en la participación.</li></ul>
 
 ### 33
 Q: ¿Cuál es la media geométrica de 4 y 9?
@@ -75,8 +99,14 @@ B) 5,54
 C) 36
 D) 6
 ANS: D
-EXP: Con dos datos es la raíz cuadrada de su producto: \(\sqrt{4\cdot 9} = \sqrt{36} = 6\) (D).
-La A es la media aritmética, \(13/2\). La B es la armónica, \(\frac{2}{1/4 + 1/9} = 72/13 = 5{,}54\). La C es el producto sin extraer la raíz. Se comprueba la ordenación general armónica ≤ geométrica ≤ aritmética: 5,54 < 6 < 6,5.
+EXP: <b>Teoría.</b> Otras dos medias:
+<i>media geométrica</i>: \(G = \sqrt[n]{x_1 \cdots x_n}\), la raíz n-ésima del producto;
+<i>media armónica</i>: \(H = n / \sum (1/x_i)\).
+Con datos positivos se cumple siempre <i>H ≤ G ≤ \(\bar{x}\)</i>.
+
+<b>Resolución (→ D).</b> \( \sqrt{4 \cdot 9} = \sqrt{36} = 6 \). Comprobación: H = 5,54 &lt; G = 6 &lt; \(\bar{x}\) = 6,5.
+
+<ul><li><b>A:</b> es la media aritmética.</li><li><b>B:</b> es la media armónica.</li><li><b>C:</b> es el producto sin la raíz.</li></ul>
 
 ### 34
 Q: El número de matrículas de un máster se multiplicó por 1,5 el primer año y por 0,96 el segundo. ¿Cuál es el factor medio anual de variación?
@@ -85,8 +115,11 @@ B) 1,20
 C) 1,44
 D) 2,46
 ANS: B
-EXP: Los factores de crecimiento se multiplican, luego se promedian con la media geométrica: \(\sqrt{1{,}5\cdot 0{,}96} = \sqrt{1{,}44} = 1{,}2\) (B): un 20 % anual.
-La A es la media aritmética, que sobrestima: \(1{,}23^2 = 1{,}5129\), no 1,44. La C es el factor acumulado en los dos años, sin extraer la raíz. La D es la simple suma de los factores.
+EXP: <b>Teoría.</b> Las tasas de crecimiento se encadenan <i>multiplicando</i> factores: crecer un 50 % es multiplicar por 1,50, y caer un 4 % es multiplicar por 0,96. Por eso se promedian con la <i>media geométrica</i> de los factores. La aritmética sobrestima el crecimiento.
+
+<b>Resolución (→ B).</b> \( \sqrt{1{,}5 \cdot 0{,}96} = \sqrt{1{,}44} = 1{,}2 \), es decir, un 20 % anual. Comprobación: 100 · 1,2 · 1,2 = 144 = 100 · 1,5 · 0,96.
+
+<ul><li><b>A:</b> es la media aritmética: 1,23² = 1,51, que no es 1,44.</li><li><b>C:</b> es el factor acumulado, sin la raíz.</li><li><b>D:</b> es la suma de los factores.</li></ul>
 
 ### 35
 Q: Un vehículo recorre 60 km a 20 km/h y otros 60 km a 30 km/h. ¿Cuál es la velocidad media del recorrido?
@@ -95,8 +128,11 @@ B) 24,5 km/h
 C) 50 km/h
 D) 24 km/h
 ANS: D
-EXP: Con distancias iguales se usa la media armónica: tiempos \(60/20 = 3\) h y \(60/30 = 2\) h; en total 120 km en 5 h, 24 km/h (D). También \(\frac{2}{1/20 + 1/30} = 24\).
-La A es la media aritmética, válida si fueran iguales los tiempos y no las distancias. La B es la media geométrica, \(\sqrt{600}\). La C suma las velocidades, algo sin sentido físico.
+EXP: <b>Teoría.</b> La <i>media armónica</i> es la adecuada para promediar velocidades o ritmos cuando lo que se mantiene fijo es la cantidad del numerador, por ejemplo la misma distancia. Se calcula \(H = n / \sum (1/x_i)\). Equivale a dividir el total recorrido entre el tiempo total.
+
+<b>Resolución (→ D).</b> Tiempos: 60/20 = 3 h y 60/30 = 2 h. Velocidad media: 120 km / 5 h = 24 km/h.
+
+<ul><li><b>A:</b> la media aritmética valdría si los tiempos fueran iguales.</li><li><b>B:</b> es la media geométrica.</li><li><b>C:</b> sumar velocidades no tiene sentido.</li></ul>
 
 ### 36
 Q: ¿Qué propiedad cumple siempre la media aritmética?
@@ -105,8 +141,14 @@ B) Coincide con alguno de los datos.
 C) Deja por debajo exactamente la mitad de los datos.
 D) No se ve afectada por los valores extremos.
 ANS: A
-EXP: \(\sum (x_i - \bar{x}) = \sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0\) (A): es el punto de equilibrio de los datos.
-La B es falsa: la media de 1 y 2 es 1,5. La C define la mediana. La D también es propia de la mediana: la media usa todos los valores y un extremo la desplaza.
+EXP: <b>Teoría.</b> Propiedades de la media aritmética:
+la <i>suma de las desviaciones respecto de ella es cero</i>: \(\sum (x_i - \bar{x}) = n\bar{x} - n\bar{x} = 0\). Es el punto de equilibrio;
+<i>minimiza</i> \(\sum (x_i - c)^2\);
+usa todos los datos, así que es sensible a los extremos.
+
+<b>Por qué la A.</b> Las desviaciones suman cero.
+
+<ul><li><b>B:</b> la media de 1 y 2 es 1,5, que no es un dato.</li><li><b>C:</b> esa es la definición de mediana.</li><li><b>D:</b> la media sí se ve afectada por los extremos.</li></ul>
 
 ### 37
 Q: Para estos tiempos (minutos) agrupados, ¿cuál es la media?<table><tr><th>Intervalo</th><td>[0, 4)</td><td>[4, 8)</td><td>[8, 12)</td><td>[12, 16)</td><td>[16, 20]</td></tr><tr><th>Frecuencia</th><td>4</td><td>10</td><td>14</td><td>8</td><td>4</td></tr></table>
@@ -115,8 +157,11 @@ B) 11,8
 C) 9,8
 D) 7,8
 ANS: C
-EXP: Se usan las marcas de clase 2, 6, 10, 14 y 18: \(\frac{2\cdot4 + 6\cdot10 + 10\cdot14 + 14\cdot8 + 18\cdot4}{40} = \frac{392}{40} = 9{,}8\) (C).
-La A es la media de las marcas sin ponderar por las frecuencias. La B emplea los extremos superiores de los intervalos, y la D, los inferiores: ambas desplazan el resultado exactamente 2 minutos, la mitad de la amplitud.
+EXP: <b>Teoría.</b> Con datos agrupados, cada intervalo se representa por su <i>marca de clase</i>, el punto medio. Después se aplica \(\bar{x} = \sum x_i n_i / n\). El resultado es una aproximación, porque se supone que los datos se reparten de forma uniforme dentro de cada intervalo.
+
+<b>Resolución (→ C).</b> Marcas: 2, 6, 10, 14 y 18. \( (8 + 60 + 140 + 112 + 72)/40 = 392/40 = 9{,}8 \).
+
+<ul><li><b>A:</b> no pondera por las frecuencias.</li><li><b>B:</b> usa los extremos superiores, que dan 2 de más.</li><li><b>D:</b> usa los extremos inferiores, que dan 2 de menos.</li></ul>
 
 ### 38
 Q: Con intervalos [0, 4), [4, 8), [8, 12), [12, 16), [16, 20] y frecuencias 4, 10, 14, 8 y 4, la mediana por interpolación es, aproximadamente:
@@ -125,8 +170,13 @@ B) 9,71
 C) 8
 D) 11,43
 ANS: B
-EXP: \(n/2 = 20\); las acumuladas son 4, 14, 28…: el intervalo mediano es [8, 12). \(Me = 8 + \frac{20 - 14}{14}\cdot 4 = 8 + 1{,}71 = 9{,}71\) (B).
-La A es la marca de clase del intervalo mediano, sin interpolar. La C es solo su límite inferior. La D resulta de no reducir bien el numerador: usa 12 en vez de 6 (duplica el avance dentro del intervalo).
+EXP: <b>Teoría.</b> Con datos agrupados, la mediana se calcula por interpolación. Primero se localiza el <i>intervalo mediano</i>, el primero cuya acumulada \(N_i\) alcanza n/2. Después: <i>\(Me = L_i + \frac{n/2 - N_{i-1}}{n_i} \cdot a_i\)</i>. Es decir, se avanza dentro del intervalo la fracción de datos que falta.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>n/2 = 20. Las acumuladas son 4, 14, 28…, así que el intervalo mediano es [8, 12).</li><li>Faltan 20 − 14 = 6 de los 14 datos del intervalo.</li><li>\( Me = 8 + \frac{6}{14} \cdot 4 = 8 + 1{,}71 = 9{,}71 \).</li></ol>
+
+<ul><li><b>A:</b> es la marca de clase, sin interpolar.</li><li><b>C:</b> es solo el límite inferior.</li><li><b>D:</b> usa 12 en el numerador en lugar de 6.</li></ul>
 
 ### 39
 Q: Una distribución agrupada en intervalos de amplitud 4 tiene el intervalo modal [8, 12) con frecuencia 14; el anterior tiene 10 y el siguiente, 8. Por la fórmula de las diferencias, \(Mo = L_i + \frac{\Delta_1}{\Delta_1 + \Delta_2}\,a\), la moda es:
@@ -135,8 +185,11 @@ B) 10
 C) 10,4
 D) 14
 ANS: A
-EXP: \(\Delta_1 = 14 - 10 = 4\) (con el anterior) y \(\Delta_2 = 14 - 8 = 6\) (con el siguiente): \(Mo = 8 + \frac{4}{10}\cdot 4 = 9{,}6\) (A). Se acerca al vecino más frecuente.
-La B es la marca de clase, válida solo como aproximación. La C intercambia las diferencias (6/10) y se aproxima al vecino equivocado. La D confunde la moda, que es un valor, con la frecuencia máxima.
+EXP: <b>Teoría.</b> Con datos agrupados, la moda se calcula con la fórmula de las diferencias: <i>\(Mo = L_i + \frac{\Delta_1}{\Delta_1 + \Delta_2} \cdot a\)</i>. \(\Delta_1\) es lo que el intervalo modal supera al anterior y \(\Delta_2\), lo que supera al siguiente. Así, la moda se desplaza hacia el vecino más frecuente.
+
+<b>Resolución (→ A).</b> \( \Delta_1 = 14 - 10 = 4 \) y \( \Delta_2 = 14 - 8 = 6 \). \( Mo = 8 + \frac{4}{10} \cdot 4 = 9{,}6 \).
+
+<ul><li><b>B:</b> es la marca de clase.</li><li><b>C:</b> intercambia las diferencias.</li><li><b>D:</b> es la frecuencia máxima, no un valor de la variable.</li></ul>
 
 ### 40
 Q: En una distribución unimodal con una cola larga a la derecha, lo habitual es que:
@@ -145,8 +198,14 @@ B) Media = mediana = moda.
 C) Mediana < moda < media.
 D) Moda < mediana < media.
 ANS: D
-EXP: La cola derecha contiene valores muy altos, que arrastran la media; la moda queda en el pico y la mediana entre ambas (D). Es asimetría positiva, como la de los ingresos.
-La A es el orden de la asimetría negativa, con cola a la izquierda. La B corresponde a una distribución simétrica unimodal. La C sitúa la moda entre las otras dos, cuando en ese puesto está normalmente la mediana.
+EXP: <b>Teoría.</b> En una distribución asimétrica, la <i>media se desplaza hacia la cola</i>, la moda se queda en el pico y la mediana suele quedar entre las dos:
+asimetría positiva (cola a la derecha): <i>Mo &lt; Me &lt; \(\bar{x}\)</i>;
+asimetría negativa: el orden se invierte;
+distribución simétrica: las tres coinciden.
+
+<b>Por qué la D.</b> Moda &lt; mediana &lt; media.
+
+<ul><li><b>A:</b> es el orden de la asimetría negativa.</li><li><b>B:</b> es el caso simétrico.</li><li><b>C:</b> en medio debe estar la mediana.</li></ul>
 
 ### 41
 Q: El percentil 80 de una prueba es 64 puntos. Esto significa que:
@@ -155,8 +214,11 @@ B) Se ha acertado el 80 % de las preguntas con 64 puntos.
 C) El 80 % de las personas ha obtenido más de 64 puntos.
 D) 64 es el 80 % de la puntuación máxima.
 ANS: A
-EXP: El percentil \(P_{80}\) es el valor que deja por debajo (o iguales) al 80 % de los datos (A); por encima queda el 20 % restante.
-La B y la D confunden una posición relativa dentro del grupo con una proporción de aciertos o de puntos. La C toma el lado contrario: es el 20 %, y no el 80 %, quien supera los 64 puntos.
+EXP: <b>Teoría.</b> Un <i>percentil</i> \(P_k\) es un <i>valor de la variable</i> que deja por debajo (o igual) el k % de los datos. No es un porcentaje de aciertos ni de puntos. Estar en el percentil 90 significa superar al 90 % del grupo.
+
+<b>Por qué la A.</b> El 80 % ha sacado 64 o menos.
+
+<ul><li><b>B:</b> confunde la posición en el grupo con los aciertos.</li><li><b>C:</b> lo dice al revés: solo el 20 % supera 64.</li><li><b>D:</b> confunde la posición con una proporción de la puntuación máxima.</li></ul>
 
 ### 42
 Q: ¿Cuál de las siguientes igualdades es correcta?
@@ -165,8 +227,11 @@ B) \(Q_2 = D_2 = P_{50}\)
 C) \(Q_3 = D_3 = P_{75}\)
 D) \(Me = Q_2 = D_5 = P_{50}\)
 ANS: D
-EXP: La mediana deja el 50 % de los datos a cada lado: es el segundo cuartil, el quinto decil y el percentil 50 (D).
-La A falla en el decil: \(D_4 = P_{40}\), mientras que \(Q_1 = P_{25}\). La B, también: \(D_2 = P_{20}\). La C igual: \(D_3 = P_{30}\), cuando \(Q_3 = P_{75}\). Para comparar basta pasar todo a percentiles: \(Q_r = P_{25r}\) y \(D_r = P_{10r}\).
+EXP: <b>Teoría.</b> Equivalencias entre cuantiles: <i>\(Q_r = P_{25r}\)</i> y <i>\(D_r = P_{10r}\)</i>. Así, Q₁ = P₂₅ y Q₃ = P₇₅. La mediana es a la vez <i>Q₂ = D₅ = P₅₀</i>. Para comparar cuantiles, lo más fácil es pasarlos todos a percentiles.
+
+<b>Por qué la D.</b> Los cuatro dejan el 50 % por debajo.
+
+<ul><li><b>A:</b> D₄ es P₄₀, no P₂₅.</li><li><b>B:</b> D₂ es P₂₀, no P₅₀.</li><li><b>C:</b> D₃ es P₃₀, no P₇₅.</li></ul>
 
 ### 43
 Q: Once tiempos ordenados: 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 21. Calculando los cuartiles como la mediana de cada mitad (sin contar el dato central), \(Q_1\) y \(Q_3\) son:
@@ -175,8 +240,11 @@ B) 5 y 9
 C) 4 y 10
 D) 4,5 y 8,5
 ANS: B
-EXP: La mediana es el sexto dato, 7. Mitad inferior: 3, 4, 5, 5, 6, cuya mediana es 5. Mitad superior: 8, 8, 9, 10, 21, cuya mediana es 9 (B).
-La A toma un dato equivocado de la mitad superior: el central de cinco es el tercero (9). La C elige el segundo y el penúltimo, sin seguir el método. La D toma puntos medios entre datos que no son los centrales.
+EXP: <b>Teoría.</b> Con datos sin agrupar hay varios métodos para calcular los cuartiles. El más sencillo a mano es la <i>mediana de cada mitad</i>. Q₁ es la mediana de los datos que quedan por debajo de la mediana, y Q₃, la de los que quedan por encima. Si n es impar, el dato central no se incluye en ninguna mitad.
+
+<b>Resolución (→ B).</b> La mediana es el 6.º dato, 7. Mitad inferior: 3, 4, 5, 5, 6, así que Q₁ = 5. Mitad superior: 8, 8, 9, 10, 21, así que Q₃ = 9.
+
+<ul><li><b>A:</b> toma un dato equivocado de la mitad superior.</li><li><b>C:</b> toma el 2.º dato y el penúltimo.</li><li><b>D:</b> toma puntos medios que no corresponden.</li></ul>
 
 ### 44
 Q: En una tabla agrupada, \(n = 40\), el intervalo [12, 16) tiene frecuencia 8 y la acumulada hasta 12 es 28. ¿Cuánto vale el tercer cuartil?
@@ -185,8 +253,11 @@ B) 14
 C) 13
 D) 12,25
 ANS: C
-EXP: \(3n/4 = 30\). Como a 12 se llega con 28 y a 16 con 36, \(Q_3\) está en [12, 16): \(Q_3 = 12 + \frac{30 - 28}{8}\cdot 4 = 12 + 1 = 13\) (C).
-La A avanza tres cuartas partes del intervalo, aplicando el 75 % al intervalo y no al total de datos. La B es la marca de clase. La D olvida multiplicar por la amplitud: suma 2/8 = 0,25.
+EXP: <b>Teoría.</b> Cualquier cuantil agrupado se calcula como la mediana, cambiando n/2 por la proporción que corresponda. Para Q₃ se usa 3n/4: <i>\(Q_3 = L_i + \frac{3n/4 - N_{i-1}}{n_i} \cdot a_i\)</i>.
+
+<b>Resolución (→ C).</b> 3n/4 = 30, que cae en [12, 16). \( Q_3 = 12 + \frac{30 - 28}{8} \cdot 4 = 12 + 1 = 13 \).
+
+<ul><li><b>A:</b> avanza tres cuartas partes del intervalo.</li><li><b>B:</b> es la marca de clase.</li><li><b>D:</b> olvida multiplicar por la amplitud.</li></ul>
 
 ### 45
 Q: ¿Qué medida de tendencia central NO puede calcularse si el último intervalo de la tabla es abierto («más de 60 minutos»)?
@@ -195,8 +266,11 @@ B) La moda, en cualquier caso.
 C) El primer cuartil, en cualquier caso.
 D) La media aritmética, porque falta la marca de clase de ese intervalo.
 ANS: D
-EXP: La media necesita una marca de clase para cada intervalo, y un intervalo sin límite superior no la tiene (D), salvo que se suponga un límite arbitrario.
-La A es falsa: la mediana solo exige conocer las frecuencias acumuladas y el intervalo que contiene el 50 %, que rara vez es el último. La B tampoco suele verse afectada. La C se calcula en la parte baja de la tabla, lejos del intervalo abierto.
+EXP: <b>Teoría.</b> Con un intervalo abierto, como «más de 60», falta la marca de clase de ese intervalo, así que <i>la media no se puede calcular</i>. La <i>mediana</i> y la <i>moda</i> sí se pueden calcular, porque solo necesitan las frecuencias acumuladas y el intervalo en que caen. Es otra ventaja de las medidas robustas.
+
+<b>Por qué la D.</b> La media.
+
+<ul><li><b>A:</b> la mediana sí se puede calcular.</li><li><b>B:</b> la moda también.</li><li><b>C:</b> el primer cuartil también.</li></ul>
 
 ### 46
 Q: Se calcula la media recortada de 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 21 eliminando el dato más bajo y el más alto. El resultado es:
@@ -205,8 +279,11 @@ B) 7,82
 C) 7
 D) 5,64
 ANS: A
-EXP: Al quitar el 3 y el 21 quedan nueve datos que suman \(86 - 24 = 62\): \(62/9 = 6{,}89\) (A). Amortigua el efecto del valor extremo.
-La B es la media completa, \(86/11\). La C es la mediana. La D divide la suma recortada, 62, por 11, sin descontar los dos datos eliminados.
+EXP: <b>Teoría.</b> La <i>media recortada</i> (trimmed mean) ordena los datos, <i>quita el mismo número de datos por cada extremo</i> y calcula la media de los que quedan. Así protege la media de los atípicos y la acerca a la mediana.
+
+<b>Resolución (→ A).</b> Se quitan el 3 y el 21. Quedan 86 − 24 = 62 repartidos en 9 datos: 62/9 = 6,89.
+
+<ul><li><b>B:</b> es la media completa, 86/11.</li><li><b>C:</b> es la mediana.</li><li><b>D:</b> divide entre 11 en lugar de entre 9.</li></ul>
 
 ### 47
 Q: La media de 9 datos es 10. Si se añade un décimo dato igual a 20, la nueva media es:
@@ -215,8 +292,11 @@ B) 11
 C) 12
 D) 10
 ANS: B
-EXP: La suma de los 9 datos es \(9\cdot 10 = 90\); con el nuevo, 110; dividida por 10 datos, 11 (B).
-La A promedia la media antigua con el dato nuevo, como si ambos pesaran igual. La C divide 110 por 9 y redondea, olvidando que ahora hay diez datos. La D supone que añadir un dato distinto de la media no la modifica.
+EXP: <b>Teoría.</b> Para actualizar una media al añadir datos, hay que pasar por la <i>suma total</i>: suma = n · \(\bar{x}\). Después se suma el dato nuevo y se divide entre el nuevo n. El dato nuevo y la media antigua no pesan igual.
+
+<b>Resolución (→ B).</b> Suma anterior: 9 · 10 = 90. Nueva suma: 90 + 20 = 110. Nueva media: 110/10 = 11.
+
+<ul><li><b>A:</b> pondera igual la media antigua y el dato nuevo.</li><li><b>C:</b> divide entre 9.</li><li><b>D:</b> sí cambia, porque el dato nuevo es distinto de la media.</li></ul>
 
 ### 48
 Q: En 40 respuestas ordenadas de un ítem 1–5 con frecuencias acumuladas 2, 6, 14, 30 y 40, la mediana es:
@@ -225,8 +305,11 @@ B) 3,5
 C) 4
 D) 14
 ANS: C
-EXP: Con \(n = 40\), la mediana es la media de los datos 20.º y 21.º. Hasta el valor 3 hay 14 datos y hasta el 4, 30: ambos datos valen 4 (C).
-La A es el valor central de la escala, no de los datos. La B supondría que el 20.º es un 3 y el 21.º un 4, lo que solo ocurriría con una acumulada de 20 en el valor 3. La D es una frecuencia acumulada, no un valor.
+EXP: <b>Teoría.</b> Con n par, la mediana es la media de los datos que ocupan las posiciones n/2 y n/2 + 1. En una tabla, se buscan esas posiciones en las frecuencias acumuladas: el valor de cada posición es el primero cuya acumulada la alcanza.
+
+<b>Resolución (→ C).</b> Hay que mirar los datos 20.º y 21.º. Hasta el 3 se acumulan 14 datos y hasta el 4, 30. Los dos datos valen 4, así que Me = 4.
+
+<ul><li><b>A:</b> es el centro de la escala, no de los datos.</li><li><b>B:</b> exigiría que la acumulada en el 3 fuera exactamente 20.</li><li><b>D:</b> es una frecuencia, no un valor de la variable.</li></ul>
 
 ### 49
 Q: Para un conjunto de datos positivos no todos iguales, el orden correcto entre las medias armónica (H), geométrica (G) y aritmética (A) es:
@@ -235,8 +318,11 @@ B) G < H < A
 C) A < H < G
 D) H < G < A
 ANS: D
-EXP: Siempre se cumple H ≤ G ≤ A, con igualdad solo si todos los datos son iguales (D). Con 2 y 8: H = 3,2; G = 4; A = 5.
-La A invierte el orden completo. La B y la C alteran las posiciones de la geométrica y la armónica o de la aritmética; el ejemplo numérico de 2 y 8 las desmiente: la geométrica queda siempre en medio.
+EXP: <b>Teoría.</b> Con datos positivos se cumple siempre <i>H ≤ G ≤ \(\bar{x}\)</i>, y la media cuadrática queda por encima de todas. Las medias solo coinciden si todos los datos son iguales. Ejemplo con 2 y 8: H = 3,2, G = 4 y \(\bar{x}\) = 5.
+
+<b>Por qué la D.</b> H &lt; G &lt; A.
+
+<ul><li><b>A:</b> invierte el orden.</li><li><b>B:</b> la geométrica debe ir en medio.</li><li><b>C:</b> la aritmética es la mayor de las tres.</li></ul>
 
 ### 50
 Q: En una distribución agrupada, hasta el valor 8 hay 14 datos de un total de 40, y el intervalo [8, 12) contiene otros 14. ¿Qué porcentaje de datos es menor que 10, suponiendo reparto uniforme dentro del intervalo?
@@ -245,5 +331,8 @@ B) 35 %
 C) 52,5 %
 D) 50 %
 ANS: C
-EXP: De 8 a 10 se recorre la mitad del intervalo, así que se suman la mitad de sus 14 datos, 7: \(14 + 7 = 21\), y \(21/40 = 52{,}5\,\%\) (C).
-La A es el acumulado hasta el final del intervalo (28/40). La B es el acumulado hasta 8 (14/40), sin contar los que hay entre 8 y 10. La D supone que 10 es la mediana, que en realidad vale 9,71.
+EXP: <b>Teoría.</b> Con datos agrupados se supone que los datos se <i>reparten de forma uniforme</i> dentro de cada intervalo. Para saber cuántos datos hay por debajo de un punto interior, se suma la acumulada anterior más la parte proporcional del intervalo. Es la misma idea que la fórmula de la mediana, aplicada al revés.
+
+<b>Resolución (→ C).</b> De 8 a 10 hay medio intervalo, así que 14/2 = 7 datos. Por debajo de 10 hay 14 + 7 = 21, y 21/40 = 52,5 %.
+
+<ul><li><b>A:</b> es el acumulado hasta 12.</li><li><b>B:</b> es el acumulado hasta 8.</li><li><b>D:</b> supone que 10 es la mediana, que en realidad vale 9,71.</li></ul>

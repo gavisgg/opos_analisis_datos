@@ -5,8 +5,16 @@ B) Correlación espuria por una variable de confusión
 C) Casualidad
 D) Paradoja de Simpson
 ANS: A
-EXP: Si es la nota la que lleva a estudiar más, la relación va de Y a X: causalidad inversa (A).
-La correlación espuria (B) exige una tercera variable que cause ambas; la casualidad (C) no implica relación real; la paradoja de Simpson (D) es la inversión de una relación al juntar subgrupos.
+EXP: <b>Teoría.</b> Una correlación entre X e Y admite cuatro explicaciones:
+X causa Y;
+<i>Y causa X</i>: <i>causalidad inversa</i>;
+una tercera variable causa ambas: correlación espuria;
+casualidad.
+Con datos observacionales no se puede saber cuál de ellas es la verdadera.
+
+<b>Por qué la A.</b> Es la nota (Y) la que lleva a estudiar más (X).
+
+<ul><li><b>B:</b> la correlación espuria exige una tercera variable.</li><li><b>C:</b> la casualidad no implica una relación real.</li><li><b>D:</b> la paradoja de Simpson es la inversión de una relación al juntar subgrupos.</li></ul>
 
 ### 277
 Q: ¿Qué celdas tiene en cuenta la función PROMEDIO de Excel?
@@ -15,8 +23,11 @@ B) Las numéricas, incluidos los ceros; ignora las celdas vacías y los textos
 C) Solo las celdas con texto
 D) Solo los valores distintos de cero
 ANS: B
-EXP: PROMEDIO ignora las celdas vacías y los textos, pero no los ceros, que sí entran en la media (B).
-No trata las vacías como ceros (A); los textos se ignoran (C); los ceros sí se incluyen (D).
+EXP: <b>Teoría.</b> La función <i>PROMEDIO</i> de Excel <i>ignora las celdas vacías y los textos</i>, pero <i>sí incluye los ceros</i>. Esto importa al depurar: si una no respuesta se graba como 0, entra en la media y la rebaja. Si se deja vacía, no entra.
+
+<b>Por qué la B.</b> Cuenta los números, incluidos los ceros.
+
+<ul><li><b>A:</b> las vacías no cuentan como ceros.</li><li><b>C:</b> los textos se ignoran.</li><li><b>D:</b> los ceros sí cuentan.</li></ul>
 
 ### 278
 Q: ¿Qué devuelve MODA.UNO de Excel si ningún valor se repite?
@@ -25,8 +36,11 @@ B) 0
 C) El error #N/D
 D) La media
 ANS: C
-EXP: MODA.UNO devuelve el error #N/D si no se repite ningún valor, es decir, si la distribución es amodal (C).
-No devuelve el menor valor (A), un cero (B) ni la media (D).
+EXP: <b>Teoría.</b> En Excel, MODA.UNO devuelve el valor más frecuente, y MODA.VARIOS devuelve todos los valores empatados en el máximo. Si <i>ningún valor se repite</i>, la distribución es amodal y MODA.UNO devuelve el <i>error #N/D</i>.
+
+<b>Por qué la C.</b> #N/D.
+
+<ul><li><b>A:</b> no devuelve el menor valor.</li><li><b>B:</b> no devuelve 0.</li><li><b>D:</b> no devuelve la media.</li></ul>
 
 ### 279
 Q: En la función PENDIENTE de Excel, ¿en qué orden se escriben los argumentos?
@@ -35,8 +49,11 @@ B) PENDIENTE(media_x; media_y)
 C) Es indiferente
 D) PENDIENTE(conocido_y; conocido_x): la y va primero
 ANS: D
-EXP: En PENDIENTE(conocido_y; conocido_x) la variable dependiente y va primero (D).
-La (A) invierte el orden; la (B) no usa los rangos de datos; el orden sí importa (C), porque la pendiente de x sobre y es distinta.
+EXP: <b>Teoría.</b> Funciones de regresión de Excel: PENDIENTE, INTERSECCION.EJE y COEFICIENTE.R2. En todas va <i>primero la y</i>: <i>PENDIENTE(conocido_y; conocido_x)</i>. El orden importa, porque la pendiente de x sobre y es distinta, \(s_{xy}/s_y^2\).
+
+<b>Por qué la D.</b> La y va primero.
+
+<ul><li><b>A:</b> invierte el orden.</li><li><b>B:</b> no usa los rangos de datos.</li><li><b>C:</b> el orden sí importa.</li></ul>
 
 ### 280
 Q: ¿Qué divisor usa la función COVARIANZA.M de Excel?
@@ -45,8 +62,14 @@ B) \(n - 1\)
 C) \(n + 1\)
 D) \(n^2\)
 ANS: B
-EXP: COVARIANZA.M (de muestra) divide por \(n - 1\); COVARIANCE.P divide por \(n\) (B).
-\(n\) (A) es el divisor de COVARIANCE.P; las opciones (C) y (D) no corresponden a ninguna función.
+EXP: <b>Teoría.</b> Excel distingue población y muestra en la covarianza:
+<i>COVARIANCE.P</i>: divisor n;
+<i>COVARIANZA.M</i>: divisor <i>n − 1</i>.
+Es el mismo criterio que VAR.P / VAR.S y DESVEST.P / DESVEST.M.
+
+<b>Por qué la B.</b> n − 1.
+
+<ul><li><b>A:</b> n es el divisor de COVARIANCE.P.</li><li><b>C:</b> no corresponde a ninguna función.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 281
 Q: ¿Qué ofrece la función summary() de R aplicada a un vector numérico?
@@ -55,8 +78,15 @@ B) Solo la media y la desviación típica
 C) La tabla de frecuencias
 D) La correlación con las demás variables
 ANS: A
-EXP: summary() da mínimo, primer cuartil, mediana, media, tercer cuartil y máximo (A).
-La (B) se queda corta; la tabla de frecuencias (C) la da table(); la correlación (D), cor().
+EXP: <b>Teoría.</b> Funciones descriptivas de R:
+<i>summary()</i>: <i>mínimo, Q₁, mediana, media, Q₃ y máximo</i>;
+table(): la tabla de frecuencias;
+quantile(): los cuantiles;
+cor(): la correlación.
+
+<b>Por qué la A.</b> Esos seis valores.
+
+<ul><li><b>B:</b> se queda corta.</li><li><b>C:</b> la tabla de frecuencias la da table().</li><li><b>D:</b> la correlación la da cor().</li></ul>
 
 ### 282
 Q: En R, ¿qué calcula prop.table(table(encuesta$grado, encuesta$p1), 1)?
@@ -65,8 +95,15 @@ B) Los porcentajes sobre el total general
 C) La correlación entre grado y p1
 D) Las proporciones por filas: la distribución condicionada de p1 dentro de cada grado
 ANS: D
-EXP: Con el argumento 1, prop.table calcula proporciones por filas, es decir, la distribución de p1 condicionada a cada grado (D).
-Los recuentos (A) los da table(); el total general (B) sería sin el argumento 1; la correlación (C) no se calcula así.
+EXP: <b>Teoría.</b> En R:
+<code>table(a, b)</code>: la tabla de contingencia con recuentos;
+<code>prop.table(…, 1)</code>: <i>proporciones por filas</i>, es decir, la <i>distribución condicionada</i> de b dentro de cada valor de a;
+con 2: por columnas;
+sin argumento: sobre el total.
+
+<b>Por qué la D.</b> Condicionada por filas.
+
+<ul><li><b>A:</b> los recuentos los da table().</li><li><b>B:</b> sería prop.table sin el argumento 1.</li><li><b>C:</b> la correlación no se calcula así.</li></ul>
 
 ### 283
 Q: ¿Qué estadístico NO ofrece el procedimiento Descriptivos de SPSS?
@@ -75,8 +112,11 @@ B) La desviación típica
 C) La mediana
 D) La asimetría y la curtosis
 ANS: C
-EXP: Descriptivos da media, desviación típica, mínimo, máximo, asimetría y curtosis, y puede guardar las z, pero no da la mediana (C).
-Las opciones (A), (B) y (D) sí las ofrece.
+EXP: <b>Teoría.</b> El procedimiento <i>Descriptivos</i> de SPSS da media, s, mínimo, máximo, asimetría y curtosis, y puede guardar las z (/SAVE). <i>No da la mediana</i>: para ella hay que usar Frecuencias o Explorar.
+
+<b>Por qué la C.</b> La mediana.
+
+<ul><li><b>A:</b> sí da la media.</li><li><b>B:</b> sí da la desviación típica.</li><li><b>D:</b> sí da la asimetría y la curtosis.</li></ul>
 
 ### 284
 Q: ¿Qué procedimiento de SPSS cruza dos variables con porcentajes de fila, columna y total, y el ji cuadrado?
@@ -85,8 +125,11 @@ B) Descriptivos
 C) Explorar
 D) Frecuencias
 ANS: A
-EXP: Tablas cruzadas (CROSSTABS) cruza dos variables, da porcentajes de fila, columna y total, y el ji cuadrado (A).
-Descriptivos (B) resume una variable; Explorar (C) da cajas y pruebas de normalidad; Frecuencias (D), tablas de una sola variable.
+EXP: <b>Teoría.</b> <i>Tablas cruzadas</i> (CROSSTABS) es el procedimiento de SPSS para las tablas de contingencia: cruza <i>dos variables</i>, da porcentajes de fila, de columna y del total, y calcula el <i>ji cuadrado</i>.
+
+<b>Por qué la A.</b> CROSSTABS.
+
+<ul><li><b>B:</b> Descriptivos resume una sola variable.</li><li><b>C:</b> Explorar da cajas y pruebas de normalidad.</li><li><b>D:</b> Frecuencias trabaja con una sola variable.</li></ul>
 
 ### 285
 Q: ¿Cuál es la varianza (divisor \(n\)) de los datos 2, 2, 5 y 7?
@@ -95,8 +138,13 @@ B) 4,5
 C) 20,5
 D) 2,12
 ANS: B
-EXP: Media 16/4 = 4; media de los cuadrados (4 + 4 + 25 + 49)/4 = 20,5; varianza 20,5 − 16 = 4,5 (B).
-6 (A) es la cuasivarianza; 20,5 (C), la media de los cuadrados; 2,12 (D), la desviación típica.
+EXP: <b>Teoría.</b> Varianza por la fórmula abreviada: <i>\(s^2 = \frac{\sum x_i^2}{n} - \bar{x}^2\)</i>. Cuidado: \(\sum x_i^2\) (primero se eleva al cuadrado y después se suma) no es lo mismo que \((\sum x_i)^2\).
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Media: 16/4 = 4.</li><li>Media de los cuadrados: (4 + 4 + 25 + 49)/4 = 82/4 = 20,5.</li><li>\( s^2 = 20{,}5 - 16 = 4{,}5 \).</li></ol>
+
+<ul><li><b>A:</b> es la cuasivarianza.</li><li><b>C:</b> es la media de los cuadrados.</li><li><b>D:</b> es la desviación típica.</li></ul>
 
 ### 286
 Q: Los datos 2, 2, 5 y 7 tienen varianza 4,5 (divisor \(n\)). ¿Cuánto vale su cuasivarianza?
@@ -105,8 +153,11 @@ B) 3,375
 C) 18
 D) 6
 ANS: D
-EXP: La cuasivarianza es \(\frac{n}{n-1}s^2 = \frac43\cdot 4{,}5 = 6\) (D).
-4,5 (A) es la varianza; 3,375 (B) multiplica por \(\frac{3}{4}\) en lugar de por \(\frac{4}{3}\); 18 (C) es la suma de cuadrados de las desviaciones.
+EXP: <b>Teoría.</b> Cuasivarianza: <i>\(S^2 = \frac{n}{n-1}\,s^2\)</i>, o directamente \(\sum (x_i - \bar{x})^2/(n-1)\). Siempre es mayor que la varianza.
+
+<b>Resolución (→ D).</b> \( \frac{4}{3} \cdot 4{,}5 = 6 \). Comprobación: la suma de cuadrados de las desviaciones es 4 · 4,5 = 18, y 18/3 = 6.
+
+<ul><li><b>A:</b> es la varianza.</li><li><b>B:</b> aplica el factor al revés.</li><li><b>C:</b> es la suma de cuadrados sin dividir.</li></ul>
 
 ### 287
 Q: Se recogen las respuestas de muchos estudiantes en un mismo momento del curso. ¿Cómo se llaman esos datos según su origen?
@@ -115,8 +166,14 @@ B) Datos de panel
 C) De corte transversal
 D) Datos experimentales
 ANS: C
-EXP: Muchos individuos observados en un mismo momento son datos de corte transversal (C).
-La serie temporal (A) sigue un fenómeno en momentos sucesivos; el panel (B), a los mismos individuos en el tiempo; la (D) no es la clasificación por el origen del tema.
+EXP: <b>Teoría.</b> Tipos de datos según su origen:
+<i>corte transversal</i>: <i>muchos individuos en un mismo momento</i>;
+serie temporal: un fenómeno en momentos sucesivos;
+panel: los mismos individuos a lo largo del tiempo.
+
+<b>Por qué la C.</b> Muchos individuos en un mismo momento.
+
+<ul><li><b>A:</b> la serie temporal sigue un fenómeno en el tiempo.</li><li><b>B:</b> el panel sigue a los mismos individuos en el tiempo.</li><li><b>D:</b> no es una categoría de la clasificación por origen.</li></ul>
 
 ### 288
 Q: Se observan a la vez las horas de estudio y la nota de cada estudiante. ¿Cómo se clasifica la variable estadística?
@@ -125,8 +182,15 @@ B) Unidimensional
 C) Cualitativa
 D) Nominal
 ANS: A
-EXP: Por el número de características observadas a la vez, la variable es bidimensional (dos: horas y nota) (A).
-Unidimensional (B) es una sola característica; las dos son cuantitativas, no cualitativas (C) ni nominales (D).
+EXP: <b>Teoría.</b> Según el <i>número de características observadas a la vez</i>, una variable estadística es:
+<i>unidimensional</i>: una característica;
+<i>bidimensional</i>: dos, como las horas y la nota;
+<i>multidimensional</i>: más de dos.
+Las bidimensionales se estudian con tablas de contingencia, covarianza y correlación.
+
+<b>Por qué la A.</b> Bidimensional.
+
+<ul><li><b>B:</b> unidimensional es una sola característica.</li><li><b>C:</b> las dos variables son cuantitativas.</li><li><b>D:</b> no son nominales.</li></ul>
 
 ### 289
 Q: ¿En qué año propuso Rensis Likert la técnica de los ítems de grado de acuerdo?
@@ -135,8 +199,15 @@ B) 1932
 C) 1977
 D) 1926
 ANS: B
-EXP: Rensis Likert propuso la técnica en 1932 (B).
-1946 (A) es el año del artículo de Stevens sobre las escalas; 1977, el del análisis exploratorio de Tukey (C); 1926, el de la regla de Sturges (D).
+EXP: <b>Teoría.</b> Fechas clave del tema:
+<i>1926</i>: Sturges, regla para el número de intervalos;
+<i>1932</i>: <i>Likert</i>, ítems de grado de acuerdo;
+<i>1946</i>: Stevens, escalas de medida;
+<i>1977</i>: Tukey, análisis exploratorio.
+
+<b>Por qué la B.</b> 1932.
+
+<ul><li><b>A:</b> es el año de Stevens.</li><li><b>C:</b> es el año de Tukey.</li><li><b>D:</b> es el año de Sturges.</li></ul>
 
 ### 290
 Q: Si a todos los sueldos se les suma la misma cantidad positiva, ¿qué ocurre con la dispersión y con la concentración?
@@ -145,8 +216,13 @@ B) La dispersión aumenta y la concentración no cambia.
 C) Las dos se mantienen.
 D) La dispersión no cambia, pero el reparto se hace más igualitario (baja la concentración).
 ANS: D
-EXP: Sumar una constante no cambia la desviación típica, pero reduce la concentración: el índice de Gini baja (D).
-Las opciones (A), (B) y (C) confunden dispersión y concentración.
+EXP: <b>Teoría.</b> Dispersión y concentración son cosas distintas:
+<i>dispersión</i> (s): es <i>invariante ante cambios de origen</i>, así que sumar una constante no la cambia;
+<i>concentración</i> (Gini): mide el reparto relativo, así que sumar la misma cantidad a todos lo hace <i>más igualitario</i> y el Gini baja.
+
+<b>Por qué la D.</b> s no cambia y el Gini baja.
+
+<ul><li><b>A:</b> confunde dispersión y concentración.</li><li><b>B:</b> también.</li><li><b>C:</b> también.</li></ul>
 
 ### 291
 Q: En un diagrama de caja sin valores atípicos, ¿qué cinco números muestra?
@@ -155,8 +231,11 @@ B) \(P_{10}\), \(Q_1\), \(Me\), \(Q_3\) y \(P_{90}\)
 C) Mínimo, \(Q_1\), mediana, \(Q_3\) y máximo
 D) Las vallas interiores y exteriores
 ANS: C
-EXP: Sin atípicos, los bigotes llegan al mínimo y al máximo: el diagrama muestra el resumen de cinco números (C).
-La media y la moda no se ven (A); los percentiles 10 y 90 (B) no forman parte del diagrama; las vallas (D) no se dibujan.
+EXP: <b>Teoría.</b> El diagrama de caja se basa en el <i>resumen de cinco números</i>: <i>mínimo, Q₁, mediana, Q₃ y máximo</i>. Si hay atípicos, los bigotes llegan solo hasta el último dato que no lo es, y los atípicos se marcan aparte.
+
+<b>Por qué la C.</b> Esos cinco números.
+
+<ul><li><b>A:</b> la media, la moda y la varianza no se ven en la caja.</li><li><b>B:</b> \(P_{10}\) y \(P_{90}\) no forman parte del diagrama.</li><li><b>D:</b> las vallas no se dibujan.</li></ul>
 
 ### 292
 Q: ¿Cómo se lee gráficamente la mediana en una ojiva?
@@ -165,8 +244,11 @@ B) Se toma el punto más alto de la ojiva.
 C) Se toma la marca de clase del intervalo mayor.
 D) No puede leerse en una ojiva.
 ANS: A
-EXP: En la ojiva se entra por la altura \(n/2\) (o el 50 %), se va en horizontal hasta la curva y se baja: ahí está la mediana; igual con \(n/4\) y \(3n/4\) para los cuartiles (A).
-El punto más alto (B) corresponde a \(n\); la (C) no tiene que ver; la (D) es falsa.
+EXP: <b>Teoría.</b> La <i>ojiva</i> es la frecuencia acumulada sobre los límites superiores. Sirve para <i>leer cuantiles gráficamente</i>: se entra por el eje vertical a la altura deseada, se va en horizontal hasta la curva y se baja al eje horizontal. Para la mediana, la altura es n/2; para \(Q_1\) y \(Q_3\), n/4 y 3n/4.
+
+<b>Por qué la A.</b> Entrar por n/2.
+
+<ul><li><b>B:</b> el punto más alto corresponde a n.</li><li><b>C:</b> la marca de clase no tiene que ver.</li><li><b>D:</b> sí puede leerse.</li></ul>
 
 ### 293
 Q: ¿Qué se supone al sustituir los datos de un intervalo por su marca de clase?
@@ -175,8 +257,11 @@ B) Que los datos se reparten de manera uniforme dentro del intervalo.
 C) Que la distribución es normal.
 D) Que no hay valores atípicos.
 ANS: B
-EXP: Usar la marca de clase supone un reparto uniforme dentro de cada intervalo; como nunca es exactamente cierto, las medidas son aproximadas (error de agrupamiento) (B).
-Las opciones (A), (C) y (D) no son el supuesto del agrupamiento.
+EXP: <b>Teoría.</b> Usar la <i>marca de clase</i> como representante de un intervalo supone que los datos se <i>reparten de manera uniforme</i> dentro de él. Como eso nunca es exactamente cierto, las medidas calculadas con datos agrupados son <i>aproximadas</i>: es el error de agrupamiento. La interpolación lineal de la mediana se basa en el mismo supuesto.
+
+<b>Por qué la B.</b> Reparto uniforme.
+
+<ul><li><b>A:</b> no es el supuesto del agrupamiento.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 294
 Q: ¿Qué afirmación tiene sentido en una escala de intervalo, pero no en una ordinal?
@@ -185,8 +270,15 @@ B) «A es más que B».
 C) «A es el doble que B».
 D) «A tiene 3 unidades más que B».
 ANS: D
-EXP: La escala de intervalo añade diferencias con una unidad constante: «A tiene 3 unidades más que B» (D).
-Las opciones (A) y (B) ya valen en escala ordinal; «el doble» (C) exige escala de razón.
+EXP: <b>Teoría.</b> Qué afirmación permite cada escala:
+nominal: «distinto»;
+ordinal: «más que»;
+<i>intervalo</i>: además, <i>«tantas unidades más»</i>, porque la unidad es constante;
+razón: además, «el doble», porque el cero es absoluto.
+
+<b>Por qué la D.</b> Una diferencia en unidades.
+
+<ul><li><b>A:</b> ya vale en una escala nominal.</li><li><b>B:</b> ya vale en una escala ordinal.</li><li><b>C:</b> «el doble» exige escala de razón.</li></ul>
 
 ### 295
 Q: La nota de 0 a 10 se convierte en suspenso, aprobado, notable y sobresaliente. ¿Qué afirmación es correcta?
@@ -195,8 +287,11 @@ B) La nueva variable es de razón.
 C) La variable se degrada a una escala inferior (ordinal) y la información perdida no se recupera.
 D) Esa transformación no está permitida.
 ANS: C
-EXP: Una variable siempre puede degradarse a una escala inferior, aquí ordinal, pero nunca al contrario: la información perdida no se recupera (C).
-La (A) es imposible; la calificación es ordinal, no de razón (B); la transformación es legítima (D).
+EXP: <b>Teoría.</b> Las escalas son <i>acumulativas</i>. Una variable siempre puede <i>degradarse</i> a una escala inferior: la nota de 0 a 10 se puede convertir en suspenso/aprobado/notable/sobresaliente, que es ordinal. Pero <i>nunca al contrario</i>: la información perdida no se recupera.
+
+<b>Por qué la C.</b> Se degrada a ordinal.
+
+<ul><li><b>A:</b> recuperar la nota exacta es imposible.</li><li><b>B:</b> la calificación es ordinal, no de razón.</li><li><b>D:</b> la transformación es legítima.</li></ul>
 
 ### 296
 Q: Los tiempos de respuesta tienen media 9,8 y desviación típica 4,47 (n = 40). Según Chebyshev, ¿cuántos estudiantes hay como mínimo en el intervalo \(\bar{x} \pm 2s\)?
@@ -205,8 +300,11 @@ B) 30
 C) 27
 D) 20
 ANS: B
-EXP: Con \(k = 2\), al menos \(1 - 1/4 = 75\,\%\) de 40, es decir, 30 estudiantes; es una garantía mínima, no una estimación (B).
-38 (A) se aproxima al 95 % de la regla empírica, que no se puede aplicar sin forma de campana; 27 (C) y 20 (D) no corresponden.
+EXP: <b>Teoría.</b> Chebyshev da una <i>garantía mínima para cualquier distribución</i>: dentro de \(\bar{x} \pm k\,s\) hay al menos \(1 - 1/k^2\) de los datos. Para convertirlo en número de individuos, se multiplica por n. En la realidad suele haber más.
+
+<b>Resolución (→ B).</b> k = 2: 1 − 1/4 = 75 %. 0,75 · 40 = 30 estudiantes.
+
+<ul><li><b>A:</b> se acerca al 95 % de la regla empírica, que no se puede aplicar sin forma de campana.</li><li><b>C:</b> no corresponde.</li><li><b>D:</b> no corresponde.</li></ul>
 
 ### 297
 Q: La asignatura A aprueba al 90 % por la mañana y al 40 % por la tarde; tiene 10 estudiantes de mañana y 90 de tarde. ¿Qué porcentaje de aprobados tiene en total?
@@ -215,8 +313,11 @@ B) 65 %
 C) 75 %
 D) 90 %
 ANS: A
-EXP: \(0{,}9\cdot 10 + 0{,}4\cdot 90 = 9 + 36 = 45\) aprobados de 100: el 45 % (A).
-65 % (B) es la media simple de los dos porcentajes; 75 % (C) es el total de la asignatura B; 90 % (D), solo la mañana.
+EXP: <b>Teoría.</b> El porcentaje total de un grupo formado por subgrupos es la <i>media ponderada</i> de los porcentajes de cada subgrupo, con pesos iguales a sus tamaños. Si la composición de los subgrupos es distinta, puede aparecer la paradoja de Simpson.
+
+<b>Resolución (→ A).</b> 0,9 · 10 + 0,4 · 90 = 9 + 36 = 45 aprobados de 100, es decir, el 45 %.
+
+<ul><li><b>B:</b> es la media simple, sin ponderar.</li><li><b>C:</b> es el total de la asignatura B.</li><li><b>D:</b> es solo el turno de mañana.</li></ul>
 
 ### 298
 Q: Las cinco notas (4, 6, 7, 8, 10; varianza 4) se dividen en {4, 6} y {7, 8, 10}. La varianza dentro de los grupos vale 1,333. ¿Cuánto vale la varianza entre los grupos?
@@ -225,8 +326,14 @@ B) 1,333
 C) 5,333
 D) 2,667
 ANS: D
-EXP: La varianza total es la suma de la de dentro y la de entre: \(4 = 1{,}333 + \text{entre}\), así que entre = 2,667 (D).
-4 (A) es la total; 1,333 (B), la de dentro; 5,333 (C) suma en lugar de restar.
+EXP: <b>Teoría.</b> La varianza total se descompone en <i>dentro + entre</i>:
+<i>dentro</i>: la media ponderada de las varianzas de los grupos;
+<i>entre</i>: la varianza de las medias de los grupos respecto de la media global.
+Conocidas dos de las tres, la tercera sale por diferencia.
+
+<b>Resolución (→ D).</b> Entre = 4 − 1,333 = 2,667.
+
+<ul><li><b>A:</b> es la varianza total.</li><li><b>B:</b> es la varianza dentro.</li><li><b>C:</b> suma en lugar de restar.</li></ul>
 
 ### 299
 Q: ¿Cuándo resulta más defendible tratar un ítem Likert como de intervalo y calcular su media?
@@ -235,8 +342,11 @@ B) Cuando tiene solo dos categorías.
 C) Cuando tiene más categorías y, sobre todo, cuando se trabaja con la suma o el promedio de varios ítems.
 D) Cuando se interpreta como escala de razón.
 ANS: C
-EXP: Tratarlo como de intervalo es más defendible cuanto más categorías tiene y, sobre todo, cuando se suman o promedian varios ítems (C).
-La práctica es habitual, así que no es «nunca» (A); con dos categorías (B) es dicotómico; un ítem Likert nunca es de razón (D).
+EXP: <b>Teoría.</b> Un ítem Likert es <i>ordinal en sentido estricto</i>, pero en la práctica se trata a menudo como de <i>intervalo</i> y se calcula su media. Eso es <i>más defendible cuantas más categorías tiene</i> y, sobre todo, cuando se trabaja con la <i>suma o el promedio de varios ítems</i>. Nunca es de razón, porque el 1 no es un cero absoluto.
+
+<b>Por qué la C.</b> Muchas categorías o suma de ítems.
+
+<ul><li><b>A:</b> es una práctica habitual.</li><li><b>B:</b> con dos categorías el ítem es dicotómico.</li><li><b>D:</b> un ítem Likert nunca es de razón.</li></ul>
 
 ### 300
 Q: ¿Qué ofrece el procedimiento Frecuencias de SPSS?
@@ -245,5 +355,8 @@ B) Tabla de frecuencias, moda, mediana, cuartiles y gráficos de barras, sectore
 C) Pruebas de normalidad y diagramas de caja
 D) La recta de regresión
 ANS: B
-EXP: Frecuencias da la tabla de frecuencias, la moda, la mediana, los cuartiles y los gráficos de barras, sectores e histograma (B).
-La (A) se queda corta; las pruebas de normalidad y las cajas (C) son de Explorar; la regresión (D) no forma parte de este procedimiento.
+EXP: <b>Teoría.</b> El procedimiento <i>Frecuencias</i> de SPSS (FREQUENCIES) da la <i>tabla de frecuencias</i>, la <i>moda, la mediana y los cuartiles</i>, y los <i>gráficos de barras, sectores e histograma</i>. Las cajas y la normalidad están en Explorar.
+
+<b>Por qué la B.</b> Es su contenido.
+
+<ul><li><b>A:</b> se queda corta.</li><li><b>C:</b> las pruebas de normalidad y las cajas son de Explorar.</li><li><b>D:</b> la regresión no forma parte de este procedimiento.</li></ul>

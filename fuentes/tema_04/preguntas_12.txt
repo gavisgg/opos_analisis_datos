@@ -5,8 +5,11 @@ B) del tipo de SGBD (relacional), pero no del producto concreto.
 C) de nada: es totalmente independiente.
 D) del hardware.
 ANS: B
-EXP: El diseño lógico transforma el esquema conceptual al modelo del tipo de SGBD elegido; el producto concreto solo importa en el diseño físico (B).
-La (A) describe el diseño físico; la (C), el conceptual; el hardware (D) no determina el diseño lógico.
+EXP: <b>Teoría.</b> Cada fase del diseño depende de algo distinto. El <i>conceptual</i> (E/R) no depende de nada. El <i>lógico</i> depende del <i>tipo</i> de SGBD (relacional), pero no del producto: transforma el E/R en tablas y normaliza. El <i>físico</i> depende del <i>producto concreto</i>: tipos, índices y almacenamiento.
+
+<b>Por qué la B.</b> Depende del tipo de SGBD, no del producto.
+
+<ul><li><b>A:</b> eso describe el diseño físico.</li><li><b>C:</b> eso describe el conceptual.</li><li><b>D:</b> el hardware no determina el diseño lógico.</li></ul>
 
 ### 277
 Q: Al pasar a tablas, ¿qué se hace con un atributo multivaluado como los teléfonos de un profesor?
@@ -15,8 +18,11 @@ B) Se guardan todos los teléfonos en una columna separados por comas.
 C) Se descarta.
 D) Se crea una columna por cada teléfono posible.
 ANS: A
-EXP: Un atributo multivaluado genera una tabla nueva con la clave de la entidad y el atributo, que juntos forman la clave primaria (A).
-La (B) incumpliría la 1FN; descartarlo (C) perdería información; columnas fijas (D) crean grupos repetitivos.
+EXP: <b>Teoría.</b> Regla para un <i>atributo multivaluado</i>: se crea una <i>tabla nueva</i> con la clave de la entidad (que es clave ajena) y el atributo; la clave primaria es el conjunto de ambos. Así cada celda guarda un solo valor (1FN).
+
+<b>Por qué la A.</b> Es la regla del multivaluado.
+
+<ul><li><b>B:</b> incumple la 1FN.</li><li><b>C:</b> se pierde información.</li><li><b>D:</b> crea grupos repetitivos.</li></ul>
 
 ### 278
 Q: Una relación reflexiva N:M, como «una asignatura es prerrequisito de otras», ¿cómo se transforma?
@@ -25,8 +31,11 @@ B) No se puede transformar.
 C) Con una tabla nueva que tiene dos claves ajenas hacia la misma tabla.
 D) Fusionando la tabla consigo misma.
 ANS: C
-EXP: Si la reflexiva es N:M se crea una tabla nueva con dos claves ajenas hacia la misma tabla; si fuera 1:N bastaría una clave ajena en la propia tabla (C).
-La (A) es la solución de la reflexiva 1:N; las opciones (B) y (D) no son reglas de transformación.
+EXP: <b>Teoría.</b> Una relación reflexiva se transforma según su cardinalidad. Si es <i>1:N</i>, basta una clave ajena en la propia tabla que apunte a su clave primaria (id_jefe). Si es <i>N:M</i>, se crea una <i>tabla nueva con dos claves ajenas hacia la misma tabla</i> (asignatura y prerrequisito).
+
+<b>Por qué la C.</b> N:M reflexiva: tabla nueva con dos claves ajenas.
+
+<ul><li><b>A:</b> es la solución para una reflexiva 1:N.</li><li><b>B:</b> sí se puede transformar.</li><li><b>D:</b> no es una regla de transformación.</li></ul>
 
 ### 279
 Q: En una relación 1:1 en la que ambas entidades participan obligatoriamente, ¿qué solución admite la transformación a tablas?
@@ -35,8 +44,11 @@ B) Fusionarlas en una sola tabla.
 C) Eliminar una de las entidades.
 D) Convertirla en N:M.
 ANS: B
-EXP: Si en una 1:1 ambas entidades participan de forma obligatoria, pueden fusionarse en una sola tabla (B).
-No se crean tres tablas (A), no se elimina información (C) ni cambia la cardinalidad (D).
+EXP: <b>Teoría.</b> Una relación <i>1:1</i> se resuelve propagando la clave como clave ajena única, en la tabla de participación obligatoria. Si <i>ambas participan obligatoriamente</i>, también pueden <i>fusionarse en una sola tabla</i>.
+
+<b>Por qué la B.</b> Si ambas son obligatorias, se pueden fusionar.
+
+<ul><li><b>A:</b> no hace falta una tercera tabla.</li><li><b>C:</b> se perdería información.</li><li><b>D:</b> la cardinalidad no cambia.</li></ul>
 
 ### 280
 Q: ¿Cuándo admite una relación 1:N, como excepción, crear una tabla propia?
@@ -45,8 +57,11 @@ B) Siempre que la entidad del lado 1 sea débil.
 C) Cuando ambas entidades son fuertes.
 D) Cuando tiene atributos propios o cuando la participación del lado N es opcional y habría muchos nulos.
 ANS: D
-EXP: La regla de la 1:N admite crear tabla si la relación tiene atributos propios o si habría muchos nulos; su clave sería la de la entidad del lado N (D).
-La (A) niega la excepción; las opciones (B) y (C) no son las condiciones del tema.
+EXP: <b>Teoría.</b> Una relación <i>1:N</i> no suele generar tabla: la clave del lado 1 pasa al lado N. Hay una excepción: si la relación tiene <i>atributos propios</i> o la participación del lado N es <i>opcional</i> y habría muchos nulos, se puede crear una tabla para la relación. Su clave primaria es solo la clave del lado N.
+
+<b>Por qué la D.</b> Son las dos condiciones de la excepción.
+
+<ul><li><b>A:</b> niega la excepción.</li><li><b>B:</b> no es una condición del tema.</li><li><b>C:</b> tampoco.</li></ul>
 
 ### 281
 Q: En una jerarquía PERSONAL (PDI, PTGAS) resuelta con una sola tabla, ¿qué atributo se añade para saber de qué subtipo es cada fila?
@@ -55,8 +70,11 @@ B) Una clave ajena reflexiva
 C) Un índice agrupado
 D) Un atributo multivaluado
 ANS: A
-EXP: La opción de una sola tabla reúne todos los atributos y añade un discriminante que indica el tipo de cada fila; los atributos ajenos a ese tipo quedan a nulo (A).
-Las opciones (B), (C) y (D) no cumplen esa función.
+EXP: <b>Teoría.</b> Una jerarquía se puede resolver con <i>una sola tabla</i>, que reúne los atributos del supertipo y de todos los subtipos. Se añade un <i>atributo discriminante</i> («tipo») que indica el subtipo de cada fila. Los atributos que no corresponden a ese tipo quedan a nulo. Es la opción más rápida de consultar.
+
+<b>Por qué la A.</b> El discriminante.
+
+<ul><li><b>B:</b> la clave reflexiva apunta a la misma tabla.</li><li><b>C:</b> el índice agrupado ordena físicamente la tabla.</li><li><b>D:</b> el multivaluado es otro concepto.</li></ul>
 
 ### 282
 Q: Para transformar una jerarquía de generalización, ¿qué solución sirve para cualquier jerarquía, sea total o parcial y exclusiva o solapada?
@@ -65,8 +83,11 @@ B) Solo una tabla por subtipo.
 C) Una tabla para el supertipo y una por cada subtipo, con la clave del supertipo como clave primaria y ajena.
 D) Ninguna.
 ANS: C
-EXP: La opción B del tema (supertipo más subtipos) es la más general, aunque exige combinaciones (C).
-La de una sola tabla (A) genera nulos; la de solo subtipos (B) exige una jerarquía total y preferiblemente exclusiva; la (D) es falsa.
+EXP: <b>Teoría.</b> Hay tres formas de pasar una jerarquía a tablas. <i>Una sola tabla</i>: genera nulos. <i>Supertipo más una tabla por subtipo</i>: cada subtipo usa como clave primaria la del supertipo, que es a la vez clave ajena; es la <i>más general</i> y sirve para cualquier jerarquía, aunque exige combinaciones. <i>Solo los subtipos</i>: solo vale si la jerarquía es total.
+
+<b>Por qué la C.</b> Es la solución general.
+
+<ul><li><b>A:</b> genera nulos.</li><li><b>B:</b> exige una jerarquía total.</li><li><b>D:</b> sí existe una solución general.</li></ul>
 
 ### 283
 Q: ¿Qué axioma de Armstrong establece que si Y está contenido en X, entonces \( X \rightarrow Y \)?
@@ -75,8 +96,11 @@ B) Transitividad
 C) Pseudotransitividad
 D) Reflexividad
 ANS: D
-EXP: La reflexividad afirma que si Y está contenido en X, entonces X determina a Y (D).
-La aumentatividad (A) añade atributos a ambos lados; la transitividad (B) encadena dependencias; la pseudotransitividad (C) es una regla derivada.
+EXP: <b>Teoría.</b> Los tres axiomas de Armstrong son estos. <i>Reflexividad</i>: si Y ⊆ X, entonces X → Y. <i>Aumentatividad</i>: si X → Y, entonces XZ → YZ. <i>Transitividad</i>: si X → Y e Y → Z, entonces X → Z. La reflexividad genera las dependencias triviales.
+
+<b>Por qué la D.</b> Es la reflexividad.
+
+<ul><li><b>A:</b> la aumentatividad añade atributos a ambos lados.</li><li><b>B:</b> la transitividad encadena dependencias.</li><li><b>C:</b> la pseudotransitividad es una regla derivada.</li></ul>
 
 ### 284
 Q: Si \( X \rightarrow YZ \), entonces \( X \rightarrow Y \) y \( X \rightarrow Z \). ¿Qué regla derivada de Armstrong es?
@@ -85,8 +109,11 @@ B) Descomposición
 C) Pseudotransitividad
 D) Aumentatividad
 ANS: B
-EXP: La descomposición permite separar el lado derecho de una dependencia; la unión hace lo contrario (B).
-La unión (A) junta dos dependencias con el mismo determinante; la pseudotransitividad (C) y la aumentatividad (D) son otras reglas.
+EXP: <b>Teoría.</b> De los axiomas de Armstrong se derivan tres reglas. <i>Unión</i>: si X → Y y X → Z, entonces X → YZ. <i>Descomposición</i>: si X → YZ, entonces X → Y y X → Z. <i>Pseudotransitividad</i>: si X → Y y WY → Z, entonces WX → Z.
+
+<b>Por qué la B.</b> Separa el lado derecho: descomposición.
+
+<ul><li><b>A:</b> la unión hace lo contrario.</li><li><b>C:</b> la pseudotransitividad es otra regla.</li><li><b>D:</b> la aumentatividad es un axioma.</li></ul>
 
 ### 285
 Q: ¿Qué es una dependencia funcional trivial?
@@ -95,8 +122,11 @@ B) La que depende de parte de la clave.
 C) La que pasa por un atributo intermedio.
 D) La multivaluada.
 ANS: A
-EXP: Una dependencia es trivial si el lado derecho está contenido en el izquierdo, como (dni, nombre) → nombre (A).
-La parcial (B), la transitiva (C) y la multivaluada (D) son otros tipos.
+EXP: <b>Teoría.</b> Tipos de dependencia funcional. <i>Trivial</i>: X → Y con Y ⊆ X, que se cumple siempre. <i>Completa</i>: Y depende de toda X. <i>Parcial</i>: Y depende de una parte de X. <i>Transitiva</i>: X → Y → Z. <i>Multivaluada</i>: a cada X le corresponde un conjunto de valores de Y.
+
+<b>Por qué la A.</b> Es la definición de trivial, como en (dni, nombre) → nombre.
+
+<ul><li><b>B:</b> describe la parcial.</li><li><b>C:</b> describe la transitiva.</li><li><b>D:</b> la multivaluada es otro tipo.</li></ul>
 
 ### 286
 Q: En R(A, B, C, D, E) con \( A \rightarrow B \), \( B \rightarrow C \) y \( CD \rightarrow E \), ¿cuál es el cierre de {B, D}?
@@ -105,8 +135,13 @@ B) {B, D}
 C) {B, C, D, E}
 D) {B, C}
 ANS: C
-EXP: De B se obtiene C; con C y D se obtiene E; ninguna dependencia lleva a A: {B, D}⁺ = {B, C, D, E}, así que BD no es superclave (C).
-La (A) incluye A, que no se deduce; la (B) no aplica ninguna dependencia; la (D) olvida D y E.
+EXP: <b>Teoría.</b> El <i>cierre</i> \( X^{+} \) se calcula partiendo de X y añadiendo el lado derecho de cada dependencia cuyo lado izquierdo ya esté contenido, hasta que no entre nada más. Si no contiene todos los atributos, X no es superclave.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Se empieza con {B, D}.</li><li>B → C da {B, C, D}.</li><li>CD → E da {B, C, D, E}.</li><li>A → B no se aplica, porque A no está. Fin: falta A, así que BD no es superclave.</li></ol>
+
+<ul><li><b>A:</b> incluye A, que no se deduce.</li><li><b>B:</b> no aplica ninguna dependencia.</li><li><b>D:</b> olvida D y E.</li></ul>
 
 ### 287
 Q: ¿Qué propiedad puede no cumplirse al descomponer una tabla hasta la forma normal de Boyce-Codd?
@@ -115,8 +150,11 @@ B) La conservación de todas las dependencias funcionales.
 C) La atomicidad de los valores.
 D) La existencia de clave primaria.
 ANS: B
-EXP: La descomposición en FNBC siempre puede hacerse sin pérdida, pero a veces no conserva todas las dependencias funcionales (B).
-La (A) siempre se cumple; la atomicidad (C) y la clave primaria (D) son exigencias de la 1FN.
+EXP: <b>Teoría.</b> Una descomposición debe ser <i>sin pérdida</i> y, si es posible, debe <i>conservar las dependencias</i>. Hasta la 3FN se pueden lograr siempre las dos cosas. En la <i>FNBC</i>, la descomposición siempre es sin pérdida, pero <i>a veces no conserva todas las dependencias</i> (caso TUTORIA).
+
+<b>Por qué la B.</b> Lo que puede perderse es la conservación de dependencias.
+
+<ul><li><b>A:</b> la descomposición sin pérdida siempre se cumple.</li><li><b>C:</b> la atomicidad es de la 1FN.</li><li><b>D:</b> la clave primaria también.</li></ul>
 
 ### 288
 Q: ¿Qué otro nombre recibe la quinta forma normal?
@@ -125,8 +163,11 @@ B) Forma normal de Boyce-Codd
 C) Forma normal multivaluada
 D) Forma normal de dominio
 ANS: A
-EXP: La 5FN o de proyección-reunión exige que toda dependencia de reunión sea consecuencia de las claves candidatas (A).
-La FNBC (B) es intermedia entre 3FN y 4FN; las opciones (C) y (D) no son nombres de la 5FN.
+EXP: <b>Teoría.</b> La <i>5FN</i>, o forma normal de <i>proyección-reunión</i>, exige estar en 4FN y que toda dependencia de reunión sea consecuencia de las claves candidatas. Una tabla en 5FN no se puede descomponer más sin pérdida. La escalera completa es 1FN, 2FN, 3FN, FNBC, 4FN y 5FN.
+
+<b>Por qué la A.</b> Proyección-reunión.
+
+<ul><li><b>B:</b> la FNBC está entre la 3FN y la 4FN.</li><li><b>C:</b> no es un nombre de la 5FN.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 289
 Q: ¿En qué fase del diseño se decide la desnormalización?
@@ -135,8 +176,11 @@ B) En el diseño conceptual
 C) En el diseño físico
 D) En el diseño lógico
 ANS: C
-EXP: Introducir redundancia deliberada por rendimiento es una decisión del diseño físico (C).
-El análisis (A) y el diseño conceptual (B) no tratan tablas; en el lógico (D) se normaliza, no se desnormaliza.
+EXP: <b>Teoría.</b> La <i>desnormalización</i> introduce redundancia deliberada para mejorar el rendimiento. Es una decisión del <i>diseño físico</i>, igual que los índices y los tipos concretos. En el diseño lógico se hace lo contrario: normalizar.
+
+<b>Por qué la C.</b> Diseño físico.
+
+<ul><li><b>A:</b> el análisis no trata tablas.</li><li><b>B:</b> el conceptual tampoco.</li><li><b>D:</b> en el lógico se normaliza.</li></ul>
 
 ### 290
 Q: ¿Qué tipo de índice es adecuado para columnas con muy pocos valores distintos en un almacén de datos?
@@ -145,8 +189,11 @@ B) El hash
 C) El agrupado
 D) El de árbol B
 ANS: A
-EXP: Los índices de mapa de bits se usan para columnas con pocos valores distintos en los almacenes de datos (A).
-El hash (B) es para búsquedas exactas; el agrupado (C) ordena físicamente la tabla; el árbol B (D) es el general, bueno también para rangos.
+EXP: <b>Teoría.</b> Estructuras de índice. El <i>árbol B</i> es general y sirve para búsquedas exactas y rangos. El <i>hash</i> sirve solo para búsquedas exactas. El de <i>mapa de bits</i> se usa en columnas con <i>pocos valores distintos</i>, en almacenes de datos. El <i>agrupado</i> ordena físicamente las filas.
+
+<b>Por qué la A.</b> Mapa de bits.
+
+<ul><li><b>B:</b> el hash es para búsquedas exactas.</li><li><b>C:</b> el agrupado ordena la tabla.</li><li><b>D:</b> el árbol B es el general.</li></ul>
 
 ### 291
 Q: ¿Qué archivo de Access es un .accdb con la extensión cambiada que se abre en modo de ejecución?
@@ -155,8 +202,11 @@ B) .accdt
 C) .laccdb
 D) .accdr
 ANS: D
-EXP: El .accdr es un .accdb renombrado que se abre en modo de ejecución (runtime) (D).
-El .accde (A) tiene el código compilado; el .accdt (B) es una plantilla; el .laccdb (C), el archivo de bloqueo.
+EXP: <b>Teoría.</b> Extensiones de Access. <i>.accdr</i>: un .accdb con la extensión cambiada que se abre en modo de ejecución (runtime). <i>.accde</i>: VBA compilado y diseño protegido. <i>.accdt</i>: plantilla. <i>.laccdb</i>: archivo de bloqueo.
+
+<b>Por qué la D.</b> .accdr.
+
+<ul><li><b>A:</b> el .accde tiene el código compilado.</li><li><b>B:</b> el .accdt es una plantilla.</li><li><b>C:</b> el .laccdb es el bloqueo.</li></ul>
 
 ### 292
 Q: ¿Qué tecla muestra u oculta el panel de navegación de Access?
@@ -165,8 +215,11 @@ B) F11
 C) Mayús
 D) Ctrl+E
 ANS: B
-EXP: El panel de navegación, a la izquierda, se muestra u oculta con F11 (B).
-F5 (A) no tiene esa función en el tema; Mayús (C) evita AutoExec; Ctrl+E (D) es un ejemplo de AutoKeys.
+EXP: <b>Teoría.</b> La interfaz de Access tiene tres partes: la <i>cinta de opciones</i>, el <i>panel de navegación</i> (la lista de objetos, a la izquierda, que se muestra u oculta con <i>F11</i>) y la vista <i>Backstage</i> (pestaña Archivo).
+
+<b>Por qué la B.</b> F11.
+
+<ul><li><b>A:</b> F5 no tiene esa función en el tema.</li><li><b>C:</b> Mayús evita la macro AutoExec.</li><li><b>D:</b> Ctrl+E es un ejemplo de AutoKeys.</li></ul>
 
 ### 293
 Q: ¿Cuál es el número máximo de tablas que puede incluir una consulta de Access?
@@ -175,8 +228,11 @@ B) 10
 C) 32
 D) 64
 ANS: C
-EXP: Una consulta admite hasta 32 tablas, la misma cifra que los índices de una tabla (C).
-255 (A) son los campos del resultado de una consulta; 10 (B), los campos de un índice o los niveles de un informe; 64 (D), los caracteres de un nombre.
+EXP: <b>Teoría.</b> Límites de Access que aparecen en el examen. <i>32</i>: tablas por consulta e índices por tabla. 255: campos del resultado de una consulta, campos por tabla y caracteres de Texto corto. 10: campos de un índice o de la clave y niveles de agrupación de un informe. 64: caracteres de un nombre.
+
+<b>Por qué la C.</b> 32 tablas.
+
+<ul><li><b>A:</b> 255 son los campos del resultado.</li><li><b>B:</b> 10 son los campos de un índice.</li><li><b>D:</b> 64 son los caracteres de un nombre.</li></ul>
 
 ### 294
 Q: ¿Cuál de los siguientes caracteres NO puede formar parte del nombre de un campo en Access?
@@ -185,8 +241,11 @@ B) Un espacio intermedio
 C) Un número
 D) Un punto (.)
 ANS: D
-EXP: Los nombres de campo no admiten punto, signo de exclamación, acento grave ni corchetes, y no pueden empezar por un espacio (D).
-Las tildes (A), los espacios intermedios (B) y los números (C) están permitidos, aunque conviene evitar los espacios.
+EXP: <b>Teoría.</b> Los nombres de campo en Access tienen hasta 64 caracteres y pueden llevar espacios. No pueden llevar <i>punto (.)</i>, signo de exclamación (!), acento grave (`) ni corchetes ([ ]), y no pueden empezar por un espacio. Conviene evitar los espacios, porque obligan a escribir el nombre entre corchetes.
+
+<b>Por qué la D.</b> El punto está prohibido.
+
+<ul><li><b>A:</b> las tildes están permitidas.</li><li><b>B:</b> los espacios intermedios también.</li><li><b>C:</b> los números también.</li></ul>
 
 ### 295
 Q: ¿Qué es el «Asistente para búsquedas» que aparece en la lista de tipos de datos de Access?
@@ -195,8 +254,11 @@ B) Un asistente que crea una lista de valores tomada de otra tabla o escrita a m
 C) Un tipo para direcciones web.
 D) Un índice automático.
 ANS: B
-EXP: No es un tipo de datos: es un asistente que crea una lista de valores, y el campo toma el tipo del campo clave de la búsqueda (B).
-Las opciones (A), (C) y (D) le atribuyen una naturaleza que no tiene.
+EXP: <b>Teoría.</b> El <i>Asistente para búsquedas</i> aparece en la lista de tipos, pero <i>no es un tipo de datos</i>. Es un asistente que crea una lista de valores, tomada de otra tabla o escrita a mano. El campo toma el tipo del campo clave de la búsqueda.
+
+<b>Por qué la B.</b> Es un asistente que crea listas.
+
+<ul><li><b>A:</b> no es un tipo de datos.</li><li><b>C:</b> las direcciones web van en Hipervínculo.</li><li><b>D:</b> no crea índices.</li></ul>
 
 ### 296
 Q: ¿Cuántas cifras significativas aproximadas conserva un campo Número de tamaño Simple?
@@ -205,8 +267,11 @@ B) 15
 C) 28
 D) 4
 ANS: A
-EXP: El tamaño Simple ocupa 4 bytes y conserva unas 7 cifras significativas (A).
-15 (B) corresponde a Doble; 28 (C), a Decimal; 4 (D) son los decimales de Moneda.
+EXP: <b>Teoría.</b> Tamaños del tipo Número con decimales. <i>Simple</i>: 4 bytes y unas <i>7</i> cifras significativas. <i>Doble</i>: 8 bytes y unas 15. <i>Decimal</i>: 12 bytes y hasta 28 cifras exactas. Aparte está el tipo Moneda, con 4 decimales.
+
+<b>Por qué la A.</b> Unas 7 cifras.
+
+<ul><li><b>B:</b> 15 es Doble.</li><li><b>C:</b> 28 es Decimal.</li><li><b>D:</b> 4 son los decimales de Moneda.</li></ul>
 
 ### 297
 Q: ¿Qué campos de Access NO pueden indexarse?
@@ -215,8 +280,11 @@ B) Los de tipo Número
 C) Los de tipo Objeto OLE, Datos adjuntos y Calculado
 D) Los de tipo Hipervínculo
 ANS: C
-EXP: Texto largo, Hipervínculo y Número pueden indexarse; Objeto OLE, Datos adjuntos y Calculado, no (C).
-Las opciones (A), (B) y (D) son tipos que sí admiten índice.
+EXP: <b>Teoría.</b> En Access se pueden indexar los campos Texto largo, Hipervínculo y Número, entre otros. <i>No se indexan</i> los campos <i>Objeto OLE, Datos adjuntos ni Calculado</i>.
+
+<b>Por qué la C.</b> Objeto OLE, Datos adjuntos y Calculado.
+
+<ul><li><b>A:</b> Texto largo sí se indexa.</li><li><b>B:</b> Número también.</li><li><b>D:</b> Hipervínculo también.</li></ul>
 
 ### 298
 Q: En la tabla T_RESP del tema, Álgebra tiene en 2025-26 una respuesta 3 y otra nula. ¿Qué promedio de satisfacción da una consulta de totales para ese grupo?
@@ -225,8 +293,11 @@ B) 3
 C) 0
 D) Nulo
 ANS: B
-EXP: Promedio ignora los nulos: la media de Álgebra en 2025-26 es 3/1 = 3 (B).
-1,5 (A) contaría el nulo como cero; 0 (C) y nulo (D) no corresponden al cálculo de Promedio.
+EXP: <b>Teoría.</b> <i>Promedio</i> divide la suma entre el número de valores <i>no nulos</i>, así que ignora los nulos. Con Nz(campo;0), el nulo contaría como cero y bajaría la media, lo que en una encuesta sería un error.
+
+<b>Resolución (→ B).</b> Valores no nulos: solo el 3. Promedio = \( 3/1 = 3 \).
+
+<ul><li><b>A:</b> cuenta el nulo como un cero.</li><li><b>C:</b> no corresponde.</li><li><b>D:</b> hay un valor, así que el resultado no es nulo.</li></ul>
 
 ### 299
 Q: Con la tabla T_RESP (media general 3,71), la consulta con el criterio >(SELECT Avg(satisfaccion) FROM T_RESP), ¿cuántos registros devuelve?
@@ -235,8 +306,13 @@ B) 3
 C) 7
 D) 8
 ANS: A
-EXP: Son superiores a 3,71 las puntuaciones 4, 5, 4 y 5 de los registros 1, 3, 4 y 8: cuatro registros (A).
-3 (B) olvida uno; 7 (C) y 8 (D) incluyen valores por debajo de la media o el nulo.
+EXP: <b>Teoría.</b> Una <i>subconsulta</i> es un SELECT entre paréntesis escrito en la fila Criterios. Por ejemplo, &gt;(SELECT Avg(satisfaccion) FROM T_RESP) compara cada registro con la media general, que es 3,71. Los nulos no cumplen ninguna comparación.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Puntuaciones: 4, 3, 5, 4, 2, 3, nulo, 5.</li><li>Mayores que 3,71: 4 (registro 1), 5 (3), 4 (4) y 5 (8).</li><li>Total: 4 registros.</li></ol>
+
+<ul><li><b>B:</b> olvida uno.</li><li><b>C:</b> incluye valores inferiores a la media.</li><li><b>D:</b> incluye también el nulo.</li></ul>
 
 ### 300
 Q: ¿Qué asistente de mantenimiento de Access busca datos repetidos en una tabla y propone dividirla, es decir, normalizarla?
@@ -245,5 +321,8 @@ B) Analizar rendimiento
 C) Dependencias del objeto
 D) Analizar tabla
 ANS: D
-EXP: El asistente Analizar tabla busca datos repetidos y propone dividir la tabla (D).
-El Documentador (A) imprime la descripción de los objetos; Analizar rendimiento (B) propone, por ejemplo, índices; Dependencias del objeto (C) muestra qué objetos usan otro.
+EXP: <b>Teoría.</b> Herramientas de mantenimiento de Access. <i>Analizar tabla</i> busca datos repetidos y propone dividir la tabla, es decir, normalizarla. <i>Analizar rendimiento</i> propone mejoras como crear índices. El <i>Documentador</i> imprime la descripción de los objetos. <i>Dependencias del objeto</i> muestra qué objetos usan otro.
+
+<b>Por qué la D.</b> Analizar tabla.
+
+<ul><li><b>A:</b> el Documentador describe los objetos.</li><li><b>B:</b> Analizar rendimiento propone índices.</li><li><b>C:</b> Dependencias del objeto muestra qué objetos usan otro.</li></ul>

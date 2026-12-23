@@ -5,8 +5,13 @@ B) 40
 C) 80
 D) 30
 ANS: A
-EXP: \(N_1S_1 = 600\) y \(N_2S_2 = 600\): a cada uno le toca la mitad, 60 (A).
-40 (B) es la afijación proporcional; 80 (C) reparte solo según la dispersión; 30 (D) no corresponde a ningún criterio.
+EXP: <b>Teoría.</b> En la <i>afijación óptima (de Neyman)</i> se hacen más entrevistas donde hay más gente y más variabilidad: \(n_h = n\,\dfrac{N_h S_h}{\sum N_h S_h}\). La proporcional solo usa \(N_h\).
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Se calculan los productos: \(N_1S_1 = 600\cdot1 = 600\); \(N_2S_2 = 300\cdot2 = 600\).</li><li>Se suman: 1.200.</li><li>Estrato 2: \(120\cdot600/1.200 = 60\).</li></ol>
+
+<ul><li><b>B:</b> 40 es la proporcional, 120 · 300/900.</li><li><b>C:</b> 80 reparte solo por la dispersión, 120 · 2/3.</li><li><b>D:</b> 30 no corresponde a ningún criterio.</li></ul>
 
 ### 152
 Q: Una muestra de 600 personas tiene un efecto de diseño de 1,5. ¿A qué tamaño de muestra aleatoria simple equivale?
@@ -15,8 +20,11 @@ B) 600
 C) 598
 D) 400
 ANS: D
-EXP: Es el tamaño efectivo, n dividido entre el efecto de diseño: \(600/1{,}5 = 400\) (D).
-900 (A) multiplica en lugar de dividir; 600 (B) ignora el efecto; 598 (C) lo resta.
+EXP: <b>Teoría.</b> El <i>efecto de diseño</i> (deff) indica cuántas veces aumenta la varianza respecto al muestreo aleatorio simple. En los conglomerados vale \(1 + (m-1)\rho\). El <i>tamaño efectivo</i> es la muestra aleatoria simple equivalente: <i>n/deff</i>.
+
+<b>Resolución (→ D).</b> 600/1,5 = 400.
+
+<ul><li><b>A:</b> multiplica en lugar de dividir.</li><li><b>B:</b> ignora el efecto de diseño.</li><li><b>C:</b> resta el efecto de diseño.</li></ul>
 
 ### 153
 Q: De 900 encuestados, el 80 % está satisfecho. ¿Cuál es el margen de error al 95 %, aproximadamente?
@@ -25,8 +33,13 @@ B) ±3,3 puntos
 C) ±2,6 puntos
 D) ±5,2 puntos
 ANS: C
-EXP: \(1{,}96\sqrt{0{,}8\cdot0{,}2/900} = 1{,}96\cdot0{,}0133 = 0{,}026\) (C).
-1,3 (A) es el error típico; 3,3 (B) usa p = 0,5; 5,2 (D) es el doble.
+EXP: <b>Teoría.</b> El margen de error de una proporción es <i>e = z√(pq/n)</i>, con z = 1,96 al 95 %. La raíz es el <i>error típico</i>. Con la proporción observada, se usa ese p y no 0,5.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>\(pq/n = 0{,}8\cdot0{,}2/900 = 0{,}000178\).</li><li>Error típico: \(\sqrt{0{,}000178} = 0{,}0133\).</li><li>Margen: \(1{,}96\cdot0{,}0133 = 0{,}026\), es decir, ±2,6 puntos.</li></ol>
+
+<ul><li><b>A:</b> es el error típico, sin multiplicar por z.</li><li><b>B:</b> usa p = 0,5.</li><li><b>D:</b> es el doble.</li></ul>
 
 ### 154
 Q: Con un 95 % de confianza, p = q = 0,5 y población muy grande, ¿qué tamaño hace falta para un error de ±3 %?
@@ -35,8 +48,11 @@ B) 1.068
 C) 664
 D) 2.401
 ANS: B
-EXP: \(0{,}9604/0{,}0009 = 1.067{,}1\), que se redondea hacia arriba (B).
-385 (A) es para ±5 %; 664 (C), para ±5 % con el 99 %; 2.401 (D), para ±2 %.
+EXP: <b>Teoría.</b> Con una población muy grande, el tamaño necesario es <i>n₀ = z²pq/e²</i>. Al 95 %, z² = 3,8416, y con p = q = 0,5, z²pq = 0,9604. El resultado siempre se <i>redondea hacia arriba</i>. Referencias: ±5 % → 385; ±3 % → 1.068.
+
+<b>Resolución (→ B).</b> 0,9604/0,03² = 0,9604/0,0009 = 1.067,1, que se redondea a 1.068.
+
+<ul><li><b>A:</b> 385 corresponde a ±5 %.</li><li><b>C:</b> 664 corresponde a ±5 % con el 99 %.</li><li><b>D:</b> no corresponde a ±3 % al 95 %.</li></ul>
 
 ### 155
 Q: Se necesitan 300 respuestas y se espera una tasa del 25 %. ¿A cuántas personas hay que invitar?
@@ -45,8 +61,11 @@ B) 375
 C) 400
 D) 75
 ANS: A
-EXP: Las respuestas necesarias se dividen entre la tasa esperada: \(300/0{,}25 = 1.200\) (A).
-375 (B) añade un 25 %; 400 (C) divide entre 0,75; 75 (D) calcula el 25 % de 300.
+EXP: <b>Teoría.</b> El tamaño calculado son <i>respuestas necesarias</i>. Para saber a cuántas personas hay que invitar, se <i>divide entre la tasa de respuesta esperada</i>. Por ejemplo, 292 con una tasa del 40 % → 730 invitaciones.
+
+<b>Resolución (→ A).</b> 300/0,25 = 1.200.
+
+<ul><li><b>B:</b> solo añade un 25 %.</li><li><b>C:</b> divide entre 0,75.</li><li><b>D:</b> calcula el 25 % de 300.</li></ul>
 
 ### 156
 Q: ¿Qué hay de falso en la regla «basta con encuestar al 10 % de la población»?
@@ -55,8 +74,13 @@ B) Que solo vale para conglomerados.
 C) Que solo vale para medias.
 D) Que el tamaño necesario no es un porcentaje fijo de la población.
 ANS: D
-EXP: Con 100 estudiantes hacen falta 80 para ±5 %; con 100.000 personas, 383 (D).
-Ningún otro porcentaje fijo (A) lo arregla, y tampoco es válido para un tipo de muestreo (B) o de estimador (C).
+EXP: <b>Teoría.</b> El tamaño de muestra depende del <i>error y la confianza deseados</i> y de la variabilidad, <i>no de un porcentaje de la población</i>. La población solo influye cuando es pequeña, a través de la corrección por población finita. Ejemplos:
+385 encuestas dan ±5 % tanto en una ciudad de 100.000 habitantes como en un país;
+en un máster de 100 estudiantes hacen falta 80.
+
+<b>Por qué la D.</b> No es un porcentaje fijo.
+
+<ul><li><b>A:</b> ningún porcentaje fijo lo arregla.</li><li><b>B:</b> no depende del tipo de muestreo.</li><li><b>C:</b> tampoco depende del estimador.</li></ul>
 
 ### 157
 Q: Con 400 encuestas el error global es de ±4,9 %. ¿Cuál es el error en un subgrupo de 100 de ellas?
@@ -65,8 +89,11 @@ B) ±2,5 %
 C) ±9,8 %
 D) ±19,6 %
 ANS: C
-EXP: Con la cuarta parte de casos el error se duplica (C).
-4,9 (A) es el del total; 2,5 (B) lo reduce a la mitad; 19,6 (D) lo multiplica por 4, sin tener en cuenta la raíz.
+EXP: <b>Teoría.</b> El error depende de <i>1/√n</i>. Al dividir n entre 4, la raíz se divide entre 2 y el <i>error se duplica</i>. Por eso los resultados de los subgrupos son mucho menos precisos que el global.
+
+<b>Resolución (→ C).</b> 100 = 400/4, así que el error es 4,9 · 2 = ±9,8 %.
+
+<ul><li><b>A:</b> es el error global.</li><li><b>B:</b> lo reduce a la mitad.</li><li><b>D:</b> multiplica por 4 sin aplicar la raíz.</li></ul>
 
 ### 158
 Q: Se invita a todos los estudiantes y responden todos. ¿Cuánto vale el error de muestreo?
@@ -75,8 +102,11 @@ B) 0
 C) 1,96
 D) ±1 %
 ANS: B
-EXP: Con n = N el factor de corrección es 0: no hay error de muestreo (B).
-Los demás valores (A, C y D) no tienen en cuenta que se ha observado a toda la población; podría haber, eso sí, errores de medida.
+EXP: <b>Teoría.</b> El factor de corrección por población finita es <i>√((N−n)/(N−1))</i>. Si n = N, vale 0: con un censo <i>no hay error de muestreo</i>. Pueden seguir existiendo errores de medida, de procesamiento o de no respuesta.
+
+<b>Por qué la B.</b> Factor = 0.
+
+<ul><li><b>A:</b> ignora que se ha observado a toda la población.</li><li><b>C:</b> 1,96 es el valor z.</li><li><b>D:</b> también ignora que no hay muestreo.</li></ul>
 
 ### 159
 Q: ¿Cuál es la función de la validación y la doble grabación de los datos?
@@ -85,8 +115,16 @@ B) Reducir el error de muestreo.
 C) Aumentar la tasa de respuesta.
 D) Corregir la infracobertura.
 ANS: A
-EXP: Evitan fallos de grabación y codificación (A).
-El error de muestreo (B) se reduce con más muestra; la tasa (C), con recordatorios; la cobertura (D), depurando el listado.
+EXP: <b>Teoría.</b> Cada tipo de error tiene su remedio:
+muestreo: aumentar n;
+cobertura: depurar el marco;
+no respuesta: recordatorios y ponderación;
+medida: buen cuestionario;
+<i>procesamiento</i> (grabación, codificación, programación): <i>validaciones y doble grabación</i>.
+
+<b>Por qué la A.</b> Procesamiento.
+
+<ul><li><b>B:</b> el error de muestreo se reduce aumentando n.</li><li><b>C:</b> la tasa de respuesta, con recordatorios.</li><li><b>D:</b> la infracobertura, con un marco completo.</li></ul>
 
 ### 160
 Q: ¿Qué enseña el caso del Literary Digest de 1936?
@@ -95,8 +133,11 @@ B) Que hay que encuestar a millones de personas.
 C) Que una muestra enorme, pero mal seleccionada, puede fallar.
 D) Que no se pueden predecir elecciones.
 ANS: C
-EXP: Con más de dos millones de respuestas predijo mal, por sesgos de selección y no respuesta (C).
-Usó listines telefónicos, causa del error (A); el tamaño no bastó (B); Gallup sí acertó (D).
+EXP: <b>Teoría.</b> <i>Aumentar n solo reduce el error de muestreo</i>, no los sesgos. El <i>Literary Digest</i> (1936) obtuvo más de dos millones de respuestas a partir de listines telefónicos y registros de automóviles, y predijo mal las elecciones. Gallup acertó con una muestra mucho menor, pero mejor seleccionada.
+
+<b>Por qué la C.</b> Una muestra enorme, pero sesgada, falla.
+
+<ul><li><b>A:</b> los listines telefónicos fueron precisamente una causa del sesgo.</li><li><b>B:</b> el tamaño no bastó.</li><li><b>D:</b> Gallup sí acertó.</li></ul>
 
 ### 161
 Q: Una persona contesta la encuesta, pero deja en blanco dos preguntas. Es:
@@ -105,8 +146,13 @@ B) no respuesta parcial, que se trata con imputación.
 C) error de cobertura.
 D) error de muestreo.
 ANS: B
-EXP: Falta parte de la información, no el cuestionario entero (B).
-La total (A) es no contestar nada; no hay un problema de marco (C) ni de azar en la selección (D).
+EXP: <b>Teoría.</b> Hay dos tipos de no respuesta:
+<i>total</i>: la persona no contesta nada; se trata con ponderación;
+<i>parcial</i> (de ítem): contesta, pero <i>deja preguntas en blanco</i>; se trata con métodos para datos perdidos, como la <i>imputación</i>.
+
+<b>Por qué la B.</b> Parcial.
+
+<ul><li><b>A:</b> la total consiste en no contestar nada.</li><li><b>C:</b> no es un problema del marco.</li><li><b>D:</b> no es un problema de azar en la selección.</li></ul>
 
 ### 162
 Q: Responde el 60 %, con una media de 4,2; los que no responden tendrían 3,7. ¿Cuánto vale el sesgo de no respuesta?
@@ -115,8 +161,11 @@ B) 0,30
 C) 4,00
 D) 0,20
 ANS: D
-EXP: \((1-0{,}6)(4{,}2-3{,}7) = 0{,}4\cdot0{,}5 = 0{,}20\) (D).
-0,50 (A) es la diferencia entre grupos; 0,30 (B) usa la tasa de respuesta; 4,00 (C) es la media del conjunto.
+EXP: <b>Teoría.</b> El sesgo de no respuesta es <i>(1 − tasa de respuesta) × (media de quienes responden − media de quienes no responden)</i>. Solo hay sesgo si la tasa es baja <i>y</i> los dos grupos difieren.
+
+<b>Resolución (→ D).</b> (1 − 0,6)(4,2 − 3,7) = 0,4 · 0,5 = 0,20.
+
+<ul><li><b>A:</b> es solo la diferencia entre grupos.</li><li><b>B:</b> usa la tasa de respuesta en lugar de la de no respuesta.</li><li><b>C:</b> no es una magnitud de sesgo.</li></ul>
 
 ### 163
 Q: Un grupo tiene un peso de postestratificación de 0,7. ¿Qué significa?
@@ -125,8 +174,13 @@ B) Que está infrarrepresentado.
 C) Que representa el 70 % de la población.
 D) Que ha respondido el 70 %.
 ANS: A
-EXP: Un peso menor que 1 reduce la influencia de un grupo con demasiados casos (A).
-Infrarrepresentado (B) tendría un peso mayor que 1; el peso no es una proporción de la población (C) ni una tasa (D).
+EXP: <b>Teoría.</b> Peso de postestratificación = <i>% en la población / % en la muestra</i>:
+mayor que 1: grupo <i>infrarrepresentado</i>; su influencia aumenta;
+<i>menor que 1</i>: grupo <i>sobrerrepresentado</i>; su influencia disminuye.
+
+<b>Por qué la A.</b> Sobrerrepresentado.
+
+<ul><li><b>B:</b> un grupo infrarrepresentado tendría un peso mayor que 1.</li><li><b>C:</b> el peso no es un porcentaje de la población.</li><li><b>D:</b> tampoco es una tasa de respuesta.</li></ul>
 
 ### 164
 Q: ¿Qué técnica ajusta los pesos a varias variables a la vez mediante iteraciones sobre los marginales?
@@ -135,8 +189,11 @@ B) La eliminación por lista.
 C) El raking.
 D) La kappa.
 ANS: C
-EXP: Se ajusta sucesivamente a cada marginal hasta que todos coinciden (C).
-El hot-deck (A) imputa datos; la eliminación por lista (B) descarta casos; la kappa (D) mide acuerdo.
+EXP: <b>Teoría.</b> Cuando hay que ponderar por varias variables a la vez, como sexo, centro y curso, se usa el <i>raking</i>: un <i>ajuste iterativo a los marginales</i>. Los pesos se ajustan a cada variable por turnos hasta que todas coinciden con la población.
+
+<b>Por qué la C.</b> Raking.
+
+<ul><li><b>A:</b> el hot-deck imputa datos perdidos.</li><li><b>B:</b> la eliminación por lista descarta casos.</li><li><b>D:</b> la kappa mide el acuerdo entre jueces.</li></ul>
 
 ### 165
 Q: Un fallo informático borra respuestas al azar. El mecanismo de pérdida es:
@@ -145,8 +202,14 @@ B) MCAR.
 C) MNAR.
 D) una no respuesta intencionada.
 ANS: B
-EXP: La pérdida no depende de nada: completamente al azar (B).
-MAR (A) depende de otras variables observadas; MNAR (C), del propio valor que falta; no interviene la voluntad de la persona (D).
+EXP: <b>Teoría.</b> Mecanismos de pérdida de datos (Rubin):
+<i>MCAR</i>: completamente al azar; <i>no depende de nada</i>;
+MAR: depende de otras variables observadas;
+MNAR: depende del propio valor que falta, como cuando los descontentos no contestan.
+
+<b>Por qué la B.</b> Un fallo aleatorio es MCAR.
+
+<ul><li><b>A:</b> MAR depende de otras variables observadas.</li><li><b>C:</b> MNAR depende del propio valor que falta.</li><li><b>D:</b> no interviene la voluntad de la persona.</li></ul>
 
 ### 166
 Q: ¿Qué método de tratamiento de perdidos se recomienda cuando los datos son MAR?
@@ -155,8 +218,15 @@ B) Sustituir por la media.
 C) Asignar un cero.
 D) La imputación múltiple.
 ANS: D
-EXP: Genera varios ficheros completos, los analiza y combina, reflejando la incertidumbre (D).
-La eliminación por lista (A) solo es correcta con MCAR; la media (B) reduce la varianza; el cero (C) inventa un dato.
+EXP: <b>Teoría.</b> Métodos para datos perdidos:
+eliminación por lista: solo es correcta con MCAR;
+sustitución por la media: reduce la varianza;
+imputación por regresión u hot-deck: mejor, pero subestima la incertidumbre;
+<i>imputación múltiple</i>: genera varios ficheros completos, los analiza y los combina; es la <i>recomendada con MAR</i>.
+
+<b>Por qué la D.</b> Imputación múltiple.
+
+<ul><li><b>A:</b> solo es correcta con MCAR.</li><li><b>B:</b> reduce artificialmente la varianza.</li><li><b>C:</b> inventa un dato.</li></ul>
 
 ### 167
 Q: En la teoría clásica de los tests, ¿cuál es un supuesto sobre los errores?
@@ -165,8 +235,15 @@ B) Que aumentan con la puntuación verdadera.
 C) Que son siempre positivos.
 D) Que son iguales a la puntuación verdadera.
 ANS: A
-EXP: Además, no se correlacionan con las puntuaciones verdaderas ni entre aplicaciones (A).
-La (B) contradice la falta de correlación; si fueran siempre positivos (C) su media no sería 0; la (D) confunde los componentes del modelo.
+EXP: <b>Teoría.</b> La <i>teoría clásica de los tests</i> parte de X = V + E: puntuación observada = verdadera + error. Supuestos:
+la <i>media de los errores es 0</i>;
+los errores no se correlacionan con V;
+los errores de dos aplicaciones no se correlacionan entre sí.
+De ahí que s²X = s²V + s²E.
+
+<b>Por qué la A.</b> Media 0.
+
+<ul><li><b>B:</b> contradice la falta de correlación con V.</li><li><b>C:</b> si fueran siempre positivos, su media no sería 0.</li><li><b>D:</b> confunde los componentes del modelo.</li></ul>
 
 ### 168
 Q: La varianza verdadera es 24 y la de los errores, 8. ¿Cuánto vale el coeficiente de fiabilidad?
@@ -175,8 +252,11 @@ B) 0,67
 C) 0,75
 D) 3
 ANS: C
-EXP: \(24/(24+8) = 24/32 = 0{,}75\) (C).
-0,33 (A) y 3 (D) son cocientes entre verdadera y error; 0,67 (B) resta el error a la varianza verdadera: 16/24.
+EXP: <b>Teoría.</b> El coeficiente de fiabilidad es la <i>proporción de varianza observada que es verdadera</i>: \(r_{xx'} = s^2_V/(s^2_V + s^2_E)\). Vale entre 0 y 1.
+
+<b>Resolución (→ C).</b> 24/(24 + 8) = 24/32 = 0,75.
+
+<ul><li><b>A:</b> es el cociente entre la varianza de error y la verdadera.</li><li><b>B:</b> calcula (24 − 8)/24.</li><li><b>D:</b> es el cociente entre la varianza verdadera y la de error.</li></ul>
 
 ### 169
 Q: ¿Qué fiabilidad se exige, como orientación, para tomar decisiones individuales importantes?
@@ -185,8 +265,14 @@ B) 0,90 o más
 C) 0,60
 D) 0,70
 ANS: B
-EXP: Un error de medida alto perjudicaría a la persona (B).
-0,70 (D) basta para resultados de grupo; 0,50 (A) y 0,60 (C) son insuficientes o cuestionables.
+EXP: <b>Teoría.</b> La fiabilidad exigida depende del uso:
+<i>0,70</i>: investigación y resultados de grupo (Nunnally);
+<i>0,90 o más</i>: <i>decisiones individuales importantes</i>, porque un error grande perjudicaría a la persona;
+por encima de 0,95: sospecha de ítems redundantes.
+
+<b>Por qué la B.</b> 0,90 o más.
+
+<ul><li><b>A:</b> 0,50 es insuficiente.</li><li><b>C:</b> 0,60 es cuestionable.</li><li><b>D:</b> 0,70 basta solo para resultados de grupo.</li></ul>
 
 ### 170
 Q: En un grupo con varianza 20, la fiabilidad es 0,70. Con el mismo error de medida, ¿cuál sería en otro grupo con varianza 40?
@@ -195,8 +281,13 @@ B) 0,35
 C) 0,70
 D) 1,40
 ANS: A
-EXP: \(1 - \frac{20}{40}(1-0{,}70) = 0{,}85\) (A).
-0,35 (B) divide por 2; 0,70 (C) ignora la variabilidad del grupo; 1,40 (D) es imposible: la fiabilidad no supera 1.
+EXP: <b>Teoría.</b> La fiabilidad es una propiedad <i>de las puntuaciones en un grupo</i>, no del test. Con el mismo error de medida, <i>un grupo más heterogéneo da más fiabilidad</i>, porque el error pesa menos en una varianza total mayor. Se usa r = 1 − s²E/s²X.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Varianza de error: s²E = (1 − 0,70) · 20 = 6.</li><li>Nuevo grupo: r = 1 − 6/40 = 1 − 0,15 = 0,85.</li></ol>
+
+<ul><li><b>B:</b> divide la fiabilidad entre 2.</li><li><b>C:</b> ignora la variabilidad del grupo.</li><li><b>D:</b> la fiabilidad no puede superar 1.</li></ul>
 
 ### 171
 Q: ¿Qué método correlaciona dos versiones equivalentes de un cuestionario?
@@ -205,8 +296,15 @@ B) El alfa de Cronbach.
 C) La kappa de Cohen.
 D) Las formas paralelas.
 ANS: D
-EXP: Proporciona el coeficiente de equivalencia (D).
-El test-retest (A) repite el mismo instrumento; alfa (B) usa una sola aplicación; kappa (C) mide el acuerdo entre jueces.
+EXP: <b>Teoría.</b> Métodos de fiabilidad:
+test-retest: <i>estabilidad</i>;
+<i>formas paralelas</i>: <i>equivalencia</i>; se correlacionan <i>dos versiones equivalentes</i>, con mismo contenido, medias y varianzas; evita el recuerdo, pero es costoso;
+dos mitades, alfa, KR-20 y omega: consistencia interna;
+kappa: acuerdo entre jueces.
+
+<b>Por qué la D.</b> Formas paralelas.
+
+<ul><li><b>A:</b> el test-retest repite el mismo instrumento.</li><li><b>B:</b> alfa usa una sola aplicación.</li><li><b>C:</b> kappa mide el acuerdo entre jueces.</li></ul>
 
 ### 172
 Q: Una escala de 8 ítems tiene fiabilidad 0,60. ¿Cuántos ítems equivalentes debería tener para alcanzar 0,75?
@@ -215,8 +313,13 @@ B) 12
 C) 16
 D) 24
 ANS: C
-EXP: \(k = \frac{0{,}75\cdot0{,}40}{0{,}60\cdot0{,}25} = 2\): el doble, 16 ítems (C).
-10 (A) aplica la proporción 0,75/0,60; 12 (B) y 24 (D) corresponden a multiplicar por 1,5 y por 3.
+EXP: <b>Teoría.</b> La fórmula de <i>Spearman-Brown</i> predice la fiabilidad al multiplicar por k la longitud del test con ítems equivalentes. Despejando k para alcanzar una fiabilidad deseada: \(k = \dfrac{r_d(1-r)}{r(1-r_d)}\).
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Numerador: 0,75 · (1 − 0,60) = 0,30.</li><li>Denominador: 0,60 · (1 − 0,75) = 0,15.</li><li>k = 2: hay que duplicar la longitud, 8 · 2 = 16 ítems.</li></ol>
+
+<ul><li><b>A:</b> aplica la proporción 0,75/0,60.</li><li><b>B:</b> corresponde a multiplicar por 1,5.</li><li><b>D:</b> corresponde a multiplicar por 3.</li></ul>
 
 ### 173
 Q: ¿Cuánto vale el alfa estandarizada de una escala de 5 ítems con una correlación media entre ítems de 0,50?
@@ -225,8 +328,11 @@ B) 0,83
 C) 2,50
 D) 0,71
 ANS: B
-EXP: \(5\cdot0{,}5/(1+4\cdot0{,}5) = 2{,}5/3 = 0{,}83\) (B).
-0,50 (A) es la correlación media; 2,50 (C), solo el numerador; 0,71 (D), la raíz de 0,50.
+EXP: <b>Teoría.</b> La <i>alfa estandarizada</i> se calcula a partir de la correlación media entre ítems: \(\alpha = \dfrac{k\bar{r}}{1+(k-1)\bar{r}}\). Es <i>Spearman-Brown aplicada a ítems</i>: sube con más ítems y con más correlación entre ellos.
+
+<b>Resolución (→ B).</b> 5 · 0,5/(1 + 4 · 0,5) = 2,5/3 = 0,83.
+
+<ul><li><b>A:</b> es la correlación media.</li><li><b>C:</b> es solo el numerador.</li><li><b>D:</b> es la raíz de 0,50.</li></ul>
 
 ### 174
 Q: El alfa de una escala sale −0,35. ¿Qué conviene sospechar primero?
@@ -235,8 +341,11 @@ B) Que la escala es perfecta.
 C) Que sobran encuestados.
 D) Que la muestra es probabilística.
 ANS: A
-EXP: Las covarianzas negativas entre ítems hacen negativa alfa (A).
-Un valor negativo no es una buena señal (B), y no se debe a tener más casos (C) ni al tipo de muestreo (D).
+EXP: <b>Teoría.</b> Alfa depende de las covarianzas entre ítems. Si un <i>ítem invertido no se ha recodificado</i>, correlaciona negativamente con los demás y hunde alfa, que <i>puede incluso salir negativa</i>. Un alfa negativo es una señal casi segura de este error. Lo primero es revisar la recodificación.
+
+<b>Por qué la A.</b> Ítems invertidos sin recodificar.
+
+<ul><li><b>B:</b> un alfa negativo es una mala señal.</li><li><b>C:</b> no se debe al número de casos.</li><li><b>D:</b> tampoco depende del tipo de muestreo.</li></ul>
 
 ### 175
 Q: Cuatro ítems tienen cargas 0,9; 0,7; 0,6 y 0,8. ¿Cuánto vale omega, aproximadamente?
@@ -245,5 +354,10 @@ B) 0,58
 C) 0,90
 D) 0,84
 ANS: D
-EXP: La suma es 3, y \(9/(9 + 1{,}70) = 0{,}84\), con \(\sum(1-\lambda^2) = 0{,}19+0{,}51+0{,}64+0{,}36\) (D).
-0,75 (A) es la carga media; 0,58 (B), la AVE, 2,30/4; 0,90 (C), la carga mayor.
+EXP: <b>Teoría.</b> El <i>omega de McDonald</i> se calcula con las cargas factoriales: \(\omega = \dfrac{(\sum\lambda)^2}{(\sum\lambda)^2+\sum(1-\lambda^2)}\). Es preferible a alfa cuando las cargas son distintas. En ese caso no se cumple la tau-equivalencia y alfa es un límite inferior de la fiabilidad.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Suma de cargas: 0,9 + 0,7 + 0,6 + 0,8 = 3, y su cuadrado es 9.</li><li>Errores: 0,19 + 0,51 + 0,64 + 0,36 = 1,70.</li><li>ω = 9/(9 + 1,70) = 0,84.</li></ol>
+
+<ul><li><b>A:</b> es la carga media.</li><li><b>B:</b> es la AVE, 2,30/4.</li><li><b>C:</b> es la carga mayor.</li></ul>

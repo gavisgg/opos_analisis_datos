@@ -5,8 +5,11 @@ B) Comparar solo con la media de la universidad.
 C) No comparar nunca resultados entre ediciones.
 D) No convertir en titulares diferencias menores que el margen de error.
 ANS: D
-EXP: Entre las recomendaciones para presentar los resultados, el tema pide comparar con la serie temporal, con el centro y con la media de la universidad, pero sin convertir diferencias menores que el margen de error en titulares (D): pueden deberse solo al azar del muestreo.
-(A) Es justo lo que desaconseja el tema. (B) Se recomienda comparar con las tres referencias. (C) Comparar entre ediciones es útil, siempre que se mantengan las mismas preguntas, escala y modo.
+EXP: <b>Teoría.</b> Los resultados se comparan con la serie temporal, con el centro y con la media de la universidad. Pero <i>una diferencia menor que el margen de error puede deberse solo al azar</i>, así que <i>no debe convertirse en titular</i>. Para comparar entre ediciones hay que mantener las mismas preguntas, escala y modo.
+
+<b>Por qué la D.</b> No hacer titulares con diferencias menores que el margen.
+
+<ul><li><b>A:</b> es justo lo que se desaconseja.</li><li><b>B:</b> se compara con las tres referencias.</li><li><b>C:</b> comparar entre ediciones es útil.</li></ul>
 
 ### 377
 Q: ¿Qué inconveniente tiene informar solo del porcentaje de satisfechos (respuestas 4 y 5) de una escala de 1 a 5?
@@ -15,8 +18,11 @@ B) Que pierde información: no distingue un 1 de un 3.
 C) Que no puede calcularse con escalas de cinco puntos.
 D) Que siempre coincide con la media.
 ANS: B
-EXP: El tema recomienda dar el porcentaje de satisfechos junto a la media: es más fácil de entender, pero pierde información, porque no distingue un 1 de un 3 (B). Por eso media y porcentaje pueden ordenar los servicios de forma distinta.
-(A) Es al revés: el porcentaje de satisfechos es más fácil de entender. (C) Es precisamente el indicador top-2-box de una escala de cinco puntos. (D) No coinciden: en el ejemplo del tema, el servicio A tiene media 4,0 y un 50 % de satisfechos, y el B, media 3,6 y un 80 %.
+EXP: <b>Teoría.</b> El <i>porcentaje de satisfechos</i> (top-2-box) es <i>más fácil de entender</i>, pero <i>pierde información</i>: no distingue un 1 de un 3. Por eso se da junto a la media. Los dos pueden ordenar los servicios de forma distinta: un servicio con media 4,0 y 50 % de satisfechos frente a otro con 3,6 y 80 %.
+
+<b>Por qué la B.</b> Pierde información.
+
+<ul><li><b>A:</b> es más fácil de entender.</li><li><b>C:</b> es justo el top-2-box de una escala de 1 a 5.</li><li><b>D:</b> no coinciden.</li></ul>
 
 ### 378
 Q: ¿Qué estructura propone el tema para el informe de una encuesta?
@@ -25,8 +31,16 @@ B) Resultados y anexos, sin conclusiones.
 C) Resumen ejecutivo, ficha técnica, resultados, conclusiones (puntos fuertes y débiles) y propuestas de mejora con responsable y plazo.
 D) La base de datos completa con las respuestas individuales.
 ANS: C
-EXP: El tema indica como estructura del informe: resumen ejecutivo, ficha técnica, resultados, conclusiones (puntos fuertes y débiles) y propuestas de mejora con responsable y plazo (C).
-(A) Las medias solas no permiten juzgar la calidad de los datos ni orientan la mejora. (B) Faltan la ficha técnica, las conclusiones y las propuestas. (D) Publicar respuestas individuales vulneraría la confidencialidad.
+EXP: <b>Teoría.</b> Estructura del informe:
+1) resumen ejecutivo;
+2) <i>ficha técnica</i>, que permite juzgar la calidad de los datos;
+3) resultados;
+4) conclusiones, con puntos fuertes y débiles;
+5) <i>propuestas de mejora con responsable y plazo</i>.
+
+<b>Por qué la C.</b> Esa estructura.
+
+<ul><li><b>A:</b> unas medias solas no permiten juzgar ni mejorar.</li><li><b>B:</b> faltan la ficha técnica y las conclusiones.</li><li><b>D:</b> publicar respuestas individuales vulnera la confidencialidad.</li></ul>
 
 ### 379
 Q: ¿Cómo recomienda el tema analizar los comentarios de las preguntas abiertas de una encuesta?
@@ -35,8 +49,11 @@ B) Calcular su media.
 C) Descartarlos, porque no se pueden cuantificar.
 D) Clasificarlos en categorías y, si codifican varias personas, calcular kappa.
 ANS: D
-EXP: Entre las recomendaciones de presentación figura analizar los comentarios abiertos con categorías y, si codifican varias personas, calcular kappa (D), para comprobar que la clasificación no depende de quién la hace.
-(A) Sin categorías no se pueden resumir ni comparar. (B) Los comentarios son texto: no tienen media. (C) Son difíciles de cuantificar, pero se codifican; no se descartan.
+EXP: <b>Teoría.</b> Los comentarios abiertos se analizan <i>clasificándolos en categorías</i>. Si codifican varias personas, se calcula <i>kappa</i> para comprobar que la clasificación no depende de quién la hace.
+
+<b>Por qué la D.</b> Categorías y kappa.
+
+<ul><li><b>A:</b> sin categorías no se pueden resumir.</li><li><b>B:</b> un texto no tiene media.</li><li><b>C:</b> los comentarios se codifican, no se descartan.</li></ul>
 
 ### 380
 Q: En la lista de comprobación de la calidad, ¿qué evidencia permite juzgar la representatividad de una encuesta («¿se puede generalizar?»)?
@@ -45,8 +62,16 @@ B) El alfa de Cronbach.
 C) La matriz objetivos-ítems.
 D) El calendario de difusión.
 ANS: A
-EXP: La lista de comprobación del tema asocia a la representatividad la tasa de respuesta y la comparación de respondientes y población (A).
-(B) El alfa u omega corresponde a la fiabilidad. (C) La matriz objetivos-ítems corresponde a la pertinencia. (D) El calendario corresponde a la oportunidad.
+EXP: <b>Teoría.</b> Lista de comprobación de la calidad:
+pertinencia: matriz objetivos-ítems;
+<i>representatividad</i>: <i>tasa de respuesta</i> y <i>comparación entre quienes responden y la población</i>;
+precisión: error;
+fiabilidad: alfa u omega;
+oportunidad: calendario.
+
+<b>Por qué la A.</b> Tasa de respuesta y comparación con la población.
+
+<ul><li><b>B:</b> alfa corresponde a la fiabilidad.</li><li><b>C:</b> la matriz corresponde a la pertinencia.</li><li><b>D:</b> el calendario corresponde a la oportunidad.</li></ul>
 
 ### 381
 Q: Según la tabla de encuestas de la Universitat de València que recoge el tema, ¿cuándo se encuesta a cada colectivo?
@@ -55,8 +80,17 @@ B) Estudiantado de grado: al inicio, a mitad y al final de los estudios; persona
 C) Todos los colectivos, una vez al año en el mismo mes.
 D) Personas egresadas: a los cinco años de titularse; PTGAS: cada curso.
 ANS: B
-EXP: La tabla del tema indica: estudiantado de grado, al inicio, a mitad y al final de los estudios; de máster, al finalizar (y a mitad si tiene más de 75 créditos); profesorado, cada curso; PTGAS, cada tres años; personas egresadas, al depositar el título; evaluación docente, cada curso (B).
-(A) El grado se encuesta en tres momentos y el profesorado cada curso; cada tres años es el PTGAS. (C) Los momentos difieren según el colectivo. (D) Las personas egresadas se encuestan al depositar el título, y el PTGAS, cada tres años.
+EXP: <b>Teoría.</b> Calendario de encuestas de la UV:
+<i>grado</i>: al inicio, a mitad y al final;
+máster: al finalizar, y a mitad si tiene más de 75 créditos;
+<i>profesorado</i>: cada curso;
+PTGAS: cada tres años;
+<i>egresados</i>: al depositar el título;
+evaluación docente: cada curso.
+
+<b>Por qué la B.</b> Coincide con la tabla.
+
+<ul><li><b>A:</b> el grado tiene tres momentos y el profesorado se encuesta cada curso.</li><li><b>C:</b> los momentos varían según el colectivo.</li><li><b>D:</b> los egresados se encuestan al depositar el título y el PTGAS, cada tres años.</li></ul>
 
 ### 382
 Q: Según la tabla de la Universitat de València, ¿cuál es el riesgo principal de la encuesta al profesorado?
@@ -65,8 +99,16 @@ B) La localización posterior de las personas.
 C) Que las poblaciones son infinitas.
 D) La falta de correo institucional.
 ANS: A
-EXP: La tabla de colectivos del tema señala como riesgo principal de la encuesta al profesorado su doble papel de informante y evaluado (A).
-(B) La memoria y la localización posterior son el riesgo de la encuesta a personas egresadas. (C) Ninguna población universitaria es infinita; el problema de las poblaciones pequeñas se señala para el máster y el PTGAS. (D) Todo el colectivo dispone de correo institucional; por eso la encuesta en línea tiene poca dificultad de cobertura.
+EXP: <b>Teoría.</b> Riesgos principales por colectivo en la UV:
+grado: no respuesta;
+máster: poblaciones pequeñas;
+<i>profesorado</i>: <i>doble papel de informante y evaluado</i>;
+PTGAS: anonimato;
+egresados: memoria y localización.
+
+<b>Por qué la A.</b> Doble papel.
+
+<ul><li><b>B:</b> es el riesgo de los egresados.</li><li><b>C:</b> ninguna población universitaria es infinita.</li><li><b>D:</b> todos tienen correo institucional.</li></ul>
 
 ### 383
 Q: ¿Qué unidad gestiona las encuestas de satisfacción en la Universitat de València, según el tema?
@@ -75,8 +117,11 @@ B) Cada departamento por separado.
 C) La Unitat de Qualitat.
 D) El Consejo de Estudiantes.
 ANS: C
-EXP: El tema indica que en la Universitat de València las encuestas las gestiona la Unitat de Qualitat, y que los procedimientos del sistema son RE2 (satisfacción de los grupos de interés) y RE3 (evaluación docente) (C).
-(A), (B) y (D) No son las unidades que el tema señala como gestoras de las encuestas.
+EXP: <b>Teoría.</b> En la UV, las encuestas las gestiona la <i>Unitat de Qualitat</i>. Los procedimientos del sistema son RE2, satisfacción de los grupos de interés, y RE3, evaluación docente. Aportan los indicadores de percepción del sistema interno de calidad.
+
+<b>Por qué la C.</b> Unitat de Qualitat.
+
+<ul><li><b>A:</b> no es la unidad gestora.</li><li><b>B:</b> tampoco.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 384
 Q: En la encuesta de evaluación docente, ¿por qué la media de un grupo es más fiable cuantos más estudiantes responden?
@@ -85,8 +130,11 @@ B) Porque se aplica Spearman-Brown a personas en vez de a ítems: sumar más «m
 C) Porque aumenta la validez de contenido.
 D) Porque desaparece el sesgo de deseabilidad social.
 ANS: B
-EXP: Al tratar la fiabilidad de la evaluación docente, el tema indica que interesa que los estudiantes de un grupo coincidan al valorar al mismo docente, y que la media del grupo es más fiable cuantos más responden: es Spearman-Brown aplicado a personas en vez de a ítems (B).
-(A) El efecto halo es un sesgo sistemático de cada evaluador; no se compensa sumando personas. (C) La validez de contenido depende de qué ítems se incluyen, no de cuántos responden. (D) La deseabilidad social tampoco desaparece con más respuestas: es sistemática.
+EXP: <b>Teoría.</b> En la evaluación docente interesa que los estudiantes de un grupo coincidan al valorar al mismo docente. Cada estudiante es una «medida» con su error aleatorio. Al promediar más estudiantes, los errores se compensan: es <i>Spearman-Brown aplicada a personas en vez de a ítems</i>.
+
+<b>Por qué la B.</b> Spearman-Brown con personas.
+
+<ul><li><b>A:</b> el halo es sistemático y no se compensa.</li><li><b>C:</b> la validez de contenido depende de los ítems.</li><li><b>D:</b> la deseabilidad social es sistemática.</li></ul>
 
 ### 385
 Q: ¿Cuál de las siguientes figura entre las amenazas a la validez de la encuesta de evaluación docente que cita el tema?
@@ -95,8 +143,11 @@ B) La corrección por población finita.
 C) El uso de la escala de 1 a 5.
 D) El cálculo del alfa de Cronbach.
 ANS: A
-EXP: El tema enumera como amenazas a la validez de la evaluación docente el efecto halo, la nota esperada, el tamaño del grupo y el tipo de asignatura (A). Son factores ajenos a la calidad docente que pueden influir en las respuestas.
-(B) La corrección por población finita es una herramienta de cálculo del error, no una amenaza. (C) Una escala de 1 a 5 es un formato de respuesta habitual. (D) Calcular alfa sirve para estudiar la fiabilidad; no amenaza la validez.
+EXP: <b>Teoría.</b> Amenazas a la validez de la evaluación docente: el <i>efecto halo</i>, la <i>nota esperada</i>, el <i>tamaño del grupo</i> y el <i>tipo de asignatura</i>. Son factores ajenos a la calidad docente que influyen en las respuestas. Además, solo debe preguntarse por lo que el estudiantado ha podido observar.
+
+<b>Por qué la A.</b> Esos cuatro factores.
+
+<ul><li><b>B:</b> la corrección por población finita es una herramienta de cálculo.</li><li><b>C:</b> la escala de 1 a 5 es un formato de respuesta.</li><li><b>D:</b> alfa estudia la fiabilidad.</li></ul>
 
 ### 386
 Q: Si la encuesta de evaluación docente influye en la carrera del profesorado, ¿qué recomienda el tema?
@@ -105,8 +156,11 @@ B) Dejar de publicar los resultados.
 C) Aumentar el número de ítems hasta alcanzar un alfa de 0,99.
 D) Combinarla con otras fuentes (autoinforme, informes de responsables), como hace el programa DOCENTIA.
 ANS: D
-EXP: Al tratar las consecuencias de la evaluación docente, el tema indica que, si influye en la carrera del profesorado, debe combinarse con otras fuentes (autoinforme, informes de responsables), como hace el programa DOCENTIA (tema 2) (D).
-(A) Es lo contrario de lo que recomienda el tema. (B) Los resultados se difunden respetando los umbrales mínimos; no se trata de ocultarlos. (C) Por encima de 0,95 conviene sospechar ítems redundantes, y más fiabilidad no resuelve el problema de usar una sola fuente.
+EXP: <b>Teoría.</b> Si la evaluación docente tiene <i>consecuencias</i>, como influir en la carrera, <i>no debe ser la única fuente</i>. Se combina con el <i>autoinforme</i> y los <i>informes de responsables</i>, como hace el programa <i>DOCENTIA</i>.
+
+<b>Por qué la D.</b> Combinar fuentes.
+
+<ul><li><b>A:</b> es lo contrario de lo recomendado.</li><li><b>B:</b> los resultados se difunden respetando los umbrales.</li><li><b>C:</b> más fiabilidad no sustituye a varias fuentes.</li></ul>
 
 ### 387
 Q: El tema describe la encuesta como un proceso encadenado. ¿Qué consecuencia tiene?
@@ -115,8 +169,11 @@ B) Que las fases pueden hacerse en cualquier orden.
 C) Que los errores del cuestionario se corrigen siempre en el análisis.
 D) Que el informe puede redactarse antes del trabajo de campo.
 ANS: A
-EXP: Al presentar las fases, el tema advierte que una encuesta es un proceso encadenado: un defecto en una fase temprana (objetivos mal definidos, marco incompleto) no se arregla en las siguientes (A). Por eso el cuestionario se prueba antes del campo y la depuración precede al análisis.
-(B) El orden de las fases es preguntable y tiene sentido lógico. (C) Un análisis posterior no repara una pregunta mal formulada o una población que faltaba en el marco. (D) El informe recoge los resultados, que solo existen después del campo y del análisis.
+EXP: <b>Teoría.</b> Una encuesta es un <i>proceso encadenado</i>: <i>un defecto en una fase temprana no se arregla en las siguientes</i>. Si los objetivos están mal definidos o el marco está incompleto, ningún análisis lo repara. Por eso el cuestionario se prueba antes del campo.
+
+<b>Por qué la A.</b> Lo temprano no se arregla después.
+
+<ul><li><b>B:</b> el orden de las fases importa.</li><li><b>C:</b> el análisis no repara una mala pregunta.</li><li><b>D:</b> el informe necesita datos.</li></ul>
 
 ### 388
 Q: En el sistema de calidad de una universidad, ¿con qué se leen los indicadores de percepción que aportan las encuestas?
@@ -125,8 +182,11 @@ B) Con los indicadores de resultado, como el rendimiento, la graduación o el ab
 C) Solo con el NPS.
 D) Solo con la tasa de respuesta.
 ANS: B
-EXP: El tema indica que las encuestas aportan los indicadores de percepción, que se leen junto a los de resultado (rendimiento, graduación, abandono) (B), dentro del Sistema de Aseguramiento Interno de la Calidad.
-(A) Leerlos aislados privaría de contraste con los datos objetivos. (C) El NPS es un indicador de percepción más, no el complemento de todos. (D) La tasa de respuesta informa de la representatividad, no sustituye a los indicadores de resultado.
+EXP: <b>Teoría.</b> En el Sistema de Aseguramiento Interno de la Calidad, las encuestas aportan <i>indicadores de percepción</i>. Estos se leen <i>junto a los de resultado</i>, como el rendimiento, la graduación o el abandono, para contrastar la opinión con los datos.
+
+<b>Por qué la B.</b> Con los indicadores de resultado.
+
+<ul><li><b>A:</b> leerlos aislados no permite contrastarlos.</li><li><b>C:</b> el NPS es un indicador de percepción más.</li><li><b>D:</b> la tasa de respuesta informa de la representatividad.</li></ul>
 
 ### 389
 Q: En una escala de satisfacción con la docencia, ¿cuál de estos ítems es un ítem invertido?
@@ -135,8 +195,11 @@ B) «El aula virtual es útil para seguir la asignatura».
 C) «Las clases me resultan aburridas».
 D) «Los materiales están disponibles a tiempo».
 ANS: C
-EXP: Un ítem invertido está redactado en sentido contrario al resto, de modo que estar de acuerdo indica menos cantidad del constructo. El ejemplo del tema en una escala de satisfacción es «Las clases me resultan aburridas» (C).
-(A), (B) y (D) Están redactados en el mismo sentido que la escala: estar de acuerdo indica más satisfacción, y no hay que recodificarlos.
+EXP: <b>Teoría.</b> Un <i>ítem invertido</i> está redactado <i>en sentido contrario</i> al resto: estar de acuerdo indica <i>menos</i> constructo. Sirve para controlar la aquiescencia y hay que <i>recodificarlo</i> antes del análisis.
+
+<b>Por qué la C.</b> «Aburridas» indica menos satisfacción.
+
+<ul><li><b>A:</b> va en el mismo sentido que la escala.</li><li><b>B:</b> también.</li><li><b>D:</b> también.</li></ul>
 
 ### 390
 Q: Según la tabla de sesgos de respuesta, ¿cómo se reduce el efecto halo?
@@ -145,8 +208,11 @@ B) Eliminando el punto medio de la escala.
 C) Aumentando el tamaño de la muestra.
 D) Usando solo preguntas abiertas.
 ANS: A
-EXP: El efecto halo se produce cuando la impresión global contamina la valoración de todos los aspectos concretos. La tabla de sesgos propone reducirlo con ítems referidos a conductas concretas, separando los bloques y aleatorizando (A).
-(B) Eliminar el punto medio se propone contra la tendencia central. (C) El halo es un error sistemático: no se compensa al aumentar la muestra. (D) Las preguntas abiertas no se proponen como remedio y tienen sus propios inconvenientes de codificación.
+EXP: <b>Teoría.</b> El <i>efecto halo</i> se produce cuando la impresión global contamina todos los aspectos concretos: el profesor que cae bien recibe buena nota hasta en puntualidad. Se reduce con <i>ítems referidos a conductas concretas</i>, <i>separando bloques</i> y <i>aleatorizando</i>.
+
+<b>Por qué la A.</b> Conductas concretas, bloques separados y aleatorización.
+
+<ul><li><b>B:</b> eliminar el punto medio sirve contra la tendencia central.</li><li><b>C:</b> el halo es sistemático.</li><li><b>D:</b> las abiertas no se proponen como remedio.</li></ul>
 
 ### 391
 Q: ¿Qué es la población objetivo (universo) de una encuesta?
@@ -155,8 +221,16 @@ B) Las personas que realmente responden.
 C) Lo que se selecciona en cada etapa del muestreo.
 D) El conjunto de unidades sobre las que se quieren obtener conclusiones.
 ANS: D
-EXP: La tabla «De la población a las respuestas» define la población objetivo (universo) como el conjunto de unidades sobre las que se quieren obtener conclusiones, por ejemplo, los estudiantes de máster del curso 2026-27 (D).
-(A) El listado es el marco muestral (el fichero de matrícula). (B) Quienes realmente responden forman la muestra efectiva. (C) Lo que se selecciona en cada etapa es la unidad de muestreo.
+EXP: <b>Teoría.</b> De la población a las respuestas:
+<i>población objetivo o universo</i>: <i>conjunto sobre el que se quieren conclusiones</i>;
+marco: el listado;
+unidad de muestreo: lo que se selecciona;
+muestra seleccionada;
+muestra efectiva: quienes responden.
+
+<b>Por qué la D.</b> Es la definición.
+
+<ul><li><b>A:</b> el listado es el marco.</li><li><b>B:</b> quienes responden forman la muestra efectiva.</li><li><b>C:</b> lo que se selecciona es la unidad de muestreo.</li></ul>
 
 ### 392
 Q: Según la tabla de tamaños necesarios para un error de ±5 %, ¿qué ocurre con la muestra al crecer la población?
@@ -165,8 +239,16 @@ B) Crece mucho al principio y, a partir de unas 10.000 personas, casi deja de cr
 C) Disminuye al aumentar la población.
 D) Es siempre el 10 % de la población.
 ANS: B
-EXP: La tabla del tema da, para ±5 %, 80 encuestas con N = 100, 278 con 1.000, 370 con 10.000 y 385 con población infinita: a partir de unas 10.000 personas la muestra casi deja de crecer (B).
-(A) El tamaño no es proporcional: con 100 personas hacen falta 80, y con 100.000, 383. (C) Con más población la muestra necesaria aumenta un poco, no disminuye. (D) «Encuestar al 10 %» no es una regla estadística.
+EXP: <b>Teoría.</b> Tamaño necesario para ±5 % según la población:
+N = 100: 80;
+N = 1.000: 278;
+N = 10.000: 370;
+infinita: 385.
+La muestra <i>crece mucho al principio</i> y, a partir de unas <i>10.000 personas, casi deja de crecer</i>.
+
+<b>Por qué la B.</b> Se estanca hacia 385.
+
+<ul><li><b>A:</b> no crece de forma proporcional.</li><li><b>C:</b> no disminuye.</li><li><b>D:</b> el 10 % no es una regla estadística.</li></ul>
 
 ### 393
 Q: ¿Qué deben compartir dos formas paralelas de un cuestionario para estimar con ellas la fiabilidad?
@@ -175,8 +257,11 @@ B) Las mismas personas encuestadoras.
 C) El mismo contenido, formato, medias y varianzas.
 D) Exactamente los mismos ítems en el mismo orden.
 ANS: C
-EXP: El método de formas paralelas aplica dos versiones equivalentes, con el mismo contenido, formato, medias y varianzas, y las correlaciona (coeficiente de equivalencia) (C). Evita el recuerdo, pero construir dos versiones es costoso.
-(A) Tener el mismo número de ítems no garantiza la equivalencia. (B) El personal encuestador no define la equivalencia de las formas. (D) Con los mismos ítems sería un test-retest, sujeto al recuerdo de las respuestas.
+EXP: <b>Teoría.</b> Las <i>formas paralelas</i> son dos versiones <i>equivalentes</i>, con el <i>mismo contenido, formato, medias y varianzas</i>, pero con ítems distintos. Su correlación es el coeficiente de equivalencia. Evitan el recuerdo, pero construirlas es costoso.
+
+<b>Por qué la C.</b> Contenido, formato, medias y varianzas.
+
+<ul><li><b>A:</b> el mismo número de ítems no basta.</li><li><b>B:</b> el personal encuestador no influye en la equivalencia.</li><li><b>D:</b> con los mismos ítems sería un test-retest.</li></ul>
 
 ### 394
 Q: En la evaluación docente de la Universitat de València se exige al menos un 20 % de participación y 5 encuestas. ¿Cómo valora el tema ese umbral desde el punto de vista estadístico?
@@ -185,8 +270,11 @@ B) Es un umbral administrativo: con 10 respuestas de un grupo de 50, el margen d
 C) Elimina el sesgo de no respuesta.
 D) Convierte la encuesta en una muestra aleatoria.
 ANS: B
-EXP: El tema explica que en la evaluación docente se invita a todo el grupo, así que la cuestión es la no respuesta, y que el 20 % y las 5 encuestas son un umbral administrativo. Con 10 respuestas de 50, el margen es de unos ±28 puntos porcentuales, suponiendo además que respondieran al azar (B).
-(A) Un ±5 % exigiría muchas más respuestas. (C) Alcanzar el umbral no impide que respondan los más satisfechos o los más descontentos. (D) Quienes responden se autoseleccionan: no es una muestra aleatoria.
+EXP: <b>Teoría.</b> En la evaluación docente se invita a todo el grupo, así que el problema es la <i>no respuesta</i>. El umbral del 20 % y 5 encuestas es <i>administrativo</i>. Con 10 respuestas de 50, el margen de una proporción es de unos <i>±28 puntos</i>, y eso suponiendo que respondieran al azar.
+
+<b>Por qué la B.</b> Es un umbral administrativo.
+
+<ul><li><b>A:</b> ±5 % exigiría muchas más respuestas.</li><li><b>C:</b> la autoselección sigue existiendo.</li><li><b>D:</b> no es una muestra aleatoria.</li></ul>
 
 ### 395
 Q: En el pretest de un cuestionario, ¿qué es el <i>debriefing</i> que suele seguirlo?
@@ -195,8 +283,11 @@ B) El cálculo del alfa de Cronbach.
 C) La ponderación de la muestra.
 D) El envío de recordatorios.
 ANS: A
-EXP: La tabla de métodos de evaluación del cuestionario describe el pretest como la aplicación del borrador a una muestra pequeña (de 30 a 50 personas), a menudo seguida de una charla (<i>debriefing</i>) (A), que ayuda a detectar preguntas que no se entienden, opciones que faltan o problemas de duración.
-(B) El alfa se calcula con los datos; no es una conversación. (C) La ponderación corrige la composición de la muestra. (D) Los recordatorios forman parte del trabajo de campo.
+EXP: <b>Teoría.</b> El <i>pretest</i> aplica el borrador a 30–50 personas parecidas a la población. A menudo le sigue un <i>debriefing</i>: una <i>charla con quienes han contestado</i> para conocer las dificultades que han tenido, como preguntas que no entienden, opciones que faltan o la duración.
+
+<b>Por qué la A.</b> Una charla posterior.
+
+<ul><li><b>B:</b> alfa se calcula con los datos.</li><li><b>C:</b> la ponderación corrige la muestra.</li><li><b>D:</b> los recordatorios pertenecen al trabajo de campo.</li></ul>
 
 ### 396
 Q: Dos técnicas coinciden en 85 de 100 comentarios. ¿Por qué no basta ese 85 % para valorar su acuerdo?
@@ -205,8 +296,11 @@ B) Porque solo importa el número de desacuerdos.
 C) Porque el 85 % es siempre un acuerdo perfecto.
 D) Porque parte de las coincidencias se producirían por puro azar, y la kappa de Cohen las descuenta.
 ANS: D
-EXP: El tema plantea este ejemplo: coinciden en 85, pero parte de las coincidencias se producirían por puro azar. La kappa de Cohen las descuenta: \(\kappa = (P_o - P_e)/(1 - P_e)\) (D), que en el ejemplo da 0,70.
-(A) Las categorías nominales no tienen media. (B) Los desacuerdos son el complemento de los acuerdos; contarlos no resuelve el problema del azar. (C) Un 85 % no es acuerdo perfecto, y una parte puede deberse al azar.
+EXP: <b>Teoría.</b> El <i>porcentaje de acuerdo bruto</i> incluye <i>coincidencias que se producirían por azar</i>. La <i>kappa de Cohen</i> (1960) las descuenta con κ = (Po − Pe)/(1 − Pe). En el ejemplo del tema, un 85 % de coincidencias da κ = 0,70.
+
+<b>Por qué la D.</b> Hay que descontar el azar.
+
+<ul><li><b>A:</b> las categorías no tienen media.</li><li><b>B:</b> contar desacuerdos no resuelve el problema del azar.</li><li><b>C:</b> 85 % no es un acuerdo perfecto.</li></ul>
 
 ### 397
 Q: Según el tema, ¿qué debe conseguir un buen cuestionario?
@@ -215,8 +309,16 @@ B) Que tenga el mayor número posible de preguntas.
 C) Que todas las preguntas sean abiertas.
 D) Que el alfa sea superior a 0,95.
 ANS: A
-EXP: Al empezar el diseño del cuestionario, el tema dice que un buen cuestionario consigue que todas las personas entiendan lo mismo, puedan responder, quieran hacerlo con sinceridad y lo hagan con el mínimo esfuerzo (A).
-(B) Un cuestionario largo produce fatiga y más respuestas en blanco. (C) Las preguntas abiertas exigen más esfuerzo y codificación posterior. (D) Un alfa por encima de 0,95 hace sospechar ítems redundantes.
+EXP: <b>Teoría.</b> Un buen cuestionario consigue que todas las personas:
+<i>entiendan lo mismo</i>;
+<i>puedan responder</i>;
+<i>quieran hacerlo con sinceridad</i>;
+lo hagan <i>con el mínimo esfuerzo</i>.
+Estos objetivos se corresponden con el modelo de Tourangeau: comprensión, recuperación, juicio y respuesta.
+
+<b>Por qué la A.</b> Esos cuatro objetivos.
+
+<ul><li><b>B:</b> demasiadas preguntas producen fatiga.</li><li><b>C:</b> las preguntas abiertas exigen más esfuerzo.</li><li><b>D:</b> un alfa superior a 0,95 indica redundancia.</li></ul>
 
 ### 398
 Q: ¿Cómo se formula el CES (índice de esfuerzo) en su versión actual?
@@ -225,8 +327,11 @@ B) Como el grado de acuerdo con «La organización me ha facilitado resolver mi 
 C) Como el porcentaje de respuestas 4 y 5.
 D) Como la diferencia entre percepciones y expectativas.
 ANS: B
-EXP: El CES mide el esfuerzo que le ha costado al usuario resolver su gestión; en su versión actual se pregunta el grado de acuerdo con «La organización me ha facilitado resolver mi gestión», en escala de 1 a 7 (B).
-(A) La probabilidad de recomendar de 0 a 10 es la pregunta del NPS. (C) El porcentaje de respuestas 4 y 5 es el CSAT (top-2-box). (D) P − E es la puntuación de SERVQUAL.
+EXP: <b>Teoría.</b> El <i>CES</i> mide el esfuerzo del usuario. En su versión actual se pregunta el <i>grado de acuerdo con «La organización me ha facilitado resolver mi gestión»</i>, en una escala de <i>1 a 7</i>.
+
+<b>Por qué la B.</b> Es esa formulación.
+
+<ul><li><b>A:</b> la escala de 0 a 10 corresponde al NPS.</li><li><b>C:</b> el porcentaje de 4 y 5 es el CSAT.</li><li><b>D:</b> P − E corresponde a SERVQUAL.</li></ul>
 
 ### 399
 Q: En la validez de criterio, ¿qué es el coeficiente de validez?
@@ -235,8 +340,11 @@ B) La correlación entre las dos mitades del cuestionario.
 C) La correlación \(r_{xy}\) entre las puntuaciones del cuestionario y el criterio.
 D) La raíz cuadrada del alfa de Cronbach.
 ANS: C
-EXP: La validez de criterio es el grado en que las puntuaciones se relacionan con una variable externa relevante, el criterio, y se mide con el coeficiente de validez: la correlación \(r_{xy}\) entre el cuestionario y el criterio (C).
-(A) La proporción de expertos que consideran esencial un ítem interviene en la CVR, de validez de contenido. (B) La correlación entre mitades sirve para estimar la fiabilidad. (D) La raíz de la fiabilidad es el techo de la validez, no el coeficiente de validez.
+EXP: <b>Teoría.</b> La <i>validez de criterio</i> relaciona las puntuaciones con una variable externa relevante, el criterio. Se mide con el <i>coeficiente de validez</i>, que es la <i>correlación r<sub>xy</sub></i> entre el cuestionario y el criterio. Su cuadrado es la proporción de varianza explicada.
+
+<b>Por qué la C.</b> r<sub>xy</sub>.
+
+<ul><li><b>A:</b> esa proporción se usa en la CVR.</li><li><b>B:</b> la correlación entre mitades estima la fiabilidad.</li><li><b>D:</b> √fiabilidad es el techo de la validez.</li></ul>
 
 ### 400
 Q: ¿En qué consiste la imputación múltiple de los valores perdidos?
@@ -245,5 +353,8 @@ B) En eliminar a quien le falte algún dato.
 C) En copiar el valor de una persona parecida una sola vez.
 D) En generar varios ficheros completos, analizarlos y combinar los resultados.
 ANS: D
-EXP: La tabla de tratamientos describe la imputación múltiple así: se generan varios ficheros completos, se analizan y se combinan (D). Se recomienda con MAR. La imputación hecha una sola vez subestima la incertidumbre.
-(A) La sustitución por la media está desaconsejada: reduce artificialmente la varianza y las correlaciones. (B) Eliminar a quien le falte algún dato es la eliminación por lista. (C) Copiar el valor de una persona parecida es la imputación por donante (hot-deck), que hecha una sola vez subestima la incertidumbre.
+EXP: <b>Teoría.</b> La <i>imputación múltiple</i> genera <i>varios ficheros completos</i>, imputados de forma distinta, los <i>analiza</i> y <i>combina</i> los resultados. Así refleja la incertidumbre de no conocer el dato. Es la técnica <i>recomendada con MAR</i>. Una sola imputación subestima esa incertidumbre.
+
+<b>Por qué la D.</b> Varios ficheros combinados.
+
+<ul><li><b>A:</b> la sustitución por la media reduce la varianza.</li><li><b>B:</b> eliminar casos es la eliminación por lista.</li><li><b>C:</b> el hot-deck hecho una sola vez subestima la incertidumbre.</li></ul>

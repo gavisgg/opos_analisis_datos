@@ -5,9 +5,11 @@ B) Producto cartesiano.
 C) Combinación externa izquierda, opción 2.
 D) Combinación externa derecha, opción 3.
 ANS: C
-EXP: La opción 2 incluye todos los registros de la primera tabla y los coincidentes de la segunda (C).
+EXP: <b>Teoría.</b> Tipos de combinación en Access: <i>1</i> (predeterminada) = solo coincidentes, INNER JOIN; <i>2</i> = todas las de la <i>primera</i> tabla y las coincidentes de la segunda, LEFT JOIN; <i>3</i> = todas las de la <i>segunda</i> y las coincidentes de la primera, RIGHT JOIN. No admite FULL JOIN: se simula con una consulta de unión.
 
-La A, predeterminada, ocultaría las asignaturas sin encuestas. La B uniría cada asignatura con todas las encuestas. La D conservaría todas las encuestas, en lugar de todas las asignaturas.
+<b>Por qué la C.</b> «Todas las asignaturas», que son la primera tabla: opción 2.
+
+<ul><li><b>A:</b> ocultaría las asignaturas sin encuestas.</li><li><b>B:</b> uniría cada asignatura con todas las encuestas.</li><li><b>D:</b> conservaría todas las encuestas.</li></ul>
 
 ### 77
 Q: ¿Cuál de las siguientes consultas de Access modifica los datos de una tabla existente?
@@ -16,9 +18,11 @@ B) De selección.
 C) De referencias cruzadas.
 D) De totales.
 ANS: A
-EXP: La consulta de actualización cambia valores, y equivale a UPDATE (A).
+EXP: <b>Teoría.</b> Las consultas de <i>selección</i> no modifican datos: selección, parámetros, totales, referencias cruzadas. Las de <i>acción</i> sí, y sus cambios no se pueden deshacer: creación de tabla (SELECT … INTO), datos anexados (INSERT INTO), <i>actualización</i> (UPDATE) y eliminación (DELETE).
 
-La B, la C y la D solo muestran datos: los filtran, los cruzan o los resumen. Las consultas de acción son cuatro: creación de tabla, datos anexados, actualización y eliminación. Sus cambios no pueden deshacerse.
+<b>Por qué la A.</b> La de actualización cambia valores.
+
+<ul><li><b>B:</b> solo muestra.</li><li><b>C:</b> solo resume en doble entrada.</li><li><b>D:</b> solo agrupa.</li></ul>
 
 ### 78
 Q: ¿Qué consulta añade registros a una tabla que ya existe?
@@ -27,9 +31,11 @@ B) De unión.
 C) De paso a través.
 D) De datos anexados.
 ANS: D
-EXP: La consulta de datos anexados equivale a INSERT INTO (D).
+EXP: <b>Teoría.</b> Dos consultas de acción que se cruzan: <i>datos anexados</i> (INSERT INTO) añade registros a una tabla <i>existente</i>; <i>creación de tabla</i> (SELECT … INTO) guarda el resultado en una tabla <i>nueva</i>. Las de unión y paso a través son específicas de SQL.
 
-La A guarda el resultado en una tabla nueva, y si ya existe una con ese nombre la sustituye. La B combina resultados de varias consultas sin guardarlos. La C envía una instrucción a un servidor externo mediante ODBC.
+<b>Por qué la D.</b> Tabla existente: datos anexados.
+
+<ul><li><b>A:</b> crea una tabla nueva.</li><li><b>B:</b> apila resultados sin guardarlos.</li><li><b>C:</b> envía instrucciones a un servidor ODBC.</li></ul>
 
 ### 79
 Q: En la cuadrícula de diseño, los criterios escritos en la misma fila, en columnas distintas, se combinan con:
@@ -38,9 +44,11 @@ B) Y.
 C) Negado.
 D) Entre.
 ANS: B
-EXP: En la misma fila deben cumplirse todos: se combinan con Y (B).
+EXP: <b>Teoría.</b> En la cuadrícula QBE, los criterios de la <i>misma fila</i> se combinan con <i>Y</i>; los de <i>filas distintas</i> (fila «o»), con <i>O</i>. Error típico: olvidar repetir en cada fila «o» un criterio que debe valer para todas.
 
-La A une los criterios de filas distintas. La C niega una condición. La D define un intervalo dentro de una sola celda. Un fallo frecuente es olvidar repetir un criterio común en cada fila «o».
+<b>Por qué la B.</b> Misma fila = Y.
+
+<ul><li><b>A:</b> O es para filas distintas.</li><li><b>C:</b> Negado niega una condición.</li><li><b>D:</b> Entre define un intervalo dentro de una celda.</li></ul>
 
 ### 80
 Q: ¿Qué criterio localiza los registros que no tienen ningún valor en el campo?
@@ -49,9 +57,11 @@ B) ="Nulo"
 C) Es Nulo
 D) =Nulo
 ANS: C
-EXP: Los nulos se buscan con Es Nulo (Is Null) (C).
+EXP: <b>Teoría.</b> Un <i>nulo</i> es un dato desconocido, no un valor: no es 0 ni una cadena vacía. Se busca con <i>Es Nulo</i> (IS NULL) y su contrario con Es Negado Nulo. Cualquier comparación con «=» contra un nulo da un resultado desconocido.
 
-La A busca el número cero, que es un valor. La B busca el texto «Nulo». La D no devuelve nada, porque cualquier comparación con un nulo da un resultado desconocido, ni verdadero ni falso.
+<b>Por qué la C.</b> Es Nulo.
+
+<ul><li><b>A:</b> busca el número cero.</li><li><b>B:</b> busca el texto «Nulo».</li><li><b>D:</b> =Nulo no devuelve nada.</li></ul>
 
 ### 81
 Q: ¿Qué valores devuelve el criterio Como "P?"?
@@ -60,9 +70,11 @@ B) Todos los que empiezan por P.
 C) Los que contienen una P.
 D) Solo P seguida de un dígito.
 ANS: A
-EXP: El signo ? sustituye a un solo carácter cualquiera: P1 o PA, pero no P10 (A).
+EXP: <b>Teoría.</b> Comodines de Access, con el operador <i>Como</i>: <i>*</i> = cualquier número de caracteres; <i>?</i> = un carácter cualquiera; <i>#</i> = un dígito; [ ] = uno de la lista; [! ] = uno que no esté en la lista; - = intervalo.
 
-La B requiere "P*". La C, "*P*". La D, "P#", porque la almohadilla representa un dígito. Los comodines solo funcionan con el operador Como.
+<b>Por qué la A.</b> "P?" = P y exactamente un carácter más.
+
+<ul><li><b>B:</b> sería "P*".</li><li><b>C:</b> sería "*P*".</li><li><b>D:</b> sería "P#".</li></ul>
 
 ### 82
 Q: ¿Qué símbolo de Access equivale al % del SQL estándar?
@@ -71,9 +83,11 @@ B) #
 C) _
 D) *
 ANS: D
-EXP: El asterisco sustituye a cualquier número de caracteres, como % en SQL estándar (D).
+EXP: <b>Teoría.</b> Comodines del SQL estándar: <i>%</i> (varios caracteres) y <i>_</i> (uno). Sus equivalentes en Access son <i>*</i> y <i>?</i>. Access solo usa % y _ con la sintaxis ANSI-92 o el operador ALIKE.
 
-La A equivale al guion bajo, un solo carácter. La B representa un dígito y no tiene equivalente directo en el estándar. La C es el comodín estándar de un carácter, que Access solo usa con la sintaxis ANSI-92.
+<b>Por qué la D.</b> * equivale a %.
+
+<ul><li><b>A:</b> ? equivale a _.</li><li><b>B:</b> # es un dígito.</li><li><b>C:</b> _ es el comodín estándar de un carácter.</li></ul>
 
 ### 83
 Q: En la tabla hay 8 registros y el campo «satisfaccion» es nulo en uno; la suma de los demás es 26. ¿Cuánto vale Promedio([satisfaccion])?
@@ -82,9 +96,13 @@ B) 3,71.
 C) 4,33.
 D) No se puede calcular.
 ANS: B
-EXP: Promedio ignora los nulos: 26/7 ≈ 3,71 (B).
+EXP: <b>Teoría.</b> Las funciones de agregado <i>ignoran los nulos</i>. Cuenta(*) cuenta registros; Cuenta(campo), valores no nulos. <i>Promedio = suma ÷ número de valores no nulos.</i> Con Nz(campo;0) el nulo contaría como cero, lo que en una encuesta es un error.
 
-La A divide entre los 8 registros, como si el nulo fuera un cero. La C divide entre 6. La D exagera el efecto del nulo: las funciones de agregado lo omiten y calculan con el resto. Cuenta(*) daría 8; Cuenta([satisfaccion]), 7.
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Valores no nulos: 8 − 1 = 7.</li><li>Promedio: \( 26/7 \approx 3{,}71 \).</li></ol>
+
+<ul><li><b>A:</b> \( 26/8 \): trata el nulo como cero.</li><li><b>C:</b> divide entre 6.</li><li><b>D:</b> el nulo simplemente se omite.</li></ul>
 
 ### 84
 Q: En una consulta de totales, ¿qué opción filtra los registros antes de agruparlos?
@@ -93,9 +111,11 @@ B) Expresión.
 C) Agrupar por.
 D) Primero.
 ANS: A
-EXP: La opción Dónde genera una cláusula WHERE, que actúa antes de la agrupación (A).
+EXP: <b>Teoría.</b> En una consulta de totales, la opción <i>Dónde</i> filtra los registros <i>antes</i> de agrupar (WHERE), y ese campo no se muestra. Un criterio en una columna con función (Promedio, Suma…) filtra los <i>grupos</i> después de agrupar (HAVING).
 
-La B permite escribir un cálculo con funciones de agregado. La C define los grupos. La D devuelve el valor del primer registro. Un criterio en una columna con función, en cambio, filtra los grupos y genera HAVING.
+<b>Por qué la A.</b> Dónde = antes de agrupar.
+
+<ul><li><b>B:</b> Expresión permite cálculos con agregados.</li><li><b>C:</b> Agrupar por define los grupos.</li><li><b>D:</b> Primero da el valor del primer registro.</li></ul>
 
 ### 85
 Q: ¿Qué consulta muestra la satisfacción media con las asignaturas en filas y los cursos en columnas?
@@ -104,9 +124,11 @@ B) De unión.
 C) De referencias cruzadas.
 D) De datos anexados.
 ANS: C
-EXP: Convierte los valores de un campo en encabezados de columna, con TRANSFORM y PIVOT (C).
+EXP: <b>Teoría.</b> La consulta de <i>referencias cruzadas</i> (TRANSFORM … PIVOT) crea una tabla de doble entrada: uno o varios encabezados de fila, <i>un solo</i> encabezado de columna (sus valores se convierten en columnas) y <i>un solo</i> valor con función de agregado. El resultado es de solo lectura.
 
-La A pide un valor al ejecutarse. La B apila resultados. La D añade registros a una tabla. Una consulta de referencias cruzadas necesita al menos un encabezado de fila, uno solo de columna y un valor con función de agregado.
+<b>Por qué la C.</b> Asignaturas en filas, cursos en columnas, media como valor.
+
+<ul><li><b>A:</b> pide un valor al ejecutarse.</li><li><b>B:</b> apila resultados.</li><li><b>D:</b> añade registros.</li></ul>
 
 ### 86
 Q: Para que una consulta pida el curso cada vez que se ejecuta, en la fila Criterios se escribe:
@@ -115,9 +137,11 @@ B) #Introduzca el curso#
 C) =Introduzca el curso
 D) [Introduzca el curso]
 ANS: D
-EXP: El texto entre corchetes, si no coincide con un campo, se interpreta como un parámetro (D).
+EXP: <b>Teoría.</b> Una consulta de <i>parámetros</i> pide un valor al ejecutarse. Se escribe en Criterios un texto <i>entre corchetes</i> que no coincida con ningún campo: [Introduzca el curso]. Ese texto aparece como mensaje del cuadro de diálogo. Las fechas van entre #.
 
-La A buscaría ese texto literal. La B usa el delimitador de las fechas. La C produce un error de sintaxis, por los espacios sin delimitar. El texto entre corchetes aparece como mensaje en un cuadro de diálogo.
+<b>Por qué la D.</b> Corchetes = parámetro.
+
+<ul><li><b>A:</b> buscaría el texto literal.</li><li><b>B:</b> # delimita fechas.</li><li><b>C:</b> da error de sintaxis.</li></ul>
 
 ### 87
 Q: ¿Qué función sustituye un valor nulo por otro indicado?
@@ -126,9 +150,11 @@ B) Nz.
 C) Ahora.
 D) DBúsq.
 ANS: B
-EXP: Nz([campo];0) devuelve el campo o, si es nulo, 0 (B).
+EXP: <b>Teoría.</b> Funciones frecuentes: <i>Nz(campo; valor)</i> devuelve el campo o, si es nulo, el valor indicado; <i>SiInm(cond; a; b)</i> devuelve a o b según la condición; <i>Ahora()</i> da la fecha y hora actuales; <i>DBúsq</i> busca un valor en otra tabla.
 
-La A evalúa una condición y necesita tres argumentos. La C devuelve la fecha y la hora actuales. La D busca un valor en otra tabla o consulta. Hay que usar Nz con criterio: convertir una falta de respuesta en un cero distorsiona una media.
+<b>Por qué la B.</b> Nz sustituye el nulo.
+
+<ul><li><b>A:</b> SiInm necesita tres argumentos y evalúa una condición.</li><li><b>C:</b> Ahora da fecha y hora.</li><li><b>D:</b> DBúsq busca en otra tabla.</li></ul>
 
 ### 88
 Q: Se quiere borrar el contenido del campo «telefono» de algunos registros, pero conservar los registros. Se usa:
@@ -137,9 +163,11 @@ B) Una consulta de eliminación.
 C) Una consulta de creación de tabla.
 D) Una consulta de unión.
 ANS: A
-EXP: Vaciar un campo es modificar su valor: UPDATE … SET telefono = Null (A).
+EXP: <b>Teoría.</b> La consulta de <i>eliminación</i> borra <i>registros enteros</i>. Para vaciar un campo y conservar el registro se usa una de <i>actualización</i> que ponga Nulo (UPDATE … SET campo = Null). Antes de cualquier consulta de acción: copia de seguridad y prueba con una de selección.
 
-La B elimina registros completos, con todos sus campos: es la trampa de la pregunta. La C copia datos a una tabla nueva. La D solo muestra resultados combinados. Antes conviene hacer una copia de seguridad.
+<b>Por qué la A.</b> Vaciar un campo = actualizar a Nulo.
+
+<ul><li><b>B:</b> borraría registros completos.</li><li><b>C:</b> copia datos a una tabla nueva.</li><li><b>D:</b> solo muestra resultados.</li></ul>
 
 ### 89
 Q: Un cuadro de texto cuyo origen del control es =[satisfaccion]*2 es un control:
@@ -148,9 +176,11 @@ B) Independiente.
 C) Calculado.
 D) De sistema.
 ANS: C
-EXP: Su origen es una expresión que empieza por el signo igual: es un control calculado, que no se puede editar (C).
+EXP: <b>Teoría.</b> Según su <i>Origen del control</i>, un control es: <i>dependiente</i> (un campo; lo que se escribe se guarda en él), <i>independiente</i> (vacío; p. ej. una etiqueta) o <i>calculado</i> (una expresión que empieza por =; no se edita ni se guarda).
 
-La A tiene como origen un campo y guarda en él lo que se escribe. La B no tiene origen. La D no es una categoría de Access.
+<b>Por qué la C.</b> Empieza por = : calculado.
+
+<ul><li><b>A:</b> su origen sería un campo.</li><li><b>B:</b> no tendría origen.</li><li><b>D:</b> no es una categoría de Access.</li></ul>
 
 ### 90
 Q: ¿Qué propiedad de un formulario indica la tabla o consulta de la que toma sus registros?
@@ -159,9 +189,11 @@ B) Origen de la fila.
 C) Título.
 D) Origen del registro.
 ANS: D
-EXP: El Origen del registro pertenece al formulario o al informe (D).
+EXP: <b>Teoría.</b> Tres propiedades que se confunden: <i>Origen del registro</i> (del formulario o informe: qué tabla o consulta usa); <i>Origen del control</i> (del control: en qué campo se guarda); <i>Origen de la fila</i> (del cuadro combinado o de lista: qué opciones muestra).
 
-La A pertenece a un control y señala el campo en el que se guarda el dato. La B pertenece a un cuadro combinado o de lista e indica qué opciones muestra. La C es el texto de la barra de título.
+<b>Por qué la D.</b> Origen del registro.
+
+<ul><li><b>A:</b> es del control.</li><li><b>B:</b> es del cuadro combinado o de lista.</li><li><b>C:</b> es el texto de la barra de título.</li></ul>
 
 ### 91
 Q: Un formulario que muestra una titulación y, dentro, la lista de sus asignaturas utiliza:
@@ -170,9 +202,11 @@ B) Un subformulario.
 C) Un formulario dividido.
 D) Un informe de etiquetas.
 ANS: B
-EXP: El formulario principal muestra el lado «uno» y el subformulario, el lado «varios» (B).
+EXP: <b>Teoría.</b> Un <i>subformulario</i> es un formulario dentro de otro y representa una relación <i>uno a varios</i>: el principal muestra el lado «uno» y el subformulario el lado «varios». Se enlazan con Vincular campos principales y secundarios.
 
-La A impide usar otros objetos hasta que se cierra. La C presenta el mismo origen de datos de dos maneras a la vez, sin relacionar dos tablas. La D no es un formulario, sino un tipo de informe.
+<b>Por qué la B.</b> Titulación (uno) con sus asignaturas (varios).
+
+<ul><li><b>A:</b> el modal bloquea otros objetos hasta cerrarse.</li><li><b>C:</b> el dividido muestra un mismo origen de dos formas.</li><li><b>D:</b> es un tipo de informe.</li></ul>
 
 ### 92
 Q: ¿En qué sección de un informe se coloca la media de cada grupo?
@@ -181,9 +215,11 @@ B) En el pie de página.
 C) En el detalle.
 D) En el encabezado de página.
 ANS: A
-EXP: En el encabezado o el pie de grupo, una función de agregado calcula sobre los registros de ese grupo (A).
+EXP: <b>Teoría.</b> En un informe, la misma expresión da resultados distintos según la sección: en el <i>pie de grupo</i>, la media del grupo; en el <i>pie del informe</i>, la media general; en el <i>pie de página</i>, error, porque ahí no funcionan las funciones de agregado.
 
-La B y la D producen un error con las funciones de agregado. La C se repite por cada registro. En el pie del informe, la misma expresión calcularía la media general.
+<b>Por qué la A.</b> Media de cada grupo: pie de grupo.
+
+<ul><li><b>B:</b> da error con funciones de agregado.</li><li><b>C:</b> se repite por cada registro.</li><li><b>D:</b> tampoco sirve para agregados por grupo.</li></ul>
 
 ### 93
 Q: ¿Cuál es la diferencia esencial entre un formulario y un informe?
@@ -192,9 +228,11 @@ B) El formulario solo se puede imprimir.
 C) El formulario permite editar datos; el informe los presenta y no permite modificarlos.
 D) No hay diferencias.
 ANS: C
-EXP: El formulario es una interfaz interactiva; el informe se orienta a presentar, agrupar e imprimir (C).
+EXP: <b>Teoría.</b> Ni formularios ni informes almacenan datos: solo las tablas. El <i>formulario</i> es una interfaz para ver, introducir y <i>modificar</i> datos. El <i>informe</i> los presenta con formato y totales para imprimir o exportar, y <i>no permite editarlos</i>.
 
-La A es falsa: ninguno almacena datos. La B confunde los objetos. La D ignora su distinta finalidad. Ambos comparten elementos, como las secciones, los controles y el origen del registro.
+<b>Por qué la C.</b> Editar frente a presentar.
+
+<ul><li><b>A:</b> ninguno almacena datos.</li><li><b>B:</b> lo que se orienta a imprimir es el informe.</li><li><b>D:</b> tienen finalidades distintas.</li></ul>
 
 ### 94
 Q: La media general de un informe es 26/7 = 3,71, pero la media de las medias por asignatura es 3,83. ¿Por qué no coinciden?
@@ -203,9 +241,11 @@ B) Porque el informe no admite decimales.
 C) Porque los nulos se cuentan como ceros.
 D) Porque los grupos tienen distinto número de respuestas.
 ANS: D
-EXP: La media general pondera cada grupo por sus respuestas; la media de medias da el mismo peso a todos (D).
+EXP: <b>Teoría.</b> La <i>media general</i> pondera cada grupo por su número de respuestas. La <i>media de medias</i> da a cada grupo el mismo peso. Solo coinciden si todos los grupos tienen el mismo tamaño o la misma media.
 
-La A atribuye a un fallo lo que es una propiedad de las medias. La B es falsa. La C haría bajar la media, y Access no los cuenta. Solo coincidirían si todos los grupos tuvieran el mismo tamaño o la misma media.
+<b>Resolución (→ D).</b> Álgebra 2,5 (2 respuestas), Cálculo 5 (1) y Estadística 4 (4). Media de medias: \( (2{,}5+5+4)/3 \approx 3{,}83 \). Media general: \( 26/7 \approx 3{,}71 \).
+
+<ul><li><b>A:</b> no es un error, es una propiedad de las medias.</li><li><b>B:</b> admite decimales.</li><li><b>C:</b> Access no cuenta los nulos como ceros.</li></ul>
 
 ### 95
 Q: ¿Cómo debe llamarse una macro para que se ejecute automáticamente al abrir la base de datos?
@@ -214,9 +254,11 @@ B) AutoExec.
 C) Inicio.
 D) Main.
 ANS: B
-EXP: AutoExec se ejecuta al abrir la base de datos; se evita manteniendo pulsada la tecla Mayús (B).
+EXP: <b>Teoría.</b> Dos nombres de macro reservados: <i>AutoExec</i> se ejecuta automáticamente al abrir la base (se evita pulsando Mayús durante la apertura); <i>AutoKeys</i> asigna macros a combinaciones de teclas (^E = Ctrl+E).
 
-La A asigna macros a combinaciones de teclas: es el otro nombre reservado y el distractor más eficaz. La C y la D son nombres corrientes, sin efecto especial en Access.
+<b>Por qué la B.</b> AutoExec.
+
+<ul><li><b>A:</b> AutoKeys es para teclas.</li><li><b>C:</b> es un nombre sin efecto especial.</li><li><b>D:</b> también.</li></ul>
 
 ### 96
 Q: Una macro asociada al evento «Después de insertar» de una tabla es:
@@ -225,9 +267,11 @@ B) Una macro incrustada.
 C) Una macro independiente.
 D) Un módulo de clase.
 ANS: A
-EXP: Las macros de datos responden a los eventos de las tablas, como un disparador (A).
+EXP: <b>Teoría.</b> Tipos de macro: <i>independiente</i> (objeto del panel de navegación); <i>incrustada</i> (dentro de un evento de un formulario, informe o control); <i>de datos</i> (asociada a eventos de una <i>tabla</i>: Antes del cambio, Después de insertar…). La de datos equivale a un disparador: actúa sea cual sea el formulario.
 
-La B está en un evento de un formulario, informe o control. La C es un objeto del panel de navegación. La D contiene código VBA, no acciones de macro. La macro de datos actúa aunque los datos se introduzcan sin formulario.
+<b>Por qué la A.</b> Evento de tabla: macro de datos.
+
+<ul><li><b>B:</b> va en eventos de formularios, informes o controles.</li><li><b>C:</b> es un objeto del panel.</li><li><b>D:</b> contiene VBA.</li></ul>
 
 ### 97
 Q: ¿Qué diferencia hay entre importar y vincular una tabla externa?
@@ -236,9 +280,11 @@ B) Al vincular se copian los datos; al importar, no.
 C) Al importar se copian los datos en Access; al vincular permanecen en su origen.
 D) Solo se puede vincular desde Excel.
 ANS: C
-EXP: La importación crea una copia independiente; la vinculación conserva una conexión con los datos originales (C).
+EXP: <b>Teoría.</b> <i>Importar</i>: los datos se copian dentro de Access y los cambios posteriores del origen no se reflejan. <i>Vincular</i>: los datos siguen en su origen y Access guarda solo la conexión, así que los cambios se ven. Se puede vincular Access, Excel, texto, SharePoint, ODBC…
 
-La B intercambia las definiciones. La D es falsa: se pueden vincular otras bases de Access, archivos de texto y servidores ODBC. Con la vinculación se ven los cambios del origen; con la importación, no.
+<b>Por qué la C.</b> Copia frente a conexión.
+
+<ul><li><b>A:</b> la diferencia es esencial.</li><li><b>B:</b> intercambia las definiciones.</li><li><b>D:</b> se vinculan muchos otros orígenes.</li></ul>
 
 ### 98
 Q: ¿Qué contiene el back-end de una base de datos dividida?
@@ -247,9 +293,11 @@ B) Las macros y los módulos.
 C) Una copia completa de la aplicación.
 D) Las tablas.
 ANS: D
-EXP: El back-end, en una carpeta compartida, contiene solo las tablas (D).
+EXP: <b>Teoría.</b> El <i>Divisor de base de datos</i> separa el archivo en dos: <i>back-end</i> (solo las tablas, en la red) y <i>front-end</i> (consultas, formularios, informes, macros, módulos y tablas vinculadas, uno por usuario). Ventajas: menos tráfico, menos riesgo de daños y actualizar la aplicación sin tocar los datos.
 
-La A y la B están en el front-end, que cada persona tiene en su puesto junto con las tablas vinculadas. La C no es una división. Esta organización reduce el tráfico de red y permite actualizar la aplicación sin tocar los datos.
+<b>Por qué la D.</b> Back-end = tablas.
+
+<ul><li><b>A:</b> están en el front-end.</li><li><b>B:</b> también.</li><li><b>C:</b> eso no es dividir.</li></ul>
 
 ### 99
 Q: ¿Para qué sirve la herramienta «Compactar y reparar base de datos»?
@@ -258,9 +306,11 @@ B) Para recuperar el espacio de lo eliminado y corregir posibles daños.
 C) Para dividir la base en dos archivos.
 D) Para normalizar las tablas.
 ANS: B
-EXP: Access no libera el espacio de los registros y objetos borrados hasta que se compacta (B).
+EXP: <b>Teoría.</b> Access no libera por sí solo el espacio de los registros y objetos borrados. <i>Compactar y reparar</i> lo recupera y corrige daños; se hace con copia previa y sin otros usuarios. Otras herramientas: cifrar con contraseña, Divisor de base de datos, Analizar tabla (normaliza).
 
-La A se hace con «Cifrar con contraseña». La C, con el divisor de base de datos. La D se apoya en el asistente «Analizar tabla». Antes de compactar conviene hacer una copia y comprobar que no hay otros usuarios conectados.
+<b>Por qué la B.</b> Recupera espacio y repara.
+
+<ul><li><b>A:</b> eso es Cifrar con contraseña.</li><li><b>C:</b> eso es el Divisor.</li><li><b>D:</b> eso es Analizar tabla.</li></ul>
 
 ### 100
 Q: Para establecer una contraseña de cifrado en un archivo .accdb hay que:
@@ -269,6 +319,8 @@ B) Convertirlo antes en .mdb.
 C) Abrirlo en modo exclusivo.
 D) Dividirlo primero.
 ANS: C
-EXP: Access exige abrir la base en modo exclusivo para poner o quitar la contraseña (C).
+EXP: <b>Teoría.</b> <i>Cifrar con contraseña</i> protege el archivo completo; para ponerla o quitarla hay que abrir la base en <i>modo exclusivo</i>. Si se olvida, los datos no se recuperan. La seguridad por usuarios y grupos (.mdw) solo existía en .mdb; .accdb no la admite.
 
-La A era la seguridad por usuarios del formato .mdb, que .accdb no admite. La B retrocedería a un formato con menos protección. La D puede ser recomendable, pero no es un requisito.
+<b>Por qué la C.</b> Modo exclusivo.
+
+<ul><li><b>A:</b> .mdw no existe en .accdb.</li><li><b>B:</b> sería volver a un formato antiguo.</li><li><b>D:</b> dividir no es requisito.</li></ul>

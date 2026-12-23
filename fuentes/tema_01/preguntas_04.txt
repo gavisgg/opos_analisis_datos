@@ -5,9 +5,11 @@ B) La idoneidad es siempre mayor o igual que la graduación.
 C) Suman siempre el 100 %.
 D) No están relacionadas, porque usan unidades distintas.
 ANS: A
-EXP: La idoneidad cuenta a quienes se titulan en n cursos o antes; la graduación, en n + 1 cursos o antes, de modo que incluye a los anteriores (A).
+EXP: <b>Teoría.</b> Las dos tasas se miden en personas de una cohorte de nuevo ingreso X, con n = duración teórica del plan en cursos. <i>Idoneidad</i>: titulados en n cursos o antes, entre la cohorte. <i>Graduación</i>: titulados en n + 1 cursos o antes, entre la cohorte. Como la graduación incluye a los que terminan en tiempo, siempre se cumple graduación ≥ idoneidad.
 
-La B invierte la relación: ampliar el plazo no puede reducir el número de personas tituladas. La C es falsa, porque no son complementarias: una contiene a la otra y además hay quien se titula más tarde o abandona. La D es falsa: ambas se miden en personas de la misma cohorte.
+<b>Por qué la A.</b> Ampliar el plazo en un curso solo puede sumar personas tituladas, nunca restarlas.
+
+<ul><li><b>B:</b> invierte la relación.</li><li><b>C:</b> no son complementarias: una contiene a la otra, y además hay quien abandona o tarda más.</li><li><b>D:</b> las dos usan la misma unidad: personas de la misma cohorte.</li></ul>
 
 ### 77
 Q: En un grado de 240 créditos, ¿hasta qué curso deben titularse los estudiantes que ingresaron en 2021-22 para computar en la tasa de graduación?
@@ -16,9 +18,13 @@ B) 2024-25.
 C) 2026-27.
 D) 2025-26.
 ANS: D
-EXP: El grado dura n = 4 cursos. Quien ingresa en 2021-22 termina en tiempo en 2024-25 (cuarto curso) y, con un curso más, en 2025-26 (D).
+EXP: <b>Teoría.</b> Si el plan dura n cursos y la cohorte empieza en X, el curso en que termina «en tiempo» es X + n − 1 (límite de la idoneidad) y «con un curso más» es X + n (límite de la graduación). Un grado de 240 créditos dura n = 4 cursos (60 créditos por curso).
 
-La A sería una duración de tres cursos. La B es el límite de la tasa de idoneidad, que es la trampa de la pregunta. La C concede dos cursos adicionales, uno más de lo que permite la definición de la graduación.
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Cursos: 2021-22 (1.º), 2022-23 (2.º), 2023-24 (3.º), 2024-25 (4.º).</li><li>En tiempo: 2024-25, límite de la idoneidad.</li><li>Con un curso más: 2025-26, límite de la graduación.</li></ol>
+
+<ul><li><b>A:</b> corresponde a un plan de tres cursos.</li><li><b>B:</b> la trampa: es el límite de la idoneidad.</li><li><b>C:</b> concede dos cursos extra; la graduación solo admite uno.</li></ul>
 
 ### 78
 Q: De 80 estudiantes de una cohorte, 36 se titulan en el tiempo previsto y 20 más lo hacen con un curso de retraso. ¿Cuáles son las tasas de idoneidad y de graduación?
@@ -27,9 +33,13 @@ B) 45 % y 70 %.
 C) 70 % y 45 %.
 D) 36 % y 56 %.
 ANS: B
-EXP: Idoneidad = 36 / 80 = 45 %. Graduación = (36 + 20) / 80 = 56 / 80 = 70 %, porque incluye a quienes terminaron en tiempo (B).
+EXP: <b>Teoría.</b> Idoneidad = titulados en n cursos / cohorte. Graduación = titulados en n + 1 cursos <i>o antes</i> / cohorte. La graduación es acumulativa: suma los que terminan en tiempo y los que tardan un curso más.
 
-La A olvida acumular y toma solo los 20 de más: 20 / 80 = 25 %. La C intercambia las dos tasas, lo que contradice que la graduación sea mayor o igual. La D presenta los recuentos, 36 y 56, como si fueran porcentajes.
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Idoneidad = 36 / 80 = 0,45, es decir, el 45 %.</li><li>Graduación = (36 + 20) / 80 = 56 / 80 = 0,70, es decir, el 70 %.</li><li>Comprobación: 70 % ≥ 45 %.</li></ol>
+
+<ul><li><b>A:</b> no acumula; toma solo los 20 rezagados (25 %).</li><li><b>C:</b> intercambia las tasas, de modo que la graduación saldría menor que la idoneidad, lo que es imposible.</li><li><b>D:</b> da los recuentos (36 y 56) como si fueran porcentajes.</li></ul>
 
 ### 79
 Q: En un máster de 90 créditos se gradúan 40 personas, que en total se matricularon de 3 840 créditos. ¿Cuál es la tasa de eficiencia?
@@ -38,9 +48,13 @@ B) 90 %.
 C) 93,75 %.
 D) 96 %.
 ANS: C
-EXP: Créditos que exige el plan: 40 × 90 = 3 600. Eficiencia = 3 600 / 3 840 = 0,9375, es decir, el 93,75 % (C).
+EXP: <b>Teoría.</b> Tasa de eficiencia de los graduados = créditos que el plan exige al conjunto de los graduados / créditos en que realmente se matricularon × 100. Si nadie repitiera asignaturas valdría 100 %; cada segunda matrícula engorda el denominador y la baja.
 
-La A invierte la fracción, 3 840 / 3 600; la eficiencia no supera el 100 % si todos deben cursar el plan completo. La B toma los créditos del plan como porcentaje. La D toma los 96 créditos que, de media, matriculó cada persona (3 840 / 40), también como si fuese una tasa.
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Créditos teóricos: 40 graduados × 90 créditos = 3 600.</li><li>Eficiencia = 3 600 / 3 840 = 0,9375, es decir, el 93,75 %.</li><li>Lectura: cada persona matriculó de media 3 840 / 40 = 96 créditos para obtener 90, es decir, 6 repetidos.</li></ol>
+
+<ul><li><b>A:</b> invierte la fracción; la eficiencia no supera el 100 %.</li><li><b>B:</b> toma los 90 créditos del plan como si fueran un porcentaje.</li><li><b>D:</b> toma los 96 créditos medios como si fueran una tasa.</li></ul>
 
 ### 80
 Q: Una tasa de eficiencia de los graduados baja indica que:
@@ -49,9 +63,11 @@ B) Las personas graduadas tuvieron que matricularse de muchos más créditos de 
 C) La nota media del expediente es baja.
 D) Las plazas ofertadas no se cubren.
 ANS: B
-EXP: La eficiencia compara los créditos teóricos con los realmente matriculados por quienes se gradúan; si hay muchas segundas matrículas, el denominador crece y la tasa baja (B).
+EXP: <b>Teoría.</b> La eficiencia mide cuánta matrícula «de más» han necesitado <i>quienes se titulan</i>: créditos del plan / créditos matriculados por ellos. Se calcula sobre créditos de graduados, no sobre una cohorte de entrada. Muchas segundas o terceras matrículas hacen crecer el denominador y bajar la tasa.
 
-La A describe la tasa de graduación. Un título puede tener pocos graduados y una eficiencia alta si los que terminan no repiten. La C se mide con la nota del expediente. La D corresponde a la tasa de matriculación u ocupación.
+<b>Por qué la B.</b> Eficiencia baja significa que los graduados se matricularon de muchos más créditos de los necesarios.
+
+<ul><li><b>A:</b> describe la tasa de graduación; un título puede tener pocos graduados y alta eficiencia.</li><li><b>C:</b> la nota del expediente es otro indicador.</li><li><b>D:</b> eso lo mide la tasa de matriculación u ocupación.</li></ul>
 
 ### 81
 Q: Un grado oferta 60 plazas. Se matriculan 57 personas de nuevo ingreso, de las que 38 lo habían pedido en primera opción. ¿Qué porcentaje de matriculados eligió el título en primera opción?
@@ -60,9 +76,13 @@ B) 63,3 %.
 C) 95 %.
 D) 33,3 %.
 ANS: A
-EXP: El denominador son las personas matriculadas: 38 / 57 = 0,667, el 66,7 % (A).
+EXP: <b>Teoría.</b> Indicadores de acceso que se diferencian por el denominador. <i>Ocupación (matriculación)</i> = matriculados de nuevo ingreso / plazas. <i>Adecuación (matrícula en 1.ª opción)</i> = matriculados que lo pidieron en 1.ª opción / <i>matriculados</i> de nuevo ingreso. La adecuación responde a «¿cuántos estudian lo que querían?».
 
-La B divide entre las plazas ofertadas, 38 / 60, error característico. La C es la tasa de matriculación u ocupación, 57 / 60. La D es el complementario del resultado correcto: quienes no lo eligieron en primera opción, 19 / 57. Antes de calcular, conviene identificar siempre el denominador.
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Pregunta de adecuación: el denominador son los matriculados (57), no las plazas.</li><li>38 / 57 = 0,667, es decir, el 66,7 %.</li></ol>
+
+<ul><li><b>B:</b> divide entre las plazas (38 / 60), el error característico.</li><li><b>C:</b> 57 / 60 = 95 % es la ocupación.</li><li><b>D:</b> 19 / 57 = 33,3 % es el complementario: los que no lo eligieron en primera opción.</li></ul>
 
 ### 82
 Q: La nota de corte de un título es:
@@ -71,9 +91,11 @@ B) La nota mínima para aprobar el acceso a la universidad.
 C) La nota media del 20 % de estudiantes con mejor acceso.
 D) La nota de la última persona admitida.
 ANS: D
-EXP: La nota de corte es la mínima de las admitidas, la de la última persona que obtiene plaza (D). Depende de la demanda y de las plazas, no mide la calidad del título.
+EXP: <b>Teoría.</b> La <i>nota de corte</i> es la nota mínima de admisión: la de la última persona admitida. Depende de la demanda y del número de plazas, no de la calidad del título. La <i>nota media de acceso</i> es la media de las notas de admisión y nunca es inferior a la nota de corte del mismo cupo.
 
-La A es la nota media de acceso, que nunca es inferior a la de corte del mismo cupo. La B es un requisito general, anterior e independiente del título solicitado. La C es otro indicador distinto que describe el nivel del grupo con mejores notas de entrada.
+<b>Por qué la D.</b> Es la definición: la nota de la última persona que obtiene plaza.
+
+<ul><li><b>A:</b> describe la nota media de acceso.</li><li><b>B:</b> aprobar el acceso es un requisito general, previo e independiente del título.</li><li><b>C:</b> la media del 20 % mejor es otro indicador del nivel de entrada.</li></ul>
 
 ### 83
 Q: En un máster de 8 estudiantes el abandono pasa del 0 % al 12,5 % de un curso a otro. ¿Cuál es la interpretación más prudente?
@@ -82,9 +104,11 @@ B) El indicador es erróneo, porque el abandono no puede superar el 10 %.
 C) La satisfacción ha bajado exactamente en la misma proporción.
 D) Equivale a una sola persona: conviene observar varios cursos antes de concluir.
 ANS: D
-EXP: El 12,5 % de 8 es una persona. En grupos pequeños los porcentajes oscilan mucho por casos individuales, así que hay que mirar la serie de varios cursos (D).
+EXP: <b>Teoría.</b> Cautelas al interpretar indicadores: (1) puntos frente a porcentaje relativo; (2) <i>grupos pequeños</i>: un solo caso mueve mucho la tasa, así que hay que mirar varios cursos; (3) asociación no es causa; (4) efecto perverso: el indicador convertido en objetivo tienta a manipularlo; (5) cohortes incompletas.
 
-La A saca una conclusión desproporcionada de un único caso. La B inventa un máximo inexistente. La C supone una relación automática entre abandono y satisfacción que los datos no muestran: son indicadores distintos y de fuentes diferentes.
+<b>Por qué la D.</b> El 12,5 % de 8 es 0,125 × 8 = 1 persona. Un único caso no permite hablar de tendencia: hay que mirar la serie.
+
+<ul><li><b>A:</b> saca una conclusión desproporcionada de un solo caso.</li><li><b>B:</b> no existe un máximo de abandono del 10 %.</li><li><b>C:</b> supone una relación automática entre dos indicadores distintos, de fuentes diferentes.</li></ul>
 
 ### 84
 Q: Un título tiene una tasa de éxito del 92 % y una tasa de evaluación del 68 %. ¿Qué línea de análisis resulta más pertinente?
@@ -93,9 +117,11 @@ B) Aumentar las plazas ofertadas.
 C) Investigar por qué una parte importante de los créditos matriculados no se presenta.
 D) Ninguna, porque el rendimiento es del 92 %.
 ANS: C
-EXP: Quien se presenta supera casi siempre; el problema está en el 32 % de créditos no presentados. Procede investigar la no presentación: sobrematrícula, exámenes acumulados, desánimo (C).
+EXP: <b>Teoría.</b> Rendimiento = éxito × evaluación. Leer las tres tasas juntas dice dónde está el problema: <i>éxito alto con evaluación baja</i> significa que quien se presenta aprueba, pero mucha gente no se presenta. La mejora razonable no es bajar el nivel, sino investigar la no presentación (sobrematrícula, exámenes acumulados, desánimo). El indicador dice dónde mirar, no la causa.
 
-La A contradice los datos, porque el éxito es muy alto. La B no guarda relación con el problema. La D confunde éxito y rendimiento: este vale 0,92 × 0,68 = 62,6 %, un valor que sí merece atención.
+<b>Por qué la C.</b> Con evaluación del 68 %, no se presenta el 32 % de los créditos: ahí está el problema.
+
+<ul><li><b>A:</b> contradice los datos: con un 92 % de éxito, casi nadie suspende.</li><li><b>B:</b> las plazas no tienen relación con el problema.</li><li><b>D:</b> confunde éxito con rendimiento; este vale 0,92 × 0,68 = 62,6 %.</li></ul>
 
 ### 85
 Q: La satisfacción y la tasa de éxito de un título suben a la vez durante cuatro cursos. De ello se deduce con seguridad que:
@@ -104,9 +130,11 @@ B) Ambas han evolucionado en el mismo sentido, sin que eso demuestre una relaci�
 C) El mayor éxito ha causado la mayor satisfacción.
 D) Los datos están manipulados.
 ANS: B
-EXP: Que dos indicadores varíen juntos muestra asociación, no causalidad: ambos pueden deberse a un tercer factor, como un cambio de profesorado o de perfil de ingreso (B).
+EXP: <b>Teoría.</b> <i>Asociación no es causa</i>: que dos indicadores se muevan juntos no demuestra que uno provoque el otro. Ambos pueden responder a un tercer factor (cambio de profesorado, nuevo perfil de ingreso…). Para buscar causas se triangula con otras fuentes.
 
-La A y la C atribuyen una dirección causal que los datos no permiten afirmar; además se contradicen entre sí con el mismo fundamento. La D presupone un fraude sin ningún indicio: una evolución paralela es perfectamente posible.
+<b>Por qué la B.</b> Es lo único que los datos permiten afirmar con seguridad: evolución paralela.
+
+<ul><li><b>A:</b> atribuye una causalidad que los datos no prueban.</li><li><b>C:</b> la misma falacia en sentido contrario.</li><li><b>D:</b> una evolución paralela es perfectamente posible y no indica fraude.</li></ul>
 
 ### 86
 Q: ¿Qué se entiende por triangulación en el análisis de los resultados del SAIQ?
@@ -115,9 +143,11 @@ B) Calcular la media de las tres tasas de créditos.
 C) Encuestar tres veces al mismo estudiante en una semana.
 D) Dividir los resultados en tres niveles: alto, medio y bajo.
 ANS: A
-EXP: Triangular es combinar fuentes o métodos diferentes para comprender un fenómeno y reforzar las conclusiones (A).
+EXP: <b>Teoría.</b> <i>Triangulación</i>: combinar fuentes o métodos distintos (indicadores de gestión, encuestas de percepción, documentos como las guías docentes) para entender un fenómeno. Ejemplo de la teoría: un éxito del 98 % con satisfacción de 2,1, frente a un éxito del 60 % con 4,4. Solo mirando ambas fuentes surge la pregunta correcta: ¿aprende el estudiantado?
 
-La B es una operación sin sentido: las tasas tienen denominadores diferentes. La C provocaría fatiga de encuesta y no aporta otra fuente. La D es una simple clasificación. La triangulación es útil porque el indicador señala dónde hay un problema y otras fuentes ayudan a entender la causa.
+<b>Por qué la A.</b> Es la definición: contrastar fuentes distintas.
+
+<ul><li><b>B:</b> promediar tasas con denominadores distintos no tiene sentido.</li><li><b>C:</b> repetir la misma fuente no es triangular y además causa fatiga de encuesta.</li><li><b>D:</b> es una mera clasificación en niveles.</li></ul>
 
 ### 87
 Q: ¿En qué tres momentos recoge la UV la satisfacción del estudiantado de grado con la titulación?
@@ -126,9 +156,11 @@ B) Antes de la matrícula, al matricularse y al recibir el título.
 C) Al inicio, a la mitad y al final de los estudios.
 D) Al suspender, al aprobar y al abandonar.
 ANS: C
-EXP: Hay tres encuestas a lo largo del grado: inicio (una vez terminado primero), mitad (al finalizar tercero) y final de los estudios (C).
+EXP: <b>Teoría.</b> Encuestas de RE2 al estudiantado de grado en <i>tres momentos de la carrera</i>: inicio (al acabar primero), mitad (al acabar tercero) y final de los estudios. Las de inicio y mitad se recogen durante un mes, entre septiembre y octubre, en línea y con enlace personalizado. El máster se encuesta al final, y también a mitad si tiene más de 75 créditos.
 
-La A convierte los momentos de la carrera en momentos del curso. La B incluye fases en las que todavía no hay experiencia que valorar. La D vincula la encuesta al resultado académico, lo que introduciría un sesgo evidente en las respuestas.
+<b>Por qué la C.</b> Inicio, mitad y final de los estudios.
+
+<ul><li><b>A:</b> convierte momentos de la carrera en meses de un curso.</li><li><b>B:</b> antes de matricularse no hay experiencia que valorar.</li><li><b>D:</b> vincular la encuesta al resultado académico sesgaría las respuestas.</li></ul>
 
 ### 88
 Q: ¿En qué másteres se pasa también una encuesta de satisfacción a mitad de los estudios?
@@ -137,9 +169,11 @@ B) En los de más de 75 créditos.
 C) En los de menos de 60 créditos.
 D) Solo en los interuniversitarios.
 ANS: B
-EXP: En máster se encuesta al finalizar, y además a mitad de los estudios en las titulaciones de más de 75 créditos, que superan un curso académico (B).
+EXP: <b>Teoría.</b> En máster, la encuesta de satisfacción se pasa al finalizar los estudios, en línea, durante un mes al terminar la docencia. Además, se pasa a <i>mitad de los estudios si el máster tiene más de 75 créditos</i>, es decir, si dura más de un curso. En uno de 60 créditos, una encuesta intermedia quedaría casi encima de la final.
 
-La A es falsa: en un máster de 60 créditos, la encuesta intermedia estaría demasiado próxima a la final. La C señala justamente el tipo en el que no tiene sentido. La D depende de la coordinación entre universidades y no de la duración, que es el criterio aplicado.
+<b>Por qué la B.</b> El umbral son los 75 créditos.
+
+<ul><li><b>A:</b> no se pasa en todos.</li><li><b>C:</b> justo en los cortos no tiene sentido.</li><li><b>D:</b> el criterio es la duración, no el carácter interuniversitario.</li></ul>
 
 ### 89
 Q: Según la Unitat de Qualitat, ¿con qué periodicidad ordinaria se pasa la encuesta de satisfacción del PTGAS con las titulaciones?
@@ -148,9 +182,11 @@ B) Cada seis años.
 C) Cada semestre.
 D) Cada tres años.
 ANS: D
-EXP: La encuesta del personal de administración y servicios se realiza cada tres años, aunque puede adaptarse en los primeros años de implantación o por la evaluación externa (D).
+EXP: <b>Teoría.</b> Periodicidad de las encuestas de RE2: estudiantado de grado en tres momentos; máster al final (y a mitad si supera 75 créditos); profesorado a final de cada curso, por titulación; <i>PTGAS cada tres años</i> (adaptable en los primeros años o por la evaluación externa); egresados al depositar el título; empleadores, periódicas, gestionadas por UVempleo.
 
-La A es la periodicidad de la encuesta al profesorado, que se pasa a finales de cada curso por titulación. La B corresponde al archivo de evidencias y a la validez de la certificación. La C no se aplica a ningún colectivo en este procedimiento.
+<b>Por qué la D.</b> El PTGAS se encuesta cada tres años.
+
+<ul><li><b>A:</b> cada curso es la periodicidad del profesorado.</li><li><b>B:</b> seis años es el archivo de evidencias y la validez de la certificación.</li><li><b>C:</b> ningún colectivo se encuesta cada semestre en este procedimiento.</li></ul>
 
 ### 90
 Q: ¿Qué servicio gestiona las encuestas a empleadores y los estudios de inserción laboral?
@@ -159,9 +195,11 @@ B) La Unitat de Qualitat.
 C) El Servei d'Anàlisi i Planificació.
 D) La Comisión de Coordinación Académica.
 ANS: A
-EXP: Las encuestas de empleadores y de inserción laboral las gestiona UVempleo (A), el servicio de la UV dedicado al empleo.
+EXP: <b>Teoría.</b> Reparto de la producción de datos en la UV: la <i>Unitat de Qualitat</i> gestiona casi todas las encuestas (estudiantado, profesorado, PTGAS, egresados y evaluación docente); el <i>SAP</i> calcula los indicadores de rendimiento; <i>UVempleo</i> gestiona las encuestas a empleadores y de inserción laboral.
 
-La B gestiona la mayoría de las encuestas de satisfacción (estudiantado, profesorado, PTGAS, egresados y docencia), pero no estas, y ahí está la trampa. La C calcula indicadores de rendimiento. La D coordina la docencia de un máster y utiliza los resultados, sin gestionar las encuestas.
+<b>Por qué la A.</b> Empleadores e inserción corresponden a UVempleo.
+
+<ul><li><b>B:</b> la trampa: la UQ gestiona casi todas las encuestas, pero no estas.</li><li><b>C:</b> el SAP calcula indicadores de rendimiento.</li><li><b>D:</b> la CCA usa los resultados, pero no gestiona encuestas.</li></ul>
 
 ### 91
 Q: Un ítem de la encuesta de satisfacción, en escala de 1 a 5, obtiene una media de 2,7. ¿Qué procede según el procedimiento RE2?
@@ -170,9 +208,11 @@ B) No hacer nada, porque supera el punto medio de 2,5.
 C) Analizar las causas y proponer acciones de mejora.
 D) Repetir la encuesta hasta obtener al menos un 3.
 ANS: C
-EXP: Una media inferior a 3 obliga a analizar las causas y proponer acciones de mejora (C).
+EXP: <b>Teoría.</b> Los cuestionarios usan escala Likert de 1 (muy en desacuerdo) a 5 (muy de acuerdo). El punto central es (1 + 5) / 2 = 3, la posición neutra. Regla operativa del SAIQ: <i>si la media es inferior a 3, la comisión analiza las causas y propone acciones de mejora</i>. Cada media se compara además con la evolución del título, el centro y la UV.
 
-La A suprime el termómetro en lugar de tratar la fiebre, y además los cuestionarios los revisa la UQ. La B calcula mal el punto central: en una escala de 1 a 5 es (1 + 5)/2 = 3, no 2,5. La D altera la medición para obtener el resultado deseado, sin actuar sobre la realidad.
+<b>Por qué la C.</b> 2,7 &lt; 3, así que se activan el análisis de causas y las mejoras.
+
+<ul><li><b>A:</b> elimina el termómetro en vez de tratar la fiebre; además, los cuestionarios los revisa la UQ.</li><li><b>B:</b> calcula mal el punto medio: es 3, no 2,5.</li><li><b>D:</b> repetir hasta obtener lo deseado manipula la medición.</li></ul>
 
 ### 92
 Q: Diez estudiantes valoran un ítem de 1 a 5: dos responden 1, uno responde 2, dos responden 3, tres responden 4 y dos responden 5. ¿Cuál es la media?
@@ -181,9 +221,13 @@ B) 3,2.
 C) 3,4.
 D) 4,0.
 ANS: B
-EXP: Suma ponderada: 2·1 + 1·2 + 2·3 + 3·4 + 2·5 = 2 + 2 + 6 + 12 + 10 = 32. Media = 32 / 10 = 3,2 (B).
+EXP: <b>Teoría.</b> Con datos agrupados, la media se calcula multiplicando cada valor por su frecuencia, sumando y dividiendo entre el total de respuestas: x̄ = Σ(valor × frecuencia) / n. No confundir con la <i>moda</i> (el valor más repetido).
 
-La A es la media de los valores de la escala (1 a 5), sin tener en cuenta las frecuencias. La C se obtiene con un error de suma de dos unidades. La D es la moda, el valor más repetido (tres respuestas), no la media.
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Productos: 2·1 = 2; 1·2 = 2; 2·3 = 6; 3·4 = 12; 2·5 = 10.</li><li>Suma: 2 + 2 + 6 + 12 + 10 = 32.</li><li>Media = 32 / 10 = 3,2.</li></ol>
+
+<ul><li><b>A:</b> es la media de los valores 1 a 5, sin tener en cuenta las frecuencias.</li><li><b>C:</b> resulta de un error de suma (34 / 10).</li><li><b>D:</b> 4 es la moda (tres respuestas), no la media.</li></ul>
 
 ### 93
 Q: ¿Cuál es la doble función de las encuestas de evaluación docente (RE3) en la UV?
@@ -192,9 +236,11 @@ B) Establecer la nota de corte y el número de plazas.
 C) Sustituir a la auditoría interna y a la certificación externa.
 D) Alimentar el SAIQ con resultados agregados y servir a la evaluación del profesorado en el programa DOCENTIA.
 ANS: D
-EXP: La misma encuesta aporta información al SAIQ, agregada por título, y a la evaluación individual de la actividad docente del profesorado (D).
+EXP: <b>Teoría.</b> RE3, encuestas de evaluación docente: el estudiantado valora a cada profesor o profesora. Tienen <i>doble función</i>: alimentan el SAIQ con resultados agregados por título y sirven a la evaluación individual de la actividad docente (programa DOCENTIA).
 
-La A confunde el sujeto: la encuesta valora la docencia, no a quien estudia. La B mezcla decisiones de admisión ajenas a la encuesta. La C es falsa: las encuestas son una fuente más de evidencias y no reemplazan ni la auditoría ni la evaluación de la agencia.
+<b>Por qué la D.</b> Recoge las dos funciones.
+
+<ul><li><b>A:</b> la encuesta valora la docencia, no al estudiantado.</li><li><b>B:</b> la nota de corte y las plazas son decisiones de admisión ajenas a la encuesta.</li><li><b>C:</b> las encuestas son una evidencia más; no sustituyen la auditoría ni la certificación.</li></ul>
 
 ### 94
 Q: Un grupo tiene 22 estudiantes matriculados y se reciben 4 encuestas docentes válidamente cumplimentadas. El profesor impartió 30 horas. ¿Es válido el resultado?
@@ -203,9 +249,13 @@ B) Sí, porque la participación es del 18 %, superior al 15 %.
 C) Sí, porque el profesor impartió más de 10 horas.
 D) No, porque se exige una participación mínima del 50 %.
 ANS: A
-EXP: Se exigen al menos el 20 % de participación y 5 encuestas. Con 22 matriculados, manda el mínimo de 5; solo hay 4 (A). Tampoco se llega al 20 %: 4 / 22 = 18,2 %.
+EXP: <b>Teoría.</b> Un resultado de encuesta docente es válido si se cumplen <i>a la vez</i> dos condiciones: participación ≥ 20 % de los matriculados <i>y</i> al menos 5 encuestas. Mínimo exigido = máx(5; 0,20 × matriculados). Hasta 25 matriculados decide el mínimo de 5. Además, el PDI debe impartir 10 horas o más en el grupo.
 
-La B usa un umbral del 15 % que no existe. La C menciona una condición necesaria (10 horas o más en el grupo), pero no suficiente. La D llega a la conclusión correcta con un umbral falso.
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Mínimo: máx(5; 0,20 × 22 = 4,4) = 5 encuestas.</li><li>Hay 4, menos de 5: no es válido.</li><li>Tampoco llega al 20 %: 4 / 22 = 18,2 %.</li></ol>
+
+<ul><li><b>B:</b> el umbral del 15 % no existe.</li><li><b>C:</b> las 10 horas son condición necesaria, pero no suficiente.</li><li><b>D:</b> llega a «no válido» con un umbral falso (50 %).</li></ul>
 
 ### 95
 Q: ¿Cuántas encuestas docentes hacen falta, como mínimo, para que el resultado sea válido en un grupo de 63 matriculados?
@@ -214,9 +264,13 @@ B) 12.
 C) 13.
 D) 20.
 ANS: C
-EXP: El 20 % de 63 es 12,6. Con 12 encuestas la participación sería del 19,05 %, insuficiente; hacen falta 13 (20,6 %). La correcta es la C.
+EXP: <b>Teoría.</b> Mínimo de encuestas docentes = máx(5; 0,20 × matriculados), <i>redondeando hacia arriba</i>, porque no hay fracciones de encuesta. A partir de 26 matriculados decide el 20 %.
 
-La A es el mínimo absoluto, que solo decide en grupos de hasta 25 matriculados. La B redondea hacia abajo y deja la participación por debajo del 20 %. La D confunde el porcentaje exigido con el número de encuestas.
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>0,20 × 63 = 12,6.</li><li>Redondeo hacia arriba: 13 encuestas.</li><li>Comprobación: 12 / 63 = 19,05 % (no basta); 13 / 63 = 20,6 % (válido).</li></ol>
+
+<ul><li><b>A:</b> el mínimo de 5 solo decide hasta 25 matriculados.</li><li><b>B:</b> redondea hacia abajo y se queda por debajo del 20 %.</li><li><b>D:</b> confunde el porcentaje exigido (20 %) con el número de encuestas.</li></ul>
 
 ### 96
 Q: ¿Qué proporción mínima de la docencia debe haberse impartido para abrir la encuesta docente cuando el profesorado modifica las fechas propuestas?
@@ -225,9 +279,11 @@ B) El 50 %.
 C) El 100 %.
 D) El 70 %.
 ANS: D
-EXP: Debe haberse impartido al menos el 70 % de la docencia, además de hallarse en periodo lectivo y mantener la encuesta abierta entre una y seis semanas (D). Así, quien responde conoce lo que valora.
+EXP: <b>Teoría.</b> RE3: la UQ planifica en octubre dos periodos (primer cuatrimestre; segundo cuatrimestre y anuales). El profesorado puede cambiar las fechas si (1) el nuevo periodo es lectivo, (2) se ha impartido <i>al menos el 70 % de la docencia</i> y (3) la encuesta queda abierta entre una y seis semanas. El 70 % es una exigencia metodológica: quien responde debe conocer lo que valora.
 
-La A es el porcentaje mínimo de participación, la confusión más probable. La B no se exige en el procedimiento. La C obligaría a encuestar con el curso terminado, cuando baja la asistencia y, con ella, la participación.
+<b>Por qué la D.</b> El umbral es el 70 % de la docencia impartida.
+
+<ul><li><b>A:</b> el 20 % es la participación mínima para que el resultado sea válido.</li><li><b>B:</b> el 50 % no está en el procedimiento.</li><li><b>C:</b> esperar al 100 % obligaría a encuestar con el curso acabado, cuando baja la asistencia.</li></ul>
 
 ### 97
 Q: Tres grupos tienen participaciones del 20 %, 40 % y 60 %, con 100, 50 y 10 matriculados, respectivamente. ¿Cuánto valen el porcentaje medio de participación, tal como lo define RE3, y la participación global?
@@ -236,9 +292,13 @@ B) 28,75 % y 40 %.
 C) 40 % y 40 %.
 D) 28,75 % y 28,75 %.
 ANS: A
-EXP: El porcentaje medio es la media de los porcentajes: (20 + 40 + 60)/3 = 40 %. La participación global es el cociente de los totales: (20 + 20 + 6)/160 = 46/160 = 28,75 % (A).
+EXP: <b>Teoría.</b> RE3 mide el <i>porcentaje medio de participación</i> como la media simple de los porcentajes de los grupos: cada grupo pesa igual. La <i>participación global</i> es el total de encuestas entre el total de matriculados, que pondera por tamaño. Solo coinciden si los grupos son iguales o tienen la misma participación.
 
-La B intercambia los dos conceptos. La C y la D suponen que coinciden, lo que solo ocurriría si los grupos tuviesen el mismo tamaño o la misma participación. El porcentaje medio da igual peso a un grupo de 10 que a uno de 100.
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Porcentaje medio: (20 + 40 + 60) / 3 = 40 %.</li><li>Encuestas: 20 % de 100 = 20; 40 % de 50 = 20; 60 % de 10 = 6. Total: 46.</li><li>Global: 46 / 160 = 28,75 %.</li></ol>
+
+<ul><li><b>B:</b> intercambia los dos conceptos.</li><li><b>C:</b> supone que coinciden, pero el grupo grande tiene la participación más baja.</li><li><b>D:</b> el mismo error que la C, con el otro valor.</li></ul>
 
 ### 98
 Q: ¿Qué resultados de la evaluación docente se publican en la web de las titulaciones de la UV?
@@ -247,9 +307,11 @@ B) Los agregados por titulación.
 C) Ninguno: son confidenciales en su totalidad.
 D) Las respuestas de cada estudiante, sin su nombre.
 ANS: B
-EXP: Se publican los resultados agrupados por titulación, en el apartado de Calidad de la web de cada grado y máster (B).
+EXP: <b>Teoría.</b> Resultados de RE3: los <i>individuales</i> se entregan a cada docente en 2 meses desde el cierre de actas (con 15 días para alegar ante el Comité de Evaluación de la Actividad Docente); los departamentos reciben los suyos en 6 meses; los <i>agregados por titulación</i> se publican en la web del título, apartado Calidad. Los individuales no se publican.
 
-La A es falsa: los individuales se entregan a la persona evaluada, que dispone de 15 días para alegar. La C contradice la transparencia y la rendición de cuentas. La D es falsa: las respuestas se tratan de forma anónima y agregada, y difundirlas una a una podría permitir identificar a alguien en grupos pequeños.
+<b>Por qué la B.</b> Solo se publican los agregados por título.
+
+<ul><li><b>A:</b> los individuales se entregan a la persona evaluada, no se publican.</li><li><b>C:</b> publicar los agregados forma parte de la transparencia y la rendición de cuentas.</li><li><b>D:</b> las respuestas se tratan de forma anónima y agregada; una a una podrían identificar a alguien.</li></ul>
 
 ### 99
 Q: En una encuesta con un 22 % de participación, ¿cuál es la principal cautela metodológica?
@@ -258,9 +320,11 @@ B) La media debe multiplicarse por 0,22.
 C) Quienes no responden pueden opinar de forma distinta de quienes responden.
 D) El cuestionario debe pasarse de nuevo en otro idioma.
 ANS: C
-EXP: Con un 78 % sin responder existe riesgo de sesgo de no respuesta y de autoselección: pueden contestar sobre todo las personas más contentas o más descontentas (C).
+EXP: <b>Teoría.</b> El 20 % y las 5 encuestas son una regla administrativa de mínimos, <i>no una garantía de representatividad</i>. Riesgos: <i>sesgo de no respuesta</i> (quien no contesta puede opinar distinto) y <i>autoselección</i> (contestan sobre todo los muy contentos y los muy descontentos). Se reducen con recordatorios, encuestas cortas, respuesta en clase y mirando la distribución.
 
-La A no es necesariamente cierta: supera el 20 % y, si hay 5 encuestas o más, es válida. Pero validez administrativa no equivale a representatividad. La B es un cálculo absurdo, que deformaría la escala. La D no guarda relación con el problema descrito.
+<b>Por qué la C.</b> Con un 78 % sin responder, el riesgo principal es que la opinión de quienes contestan no represente a todos.
+
+<ul><li><b>A:</b> 22 % ≥ 20 %; con 5 o más encuestas sería válida. Válida no significa representativa.</li><li><b>B:</b> multiplicar la media por la participación deforma la escala.</li><li><b>D:</b> el idioma no tiene relación con el problema.</li></ul>
 
 ### 100
 Q: ¿Qué elementos debe contener una acción de un plan de mejoras para que pueda seguirse su cumplimiento?
@@ -269,6 +333,8 @@ B) La opinión personal de quien redacta el informe.
 C) El nombre de los estudiantes que respondieron negativamente.
 D) La acción concreta, la persona responsable, el plazo y el indicador con el que se medirá.
 ANS: D
-EXP: Una acción verificable indica qué se hará, quién, cuándo y cómo se medirá, además del punto débil, la causa probable y la prioridad (D). Así, la evaluación siguiente puede empezar revisando el grado de cumplimiento.
+EXP: <b>Teoría.</b> El producto final de una encuesta no es la tabla de medias, sino el <i>plan de mejoras</i>. Cada acción debe indicar: punto débil, causa probable, acción concreta, persona responsable, plazo, indicador con que se medirá y prioridad. En la evaluación siguiente, lo primero que se revisa es el cumplimiento del plan anterior.
 
-La A describe el problema, pero no lo que se va a hacer. La B carece de valor como evidencia. La C vulneraría el anonimato garantizado en las encuestas y no aporta nada al seguimiento.
+<b>Por qué la D.</b> Qué, quién, cuándo y cómo se medirá: lo necesario para poder hacer el seguimiento.
+
+<ul><li><b>A:</b> describe el problema, pero no qué se va a hacer.</li><li><b>B:</b> una opinión personal no tiene valor como evidencia.</li><li><b>C:</b> identificar a quien respondió vulneraría el anonimato.</li></ul>

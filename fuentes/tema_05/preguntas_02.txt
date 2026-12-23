@@ -5,9 +5,11 @@ B) SELECT, FROM, WHERE, HAVING, GROUP BY, ORDER BY.
 C) SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.
 D) FROM, WHERE, SELECT, GROUP BY, ORDER BY, HAVING.
 ANS: C
-EXP: El orden de escritura es fijo: SELECT, FROM, WHERE, GROUP BY, HAVING y ORDER BY (C).
+EXP: <b>Teoría.</b> Las cláusulas de una consulta se <i>escriben</i> siempre en el mismo orden: SELECT – FROM – WHERE – GROUP BY – HAVING – ORDER BY – FETCH. Se <i>evalúan</i> en otro: FROM – WHERE – GROUP BY – HAVING – SELECT – DISTINCT – ORDER BY – FETCH. Solo SELECT y FROM son obligatorias.
 
-La A coloca la agrupación antes del filtro de filas. La B pone HAVING antes de GROUP BY, un error muy frecuente. La D empieza por FROM, que es lo primero que se evalúa, pero no lo primero que se escribe.
+<b>Por qué la C.</b> Es el orden de escritura.
+
+<ul><li><b>A:</b> pone GROUP BY antes que WHERE.</li><li><b>B:</b> pone HAVING antes que GROUP BY.</li><li><b>D:</b> mezcla el orden lógico con el de escritura.</li></ul>
 
 ### 27
 Q: En el orden lógico de evaluación, ¿qué cláusula se evalúa en primer lugar?
@@ -16,9 +18,11 @@ B) SELECT.
 C) WHERE.
 D) ORDER BY.
 ANS: A
-EXP: Primero se forma la tabla de trabajo con FROM y sus combinaciones (A).
+EXP: <b>Teoría.</b> El orden lógico de evaluación es FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → FETCH. Primero se forma la tabla de trabajo con el FROM y sus JOIN. Por eso el WHERE no conoce los alias del SELECT y el ORDER BY sí.
 
-La B se evalúa después de HAVING: por eso sus alias no están disponibles en el WHERE. La C filtra las filas obtenidas en el FROM. La D es casi la última y sí puede usar los alias.
+<b>Por qué la A.</b> FROM.
+
+<ul><li><b>B:</b> SELECT se evalúa después de HAVING.</li><li><b>C:</b> WHERE filtra lo que produce el FROM.</li><li><b>D:</b> ORDER BY es casi lo último.</li></ul>
 
 ### 28
 Q: ¿Por qué es incorrecta en SQL estándar la siguiente consulta?
@@ -30,9 +34,11 @@ B) Porque falta un GROUP BY.
 C) Porque el alias debe ir entre comillas.
 D) Porque el alias se usa en el WHERE, que se evalúa antes que el SELECT.
 ANS: D
-EXP: Cuando se evalúa el WHERE, el alias aún no existe; hay que escribir <code>creditos * 25 > 150</code> (D).
+EXP: <b>Teoría.</b> En SQL estándar, el <i>WHERE se evalúa antes que el SELECT</i>, así que no puede usar los alias de la lista. Hay que repetir la expresión. El ORDER BY, que se evalúa después, sí puede usar los alias.
 
-La A es falsa: la lista admite expresiones. La B no se necesita, porque no hay agregación. La C solo sería necesaria si el alias tuviera espacios. En el ORDER BY, en cambio, el alias sí podría usarse.
+<b>Por qué la D.</b> El alias «horas» aún no existe en el WHERE. Lo correcto es WHERE creditos * 25 &gt; 150.
+
+<ul><li><b>A:</b> la lista admite expresiones.</li><li><b>B:</b> no hay agregación.</li><li><b>C:</b> las comillas solo hacen falta si el alias tiene espacios.</li></ul>
 
 ### 29
 Q: ¿Qué hace <code>SELECT DISTINCT curso, creditos FROM asignatura</code>?
@@ -41,9 +47,11 @@ B) Elimina las filas en las que se repite la combinación de curso y créditos.
 C) Da un error, porque DISTINCT solo admite una columna.
 D) Ordena por curso y créditos.
 ANS: B
-EXP: DISTINCT se aplica a la fila completa del resultado (B): puede repetirse el curso si los créditos son distintos.
+EXP: <b>Teoría.</b> <i>DISTINCT</i> se escribe una vez, justo después de SELECT, y se aplica a la <i>fila completa</i>, es decir, a la combinación de todas las columnas. Dos nulos se consideran iguales a estos efectos. DISTINCT no garantiza ningún orden.
 
-La A lo aplica solo a la primera columna, que es el error habitual. La C es falsa. La D no está garantizada: para ordenar hay que usar ORDER BY.
+<b>Por qué la B.</b> Elimina las combinaciones (curso, créditos) repetidas.
+
+<ul><li><b>A:</b> lo aplica solo a la primera columna.</li><li><b>C:</b> admite varias columnas.</li><li><b>D:</b> no ordena.</li></ul>
 
 ### 30
 Q: La condición <code>curso = 2 OR curso = 1 AND creditos > 6</code> equivale a:
@@ -52,9 +60,11 @@ B) <code>curso IN (1, 2) AND creditos > 6</code>
 C) <code>curso = 2 OR (curso = 1 AND creditos > 6)</code>
 D) <code>NOT (curso = 2) AND creditos > 6</code>
 ANS: C
-EXP: AND tiene prioridad sobre OR, como la multiplicación sobre la suma (C): entran todas las de segundo curso y las de primero con más de 6 créditos.
+EXP: <b>Teoría.</b> Precedencia de los operadores lógicos: primero <i>NOT</i>, luego <i>AND</i> y por último <i>OR</i>, igual que la multiplicación va antes que la suma. Los paréntesis cambian el orden.
 
-La A y la B son equivalentes entre sí y exigen los créditos a ambos cursos. La D cambia el sentido de la primera condición.
+<b>Resolución (→ C).</b> El AND se agrupa primero: curso = 2 OR (curso = 1 AND creditos &gt; 6).
+
+<ul><li><b>A:</b> exige los créditos a los dos cursos.</li><li><b>B:</b> es lo mismo que la A.</li><li><b>D:</b> cambia el sentido de la condición.</li></ul>
 
 ### 31
 Q: ¿Qué valores cumplen la condición <code>nota BETWEEN 5 AND 7</code>?
@@ -63,9 +73,11 @@ B) Los comprendidos entre 5 y 7, ambos excluidos.
 C) Solo 5 y 7.
 D) Los mayores que 5 y menores o iguales que 7.
 ANS: A
-EXP: BETWEEN incluye los dos extremos: equivale a <code>nota >= 5 AND nota &lt;= 7</code> (A).
+EXP: <b>Teoría.</b> <i>BETWEEN a AND b</i> incluye los <i>dos extremos</i>: equivale a x &gt;= a AND x &lt;= b. El orden importa: BETWEEN 7 AND 5 nunca se cumple. IN (lista) equivale a varias igualdades unidas con OR.
 
-La B excluye los extremos. La C correspondería a <code>nota IN (5, 7)</code>. La D solo excluye el inferior. Si se escriben al revés, <code>BETWEEN 7 AND 5</code>, no se obtiene ninguna fila.
+<b>Por qué la A.</b> De 5 a 7, ambos incluidos.
+
+<ul><li><b>B:</b> excluye los extremos.</li><li><b>C:</b> eso sería IN (5, 7).</li><li><b>D:</b> excluye el 5.</li></ul>
 
 ### 32
 Q: ¿Qué valor cumple la condición <code>nombre LIKE '_a%'</code>?
@@ -74,9 +86,11 @@ B) a.
 C) Berta.
 D) Laura.
 ANS: D
-EXP: El guion bajo exige un carácter cualquiera y después debe haber una «a»: Laura (D).
+EXP: <b>Teoría.</b> Comodines de LIKE en el estándar: <i>%</i> equivale a cero o más caracteres; <i>_</i> equivale a exactamente uno. En Access son * y ?. Con «=» los comodines no funcionan.
 
-La A tiene una «n» en segunda posición. La B consta de un solo carácter. La C tiene una «e» en la segunda. El signo % del final admite cero o más caracteres adicionales.
+<b>Resolución (→ D).</b> '_a%' significa un carácter cualquiera, una «a» en segunda posición y lo que sea después. Laura cumple: L, a, ura.
+
+<ul><li><b>A:</b> la segunda letra es «n».</li><li><b>B:</b> tiene un solo carácter.</li><li><b>C:</b> la segunda letra es «e».</li></ul>
 
 ### 33
 Q: ¿Qué devuelve <code>SELECT * FROM matricula WHERE nota = NULL</code>?
@@ -85,9 +99,11 @@ B) Ninguna fila.
 C) Las matrículas con nota 0.
 D) Todas las filas.
 ANS: B
-EXP: Comparar con NULL da siempre un resultado desconocido, y WHERE solo acepta lo verdadero (B).
+EXP: <b>Teoría.</b> NULL significa ausencia de valor. <i>Cualquier comparación con NULL</i> da <i>desconocido</i>, incluso NULL = NULL. El WHERE solo deja pasar lo verdadero. Para buscar nulos se usan <i>IS NULL</i> e IS NOT NULL.
 
-La A es lo que pretende quien la escribe, pero requiere <code>IS NULL</code>. La C confunde el nulo con el cero. La D supondría que la condición se cumple siempre. La consulta no produce ningún error, lo que la hace más traicionera.
+<b>Por qué la B.</b> nota = NULL nunca es verdadero, así que no devuelve ninguna fila y tampoco da error.
+
+<ul><li><b>A:</b> eso exige IS NULL.</li><li><b>C:</b> el nulo no es 0.</li><li><b>D:</b> la condición nunca se cumple.</li></ul>
 
 ### 34
 Q: En la lógica de tres valores, ¿cuál es el resultado de FALSE AND UNKNOWN?
@@ -96,9 +112,11 @@ B) TRUE.
 C) FALSE.
 D) Error.
 ANS: C
-EXP: Basta un operando falso para que el AND sea falso, sea cual sea el otro (C).
+EXP: <b>Teoría.</b> Lógica de tres valores. Si se ordena Falso &lt; Desconocido &lt; Verdadero, <i>AND da el menor</i> de los dos y <i>OR el mayor</i>. NOT UNKNOWN = UNKNOWN.
 
-La A es el resultado de TRUE AND UNKNOWN. La B es imposible con un operando falso. La D no se produce. El truco es ordenar Falso, Desconocido y Verdadero: AND toma el menor y OR, el mayor.
+<b>Por qué la C.</b> El menor entre F y D es F.
+
+<ul><li><b>A:</b> es TRUE AND UNKNOWN.</li><li><b>B:</b> imposible con un operando falso.</li><li><b>D:</b> no hay error.</li></ul>
 
 ### 35
 Q: Una tabla tiene 12 filas: 8 con nota ≥ 5, 2 con nota &lt; 5 y 2 con nota nula. ¿Cuántas devuelve <code>WHERE NOT (nota >= 5)</code>?
@@ -107,9 +125,11 @@ B) 10.
 C) 0.
 D) 2.
 ANS: D
-EXP: Para las notas nulas la condición es desconocida, y su negación también: solo quedan las 2 inferiores a 5 (D).
+EXP: <b>Teoría.</b> Por la lógica de tres valores, una condición y su negación <i>no suman el total</i>. Si la nota es nula, nota &gt;= 5 es desconocido, y NOT de desconocido sigue siendo desconocido, así que la fila no pasa.
 
-La A incluye las nulas, como si no tener nota fuera no haber aprobado. La B cuenta las filas con nota. La C supondría que la negación invalida toda la consulta.
+<b>Resolución (→ D).</b> NOT (nota &gt;= 5) solo es verdadero para las 2 notas inferiores a 5; las 2 nulas quedan fuera.
+
+<ul><li><b>A:</b> incluye las nulas.</li><li><b>B:</b> cuenta todas las filas con nota.</li><li><b>C:</b> la negación no anula la consulta.</li></ul>
 
 ### 36
 Q: La columna <code>id_prof</code> de asignatura contiene 1, 2, 3 y un NULL. ¿Cuántas filas devuelve la consulta si en profesor existen los valores 1 a 6?
@@ -120,9 +140,11 @@ B) 3.
 C) 4.
 D) 6.
 ANS: A
-EXP: Para 4, 5 y 6, la comparación con NULL es desconocida y NOT IN no llega a ser verdadero: no sale ninguna fila (A).
+EXP: <b>Teoría.</b> x NOT IN (lista) equivale a x &lt;&gt; v1 AND x &lt;&gt; v2 AND … Si la lista contiene un NULL, la comparación x &lt;&gt; NULL es desconocida. Entonces el AND nunca llega a ser verdadero, y <i>NOT IN no devuelve nada</i>. La solución es filtrar con IS NOT NULL o usar NOT EXISTS.
 
-La B sería correcta si se excluyeran los nulos con IS NOT NULL o se usara NOT EXISTS. La C añade una fila por el nulo. La D ignora el filtro.
+<b>Resolución (→ A).</b> Para 1, 2 y 3, alguna comparación es falsa. Para 4, 5 y 6, todas son verdaderas salvo la del NULL, que es desconocida. Resultado: 0 filas.
+
+<ul><li><b>B:</b> sería el resultado sin el nulo o con NOT EXISTS.</li><li><b>C:</b> cuenta el nulo como una fila.</li><li><b>D:</b> ignora el filtro.</li></ul>
 
 ### 37
 Q: ¿Qué devuelve <code>COALESCE(NULL, NULL, 7, 9)</code>?
@@ -131,9 +153,11 @@ B) 9.
 C) 16.
 D) 7.
 ANS: D
-EXP: Devuelve el primer argumento que no es nulo: 7 (D).
+EXP: <b>Teoría.</b> <i>COALESCE(a, b, c, …)</i> devuelve el <i>primer argumento no nulo</i>, o NULL si todos lo son. Sirve para sustituir nulos: COALESCE(email, 'sin correo'). Sus equivalentes con dos argumentos son NVL (Oracle), ISNULL (SQL Server) y Nz (Access).
 
-La A solo ocurriría si todos fueran nulos. La B es el último valor, no el primero. La C los suma, operación que no hace. En Access, la función equivalente con dos argumentos es Nz.
+<b>Por qué la D.</b> El primer valor no nulo es 7.
+
+<ul><li><b>A:</b> solo si todos fueran nulos.</li><li><b>B:</b> es el último, no el primero.</li><li><b>C:</b> COALESCE no suma.</li></ul>
 
 ### 38
 Q: ¿Para qué se usa <code>NULLIF(n, 0)</code> en la expresión <code>total / NULLIF(n, 0)</code>?
@@ -142,9 +166,11 @@ B) Para evitar la división por cero, que pasa a dar NULL.
 C) Para redondear el resultado.
 D) Para contar los ceros.
 ANS: B
-EXP: NULLIF devuelve nulo si los dos argumentos son iguales; si n es 0, se divide entre NULL y el resultado es NULL, no un error (B).
+EXP: <b>Teoría.</b> <i>NULLIF(a, b)</i> devuelve NULL si a = b y, si no, devuelve a. Sirve para convertir un valor centinela en nulo y para <i>evitar la división por cero</i>: total / NULLIF(n, 0) da NULL en vez de error. Es lo contrario de COALESCE.
 
-La A describe COALESCE(n, 0), que hace lo contrario. La C requiere ROUND. La D, COUNT o SUM con CASE.
+<b>Por qué la B.</b> Si n = 0, divide entre NULL y el resultado es NULL.
+
+<ul><li><b>A:</b> eso sería COALESCE(n, 0).</li><li><b>C:</b> redondear es ROUND.</li><li><b>D:</b> contar es COUNT.</li></ul>
 
 ### 39
 Q: ¿Cómo queda ordenado el resultado con <code>ORDER BY curso DESC, nombre</code>?
@@ -153,9 +179,11 @@ B) Por curso y nombre, ambos en orden descendente.
 C) Por nombre y, en caso de empate, por curso.
 D) Solo por curso; el nombre se ignora.
 ANS: A
-EXP: DESC afecta solo a la columna que lo lleva; el orden por defecto es ascendente (A).
+EXP: <b>Teoría.</b> ORDER BY es <i>ascendente por defecto</i>. <i>DESC afecta solo a la columna que lo lleva</i>. Con varias columnas, se ordena por la primera y la segunda deshace los empates.
 
-La B extiende DESC a las dos columnas. La C invierte la prioridad, que va de izquierda a derecha. La D olvida que la segunda columna deshace los empates de la primera.
+<b>Por qué la A.</b> Curso descendente; dentro de cada curso, nombre ascendente.
+
+<ul><li><b>B:</b> extiende DESC a las dos columnas.</li><li><b>C:</b> invierte la prioridad.</li><li><b>D:</b> olvida la segunda columna.</li></ul>
 
 ### 40
 Q: ¿Cuál es la forma estándar de obtener las cinco notas más altas?
@@ -164,9 +192,11 @@ B) <code>SELECT nota FROM matricula WHERE ROWNUM &lt;= 5</code>
 C) <code>SELECT nota FROM matricula ORDER BY nota DESC FETCH FIRST 5 ROWS ONLY</code>
 D) <code>SELECT MAX(5) nota FROM matricula</code>
 ANS: C
-EXP: Hay que ordenar de mayor a menor y después limitar con la cláusula estándar FETCH FIRST (C).
+EXP: <b>Teoría.</b> Para limitar filas, el estándar (SQL:2008) usa <i>FETCH FIRST n ROWS ONLY</i>, con OFFSET opcional. Los dialectos usan LIMIT (MySQL, PostgreSQL), TOP (SQL Server, Access) o ROWNUM (Oracle antiguo). Para obtener «los mejores» hay que <i>ordenar primero</i>: ORDER BY va antes que FETCH.
 
-La A usa TOP, de Access y SQL Server, y además no ordena. La B emplea ROWNUM, de Oracle, también sin ordenar. La D es una sintaxis inventada: MAX devuelve un solo valor.
+<b>Por qué la C.</b> Ordena de mayor a menor y luego limita, con la sintaxis estándar.
+
+<ul><li><b>A:</b> TOP no es estándar y no ordena.</li><li><b>B:</b> ROWNUM es de Oracle y tampoco ordena.</li><li><b>D:</b> es una sintaxis inventada.</li></ul>
 
 ### 41
 Q: Una columna contiene los valores 4, 6, NULL y 8. ¿Qué devuelve <code>AVG(columna)</code>?
@@ -175,9 +205,11 @@ B) 6.
 C) NULL.
 D) 18.
 ANS: B
-EXP: AVG ignora los nulos: (4 + 6 + 8)/3 = 18/3 = 6 (B).
+EXP: <b>Teoría.</b> Las funciones de agregación <i>ignoran los nulos</i>, salvo COUNT(*). Por eso AVG(x) = SUM(x) / COUNT(x), no SUM(x) / COUNT(*). Si se quiere que el nulo cuente como cero, hay que decirlo con COALESCE.
 
-La A divide entre 4 filas: 18/4 = 4,5, que se obtendría con <code>AVG(COALESCE(columna, 0))</code>. La C supone que un nulo anula el cálculo, como ocurre en una suma entre columnas. La D es la suma.
+<b>Resolución (→ B).</b> \( (4+6+8)/3 = 18/3 = 6 \).
+
+<ul><li><b>A:</b> \( 18/4 \), que sería con COALESCE(x, 0).</li><li><b>C:</b> el nulo no anula la función.</li><li><b>D:</b> es la suma.</li></ul>
 
 ### 42
 Q: Con los valores 4, 6, NULL y 4 en la columna x, ¿qué devuelven COUNT(*), COUNT(x) y COUNT(DISTINCT x)?
@@ -186,9 +218,11 @@ B) 3, 3 y 2.
 C) 4, 3 y 3.
 D) 4, 3 y 2.
 ANS: D
-EXP: Hay 4 filas, 3 valores no nulos y 2 valores distintos no nulos, 4 y 6 (D).
+EXP: <b>Teoría.</b> Tres formas de COUNT. <i>COUNT(*)</i> cuenta filas, con o sin nulos. <i>COUNT(col)</i> cuenta los valores no nulos. <i>COUNT(DISTINCT col)</i> cuenta los valores distintos no nulos.
 
-La A cuenta el nulo en COUNT(x) y como un valor distinto. La B lo descuenta también en COUNT(*), que cuenta filas. La C incluye el nulo entre los valores distintos.
+<b>Resolución (→ D).</b> Hay 4 filas. Los no nulos son 4, 6 y 4: 3. Los distintos no nulos son 4 y 6: 2.
+
+<ul><li><b>A:</b> cuenta el nulo.</li><li><b>B:</b> descuenta el nulo en COUNT(*).</li><li><b>C:</b> cuenta el nulo entre los distintos.</li></ul>
 
 ### 43
 Q: Sobre una tabla vacía, ¿qué devuelve <code>SELECT COUNT(*), SUM(x) FROM t</code>?
@@ -197,9 +231,11 @@ B) Una fila con 0 y 0.
 C) Ninguna fila.
 D) Un error.
 ANS: A
-EXP: Una consulta agregada sin GROUP BY devuelve siempre una fila; COUNT da 0 y las demás funciones, NULL (A).
+EXP: <b>Teoría.</b> Una consulta con agregados y <i>sin GROUP BY</i> devuelve <i>siempre una fila</i>, aunque la tabla esté vacía. Sobre un conjunto vacío, <i>COUNT da 0</i> y las demás funciones (SUM, AVG, MIN, MAX) dan <i>NULL</i>.
 
-La B atribuye a SUM un cero que el estándar no da. La C sería cierta si hubiera GROUP BY, porque no habría grupos. La D no se produce.
+<b>Por qué la A.</b> Una fila con 0 y NULL.
+
+<ul><li><b>B:</b> SUM da NULL, no 0.</li><li><b>C:</b> eso pasaría con GROUP BY.</li><li><b>D:</b> no hay error.</li></ul>
 
 ### 44
 Q: ¿Qué error contiene esta consulta en SQL estándar?
@@ -211,9 +247,11 @@ B) AVG no puede usarse con GROUP BY.
 C) <code>nia</code> no está en el GROUP BY ni en una función de agregación.
 D) <code>cod</code> no debe aparecer en el SELECT.
 ANS: C
-EXP: Cada grupo produce una fila y puede contener varios nia: el gestor no sabría cuál mostrar (C).
+EXP: <b>Teoría.</b> Regla del GROUP BY: <i>toda columna del SELECT debe estar en el GROUP BY o dentro de una función de agregación</i>. Cada grupo da una sola fila, y una columna que no agrupa ni se resume podría tener varios valores. La regla no funciona al revés: el GROUP BY puede incluir columnas que no se muestran.
 
-La A no es necesaria. La B es falsa: las funciones de agregación son el complemento natural de GROUP BY. La D también: la columna de agrupación puede y suele mostrarse.
+<b>Por qué la C.</b> En cada asignatura hay varios nia, así que el gestor no sabría cuál mostrar.
+
+<ul><li><b>A:</b> el WHERE no es necesario.</li><li><b>B:</b> AVG es el complemento natural de GROUP BY.</li><li><b>D:</b> la columna de agrupación sí puede mostrarse.</li></ul>
 
 ### 45
 Q: ¿Cómo se obtienen las asignaturas con más de 2 matrículas?
@@ -222,9 +260,11 @@ B) <code>SELECT cod FROM matricula GROUP BY cod HAVING COUNT(*) > 2</code>
 C) <code>SELECT cod FROM matricula HAVING COUNT(*) > 2 GROUP BY cod</code>
 D) <code>SELECT cod FROM matricula ORDER BY COUNT(*) > 2</code>
 ANS: B
-EXP: La condición afecta a grupos, así que va en HAVING, después de GROUP BY (B).
+EXP: <b>Teoría.</b> Una condición sobre <i>grupos</i>, como COUNT(*) &gt; 2, va en <i>HAVING</i>, después de GROUP BY. Una función de agregación en el WHERE es un error, porque el WHERE se evalúa antes de agrupar. El orden de escritura es WHERE → GROUP BY → HAVING → ORDER BY.
 
-La A usa una función de agregación en el WHERE, que se evalúa antes de agrupar. La C altera el orden de las cláusulas. La D ordena, no filtra, y además no agrupa.
+<b>Por qué la B.</b> GROUP BY cod HAVING COUNT(*) &gt; 2.
+
+<ul><li><b>A:</b> pone un agregado en el WHERE.</li><li><b>C:</b> pone HAVING antes que GROUP BY.</li><li><b>D:</b> ordena en vez de filtrar.</li></ul>
 
 ### 46
 Q: ¿Qué diferencia hay entre WHERE y HAVING?
@@ -233,9 +273,11 @@ B) Son equivalentes en todos los casos.
 C) HAVING no admite funciones de agregación.
 D) WHERE filtra filas antes de agrupar y HAVING, grupos después.
 ANS: D
-EXP: WHERE actúa sobre filas individuales y HAVING, sobre grupos ya formados (D).
+EXP: <b>Teoría.</b> <i>WHERE</i> filtra <i>filas</i> antes de agrupar y no admite agregados. <i>HAVING</i> filtra <i>grupos</i> después de agrupar y sí los admite. El mismo umbral responde a preguntas distintas: «al menos 2 aprobados» no es lo mismo que «al menos 2 matriculados».
 
-La A invierte las definiciones. La B se refuta con un ejemplo: no es lo mismo tener dos aprobados que dos matriculados. La C dice lo contrario de lo correcto: es WHERE quien no las admite.
+<b>Por qué la D.</b> Filas antes de agrupar frente a grupos después.
+
+<ul><li><b>A:</b> invierte las definiciones.</li><li><b>B:</b> no son equivalentes.</li><li><b>C:</b> el que no admite agregados es WHERE.</li></ul>
 
 ### 47
 Q: Matrículas (asignatura, nota): (A, 8), (A, 4), (B, 7), (B, NULL), (C, 3). ¿Qué devuelve la consulta?
@@ -247,9 +289,13 @@ B) (A, 2) y (B, 2).
 C) (A, 1), (B, 1) y (C, 0).
 D) (A, 1) y (B, 2).
 ANS: A
-EXP: Tras el WHERE solo quedan (A, 8) y (B, 7): dos grupos de una fila (A).
+EXP: <b>Teoría.</b> El WHERE se aplica <i>antes</i> de agrupar. Un grupo que se queda sin filas tras el filtro <i>no aparece</i>, porque GROUP BY no inventa grupos vacíos. Una nota nula no cumple nota &gt;= 5.
 
-La B cuenta todas las matrículas, como si no hubiera filtro. La C inventa un grupo vacío: C no tiene filas tras el WHERE y no aparece. La D cuenta la nota nula, que no cumple la condición.
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>WHERE nota &gt;= 5 deja (A, 8) y (B, 7).</li><li>Se agrupa: A tiene 1 fila y B tiene 1.</li><li>C no tiene filas, así que no aparece.</li></ol>
+
+<ul><li><b>B:</b> ignora el filtro.</li><li><b>C:</b> inventa el grupo C.</li><li><b>D:</b> cuenta la nota nula.</li></ul>
 
 ### 48
 Q: En una consulta con GROUP BY, las filas con valor nulo en la columna de agrupación:
@@ -258,9 +304,11 @@ B) Forman un grupo cada una.
 C) Forman un único grupo.
 D) Producen un error.
 ANS: C
-EXP: A efectos de agrupación, los nulos se consideran iguales y forman un solo grupo (C).
+EXP: <b>Teoría.</b> En <i>GROUP BY</i> los nulos se consideran iguales y forman <i>un solo grupo</i>, igual que en DISTINCT y UNION. En las funciones de agregación, en cambio, los nulos se ignoran.
 
-La A confunde este comportamiento con el de las funciones de agregación, que sí los ignoran. La B sería lo coherente con NULL = NULL desconocido, pero GROUP BY es una excepción, como DISTINCT. La D no se produce.
+<b>Por qué la C.</b> Forman un único grupo.
+
+<ul><li><b>A:</b> confunde GROUP BY con las funciones de agregación.</li><li><b>B:</b> GROUP BY es una excepción a NULL ≠ NULL.</li><li><b>D:</b> no hay error.</li></ul>
 
 ### 49
 Q: ¿En cuál de estas situaciones se tratan los nulos como DISTINTOS entre sí?
@@ -269,9 +317,11 @@ B) En la restricción UNIQUE del estándar.
 C) En UNION.
 D) En GROUP BY.
 ANS: B
-EXP: UNIQUE permite varios nulos, porque no los considera duplicados (B).
+EXP: <b>Teoría.</b> Hay contextos en que <i>los nulos se tratan como iguales</i>: DISTINCT, GROUP BY y UNION, que dejan una sola fila o forman un solo grupo. En la restricción <i>UNIQUE</i> del estándar, en cambio, se tratan como <i>distintos</i>, así que se admiten varios. SQL Server se aparta del estándar y solo admite uno.
 
-La A, la C y la D los consideran iguales: dejan una sola fila o forman un único grupo. SQL Server se aparta del estándar, ya que solo admite un nulo en una columna UNIQUE.
+<b>Por qué la B.</b> UNIQUE.
+
+<ul><li><b>A:</b> DISTINCT los considera iguales.</li><li><b>C:</b> UNION también.</li><li><b>D:</b> GROUP BY también.</li></ul>
 
 ### 50
 Q: ¿Qué genera <code>GROUP BY ROLLUP (titulacion, curso)</code>?
@@ -280,6 +330,8 @@ B) Todas las combinaciones, incluido el subtotal por curso.
 C) Únicamente el total general.
 D) Los grupos por titulación y curso, los subtotales por titulación y el total general.
 ANS: D
-EXP: ROLLUP añade subtotales de derecha a izquierda: (titulación, curso), (titulación) y total (D).
+EXP: <b>Teoría.</b> SQL:1999 añadió extensiones de GROUP BY para obtener subtotales, propias de OLAP. <i>ROLLUP (a, b)</i> genera (a, b), los subtotales por a y el total general. <i>CUBE (a, b)</i> genera todas las combinaciones: (a, b), (a), (b) y el total.
 
-La A es un GROUP BY ordinario. La B corresponde a CUBE, que incluye también los subtotales por curso. La C se obtendría con una función de agregación sin GROUP BY.
+<b>Por qué la D.</b> ROLLUP da los grupos (titulación, curso), los subtotales por titulación y el total.
+
+<ul><li><b>A:</b> es un GROUP BY normal.</li><li><b>B:</b> es CUBE.</li><li><b>C:</b> es un agregado sin GROUP BY.</li></ul>

@@ -190,6 +190,8 @@ body { counter-reset: figura; }
 .sol .correcta-txt { font-size: 9.8pt; background: var(--teal-claro); border-radius: 1.2mm; padding: 1.2mm 2.4mm; margin-bottom: 1.8mm; }
 .sol .exp { font-size: 10pt; }
 .sol .exp p { margin-bottom: 1.6mm; }
+.sol .exp ul, .sol .exp ol { margin: 0 0 1.6mm 0; padding-left: 5mm; }
+.sol .exp li { margin-bottom: .6mm; }
 .plantilla { width: 100%; font-size: 9pt; table-layout: fixed; }
 .plantilla td, .plantilla th { text-align: center; padding: 1mm; }
 .plantilla + p, .corrige { line-height: 2.1; }

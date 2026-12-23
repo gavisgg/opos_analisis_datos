@@ -5,8 +5,13 @@ B) 2
 C) 3
 D) 7
 ANS: C
-EXP: El patrón exige seis caracteres con un 1 en cuarto lugar y un 2 en sexto: cumplen DER102, MAT102 y PSI102 (C).
-1 (A) y 2 (B) olvidan coincidencias; 7 (D) contaría también los códigos que terminan en 1.
+EXP: <b>Teoría.</b> En LIKE, cada <i>_</i> equivale a exactamente un carácter, y los caracteres normales deben coincidir en su posición. Un patrón sin % fija la longitud exacta.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>'___1_2' pide 6 caracteres, con un 1 en la posición 4 y un 2 en la 6.</li><li>Los códigos son DER101, DER102, MAT101, MAT102, MCD101, PSI101 y PSI102.</li><li>Terminan en 2 y tienen el 1 en cuarto lugar DER102, MAT102 y PSI102: 3.</li></ol>
+
+<ul><li><b>A:</b> olvida coincidencias.</li><li><b>B:</b> también olvida alguna.</li><li><b>D:</b> incluye los que acaban en 1.</li></ul>
 
 ### 252
 Q: ¿Qué filas cumplen la condición nombre LIKE '%'?
@@ -15,8 +20,11 @@ B) Todas, incluidas las de valor nulo
 C) Ninguna
 D) Solo las que contienen el carácter %
 ANS: A
-EXP: '%' coincide con cualquier cadena, incluida la vacía, pero no con NULL, porque la comparación con un nulo es desconocida (A).
-La (B) olvida los nulos; la (C) es falsa; la (D) confunde el comodín con el carácter literal.
+EXP: <b>Teoría.</b> El patrón <i>'%'</i> coincide con <i>cualquier cadena, incluida la vacía</i>, pero <i>no con NULL</i>. Cualquier comparación con un nulo, también LIKE, da desconocido, y el WHERE descarta la fila. NULL no es la cadena vacía.
+
+<b>Por qué la A.</b> Todos los valores no nulos.
+
+<ul><li><b>B:</b> los nulos quedan fuera.</li><li><b>C:</b> casi todas las filas cumplen.</li><li><b>D:</b> el % es un comodín, no un carácter literal.</li></ul>
 
 ### 253
 Q: ¿Qué busca la condición nombre = 'Ps%'?
@@ -25,8 +33,11 @@ B) Exactamente la cadena «Ps%», porque con = los comodines no funcionan.
 C) Los nombres que contienen Ps.
 D) Produce un error de sintaxis.
 ANS: B
-EXP: Los comodines solo actúan con LIKE: con = se busca literalmente la cadena «Ps%» (B).
-Empezar por Ps (A) exigiría LIKE 'Ps%'; contener Ps (C) exigiría LIKE '%Ps%'; no hay error (D).
+EXP: <b>Teoría.</b> Los comodines % y _ <i>solo actúan con LIKE</i>. Con «=», la comparación es literal, carácter a carácter. Empezar por Ps es LIKE 'Ps%'. Contener Ps es LIKE '%Ps%'.
+
+<b>Por qué la B.</b> Busca exactamente el texto «Ps%».
+
+<ul><li><b>A:</b> exige LIKE 'Ps%'.</li><li><b>C:</b> exige LIKE '%Ps%'.</li><li><b>D:</b> no hay error.</li></ul>
 
 ### 254
 Q: En la lógica de tres valores de SQL, ¿cuál es el resultado de TRUE AND UNKNOWN?
@@ -35,8 +46,11 @@ B) FALSE
 C) NULL convertido en FALSE
 D) UNKNOWN
 ANS: D
-EXP: Con el orden Falso < Desconocido < Verdadero, AND devuelve el menor de los operandos: TRUE AND UNKNOWN = UNKNOWN (D).
-TRUE (A) y FALSE (B) no son el mínimo de los dos valores; el WHERE descartaría la fila, pero el valor lógico no es (C).
+EXP: <b>Teoría.</b> Lógica de tres valores, con el orden F &lt; D &lt; V. <i>AND da el menor</i> de los dos y OR el mayor. TRUE no aporta nada en un AND, así que el resultado es el otro operando.
+
+<b>Por qué la D.</b> El menor entre V y D es D.
+
+<ul><li><b>A:</b> no es el menor de los dos.</li><li><b>B:</b> no hay ningún operando falso.</li><li><b>C:</b> el WHERE descarta la fila, pero el valor lógico sigue siendo desconocido.</li></ul>
 
 ### 255
 Q: ¿Qué devuelven las expresiones 5 + NULL y 'a' || NULL?
@@ -45,8 +59,11 @@ B) 5 y 'a'
 C) 0 y una cadena vacía
 D) Un error
 ANS: A
-EXP: Cualquier operación aritmética o concatenación con NULL da NULL (A).
-La (B) trataría el nulo como elemento neutro; la (C) lo confundiría con cero o con la cadena vacía; no hay error (D).
+EXP: <b>Teoría.</b> NULL es ausencia de valor, no cero ni cadena vacía. <i>Cualquier operación aritmética o concatenación con NULL da NULL</i>: 5 + NULL es NULL y 'a' || NULL también. Para tratarlo como 0 o como '' hay que usar COALESCE.
+
+<b>Por qué la A.</b> NULL y NULL.
+
+<ul><li><b>B:</b> trata el nulo como elemento neutro.</li><li><b>C:</b> confunde el nulo con 0 o con ''.</li><li><b>D:</b> no hay error.</li></ul>
 
 ### 256
 Q: ¿Cuál es el resultado de la comparación NULL = NULL?
@@ -55,8 +72,11 @@ B) Falso
 C) Desconocido
 D) Error
 ANS: C
-EXP: Cualquier comparación con NULL es desconocida, incluso NULL = NULL; para preguntar por un nulo se usa IS NULL (C).
-Las opciones (A) y (B) ignoran la lógica de tres valores; no hay error (D).
+EXP: <b>Teoría.</b> <i>Cualquier comparación con NULL es desconocida</i>, también NULL = NULL, porque no se sabe si dos valores ausentes coinciden. Para preguntar por los nulos se usa <i>IS NULL</i>. Solo DISTINCT, GROUP BY y UNION tratan los nulos como iguales.
+
+<b>Por qué la C.</b> Desconocido.
+
+<ul><li><b>A:</b> ignora la lógica de tres valores.</li><li><b>B:</b> también la ignora.</li><li><b>D:</b> no hay error.</li></ul>
 
 ### 257
 Q: La lista es (1, 2, NULL). ¿Qué resultado tiene x IN (1, 2, NULL) cuando x vale 3?
@@ -65,8 +85,11 @@ B) Desconocido
 C) Falso
 D) Error
 ANS: B
-EXP: 3 IN (1, 2, NULL) equivale a 3 = 1 OR 3 = 2 OR 3 = NULL: falso OR falso OR desconocido = desconocido (B).
-Verdadero (A) solo resultaría si x estuviera en la lista; falso (C) olvida el nulo; no hay error (D).
+EXP: <b>Teoría.</b> IN se descompone en igualdades unidas por OR. Si x no está en la lista y la lista contiene un NULL, la comparación x = NULL añade un desconocido. El OR de falsos y un desconocido da <i>desconocido</i>.
+
+<b>Resolución (→ B).</b> 3 = 1 es F, 3 = 2 es F y 3 = NULL es D. F OR F OR D = D.
+
+<ul><li><b>A:</b> solo sería verdadero si 3 estuviera en la lista.</li><li><b>C:</b> olvida el nulo.</li><li><b>D:</b> no hay error.</li></ul>
 
 ### 258
 Q: ¿Dónde colocan los nulos Oracle y PostgreSQL en un ORDER BY ascendente?
@@ -75,8 +98,11 @@ B) Los eliminan del resultado
 C) En orden aleatorio
 D) Al final, porque los consideran los valores más grandes
 ANS: D
-EXP: Oracle y PostgreSQL tratan los nulos como los valores más grandes, así que en ascendente van al final; SQL Server, MySQL, Access y SQLite los ponen al principio (D).
-La (A) describe a los otros gestores; los nulos no se eliminan (B) ni se colocan al azar (C).
+EXP: <b>Teoría.</b> El lugar de los nulos en ORDER BY depende del gestor. <i>Oracle y PostgreSQL</i> los tratan como los <i>valores más grandes</i>: van al final en ascendente. SQL Server, MySQL, Access y SQLite los tratan como los más pequeños: van al principio. El estándar permite fijarlo con NULLS FIRST o NULLS LAST.
+
+<b>Por qué la D.</b> Al final.
+
+<ul><li><b>A:</b> es lo que hacen los otros gestores.</li><li><b>B:</b> los nulos no se eliminan.</li><li><b>C:</b> no se colocan al azar.</li></ul>
 
 ### 259
 Q: ¿Qué cláusula estándar permite fijar la posición de los nulos en la ordenación?
@@ -85,8 +111,11 @@ B) IS NULL
 C) COALESCE
 D) WITH NULLS
 ANS: A
-EXP: El estándar permite fijar la posición de los nulos con NULLS FIRST o NULLS LAST en el ORDER BY (A).
-IS NULL (B) es un predicado; COALESCE (C) sustituye nulos; WITH NULLS (D) no existe.
+EXP: <b>Teoría.</b> Como cada gestor coloca los nulos en un sitio, el estándar permite fijarlo en el ORDER BY con <i>NULLS FIRST</i> o <i>NULLS LAST</i>. Por ejemplo, ORDER BY nota DESC NULLS LAST pone los no presentados al final.
+
+<b>Por qué la A.</b> NULLS FIRST o NULLS LAST.
+
+<ul><li><b>B:</b> IS NULL es un predicado.</li><li><b>C:</b> COALESCE sustituye nulos.</li><li><b>D:</b> WITH NULLS no existe.</li></ul>
 
 ### 260
 Q: Las notas no nulas de matricula, de mayor a menor, son 9,5; 9,0; 8,5; 7,5; 7,0; 6,5… ¿Qué primera nota devuelve ORDER BY nota DESC NULLS LAST OFFSET 3 ROWS FETCH FIRST 3 ROWS ONLY?
@@ -95,8 +124,11 @@ B) 8,5
 C) 7,5
 D) 6,5
 ANS: C
-EXP: OFFSET 3 salta las tres primeras (9,5; 9,0; 8,5) y FETCH devuelve las tres siguientes, que empiezan por 7,5 (C).
-9,5 (A) sería sin OFFSET; 8,5 (B) es la tercera fila saltada; 6,5 (D) es la última de la segunda página.
+EXP: <b>Teoría.</b> En la paginación, <i>OFFSET m</i> salta las m primeras filas del resultado ya ordenado y <i>FETCH FIRST n</i> toma las n siguientes. NULLS LAST deja los nulos al final, fuera de las primeras páginas.
+
+<b>Resolución (→ C).</b> Se saltan 9,5, 9,0 y 8,5. Se toman 7,5, 7,0 y 6,5. La primera es 7,5.
+
+<ul><li><b>A:</b> sería el resultado sin OFFSET.</li><li><b>B:</b> es la última fila saltada.</li><li><b>D:</b> es la última fila de la página.</li></ul>
 
 ### 261
 Q: La tabla matricula tiene 12 filas de 6 estudiantes distintos. ¿Qué devuelve COUNT(DISTINCT nia)?
@@ -105,8 +137,11 @@ B) 6
 C) 10
 D) 7
 ANS: B
-EXP: COUNT(DISTINCT nia) cuenta los valores distintos no nulos: los 6 estudiantes con matrícula (B).
-12 (A) es COUNT(*); 10 (C) es COUNT(nota); 7 (D) es el número de estudiantes de la tabla estudiante.
+EXP: <b>Teoría.</b> <i>COUNT(DISTINCT col)</i> cuenta los valores <i>distintos y no nulos</i>. COUNT(*) cuenta filas y COUNT(col) cuenta los valores no nulos, con repeticiones.
+
+<b>Resolución (→ B).</b> 12 matrículas de 6 estudiantes distintos: COUNT(DISTINCT nia) = 6.
+
+<ul><li><b>A:</b> es COUNT(*).</li><li><b>C:</b> es COUNT(nota).</li><li><b>D:</b> es el número de filas de la tabla estudiante.</li></ul>
 
 ### 262
 Q: ¿A qué equivale AVG(COALESCE(nota, 0))?
@@ -115,8 +150,11 @@ B) A AVG(nota)
 C) A SUM(nota) / COUNT(nota)
 D) A MAX(nota)
 ANS: A
-EXP: Con COALESCE los nulos se convierten en cero y entran en el denominador: en el ejemplo, 5,54, igual que SUM(nota) / COUNT(*) (A).
-AVG(nota) (B) y SUM/COUNT(nota) (C) ignoran los nulos y dan 6,65; MAX (D) es otra función.
+EXP: <b>Teoría.</b> AVG ignora los nulos. Si se convierten en 0 con COALESCE, entran en la suma (sin cambiarla) y también en el <i>denominador</i>. Por eso AVG(COALESCE(x, 0)) = SUM(x) / COUNT(*). Que el resultado sea «sobre matriculados» o «sobre presentados» es una decisión metodológica.
+
+<b>Resolución (→ A).</b> \( 66{,}5 / 12 = 5{,}54 \). En cambio, AVG(nota) = \( 66{,}5/10 = 6{,}65 \).
+
+<ul><li><b>B:</b> AVG(nota) da 6,65.</li><li><b>C:</b> también da 6,65.</li><li><b>D:</b> MAX es otra función.</li></ul>
 
 ### 263
 Q: ¿Por qué es errónea en el estándar la expresión MAX(AVG(nota))?
@@ -125,8 +163,11 @@ B) Porque AVG no admite nulos.
 C) Porque las funciones de agregación no se pueden anidar directamente; hay que usar una tabla derivada.
 D) Porque falta ORDER BY.
 ANS: C
-EXP: Las funciones de agregación no se anidan directamente; para agregar en dos pasos se usa una tabla derivada o una CTE (C).
-MAX admite números (A); AVG ignora los nulos (B); ORDER BY (D) no tiene que ver.
+EXP: <b>Teoría.</b> Las funciones de agregación <i>no se pueden anidar directamente</i>: MAX(AVG(nota)) es un error en el estándar. Para agregar en dos pasos, primero se calcula la media por grupo en una <i>tabla derivada</i> o una CTE y después se toma el máximo fuera.
+
+<b>Por qué la C.</b> No se pueden anidar.
+
+<ul><li><b>A:</b> MAX admite números.</li><li><b>B:</b> AVG ignora los nulos sin problema.</li><li><b>D:</b> ORDER BY no tiene que ver.</li></ul>
 
 ### 264
 Q: ¿A qué equivale un GROUP BY sin funciones de agregación?
@@ -135,8 +176,11 @@ B) A un DISTINCT sobre las columnas de agrupación
 C) A un CROSS JOIN
 D) A un HAVING
 ANS: B
-EXP: Agrupar sin agregar produce una fila por combinación de valores, como un DISTINCT sobre esas columnas (B).
-GROUP BY no ordena (A); CROSS JOIN (C) y HAVING (D) son otras operaciones.
+EXP: <b>Teoría.</b> GROUP BY produce una fila por cada combinación distinta de las columnas de agrupación. Sin agregados, eso es justo lo que hace <i>DISTINCT</i> sobre esas columnas. Por eso <i>un GROUP BY sin agregados equivale a un DISTINCT</i>.
+
+<b>Por qué la B.</b> Equivale a un DISTINCT.
+
+<ul><li><b>A:</b> GROUP BY no ordena.</li><li><b>C:</b> CROSS JOIN combina tablas.</li><li><b>D:</b> HAVING filtra grupos.</li></ul>
 
 ### 265
 Q: ¿Por qué SELECT cod, COUNT(*) FROM matricula GROUP BY cod no muestra MCD101, que no tiene matrículas?
@@ -145,8 +189,11 @@ B) Porque hay un error de sintaxis.
 C) Porque el gestor lo oculta si no hay ORDER BY.
 D) Porque GROUP BY no inventa grupos vacíos: para que aparezca con 0 hay que partir de asignatura con LEFT JOIN.
 ANS: D
-EXP: GROUP BY solo forma grupos con filas existentes; para que MCD101 aparezca con un 0 hay que partir de asignatura y combinar con LEFT JOIN (D).
-COUNT(*) no ignora ceros (A); no hay error (B); la ausencia de ORDER BY (C) no oculta grupos.
+EXP: <b>Teoría.</b> <i>GROUP BY solo forma grupos con las filas que existen</i>: no inventa grupos vacíos. Para listar también las asignaturas sin matrículas con un 0, hay que partir de asignatura, hacer LEFT JOIN con matricula y contar COUNT(m.nia).
+
+<b>Por qué la D.</b> No hay filas de MCD101 en matricula.
+
+<ul><li><b>A:</b> COUNT(*) no ignora ceros.</li><li><b>B:</b> no hay error.</li><li><b>C:</b> ORDER BY no oculta grupos.</li></ul>
 
 ### 266
 Q: ¿Qué afirmación sobre GROUP BY es correcta?
@@ -155,8 +202,11 @@ B) Siempre ordena ascendentemente.
 C) Descarta las filas con nulos en la columna de agrupación.
 D) Debe incluir todas las columnas de la tabla.
 ANS: A
-EXP: GROUP BY no garantiza ningún orden, aunque a veces lo parezca; el orden solo lo da ORDER BY (A).
-La (B) es falsa; los nulos forman un grupo propio (C); basta agrupar por las columnas no agregadas del SELECT (D).
+EXP: <b>Teoría.</b> <i>GROUP BY no ordena el resultado</i>, aunque a veces lo parezca por cómo lo implementa el gestor. Si se quiere un orden, hay que pedirlo con ORDER BY. Los nulos forman su propio grupo.
+
+<b>Por qué la A.</b> El orden solo lo garantiza ORDER BY.
+
+<ul><li><b>B:</b> no ordena.</li><li><b>C:</b> los nulos forman un grupo.</li><li><b>D:</b> basta con las columnas no agregadas.</li></ul>
 
 ### 267
 Q: La tabla respuesta tiene las combinaciones de encuesta e ítem (1,1), (1,2), (2,1), (2,2), (3,1), (3,2), (4,1) y (4,2). ¿Cuántas filas devuelve GROUP BY id_enc, item?
@@ -165,8 +215,11 @@ B) 2
 C) 13
 D) 8
 ANS: D
-EXP: Se forma un grupo por cada combinación distinta de encuesta e ítem: hay 8 combinaciones y, por tanto, 8 filas (D).
-4 (A) agruparía solo por encuesta; 2 (B), solo por ítem; 13 (C) es el número de respuestas sin agrupar.
+EXP: <b>Teoría.</b> Con varias columnas en el GROUP BY se forma <i>un grupo por cada combinación distinta</i> de sus valores. El número de filas resultantes es el número de combinaciones que aparecen en los datos.
+
+<b>Resolución (→ D).</b> Las combinaciones (encuesta, ítem) que aparecen son 8, así que salen 8 filas.
+
+<ul><li><b>A:</b> agruparía solo por encuesta.</li><li><b>B:</b> agruparía solo por ítem.</li><li><b>C:</b> son las respuestas sin agrupar.</li></ul>
 
 ### 268
 Q: ¿Qué ocurre con una consulta que escribe HAVING antes de GROUP BY?
@@ -175,8 +228,11 @@ B) Es errónea: el orden de escritura es WHERE → GROUP BY → HAVING → ORDER
 C) El HAVING se convierte en WHERE.
 D) Se ignora el HAVING.
 ANS: B
-EXP: El orden de escritura es fijo y HAVING va siempre después de GROUP BY; escribirlo antes es un error (B).
-No funciona igual (A), no se transforma (C) ni se ignora (D).
+EXP: <b>Teoría.</b> El <i>orden de escritura</i> de las cláusulas es fijo: SELECT – FROM – WHERE – GROUP BY – HAVING – ORDER BY – FETCH. Escribir HAVING antes que GROUP BY es un <i>error de sintaxis</i>.
+
+<b>Por qué la B.</b> HAVING va siempre después de GROUP BY.
+
+<ul><li><b>A:</b> no funciona igual.</li><li><b>C:</b> el HAVING no se convierte en WHERE.</li><li><b>D:</b> no se ignora.</li></ul>
 
 ### 269
 Q: Las 12 matrículas tienen dos notas inferiores a 5 y dos nulas. ¿Cuántas filas pasan el filtro WHERE nota >= 5?
@@ -185,8 +241,11 @@ B) 12
 C) 8
 D) 6
 ANS: C
-EXP: Se eliminan las dos notas menores que 5 (falsas) y las dos nulas (desconocidas): quedan 12 − 4 = 8 filas (C).
-10 (A) conserva los nulos; 12 (B) no filtra; 6 (D) es el número de grupos posteriores.
+EXP: <b>Teoría.</b> El WHERE solo deja pasar las filas cuya condición es <i>verdadera</i>. Las falsas y las <i>desconocidas</i>, que son las de las comparaciones con NULL, quedan fuera.
+
+<b>Resolución (→ C).</b> 12 − 2 (notas menores que 5) − 2 (notas nulas) = 8.
+
+<ul><li><b>A:</b> conserva los nulos.</li><li><b>B:</b> no aplica el filtro.</li><li><b>D:</b> es el número de grupos posteriores.</li></ul>
 
 ### 270
 Q: ¿Cuántas filas devuelve FROM estudiante NATURAL JOIN titulacion en la base de ejemplo?
@@ -195,8 +254,11 @@ B) 6
 C) 7
 D) 28
 ANS: A
-EXP: Las dos tablas comparten las columnas id_tit y nombre; NATURAL JOIN exige que coincidan ambas y no da error: devuelve 0 filas (A).
-6 (B) sería el INNER JOIN por id_tit; 7 (C), el LEFT JOIN; 28 (D), el producto cartesiano.
+EXP: <b>Teoría.</b> <i>NATURAL JOIN</i> iguala <i>todas</i> las columnas con el mismo nombre. Estudiante y titulacion comparten id_tit y también <i>nombre</i>. La consulta exige que coincidan las dos y nadie se llama como una titulación, así que el resultado es <i>0 filas</i>, sin error. Por eso se recomienda escribir la condición con ON.
+
+<b>Por qué la A.</b> Devuelve 0 filas.
+
+<ul><li><b>B:</b> es el INNER JOIN por id_tit.</li><li><b>C:</b> es el LEFT JOIN.</li><li><b>D:</b> es el producto cartesiano.</li></ul>
 
 ### 271
 Q: ¿A qué equivale la sintaxis antigua FROM a, b WHERE a.x = b.y?
@@ -205,8 +267,11 @@ B) A un INNER JOIN
 C) A un FULL JOIN
 D) A un CROSS JOIN, en todo caso
 ANS: B
-EXP: La sintaxis de SQL-89 con la condición en el WHERE equivale a un INNER JOIN; si se olvida el WHERE, da el producto cartesiano (B).
-No conserva filas sin pareja como (A) o (C); solo es producto cartesiano (D) si falta la condición.
+EXP: <b>Teoría.</b> La sintaxis antigua (SQL-89) lista las tablas separadas por comas y pone la condición de combinación en el WHERE: FROM a, b WHERE a.x = b.y. Equivale a un <i>INNER JOIN</i>. Si se olvida la condición, el resultado es el producto cartesiano. Las combinaciones externas exigen la sintaxis explícita de SQL-92.
+
+<b>Por qué la B.</b> Es un INNER JOIN.
+
+<ul><li><b>A:</b> no conserva las filas sin pareja.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> solo es un producto cartesiano si falta la condición.</li></ul>
 
 ### 272
 Q: Hay 7 asignaturas (una, DER102, sin profesor) y 6 profesores (uno, Jordi Vidal, sin asignaturas). ¿Cuántas filas da asignatura FULL JOIN profesor por id_prof?
@@ -215,8 +280,11 @@ B) 7
 C) 9
 D) 8
 ANS: D
-EXP: Hay 6 parejas, 1 asignatura sin pareja (DER102) y 1 profesor sin pareja: FULL = 6 + 1 + 1 = 8 (D).
-6 (A) es el INNER; 7 (B), el LEFT o el RIGHT; 9 (C) no corresponde.
+EXP: <b>Teoría.</b> FULL = P + I + D. Una clave ajena nula, como la de DER102, no tiene pareja. Un padre al que nadie referencia, como Jordi Vidal, tampoco.
+
+<b>Resolución (→ D).</b> P = 6 parejas. I = 1, DER102. D = 1, el profesor sin asignaturas. 6 + 1 + 1 = 8.
+
+<ul><li><b>A:</b> es el INNER.</li><li><b>B:</b> es el LEFT o el RIGHT.</li><li><b>C:</b> no corresponde a ninguno.</li></ul>
 
 ### 273
 Q: Los profesores 2, 5 y 6 tienen jefe y los demás tienen id_jefe nulo. ¿Qué devuelve SELECT COUNT(id_jefe) FROM profesor?
@@ -225,8 +293,11 @@ B) 3
 C) 2
 D) 0
 ANS: B
-EXP: COUNT(columna) no cuenta los nulos: solo los tres profesores con jefe (B).
-6 (A) es COUNT(*); 2 (C) contaría los jefes distintos (1 y 3); 0 (D) no corresponde.
+EXP: <b>Teoría.</b> <i>COUNT(columna)</i> cuenta solo los valores <i>no nulos</i>. Sirve para contar cuántas filas tienen informado un dato, como cuántos profesores tienen jefe.
+
+<b>Resolución (→ B).</b> Tienen id_jefe los profesores 2, 5 y 6: 3. Los nulos no cuentan.
+
+<ul><li><b>A:</b> es COUNT(*).</li><li><b>C:</b> es COUNT(DISTINCT id_jefe), los jefes distintos.</li><li><b>D:</b> no corresponde.</li></ul>
 
 ### 274
 Q: ¿Qué privilegio del DCL permite usar un dominio o una secuencia?
@@ -235,8 +306,16 @@ B) REFERENCES
 C) USAGE
 D) ALL PRIVILEGES, obligatoriamente
 ANS: C
-EXP: USAGE es el privilegio que permite usar un dominio, una secuencia u otro objeto de ese tipo (C).
-EXECUTE (A) permite ejecutar procedimientos y funciones; REFERENCES (B), crear claves ajenas hacia una tabla; no hace falta conceder todos los privilegios (D).
+EXP: <b>Teoría.</b> Privilegios del DCL:
+SELECT, INSERT, UPDATE y DELETE sobre filas;
+REFERENCES para crear claves ajenas;
+EXECUTE para ejecutar rutinas;
+<i>USAGE</i> para <i>usar un dominio, una secuencia</i> u otro objeto;
+ALL PRIVILEGES para todos.
+
+<b>Por qué la C.</b> USAGE.
+
+<ul><li><b>A:</b> EXECUTE es para rutinas.</li><li><b>B:</b> REFERENCES es para claves ajenas.</li><li><b>D:</b> no hace falta concederlo todo.</li></ul>
 
 ### 275
 Q: Las 12 matrículas incluyen dos con nota nula. ¿Cuántas filas borra DELETE FROM matricula WHERE nota < 5 OR nota >= 5?
@@ -245,5 +324,8 @@ B) 12
 C) 2
 D) 0
 ANS: A
-EXP: Para una nota nula ambas comparaciones son desconocidas y su OR también: solo se borran las 10 filas con nota (A).
-12 (B) olvida los nulos; 2 (C) son justamente las que quedan; 0 (D) no corresponde.
+EXP: <b>Teoría.</b> Por la lógica de tres valores, <i>x &lt; 5 OR x &gt;= 5 no es una tautología</i> cuando hay nulos. Con x nulo, las dos comparaciones son desconocidas y su OR también. DELETE, como SELECT o UPDATE, solo afecta a las filas en que la condición es verdadera.
+
+<b>Resolución (→ A).</b> Se borran las 10 filas con nota. Las 2 nulas se conservan.
+
+<ul><li><b>B:</b> olvida los nulos.</li><li><b>C:</b> son las filas que quedan.</li><li><b>D:</b> no corresponde.</li></ul>

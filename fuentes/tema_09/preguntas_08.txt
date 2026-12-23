@@ -5,8 +5,15 @@ B) alfa de Cronbach.
 C) kappa ponderada.
 D) kappa de Fleiss.
 ANS: C
-EXP: Confundir bajo con alto penaliza más que bajo con medio (C).
-KR-20 (A) y alfa (B) miden la consistencia entre ítems; Fleiss (D) es para tres o más jueces con categorías nominales.
+EXP: <b>Teoría.</b> Para elegir el índice de acuerdo entre jueces:
+dos jueces y categorías nominales: kappa de Cohen;
+tres o más jueces: kappa de Fleiss;
+<i>dos jueces y categorías ordinales</i>: <i>kappa ponderada</i>, en la que <i>los desacuerdos lejanos pesan más</i>;
+puntuaciones cuantitativas: CCI.
+
+<b>Por qué la C.</b> Kappa ponderada.
+
+<ul><li><b>A:</b> KR-20 mide la consistencia entre ítems.</li><li><b>B:</b> alfa también.</li><li><b>D:</b> Fleiss es para tres o más jueces.</li></ul>
 
 ### 177
 Q: Para medir el acuerdo entre varios evaluadores que dan puntuaciones cuantitativas se usa:
@@ -15,8 +22,11 @@ B) la kappa de Cohen.
 C) la CVR de Lawshe.
 D) el coeficiente de reproductibilidad.
 ANS: A
-EXP: El CCI es el adecuado para puntuaciones numéricas (A).
-Cohen (B) se aplica a dos jueces y categorías; la CVR (C), a si un ítem es esencial; la reproductibilidad (D), a la escala de Guttman.
+EXP: <b>Teoría.</b> Cuando los jueces dan <i>puntuaciones cuantitativas</i>, el acuerdo se mide con el <i>coeficiente de correlación intraclase (CCI)</i>. Kappa se reserva para categorías.
+
+<b>Por qué la A.</b> CCI.
+
+<ul><li><b>B:</b> la kappa de Cohen es para dos jueces y categorías.</li><li><b>C:</b> la CVR mide si un ítem es esencial.</li><li><b>D:</b> la reproductibilidad pertenece a la escala de Guttman.</li></ul>
 
 ### 178
 Q: Dos personas clasifican 100 comentarios: ambas dicen «queja» en 30 y ambas «no queja» en 50. La primera marcó 40 quejas y la segunda, 40. ¿Cuánto vale kappa, aproximadamente?
@@ -25,8 +35,13 @@ B) 0,52
 C) 0,28
 D) 0,58
 ANS: D
-EXP: \(P_o = 0{,}80\); \(P_e = 0{,}4\cdot0{,}4 + 0{,}6\cdot0{,}6 = 0{,}52\); \(\kappa = 0{,}28/0{,}48 = 0{,}58\) (D).
-0,80 (A) es el acuerdo observado; 0,52 (B), el esperado por azar; 0,28 (C), solo el numerador.
+EXP: <b>Teoría.</b> La <i>kappa de Cohen</i> corrige el acuerdo observado por el esperable al azar: <i>κ = (Po − Pe)/(1 − Pe)</i>. Pe se calcula sumando, para cada categoría, el producto de las proporciones marginales de los dos jueces. Vale 1 con acuerdo perfecto, 0 con el acuerdo del azar y es negativa si el acuerdo es peor.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Po = (30 + 50)/100 = 0,80.</li><li>Pe = 0,4 · 0,4 + 0,6 · 0,6 = 0,16 + 0,36 = 0,52.</li><li>κ = (0,80 − 0,52)/(1 − 0,52) = 0,28/0,48 = 0,58.</li></ol>
+
+<ul><li><b>A:</b> es el acuerdo observado.</li><li><b>B:</b> es el acuerdo esperado por azar.</li><li><b>C:</b> es solo el numerador.</li></ul>
 
 ### 179
 Q: ¿Qué valor mínimo orientativo se pide a la correlación elemento-total corregida?
@@ -35,8 +50,11 @@ B) 0,30
 C) 0,70
 D) 0,95
 ANS: B
-EXP: A partir de 0,30 el ítem discrimina de forma aceptable (B).
-0,05 (A) indica que casi no se relaciona con los demás; 0,70 (C) es la referencia para el alfa; 0,95 (D) apuntaría a redundancia.
+EXP: <b>Teoría.</b> En el análisis de ítems, la <i>correlación elemento-total corregida</i> relaciona cada ítem con la suma de los demás, sin incluirlo a él. Se pide un valor <i>≥ 0,30</i>. Si es negativa, lo primero es comprobar si el ítem es un invertido sin recodificar.
+
+<b>Por qué la B.</b> 0,30.
+
+<ul><li><b>A:</b> 0,05 indica que el ítem casi no se relaciona con los demás.</li><li><b>C:</b> 0,70 es la referencia para alfa.</li><li><b>D:</b> 0,95 apuntaría a redundancia.</li></ul>
 
 ### 180
 Q: En un test de aciertos, ¿con qué índice de dificultad es máxima la varianza de un ítem?
@@ -45,8 +63,11 @@ B) 0
 C) 1
 D) 0,9
 ANS: A
-EXP: La varianza \(pq\) es máxima en 0,5: 0,25 (A).
-Si nadie acierta (B) o todos aciertan (C), la varianza es 0; con 0,9 (D) es 0,09.
+EXP: <b>Teoría.</b> En un ítem de acierto o error, la <i>dificultad</i> es la proporción de aciertos, p. La varianza es <i>pq</i>, que es <i>máxima con p = 0,5</i> (0,25). Lo recomendable es una dificultad de 0,3 a 0,8. Un ítem que todos aciertan o todos fallan no discrimina.
+
+<b>Por qué la A.</b> 0,5.
+
+<ul><li><b>B:</b> si nadie acierta, la varianza es 0.</li><li><b>C:</b> si todos aciertan, también.</li><li><b>D:</b> con 0,9, la varianza es 0,09.</li></ul>
 
 ### 181
 Q: ¿Por qué eliminar ítems solo para aumentar alfa puede perjudicar al cuestionario?
@@ -55,8 +76,11 @@ B) Porque aumenta la muestra necesaria.
 C) Porque puede estrechar el contenido medido y dañar la validez.
 D) Porque lo impide SPSS.
 ANS: C
-EXP: Hay que valorar si el contenido del ítem es imprescindible (C).
-Alfa puede recalcularse (A); la muestra no depende de ello (B); el programa permite hacerlo (D).
+EXP: <b>Teoría.</b> Eliminar un ítem nunca es automático. Antes hay que preguntarse por qué falla: si es un invertido sin recodificar, si está mal redactado o si mide otra dimensión. También hay que valorar si su contenido es imprescindible. Quitar ítems solo para subir alfa puede <i>estrechar el contenido</i> y <i>dañar la validez</i>.
+
+<b>Por qué la C.</b> Puede dañar la validez.
+
+<ul><li><b>A:</b> alfa puede recalcularse.</li><li><b>B:</b> la muestra necesaria no depende de eso.</li><li><b>D:</b> el programa permite hacerlo.</li></ul>
 
 ### 182
 Q: En SPSS, ¿en qué ruta se calcula el alfa de Cronbach?
@@ -65,8 +89,11 @@ B) Analizar → Clasificar.
 C) Datos → Ponderar casos.
 D) Analizar → Escala → Análisis de fiabilidad.
 ANS: D
-EXP: En sintaxis es la orden RELIABILITY (D).
-Comparar medias (A) contiene la t y el ANOVA; Clasificar (B), los conglomerados y el discriminante; ponderar casos (C) aplica pesos.
+EXP: <b>Teoría.</b> En SPSS, alfa se calcula en <i>Analizar → Escala → Análisis de fiabilidad</i>; en sintaxis, con <i>RELIABILITY</i>. La tabla «Estadísticos total-elemento» muestra, para cada ítem, la correlación elemento-total corregida y el alfa si se elimina el elemento.
+
+<b>Por qué la D.</b> Escala → Análisis de fiabilidad.
+
+<ul><li><b>A:</b> Comparar medias contiene la t y el ANOVA.</li><li><b>B:</b> Clasificar contiene los conglomerados.</li><li><b>C:</b> Ponderar casos aplica pesos.</li></ul>
 
 ### 183
 Q: Diez expertos puntúan la relevancia de un ítem de 1 a 4, y 8 le dan 3 o 4. ¿Cuál es el índice de validez de contenido (IVC)?
@@ -75,8 +102,11 @@ B) 0,80
 C) 0,40
 D) 3,50
 ANS: B
-EXP: Es la proporción de expertos que lo puntúan 3 o 4: 8/10 (B).
-0,60 (A) es la fórmula de la CVR, (8−5)/5; 0,40 (C) no responde a ningún índice; 3,50 (D) sería una puntuación media.
+EXP: <b>Teoría.</b> El <i>IVC</i> es la <i>proporción de expertos que puntúan el ítem con 3 o 4</i> en una escala de relevancia de 1 a 4. Se suele exigir ≥ 0,78 con seis o más expertos. No debe confundirse con la <i>CVR de Lawshe</i>, que es (nₑ − N/2)/(N/2), donde nₑ es el número de expertos que consideran el ítem esencial.
+
+<b>Resolución (→ B).</b> 8/10 = 0,80.
+
+<ul><li><b>A:</b> aplica la fórmula de la CVR: (8 − 5)/5.</li><li><b>C:</b> no corresponde a ningún índice.</li><li><b>D:</b> sería una puntuación media.</li></ul>
 
 ### 184
 Q: Cuatro jueces puntúan un ítem de 1 a 5 con 5, 4, 4 y 3. ¿Cuánto vale la V de Aiken?
@@ -85,8 +115,13 @@ B) 0,80
 C) 4
 D) 0,60
 ANS: A
-EXP: \((4+3+3+2)/(4\cdot4) = 12/16 = 0{,}75\) (A).
-0,80 (B) divide la media entre 5; 4 (C) es la media; 0,60 (D) divide 12 entre 20.
+EXP: <b>Teoría.</b> La <i>V de Aiken</i> resume las valoraciones de N jueces en una escala: \(V = \dfrac{\sum(x_i - \min)}{N(\max - \min)}\). Va de 0 a 1.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Se resta el mínimo, 1, a cada puntuación: 4, 3, 3, 2. La suma es 12.</li><li>Denominador: 4 · (5 − 1) = 16.</li><li>V = 12/16 = 0,75.</li></ol>
+
+<ul><li><b>B:</b> divide la media entre 5.</li><li><b>C:</b> 4 es la media.</li><li><b>D:</b> divide 12 entre 20.</li></ul>
 
 ### 185
 Q: ¿Qué es la validez aparente?
@@ -95,8 +130,11 @@ B) El juicio sistemático de expertos.
 C) Que el cuestionario parezca adecuado a quien lo contesta.
 D) El resultado de un análisis factorial.
 ANS: C
-EXP: Facilita la colaboración, pero no es una evidencia técnica de validez (C).
-La (A) es la validez predictiva; la (B), la de contenido; la (D), una evidencia de estructura interna.
+EXP: <b>Teoría.</b> La <i>validez aparente</i> es que el cuestionario <i>parezca adecuado a quien lo contesta</i>. Facilita la colaboración, pero <i>no es una evidencia técnica de validez</i>. No debe confundirse con la de contenido, que exige el juicio sistemático de expertos.
+
+<b>Por qué la C.</b> Es la definición.
+
+<ul><li><b>A:</b> es la validez predictiva.</li><li><b>B:</b> es la de contenido.</li><li><b>D:</b> el análisis factorial aporta evidencia de constructo.</li></ul>
 
 ### 186
 Q: Un cuestionario breve se correlaciona con otro extenso y validado, contestado el mismo día. Es evidencia de validez:
@@ -105,8 +143,13 @@ B) de contenido.
 C) aparente.
 D) concurrente.
 ANS: D
-EXP: El criterio se mide al mismo tiempo (D).
-En la predictiva (A) se mide después; la de contenido (B) se basa en expertos; la aparente (C), en la impresión de quien responde.
+EXP: <b>Teoría.</b> La <i>validez de criterio</i> correlaciona el cuestionario con una medida externa. Según el momento:
+<i>concurrente</i>: el criterio se mide <i>al mismo tiempo</i>;
+<i>predictiva</i>: el criterio se mide <i>después</i>, como cuando la satisfacción en 1.º predice el abandono en 2.º.
+
+<b>Por qué la D.</b> El mismo día: concurrente.
+
+<ul><li><b>A:</b> en la predictiva se mide después.</li><li><b>B:</b> la de contenido se basa en expertos.</li><li><b>C:</b> la aparente es la impresión de quien responde.</li></ul>
 
 ### 187
 Q: De 40 estudiantes que abandonaron, una escala de riesgo señaló a 30. De 160 que continuaron, señaló a 16. ¿Cuál es la especificidad?
@@ -115,8 +158,13 @@ B) 90 %
 C) 10 %
 D) 65 %
 ANS: B
-EXP: \((160-16)/160 = 144/160 = 90\,\%\): negativos detectados entre los negativos reales (B).
-75 % (A) es la sensibilidad, 30/40; 10 % (C), los falsos positivos; 65 % (D), 30/46, la proporción de aciertos entre los señalados.
+EXP: <b>Teoría.</b> Con un criterio de sí o no:
+<i>sensibilidad</i>: positivos detectados entre los positivos reales;
+<i>especificidad</i>: <i>negativos detectados entre los negativos reales</i>, es decir, los que continuaron y no fueron señalados.
+
+<b>Resolución (→ B).</b> No señalados entre los que continuaron: 160 − 16 = 144. 144/160 = 90 %.
+
+<ul><li><b>A:</b> es la sensibilidad, 30/40.</li><li><b>C:</b> son los falsos positivos, 16/160.</li><li><b>D:</b> son los aciertos entre los señalados, 30/46.</li></ul>
 
 ### 188
 Q: Un cuestionario tiene fiabilidad 0,81, y el criterio, 0,49. ¿Cuál es el máximo coeficiente de validez posible?
@@ -125,8 +173,11 @@ B) 0,40
 C) 0,90
 D) 0,65
 ANS: A
-EXP: \(\sqrt{0{,}81\cdot0{,}49} = 0{,}9\cdot0{,}7 = 0{,}63\) (A).
-0,40 (B) olvida la raíz; 0,90 (C) solo tiene en cuenta el cuestionario; 0,65 (D) es la media de las fiabilidades.
+EXP: <b>Teoría.</b> La <i>fiabilidad pone techo a la validez</i>: \(r_{xy} \le \sqrt{r_{xx'}\,r_{yy'}}\). Una medida con mucho error no puede correlacionar mucho con nada. Por eso la fiabilidad es condición necesaria, pero no suficiente.
+
+<b>Resolución (→ A).</b> √(0,81 · 0,49) = 0,9 · 0,7 = 0,63.
+
+<ul><li><b>B:</b> olvida la raíz.</li><li><b>C:</b> solo tiene en cuenta la fiabilidad del cuestionario.</li><li><b>D:</b> es la media de las fiabilidades.</li></ul>
 
 ### 189
 Q: Una escala de satisfacción con la docencia apenas correlaciona con otra de satisfacción con el comedor. Es evidencia de validez:
@@ -135,8 +186,13 @@ B) predictiva.
 C) discriminante.
 D) aparente.
 ANS: C
-EXP: Miden constructos distintos, y la correlación baja es lo esperado (C).
-La convergente (A) exige correlación alta con medidas del mismo constructo; no hay criterio futuro (B) ni impresión superficial (D).
+EXP: <b>Teoría.</b> La validez de constructo se apoya en dos tipos de evidencia:
+<i>convergente</i>: correlación <i>alta</i> con medidas del <i>mismo</i> constructo;
+<i>discriminante</i>: correlación <i>baja</i> con medidas de constructos <i>distintos</i>.
+
+<b>Por qué la C.</b> Constructos distintos, correlación baja.
+
+<ul><li><b>A:</b> la convergente exige correlación alta con el mismo constructo.</li><li><b>B:</b> no hay un criterio futuro.</li><li><b>D:</b> la aparente es solo una impresión.</li></ul>
 
 ### 190
 Q: En una matriz multirrasgo-multimétodo, las correlaciones entre rasgos distintos medidos con el mismo método son altas. ¿Qué indica?
@@ -145,8 +201,14 @@ B) Que la muestra es pequeña.
 C) Fiabilidad perfecta.
 D) Varianza de método.
 ANS: D
-EXP: Las medidas se parecen por la forma de preguntar, no por lo que miden (D).
-La convergente (A) se ve en el mismo rasgo con métodos distintos; no informa del tamaño (B) ni prueba una fiabilidad perfecta (C).
+EXP: <b>Teoría.</b> En la matriz <i>multirrasgo-multimétodo</i> (Campbell y Fiske, 1959):
+mismo rasgo con métodos distintos: correlación alta (convergente);
+rasgos distintos: correlación más baja (discriminante).
+Si los rasgos distintos medidos con el <i>mismo método</i> correlacionan mucho, hay <i>varianza de método</i>: se parecen por la forma de preguntar.
+
+<b>Por qué la D.</b> Varianza de método.
+
+<ul><li><b>A:</b> la convergente se ve en el mismo rasgo con métodos distintos.</li><li><b>B:</b> no informa del tamaño de la muestra.</li><li><b>C:</b> no prueba una fiabilidad perfecta.</li></ul>
 
 ### 191
 Q: Una encuesta de satisfacción con un grado no pregunta nada sobre la evaluación del aprendizaje. La amenaza a la validez es:
@@ -155,8 +217,13 @@ B) la infrarrepresentación del constructo.
 C) el efecto techo.
 D) el efecto telescopio.
 ANS: B
-EXP: Faltan aspectos importantes de lo que se quiere medir (B).
-La varianza irrelevante (A) es medir además otras cosas; el efecto techo (C) afecta a la distribución de un ítem; el telescopio (D), a la memoria.
+EXP: <b>Teoría.</b> Dos amenazas a la validez (Messick):
+<i>infrarrepresentación del constructo</i>: <i>faltan aspectos importantes</i>;
+<i>varianza irrelevante</i>: las respuestas reflejan además otras cosas, como aquiescencia, deseabilidad o simpatía por el docente.
+
+<b>Por qué la B.</b> Falta la evaluación: infrarrepresentación.
+
+<ul><li><b>A:</b> la varianza irrelevante consiste en medir además otras cosas.</li><li><b>C:</b> el efecto techo afecta a la distribución de un ítem.</li><li><b>D:</b> el efecto telescopio afecta a la memoria.</li></ul>
 
 ### 192
 Q: ¿Qué valor mínimo se pide habitualmente a la varianza media extraída (AVE) como evidencia convergente?
@@ -165,8 +232,14 @@ B) 0,05
 C) 0,95
 D) 1
 ANS: A
-EXP: Significa que el factor explica al menos la mitad de la varianza de sus ítems (A).
-0,05 (B) es un nivel de significación; 0,95 (C) y 1 (D) son exigencias casi inalcanzables.
+EXP: <b>Teoría.</b> En el análisis factorial confirmatorio:
+<i>AVE</i> (media de las cargas al cuadrado) <i>≥ 0,50</i>: el factor explica al menos la mitad de la varianza de sus ítems; es evidencia convergente;
+FC ≥ 0,70;
+Fornell-Larcker: √AVE mayor que la correlación entre factores; es evidencia discriminante.
+
+<b>Por qué la A.</b> 0,50.
+
+<ul><li><b>B:</b> 0,05 es un nivel de significación.</li><li><b>C:</b> 0,95 es casi inalcanzable.</li><li><b>D:</b> 1 también lo es.</li></ul>
 
 ### 193
 Q: Un servicio tiene 40 respuestas «3», 10 «4» y 50 «5». ¿Cuáles son la media y el porcentaje de satisfechos (4 y 5)?
@@ -175,8 +248,13 @@ B) 3,9 y 60 %
 C) 4,1 y 60 %
 D) 4,0 y 100 %
 ANS: C
-EXP: \((120+40+250)/100 = 4{,}1\) y \((10+50)/100 = 60\,\%\) (C).
-La (A) olvida los cuatros en el porcentaje; la (B) calcula mal la media; la (D) cuenta como satisfechos a quienes marcan 3.
+EXP: <b>Teoría.</b> La media ponderada es Σ(valor · frecuencia)/n. El <i>porcentaje de satisfechos (top-2-box)</i> cuenta a quienes marcan las <i>dos categorías superiores</i>, 4 y 5.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Media: (3 · 40 + 4 · 10 + 5 · 50)/100 = (120 + 40 + 250)/100 = 4,1.</li><li>Satisfechos: (10 + 50)/100 = 60 %.</li></ol>
+
+<ul><li><b>A:</b> olvida los 4 en el porcentaje.</li><li><b>B:</b> calcula mal la media.</li><li><b>D:</b> cuenta los 3 como satisfechos.</li></ul>
 
 ### 194
 Q: ¿Por qué no deben publicarse los resultados de un grupo con tres respuestas?
@@ -185,8 +263,11 @@ B) Porque el programa no lo permite.
 C) Porque la satisfacción sería siempre alta.
 D) Porque permitirían identificar a alguien y son muy inestables.
 ANS: D
-EXP: Se protege la confidencialidad y se evita interpretar el azar (D).
-La media puede calcularse (A y B), y tres respuestas pueden ser de cualquier signo (C).
+EXP: <b>Teoría.</b> Por ética y protección de datos se fija un <i>umbral mínimo de publicación</i>. Los resultados de grupos muy pequeños <i>permitirían identificar a alguien</i> y además son <i>muy inestables</i>: una sola respuesta cambia mucho la media.
+
+<b>Por qué la D.</b> Identificación e inestabilidad.
+
+<ul><li><b>A:</b> la media se puede calcular.</li><li><b>B:</b> el programa lo permite.</li><li><b>C:</b> el resultado puede ser de cualquier signo.</li></ul>
 
 ### 195
 Q: En la Universitat de València, ¿qué procedimiento del sistema de calidad se refiere a la satisfacción de los grupos de interés?
@@ -195,8 +276,13 @@ B) RE2
 C) CVR
 D) NPS
 ANS: B
-EXP: RE2 trata la satisfacción de los grupos de interés (B).
-RE3 (A) es la evaluación docente; CVR (C) es un índice de contenido; NPS (D), un indicador de recomendación.
+EXP: <b>Teoría.</b> En el sistema de calidad de la Universitat de València, gestionado por la Unitat de Qualitat:
+<i>RE2</i>: <i>satisfacción de los grupos de interés</i>;
+RE3: evaluación de la actividad docente.
+
+<b>Por qué la B.</b> RE2.
+
+<ul><li><b>A:</b> RE3 es la evaluación docente.</li><li><b>C:</b> la CVR es un índice de validez de contenido.</li><li><b>D:</b> el NPS es un indicador de recomendación.</li></ul>
 
 ### 196
 Q: ¿Qué coeficiente se calcula cuando los ítems son de acierto o error (0/1)?
@@ -205,8 +291,11 @@ B) Kappa de Fleiss.
 C) CES.
 D) W de Kendall.
 ANS: A
-EXP: Es el alfa de Cronbach aplicado a ítems dicotómicos (A).
-La kappa de Fleiss (B) y la W de Kendall (D) miden el acuerdo entre jueces; el CES (C), el esfuerzo de los usuarios.
+EXP: <b>Teoría.</b> <i>KR-20</i> (Kuder y Richardson, 1937) es el <i>caso particular de alfa para ítems dicotómicos</i> (0/1), cuya varianza es pq. Alfa sirve para ítems politómicos. KR-21 supone que todos los ítems tienen la misma dificultad.
+
+<b>Por qué la A.</b> KR-20.
+
+<ul><li><b>B:</b> la kappa de Fleiss mide el acuerdo entre jueces.</li><li><b>C:</b> el CES mide el esfuerzo del usuario.</li><li><b>D:</b> no es un coeficiente para ítems de acierto o error.</li></ul>
 
 ### 197
 Q: Cinco ítems dicotómicos tienen \(\sum pq = 0{,}8\), y la varianza total es 2. ¿Cuánto vale KR-20?
@@ -215,8 +304,13 @@ B) 0,40
 C) 0,75
 D) 0,48
 ANS: C
-EXP: \(\frac{5}{4}\left(1-\frac{0{,}8}{2}\right) = 1{,}25\cdot0{,}6 = 0{,}75\) (C).
-0,60 (A) olvida el factor 5/4; 0,40 (B) es el cociente de varianzas; 0,48 (D) multiplica por 4/5.
+EXP: <b>Teoría.</b> \(KR_{20} = \dfrac{k}{k-1}\left(1-\dfrac{\sum pq}{s_T^2}\right)\). Tiene la misma estructura que alfa, cambiando la suma de varianzas de los ítems por Σpq.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>k/(k − 1) = 5/4 = 1,25.</li><li>1 − 0,8/2 = 1 − 0,4 = 0,6.</li><li>1,25 · 0,6 = 0,75.</li></ol>
+
+<ul><li><b>A:</b> olvida el factor 5/4.</li><li><b>B:</b> es el cociente de varianzas.</li><li><b>D:</b> multiplica por 4/5.</li></ul>
 
 ### 198
 Q: ¿Qué diferencia hay entre el error típico de medida y el error típico de la media?
@@ -225,8 +319,13 @@ B) El primero depende de n y el segundo, de la fiabilidad.
 C) El primero solo existe en censos.
 D) El primero se refiere a la puntuación de una persona y el segundo, al muestreo.
 ANS: D
-EXP: \(s\sqrt{1-r}\) depende de la fiabilidad; \(s/\sqrt{n}\), del tamaño de la muestra (D).
-No son sinónimos (A); la (B) invierte sus fórmulas; el de medida existe en cualquier aplicación (C).
+EXP: <b>Teoría.</b> Son dos errores distintos:
+<i>error típico de medida</i>, \(s\sqrt{1-r}\): imprecisión de la <i>puntuación de una persona</i>; depende de la <i>fiabilidad</i>;
+<i>error típico de la media</i>, \(s/\sqrt{n}\): imprecisión por <i>muestreo</i>; depende de <i>n</i>.
+
+<b>Por qué la D.</b> Persona frente a muestreo.
+
+<ul><li><b>A:</b> no son sinónimos.</li><li><b>B:</b> invierte de qué depende cada uno.</li><li><b>C:</b> el de medida existe en cualquier aplicación.</li></ul>
 
 ### 199
 Q: ¿Qué dos indicadores conviene dar juntos porque pueden ordenar de distinta manera los servicios?
@@ -235,8 +334,11 @@ B) El alfa y la CVR.
 C) El tamaño de la población y el de la muestra.
 D) El arranque y el coeficiente de elevación.
 ANS: A
-EXP: La media usa todos los valores; el porcentaje es más fácil de entender, pero pierde información (A).
-Alfa y CVR (B) evalúan el instrumento; los tamaños (C) y los datos del muestreo sistemático (D) no ordenan servicios.
+EXP: <b>Teoría.</b> Se recomienda presentar la distribución completa, la <i>media</i> y el <i>porcentaje de satisfechos</i>. La media usa todos los valores; el porcentaje es más fácil de entender, pero pierde información. Los dos pueden <i>ordenar los servicios de forma distinta</i>.
+
+<b>Por qué la A.</b> Media y porcentaje.
+
+<ul><li><b>B:</b> alfa y la CVR evalúan el instrumento.</li><li><b>C:</b> los tamaños no ordenan servicios.</li><li><b>D:</b> los datos del muestreo tampoco.</li></ul>
 
 ### 200
 Q: ¿Qué coeficiente resulta de aplicar dos formas equivalentes separadas por un intervalo de tiempo?
@@ -245,5 +347,11 @@ B) De estabilidad y equivalencia, el más exigente.
 C) De acuerdo entre jueces.
 D) De reproductibilidad.
 ANS: B
-EXP: Acumula dos fuentes de error: el contenido de las formas y el paso del tiempo (B).
-La consistencia interna (A) se estima con una aplicación; el acuerdo (C) requiere jueces; la reproductibilidad (D) es de la escala de Guttman.
+EXP: <b>Teoría.</b> Coeficientes de fiabilidad según el diseño:
+test-retest: <i>estabilidad</i>;
+formas paralelas aplicadas a la vez: <i>equivalencia</i>;
+formas paralelas separadas por un intervalo: <i>estabilidad y equivalencia</i>. Es <i>el más exigente</i>, porque acumula las dos fuentes de error: las diferencias de contenido entre las formas y el paso del tiempo.
+
+<b>Por qué la B.</b> Estabilidad y equivalencia.
+
+<ul><li><b>A:</b> la consistencia interna usa una sola aplicación.</li><li><b>C:</b> el acuerdo requiere jueces.</li><li><b>D:</b> la reproductibilidad pertenece a la escala de Guttman.</li></ul>

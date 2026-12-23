@@ -5,8 +5,13 @@ B) «El 40 % de quienes respondieron eligió el 4».
 C) «La satisfacción media del estudiantado está entre 3,5 y 3,9 con una confianza del 95 %».
 D) «La moda de las respuestas es 4».
 ANS: C
-EXP: Generaliza a toda la población con un margen de error basado en la probabilidad (C).
-Las opciones (A), (B) y (D) solo describen los datos observados, por lo que son estadística descriptiva.
+EXP: <b>Teoría.</b> La estadística tiene dos ramas:
+<i>descriptiva</i>: resume lo observado, sin usar la probabilidad;
+<i>inferencial</i> (o inductiva): <i>generaliza de la muestra a la población</i> y acompaña la conclusión de un margen de error y una confianza, ambos basados en la probabilidad.
+
+<b>Por qué la C.</b> Habla del estudiantado en general y da una confianza del 95 %: es una estimación por intervalo.
+
+<ul><li><b>A:</b> describe la media de los 300 cuestionarios.</li><li><b>B:</b> describe un porcentaje observado.</li><li><b>D:</b> describe la moda observada.</li></ul>
 
 ### 102
 Q: ¿Qué símbolo se usa habitualmente para la desviación típica de la población?
@@ -15,8 +20,13 @@ B) \(s\)
 C) \(\bar{x}\)
 D) \(\mu\)
 ANS: A
-EXP: Los parámetros se escriben con letras griegas: la desviación típica poblacional es sigma (A).
-\(s\) (B) es la desviación típica de la muestra; \(\bar{x}\) (C), la media muestral; \(\mu\) (D), la media poblacional.
+EXP: <b>Teoría.</b> Notación:
+<i>parámetros</i> (población, fijos y desconocidos): <i>letras griegas</i>, \(\mu\) (media), \(\sigma^2\) (varianza), \(\sigma\) (desviación típica), \(\pi\) (proporción);
+<i>estadísticos</i> (muestra): letras latinas, \(\bar{x}\), \(s\), \(p\).
+
+<b>Por qué la A.</b> \(\sigma\) es la desviación típica poblacional.
+
+<ul><li><b>B:</b> s es la desviación típica muestral.</li><li><b>C:</b> \(\bar{x}\) es la media muestral.</li><li><b>D:</b> \(\mu\) es la media poblacional.</li></ul>
 
 ### 103
 Q: ¿Quién propuso el análisis exploratorio de datos y el diagrama de caja y bigotes?
@@ -25,8 +35,11 @@ B) John W. Tukey.
 C) Rensis Likert.
 D) Stanley S. Stevens.
 ANS: B
-EXP: Tukey publicó en 1977 el análisis exploratorio de datos, con el diagrama de caja y el de tallo y hojas (B).
-Pearson (A) da nombre al coeficiente de correlación; Likert (C), a las escalas de actitud; Stevens (D) clasificó las escalas de medida.
+EXP: <b>Teoría.</b> El <i>análisis exploratorio de datos</i> (EDA) lo propuso <i>John W. Tukey</i> en 1977. Es estadística descriptiva que da prioridad a los gráficos y a las medidas resistentes a los extremos, como la mediana y los cuartiles. Tukey inventó el diagrama de <i>tallo y hojas</i> y el de <i>caja y bigotes</i>.
+
+<b>Por qué la B.</b> Tukey.
+
+<ul><li><b>A:</b> Pearson da nombre al coeficiente de correlación.</li><li><b>C:</b> Likert da nombre a las escalas de actitud.</li><li><b>D:</b> Stevens clasificó las escalas de medida (NOIR).</li></ul>
 
 ### 104
 Q: ¿Qué condición deben cumplir las modalidades de una variable para que ningún individuo quede en dos categorías?
@@ -35,8 +48,14 @@ B) Ser numéricas.
 C) Estar ordenadas.
 D) Ser mutuamente excluyentes.
 ANS: D
-EXP: Mutuamente excluyentes significa que cada individuo pertenece como máximo a una (D).
-Exhaustivas (A) significa que todos pertenecen a alguna; no hace falta que sean números (B) ni que tengan orden (C).
+EXP: <b>Teoría.</b> Las modalidades de una variable deben cumplir dos condiciones:
+<i>exhaustivas</i>: todo individuo cae en alguna;
+<i>mutuamente excluyentes</i>: ningún individuo cae en dos.
+Gracias a ambas, cada individuo se cuenta una sola vez y las frecuencias suman n.
+
+<b>Por qué la D.</b> «Ninguno en dos» es la definición de excluyentes.
+
+<ul><li><b>A:</b> exhaustivas garantiza que nadie quede fuera, no que nadie esté en dos.</li><li><b>B:</b> las modalidades pueden ser palabras.</li><li><b>C:</b> ordenadas solo es necesario en las variables ordinales.</li></ul>
 
 ### 105
 Q: Si \(\sum x_i = 24\) y \(\sum y_i = 10\), con seis parejas de datos, ¿cuánto vale \(\sum (x_i - 2y_i + 1)\)?
@@ -45,8 +64,14 @@ B) 5
 C) 4
 D) 35
 ANS: A
-EXP: Las constantes que multiplican salen fuera y el 1 se suma seis veces: \(24 - 2\cdot10 + 6\cdot1 = 10\) (A).
-5 (B) suma la constante una sola vez; 4 (C) la olvida; 35 (D) suma 24, 10 y 1.
+EXP: <b>Teoría.</b> Propiedades del sumatorio:
+la suma se reparte: \(\sum (x_i + y_i) = \sum x_i + \sum y_i\);
+las constantes que multiplican salen fuera: \(\sum k\,x_i = k \sum x_i\);
+<i>una constante sumada n veces da n·k</i>: \(\sum_{i=1}^{n} k = n\,k\).
+
+<b>Resolución (→ A).</b> \( \sum x_i - 2\sum y_i + 6 \cdot 1 = 24 - 20 + 6 = 10 \).
+
+<ul><li><b>B:</b> suma el 1 una sola vez.</li><li><b>C:</b> olvida la constante.</li><li><b>D:</b> suma 24 + 10 + 1, sin respetar los signos ni los coeficientes.</li></ul>
 
 ### 106
 Q: El DNI de una persona es una variable:
@@ -55,8 +80,11 @@ B) cuantitativa continua.
 C) cualitativa nominal.
 D) ordinal.
 ANS: C
-EXP: Sus cifras solo identifican: no tiene sentido sumarlas ni ordenarlas (C).
-Un código numérico no es cuantitativo (A y B), ni el orden de los números expresa más o menos de alguna característica (D).
+EXP: <b>Teoría.</b> Una variable es <i>cuantitativa</i> si sus valores son cantidades: tiene sentido sumarlos y promediarlos. Un <i>código numérico no convierte en cuantitativa una variable</i>. El DNI, el código postal o el número de expediente son <i>cualitativas nominales</i> escritas con cifras: solo identifican.
+
+<b>Por qué la C.</b> Es nominal.
+
+<ul><li><b>A:</b> promediar números de DNI no tiene sentido, así que no es cuantitativa.</li><li><b>B:</b> tampoco es una medida continua.</li><li><b>D:</b> un DNI mayor no indica más de nada.</li></ul>
 
 ### 107
 Q: ¿Cuál es el nivel de medida del año de nacimiento?
@@ -65,8 +93,15 @@ B) De intervalo.
 C) De razón.
 D) Ordinal.
 ANS: B
-EXP: Las diferencias entre años tienen sentido, pero el año cero es convencional (B).
-Hay más que clasificación (A) y que orden (D); para ser de razón (C) necesitaría un cero absoluto, como la edad.
+EXP: <b>Teoría.</b> Escalas de Stevens (NOIR):
+nominal: clasifica;
+ordinal: además ordena;
+<i>de intervalo</i>: además, las <i>diferencias tienen sentido</i>, pero el <i>cero es convencional</i>; por ejemplo, °C o el año del calendario;
+<i>de razón</i>: además, el cero es absoluto, así que los cocientes tienen sentido; por ejemplo, la edad o los kelvin.
+
+<b>Por qué la B.</b> El año 0 no significa «ausencia de tiempo».
+
+<ul><li><b>A:</b> el año hace más que clasificar.</li><li><b>C:</b> no tiene cero absoluto; la edad sí sería de razón.</li><li><b>D:</b> el año hace más que ordenar: sus diferencias también tienen sentido.</li></ul>
 
 ### 108
 Q: ¿Qué transformación de los valores está admitida en una escala de razón?
@@ -75,8 +110,15 @@ B) \(y = x - 5\)
 C) Cualquiera que conserve el orden.
 D) \(y = 60x\)
 ANS: D
-EXP: Solo los cambios de unidad, que no mueven el cero, como pasar de horas a minutos (D).
-La (A) y la (B) desplazan el cero y son propias de la escala de intervalo; conservar el orden (C) basta en la escala ordinal.
+EXP: <b>Teoría.</b> Cada escala admite las transformaciones que conservan su información:
+nominal: cualquier transformación biyectiva;
+ordinal: monótona creciente;
+intervalo: afín, \(y = a + b\,x\) con \(b &gt; 0\);
+<i>razón</i>: <i>solo los cambios de unidad</i>, \(y = b\,x\) con \(b &gt; 0\), porque no mueven el cero.
+
+<b>Por qué la D.</b> \(y = 60x\) es pasar de horas a minutos.
+
+<ul><li><b>A:</b> \(3 + 2x\) desplaza el cero; es propia de la escala de intervalo.</li><li><b>B:</b> \(x - 5\) también desplaza el cero.</li><li><b>C:</b> conservar el orden solo basta en la escala ordinal.</li></ul>
 
 ### 109
 Q: Los mismos 500 egresados responden a una encuesta cada año durante cinco años. ¿De qué tipo son los datos?
@@ -85,8 +127,14 @@ B) De corte transversal.
 C) Una serie temporal simple.
 D) Censales.
 ANS: A
-EXP: Los datos de panel siguen a los mismos individuos en el tiempo (A).
-El corte transversal (B) observa a muchos individuos en un momento; la serie temporal (C), un fenómeno en momentos sucesivos; un censo (D) observa a toda la población.
+EXP: <b>Teoría.</b> Tipos de datos según su origen:
+<i>corte transversal</i>: muchos individuos en un mismo momento;
+<i>serie temporal</i>: un fenómeno en momentos sucesivos;
+<i>panel</i>: <i>los mismos individuos seguidos en el tiempo</i>.
+
+<b>Por qué la A.</b> Son los mismos 500 egresados durante cinco años.
+
+<ul><li><b>B:</b> el corte transversal observa un solo momento.</li><li><b>C:</b> una serie temporal simple no sigue a individuos.</li><li><b>D:</b> un censo es una observación de toda la población, no un tipo de dato longitudinal.</li></ul>
 
 ### 110
 Q: ¿Qué es el efecto techo en un ítem de satisfacción?
@@ -95,8 +143,13 @@ B) Que las respuestas se acumulan en el valor más bajo.
 C) Que las respuestas se acumulan en el valor más alto.
 D) Que todas las categorías tienen la misma frecuencia.
 ANS: C
-EXP: Muchas respuestas en el máximo impiden distinguir entre los más satisfechos y producen asimetría negativa (C).
-La falta de respuesta (A) es otro problema; la acumulación en el mínimo (B) es el efecto suelo; la (D) describe una distribución uniforme.
+EXP: <b>Teoría.</b> En los ítems con escala acotada, como 1–5, hay dos efectos:
+<i>efecto techo</i>: las respuestas se <i>acumulan en el máximo</i>, lo que produce asimetría negativa e impide distinguir entre los más satisfechos;
+<i>efecto suelo</i>: las respuestas se acumulan en el mínimo.
+
+<b>Por qué la C.</b> Acumulación en el valor más alto.
+
+<ul><li><b>A:</b> la falta de respuesta es otro problema.</li><li><b>B:</b> la acumulación en el valor más bajo es el efecto suelo.</li><li><b>D:</b> describe una distribución uniforme.</li></ul>
 
 ### 111
 Q: Dos ítems de 1 a 5 tienen media 3. En uno todos responden 3 y en el otro la mitad responde 1 y la otra mitad 5. ¿Qué dato los distingue?
@@ -105,8 +158,11 @@ B) La desviación típica.
 C) El número de categorías.
 D) El tamaño de la muestra.
 ANS: B
-EXP: Es 0 en el primero y 2 en el segundo: consenso frente a polarización (B).
-La media (A) es la misma; el número de categorías (C) también, y el tamaño (D) no describe la diferencia.
+EXP: <b>Teoría.</b> La <i>media</i> no basta para describir una distribución: hace falta una medida de <i>dispersión</i>, como la desviación típica, que mide cuánto se alejan los datos de la media. Con la misma media puede haber consenso (s pequeña) o polarización (s grande).
+
+<b>Resolución (→ B).</b> Ítem 1: todos están a 0 de la media, así que s = 0. Ítem 2: todos están a 2 de la media, así que s = 2.
+
+<ul><li><b>A:</b> la media es 3 en los dos.</li><li><b>C:</b> las dos escalas van de 1 a 5.</li><li><b>D:</b> el tamaño de la muestra no describe la forma de las respuestas.</li></ul>
 
 ### 112
 Q: ¿En qué variable NO tiene sentido calcular frecuencias acumuladas?
@@ -115,8 +171,11 @@ B) Nivel de estudios.
 C) Número de créditos.
 D) Titulación cursada.
 ANS: D
-EXP: «Menor o igual que Derecho» carece de significado: la variable es nominal (D).
-La edad (A) y los créditos (C) son cuantitativos, y el nivel de estudios (B), ordinal: sus valores pueden ordenarse.
+EXP: <b>Teoría.</b> La <i>frecuencia acumulada</i> \(N_i\) cuenta los datos «menores o iguales» que un valor. Por eso <i>exige orden</i>: sirve para variables ordinales y cuantitativas, pero <i>no para nominales</i>.
+
+<b>Por qué la D.</b> Las titulaciones no tienen orden.
+
+<ul><li><b>A:</b> la edad es cuantitativa.</li><li><b>B:</b> el nivel de estudios es ordinal.</li><li><b>C:</b> el número de créditos es cuantitativo.</li></ul>
 
 ### 113
 Q: Las frecuencias absolutas acumuladas de cuatro valores son 7, 15, 27 y 40. ¿Cuántos datos toman el tercer valor?
@@ -125,8 +184,11 @@ B) 27
 C) 8
 D) 13
 ANS: A
-EXP: \(27 - 15 = 12\) (A).
-27 (B) es la acumulada; 8 (C) es la frecuencia del segundo valor, 15 − 7; 13 (D), la del cuarto, 40 − 27.
+EXP: <b>Teoría.</b> La frecuencia acumulada es \(N_i = n_1 + \dots + n_i\). Al revés, la <i>frecuencia simple</i> se obtiene <i>restando acumuladas consecutivas</i>: \(n_i = N_i - N_{i-1}\).
+
+<b>Resolución (→ A).</b> \( n_3 = 27 - 15 = 12 \).
+
+<ul><li><b>B:</b> es la acumulada.</li><li><b>C:</b> es la frecuencia del segundo valor, 15 − 7.</li><li><b>D:</b> es la frecuencia del cuarto valor, 40 − 27.</li></ul>
 
 ### 114
 Q: En una tabla de 80 datos, \(N_2 = 20\) y \(N_3 = 44\). ¿Cuántos datos son mayores que \(x_3\)?
@@ -135,8 +197,13 @@ B) 60
 C) 36
 D) 24
 ANS: C
-EXP: \(80 - 44 = 36\) (C).
-44 (A) son los menores o iguales que \(x_3\); 60 (B), los mayores que \(x_2\); 24 (D), los iguales a \(x_3\).
+EXP: <b>Teoría.</b> \(N_i\) cuenta los datos que son ≤ \(x_i\). Por tanto:
+<i>mayores que \(x_i\)</i>: <i>\(n - N_i\)</i>;
+iguales a \(x_i\): \(N_i - N_{i-1}\).
+
+<b>Resolución (→ C).</b> \( 80 - 44 = 36 \).
+
+<ul><li><b>A:</b> son los datos ≤ \(x_3\).</li><li><b>B:</b> son los datos mayores que \(x_2\).</li><li><b>D:</b> son los datos iguales a \(x_3\).</li></ul>
 
 ### 115
 Q: En una tabla aparece una frecuencia relativa acumulada que pasa de 0,62 a 0,58 en la fila siguiente. ¿Qué indica?
@@ -145,8 +212,11 @@ B) Que hay un error: las acumuladas no pueden disminuir.
 C) Que la variable es continua.
 D) Que hay datos negativos.
 ANS: B
-EXP: En cada fila se suma una frecuencia mayor o igual que cero, por lo que nunca decrecen (B).
-Un valor poco frecuente (A) haría subir poco la acumulada, no bajar; el tipo de variable (C) y el signo de los datos (D) no influyen.
+EXP: <b>Teoría.</b> Las frecuencias acumuladas, absolutas o relativas, son <i>no decrecientes</i>: cada fila suma una frecuencia ≥ 0 a la anterior. La última vale n (o 1). Si una acumulada baja, hay un <i>error</i> en la tabla.
+
+<b>Por qué la B.</b> No puede bajar.
+
+<ul><li><b>A:</b> un valor poco frecuente haría subir poco la acumulada, no bajar.</li><li><b>C:</b> el tipo de variable no influye.</li><li><b>D:</b> el signo de los datos tampoco influye.</li></ul>
 
 ### 116
 Q: ¿A qué intervalo pertenece un dato igual a 12 con el convenio habitual?
@@ -155,8 +225,11 @@ B) A los dos contiguos.
 C) A ninguno.
 D) A [12, 16).
 ANS: D
-EXP: Los intervalos se cierran por la izquierda y se abren por la derecha (D).
-El extremo superior no pertenece al intervalo (A); un dato no puede estar en dos (B) ni quedar fuera (C).
+EXP: <b>Teoría.</b> Por convenio, los intervalos son <i>cerrados por la izquierda y abiertos por la derecha</i>: \([L_i, L_{i+1})\). Así, cada dato cae en un único intervalo y se respeta que las modalidades sean exhaustivas y excluyentes.
+
+<b>Por qué la D.</b> 12 es el límite inferior, cerrado, de [12, 16).
+
+<ul><li><b>A:</b> en [8, 12) el 12 es el extremo abierto.</li><li><b>B:</b> un dato no puede estar en dos intervalos.</li><li><b>C:</b> un dato no puede quedar fuera de todos.</li></ul>
 
 ### 117
 Q: Los datos van de 3 a 51 y se quieren 8 intervalos iguales. ¿Cuál es la amplitud mínima?
@@ -165,8 +238,11 @@ B) 8
 C) 6,4
 D) 5
 ANS: A
-EXP: El recorrido es 48, y 48/8 = 6 (A).
-8 (B) es el número de intervalos; 6,4 (C) divide el máximo, 51, entre 8; con amplitud 5 (D) solo se cubren 40 unidades.
+EXP: <b>Teoría.</b> Para agrupar en k intervalos iguales, la amplitud debe cubrir el <i>recorrido</i> (máximo − mínimo): <i>\(a \geq \text{recorrido}/k\)</i>. Si sale con decimales, se redondea hacia arriba hasta un valor cómodo.
+
+<b>Resolución (→ A).</b> Recorrido: 51 − 3 = 48. 48/8 = 6.
+
+<ul><li><b>B:</b> es el número de intervalos.</li><li><b>C:</b> divide el máximo en lugar del recorrido.</li><li><b>D:</b> 5 · 8 = 40 no cubre 48.</li></ul>
 
 ### 118
 Q: ¿Qué se pierde al agrupar los datos en intervalos?
@@ -175,8 +251,11 @@ B) La posibilidad de dibujar un histograma.
 C) El valor exacto de cada dato.
 D) La frecuencia de cada intervalo.
 ANS: C
-EXP: Solo se sabe en qué intervalo cae cada dato; por eso las medidas calculadas son aproximadas (C).
-El tamaño (A) y las frecuencias (D) se conservan, y el histograma (B) se dibuja precisamente con intervalos.
+EXP: <b>Teoría.</b> Al <i>agrupar en intervalos</i> se gana legibilidad, pero <i>se pierde el valor exacto</i> de cada dato: solo se sabe en qué intervalo cae. Por eso, la media, la mediana y las demás medidas se calculan con las marcas de clase o por interpolación, y son <i>aproximadas</i>.
+
+<b>Por qué la C.</b> Se pierde el valor exacto.
+
+<ul><li><b>A:</b> n se conserva.</li><li><b>B:</b> el histograma se dibuja precisamente con intervalos.</li><li><b>D:</b> las frecuencias de los intervalos son lo que se conserva.</li></ul>
 
 ### 119
 Q: En un diagrama de sectores, un sector mide 72°. ¿Qué porcentaje representa?
@@ -185,8 +264,11 @@ B) 20 %
 C) 25 %
 D) 7,2 %
 ANS: B
-EXP: El círculo completo, 360°, representa el 100 %, y 72/360 = 0,20 (B).
-72 % (A) confunde grados con porcentaje; 25 % (C) corresponde a 90°; 7,2 % (D) divide entre 10.
+EXP: <b>Teoría.</b> En el diagrama de sectores, el ángulo es proporcional a la frecuencia: <i>ángulo = \(f_i \cdot 360^\circ\)</i>. Al revés, \(f_i = \text{ángulo}/360\). Atajos: 1 % equivale a 3,6°; 25 %, a 90°; 50 %, a 180°.
+
+<b>Resolución (→ B).</b> 72/360 = 0,20, es decir, el 20 %.
+
+<ul><li><b>A:</b> confunde grados con porcentaje.</li><li><b>C:</b> el 25 % serían 90°.</li><li><b>D:</b> divide entre 10.</li></ul>
 
 ### 120
 Q: ¿Para qué sirve un diagrama de Pareto?
@@ -195,8 +277,11 @@ B) Para dibujar los cuartiles.
 C) Para representar la evolución en el tiempo.
 D) Para identificar las pocas causas que concentran la mayoría de los casos.
 ANS: D
-EXP: Ordena las barras de mayor a menor y añade el porcentaje acumulado (D).
-Dos variables cuantitativas (A) piden una nube de puntos; los cuartiles (B), un diagrama de caja; el tiempo (C), un gráfico de líneas.
+EXP: <b>Teoría.</b> El <i>diagrama de Pareto</i> es un diagrama de barras de una variable nominal con las barras <i>ordenadas de mayor a menor</i>, al que se superpone una línea con el porcentaje acumulado. Sirve para encontrar los «pocos vitales»: las <i>pocas causas que concentran la mayoría</i> de las incidencias (principio 80/20).
+
+<b>Por qué la D.</b> Es su uso en gestión de la calidad.
+
+<ul><li><b>A:</b> dos variables cuantitativas se representan con una nube de puntos.</li><li><b>B:</b> los cuartiles se representan con un diagrama de caja.</li><li><b>C:</b> la evolución en el tiempo se representa con un gráfico de líneas.</li></ul>
 
 ### 121
 Q: Un pictograma representa el doble de alumnado duplicando la altura y la anchura de la figura. ¿Qué problema tiene?
@@ -205,8 +290,11 @@ B) Ninguno.
 C) La superficie no cambia.
 D) La superficie se reduce a la mitad.
 ANS: A
-EXP: Al duplicar las dos dimensiones el área es 2·2 = 4 veces mayor (A).
-Es por tanto engañoso (B); el área cambia (C) y lo hace hacia arriba, no hacia abajo (D).
+EXP: <b>Teoría.</b> En un pictograma, lo correcto es <i>repetir un símbolo de tamaño fijo</i>. Ampliar un único símbolo es engañoso: el ojo percibe el <i>área</i>, y si se duplican la altura y la anchura, el área se <i>multiplica por 4</i>. La regla general es que el área debe ser proporcional a la frecuencia.
+
+<b>Resolución (→ A).</b> 2 · 2 = 4 veces el área para representar solo el doble.
+
+<ul><li><b>B:</b> sí tiene un problema: es engañoso.</li><li><b>C:</b> el área sí cambia.</li><li><b>D:</b> el área crece, no se reduce.</li></ul>
 
 ### 122
 Q: ¿Qué puntos une el polígono de frecuencias de un histograma?
@@ -215,8 +303,13 @@ B) Los límites superiores, a la altura de la frecuencia acumulada.
 C) Los puntos medios de los lados superiores de los rectángulos.
 D) La media y la mediana de cada intervalo.
 ANS: C
-EXP: Se sitúan sobre las marcas de clase, a la altura de cada rectángulo (C).
-Los límites superiores con acumuladas (B) son los de la ojiva; la (A) daría una línea plana y la (D) no corresponde a ningún gráfico.
+EXP: <b>Teoría.</b> Dos gráficos que se construyen sobre los intervalos:
+<i>polígono de frecuencias</i>: une los puntos situados sobre las <i>marcas de clase</i> (el centro del techo de cada rectángulo del histograma);
+<i>ojiva</i>: une las frecuencias acumuladas situadas sobre los <i>límites superiores</i>.
+
+<b>Por qué la C.</b> Puntos medios de los lados superiores de los rectángulos.
+
+<ul><li><b>A:</b> daría una línea plana sobre el eje.</li><li><b>B:</b> describe la ojiva.</li><li><b>D:</b> no corresponde a ningún gráfico.</li></ul>
 
 ### 123
 Q: ¿Qué ventaja tiene el diagrama de tallo y hojas frente al histograma?
@@ -225,8 +318,11 @@ B) Conserva los valores originales.
 C) Sirve para variables nominales.
 D) No necesita clave de lectura.
 ANS: B
-EXP: Cada hoja permite recuperar el dato (B).
-Solo es práctico con pocos datos (A), exige datos numéricos (C) y debe acompañarse de una clave (D).
+EXP: <b>Teoría.</b> El diagrama de <i>tallo y hojas</i>, de Tukey, parte cada dato en tallo (las primeras cifras) y hoja (la última cifra). Es tabla y gráfico a la vez: muestra la forma de la distribución y <i>conserva los valores originales</i>. Tiene límites: solo es práctico con pocos datos, exige datos numéricos y necesita una clave de lectura.
+
+<b>Por qué la B.</b> Cada dato se puede recuperar.
+
+<ul><li><b>A:</b> con miles de datos es impracticable.</li><li><b>C:</b> exige datos numéricos.</li><li><b>D:</b> sí necesita clave de lectura.</li></ul>
 
 ### 124
 Q: ¿Qué dato NO puede leerse en un diagrama de caja habitual?
@@ -235,8 +331,16 @@ B) El recorrido intercuartílico.
 C) Los valores atípicos.
 D) El número de modas.
 ANS: D
-EXP: Una distribución con una o con dos modas puede dar la misma caja (D).
-La mediana (A) es la línea interior, el RIC (B) es la longitud de la caja y los atípicos (C) se marcan como puntos sueltos.
+EXP: <b>Teoría.</b> El <i>diagrama de caja</i> muestra:
+la mediana, como línea interior;
+Q₁ y Q₃, como bordes de la caja, cuya longitud es el RIC;
+los bigotes;
+los atípicos, como puntos sueltos.
+Al resumir con cuartiles, <i>oculta la multimodalidad</i>: distribuciones con una o con dos modas pueden dar la misma caja.
+
+<b>Por qué la D.</b> El número de modas no se ve.
+
+<ul><li><b>A:</b> la mediana es la línea interior.</li><li><b>B:</b> el RIC es la longitud de la caja.</li><li><b>C:</b> los atípicos se marcan como puntos sueltos.</li></ul>
 
 ### 125
 Q: Con \(Q_1 = 20\) y \(Q_3 = 30\), ¿a partir de qué valor un dato alto es un atípico extremo (vallas exteriores)?
@@ -245,5 +349,11 @@ B) 40
 C) 60
 D) 50
 ANS: C
-EXP: \(Q_3 + 3\cdot RIC = 30 + 30 = 60\) (C).
-45 (A) es la valla interior, con 1,5 veces el RIC; 40 (B) usa 1 vez el RIC y 50 (D), 2 veces.
+EXP: <b>Teoría.</b> Criterio de Tukey para los atípicos:
+<i>vallas interiores</i>: \(Q_1 - 1{,}5\,RIC\) y \(Q_3 + 1{,}5\,RIC\);
+<i>vallas exteriores</i>: \(Q_1 - 3\,RIC\) y <i>\(Q_3 + 3\,RIC\)</i>.
+Un dato entre la valla interior y la exterior es un atípico moderado, que SPSS marca con ○. Uno más allá de la exterior es un atípico extremo, marcado con *.
+
+<b>Resolución (→ C).</b> RIC = 10. \( 30 + 3 \cdot 10 = 60 \).
+
+<ul><li><b>A:</b> es la valla interior, \( 30 + 15 \).</li><li><b>B:</b> usa 1 vez el RIC.</li><li><b>D:</b> usa 2 veces el RIC.</li></ul>

@@ -5,8 +5,11 @@ B) Dependencia en existencia
 C) Dependencia funcional transitiva
 D) Ninguna: es una entidad fuerte
 ANS: B
-EXP: En la dependencia en existencia la entidad débil no puede existir sin la fuerte, pero tiene clave propia que la identifica por sí sola (B).
-En la dependencia en identificación (A) necesitaría la clave de la fuerte; la transitiva (C) es un concepto de normalización; la (D) ignora la dependencia.
+EXP: <b>Teoría.</b> Una entidad débil depende de otra fuerte, y la dependencia puede ser de dos grados. En la <i>dependencia en existencia</i>, no puede existir sin la fuerte, pero tiene <i>clave propia</i>. En la <i>dependencia en identificación</i>, además necesita la clave de la fuerte más un discriminante para identificarse.
+
+<b>Por qué la B.</b> Tiene número propio, así que la dependencia es solo en existencia.
+
+<ul><li><b>A:</b> necesitaría la clave del estudiante para identificarse.</li><li><b>C:</b> la transitiva es un concepto de normalización.</li><li><b>D:</b> sí depende del estudiante.</li></ul>
 
 ### 252
 Q: En la notación de Chen, ¿cómo se representa la relación identificadora de una entidad débil?
@@ -15,8 +18,11 @@ B) Con una elipse doble
 C) Con un triángulo
 D) Con un rectángulo simple
 ANS: A
-EXP: La entidad débil se dibuja con rectángulo doble y su relación identificadora con rombo doble; el discriminante se subraya con línea discontinua (A).
-La elipse doble (B) es un atributo multivaluado; el triángulo (C), una jerarquía; el rectángulo simple (D), una entidad fuerte.
+EXP: <b>Teoría.</b> Notación de Chen para entidades débiles: la entidad se dibuja con <i>rectángulo doble</i>, la relación identificadora con <i>rombo doble</i> y el discriminante con subrayado discontinuo. La relación débil es siempre 1:N (o 1:1), y la participación de la débil es total.
+
+<b>Por qué la A.</b> Rombo doble.
+
+<ul><li><b>B:</b> la elipse doble es un multivaluado.</li><li><b>C:</b> el triángulo es una jerarquía.</li><li><b>D:</b> el rectángulo simple es una entidad fuerte.</li></ul>
 
 ### 253
 Q: ¿Qué mecanismo del E/R extendido permite tratar «profesor imparte asignatura» como un todo que se relaciona a su vez con ENCUESTA?
@@ -25,8 +31,11 @@ B) La especialización
 C) La agregación
 D) La normalización
 ANS: C
-EXP: La agregación trata una relación, junto con las entidades que une, como una entidad de nivel superior que puede relacionarse con otras (C).
-La generalización (A) y la especialización (B) construyen jerarquías; la normalización (D) es una técnica del diseño lógico.
+EXP: <b>Teoría.</b> La <i>agregación</i> trata una relación, junto con las entidades que une, como una entidad de nivel superior. Así se puede relacionar a su vez con otras entidades. La generalización y la especialización, en cambio, construyen jerarquías «es un».
+
+<b>Por qué la C.</b> «Imparte» tratado como un todo es una agregación.
+
+<ul><li><b>A:</b> la generalización construye jerarquías.</li><li><b>B:</b> la especialización también.</li><li><b>D:</b> la normalización pertenece al diseño lógico.</li></ul>
 
 ### 254
 Q: En la notación de pata de gallo, ¿qué indica el símbolo más cercano a la entidad en el extremo de una línea?
@@ -35,8 +44,11 @@ B) El nombre de la relación
 C) El atributo clave
 D) La cardinalidad máxima
 ANS: D
-EXP: En la pata de gallo el símbolo más cercano a la entidad es el máximo y el más alejado, el mínimo (D).
-El mínimo (A) es el más alejado; el nombre de la relación (B) y la clave (C) no se indican con esos símbolos.
+EXP: <b>Teoría.</b> En la pata de gallo, cada extremo de la línea lleva dos símbolos: raya (uno), círculo (cero) y pata (muchos). El símbolo <i>más cercano a la entidad es el máximo</i> y el más alejado, el mínimo. Por ejemplo, «círculo + pata» junto a una entidad significa (0,N).
+
+<b>Por qué la D.</b> El más cercano es el máximo.
+
+<ul><li><b>A:</b> el mínimo es el más alejado.</li><li><b>B:</b> el nombre no se indica con símbolos.</li><li><b>C:</b> la clave va dentro de la caja.</li></ul>
 
 ### 255
 Q: En la notación de pata de gallo, ¿cómo se dibuja una relación N:M con atributos propios?
@@ -45,8 +57,11 @@ B) Como una entidad intermedia, porque las relaciones son líneas sin rombo.
 C) Con una elipse doble.
 D) No puede representarse.
 ANS: B
-EXP: En la pata de gallo las relaciones son líneas sin rombo, así que una N:M con atributos se dibuja como una entidad intermedia (B).
-El rombo (A) no existe en esta notación; la elipse doble (C) es de Chen; sí puede representarse (D).
+EXP: <b>Teoría.</b> En la notación de pata de gallo, las entidades son cajas con sus atributos dentro y las relaciones son <i>líneas sin rombo</i>. Como no hay rombo donde poner atributos, una N:M con atributos propios se dibuja como una <i>entidad intermedia</i>, que equivale a la futura tabla de unión.
+
+<b>Por qué la B.</b> Se dibuja como una entidad intermedia.
+
+<ul><li><b>A:</b> el rombo no existe en esta notación.</li><li><b>C:</b> la elipse doble es de Chen.</li><li><b>D:</b> sí puede representarse.</li></ul>
 
 ### 256
 Q: ¿Cuál de los siguientes NO es uno de los tres objetivos con que Codd formuló el modelo relacional en 1970?
@@ -55,8 +70,11 @@ B) Independencia lógica
 C) Sencillez y uniformidad
 D) Navegación por punteros registro a registro
 ANS: D
-EXP: Codd buscaba independencia física, independencia lógica y sencillez con lenguajes que operan sobre conjuntos de filas, no registro a registro (D).
-Las opciones (A), (B) y (C) son precisamente sus tres objetivos.
+EXP: <b>Teoría.</b> Codd formuló el modelo relacional en 1970 con tres objetivos. El primero, la <i>independencia física</i>. El segundo, la <i>independencia lógica</i>. El tercero, la <i>sencillez y uniformidad</i>: una sola estructura, la relación, y lenguajes de alto nivel que operan sobre <i>conjuntos de filas</i>, no registro a registro.
+
+<b>Por qué la D.</b> Navegar por punteros es justo lo que el modelo relacional abandona.
+
+<ul><li><b>A:</b> la independencia física sí es un objetivo.</li><li><b>B:</b> la independencia lógica también.</li><li><b>C:</b> la sencillez también.</li></ul>
 
 ### 257
 Q: ¿Por qué toda relación tiene al menos una clave candidata?
@@ -65,8 +83,11 @@ B) Porque el SGBD la crea automáticamente.
 C) Porque siempre existe un atributo Autonumeración.
 D) Porque lo exige la regla de integridad referencial.
 ANS: A
-EXP: Una relación es un conjunto sin tuplas repetidas, de modo que, en el peor caso, todos sus atributos juntos identifican cada tupla (A).
-El SGBD no la crea (B), no siempre hay Autonumeración (C) y la integridad referencial (D) no es la razón.
+EXP: <b>Teoría.</b> Una relación es un <i>conjunto</i>, así que no tiene tuplas duplicadas. Por tanto, el conjunto de <i>todos sus atributos</i> siempre identifica cada tupla: es una superclave. De ahí se puede extraer al menos una clave candidata mínima.
+
+<b>Por qué la A.</b> Sin duplicados, todos los atributos juntos la identifican.
+
+<ul><li><b>B:</b> el SGBD no la crea.</li><li><b>C:</b> no siempre hay una Autonumeración.</li><li><b>D:</b> la integridad referencial no es la razón.</li></ul>
 
 ### 258
 Q: ¿Qué son las instantáneas (snapshots) o vistas materializadas?
@@ -75,8 +96,11 @@ B) Vistas que no almacenan datos.
 C) Como las vistas, pero con los datos almacenados y refrescados periódicamente.
 D) Copias de seguridad incrementales.
 ANS: C
-EXP: Las instantáneas se definen como vistas, pero almacenan los datos y se refrescan cada cierto tiempo (C).
-Las relaciones base (A) se definen por sí mismas; las vistas (B) no guardan datos; no son copias de seguridad (D).
+EXP: <b>Teoría.</b> Tipos de relación. Las <i>relaciones base</i> tienen sus datos almacenados. Las <i>vistas</i> son virtuales: solo guardan su definición. Las <i>instantáneas</i> (snapshots o vistas materializadas) se definen como vistas, pero <i>almacenan los datos</i> y los refrescan periódicamente. Los resultados de consultas no tienen nombre ni persisten.
+
+<b>Por qué la C.</b> Es la definición.
+
+<ul><li><b>A:</b> las relaciones base se definen por sí mismas.</li><li><b>B:</b> eso describe una vista normal.</li><li><b>D:</b> no son copias de seguridad.</li></ul>
 
 ### 259
 Q: En Access, ¿qué objeto desempeña el papel de las vistas del modelo relacional?
@@ -85,8 +109,11 @@ B) Los informes
 C) Las macros
 D) Los módulos
 ANS: A
-EXP: En Access las consultas de selección guardadas hacen de vistas: guardan la instrucción, no el resultado (A).
-Los informes (B) presentan datos; las macros (C) y los módulos (D) automatizan tareas.
+EXP: <b>Teoría.</b> Una <i>vista</i> es una relación virtual definida por una consulta. En Access, ese papel lo hacen las <i>consultas de selección guardadas</i>: guardan la instrucción SQL, no el resultado, y por eso muestran siempre datos actualizados.
+
+<b>Por qué la A.</b> Las consultas de selección guardadas.
+
+<ul><li><b>B:</b> los informes presentan datos.</li><li><b>C:</b> las macros automatizan tareas.</li><li><b>D:</b> los módulos contienen VBA.</li></ul>
 
 ### 260
 Q: ¿Cómo se llaman los atributos que forman parte de alguna clave candidata?
@@ -95,8 +122,11 @@ B) Atributos primos (o principales)
 C) Atributos multivaluados
 D) Atributos compuestos
 ANS: B
-EXP: Los atributos que forman parte de alguna clave candidata son primos; los demás, no primos, distinción esencial para la normalización (B).
-Los derivados (A), multivaluados (C) y compuestos (D) son clasificaciones del modelo E/R.
+EXP: <b>Teoría.</b> Los atributos que forman parte de alguna clave candidata son <i>primos</i> (o principales); los demás son <i>no primos</i>. La distinción es esencial porque la 2FN y la 3FN solo imponen condiciones a los no primos.
+
+<b>Por qué la B.</b> Primos.
+
+<ul><li><b>A:</b> derivado es una clasificación del modelo E/R.</li><li><b>C:</b> multivaluado también.</li><li><b>D:</b> compuesto también.</li></ul>
 
 ### 261
 Q: EMPLEADO tiene un campo «jefe» que referencia a EMPLEADO.id. ¿Qué es «jefe»?
@@ -105,8 +135,11 @@ B) Un atributo derivado.
 C) Una clave alternativa.
 D) Una clave ajena reflexiva.
 ANS: D
-EXP: Una clave ajena puede referenciar a la misma relación: es una clave ajena reflexiva (D).
-No es clave primaria (A), no se calcula (B) ni es clave candidata (C).
+EXP: <b>Teoría.</b> Una clave ajena puede referenciar a <i>la misma relación</i>: es una <i>clave ajena reflexiva</i>, como EMPLEADO.jefe → EMPLEADO.id. Así se transforma una relación reflexiva 1:N. Si fuera N:M, haría falta una tabla nueva con dos claves ajenas hacia la misma tabla.
+
+<b>Por qué la D.</b> Es una clave ajena reflexiva.
+
+<ul><li><b>A:</b> no es clave primaria.</li><li><b>B:</b> no se calcula.</li><li><b>C:</b> no es una clave candidata.</li></ul>
 
 ### 262
 Q: ¿Cuál es el resultado de comparar un valor nulo con otro valor en SQL?
@@ -115,8 +148,11 @@ B) Falso
 C) Desconocido, según la lógica de tres valores
 D) Cero
 ANS: C
-EXP: Las comparaciones con nulos no dan verdadero ni falso, sino desconocido, y para preguntar por ellos se usa IS NULL (C).
-Las opciones (A), (B) y (D) ignoran la lógica de tres valores.
+EXP: <b>Teoría.</b> Un <i>nulo</i> marca la ausencia de valor: es un dato desconocido o no aplicable. Por eso las comparaciones con nulos no dan verdadero ni falso, sino <i>desconocido</i> (lógica de tres valores). Para preguntar por ellos se usa IS NULL (en Access, Es Nulo).
+
+<b>Por qué la C.</b> El resultado es desconocido.
+
+<ul><li><b>A:</b> ignora la lógica de tres valores.</li><li><b>B:</b> también.</li><li><b>D:</b> el nulo no es un cero.</li></ul>
 
 ### 263
 Q: ¿Qué opción de integridad referencial pone a nulo la clave ajena de las filas hijas al borrar la fila padre?
@@ -125,8 +161,11 @@ B) CASCADE
 C) RESTRICT
 D) SET DEFAULT
 ANS: A
-EXP: SET NULL pone a nulo la clave ajena de las filas hijas, si admite nulos; Access no la ofrece en la ventana Relaciones (A).
-CASCADE (B) propaga el borrado; RESTRICT (C) lo rechaza; SET DEFAULT (D) asigna el valor predeterminado.
+EXP: <b>Teoría.</b> Al borrar la fila padre, la integridad referencial ofrece cuatro opciones. <i>RESTRICT</i> rechaza el borrado (es la opción por defecto). <i>CASCADE</i> lo propaga a las hijas. <i>SET NULL</i> pone a nulo la clave ajena de las hijas. <i>SET DEFAULT</i> le asigna su valor por defecto. La ventana Relaciones de Access no ofrece las dos últimas.
+
+<b>Por qué la A.</b> SET NULL.
+
+<ul><li><b>B:</b> CASCADE propaga el borrado.</li><li><b>C:</b> RESTRICT lo rechaza.</li><li><b>D:</b> SET DEFAULT asigna el valor por defecto.</li></ul>
 
 ### 264
 Q: ¿Qué establece la regla 0 de Codd, la regla fundamental?
@@ -135,8 +174,11 @@ B) Que un SGBD relacional debe gestionar la base de datos exclusivamente con sus
 C) Que el catálogo se guarda en tablas.
 D) Que las vistas actualizables se pueden actualizar.
 ANS: B
-EXP: La regla 0 exige que el SGBD gestione la base de datos exclusivamente con sus capacidades relacionales (B).
-La (A) es la regla 2; la (C), la 4; la (D), la 6.
+EXP: <b>Teoría.</b> Las reglas de Codd van de la 0 a la 12. La <i>regla 0</i>, fundamental, exige que el SGBD gestione la base exclusivamente con sus capacidades relacionales. Otras: la 2, acceso garantizado; la 4, catálogo relacional; la 6, actualización de vistas.
+
+<b>Por qué la B.</b> Es la regla 0.
+
+<ul><li><b>A:</b> es la regla 2.</li><li><b>C:</b> es la regla 4.</li><li><b>D:</b> es la regla 6.</li></ul>
 
 ### 265
 Q: ¿Qué regla de Codd exige que las restricciones de integridad se definan con el sublenguaje de datos y se guarden en el catálogo, no en los programas?
@@ -145,8 +187,11 @@ B) La regla 11
 C) La regla 10, de independencia de la integridad
 D) La regla 7
 ANS: C
-EXP: La regla 10 es la de independencia de la integridad: las restricciones se definen en el sublenguaje y se almacenan en el catálogo (C).
-La 8 (A) es la independencia física; la 11 (B), la independencia de la distribución; la 7 (D), las operaciones de alto nivel sobre conjuntos.
+EXP: <b>Teoría.</b> Reglas de independencia de Codd. La <i>8</i>, independencia física. La <i>9</i>, independencia lógica. La <i>10</i>, independencia de la integridad: las restricciones se definen con el sublenguaje de datos y se guardan en el catálogo, no en los programas. La <i>11</i>, independencia de la distribución.
+
+<b>Por qué la C.</b> Es la regla 10.
+
+<ul><li><b>A:</b> la 8 es la independencia física.</li><li><b>B:</b> la 11 es la independencia de la distribución.</li><li><b>D:</b> la 7 trata las operaciones sobre conjuntos.</li></ul>
 
 ### 266
 Q: ¿Qué exige la regla 7 de Codd?
@@ -155,8 +200,11 @@ B) Que existan valores nulos.
 C) Que los datos estén distribuidos.
 D) Que haya un lenguaje de bajo nivel.
 ANS: A
-EXP: La regla 7 extiende a la inserción, la modificación y el borrado la operación sobre conjuntos de filas que ya tiene la consulta (A).
-Los nulos (B) son la regla 3; la distribución (C), la 11; la regla 12 limita los lenguajes de bajo nivel (D).
+EXP: <b>Teoría.</b> La <i>regla 7</i> de Codd trata la inserción, la actualización y el borrado de alto nivel. Estas operaciones, igual que la consulta, deben operar sobre <i>conjuntos de filas</i> y no solo fila a fila.
+
+<b>Por qué la A.</b> Operaciones sobre conjuntos.
+
+<ul><li><b>B:</b> los nulos son la regla 3.</li><li><b>C:</b> la distribución es la regla 11.</li><li><b>D:</b> la regla 12 limita los lenguajes de bajo nivel.</li></ul>
 
 ### 267
 Q: ¿Qué significa que los operadores del álgebra relacional cumplan la propiedad de cierre?
@@ -165,8 +213,11 @@ B) Que siempre devuelven otra relación, lo que permite encadenar operaciones.
 C) Que solo actúan sobre una relación.
 D) Que eliminan los nulos.
 ANS: B
-EXP: Cada operador toma una o dos relaciones y devuelve otra relación; por eso se pueden encadenar (B).
-La (A) es lo contrario; hay operadores binarios (C); el cierre no tiene que ver con los nulos (D).
+EXP: <b>Teoría.</b> Los operadores del álgebra relacional toman una o dos relaciones y <i>devuelven siempre otra relación</i>. Esta propiedad se llama <i>cierre</i> y permite <i>encadenar operaciones</i>, por ejemplo \( \pi(\sigma(E \bowtie M)) \).
+
+<b>Por qué la B.</b> Siempre devuelven una relación.
+
+<ul><li><b>A:</b> dice lo contrario.</li><li><b>C:</b> también hay operadores binarios.</li><li><b>D:</b> el cierre no tiene que ver con los nulos.</li></ul>
 
 ### 268
 Q: ¿Cuándo se dice que un lenguaje de consulta es «relacionalmente completo»?
@@ -175,8 +226,11 @@ B) Cuando es procedimental.
 C) Cuando permite crear índices.
 D) Cuando puede expresar todo lo que expresa el álgebra relacional.
 ANS: D
-EXP: Un lenguaje es relacionalmente completo si puede expresar todo lo que expresa el álgebra relacional (D).
-Las opciones (A), (B) y (C) no definen la completitud relacional.
+EXP: <b>Teoría.</b> Un lenguaje es <i>relacionalmente completo</i> si puede expresar todo lo que expresa el <i>álgebra relacional</i>. El álgebra y el cálculo relacional son equivalentes en capacidad expresiva, y SQL toma elementos de los dos.
+
+<b>Por qué la D.</b> Es la definición.
+
+<ul><li><b>A:</b> las reglas de Codd son otra cosa.</li><li><b>B:</b> SQL es declarativo y es relacionalmente completo.</li><li><b>C:</b> crear índices no tiene relación.</li></ul>
 
 ### 269
 Q: Con la relación MATRICULA del tema (6 filas, notas 7, 9, 5, 8, 6 y 4), ¿qué cardinalidad tiene \( \sigma_{\text{nota}<6}(M) \)?
@@ -185,8 +239,13 @@ B) 3
 C) 4
 D) 6
 ANS: A
-EXP: Solo las notas 5 y 4 son inferiores a 6, así que la selección devuelve 2 filas, con el mismo grado que M (A).
-3 (B) contaría también el 6, que no es menor que 6; 4 (C) y 6 (D) no corresponden.
+EXP: <b>Teoría.</b> La <i>selección</i> σ elige las filas que cumplen la condición. El resultado tiene el <i>mismo grado</i> que la relación original y una cardinalidad menor o igual. «&lt; 6» es estricto: el 6 no cumple.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Notas: 7, 9, 5, 8, 6 y 4.</li><li>Menores que 6: el 5 y el 4.</li><li>Cardinalidad: 2.</li></ol>
+
+<ul><li><b>B:</b> cuenta también el 6.</li><li><b>C:</b> no corresponde.</li><li><b>D:</b> son todas las filas.</li></ul>
 
 ### 270
 Q: Con MATRICULA (cod_asig: A1, A2, A1, A1, A2, A3), ¿cuántas tuplas tiene la proyección \( \pi_{\text{cod\_asig}}(M) \)?
@@ -195,8 +254,11 @@ B) 3
 C) 2
 D) 1
 ANS: B
-EXP: La proyección elimina los duplicados: quedan A1, A2 y A3, es decir, 3 tuplas (B).
-6 (A) sería no eliminar duplicados; 2 (C) y 1 (D) omiten valores distintos.
+EXP: <b>Teoría.</b> La <i>proyección</i> π elige columnas y, como su resultado es una relación, <i>elimina las tuplas duplicadas</i>. La cardinalidad del resultado es el número de valores distintos.
+
+<b>Resolución (→ B).</b> De A1, A2, A1, A1, A2 y A3 quedan los valores distintos A1, A2 y A3: 3 tuplas.
+
+<ul><li><b>A:</b> no elimina los duplicados.</li><li><b>C:</b> omite A3.</li><li><b>D:</b> omite dos valores.</li></ul>
 
 ### 271
 Q: Con ESTUDIANTE (4 filas, ids 1 a 4) y MATRICULA (matrículas de los ids 1, 2 y 3), ¿qué devuelve la semicombinación \( E \ltimes M \)?
@@ -205,8 +267,11 @@ B) 7 tuplas con 5 atributos.
 C) 3 tuplas, solo con los atributos de E.
 D) 4 tuplas con los atributos de M.
 ANS: C
-EXP: La semicombinación devuelve las tuplas de E que tienen pareja en M, solo con los atributos de E: los estudiantes 1, 2 y 3 (C).
-6 tuplas (A) es la combinación natural; 7 (B), la externa izquierda; la (D) no corresponde.
+EXP: <b>Teoría.</b> La <i>semicombinación</i> \( R \ltimes S \) devuelve las tuplas de R que tienen pareja en S, <i>solo con los atributos de R</i>. Se diferencia de la combinación natural, que añade los atributos de S, y de la externa, que conserva también las tuplas sin pareja.
+
+<b>Resolución (→ C).</b> Tienen matrícula los estudiantes 1, 2 y 3, así que salen 3 tuplas con los atributos de E.
+
+<ul><li><b>A:</b> es la combinación natural.</li><li><b>B:</b> es la externa izquierda.</li><li><b>D:</b> no corresponde.</li></ul>
 
 ### 272
 Q: R tiene grado 3 y S grado 4. ¿Qué grado tiene la equicombinación \( R \bowtie_{R.id=S.id} S \)?
@@ -215,8 +280,11 @@ B) 12
 C) 1
 D) 7
 ANS: D
-EXP: En la equicombinación aparecen las dos columnas comparadas, así que el grado es 3 + 4 = 7; la combinación natural eliminaría una y daría 6 (D).
-6 (A) es el grado de la combinación natural; 12 (B) multiplica grados; 1 (C) no tiene sentido.
+EXP: <b>Teoría.</b> En la <i>equicombinación</i>, la condición es solo de igualdad y en el resultado <i>aparecen las dos columnas comparadas</i>, así que el grado es grado(R) + grado(S). En la <i>natural</i> se elimina una de cada par repetido, así que el grado es grado(R) + grado(S) − nº de atributos comunes.
+
+<b>Resolución (→ D).</b> \( 3+4 = 7 \). Con la combinación natural serían \( 7-1 = 6 \).
+
+<ul><li><b>A:</b> es el grado de la combinación natural.</li><li><b>B:</b> multiplica los grados.</li><li><b>C:</b> no tiene sentido.</li></ul>
 
 ### 273
 Q: R(A, B, C) se divide entre S(C). ¿Qué grado tiene \( R \div S \)?
@@ -225,8 +293,11 @@ B) 2
 C) 3
 D) 4
 ANS: B
-EXP: El grado de la división es grado(R) − grado(S) = 3 − 1 = 2: el resultado tiene los atributos A y B (B).
-1 (A), 3 (C) y 4 (D) no aplican la regla de la división.
+EXP: <b>Teoría.</b> La <i>división</i> \( R \div S \) devuelve los valores de R combinados con todas las tuplas de S. El resultado conserva los atributos de R que no están en S, así que su grado es <i>grado(R) − grado(S)</i>.
+
+<b>Resolución (→ B).</b> \( 3-1 = 2 \): el resultado tiene los atributos A y B.
+
+<ul><li><b>A:</b> no aplica la regla.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 274
 Q: ¿Qué operador de SQL corresponde a la diferencia del álgebra relacional?
@@ -235,8 +306,11 @@ B) INTERSECT
 C) EXCEPT (o MINUS)
 D) CROSS JOIN
 ANS: C
-EXP: La diferencia se expresa en SQL con EXCEPT o, en algunos productos, con MINUS (C).
-UNION (A) es la unión; INTERSECT (B), la intersección; CROSS JOIN (D), el producto cartesiano.
+EXP: <b>Teoría.</b> Equivalencias entre el álgebra y SQL: unión = UNION; intersección = INTERSECT; <i>diferencia = EXCEPT o MINUS</i>; producto cartesiano = CROSS JOIN; combinación = JOIN … ON; selección = WHERE; proyección = SELECT DISTINCT. La división no tiene equivalente directo y se escribe con un doble NOT EXISTS.
+
+<b>Por qué la C.</b> EXCEPT o MINUS.
+
+<ul><li><b>A:</b> UNION es la unión.</li><li><b>B:</b> INTERSECT es la intersección.</li><li><b>D:</b> CROSS JOIN es el producto.</li></ul>
 
 ### 275
 Q: ¿Cómo puede expresarse la intersección a partir de los operadores primitivos?
@@ -245,5 +319,8 @@ B) \( R \cap S = R \cup S \)
 C) \( R \cap S = R \times S \)
 D) \( R \cap S = \pi(R) \)
 ANS: A
-EXP: La intersección es un operador derivado: equivale a \( R - (R - S) \) (A).
-La unión (B), el producto (C) y la proyección (D) no producen las tuplas comunes.
+EXP: <b>Teoría.</b> La <i>intersección</i> es un operador derivado. Se expresa con la diferencia aplicada dos veces: \( R \cap S = R - (R - S) \). \( R - S \) es lo que solo está en R; si se quita eso de R, queda lo común.
+
+<b>Por qué la A.</b> Es la expresión con primitivos.
+
+<ul><li><b>B:</b> la unión no da lo común.</li><li><b>C:</b> el producto tampoco.</li><li><b>D:</b> la proyección tampoco.</li></ul>

@@ -5,8 +5,14 @@ B) [2, 4, 1, 3, 5]
 C) [2, 5, 4, 1, 3]
 D) [1, 2, 3, 4, 5]
 ANS: A
-EXP: Se intercambia el mínimo (1) con el primer elemento (5) (A).
-La (B) es la primera pasada de la burbuja; la (C), la de inserción; la (D), la lista ya ordenada.
+EXP: <b>Teoría.</b> Primera pasada de cada método elemental:
+<i>selección</i>: busca el <i>mínimo</i> y lo intercambia con el primero;
+<i>burbuja</i>: compara parejas contiguas y lleva el mayor al final;
+<i>inserción</i>: toma el siguiente elemento y lo coloca entre los ya ordenados, como quien ordena cartas en la mano.
+
+<b>Resolución (→ A).</b> El mínimo es 1, en la posición 4. Se intercambia con el 5 y queda [1, 2, 4, 5, 3].
+
+<ul><li><b>B:</b> es la primera pasada de la burbuja.</li><li><b>C:</b> es el primer paso de la inserción.</li><li><b>D:</b> es la lista ya ordenada.</li></ul>
 
 ### 177
 Q: ¿Qué método de ordenación elemental es muy eficiente si los datos están casi ordenados?
@@ -15,8 +21,11 @@ B) Montículo.
 C) Quicksort con el primer elemento como pivote.
 D) Inserción.
 ANS: D
-EXP: En el mejor caso, la inserción es O(n), porque apenas desplaza elementos (D).
-La selección (A) hace siempre n(n − 1)/2 comparaciones; el montículo (B) es O(n log n) y no es elemental; ese quicksort (C) se acerca a su peor caso con datos ordenados.
+EXP: <b>Teoría.</b> La <i>inserción</i> es O(n²) en el caso medio y en el peor. En el <i>mejor caso</i>, con los datos ya ordenados, es <i>O(n)</i>: cada elemento se compara una vez y no se desplaza. Por eso es muy buena con datos casi ordenados. La selección hace siempre n(n − 1)/2 comparaciones.
+
+<b>Por qué la D.</b> La inserción.
+
+<ul><li><b>A:</b> la selección no aprovecha el orden previo.</li><li><b>B:</b> el montículo no es un método elemental.</li><li><b>C:</b> con datos ordenados, ese quicksort se acerca a su peor caso, O(n²).</li></ul>
 
 ### 178
 Q: ¿Cuál es la complejidad de la ordenación por mezcla en el peor caso?
@@ -25,8 +34,11 @@ B) O(n log n)
 C) O(n)
 D) O(log n)
 ANS: B
-EXP: La mezcla es O(n log n) en todos los casos (B), a cambio de memoria adicional.
-O(n²) (A) es el peor caso de quicksort y de los métodos elementales; O(n) (C) y O(log n) (D) no son posibles en una ordenación general por comparaciones.
+EXP: <b>Teoría.</b> La <i>ordenación por mezcla</i> (mergesort) divide la lista por la mitad, ordena cada mitad y las mezcla. Da log n niveles de división con un trabajo de n por nivel, así que cuesta <i>O(n log n) en todos los casos</i>, también en el peor. Además, es estable. Ningún método basado en comparaciones puede bajar de O(n log n) en el peor caso.
+
+<b>Por qué la B.</b> O(n log n).
+
+<ul><li><b>A:</b> es el peor caso de quicksort y de los métodos elementales.</li><li><b>C:</b> es imposible en el peor caso.</li><li><b>D:</b> también es imposible.</li></ul>
 
 ### 179
 Q: ¿Qué método de ordenación NO es estable?
@@ -35,8 +47,11 @@ B) Inserción.
 C) Quicksort.
 D) Mezcla.
 ANS: C
-EXP: Quicksort puede alterar el orden relativo de elementos con la misma clave (C).
-Burbuja (A), inserción (B) y mezcla (D) sí son estables.
+EXP: <b>Teoría.</b> Un método es <i>estable</i> si conserva el orden relativo de los elementos con la misma clave. Son estables la burbuja, la inserción y la mezcla. <i>No son estables</i> la selección, <i>quicksort</i> y el montículo, porque hacen intercambios a distancia.
+
+<b>Por qué la C (no estable).</b> Quicksort.
+
+<ul><li><b>A:</b> la burbuja es estable.</li><li><b>B:</b> la inserción también.</li><li><b>D:</b> la mezcla también.</li></ul>
 
 ### 180
 Q: ¿Qué complejidad tiene este fragmento?
@@ -49,8 +64,11 @@ B) O(n)
 C) O(n²)
 D) O(1)
 ANS: A
-EXP: La variable se duplica en cada vuelta, de modo que hacen falta unas \(\log_2 n\) vueltas (A).
-O(n) (B) correspondería a sumar 1 cada vez; O(n²) (C), a dos bucles anidados; el número de vueltas sí depende de n (D).
+EXP: <b>Teoría.</b> Para calcular el coste de un bucle hay que contar sus vueltas. Si la variable <i>suma</i> 1 en cada vuelta, el coste es O(n). Si <i>se multiplica por 2</i> (o se divide entre 2), hacen falta unas \(\log_2 n\) vueltas para llegar a n: el coste es <i>O(log n)</i>.
+
+<b>Resolución (→ A).</b> i vale 1, 2, 4, 8… Llega a n en unas \( \log_2 n \) vueltas.
+
+<ul><li><b>B:</b> sería si i aumentara de 1 en 1.</li><li><b>C:</b> sería con bucles anidados.</li><li><b>D:</b> el número de vueltas sí depende de n.</li></ul>
 
 ### 181
 Q: ¿Qué notación expresa la cota inferior del coste de un algoritmo?
@@ -59,8 +77,14 @@ B) Θ.
 C) Σ.
 D) Ω.
 ANS: D
-EXP: Omega es la cota inferior (D).
-O (A) es la superior; Θ (B), la ajustada, superior e inferior a la vez; Σ (C) es el símbolo del sumatorio.
+EXP: <b>Teoría.</b> Hay tres notaciones asintóticas:
+<i>O</i> (o grande): cota <i>superior</i>;
+<i>Ω</i> (omega): cota <i>inferior</i>;
+<i>Θ</i> (theta): cota <i>ajustada</i>, superior e inferior a la vez.
+
+<b>Por qué la D.</b> Ω.
+
+<ul><li><b>A:</b> O es la cota superior.</li><li><b>B:</b> Θ es la cota ajustada.</li><li><b>C:</b> Σ es el símbolo del sumatorio.</li></ul>
 
 ### 182
 Q: Un algoritmo O(n) tarda 2 segundos con 10.000 datos. ¿Cuánto tardará, aproximadamente, con 50.000?
@@ -69,8 +93,11 @@ B) 10 segundos.
 C) 2 segundos.
 D) 7 segundos.
 ANS: B
-EXP: El tamaño se multiplica por 5 y el tiempo también: 10 segundos (B).
-50 (A) sería el de un algoritmo O(n²), multiplicado por 25; 2 (C), el de uno constante; 7 (D) suma 5 en vez de multiplicar.
+EXP: <b>Teoría.</b> Si un algoritmo es O(n), el tiempo es proporcional a n: si n se multiplica por k, el tiempo también. Si es O(n²), el tiempo se multiplica por k². Si es O(1), no cambia.
+
+<b>Resolución (→ B).</b> k = 50.000/10.000 = 5, así que 2 · 5 = 10 segundos.
+
+<ul><li><b>A:</b> sería un algoritmo O(n²), multiplicado por 25.</li><li><b>C:</b> sería un algoritmo constante.</li><li><b>D:</b> suma 5 en lugar de multiplicar.</li></ul>
 
 ### 183
 Q: ¿Cómo se llama un lenguaje que admite varios paradigmas, como Python?
@@ -79,8 +106,11 @@ B) Multihilo.
 C) Multiparadigma.
 D) Multiprocesador.
 ANS: C
-EXP: Python, R, C++ y JavaScript son multiparadigma (C).
-Multiplataforma (A) se refiere a los sistemas en que funciona; multihilo (B) y multiprocesador (D), a la ejecución simultánea.
+EXP: <b>Teoría.</b> Un <i>paradigma</i> es un estilo o modelo de programación. Un lenguaje que admite varios es <i>multiparadigma</i>. Por ejemplo, Python, R, C++ y JavaScript permiten programar de forma imperativa, orientada a objetos o funcional.
+
+<b>Por qué la C.</b> Multiparadigma.
+
+<ul><li><b>A:</b> multiplataforma se refiere a los sistemas en que funciona un programa.</li><li><b>B:</b> multihilo se refiere a la ejecución simultánea.</li><li><b>D:</b> multiprocesador se refiere al hardware.</li></ul>
 
 ### 184
 Q: ¿Qué lenguaje se considera el origen de la programación orientada a objetos?
@@ -89,8 +119,11 @@ B) COBOL.
 C) Prolog.
 D) SQL.
 ANS: A
-EXP: Simula 67 introdujo las clases y los objetos, y Smalltalk consolidó el paradigma (A).
-COBOL (B) es imperativo; Prolog (C), lógico; SQL (D), declarativo.
+EXP: <b>Teoría.</b> La <i>POO</i> organiza el programa en objetos que reúnen datos y operaciones. Nació con <i>Simula 67</i> y se consolidó con Smalltalk. Lenguajes orientados a objetos actuales: Java, C#, C++ y Python.
+
+<b>Por qué la A.</b> Simula 67.
+
+<ul><li><b>B:</b> COBOL es imperativo.</li><li><b>C:</b> Prolog es lógico.</li><li><b>D:</b> SQL es declarativo.</li></ul>
 
 ### 185
 Q: «Un cuestionario tiene preguntas» expresa una relación de:
@@ -99,8 +132,13 @@ B) polimorfismo.
 C) sobrecarga.
 D) composición.
 ANS: D
-EXP: «Tiene un» es composición (D).
-La herencia (A) es «es un»; el polimorfismo (B), distintos comportamientos ante el mismo mensaje; la sobrecarga (C), varios métodos con el mismo nombre y distintos parámetros.
+EXP: <b>Teoría.</b> Hay dos relaciones entre clases que se confunden:
+<i>herencia</i>: «<i>es un</i>», por ejemplo una PreguntaLikert es una Pregunta;
+<i>composición</i>: «<i>tiene un</i>», por ejemplo un objeto contiene otros como atributos.
+
+<b>Por qué la D.</b> Composición.
+
+<ul><li><b>A:</b> la herencia es «es un».</li><li><b>B:</b> el polimorfismo es un mismo mensaje con distintos comportamientos.</li><li><b>C:</b> la sobrecarga es un mismo nombre con distintos parámetros.</li></ul>
 
 ### 186
 Q: ¿Qué método se ejecuta automáticamente al crear un objeto y lo inicializa?
@@ -109,8 +147,11 @@ B) El constructor.
 C) El método abstracto.
 D) El método estático.
 ANS: B
-EXP: En Python es <code>__init__</code> (B).
-El destructor (A) se asocia al final de la vida del objeto; un método abstracto (C) no tiene implementación; uno estático (D) no depende de una instancia.
+EXP: <b>Teoría.</b> El <i>constructor</i> es el método que <i>se ejecuta al crear el objeto y lo inicializa</i>, es decir, da valor a sus atributos. En Python se llama <code>__init__</code>. El objeto es una instancia de la clase.
+
+<b>Por qué la B.</b> El constructor.
+
+<ul><li><b>A:</b> el destructor no inicializa nada.</li><li><b>C:</b> un método abstracto no tiene implementación.</li><li><b>D:</b> un método estático no inicializa la instancia.</li></ul>
 
 ### 187
 Q: ¿Qué característica tiene una clase abstracta?
@@ -119,8 +160,11 @@ B) Es siempre la última de la jerarquía.
 C) No puede instanciarse directamente.
 D) Es lo mismo que un objeto.
 ANS: C
-EXP: Sirve de base para otras clases y puede contener métodos ya implementados (C).
-Sí puede tener métodos (A); suele estar arriba en la jerarquía, para que otras hereden de ella (B); una clase es un molde, no un objeto (D).
+EXP: <b>Teoría.</b> Una <i>clase abstracta</i> <i>no puede instanciarse</i>: sirve de base para que otras hereden de ella. Puede tener métodos ya implementados. Una <i>interfaz</i> es un contrato que enumera los métodos que deben implementarse.
+
+<b>Por qué la C.</b> No puede instanciarse directamente.
+
+<ul><li><b>A:</b> sí puede tener métodos.</li><li><b>B:</b> suele estar en lo alto de la jerarquía.</li><li><b>D:</b> una clase es un molde, no un objeto.</li></ul>
 
 ### 188
 Q: ¿Qué función de orden superior selecciona los elementos que cumplen una condición?
@@ -129,8 +173,15 @@ B) map
 C) reduce
 D) print
 ANS: A
-EXP: filter recibe una función lógica y conserva los elementos para los que es verdadera (A).
-map (B) transforma todos los elementos; reduce (C) los combina en un solo valor; print (D) los muestra.
+EXP: <b>Teoría.</b> Las <i>funciones de orden superior</i> reciben o devuelven funciones:
+<i>map</i>: aplica una función a todos los elementos;
+<i>filter</i>: <i>conserva los elementos que cumplen una condición</i>;
+<i>reduce</i>: combina los elementos en un solo valor.
+Ejemplo: <code>sum(filter(lambda n: n &gt;= 5, notas))</code>.
+
+<b>Por qué la A.</b> filter.
+
+<ul><li><b>B:</b> map transforma todos los elementos.</li><li><b>C:</b> reduce los acumula en un solo valor.</li><li><b>D:</b> print solo los muestra.</li></ul>
 
 ### 189
 Q: ¿Qué paradigma describe mejor el código VBA asociado al clic de un botón?
@@ -139,8 +190,11 @@ B) Funcional puro.
 C) Orientado a aspectos.
 D) Dirigido por eventos.
 ANS: D
-EXP: El flujo depende de los sucesos que provoca el usuario (D).
-El lógico (A) trabaja con hechos y reglas; el funcional puro (B), sin efectos laterales; el orientado a aspectos (C) separa funciones transversales, como la seguridad.
+EXP: <b>Teoría.</b> Otros paradigmas. En la programación <i>dirigida por eventos</i>, <i>el flujo depende de sucesos</i> como un clic; es lo que ocurre con VBA en formularios o con JavaScript en páginas web. La programación <i>orientada a aspectos</i> separa funciones transversales, como el registro o la seguridad.
+
+<b>Por qué la D.</b> Dirigida por eventos.
+
+<ul><li><b>A:</b> el paradigma lógico trabaja con hechos y reglas.</li><li><b>B:</b> el funcional puro no tiene efectos laterales.</li><li><b>C:</b> el orientado a aspectos separa funciones transversales.</li></ul>
 
 ### 190
 Q: ¿Qué fase del ciclo de vida responde a «cómo lo hará el sistema»?
@@ -149,8 +203,17 @@ B) Diseño.
 C) Pruebas.
 D) Mantenimiento.
 ANS: B
-EXP: El diseño define la arquitectura, los módulos, los datos y los algoritmos (B).
-El análisis (A) responde a qué debe hacer; las pruebas (C), a si funciona; el mantenimiento (D) lo conserva útil.
+EXP: <b>Teoría.</b> Cada fase del ciclo de vida responde a una pregunta:
+análisis: <i>qué</i>;
+<i>diseño</i>: <i>cómo</i>, es decir, la arquitectura, los módulos, los datos, las interfaces y los algoritmos;
+codificación: escribir el programa;
+pruebas: si funciona;
+implantación: ponerlo en uso;
+mantenimiento: conservarlo útil.
+
+<b>Por qué la B.</b> El diseño.
+
+<ul><li><b>A:</b> el análisis responde a qué debe hacer.</li><li><b>C:</b> las pruebas responden a si funciona.</li><li><b>D:</b> el mantenimiento lo conserva útil.</li></ul>
 
 ### 191
 Q: Reorganizar el código para que sea más claro, sin que haya aparecido ningún error, es mantenimiento:
@@ -159,8 +222,15 @@ B) adaptativo.
 C) preventivo.
 D) perfectivo.
 ANS: C
-EXP: Busca evitar problemas futuros (C).
-El correctivo (A) arregla errores; el adaptativo (B) responde a cambios del entorno; el perfectivo (D) añade o mejora funciones pedidas por los usuarios.
+EXP: <b>Teoría.</b> Tipos de mantenimiento según el motivo:
+<i>correctivo</i>: hay un error;
+<i>adaptativo</i>: ha cambiado el entorno;
+<i>perfectivo</i>: se piden funciones nuevas;
+<i>preventivo</i>: se quieren <i>evitar problemas futuros</i>, por ejemplo reorganizando el código para que sea más claro.
+
+<b>Por qué la C.</b> Preventivo.
+
+<ul><li><b>A:</b> no hay ningún error.</li><li><b>B:</b> el entorno no ha cambiado.</li><li><b>D:</b> no se ha pedido ninguna función.</li></ul>
 
 ### 192
 Q: ¿Qué modelo de ciclo de vida asocia a cada fase de desarrollo un nivel de prueba?
@@ -169,8 +239,15 @@ B) El de prototipos.
 C) El incremental.
 D) El ágil.
 ANS: A
-EXP: La rama izquierda de la V define las pruebas de la derecha (A).
-Los prototipos (B) aclaran requisitos; el incremental (C) entrega por partes; el ágil (D) trabaja en iteraciones cortas.
+EXP: <b>Teoría.</b> Modelos de ciclo de vida:
+<i>en V</i>: variante de la cascada en la que <i>a cada fase de desarrollo le corresponde un nivel de prueba</i>; por ejemplo, el análisis se valida con las pruebas de aceptación;
+<i>prototipos</i>: sirven para aclarar los requisitos;
+<i>incremental</i>: entrega el producto por partes que funcionan;
+<i>espiral</i>: introduce el análisis de riesgos.
+
+<b>Por qué la A.</b> El modelo en V.
+
+<ul><li><b>B:</b> los prototipos aclaran los requisitos.</li><li><b>C:</b> el incremental entrega por partes.</li><li><b>D:</b> el ágil trabaja en iteraciones cortas.</li></ul>
 
 ### 193
 Q: ¿Cuánto dura como máximo un sprint de Scrum?
@@ -179,8 +256,17 @@ B) Seis meses.
 C) Lo que decida el cliente en cada momento.
 D) Un mes.
 ANS: D
-EXP: El sprint tiene una duración fija de un mes o menos (D).
-Un día (A) es el ritmo de la Daily Scrum; seis meses (B) supera el límite; la duración no cambia sobre la marcha (C).
+EXP: <b>Teoría.</b> Eventos de <i>Scrum</i>:
+<i>sprint</i>: dura como máximo <i>un mes</i>;
+planificación;
+<i>Daily Scrum</i>: 15 minutos cada día;
+revisión;
+retrospectiva.
+La duración del sprint es fija y no se alarga sobre la marcha.
+
+<b>Por qué la D.</b> Un mes.
+
+<ul><li><b>A:</b> un día es el ritmo de la Daily Scrum.</li><li><b>B:</b> seis meses supera el límite.</li><li><b>C:</b> la duración no depende del cliente.</li></ul>
 
 ### 194
 Q: ¿Cuál de estos es un artefacto de Scrum?
@@ -189,8 +275,14 @@ B) El Product Backlog.
 C) El Scrum Master.
 D) La Daily Scrum.
 ANS: B
-EXP: Los artefactos son Product Backlog, Sprint Backlog e incremento (B).
-La retrospectiva (A) y la Daily Scrum (D) son eventos; el Scrum Master (C), una responsabilidad.
+EXP: <b>Teoría.</b> Hay tres tipos de elementos en Scrum:
+<i>responsabilidades</i>: Product Owner, Scrum Master y Developers;
+<i>eventos</i>: sprint, planificación, Daily Scrum, revisión y retrospectiva;
+<i>artefactos</i>: <i>Product Backlog</i>, Sprint Backlog e incremento.
+
+<b>Por qué la B.</b> El Product Backlog.
+
+<ul><li><b>A:</b> la retrospectiva es un evento.</li><li><b>C:</b> el Scrum Master es una responsabilidad.</li><li><b>D:</b> la Daily Scrum es un evento.</li></ul>
 
 ### 195
 Q: En Métrica v3, ¿qué proceso corresponde a la sigla EVS?
@@ -199,8 +291,17 @@ B) Entrega y verificación del sistema.
 C) Estudio de viabilidad del sistema.
 D) Entorno de seguridad.
 ANS: C
-EXP: EVS es el primer subproceso del desarrollo: el estudio de viabilidad (C).
-Las opciones (A) y (B) no son procesos de Métrica v3; la seguridad (D) es una de sus interfaces de apoyo.
+EXP: <b>Teoría.</b> Procesos de desarrollo de Métrica v3:
+<i>EVS</i>: estudio de viabilidad del sistema;
+ASI: análisis;
+DSI: diseño;
+CSI: construcción;
+IAS: implantación y aceptación.
+Las cuatro interfaces de apoyo son la gestión de proyectos, la seguridad, la calidad y la configuración.
+
+<b>Por qué la C.</b> Estudio de viabilidad del sistema.
+
+<ul><li><b>A:</b> no es un proceso de Métrica.</li><li><b>B:</b> tampoco.</li><li><b>D:</b> la seguridad es una interfaz, no un proceso.</li></ul>
 
 ### 196
 Q: ¿Cuál es el conjunto de valores límite más adecuado para una edad válida de 18 a 99 años?
@@ -209,8 +310,11 @@ B) 18, 50 y 99.
 C) 0, 50 y 120.
 D) 20, 30, 40 y 50.
 ANS: A
-EXP: Se prueban los valores de la frontera y los inmediatos a ambos lados (A).
-La (B) no incluye valores no válidos; la (C) usa valores lejanos, propios de las clases de equivalencia; la (D) solo prueba valores interiores.
+EXP: <b>Teoría.</b> La técnica de <i>valores límite</i> es de caja negra y parte de que los errores se concentran en las fronteras. Se prueba <i>cada frontera y los valores justo a ambos lados</i>. Las <i>clases de equivalencia</i>, en cambio, usan un valor representativo de cada grupo.
+
+<b>Resolución (→ A).</b> Frontera 18: 17, 18 y 19. Frontera 99: 98, 99 y 100.
+
+<ul><li><b>B:</b> no incluye valores no válidos.</li><li><b>C:</b> son valores de clases de equivalencia, lejos de las fronteras.</li><li><b>D:</b> solo prueba valores interiores.</li></ul>
 
 ### 197
 Q: Un grafo de flujo tiene 11 aristas y 9 nodos. ¿Cuál es su complejidad ciclomática?
@@ -219,8 +323,14 @@ B) 20.
 C) 3.
 D) 4.
 ANS: D
-EXP: V(G) = A − N + 2 = 11 − 9 + 2 = 4 (D).
-2 (A) olvida sumar 2; 20 (B) suma aristas y nodos; 3 (C) es el número de decisiones, P, porque V(G) = P + 1.
+EXP: <b>Teoría.</b> La complejidad ciclomática de McCabe se calcula de dos formas:
+<i>\(V(G) = A - N + 2\)</i>, con A aristas y N nodos del grafo;
+\(V(G) = P + 1\), con P decisiones.
+Es el número de caminos independientes y, por tanto, de pruebas mínimas.
+
+<b>Resolución (→ D).</b> \( 11 - 9 + 2 = 4 \).
+
+<ul><li><b>A:</b> olvida sumar 2.</li><li><b>B:</b> suma aristas y nodos.</li><li><b>C:</b> es el número de decisiones, P.</li></ul>
 
 ### 198
 Q: «¿Estamos construyendo el producto correctamente?» es la pregunta de:
@@ -229,8 +339,11 @@ B) la verificación.
 C) el análisis de riesgos.
 D) la refactorización.
 ANS: B
-EXP: La verificación comprueba que se cumple la especificación (B).
-La validación (A) pregunta si es el producto correcto; el análisis de riesgos (C) es propio del modelo en espiral; refactorizar (D) es mejorar la estructura interna.
+EXP: <b>Teoría.</b> La <i>verificación</i> pregunta si construimos el producto <i>correctamente</i>, es decir, si cumple la especificación. La <i>validación</i> pregunta si construimos el producto <i>correcto</i>, es decir, si satisface al usuario.
+
+<b>Por qué la B.</b> La verificación.
+
+<ul><li><b>A:</b> la validación pregunta si es el producto correcto.</li><li><b>C:</b> el análisis de riesgos es propio del modelo en espiral.</li><li><b>D:</b> refactorizar es mejorar la estructura del código.</li></ul>
 
 ### 199
 Q: ¿Qué documentación corresponde a un manual de usuario?
@@ -239,8 +352,13 @@ B) Código fuente.
 C) Externa.
 D) Automática.
 ANS: C
-EXP: Está fuera del código, como las especificaciones y el manual técnico (C).
-La interna (A) son los comentarios, los nombres y el sangrado; el código (B) es el producto que se documenta; «automática» (D) no es una de las dos clases.
+EXP: <b>Teoría.</b> Hay dos clases de documentación:
+<i>interna</i>: dentro del código, como los comentarios, los nombres significativos y el sangrado;
+<i>externa</i>: fuera del código, como las especificaciones, el diseño, el manual técnico y el <i>manual de usuario</i>.
+
+<b>Por qué la C.</b> Externa.
+
+<ul><li><b>A:</b> la interna está dentro del código.</li><li><b>B:</b> el código es lo que se documenta, no la documentación.</li><li><b>D:</b> «automática» no es una de las dos clases.</li></ul>
 
 ### 200
 Q: ¿Qué escribe este programa en Python?
@@ -255,5 +373,10 @@ B) 4
 C) 7
 D) 22
 ANS: A
-EXP: Recorre la lista y conserva el mayor valor encontrado: 9 (A).
-4 (B) es el valor inicial; 7 (C), el último elemento; 22 (D), la suma.
+EXP: <b>Teoría.</b> Para buscar el <i>máximo</i> de una lista, se toma el primer elemento como máximo provisional. Después se recorre la lista y, si un elemento es mayor, se actualiza el máximo. Es un recorrido O(n).
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>m = 4.</li><li>x = 4: no es mayor. x = 9: es mayor, así que m = 9.</li><li>x = 2 y x = 7: ninguno supera a 9.</li><li>Se imprime 9.</li></ol>
+
+<ul><li><b>B:</b> es el valor inicial.</li><li><b>C:</b> es el último elemento.</li><li><b>D:</b> es la suma de todos.</li></ul>

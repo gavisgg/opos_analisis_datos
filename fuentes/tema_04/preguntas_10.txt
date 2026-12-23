@@ -5,8 +5,11 @@ B) Un fallo del soporte: se pierde todo lo almacenado.
 C) Un fallo de la transacción: solo se pierde un error lógico.
 D) Un fallo de diseño: se pierde el esquema.
 ANS: A
-EXP: La caída del servidor o el corte de luz es un fallo del sistema, en el que se pierde la memoria principal pero no el disco (A).
-El fallo del soporte (B) es la rotura del disco; el de transacción (C), un error lógico o un interbloqueo; el «fallo de diseño» (D) no es una categoría de la recuperación.
+EXP: <b>Teoría.</b> Hay tres tipos de fallo. El <i>de transacción</i> es un error lógico o un interbloqueo. El <i>del sistema</i> es una caída del servidor o un corte de luz: se pierde la memoria principal, pero no el disco. El <i>del soporte</i> es la rotura del disco: se pierde lo almacenado y hay que restaurar la copia y rehacer con el diario.
+
+<b>Por qué la A.</b> Un corte de luz es un fallo del sistema y se pierde la memoria.
+
+<ul><li><b>B:</b> el fallo del soporte es la rotura del disco.</li><li><b>C:</b> el de transacción es un error lógico.</li><li><b>D:</b> el «fallo de diseño» no es una categoría.</li></ul>
 
 ### 227
 Q: ¿Qué copia de seguridad guarda lo cambiado desde la última copia de cualquier tipo?
@@ -15,8 +18,11 @@ B) La incremental
 C) La diferencial
 D) La espejo
 ANS: B
-EXP: La incremental guarda lo cambiado desde la última copia de cualquier tipo, y la diferencial, lo cambiado desde la última completa (B).
-La completa (A) guarda toda la base; la diferencial (C) se refiere solo a la última completa; la «espejo» (D) no figura en el tema.
+EXP: <b>Teoría.</b> Tipos de copia de seguridad. La <i>completa</i> guarda toda la base. La <i>diferencial</i> guarda lo cambiado desde la última <i>completa</i>. La <i>incremental</i> guarda lo cambiado desde la última copia <i>de cualquier tipo</i>.
+
+<b>Por qué la B.</b> Desde cualquier copia: incremental.
+
+<ul><li><b>A:</b> la completa lo guarda todo.</li><li><b>C:</b> la diferencial solo parte de la completa.</li><li><b>D:</b> la «espejo» no figura en el tema.</li></ul>
 
 ### 228
 Q: ¿Para qué sirven los puntos de control (checkpoints) en la recuperación?
@@ -25,8 +31,11 @@ B) Para crear índices.
 C) Para que, tras un fallo, solo haya que revisar el diario desde el último punto de control.
 D) Para conceder permisos a los usuarios.
 ANS: C
-EXP: En un punto de control el SGBD vuelca a disco lo pendiente y lo anota en el diario, de modo que la recuperación parte de ese punto (C).
-No cifran el diario (A), no crean índices (B) ni gestionan permisos (D).
+EXP: <b>Teoría.</b> En un <i>punto de control</i> (checkpoint), el SGBD vuelca a disco todo lo pendiente y lo anota en el diario. Así, tras un fallo, <i>solo hay que revisar el diario desde el último punto de control</i>, y no desde el principio.
+
+<b>Por qué la C.</b> Acotan la recuperación.
+
+<ul><li><b>A:</b> no cifran el diario.</li><li><b>B:</b> no crean índices.</li><li><b>D:</b> no gestionan permisos.</li></ul>
 
 ### 229
 Q: Tras una caída del sistema, ¿qué información usa el gestor de recuperación para deshacer (undo) los cambios de las transacciones no confirmadas?
@@ -35,8 +44,11 @@ B) El diccionario de datos
 C) El esquema externo
 D) La imagen anterior
 ANS: D
-EXP: Para deshacer (recuperación hacia atrás) se usan las imágenes anteriores; para rehacer (hacia delante), las posteriores (D).
-La imagen posterior (A) sirve para rehacer; el diccionario (B) y el esquema externo (C) no contienen valores de los datos.
+EXP: <b>Teoría.</b> El diario guarda para cada cambio la <i>imagen anterior</i> (el valor antiguo) y la <i>posterior</i> (el nuevo). <i>Deshacer</i> (undo, hacia atrás) repone las imágenes anteriores de lo no confirmado. <i>Rehacer</i> (redo, hacia delante) aplica las imágenes posteriores de lo confirmado.
+
+<b>Por qué la D.</b> Para deshacer hay que volver al valor antiguo: la imagen anterior.
+
+<ul><li><b>A:</b> la imagen posterior sirve para rehacer.</li><li><b>B:</b> el diccionario no guarda valores de los datos.</li><li><b>C:</b> el esquema externo tampoco.</li></ul>
 
 ### 230
 Q: ¿Qué control de acceso asigna permisos según niveles de clasificación de los datos y de los usuarios?
@@ -45,8 +57,11 @@ B) El control de acceso discrecional (DAC)
 C) La auditoría
 D) La compactación
 ANS: A
-EXP: El MAC funciona por niveles de clasificación; el DAC, mediante privilegios sobre objetos concedidos con GRANT y retirados con REVOKE (A).
-El DAC (B) no usa niveles; la auditoría (C) registra quién hace qué; la compactación (D) es mantenimiento.
+EXP: <b>Teoría.</b> Hay dos tipos de autorización. El <i>DAC</i> (discrecional) usa privilegios sobre objetos, que se conceden con GRANT y se retiran con REVOKE, normalmente agrupados en roles. El <i>MAC</i> (obligatorio) usa niveles de clasificación. La seguridad se completa con autenticación, vistas, cifrado y auditoría.
+
+<b>Por qué la A.</b> Niveles de clasificación: MAC.
+
+<ul><li><b>B:</b> el DAC usa privilegios, no niveles.</li><li><b>C:</b> la auditoría registra quién hace qué.</li><li><b>D:</b> la compactación es mantenimiento.</li></ul>
 
 ### 231
 Q: ¿Qué son los disparadores (triggers)?
@@ -55,8 +70,11 @@ B) Procedimientos que se ejecutan automáticamente ante una inserción, modifica
 C) Índices de árbol B.
 D) Vistas materializadas.
 ANS: B
-EXP: Los disparadores son procedimientos que el SGBD ejecuta automáticamente ante inserciones, modificaciones o borrados, y ayudan a garantizar la integridad (B).
-No son copias (A), índices (C) ni vistas (D).
+EXP: <b>Teoría.</b> La integridad se garantiza con restricciones declaradas en el esquema (de dominio/CHECK, NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY) y con <i>disparadores</i> (triggers). Un disparador es un procedimiento que se ejecuta automáticamente ante una inserción, modificación o borrado. En Access, su equivalente es la macro de datos.
+
+<b>Por qué la B.</b> Es la definición.
+
+<ul><li><b>A:</b> no son copias de seguridad.</li><li><b>C:</b> no son índices.</li><li><b>D:</b> no son vistas.</li></ul>
 
 ### 232
 Q: En una arquitectura cliente-servidor de dos capas, si la mayor parte del proceso recae en el cliente se habla de:
@@ -65,8 +83,11 @@ B) servidor de aplicaciones.
 C) cliente pesado (fat client).
 D) arquitectura centralizada.
 ANS: C
-EXP: Si la mayor parte del proceso recae en el cliente es un cliente pesado; si recae en el servidor, un cliente ligero (C).
-El cliente ligero (A) es lo contrario; el servidor de aplicaciones (B) aparece en tres capas; la centralizada (D) usa terminales sin proceso.
+EXP: <b>Teoría.</b> En la arquitectura cliente-servidor de dos capas, el cliente inicia la comunicación y el servidor responde. Si el proceso recae sobre todo en el cliente, es un <i>cliente pesado</i> (fat client). Si recae en el servidor, es un <i>cliente ligero</i> (thin client).
+
+<b>Por qué la C.</b> Proceso en el cliente: cliente pesado.
+
+<ul><li><b>A:</b> el ligero es lo contrario.</li><li><b>B:</b> el servidor de aplicaciones es propio de las tres capas.</li><li><b>D:</b> la centralizada usa terminales sin proceso.</li></ul>
 
 ### 233
 Q: En una base de datos distribuida, ¿qué significa la «transparencia de distribución»?
@@ -75,8 +96,11 @@ B) Que los datos están cifrados.
 C) Que no hay réplicas.
 D) Que, aunque los datos estén repartidos entre varios nodos, se presenta al usuario como una sola base de datos.
 ANS: D
-EXP: La base distribuida reparte los datos entre nodos con su propio SGBD, pero se presenta al usuario como una sola (D).
-Que todos usen el mismo SGBD (A) la hace homogénea; el cifrado (B) y la ausencia de réplicas (C) no definen la transparencia.
+EXP: <b>Teoría.</b> Una base de datos <i>distribuida</i> se reparte entre varios nodos, cada uno con su SGBD, pero se presenta al usuario como una sola: eso es la <i>transparencia de distribución</i>. Los datos pueden estar fragmentados y replicados. Es homogénea si todos los nodos usan el mismo SGBD y heterogénea si no.
+
+<b>Por qué la D.</b> Es la definición.
+
+<ul><li><b>A:</b> eso la hace homogénea.</li><li><b>B:</b> el cifrado no define la transparencia.</li><li><b>C:</b> puede haber réplicas.</li></ul>
 
 ### 234
 Q: ¿Cómo puede Access trabajar con datos guardados en un servidor SQL Server?
@@ -85,8 +109,11 @@ B) Actuando como cliente (front-end) y vinculando sus tablas mediante ODBC.
 C) Convirtiéndose en un SGBD cliente-servidor.
 D) Solo importando una copia mensual.
 ANS: B
-EXP: Access no es un SGBD cliente-servidor, pero puede actuar como cliente de un servidor como SQL Server vinculando sus tablas por ODBC (B).
-La (A) es falsa; Access no se convierte en servidor (C); no está limitado a importar copias (D).
+EXP: <b>Teoría.</b> Access es un SGBD de escritorio basado en ficheros compartidos: <i>no es cliente-servidor</i>. Pero puede actuar como <i>cliente (front-end)</i> de un servidor como SQL Server, vinculando sus tablas mediante <i>ODBC</i>.
+
+<b>Por qué la B.</b> Como front-end, con tablas vinculadas por ODBC.
+
+<ul><li><b>A:</b> sí puede hacerlo.</li><li><b>C:</b> Access no se convierte en servidor.</li><li><b>D:</b> no está limitado a importar copias.</li></ul>
 
 ### 235
 Q: ¿Cuál de los siguientes SGBD es de código abierto?
@@ -95,8 +122,11 @@ B) Microsoft SQL Server
 C) PostgreSQL
 D) IBM Db2
 ANS: C
-EXP: Por su licencia, PostgreSQL, MySQL/MariaDB y SQLite son de código abierto (C).
-Oracle (A), SQL Server (B) y Db2 (D) son propietarios, igual que Access.
+EXP: <b>Teoría.</b> Los SGBD se clasifican también por su licencia. Son <i>propietarios</i> Oracle, SQL Server, Db2 y Access. Son <i>de código abierto</i> PostgreSQL, MySQL/MariaDB y SQLite.
+
+<b>Por qué la C.</b> PostgreSQL es de código abierto.
+
+<ul><li><b>A:</b> Oracle es propietario.</li><li><b>B:</b> SQL Server también.</li><li><b>D:</b> Db2 también.</li></ul>
 
 ### 236
 Q: ¿Cuáles son las tres componentes de todo modelo de datos?
@@ -105,8 +135,11 @@ B) Una parte estática o estructural, una parte dinámica (operadores) y las reg
 C) Hardware, software y personas.
 D) Esquema externo, conceptual e interno.
 ANS: B
-EXP: Todo modelo de datos tiene estructuras y restricciones (parte estática), operadores (parte dinámica) y reglas de integridad (B).
-La (A) describe una tabla; la (C), componentes de un sistema de información; la (D), los niveles ANSI/SPARC.
+EXP: <b>Teoría.</b> Todo modelo de datos tiene tres componentes. La parte <i>estática</i> o estructural: los objetos y las restricciones. La parte <i>dinámica</i>: los operadores para consultar y actualizar, como el álgebra relacional. Y las <i>reglas de integridad</i>.
+
+<b>Por qué la B.</b> Parte estática, parte dinámica e integridad.
+
+<ul><li><b>A:</b> describe una tabla.</li><li><b>C:</b> son componentes de un sistema de información.</li><li><b>D:</b> son los niveles ANSI/SPARC.</li></ul>
 
 ### 237
 Q: ¿A qué tipo de modelo de datos pertenecen los diagramas de clases UML?
@@ -115,8 +148,11 @@ B) A los modelos lógicos
 C) A los modelos físicos
 D) A los modelos NoSQL
 ANS: A
-EXP: Los modelos conceptuales, como el E/R y los diagramas de clases UML, describen la realidad con independencia del SGBD (A).
-Los lógicos (B) son el jerárquico, el red, el relacional y el OO; los físicos (C) dependen del producto; NoSQL (D) es una familia de SGBD.
+EXP: <b>Teoría.</b> Los modelos se clasifican por su nivel de abstracción. Los <i>conceptuales</i> (E/R, diagramas de clases UML) son independientes del SGBD. Los <i>lógicos</i> (jerárquico, en red, relacional, OO) dependen del tipo de SGBD. Los <i>físicos</i> dependen del producto concreto.
+
+<b>Por qué la A.</b> UML es un modelo conceptual.
+
+<ul><li><b>B:</b> los lógicos son el jerárquico, el de red, el relacional y el OO.</li><li><b>C:</b> los físicos dependen del producto.</li><li><b>D:</b> NoSQL es una familia de SGBD.</li></ul>
 
 ### 238
 Q: ¿Qué inconveniente tiene el modelo jerárquico al borrar un registro padre?
@@ -125,8 +161,11 @@ B) Borra también a sus hijos.
 C) Convierte a los hijos en raíz.
 D) Duplica al padre.
 ANS: B
-EXP: En el modelo jerárquico, borrar un padre borra a sus hijos; además el acceso debe empezar por la raíz y no representa bien las relaciones N:M (B).
-Las opciones (A), (C) y (D) no describen el comportamiento del modelo jerárquico.
+EXP: <b>Teoría.</b> El <i>modelo jerárquico</i> (años sesenta, IMS) organiza los datos en árbol: relaciones padre-hijo 1:N, con un solo padre por hijo. Tiene tres inconvenientes: no representa bien las N:M, el acceso empieza siempre por la raíz y <i>borrar un padre borra a sus hijos</i>.
+
+<b>Por qué la B.</b> Borra también a los hijos.
+
+<ul><li><b>A:</b> sí permite borrarlo.</li><li><b>C:</b> no convierte a los hijos en raíz.</li><li><b>D:</b> no duplica al padre.</li></ul>
 
 ### 239
 Q: En el modelo en red de CODASYL, ¿cómo se llama la estructura básica que une un registro propietario con varios registros miembro?
@@ -135,8 +174,11 @@ B) Árbol
 C) Conjunto (set)
 D) Documento
 ANS: C
-EXP: La estructura básica del modelo en red es el conjunto (set), que une un registro propietario con varios miembros (C).
-La tupla (A) es la fila relacional; el árbol (B), la estructura jerárquica; el documento (D), la unidad de las bases documentales.
+EXP: <b>Teoría.</b> El <i>modelo en red</i> (CODASYL/DBTG, 1971) organiza los registros en un grafo, y un hijo puede tener varios padres. Su estructura básica es el <i>conjunto (set)</i>, que une un registro <i>propietario</i> con varios <i>miembros</i>. El programador navega por punteros.
+
+<b>Por qué la C.</b> El conjunto (set).
+
+<ul><li><b>A:</b> la tupla es la fila relacional.</li><li><b>B:</b> el árbol es la estructura jerárquica.</li><li><b>D:</b> el documento es la unidad de las bases documentales.</li></ul>
 
 ### 240
 Q: ¿Qué rasgo tienen las bases de datos orientadas a objetos respecto de la identidad de los objetos?
@@ -145,8 +187,11 @@ B) No tienen identidad.
 C) Los identifican por su posición en el disco.
 D) Cada objeto tiene un identificador (OID) independiente de sus valores.
 ANS: D
-EXP: Las bases OO almacenan objetos con atributos y métodos, organizados en clases con herencia y con una identidad de objeto (OID) independiente de sus valores (D).
-La clave primaria (A) es propia del modelo relacional; las opciones (B) y (C) no describen el modelo OO.
+EXP: <b>Teoría.</b> Las bases de datos <i>orientadas a objetos</i> (estándar ODMG, lenguaje OQL) almacenan objetos que encapsulan datos y métodos, organizados en clases con herencia. Cada objeto tiene una <i>identidad (OID)</i> independiente de sus valores. Son adecuadas para datos complejos como CAD o multimedia.
+
+<b>Por qué la D.</b> El OID es independiente de los valores.
+
+<ul><li><b>A:</b> la clave primaria es propia del modelo relacional.</li><li><b>B:</b> sí tienen identidad.</li><li><b>C:</b> no depende de la posición en el disco.</li></ul>
 
 ### 241
 Q: ¿Qué estándar incorporó a SQL los rasgos objeto-relacionales, como los tipos definidos por el usuario y la herencia de tablas?
@@ -155,8 +200,11 @@ B) ODMG
 C) CODASYL
 D) ANSI/SPARC
 ANS: A
-EXP: Los SGBD objeto-relacionales siguen el estándar SQL:1999, que añade tipos definidos por el usuario, herencia y tipos complejos (A).
-ODMG (B) es el estándar de las bases OO puras; CODASYL (C), del modelo en red; ANSI/SPARC (D), una arquitectura.
+EXP: <b>Teoría.</b> Los SGBD <i>objeto-relacionales</i> (PostgreSQL, Oracle) siguen el estándar <i>SQL:1999</i>. Añaden al modelo relacional tipos definidos por el usuario, herencia de tablas y tipos complejos. Las bases OO puras siguen ODMG.
+
+<b>Por qué la A.</b> SQL:1999.
+
+<ul><li><b>B:</b> ODMG es el estándar de las bases OO puras.</li><li><b>C:</b> CODASYL es el modelo en red.</li><li><b>D:</b> ANSI/SPARC es una arquitectura.</li></ul>
 
 ### 242
 Q: ¿Qué significan las propiedades BASE asociadas a muchos sistemas NoSQL?
@@ -165,8 +213,11 @@ B) Basically Available, Soft state, Eventual consistency (coherencia eventual).
 C) Backup, Audit, Security, Encryption.
 D) Bloqueo, aislamiento, seriabilidad y equilibrio.
 ANS: B
-EXP: Muchos sistemas NoSQL renuncian a ACID completo a favor de la disponibilidad: básicamente disponibles, estado flexible y coherencia eventual (B).
-La (A) es ACID; las opciones (C) y (D) son inventadas.
+EXP: <b>Teoría.</b> Los sistemas NoSQL suelen renunciar a las garantías ACID completas a favor de la disponibilidad. Siguen las propiedades <i>BASE</i>: <i>Basically Available</i>, <i>Soft state</i> y <i>Eventual consistency</i> (coherencia eventual).
+
+<b>Por qué la B.</b> Es el significado de BASE.
+
+<ul><li><b>A:</b> es ACID.</li><li><b>C:</b> es inventada.</li><li><b>D:</b> también es inventada.</li></ul>
 
 ### 243
 Q: Redis y Amazon DynamoDB son ejemplos de bases de datos NoSQL de tipo:
@@ -175,8 +226,11 @@ B) de grafos.
 C) clave-valor.
 D) de columnas.
 ANS: C
-EXP: Redis y DynamoDB guardan pares (clave, valor) a los que se accede solo por la clave (C).
-Las documentales (A) son MongoDB o CouchDB; las de grafos (B), Neo4j; las de columnas (D), Cassandra o HBase.
+EXP: <b>Teoría.</b> En las bases <i>clave-valor</i>, el valor es opaco para el sistema y solo se accede por la clave. Ejemplos: <i>Redis</i> y <i>DynamoDB</i>. Otras familias: documentales (MongoDB, CouchDB), de columnas (Cassandra, HBase) y de grafos (Neo4j).
+
+<b>Por qué la C.</b> Clave-valor.
+
+<ul><li><b>A:</b> las documentales son MongoDB y CouchDB.</li><li><b>B:</b> la de grafos es Neo4j.</li><li><b>D:</b> las de columnas son Cassandra y HBase.</li></ul>
 
 ### 244
 Q: ¿Cómo se titulaba el artículo de 1970 en que Codd propuso el modelo relacional?
@@ -185,8 +239,11 @@ B) A Relational Model of Data for Large Shared Data Banks
 C) Building the Data Warehouse
 D) Twelve Rules for a Relational Database
 ANS: B
-EXP: Codd publicó en 1970 «A Relational Model of Data for Large Shared Data Banks» (B).
-El modelo E/R (A) es de Chen; el almacén de datos (C) se asocia a Inmon; las reglas (D) son de 1985.
+EXP: <b>Teoría.</b> Codd (IBM) propuso el modelo relacional en <i>1970</i> con el artículo <i>A Relational Model of Data for Large Shared Data Banks</i>. Los datos se organizan en relaciones (tablas) y se asocian por valores comunes, no por punteros.
+
+<b>Por qué la B.</b> Es el título del artículo.
+
+<ul><li><b>A:</b> el modelo E/R es de Chen.</li><li><b>C:</b> el almacén de datos se asocia a Inmon.</li><li><b>D:</b> las reglas son de 1985.</li></ul>
 
 ### 245
 Q: En el modelo E/R, ¿qué diferencia el tipo de entidad de la ocurrencia?
@@ -195,8 +252,11 @@ B) El tipo es un atributo y la ocurrencia, una relación.
 C) El tipo es la clase (ESTUDIANTE) y la ocurrencia, un ejemplar concreto (la estudiante Ana Pérez).
 D) El tipo es la clave y la ocurrencia, el dominio.
 ANS: C
-EXP: El tipo de entidad es la clase y la ocurrencia o ejemplar, cada objeto concreto de esa clase (C).
-Las opciones (A), (B) y (D) confunden conceptos distintos del modelo.
+EXP: <b>Teoría.</b> En el modelo E/R se distingue entre el <i>tipo de entidad</i>, que es la clase (ESTUDIANTE), y la <i>ocurrencia</i> o ejemplar, que es cada objeto concreto (la estudiante Ana Pérez). Es la misma distinción que hay entre esquema e instancia.
+
+<b>Por qué la C.</b> La clase frente al ejemplar.
+
+<ul><li><b>A:</b> sí hay diferencia.</li><li><b>B:</b> confunde los conceptos.</li><li><b>D:</b> también.</li></ul>
 
 ### 246
 Q: La dirección formada por calle, número y código postal es, en el modelo E/R, un atributo:
@@ -205,8 +265,11 @@ B) multivaluado.
 C) derivado.
 D) identificador.
 ANS: A
-EXP: Un atributo compuesto se divide en partes con significado propio, como la dirección (A).
-El multivaluado (B) tiene varios valores; el derivado (C) se calcula; el identificador (D) distingue cada ocurrencia.
+EXP: <b>Teoría.</b> Tipos de atributo. El <i>compuesto</i> se divide en partes con significado propio; al pasar a tablas, da una columna por componente. El <i>multivaluado</i> tiene varios valores. El <i>derivado</i> se calcula a partir de otros. El <i>identificador</i> distingue cada ocurrencia.
+
+<b>Por qué la A.</b> Calle, número y CP: compuesto.
+
+<ul><li><b>B:</b> el multivaluado tiene varios valores.</li><li><b>C:</b> el derivado se calcula.</li><li><b>D:</b> el identificador distingue cada ocurrencia.</li></ul>
 
 ### 247
 Q: En la notación de Chen, ¿cómo se representa un atributo derivado, como la edad?
@@ -215,8 +278,11 @@ B) Con un rombo
 C) Con un triángulo
 D) Con una elipse discontinua
 ANS: D
-EXP: El atributo derivado se dibuja con una elipse discontinua, y el multivaluado, con una elipse doble (D).
-La elipse doble (A) es el multivaluado; el rombo (B), una relación; el triángulo (C), una jerarquía.
+EXP: <b>Teoría.</b> Símbolos de los atributos en la notación de Chen: elipse (atributo), <i>elipse doble</i> (multivaluado), <i>elipse discontinua</i> (derivado), nombre subrayado (clave). La relación es un rombo y la jerarquía, un triángulo.
+
+<b>Por qué la D.</b> Elipse discontinua.
+
+<ul><li><b>A:</b> la elipse doble es el multivaluado.</li><li><b>B:</b> el rombo es una relación.</li><li><b>C:</b> el triángulo es una jerarquía.</li></ul>
 
 ### 248
 Q: PROFESOR tiene dos claves candidatas, {dni} y {email_institucional}, y se elige {dni} como primaria. ¿Qué es {email_institucional}?
@@ -225,8 +291,11 @@ B) Una superclave no mínima
 C) Una clave alternativa (o secundaria)
 D) Un atributo derivado
 ANS: C
-EXP: Las claves candidatas no elegidas como primaria son claves alternativas o secundarias (C).
-No es clave ajena (A), porque no referencia otra tabla; es mínima (B); no se calcula (D).
+EXP: <b>Teoría.</b> Entre las <i>claves candidatas</i> se elige una como <i>primaria</i>. Las demás son <i>claves alternativas</i> o secundarias. Todas son mínimas. Una clave ajena, en cambio, referencia la clave de otra tabla.
+
+<b>Por qué la C.</b> Es una candidata no elegida: clave alternativa.
+
+<ul><li><b>A:</b> no referencia otra tabla.</li><li><b>B:</b> es mínima.</li><li><b>D:</b> no se calcula.</li></ul>
 
 ### 249
 Q: La nota de un estudiante en una asignatura, en el modelo E/R, pertenece:
@@ -235,8 +304,11 @@ B) a la entidad ASIGNATURA.
 C) a la relación «se matricula», como atributo propio de la relación.
 D) a ninguna, porque es un dato derivado.
 ANS: C
-EXP: Una relación puede tener atributos propios: la nota pertenece a la matrícula de un estudiante en una asignatura, no a uno solo de ellos (C).
-Las opciones (A) y (B) la asignan a una entidad aislada; no es derivada (D).
+EXP: <b>Teoría.</b> Una relación puede tener <i>atributos propios</i> cuando el dato depende de la asociación y no de una entidad sola. La nota pertenece a la matrícula de un estudiante en una asignatura. Al pasar a tablas, va a la tabla de unión.
+
+<b>Por qué la C.</b> Es un atributo de «se matricula».
+
+<ul><li><b>A:</b> un estudiante tiene muchas notas.</li><li><b>B:</b> una asignatura también.</li><li><b>D:</b> no se calcula.</li></ul>
 
 ### 250
 Q: «Un profesor imparte una asignatura a un grupo» es una relación de grado:
@@ -245,5 +317,8 @@ B) 2
 C) 4
 D) 3
 ANS: D
-EXP: Participan tres entidades (profesor, asignatura y grupo), así que es una relación ternaria, de grado 3 (D).
-El grado 1 (A) es la reflexiva; el 2 (B), la binaria; no participan cuatro entidades (C).
+EXP: <b>Teoría.</b> El <i>grado</i> de una relación E/R es el número de entidades que participan: unaria o reflexiva (1), binaria (2) y <i>ternaria</i> (3). En general, n-aria. Una ternaria se transforma en una tabla con las claves de las tres entidades.
+
+<b>Resolución (→ D).</b> Participan profesor, asignatura y grupo: tres entidades, grado 3.
+
+<ul><li><b>A:</b> el grado 1 es la reflexiva.</li><li><b>B:</b> el grado 2 es la binaria.</li><li><b>C:</b> no participan cuatro entidades.</li></ul>

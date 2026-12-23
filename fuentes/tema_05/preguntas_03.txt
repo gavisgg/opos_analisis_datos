@@ -5,9 +5,11 @@ B) 9.
 C) 5.
 D) 4.
 ANS: A
-EXP: El producto cartesiano empareja cada fila de A con todas las de B: 5 · 4 = 20 (A).
+EXP: <b>Teoría.</b> El <i>producto cartesiano</i> (CROSS JOIN) empareja cada fila de la primera tabla con <i>todas</i> las de la segunda. No lleva ON y su tamaño es el producto de los tamaños. Se obtiene lo mismo poniendo varias tablas en el FROM sin condición de combinación, un olvido frecuente.
 
-La B suma las filas, como haría UNION ALL. La C y la D son los tamaños de las tablas. El mismo resultado se obtiene con <code>FROM A, B</code> si se olvida la condición de combinación.
+<b>Resolución (→ A).</b> \( 5 \cdot 4 = 20 \) filas.
+
+<ul><li><b>B:</b> suma las filas, como haría UNION ALL.</li><li><b>C:</b> es el tamaño de A.</li><li><b>D:</b> es el tamaño de B.</li></ul>
 
 ### 52
 Q: ¿Qué devuelve un LEFT JOIN?
@@ -16,9 +18,11 @@ B) Todas las filas de la tabla derecha y las coincidentes de la izquierda.
 C) Todas las filas de la tabla izquierda y las coincidentes de la derecha, con nulos si no hay pareja.
 D) Todas las filas de ambas tablas.
 ANS: C
-EXP: LEFT JOIN conserva toda la tabla escrita antes de JOIN (C).
+EXP: <b>Teoría.</b> Una combinación externa conserva, además de las parejas, las filas sin pareja y rellena con NULL las columnas del otro lado. <i>LEFT</i> conserva la tabla escrita <i>antes</i> de JOIN, RIGHT la de después y FULL las dos. A LEFT JOIN B equivale a B RIGHT JOIN A.
 
-La A es INNER JOIN. La B, RIGHT JOIN. La D, FULL JOIN. «Izquierda» se refiere a la posición en la consulta, y por eso <code>A LEFT JOIN B</code> contiene las mismas filas que <code>B RIGHT JOIN A</code>.
+<b>Por qué la C.</b> Todas las filas de la izquierda, y nulos donde falta pareja.
+
+<ul><li><b>A:</b> es INNER JOIN.</li><li><b>B:</b> es RIGHT JOIN.</li><li><b>D:</b> es FULL JOIN.</li></ul>
 
 ### 53
 Q: ESTUDIANTE tiene 7 filas, una con titulación nula; TITULACION tiene 4, una sin estudiantes. ¿Cuántas filas da el INNER JOIN por el código de titulación?
@@ -27,9 +31,11 @@ B) 6.
 C) 8.
 D) 28.
 ANS: B
-EXP: Solo tienen pareja los 6 estudiantes con titulación (B). El nulo no coincide con nada y la titulación vacía tampoco aparece.
+EXP: <b>Teoría.</b> Llamemos P a las parejas, I a las filas de la izquierda sin pareja y D a las de la derecha sin pareja. Entonces INNER = P, LEFT = P + I, RIGHT = P + D y FULL = P + I + D. <i>Una clave ajena nula nunca encuentra pareja</i>, porque NULL = NULL es desconocido.
 
-La A es el LEFT JOIN desde ESTUDIANTE: 6 + 1. La C es el FULL JOIN: 6 + 1 + 1. La D es el producto cartesiano, 7 · 4.
+<b>Resolución (→ B).</b> Los 6 estudiantes con titulación forman P = 6. El nulo y la titulación vacía no entran en el INNER.
+
+<ul><li><b>A:</b> es el LEFT (6 + 1).</li><li><b>C:</b> es el FULL (6 + 1 + 1).</li><li><b>D:</b> es el producto cartesiano, \( 7 \cdot 4 \).</li></ul>
 
 ### 54
 Q: Con las mismas tablas (7 estudiantes, uno sin titulación; 4 titulaciones, una sin estudiantes), ¿cuántas filas da el FULL JOIN?
@@ -38,9 +44,11 @@ B) 7.
 C) 11.
 D) 8.
 ANS: D
-EXP: Son las 6 parejas, más el estudiante sin titulación y la titulación sin estudiantes: 8 (D).
+EXP: <b>Teoría.</b> FULL JOIN = P + I + D: las parejas, las filas de la izquierda sin pareja y las de la derecha sin pareja, cada una contada una vez.
 
-La A es el INNER JOIN. La B, el LEFT o el RIGHT JOIN, que aquí coinciden. La C suma las filas de las dos tablas (7 + 4), como si ninguna tuviera pareja.
+<b>Resolución (→ D).</b> P = 6. I = 1, el estudiante con titulación nula. D = 1, la titulación sin estudiantes. Total: 6 + 1 + 1 = 8.
+
+<ul><li><b>A:</b> es el INNER.</li><li><b>B:</b> es el LEFT o el RIGHT, que aquí coinciden.</li><li><b>C:</b> suma las tablas (7 + 4), como si nada emparejase.</li></ul>
 
 ### 55
 Q: ¿Qué obtiene la siguiente consulta?
@@ -53,9 +61,11 @@ B) Todas las asignaturas.
 C) Las encuestas sin asignatura.
 D) Las asignaturas con encuestas sin responder.
 ANS: A
-EXP: El LEFT JOIN rellena con nulos las asignaturas sin pareja y el WHERE se queda solo con ellas (A).
+EXP: <b>Teoría.</b> Una <i>anticombinación</i> sirve para encontrar lo que no tiene pareja. Se hace un LEFT JOIN y se conservan las filas en que la clave de la derecha ha quedado nula: WHERE derecha.clave IS NULL. Es el uso más rentable del LEFT JOIN y una alternativa a NOT EXISTS.
 
-La B sería el resultado sin el filtro. La C exigiría partir de la tabla de encuestas. La D necesitaría la tabla de respuestas: aquí se comprueba si existe la encuesta, no si se ha contestado.
+<b>Por qué la A.</b> Quedan las asignaturas sin ninguna encuesta.
+
+<ul><li><b>B:</b> sería el resultado sin el WHERE.</li><li><b>C:</b> exigiría partir de encuesta.</li><li><b>D:</b> exigiría mirar la tabla respuesta.</li></ul>
 
 ### 56
 Q: Se quiere contar las matrículas de cada asignatura, mostrando 0 en las que no tienen. ¿Qué expresión es correcta con <code>asignatura a LEFT JOIN matricula m</code>?
@@ -64,9 +74,11 @@ B) <code>COUNT(a.cod)</code>
 C) <code>SUM(m.nota)</code>
 D) <code>COUNT(m.nia)</code>
 ANS: D
-EXP: En las asignaturas sin matrículas, <code>m.nia</code> es nulo y no se cuenta: da 0 (D).
+EXP: <b>Teoría.</b> Para contar ceros con LEFT JOIN hay que tener en cuenta que, en una fila sin pareja, el LEFT JOIN crea una fila con las columnas de la derecha a NULL. <i>COUNT(*)</i> cuenta esa fila y da 1. <i>COUNT(columna de la derecha que no admite nulos)</i> no la cuenta y da 0.
 
-La A cuenta la fila creada por el LEFT JOIN y da 1. La B también, porque el código de la asignatura nunca es nulo. La C suma notas, no cuenta matrículas.
+<b>Por qué la D.</b> En las asignaturas sin matrículas, m.nia es NULL, así que COUNT(m.nia) da 0.
+
+<ul><li><b>A:</b> da 1 por la fila de nulos.</li><li><b>B:</b> también da 1, porque a.cod nunca es nulo.</li><li><b>C:</b> suma notas, no cuenta.</li></ul>
 
 ### 57
 Q: ¿Qué efecto tiene añadir <code>WHERE e.estado = 'cerrada'</code> a una consulta con <code>asignatura a LEFT JOIN encuesta e ON e.cod = a.cod</code>?
@@ -75,9 +87,11 @@ B) Da un error de sintaxis.
 C) Elimina las asignaturas sin encuesta cerrada, como si fuera un INNER JOIN.
 D) Convierte la consulta en un FULL JOIN.
 ANS: C
-EXP: Las asignaturas sin encuesta tienen el estado nulo y el WHERE las descarta (C).
+EXP: <b>Teoría.</b> En una combinación externa, el <i>ON decide qué se empareja</i> y el <i>WHERE qué se conserva después</i>. En el WHERE, un filtro sobre la tabla de la derecha que no sea IS NULL elimina las filas rellenadas con nulos, y el LEFT se comporta como un INNER. Si se quieren conservar todas las filas, la condición va en el ON.
 
-La A se conseguiría poniendo la condición en el ON. La B es falsa: la consulta es válida, aunque el resultado sorprenda. La D no tiene relación: el filtro quita filas, no las añade.
+<b>Por qué la C.</b> Las asignaturas sin encuesta tienen estado nulo, que no es igual a 'cerrada', y desaparecen.
+
+<ul><li><b>A:</b> pasaría con la condición en el ON.</li><li><b>B:</b> la consulta es válida.</li><li><b>D:</b> el filtro quita filas, no las añade.</li></ul>
 
 ### 58
 Q: La tabla profesor tiene la columna <code>id_jefe</code>, que apunta a la misma tabla. ¿Cómo se lista cada profesor con el nombre de su jefe, incluidos los que no tienen?
@@ -86,9 +100,11 @@ B) <code>profesor p LEFT JOIN profesor j ON j.id_prof = p.id_jefe</code>
 C) <code>profesor p JOIN profesor j ON j.id_prof = p.id_prof</code>
 D) <code>profesor p SELF JOIN profesor j</code>
 ANS: B
-EXP: Es una autocombinación con dos alias; LEFT conserva a quienes no tienen jefe (B).
+EXP: <b>Teoría.</b> En una <i>autocombinación</i> se combina una tabla consigo misma, por ejemplo para relacionar a cada profesor con su jefe. Los dos <i>alias son obligatorios</i> para distinguir las «copias». <i>No existe la palabra clave SELF JOIN</i>: es un JOIN normal. Para no perder a quien no tiene jefe, se usa LEFT.
 
-La A igualaría todas las columnas y uniría cada fila consigo misma. La C empareja a cada persona consigo misma. La D usa una palabra clave que no existe: se llama así a un JOIN normal de una tabla consigo misma.
+<b>Por qué la B.</b> p es el profesor y j su jefe. El LEFT conserva a quienes tienen id_jefe nulo.
+
+<ul><li><b>A:</b> igualaría todas las columnas.</li><li><b>C:</b> empareja a cada fila consigo misma.</li><li><b>D:</b> SELF JOIN no es sintaxis SQL.</li></ul>
 
 ### 59
 Q: ¿Qué riesgo tiene NATURAL JOIN?
@@ -97,9 +113,11 @@ B) Devuelve siempre el producto cartesiano.
 C) No funciona si hay claves ajenas.
 D) Duplica la columna común.
 ANS: A
-EXP: Si dos tablas tienen una columna «nombre», NATURAL JOIN exigirá que coincida también, normalmente sin querer (A).
+EXP: <b>Teoría.</b> Formas de escribir la condición de combinación. Con <i>ON</i> va explícita y es la recomendada. Con <i>USING (x)</i> se usa una columna con el mismo nombre, que aparece una sola vez en el resultado. <i>NATURAL JOIN</i> iguala automáticamente <i>todas</i> las columnas que se llamen igual. Es peligroso: estudiante y titulacion comparten id_tit y nombre, y su NATURAL JOIN devuelve 0 filas.
 
-La B solo ocurre si no hay ninguna columna en común. La C es falsa: no las tiene en cuenta, pero funciona. La D tampoco: la columna común aparece una sola vez, igual que con USING.
+<b>Por qué la A.</b> Iguala columnas homónimas aunque no tengan relación.
+
+<ul><li><b>B:</b> no es lo que siempre ocurre.</li><li><b>C:</b> funciona con o sin claves ajenas.</li><li><b>D:</b> la columna común sale una vez.</li></ul>
 
 ### 60
 Q: ¿Cuántas condiciones de combinación hacen falta, como mínimo, para unir 5 tablas sin producir productos cartesianos?
@@ -108,9 +126,11 @@ B) 10.
 C) 1.
 D) 4.
 ANS: D
-EXP: Para enlazar <i>n</i> tablas se necesitan al menos <i>n</i> − 1 condiciones: 5 − 1 = 4 (D).
+EXP: <b>Teoría.</b> Las combinaciones se encadenan: el resultado de la primera se combina con la tabla siguiente. Para unir <i>n</i> tablas hacen falta al menos <i>n − 1</i> condiciones de combinación. Una tabla sin enlazar multiplica las filas como en un producto cartesiano.
 
-La A cuenta una por tabla. La B es el número de parejas posibles, 5 · 4/2, que no es necesario. La C dejaría tres tablas sin enlazar. Si la clave es compuesta, cada enlace puede requerir varias igualdades.
+<b>Resolución (→ D).</b> \( 5 - 1 = 4 \).
+
+<ul><li><b>A:</b> cuenta una condición por tabla.</li><li><b>B:</b> son todas las parejas posibles, \( 5 \cdot 4 / 2 \).</li><li><b>C:</b> deja tablas sin enlazar.</li></ul>
 
 ### 61
 Q: ¿Cómo se obtienen las matrículas con nota superior a la media general?
@@ -119,9 +139,11 @@ B) <code>SELECT * FROM matricula HAVING nota > AVG(nota)</code>
 C) <code>SELECT * FROM matricula WHERE nota > (SELECT AVG(nota) FROM matricula)</code>
 D) <code>SELECT * FROM matricula GROUP BY nota > AVG(nota)</code>
 ANS: C
-EXP: La media se calcula en una subconsulta escalar, y su resultado se compara con cada fila (C).
+EXP: <b>Teoría.</b> Una <i>subconsulta escalar</i> devuelve un único valor y puede usarse donde se usaría una constante. Es la forma de comparar cada fila con un agregado de la tabla, ya que el WHERE no admite agregados directamente porque se evalúa antes de agrupar.
 
-La A pone una función de agregación en el WHERE. La B trata toda la tabla como un grupo y usa una columna sin agrupar. La D agrupa por una condición con agregación, lo que no es válido.
+<b>Por qué la C.</b> La subconsulta calcula la media una vez y el WHERE compara cada nota con ella.
+
+<ul><li><b>A:</b> pone un agregado en el WHERE.</li><li><b>B:</b> HAVING sin GROUP BY trata la tabla como un solo grupo, y nota no está agregada.</li><li><b>D:</b> GROUP BY no admite una condición con agregado.</li></ul>
 
 ### 62
 Q: ¿A qué equivale <code>x > ALL (SELECT …)</code>, si la subconsulta no está vacía ni contiene nulos?
@@ -130,9 +152,11 @@ B) A ser mayor que el mínimo.
 C) A pertenecer a la lista.
 D) A ser mayor que la media.
 ANS: A
-EXP: Para superar a todos los valores basta con superar al mayor (A).
+EXP: <b>Teoría.</b> <i>ANY</i> exige que la comparación se cumpla con <i>alguno</i> de los valores; <i>ALL</i>, con <i>todos</i>. Equivalencias: = ANY es IN, &gt; ANY es mayor que el mínimo, &gt; ALL es mayor que el máximo y &lt;&gt; ALL es NOT IN. Solo valen si la lista no está vacía ni tiene nulos. Sobre una lista vacía, ALL es verdadero.
 
-La B equivale a <code>> ANY</code>. La C, a <code>= ANY</code>, que es lo mismo que IN. La D no corresponde a ninguno de los dos operadores. ANY pide que se cumpla con alguno; ALL, con todos.
+<b>Por qué la A.</b> Superar a todos equivale a superar al mayor.
+
+<ul><li><b>B:</b> es &gt; ANY.</li><li><b>C:</b> es = ANY, es decir, IN.</li><li><b>D:</b> ningún operador compara con la media.</li></ul>
 
 ### 63
 Q: ¿Qué caracteriza a una subconsulta correlacionada?
@@ -141,9 +165,11 @@ B) Que usa columnas de la consulta exterior.
 C) Que se escribe en el FROM.
 D) Que se ejecuta siempre una sola vez.
 ANS: B
-EXP: Depende de la fila que se esté tratando en la consulta exterior, por lo que se evalúa conceptualmente una vez por cada una (B).
+EXP: <b>Teoría.</b> Una subconsulta es <i>correlacionada</i> si usa columnas de la consulta exterior. Conceptualmente se evalúa <i>una vez por cada fila exterior</i>. Las independientes se evalúan una sola vez. Por su resultado, una subconsulta puede ser escalar (un valor), de columna o de tabla.
 
-La A define una subconsulta escalar, que puede ser correlacionada o no. La C, una tabla derivada. La D, una subconsulta independiente.
+<b>Por qué la B.</b> Lo que la define es que hace referencia a la consulta exterior.
+
+<ul><li><b>A:</b> describe una subconsulta escalar.</li><li><b>C:</b> describe una tabla derivada.</li><li><b>D:</b> describe una subconsulta independiente.</li></ul>
 
 ### 64
 Q: ¿Cuándo es verdadera la condición <code>EXISTS (subconsulta)</code>?
@@ -152,9 +178,11 @@ B) Cuando la subconsulta devuelve exactamente una fila.
 C) Cuando el resultado es distinto de cero.
 D) Cuando la subconsulta devuelve al menos una fila.
 ANS: D
-EXP: EXISTS solo comprueba si hay filas, sin mirar su contenido (D); por eso se suele escribir SELECT 1.
+EXP: <b>Teoría.</b> <i>EXISTS (subconsulta)</i> es verdadero si la subconsulta devuelve <i>al menos una fila</i>, sea cual sea su contenido. Por eso da igual escribir SELECT 1 o SELECT *. Nunca da desconocido, solo verdadero o falso, y por eso NOT EXISTS no sufre la trampa de NOT IN con nulos.
 
-La A es irrelevante: una fila con nulos también cuenta. La B impone un número que no se exige. La C confunde la existencia de filas con el valor devuelto.
+<b>Por qué la D.</b> Basta una fila.
+
+<ul><li><b>A:</b> el contenido es irrelevante.</li><li><b>B:</b> no exige un número concreto de filas.</li><li><b>C:</b> no mira valores.</li></ul>
 
 ### 65
 Q: ¿Qué requisito deben cumplir dos consultas unidas con UNION?
@@ -163,9 +191,11 @@ B) Devolver el mismo número de filas.
 C) Tener el mismo número de columnas, con tipos compatibles.
 D) Tener los mismos nombres de columna.
 ANS: C
-EXP: Las filas se apilan, de modo que las columnas deben corresponderse en número, orden y tipo (C).
+EXP: <b>Teoría.</b> Los <i>operadores de conjuntos</i> (UNION, INTERSECT, EXCEPT) apilan o comparan filas de dos consultas. Las consultas deben tener el <i>mismo número de columnas, en el mismo orden y con tipos compatibles</i>. El resultado toma los nombres de columna de la primera.
 
-La A no es necesaria: lo habitual es unir datos de tablas distintas. La B tampoco. La D es falsa: los nombres pueden diferir y el resultado toma los de la primera consulta.
+<b>Por qué la C.</b> Mismo número de columnas y tipos compatibles.
+
+<ul><li><b>A:</b> suelen ser tablas distintas.</li><li><b>B:</b> el número de filas es libre.</li><li><b>D:</b> los nombres pueden diferir.</li></ul>
 
 ### 66
 Q: La consulta 1 devuelve {1, 2, 2, 3} y la 2, {2, 3, 4}. ¿Cuántas filas devuelven UNION y UNION ALL?
@@ -174,9 +204,11 @@ B) 5 y 7.
 C) 7 y 4.
 D) 4 y 5.
 ANS: A
-EXP: UNION elimina los duplicados y deja {1, 2, 3, 4}: 4 filas. UNION ALL conserva todas: 4 + 3 = 7 (A).
+EXP: <b>Teoría.</b> <i>UNION</i> une y <i>elimina los duplicados</i>, también los que ya había dentro de una misma consulta. <i>UNION ALL</i> los conserva todos, y es más rápido. INTERSECT y EXCEPT también eliminan duplicados.
 
-La B olvida que UNION elimina también los duplicados internos de una consulta, el segundo 2. La C intercambia los operadores. La D cuenta mal UNION ALL.
+<b>Resolución (→ A).</b> UNION: {1, 2, 3, 4}, 4 filas. UNION ALL: 4 + 3 = 7 filas.
+
+<ul><li><b>B:</b> conserva el 2 repetido de la primera consulta.</li><li><b>C:</b> intercambia los operadores.</li><li><b>D:</b> UNION ALL no quita nada.</li></ul>
 
 ### 67
 Q: ¿Qué operador devuelve las filas de la primera consulta que no están en la segunda?
@@ -185,9 +217,11 @@ B) UNION.
 C) CROSS JOIN.
 D) EXCEPT.
 ANS: D
-EXP: EXCEPT es la diferencia de conjuntos; en Oracle se llama MINUS (D).
+EXP: <b>Teoría.</b> Correspondencia con el álgebra relacional: ∪ es UNION, ∩ es INTERSECT y − es <i>EXCEPT</i> (<i>MINUS</i> en Oracle). EXCEPT devuelve las filas de la primera consulta que no están en la segunda. No es conmutativo. En el estándar, INTERSECT tiene más prioridad que UNION y EXCEPT.
 
-La A devuelve las filas comunes. La B, las de ambas. La C combina columnas de dos tablas, no compara resultados. A diferencia de las otras dos operaciones de conjuntos, la diferencia no es conmutativa.
+<b>Por qué la D.</b> EXCEPT es la diferencia.
+
+<ul><li><b>A:</b> da las filas comunes.</li><li><b>B:</b> da las de ambas.</li><li><b>C:</b> combina columnas, no compara resultados.</li></ul>
 
 ### 68
 Q: ¿Qué devuelve la expresión cuando la nota es 9,5?
@@ -199,9 +233,11 @@ B) Aprobado.
 C) Aprobado y Sobresaliente.
 D) Suspenso.
 ANS: B
-EXP: CASE devuelve el resultado de la primera condición verdadera, y 9,5 ya cumple nota >= 5 (B).
+EXP: <b>Teoría.</b> <i>CASE</i> es una expresión, no una sentencia de control, y devuelve un valor. Evalúa las condiciones <i>en orden</i> y devuelve el resultado de la <i>primera verdadera</i>. Si ninguna se cumple, devuelve el del ELSE; si no hay ELSE, NULL. Por eso las condiciones más exigentes deben ir primero.
 
-La A es lo que se pretendía: habría que escribir primero la condición más exigente. La C es imposible, porque la expresión devuelve un solo valor. La D se aplica si no se cumple ninguna condición, o si la nota es nula.
+<b>Resolución (→ B).</b> 9,5 &gt;= 5 es verdadero en el primer WHEN, así que devuelve 'Aprobado'. El segundo WHEN ya no se evalúa.
+
+<ul><li><b>A:</b> exigiría poner primero nota &gt;= 9.</li><li><b>C:</b> CASE devuelve un único valor.</li><li><b>D:</b> solo si no se cumple ninguna condición.</li></ul>
 
 ### 69
 Q: ¿Qué devuelve un CASE sin ELSE cuando no se cumple ninguna condición?
@@ -210,9 +246,11 @@ B) 0.
 C) NULL.
 D) Una cadena vacía.
 ANS: C
-EXP: Si falta el ELSE, se supone ELSE NULL (C). Se aprovecha en la agregación condicional: <code>AVG(CASE WHEN item = 1 THEN valor END)</code> ignora las demás filas.
+EXP: <b>Teoría.</b> Si falta el ELSE en un CASE, se supone <i>ELSE NULL</i>. Esto se aprovecha en la agregación condicional. AVG(CASE WHEN item = 1 THEN valor END) promedia solo el ítem 1, porque los nulos se ignoran. SUM(CASE WHEN nota &gt;= 5 THEN 1 ELSE 0 END) cuenta aprobados.
 
-La A no se produce. La B y la D son valores concretos, distintos de la ausencia de valor, y alterarían una media o un recuento.
+<b>Por qué la C.</b> NULL.
+
+<ul><li><b>A:</b> no hay error.</li><li><b>B:</b> 0 es un valor y alteraría las medias.</li><li><b>D:</b> la cadena vacía también es un valor.</li></ul>
 
 ### 70
 Q: ¿Qué es una expresión de tabla común (CTE)?
@@ -221,9 +259,11 @@ B) Una tabla permanente del catálogo.
 C) Una vista materializada.
 D) Una restricción que afecta a varias tablas.
 ANS: A
-EXP: La CTE se define con <code>WITH nombre AS (…)</code> y desaparece al terminar la sentencia (A).
+EXP: <b>Teoría.</b> Una <i>CTE</i> (common table expression) es una consulta con nombre, definida con <i>WITH</i> al principio de la sentencia, que <i>existe solo mientras esta se ejecuta</i>. Equivale a una tabla derivada, pero se lee de arriba abajo y puede usarse varias veces. La versión recursiva, WITH RECURSIVE (SQL:1999), recorre jerarquías.
 
-La B se crea con CREATE TABLE. La C almacena el resultado y se refresca. La D es una aserción. La versión recursiva de la CTE permite recorrer jerarquías, como la de jefes y subordinados.
+<b>Por qué la A.</b> Consulta con nombre y temporal, definida con WITH.
+
+<ul><li><b>B:</b> es CREATE TABLE.</li><li><b>C:</b> la vista materializada almacena datos y es un objeto permanente.</li><li><b>D:</b> es una aserción (CREATE ASSERTION).</li></ul>
 
 ### 71
 Q: ¿Cuál es la diferencia entre GROUP BY y una función de ventana con PARTITION BY?
@@ -232,9 +272,11 @@ B) PARTITION BY solo admite SUM.
 C) La ventana devuelve una fila por partición.
 D) La ventana conserva todas las filas y GROUP BY las reduce a una por grupo.
 ANS: D
-EXP: La función de ventana añade el cálculo a cada fila sin agrupar (D); así se compara cada nota con la media de su asignatura.
+EXP: <b>Teoría.</b> Una <i>función de ventana</i> (SQL:2003, cláusula OVER) calcula sobre filas relacionadas con la actual <i>sin agruparlas</i>, y el resultado <i>conserva todas las filas</i>. PARTITION BY equivale al GROUP BY pero sin reducir filas. Así puede mostrarse cada nota junto a la media de su asignatura.
 
-La A ignora esa diferencia esencial. La B es falsa: admite agregados y funciones propias, como RANK o LAG. La C describe GROUP BY.
+<b>Por qué la D.</b> GROUP BY da una fila por grupo; la ventana conserva todas.
+
+<ul><li><b>A:</b> la diferencia es esencial.</li><li><b>B:</b> admite agregados y funciones propias.</li><li><b>C:</b> describe GROUP BY.</li></ul>
 
 ### 72
 Q: Las puntuaciones, de mayor a menor, son 9, 9, 8 y 7. ¿Qué devuelve <code>RANK() OVER (ORDER BY puntuacion DESC)</code>?
@@ -243,9 +285,11 @@ B) 1, 1, 3, 4.
 C) 1, 1, 2, 3.
 D) 2, 2, 3, 4.
 ANS: B
-EXP: RANK asigna el mismo número a los empates y deja hueco: después de dos primeros viene el tercero (B).
+EXP: <b>Teoría.</b> Las funciones de numeración se diferencian en los empates. <i>ROW_NUMBER</i> no repite números: 1, 2, 3, 4. <i>RANK</i> repite y <i>deja huecos</i>: 1, 1, 3. <i>DENSE_RANK</i> repite <i>sin huecos</i>: 1, 1, 2.
 
-La A es ROW_NUMBER, que nunca repite. La C es DENSE_RANK, sin huecos. La D no corresponde a ninguna función: el primer puesto empieza en 1.
+<b>Resolución (→ B).</b> Los dos 9 empatan en el puesto 1. El 8 ocupa el puesto 3, porque ya hay dos por delante. El 7 es el 4.
+
+<ul><li><b>A:</b> es ROW_NUMBER.</li><li><b>C:</b> es DENSE_RANK.</li><li><b>D:</b> la numeración empieza en 1.</li></ul>
 
 ### 73
 Q: ¿Qué función de ventana permite comparar el valor de un curso con el del curso anterior?
@@ -254,9 +298,11 @@ B) DENSE_RANK.
 C) LAG.
 D) LEAD.
 ANS: C
-EXP: LAG devuelve el valor de una fila anterior según el orden indicado en OVER (C).
+EXP: <b>Teoría.</b> Funciones de desplazamiento. <i>LAG</i> toma el valor de una fila <i>anterior</i> y <i>LEAD</i> el de una <i>posterior</i>, según el ORDER BY del OVER. Si no existe esa fila, dan NULL. Son la herramienta para comparar un curso con el anterior.
 
-La A reparte las filas en grupos de tamaño parecido. La B numera con empates y sin huecos. La D accede a una fila posterior: es la pareja de LAG y el distractor principal.
+<b>Por qué la C.</b> LAG mira hacia atrás.
+
+<ul><li><b>A:</b> NTILE reparte en n grupos, como los cuartiles.</li><li><b>B:</b> DENSE_RANK numera.</li><li><b>D:</b> LEAD mira hacia delante.</li></ul>
 
 ### 74
 Q: ¿Por qué no es válido <code>WHERE ROW_NUMBER() OVER (ORDER BY nota DESC) = 1</code>?
@@ -265,9 +311,11 @@ B) Porque ROW_NUMBER no admite ORDER BY.
 C) Porque falta un GROUP BY.
 D) Porque ROW_NUMBER empieza en 0.
 ANS: A
-EXP: Las ventanas se calculan con el SELECT, después de filtrar; hay que envolver la consulta en una CTE o tabla derivada y filtrar fuera (A).
+EXP: <b>Teoría.</b> Las funciones de ventana se evalúan <i>junto con el SELECT</i>, después de WHERE, GROUP BY y HAVING, así que <i>no pueden usarse en WHERE</i>. Para filtrar por un ROW_NUMBER, la consulta se envuelve en una CTE o una tabla derivada y se filtra fuera (WHERE n = 1).
 
-La B es falsa: el ORDER BY dentro de OVER es precisamente lo que fija la numeración. La C no se necesita. La D también es falsa: empieza en 1.
+<b>Por qué la A.</b> Cuando se evalúa el WHERE, la ventana todavía no existe.
+
+<ul><li><b>B:</b> el ORDER BY del OVER es precisamente lo que fija la numeración.</li><li><b>C:</b> no hace falta agrupar.</li><li><b>D:</b> empieza en 1.</li></ul>
 
 ### 75
 Q: ¿Qué devuelve <code>SUBSTRING('MAT101' FROM 1 FOR 3)</code> en SQL estándar?
@@ -276,6 +324,8 @@ B) 101.
 C) MA.
 D) MAT.
 ANS: D
-EXP: Toma 3 caracteres desde la posición 1, que es la primera: MAT (D).
+EXP: <b>Teoría.</b> Funciones estándar de cadenas: UPPER, LOWER, TRIM, CHAR_LENGTH, POSITION y <i>SUBSTRING(c FROM i FOR n)</i>. Esta última extrae <i>n caracteres a partir de la posición i</i>. En SQL, <i>la primera posición es la 1</i>.
 
-La A sería correcta si las posiciones empezaran en 0, como en muchos lenguajes de programación. La B son los tres últimos, con inicio en la posición 4. La C interpreta el 3 como un límite excluido.
+<b>Resolución (→ D).</b> Desde la posición 1, 3 caracteres: M-A-T.
+
+<ul><li><b>A:</b> cuenta las posiciones desde 0.</li><li><b>B:</b> empezaría en la posición 4.</li><li><b>C:</b> toma solo 2 caracteres.</li></ul>

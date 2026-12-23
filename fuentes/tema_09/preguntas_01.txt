@@ -5,8 +5,14 @@ B) La encuesta es el procedimiento completo de investigación; el cuestionario, 
 C) El cuestionario es el método y la encuesta, cada una de sus preguntas.
 D) La encuesta se administra en papel y el cuestionario, por internet.
 ANS: B
-EXP: La encuesta es el método (objetivos, muestra, campo, análisis) y el cuestionario es solo el conjunto ordenado de preguntas (B).
-La A ignora esa distinción. La C invierte los papeles; cada pregunta es un ítem. La D confunde los conceptos con el modo de administración, que es independiente.
+EXP: <b>Teoría.</b> No son lo mismo:
+<i>encuesta</i>: el <i>método o proceso completo</i>, que incluye objetivos, muestra, trabajo de campo y análisis;
+<i>cuestionario</i>: el <i>instrumento</i> de recogida, es decir, el conjunto ordenado de preguntas.
+Un distractor frecuente intercambia los dos términos.
+
+<b>Por qué la B.</b> Proceso frente a instrumento.
+
+<ul><li><b>A:</b> no son sinónimos.</li><li><b>C:</b> invierte los papeles; cada pregunta es un ítem.</li><li><b>D:</b> confunde los conceptos con el modo de administración.</li></ul>
 
 ### 2
 Q: Según el modelo de expectativas-desconfirmación de Oliver, se produce una desconfirmación positiva cuando:
@@ -15,8 +21,15 @@ B) el usuario carecía de expectativas previas.
 C) el rendimiento percibido es inferior a las expectativas.
 D) el rendimiento percibido supera las expectativas.
 ANS: D
-EXP: La desconfirmación es la diferencia entre percepción y expectativa; si P &gt; E es positiva y genera satisfacción (D).
-La A describe la confirmación. La C, la desconfirmación negativa, que produce insatisfacción. La B no es un caso del modelo, que necesita las expectativas como término de comparación.
+EXP: <b>Teoría.</b> Según el modelo de <i>expectativas-desconfirmación</i> (Oliver, 1980), la satisfacción resulta de comparar el rendimiento percibido (P) con las expectativas (E):
+<i>P &gt; E</i>: desconfirmación <i>positiva</i>, que produce satisfacción;
+P = E: confirmación;
+P &lt; E: desconfirmación negativa, que produce insatisfacción.
+Aunque suene mal, «desconfirmación positiva» es algo bueno.
+
+<b>Por qué la D.</b> El rendimiento supera lo esperado.
+
+<ul><li><b>A:</b> es la confirmación.</li><li><b>B:</b> el modelo necesita expectativas.</li><li><b>C:</b> es la desconfirmación negativa.</li></ul>
 
 ### 3
 Q: ¿Cuántos ítems y dimensiones tiene la escala SERVQUAL en su versión de 1988?
@@ -25,8 +38,14 @@ B) 22 ítems y 10 dimensiones.
 C) 44 ítems y 4 dimensiones.
 D) 20 ítems y 5 dimensiones.
 ANS: A
-EXP: SERVQUAL consta de 22 ítems agrupados en cinco dimensiones (A); cada ítem se contesta dos veces, lo que da 44 respuestas.
-La B mezcla los 22 ítems con las diez dimensiones de la propuesta inicial de 1985. La C confunde el número de respuestas (44) con el de ítems y cambia las dimensiones. La D altera el número de ítems.
+EXP: <b>Teoría.</b> <i>SERVQUAL</i> es de Parasuraman, Zeithaml y Berry:
+modelo de las brechas: 1985;
+escala: 1988, con <i>22 ítems</i> en <i>5 dimensiones</i>.
+Cada ítem se responde dos veces, una por las expectativas y otra por las percepciones: 44 respuestas en total. En 1985 había diez dimensiones, que después se refundieron en cinco.
+
+<b>Por qué la A.</b> 22 y 5.
+
+<ul><li><b>B:</b> diez eran las dimensiones de 1985.</li><li><b>C:</b> 44 es el número de respuestas, no de ítems.</li><li><b>D:</b> el número de ítems es incorrecto.</li></ul>
 
 ### 4
 Q: ¿Cuál de las siguientes NO es una de las cinco dimensiones de SERVQUAL?
@@ -35,8 +54,16 @@ B) Elementos tangibles.
 C) Precio.
 D) Capacidad de respuesta.
 ANS: C
-EXP: Las cinco son elementos tangibles, fiabilidad, capacidad de respuesta, seguridad y empatía; el precio no figura entre ellas (C).
-La A es la atención individualizada. La B, la apariencia de instalaciones y materiales. La D, la disposición a ayudar con rapidez. Las tres forman parte de la escala.
+EXP: <b>Teoría.</b> Las cinco dimensiones de SERVQUAL (RATER):
+<i>elementos tangibles</i>: instalaciones, equipos, materiales;
+<i>fiabilidad</i>: prestar bien el servicio prometido;
+<i>capacidad de respuesta</i>: rapidez y disposición a ayudar;
+<i>seguridad</i>: competencia y cortesía que inspiran confianza;
+<i>empatía</i>: atención individualizada.
+
+<b>Por qué la C.</b> El precio no es una de ellas.
+
+<ul><li><b>A:</b> es una dimensión.</li><li><b>B:</b> también.</li><li><b>D:</b> también.</li></ul>
 
 ### 5
 Q: La escala SERVPERF, de Cronin y Taylor, se diferencia de SERVQUAL en que:
@@ -45,8 +72,11 @@ B) mide únicamente las expectativas.
 C) añade un bloque sobre la importancia de cada atributo.
 D) utiliza diez dimensiones en lugar de cinco.
 ANS: A
-EXP: SERVPERF conserva los ítems y las dimensiones, pero prescinde de las expectativas, con lo que reduce las respuestas de 44 a 22 (A).
-La B indica justo la parte que elimina. La C es propia del análisis importancia-valoración. La D es falsa: mantiene las cinco dimensiones.
+EXP: <b>Teoría.</b> <i>SERVPERF</i> (Cronin y Taylor, 1992) nace como crítica a SERVQUAL. Usa los mismos 22 ítems y las mismas cinco dimensiones, pero mide <i>solo las percepciones</i>, sin expectativas. Así pasa de 44 respuestas a 22. Concibe la calidad como una actitud basada en el rendimiento.
+
+<b>Por qué la A.</b> Solo percepciones.
+
+<ul><li><b>B:</b> las expectativas son lo que elimina.</li><li><b>C:</b> la importancia de cada atributo pertenece al IPA.</li><li><b>D:</b> mantiene cinco dimensiones.</li></ul>
 
 ### 6
 Q: En el modelo de las brechas, la diferencia entre el servicio esperado y el servicio percibido por el usuario es la brecha:
@@ -55,8 +85,16 @@ B) 3.
 C) 4.
 D) 5.
 ANS: D
-EXP: La brecha 5 es la del usuario, resultado de las otras cuatro, y es la que mide la escala SERVQUAL (D).
-La A enfrenta las expectativas de los usuarios y lo que la dirección cree que esperan. La B, las especificaciones y el servicio prestado. La C, el servicio prestado y lo que se comunica de él. Las tres son internas de la organización.
+EXP: <b>Teoría.</b> Las cinco brechas del modelo:
+1, de conocimiento: expectativas de los usuarios ↔ lo que la dirección cree que esperan;
+2, de diseño: percepción de la dirección ↔ especificaciones;
+3, de prestación: especificaciones ↔ servicio prestado;
+4, de comunicación: servicio prestado ↔ lo que se comunica;
+<i>5, del usuario</i>: <i>servicio esperado ↔ servicio percibido</i>. Es la que mide SERVQUAL y resulta de las otras cuatro.
+
+<b>Por qué la D.</b> Brecha 5.
+
+<ul><li><b>A:</b> la 1 es de conocimiento.</li><li><b>B:</b> la 3 es de prestación.</li><li><b>C:</b> la 4 es de comunicación.</li></ul>
 
 ### 7
 Q: La secretaría de un centro anuncia en su web que resuelve los certificados en 24 horas, pero de hecho tarda cinco días, tal como prevén sus normas internas. ¿Qué brecha del modelo de Parasuraman, Zeithaml y Berry se manifiesta?
@@ -65,8 +103,11 @@ B) La 4, entre el servicio prestado y lo que se comunica sobre él.
 C) La 2, entre la percepción de la dirección y las especificaciones.
 D) La 3, entre las especificaciones y el servicio prestado.
 ANS: B
-EXP: Se promete al exterior algo distinto de lo que se presta: es la brecha de comunicación (B).
-La A consistiría en ignorar qué esperan los usuarios. La C, en no trasladar las expectativas a normas. La D no se da, porque el servicio cumple las normas internas de cinco días.
+EXP: <b>Teoría.</b> La <i>brecha 4</i>, de comunicación, se da entre el <i>servicio prestado</i> y <i>lo que se comunica</i> sobre él. Su causa típica es prometer más de lo que se da. La 3 sería no cumplir las propias normas, y la 2, no traducir las expectativas en normas.
+
+<b>Por qué la B.</b> Se promete un plazo de 24 horas, pero se prestan 5 días.
+
+<ul><li><b>A:</b> la 1 consistiría en no conocer qué esperan los usuarios.</li><li><b>C:</b> la 2 consistiría en no fijar normas.</li><li><b>D:</b> la 3 no se da, porque el servicio cumple las normas internas.</li></ul>
 
 ### 8
 Q: En una encuesta a 250 egresados con la pregunta de recomendación de 0 a 10, 110 marcan 9 o 10, 90 marcan 7 u 8 y 50 marcan entre 0 y 6. El NPS es:
@@ -75,8 +116,15 @@ B) 37,5.
 C) 44.
 D) 60.
 ANS: A
-EXP: Promotores: 110/250 = 44 %. Detractores: 50/250 = 20 %. NPS = 44 − 20 = 24 (A).
-La B, 60/160, deja fuera del denominador a los 90 pasivos. La C es solo el porcentaje de promotores. La D es la diferencia en número de personas, 110 − 50, sin dividir entre el total.
+EXP: <b>Teoría.</b> El <i>NPS</i> (Reichheld, 2003) usa una pregunta de recomendación de 0 a 10:
+promotores: 9–10;
+pasivos: 7–8;
+detractores: 0–6.
+<i>NPS = % promotores − % detractores</i>. Los porcentajes se calculan <i>sobre el total</i>, incluidos los pasivos.
+
+<b>Resolución (→ A).</b> 110/250 = 44 %. 50/250 = 20 %. 44 − 20 = 24.
+
+<ul><li><b>B:</b> excluye a los pasivos del denominador.</li><li><b>C:</b> solo cuenta a los promotores.</li><li><b>D:</b> resta personas sin dividir por el total.</li></ul>
 
 ### 9
 Q: ¿Qué puntuaciones corresponden a los pasivos o neutros en el NPS?
@@ -85,8 +133,15 @@ B) 6, 7 y 8.
 C) 7 y 8.
 D) De 4 a 6.
 ANS: C
-EXP: Los pasivos son quienes responden 7 u 8 (C): cuentan en el denominador, pero no suman ni restan.
-Las opciones A y D recogen puntuaciones que pertenecen a los detractores (de 0 a 6). La B incluye indebidamente el 6, que también es detractor.
+EXP: <b>Teoría.</b> Cortes del NPS:
+detractores: <i>0 a 6</i>;
+<i>pasivos o neutros</i>: <i>7 y 8</i>;
+promotores: 9 y 10.
+Los pasivos cuentan en el denominador, pero no suman ni restan. Un distractor típico mete el 6 entre los pasivos o el 8 entre los promotores.
+
+<b>Por qué la C.</b> 7 y 8.
+
+<ul><li><b>A:</b> 5 y 6 son detractores.</li><li><b>B:</b> el 6 es detractor.</li><li><b>D:</b> de 4 a 6 son detractores.</li></ul>
 
 ### 10
 Q: ¿Entre qué valores puede variar el NPS?
@@ -95,8 +150,11 @@ B) Entre 0 y 100.
 C) Entre −1 y +1.
 D) Entre −100 y +100.
 ANS: D
-EXP: Va de −100, si todos son detractores, a +100, si todos son promotores (D).
-La A es la escala de respuesta de la pregunta, no la del índice. La B olvida que puede ser negativo cuando hay más detractores. La C es el recorrido de un coeficiente de correlación.
+EXP: <b>Teoría.</b> El NPS es una <i>diferencia de porcentajes</i>, así que va de <i>−100</i>, si todos son detractores, a <i>+100</i>, si todos son promotores. Se expresa sin el símbolo %. Un NPS positivo indica que hay más promotores que detractores.
+
+<b>Por qué la D.</b> De −100 a +100.
+
+<ul><li><b>A:</b> es la escala de la pregunta.</li><li><b>B:</b> el NPS puede ser negativo.</li><li><b>C:</b> es el rango de una correlación.</li></ul>
 
 ### 11
 Q: De 400 respuestas válidas en una escala de satisfacción de 1 a 5, 60 son «3», 180 son «4» y 100 son «5». El CSAT, calculado como top-2-box, es:
@@ -105,8 +163,11 @@ B) 70 %.
 C) 45 %.
 D) 85 %.
 ANS: B
-EXP: Se suman las dos categorías superiores: (180 + 100)/400 = 70 % (B).
-La A cuenta solo los «5» (100/400). La C, solo los «4» (180/400). La D añade indebidamente los «3» (340/400).
+EXP: <b>Teoría.</b> El <i>CSAT</i> es el <i>porcentaje de satisfechos</i>: quienes marcan las <i>dos categorías superiores</i> (4 o 5 en una escala de 1 a 5), sobre el total de respuestas válidas. Por eso se llama top-2-box. Conviene darlo junto con la media.
+
+<b>Resolución (→ B).</b> (180 + 100)/400 = 280/400 = 70 %.
+
+<ul><li><b>A:</b> solo cuenta los 5.</li><li><b>C:</b> solo cuenta los 4.</li><li><b>D:</b> incluye los 3.</li></ul>
 
 ### 12
 Q: ¿Qué indicador resulta más apropiado para saber si al estudiantado le ha resultado fácil completar la automatrícula?
@@ -115,8 +176,14 @@ B) NPS.
 C) SERVQUAL.
 D) Alfa de Cronbach.
 ANS: A
-EXP: El CES (Customer Effort Score) mide el esfuerzo que cuesta resolver una gestión, por lo que es adecuado para los trámites (A).
-La B mide la recomendación o lealtad. La C mide la calidad percibida en cinco dimensiones, no el esfuerzo de un trámite. La D es un coeficiente de fiabilidad, no un indicador de satisfacción.
+EXP: <b>Teoría.</b> Indicadores sintéticos:
+CSAT: satisfacción con una experiencia;
+NPS: lealtad o recomendación;
+<i>CES</i> (Dixon, Freeman y Toman, 2010): el <i>esfuerzo</i> que ha costado resolver una gestión, es decir, la <i>facilidad de un proceso</i>.
+
+<b>Por qué la A.</b> CES.
+
+<ul><li><b>B:</b> el NPS mide la recomendación.</li><li><b>C:</b> SERVQUAL mide la calidad percibida en cinco dimensiones.</li><li><b>D:</b> el alfa de Cronbach mide la fiabilidad.</li></ul>
 
 ### 13
 Q: En una matriz de importancia-valoración (IPA), un atributo con importancia alta y valoración baja:
@@ -125,8 +192,15 @@ B) es una fortaleza que debe mantenerse.
 C) es la prioridad máxima de mejora.
 D) tiene prioridad baja.
 ANS: C
-EXP: Es algo que importa mucho a los usuarios y que se hace mal: el cuadrante «concentrarse aquí» (C).
-La A corresponde a importancia baja y valoración alta. La B, a importancia y valoración altas. La D, a ambas bajas.
+EXP: <b>Teoría.</b> Matriz <i>importancia-valoración</i> (IPA; Martilla y James, 1977):
+I. importancia alta y valoración baja: <i>concentrarse aquí</i>, prioridad máxima;
+II. alta y alta: mantener el buen trabajo;
+III. baja y baja: baja prioridad;
+IV. baja y alta: posible exceso de recursos.
+
+<b>Por qué la C.</b> Prioridad máxima.
+
+<ul><li><b>A:</b> es el cuadrante IV.</li><li><b>B:</b> es el II.</li><li><b>D:</b> es el III.</li></ul>
 
 ### 14
 Q: ¿En cuál de estas secuencias están correctamente ordenadas las fases de una encuesta?
@@ -135,8 +209,22 @@ B) Cuestionario, objetivos, muestra, trabajo de campo.
 C) Objetivos, cuestionario, trabajo de campo, pretest.
 D) Objetivos, cuestionario, pretest, trabajo de campo, depuración y análisis.
 ANS: D
-EXP: Primero se decide qué se quiere saber, después se construye y se prueba el cuestionario, y solo entonces se sale a campo, se depura y se analiza (D).
-La A sitúa el campo antes del cuestionario. La B redacta preguntas antes de fijar los objetivos. La C deja el pretest para después del campo, cuando ya no puede corregir nada.
+EXP: <b>Teoría.</b> Fases de una encuesta:
+1) objetivos;
+2) población y marco;
+3) diseño muestral;
+4) cuestionario;
+5) <i>pretest</i>;
+6) <i>trabajo de campo</i>;
+7) depuración;
+8) análisis;
+9) informe;
+10) mejora.
+El pretest va antes del campo, y la depuración, antes del análisis.
+
+<b>Por qué la D.</b> Es el orden correcto.
+
+<ul><li><b>A:</b> pone el campo antes que el cuestionario.</li><li><b>B:</b> pone el cuestionario antes que los objetivos.</li><li><b>C:</b> pone el pretest después del campo.</li></ul>
 
 ### 15
 Q: Una encuesta en línea autoadministrada, que la persona contesta en un navegador sin entrevistador, se identifica con la sigla:
@@ -145,8 +233,15 @@ B) CAWI.
 C) CAPI.
 D) PAPI.
 ANS: B
-EXP: CAWI significa Computer Assisted Web Interviewing (B).
-La A es la entrevista telefónica asistida por ordenador. La C, la personal asistida por ordenador. La D, la personal con cuestionario en papel. En las tres interviene una persona entrevistadora.
+EXP: <b>Teoría.</b> Siglas de los modos de administración:
+PAPI: entrevista personal en papel;
+CAPI: entrevista personal con ordenador;
+CATI: entrevista telefónica asistida por ordenador;
+<i>CAWI</i>: <i>cuestionario web autoadministrado</i>, sin entrevistador.
+
+<b>Por qué la B.</b> CAWI.
+
+<ul><li><b>A:</b> CATI es telefónica.</li><li><b>C:</b> CAPI es personal con ordenador.</li><li><b>D:</b> PAPI es personal en papel.</li></ul>
 
 ### 16
 Q: Se quiere medir cómo cambia la situación laboral de las mismas personas egresadas al cabo de uno y de tres años. El diseño es:
@@ -155,8 +250,14 @@ B) longitudinal de tendencias.
 C) longitudinal de panel.
 D) censal.
 ANS: C
-EXP: En el panel se mide varias veces a las mismas personas, lo que permite observar el cambio individual (C).
-La A hace una sola medición. La B repite la encuesta a muestras distintas. La D se refiere a si se pregunta a toda la población, no al diseño temporal.
+EXP: <b>Teoría.</b> Diseños temporales:
+<i>transversal</i>: una sola medición;
+<i>de tendencias</i>: la misma encuesta se repite con <i>muestras distintas</i>;
+<i>de panel</i>: se mide varias veces a <i>las mismas personas</i>; permite ver el cambio individual, pero sufre desgaste.
+
+<b>Por qué la C.</b> Las mismas personas egresadas: panel.
+
+<ul><li><b>A:</b> hay dos mediciones.</li><li><b>B:</b> las tendencias usan muestras distintas.</li><li><b>D:</b> «censal» se refiere a la cobertura, no al diseño temporal.</li></ul>
 
 ### 17
 Q: ¿Cuál es una ventaja de la entrevista presencial respecto a la encuesta web?
@@ -165,8 +266,13 @@ B) Su coste por respuesta es menor.
 C) Se reduce el sesgo de deseabilidad social.
 D) Desaparece el efecto del entrevistador.
 ANS: A
-EXP: La presencia del entrevistador favorece la participación, permite aclaraciones y admite cuestionarios más complejos (A).
-La B es falsa: es el modo más caro. La C ocurre al revés, porque ante otra persona se tiende más a quedar bien. La D es contradictoria: el efecto del entrevistador es propio de este modo.
+EXP: <b>Teoría.</b> La entrevista <i>presencial</i> (PAPI o CAPI):
+ventajas: <i>mayor tasa de respuesta</i>, el <i>entrevistador aclara dudas</i> y admite cuestionarios complejos;
+inconvenientes: es <i>la más cara</i>, tiene efecto del entrevistador y más <i>deseabilidad social</i> y aquiescencia.
+
+<b>Por qué la A.</b> Aclaraciones y más respuesta.
+
+<ul><li><b>B:</b> es el modo más caro.</li><li><b>C:</b> aumenta la deseabilidad social.</li><li><b>D:</b> el efecto del entrevistador es propio de este modo.</li></ul>
 
 ### 18
 Q: En una encuesta telefónica, la tendencia a elegir la última opción que se ha oído se denomina:
@@ -175,8 +281,13 @@ B) aquiescencia.
 C) efecto halo.
 D) recencia.
 ANS: D
-EXP: La recencia favorece las últimas opciones y es típica de los modos auditivos (D).
-La A favorece las primeras y es propia de los modos visuales. La B es decir que sí a todo. La C es dejar que una impresión global contamine las valoraciones concretas.
+EXP: <b>Teoría.</b> Efectos del orden de las opciones:
+<i>primacía</i>: se eligen las primeras; es típico de los modos visuales, como el papel o la web;
+<i>recencia</i>: se eligen las <i>últimas oídas</i>; es típico de los modos <i>auditivos</i>, como el teléfono.
+
+<b>Por qué la D.</b> Recencia.
+
+<ul><li><b>A:</b> la primacía favorece las primeras opciones.</li><li><b>B:</b> la aquiescencia es decir que sí a todo.</li><li><b>C:</b> el efecto halo es que una impresión global contamine el resto.</li></ul>
 
 ### 19
 Q: El tiempo que cada persona tarda en responder cada pantalla de un cuestionario web, registrado automáticamente, es un ejemplo de:
@@ -185,8 +296,11 @@ B) paradato.
 C) variable latente.
 D) valor perdido.
 ANS: B
-EXP: Los paradatos son datos sobre el propio proceso de recogida: tiempos, dispositivo, punto de abandono (B).
-La A describiría la escala o las definiciones, no el proceso de respuesta. La C es una característica no observable que se infiere de los ítems. La D es la ausencia de una respuesta.
+EXP: <b>Teoría.</b> Los <i>paradatos</i> son <i>datos sobre el propio proceso de recogida</i>: fecha y hora, tiempo por pantalla, dispositivo, intentos de contacto, punto de abandono. No son respuestas, pero sirven para vigilar el campo y detectar respuestas de baja calidad. La encuesta web los obtiene automáticamente.
+
+<b>Por qué la B.</b> Paradato.
+
+<ul><li><b>A:</b> los metadatos describen la escala o las definiciones.</li><li><b>C:</b> una variable latente no es observable.</li><li><b>D:</b> un valor perdido es la falta de una respuesta.</li></ul>
 
 ### 20
 Q: «El personal de la biblioteca es amable y resuelve las consultas con rapidez» (acuerdo de 1 a 5). ¿Qué defecto presenta este ítem?
@@ -195,8 +309,11 @@ B) Contiene una doble negación.
 C) Las opciones no son excluyentes.
 D) Es una pregunta hipotética.
 ANS: A
-EXP: Pregunta por dos cosas, amabilidad y rapidez, con una única respuesta (A). Debe dividirse en dos ítems.
-La B no se da, porque no hay ninguna negación. La C no se aplica a una escala de 1 a 5, cuyas categorías no se solapan. La D se refiere a situaciones imaginarias, y aquí se valora un servicio real.
+EXP: <b>Teoría.</b> Un ítem de <i>doble barril</i> pregunta <i>dos cosas con una sola respuesta</i>. Quien opine distinto de cada una no puede responder. Suele delatarlo una «y» o una «o». Se corrige dividiéndolo en dos ítems.
+
+<b>Por qué la A.</b> Mezcla amabilidad y rapidez.
+
+<ul><li><b>B:</b> no hay ninguna negación.</li><li><b>C:</b> la escala de 1 a 5 no se solapa.</li><li><b>D:</b> el servicio es real, no hipotético.</li></ul>
 
 ### 21
 Q: ¿Qué problema tiene la pregunta «¿Cuánto ha mejorado el servicio de reprografía este año?»?
@@ -205,8 +322,11 @@ B) Doble negación.
 C) Presuposición.
 D) Jerga técnica.
 ANS: C
-EXP: Da por hecho que el servicio ha mejorado, y quien piense lo contrario no puede responder bien (C).
-La A exigiría dos cuestiones en la misma pregunta. La B, dos negaciones. La D, términos desconocidos para quien responde. Nada de ello aparece en el enunciado.
+EXP: <b>Teoría.</b> Una pregunta con <i>presuposición</i> (premisa implícita) <i>da por hecho algo</i> que quizá no es cierto, como que el servicio ha mejorado. Se corrige preguntando primero si ha cambiado, o con una escala que incluya «ha empeorado».
+
+<b>Por qué la C.</b> Presuposición.
+
+<ul><li><b>A:</b> no hay dos temas.</li><li><b>B:</b> no hay negaciones.</li><li><b>D:</b> no hay términos técnicos.</li></ul>
 
 ### 22
 Q: Los intervalos de edad «18-25», «25-35» y «más de 35», dirigidos a personas mayores de edad, incumplen el requisito de que las opciones sean:
@@ -215,8 +335,14 @@ B) equilibradas.
 C) ordenadas.
 D) mutuamente excluyentes.
 ANS: D
-EXP: Quien tiene 25 años cabe en las dos primeras opciones: los intervalos se solapan (D).
-La A sí se cumple, pues toda persona mayor de edad encuentra un intervalo. La B se refiere a las escalas de valoración con categorías favorables y desfavorables. La C también se cumple: van de menor a mayor.
+EXP: <b>Teoría.</b> Las opciones de respuesta deben ser:
+<i>exhaustivas</i>: toda persona encuentra su opción;
+<i>mutuamente excluyentes</i>: <i>nadie encaja en dos a la vez</i>.
+Los intervalos «18–25, 25–35» se solapan en el 25.
+
+<b>Por qué la D.</b> No son excluyentes.
+
+<ul><li><b>A:</b> sí son exhaustivas.</li><li><b>B:</b> «equilibradas» se refiere a las escalas de valoración.</li><li><b>C:</b> sí están ordenadas.</li></ul>
 
 ### 23
 Q: Una escala tipo Likert es una escala:
@@ -225,8 +351,15 @@ B) sumativa, en la que la puntuación se obtiene sumando o promediando las respu
 C) de adjetivos bipolares.
 D) de intervalos aparentemente iguales, construida con jueces.
 ANS: B
-EXP: En la escala de Likert se suma o promedia el grado de acuerdo con una serie de afirmaciones (B).
-La A define la escala de Guttman. La C, el diferencial semántico de Osgood. La D, la escala de Thurstone.
+EXP: <b>Teoría.</b> Tipos de escala de actitud:
+<i>Likert</i> (1932): <i>sumativa</i>; la puntuación es la suma o la media del grado de acuerdo con los ítems;
+Thurstone (1928): de intervalos aparentemente iguales, construida con jueces;
+Guttman (1944): acumulativa;
+diferencial semántico (Osgood, 1957): adjetivos bipolares.
+
+<b>Por qué la B.</b> Sumativa.
+
+<ul><li><b>A:</b> es la de Guttman.</li><li><b>C:</b> es el diferencial semántico.</li><li><b>D:</b> es la de Thurstone.</li></ul>
 
 ### 24
 Q: ¿Quién propuso la escala acumulativa o escalograma, cuya calidad se valora con el coeficiente de reproductibilidad?
@@ -235,8 +368,11 @@ B) Thurstone.
 C) Guttman.
 D) Likert.
 ANS: C
-EXP: Guttman (1944) ideó la escala acumulativa, que exige una reproductibilidad de al menos 0,90 (C).
-La A propuso el diferencial semántico. La B, la escala de intervalos aparentemente iguales. La D, la escala sumativa.
+EXP: <b>Teoría.</b> La escala de <i>Guttman</i> (1944), o escalograma, es <i>acumulativa</i> y unidimensional. Los ítems están ordenados por intensidad, y aceptar uno implica aceptar los anteriores. Su calidad se mide con el <i>coeficiente de reproductibilidad</i>, que debe ser de al menos 0,90.
+
+<b>Por qué la C.</b> Guttman.
+
+<ul><li><b>A:</b> Osgood creó el diferencial semántico.</li><li><b>B:</b> Thurstone, la escala de intervalos aparentemente iguales.</li><li><b>D:</b> Likert, la escala sumativa.</li></ul>
 
 ### 25
 Q: ¿Qué efecto tiene utilizar una escala con un número par de categorías?
@@ -245,5 +381,10 @@ B) Aumenta las respuestas en el punto medio.
 C) Convierte la variable en nominal.
 D) Garantiza que la escala sea válida.
 ANS: A
-EXP: Con un número par no hay punto medio: es una escala de elección forzada (A).
-La B es imposible, porque no existe categoría central. La C es falsa: las categorías siguen ordenadas. La D atribuye al número de opciones algo que requiere otras evidencias.
+EXP: <b>Teoría.</b> El número de categorías de una escala importa:
+<i>impar</i>: hay una categoría neutra; respeta a quien de verdad es neutral, pero puede servir de refugio cómodo (tendencia central);
+<i>par</i>: <i>no hay punto medio</i>; es una escala de <i>elección forzada</i>, que obliga a inclinarse hacia un lado.
+
+<b>Por qué la A.</b> Fuerza a elegir.
+
+<ul><li><b>B:</b> no hay punto medio.</li><li><b>C:</b> las categorías siguen ordenadas.</li><li><b>D:</b> el número de categorías no garantiza la validez.</li></ul>

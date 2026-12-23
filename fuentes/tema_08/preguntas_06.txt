@@ -5,8 +5,11 @@ B) Los efectos simples: el de un factor en cada nivel del otro.
 C) Solo el efecto del primer factor.
 D) La constante del modelo.
 ANS: B
-EXP: La interacción indica que el efecto de un factor cambia según el nivel del otro (B).
-Los efectos principales aislados (A y C) pueden ser engañosos, porque promedian efectos distintos; la constante (D) no responde a la pregunta.
+EXP: <b>Teoría.</b> Hay <i>interacción</i> cuando el efecto de un factor cambia según el nivel del otro. Si es significativa, es lo primero que hay que mirar. Los efectos principales promedian efectos distintos, que pueden compensarse, y por eso engañan. Se interpretan los <i>efectos simples</i>: el efecto de un factor dentro de cada nivel del otro.
+
+<b>Por qué la B.</b> Efectos simples.
+
+<ul><li><b>A:</b> los efectos principales pueden engañar.</li><li><b>C:</b> también puede engañar.</li><li><b>D:</b> la constante no informa del efecto.</li></ul>
 
 ### 127
 Q: Diseño 2×3 con 5 personas por celda. ¿Cuántos grados de libertad tiene el error?
@@ -15,8 +18,16 @@ B) 29
 C) 30
 D) 2
 ANS: A
-EXP: \(ab(r-1) = 6\cdot4 = 24\) (A).
-29 (B) son los totales; 30 (C), el número de personas; 2 (D), los de la interacción, \(1\cdot2\).
+EXP: <b>Teoría.</b> Grados de libertad del ANOVA de dos factores, con a y b niveles y r casos por celda:
+A: a − 1;
+B: b − 1;
+AB: (a − 1)(b − 1);
+<i>error</i>: <i>ab(r − 1)</i>, porque se pierde un gl en cada celda;
+total: abr − 1.
+
+<b>Resolución (→ A).</b> Hay 2 · 3 = 6 celdas. Cada una aporta 5 − 1 = 4 gl. 6 · 4 = 24.
+
+<ul><li><b>B:</b> son los gl totales.</li><li><b>C:</b> es el número de personas.</li><li><b>D:</b> son los gl de la interacción, 1 · 2.</li></ul>
 
 ### 128
 Q: ¿Qué supuesto específico tiene el ANCOVA?
@@ -25,8 +36,11 @@ B) Que la covariable sea categórica.
 C) Que no haya grupos.
 D) Igualdad de las pendientes de regresión en los grupos.
 ANS: D
-EXP: La relación entre la covariable y la variable dependiente debe ser la misma en todos los grupos (D).
-La esfericidad (A) es de las medidas repetidas; la covariable es cuantitativa (B); el ANCOVA sí compara grupos (C).
+EXP: <b>Teoría.</b> El <i>ANCOVA</i> compara las medias de los grupos tras ajustar por una <i>covariable cuantitativa</i>. Su supuesto propio es la <i>igualdad de pendientes</i>: la relación entre la covariable y la variable dependiente debe ser la misma en todos los grupos. Se comprueba viendo que la interacción grupo × covariable no es significativa.
+
+<b>Por qué la D.</b> Pendientes iguales.
+
+<ul><li><b>A:</b> la esfericidad es de medidas repetidas.</li><li><b>B:</b> la covariable es cuantitativa.</li><li><b>C:</b> el ANCOVA sí compara grupos.</li></ul>
 
 ### 129
 Q: ¿Cuál de estos estadísticos se utiliza en un MANOVA?
@@ -35,8 +49,15 @@ B) El KMO.
 C) La traza de Pillai.
 D) El coeficiente de silueta.
 ANS: C
-EXP: También se usan la lambda de Wilks, la traza de Hotelling–Lawley y la raíz mayor de Roy (C).
-La V de Cramer (A) mide asociación entre categóricas; el KMO (B), la adecuación al análisis factorial; la silueta (D), la calidad de los conglomerados.
+EXP: <b>Teoría.</b> El <i>MANOVA</i> compara los grupos en varias variables dependientes a la vez. Tiene cuatro estadísticos:
+lambda de Wilks;
+<i>traza de Pillai</i>, la más robusta;
+traza de Hotelling–Lawley;
+raíz mayor de Roy.
+
+<b>Por qué la C.</b> Pillai.
+
+<ul><li><b>A:</b> la V de Cramer mide la asociación entre variables categóricas.</li><li><b>B:</b> el KMO, la adecuación al análisis factorial.</li><li><b>D:</b> la silueta, la calidad de los conglomerados.</li></ul>
 
 ### 130
 Q: Se eligen al azar 20 docentes de una universidad para estudiar la variabilidad entre el profesorado. El factor «docente» es de:
@@ -45,8 +66,13 @@ B) efectos aleatorios.
 C) medidas repetidas.
 D) bloqueo completo.
 ANS: B
-EXP: Los niveles son una muestra de muchos posibles y lo que interesa es la varianza entre docentes (B).
-Serían fijos (A) si solo interesaran esos 20; las medidas repetidas (C) observan a los mismos sujetos varias veces; el bloqueo (D) es un factor de control.
+EXP: <b>Teoría.</b> Hay dos tipos de factor:
+<i>efectos fijos</i>: interesan esos niveles concretos;
+<i>efectos aleatorios</i>: los niveles son una <i>muestra de muchos posibles</i>, y lo que interesa es la <i>varianza entre ellos</i>. Ejemplo: 20 profesores elegidos al azar.
+
+<b>Por qué la B.</b> Aleatorios.
+
+<ul><li><b>A:</b> serían fijos si solo interesaran esos 20.</li><li><b>C:</b> las medidas repetidas observan a los mismos sujetos varias veces.</li><li><b>D:</b> el bloqueo usa un factor de control.</li></ul>
 
 ### 131
 Q: En una regresión con dummies para los centros B y C, \(\hat{y} = 5 + 2D_B + 4D_C\). ¿Cuál es la media del centro C?
@@ -55,8 +81,14 @@ B) 6
 C) 11
 D) 9
 ANS: D
-EXP: La constante es la media de A, el grupo de referencia, y la de C es 5 + 4 = 9 (D).
-4 (A) es la diferencia entre C y A; 6 (B) suma los dos coeficientes; 11 (C) suma todo.
+EXP: <b>Teoría.</b> En una regresión con ficticias:
+la <i>constante</i> es la <i>media del grupo de referencia</i>, que es el que no tiene ficticia;
+cada <i>coeficiente</i> es la <i>diferencia</i> de su grupo respecto de la referencia.
+La media de un grupo es la constante más su coeficiente.
+
+<b>Resolución (→ D).</b> La media de A es 5. La de C es 5 + 4 = 9.
+
+<ul><li><b>A:</b> 4 es la diferencia entre C y A.</li><li><b>B:</b> suma los dos coeficientes.</li><li><b>C:</b> suma todo.</li></ul>
 
 ### 132
 Q: ¿Qué condición se impone a los coeficientes de una componente principal para que la varianza no crezca sin límite?
@@ -65,8 +97,11 @@ B) Que todos sean positivos.
 C) Que sumen 1.
 D) Que sean enteros.
 ANS: A
-EXP: Se exige que el vector de coeficientes tenga longitud uno, \(a'a = 1\) (A).
-Pueden ser negativos (B) y no tienen por qué sumar 1 (C) ni ser enteros (D).
+EXP: <b>Teoría.</b> La <i>primera componente</i> es la combinación lineal \(a'x\) de <i>máxima varianza</i>. Sin un límite, bastaría multiplicar a por 1.000 para aumentar la varianza. Por eso se exige <i>longitud uno</i>: \(a_1^2 + a_2^2 + \dots = 1\), es decir, \(a'a = 1\). La solución es el primer autovector.
+
+<b>Por qué la A.</b> La suma de los cuadrados es 1.
+
+<ul><li><b>B:</b> los coeficientes pueden ser negativos.</li><li><b>C:</b> no se exige que sumen 1.</li><li><b>D:</b> no tienen por qué ser enteros.</li></ul>
 
 ### 133
 Q: ¿Cuántas componentes principales se obtienen, como máximo, de 12 variables con muchos casos?
@@ -75,8 +110,11 @@ B) 11
 C) 12
 D) 144
 ANS: C
-EXP: Tantas como variables, aunque se retengan solo las primeras (C).
-2 (A) es un número habitual de componentes retenidas, no el máximo; 11 (B) resta una sin motivo; 144 (D) es el número de elementos de la matriz.
+EXP: <b>Teoría.</b> El ACP obtiene <i>tantas componentes como variables</i>: una por autovalor, entre las que se reparte toda la varianza. Después <i>se retienen</i> solo las primeras, según Kaiser, el gráfico de sedimentación o el análisis paralelo.
+
+<b>Por qué la C.</b> 12.
+
+<ul><li><b>A:</b> 2 es un número habitual de componentes retenidas, no el máximo.</li><li><b>B:</b> resta una sin motivo.</li><li><b>D:</b> es el número de elementos de la matriz.</li></ul>
 
 ### 134
 Q: En un ACP de 5 variables tipificadas, los autovalores son 2,5; 1,3; 0,6; 0,4 y 0,2. ¿Qué porcentaje de varianza acumulan las tres primeras componentes?
@@ -85,8 +123,11 @@ B) 88 %
 C) 44 %
 D) 4,4 %
 ANS: B
-EXP: \((2{,}5+1{,}3+0{,}6)/5 = 4{,}4/5 = 88\,\%\) (B).
-76 % (A) acumula solo las dos primeras; 44 % (C) divide entre 10; 4,4 % (D) confunde la suma de los autovalores con un porcentaje.
+EXP: <b>Teoría.</b> En el ACP de variables tipificadas, la <i>varianza total es p</i>, la traza de R. El porcentaje que explica cada componente es <i>λ/p</i>. El acumulado suma los de las primeras componentes.
+
+<b>Resolución (→ B).</b> 2,5 + 1,3 + 0,6 = 4,4. 4,4/5 = 0,88, es decir, 88 %.
+
+<ul><li><b>A:</b> solo acumula dos componentes: 3,8/5.</li><li><b>C:</b> divide entre 10.</li><li><b>D:</b> confunde la suma de los autovalores con un porcentaje.</li></ul>
 
 ### 135
 Q: Un ACP sobre la matriz de correlaciones de dos variables con \(r = 0{,}5\) tiene autovalores:
@@ -95,8 +136,11 @@ B) 0,5 y 0,5
 C) 2 y 0
 D) 1,5 y 0,5
 ANS: D
-EXP: Son \(1+r\) y \(1-r\) (D).
-1 y 1 (A) corresponde a r = 0; 0,5 y 0,5 (B) no suma 2, la traza; 2 y 0 (C) corresponde a r = 1.
+EXP: <b>Teoría.</b> Con dos variables tipificadas y correlación r, los autovalores de R son <i>1 + r</i> y <i>1 − r</i>. Suman 2, la traza. Cuanto mayor es r, más varianza concentra la primera componente.
+
+<b>Resolución (→ D).</b> 1 + 0,5 = 1,5. 1 − 0,5 = 0,5.
+
+<ul><li><b>A:</b> corresponde a r = 0.</li><li><b>B:</b> no suma 2.</li><li><b>C:</b> corresponde a r = 1.</li></ul>
 
 ### 136
 Q: El autovector de la primera componente da a una variable el coeficiente 0,5 y el autovalor es 3,24. ¿Cuál es la carga de la variable?
@@ -105,8 +149,11 @@ B) 1,62
 C) 0,28
 D) 0,25
 ANS: A
-EXP: La carga es el coeficiente por la raíz del autovalor: \(0{,}5\cdot1{,}8 = 0{,}90\) (A).
-1,62 (B) multiplica por el autovalor sin la raíz; 0,28 (C) divide por 1,8; 0,25 (D) es el cuadrado del coeficiente.
+EXP: <b>Teoría.</b> La <i>carga</i> de una variable en una componente es su correlación con ella. Se calcula como <i>coeficiente del autovector × \(\sqrt{\lambda}\)</i>: \(l = v\sqrt{\lambda}\).
+
+<b>Resolución (→ A).</b> \(\sqrt{3{,}24} = 1{,}8\). 0,5 · 1,8 = 0,90.
+
+<ul><li><b>B:</b> multiplica por λ, sin la raíz.</li><li><b>C:</b> divide en vez de multiplicar.</li><li><b>D:</b> es el cuadrado del coeficiente.</li></ul>
 
 ### 137
 Q: ¿Qué muestra un biplot?
@@ -115,8 +162,11 @@ B) El reparto de frecuencias de una variable.
 C) Los individuos y las variables en las dos primeras componentes.
 D) La jerarquía de los conglomerados.
 ANS: C
-EXP: Los puntos son individuos y las flechas, variables (C).
-Los intervalos (A) son de las comparaciones de medias; las frecuencias (B), de un histograma; la jerarquía (D), de un dendrograma.
+EXP: <b>Teoría.</b> El <i>biplot</i> representa a la vez los <i>individuos</i>, como puntos, y las <i>variables</i>, como flechas, en el plano de las dos primeras componentes. Así se ve qué variables van juntas y qué individuos destacan en cada una.
+
+<b>Por qué la C.</b> Individuos y variables.
+
+<ul><li><b>A:</b> los intervalos pertenecen a las comparaciones de medias.</li><li><b>B:</b> las frecuencias, al histograma.</li><li><b>D:</b> la jerarquía, al dendrograma.</li></ul>
 
 ### 138
 Q: En un biplot, dos flechas de variables son casi perpendiculares. ¿Qué indica?
@@ -125,8 +175,14 @@ B) Que apenas están correlacionadas.
 C) Que tienen correlación negativa fuerte.
 D) Que son la misma variable.
 ANS: B
-EXP: El ángulo refleja la correlación: perpendiculares, próxima a 0 (B).
-En la misma dirección (A) sería positiva; en direcciones opuestas (C), negativa; superpuestas (D), casi idénticas.
+EXP: <b>Teoría.</b> En el biplot, el ángulo entre flechas refleja la correlación:
+<i>misma dirección</i>: correlación positiva;
+<i>direcciones opuestas</i>: correlación negativa;
+<i>perpendiculares</i>: variables <i>incorrelacionadas</i>.
+
+<b>Por qué la B.</b> Apenas están correlacionadas.
+
+<ul><li><b>A:</b> las flechas irían en la misma dirección.</li><li><b>C:</b> irían en direcciones opuestas.</li><li><b>D:</b> estarían superpuestas.</li></ul>
 
 ### 139
 Q: ¿Quién formuló el primer modelo de análisis factorial, en 1904?
@@ -135,8 +191,15 @@ B) Louis Thurstone.
 C) Henry Kaiser.
 D) Charles Spearman.
 ANS: D
-EXP: Spearman lo propuso al estudiar la inteligencia (D).
-Hotelling (A) desarrolló las componentes principales; Thurstone (B) definió la estructura simple; Kaiser (C) propuso el criterio de los autovalores mayores que 1.
+EXP: <b>Teoría.</b> Pioneros:
+<i>análisis factorial</i>: <i>Spearman</i>, 1904, al estudiar la inteligencia;
+ACP: Pearson, 1901, y Hotelling, 1933;
+estructura simple de la rotación: Thurstone;
+regla de los autovalores mayores que 1: Kaiser.
+
+<b>Por qué la D.</b> Spearman.
+
+<ul><li><b>A:</b> Hotelling se asocia al ACP.</li><li><b>B:</b> Thurstone, a la estructura simple.</li><li><b>C:</b> Kaiser, a la regla de los autovalores.</li></ul>
 
 ### 140
 Q: Dos ítems tienen cargas (0,8; 0,1) y (0,6; 0,3) en dos factores incorrelacionados. ¿Qué correlación reproduce el modelo?
@@ -145,8 +208,11 @@ B) 1,80
 C) 0,51
 D) 0,03
 ANS: C
-EXP: \(0{,}8\cdot0{,}6 + 0{,}1\cdot0{,}3 = 0{,}48 + 0{,}03 = 0{,}51\) (C).
-0,48 (A) solo usa el primer factor; 0,03 (D), solo el segundo; 1,80 (B) suma las cargas.
+EXP: <b>Teoría.</b> Si los factores están incorrelacionados, el modelo factorial reproduce la correlación entre dos ítems como la <i>suma de los productos de sus cargas</i>, factor a factor: \(r_{12} = l_{11}l_{21} + l_{12}l_{22}\).
+
+<b>Resolución (→ C).</b> 0,8 · 0,6 = 0,48. 0,1 · 0,3 = 0,03. La suma es 0,51.
+
+<ul><li><b>A:</b> solo usa el primer factor.</li><li><b>B:</b> suma las cargas.</li><li><b>D:</b> solo usa el segundo factor.</li></ul>
 
 ### 141
 Q: ¿Qué se sitúa en la diagonal de la matriz de correlaciones al usar ejes principales?
@@ -155,8 +221,11 @@ B) Unos.
 C) Ceros.
 D) Los autovalores.
 ANS: A
-EXP: Así se analiza solo la varianza común; las estimaciones se van mejorando por iteraciones (A).
-Los unos (B) corresponden a componentes principales; los ceros (C) y los autovalores (D) no se colocan en la diagonal.
+EXP: <b>Teoría.</b> El método de <i>ejes principales</i> (factor principal) pone en la diagonal de R las <i>comunalidades estimadas</i>, en lugar de unos. Así solo analiza la varianza común. Parte de la correlación múltiple al cuadrado de cada variable con las demás e itera hasta que se estabilizan.
+
+<b>Por qué la A.</b> Comunalidades.
+
+<ul><li><b>B:</b> los unos son del ACP.</li><li><b>C:</b> en la diagonal no se ponen ceros.</li><li><b>D:</b> tampoco autovalores.</li></ul>
 
 ### 142
 Q: ¿Qué método de extracción exige normalidad multivariante y permite contrastar el número de factores?
@@ -165,8 +234,15 @@ B) Máxima verosimilitud.
 C) Ejes principales.
 D) Varimax.
 ANS: B
-EXP: La máxima verosimilitud ofrece una prueba de ajuste del número de factores (B).
-Las componentes (A) y los ejes principales (C) no requieren ese supuesto; varimax (D) es un método de rotación.
+EXP: <b>Teoría.</b> Métodos de extracción:
+componentes principales: analiza toda la varianza;
+ejes principales: analiza la varianza común;
+<i>máxima verosimilitud</i>: <i>exige normalidad multivariante</i> y a cambio <i>permite contrastar el número de factores</i>.
+La rotación es un paso posterior.
+
+<b>Por qué la B.</b> Máxima verosimilitud.
+
+<ul><li><b>A:</b> no exige ese supuesto.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> varimax es una rotación.</li></ul>
 
 ### 143
 Q: ¿Qué busca la estructura simple de Thurstone?
@@ -175,8 +251,11 @@ B) Que haya un solo factor.
 C) Que los autovalores sean iguales.
 D) Que cada variable tenga una carga alta en un factor y casi nula en los demás.
 ANS: D
-EXP: Es el objetivo de la rotación para facilitar la interpretación (D).
-Cargas iguales en todo (A) harían imposible interpretar; no exige un único factor (B) ni autovalores iguales (C).
+EXP: <b>Teoría.</b> La solución inicial suele cargar todo en el primer factor. La <i>rotación</i> gira los ejes buscando la <i>estructura simple de Thurstone</i>: que <i>cada variable tenga una carga alta en un factor y casi nula en los demás</i>. Así cada factor se nombra fácilmente.
+
+<b>Por qué la D.</b> Una carga alta en un factor y casi nula en los demás.
+
+<ul><li><b>A:</b> así no se podría interpretar.</li><li><b>B:</b> no exige un solo factor.</li><li><b>C:</b> no se refiere a los autovalores.</li></ul>
 
 ### 144
 Q: ¿Cuántas matrices de cargas distintas se obtienen con una rotación oblicua?
@@ -185,8 +264,13 @@ B) Una, la de componentes.
 C) Dos: la de configuración y la de estructura.
 D) Tantas como variables.
 ANS: C
-EXP: La de configuración contiene coeficientes, y la de estructura, correlaciones entre variables y factores (C).
-En la ortogonal ambas coinciden y basta una (B); las opciones (A) y (D) no corresponden a ningún resultado de la rotación.
+EXP: <b>Teoría.</b> Hay dos tipos de rotación:
+<i>ortogonal</i>, como varimax: factores incorrelacionados; hay una sola matriz;
+<i>oblicua</i>, como oblimin o promax: los factores pueden correlacionarse; hay <i>dos matrices</i>, la de <i>configuración</i> (coeficientes) y la de <i>estructura</i> (correlaciones entre variable y factor).
+
+<b>Por qué la C.</b> Dos.
+
+<ul><li><b>A:</b> la rotación sí produce cargas.</li><li><b>B:</b> una sola matriz es propio de la rotación ortogonal.</li><li><b>D:</b> no depende del número de variables.</li></ul>
 
 ### 145
 Q: ¿Qué índice de ajuste de un análisis factorial confirmatorio es mejor cuanto menor sea?
@@ -195,8 +279,13 @@ B) CFI.
 C) TLI.
 D) KMO.
 ANS: A
-EXP: Se considera bueno un RMSEA de hasta 0,06 (u 0,08) (A).
-CFI (B) y TLI (C) interesan próximos a 1; el KMO (D) no mide el ajuste del confirmatorio, y también es mejor cuanto más alto.
+EXP: <b>Teoría.</b> Índices de ajuste del <i>AFC</i>:
+CFI y TLI: <i>mejores cuanto más altos</i>; se piden valores de al menos 0,95 (o 0,90);
+<i>RMSEA</i> y SRMR: <i>mejores cuanto más bajos</i>; se piden valores de hasta 0,06 (u 0,08) y 0,08.
+
+<b>Por qué la A.</b> RMSEA.
+
+<ul><li><b>B:</b> CFI es mejor cuanto más alto.</li><li><b>C:</b> TLI también.</li><li><b>D:</b> el KMO no mide el ajuste del AFC, y además es mejor cuanto más alto.</li></ul>
 
 ### 146
 Q: ¿Qué software es propio del análisis factorial confirmatorio?
@@ -205,8 +294,13 @@ B) AMOS.
 C) LimeSurvey.
 D) El procedimiento Frecuencias de SPSS.
 ANS: B
-EXP: También Mplus, LISREL o el paquete lavaan de R (B).
-Excel (A) no incluye esta técnica; LimeSurvey (C) sirve para realizar encuestas; Frecuencias (D) es descriptivo.
+EXP: <b>Teoría.</b> Programas:
+<i>AFE</i>: SPSS y R (psych);
+<i>AFC</i>: <i>AMOS</i>, Mplus, LISREL y R (lavaan). Estos programas especifican de antemano qué ítems cargan en cada factor y contrastan el ajuste.
+
+<b>Por qué la B.</b> AMOS.
+
+<ul><li><b>A:</b> Excel no incluye esta técnica.</li><li><b>C:</b> LimeSurvey sirve para hacer encuestas.</li><li><b>D:</b> Frecuencias es un procedimiento descriptivo.</li></ul>
 
 ### 147
 Q: ¿Cómo se calculan las puntuaciones factoriales en el análisis factorial, a diferencia del ACP?
@@ -215,8 +309,13 @@ B) No pueden calcularse.
 C) Son la media de los ítems.
 D) Se estiman, por ejemplo por regresión, porque el modelo incluye error.
 ANS: D
-EXP: En el ACP son combinaciones exactas; en el factorial se estiman (regresión, Bartlett o Anderson–Rubin) (D).
-Solo son exactas en el ACP (A); sí pueden calcularse (B), y no equivalen a la media de los ítems (C).
+EXP: <b>Teoría.</b> Puntuaciones de cada individuo:
+en el <i>ACP</i>, las componentes son combinaciones exactas de las variables, así que sus puntuaciones son <i>exactas</i>;
+en el <i>factorial</i>, el modelo incluye un error (la unicidad), así que se <i>estiman</i> por regresión, Bartlett o Anderson–Rubin.
+
+<b>Por qué la D.</b> Se estiman.
+
+<ul><li><b>A:</b> solo son exactas en el ACP.</li><li><b>B:</b> sí pueden calcularse.</li><li><b>C:</b> no son la media de los ítems.</li></ul>
 
 ### 148
 Q: ¿Qué diferencia hay entre el análisis discriminante y el ANOVA respecto del papel de las variables?
@@ -225,8 +324,13 @@ B) En el ANOVA la dependiente es categórica.
 C) En el discriminante, la categórica es la dependiente; en el ANOVA, la independiente.
 D) El discriminante no usa variables cuantitativas.
 ANS: C
-EXP: Son técnicas «espejo» (C).
-Los papeles son opuestos (A); en el ANOVA la dependiente es cuantitativa (B); el discriminante usa predictores cuantitativos (D).
+EXP: <b>Teoría.</b> ANOVA y discriminante son <i>técnicas espejo</i>:
+<i>ANOVA</i>: la variable categórica (el grupo) es la <i>independiente</i> y la cuantitativa, la dependiente;
+<i>discriminante</i>: la categórica es la <i>dependiente</i>, la que se predice, a partir de predictores cuantitativos.
+
+<b>Por qué la C.</b> Los papeles se invierten.
+
+<ul><li><b>A:</b> los papeles son opuestos.</li><li><b>B:</b> en el ANOVA la dependiente es cuantitativa.</li><li><b>D:</b> el discriminante sí usa variables cuantitativas.</li></ul>
 
 ### 149
 Q: ¿Qué cociente maximiza la función discriminante de Fisher?
@@ -235,8 +339,11 @@ B) La variabilidad dentro de los grupos dividida por la total.
 C) El número de casos dividido por el de variables.
 D) La media dividida por la desviación típica.
 ANS: A
-EXP: Busca grupos muy separados entre sí y homogéneos por dentro (A).
-La (B) debe ser lo más pequeña posible; la (C) describe el tamaño del estudio; la (D) es el inverso del coeficiente de variación.
+EXP: <b>Teoría.</b> La <i>función discriminante de Fisher</i> busca la combinación de variables que <i>maximiza la variabilidad entre grupos dividida por la variabilidad dentro de ellos</i>. Así consigue grupos muy separados y homogéneos por dentro. Es la misma idea que la F del ANOVA.
+
+<b>Por qué la A.</b> Entre dividida por dentro.
+
+<ul><li><b>B:</b> la variabilidad dentro debe ser lo más pequeña posible.</li><li><b>C:</b> describe el tamaño del estudio.</li><li><b>D:</b> es el inverso del coeficiente de variación.</li></ul>
 
 ### 150
 Q: ¿Cuántas funciones discriminantes se obtienen con dos grupos y ocho variables?
@@ -245,5 +352,8 @@ B) 1
 C) 2
 D) 7
 ANS: B
-EXP: \(\min(g-1,\ p) = \min(1, 8) = 1\) (B).
-8 (A) y 7 (D) se basan solo en el número de variables; 2 (C) es el número de grupos, no de funciones.
+EXP: <b>Teoría.</b> El número de funciones discriminantes es <i>min(g − 1, p)</i>, con g grupos y p variables. Con dos grupos hay siempre una sola función.
+
+<b>Resolución (→ B).</b> min(2 − 1, 8) = min(1, 8) = 1.
+
+<ul><li><b>A:</b> solo cuenta las variables.</li><li><b>C:</b> es el número de grupos.</li><li><b>D:</b> solo cuenta las variables, restando una.</li></ul>

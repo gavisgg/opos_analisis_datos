@@ -5,8 +5,11 @@ B) Contrastar la igualdad de medias entre grupos.
 C) Predecir la pertenencia a un grupo conocido.
 D) Agrupar casos en conglomerados.
 ANS: A
-EXP: El ACP sustituye muchas variables correlacionadas por pocas componentes incorrelacionadas que retienen la máxima varianza (A).
-La B corresponde al ANOVA. La C, al análisis discriminante. La D, al análisis de conglomerados: el ACP agrupa información de variables, no de casos.
+EXP: <b>Teoría.</b> El <i>análisis de componentes principales</i> (ACP) es una técnica de interdependencia. Sustituye muchas variables correlacionadas por <i>pocas componentes</i>: combinaciones lineales incorrelacionadas que <i>retienen la máxima varianza</i>. Aquí «información» significa varianza.
+
+<b>Por qué la A.</b> Reducir variables conservando la varianza.
+
+<ul><li><b>B:</b> comparar medias es el objetivo del ANOVA.</li><li><b>C:</b> predecir un grupo conocido es el del discriminante.</li><li><b>D:</b> agrupar casos es el de los conglomerados.</li></ul>
 
 ### 27
 Q: Las componentes principales tienen la propiedad de que:
@@ -15,8 +18,14 @@ B) Todas explican la misma varianza.
 C) Son variables latentes con término de error.
 D) No están correlacionadas entre sí y se ordenan de mayor a menor varianza.
 ANS: D
-EXP: Cada componente es perpendicular a las anteriores y recoge la máxima varianza de la que queda (D).
-La A contradice la construcción del método. La B también, porque los autovalores son decrecientes. La C describe los factores del análisis factorial; las componentes son combinaciones exactas de las variables, sin error.
+EXP: <b>Teoría.</b> Propiedades de las componentes:
+son <i>combinaciones lineales exactas</i> de las variables, sin error;
+<i>no están correlacionadas</i>, porque son perpendiculares;
+están <i>ordenadas por varianza</i>: la primera recoge la máxima y cada una de las siguientes, la máxima de lo que queda.
+
+<b>Por qué la D.</b> Incorrelacionadas y ordenadas.
+
+<ul><li><b>A:</b> contradice el método.</li><li><b>B:</b> los autovalores son decrecientes.</li><li><b>C:</b> describe los factores del análisis factorial.</li></ul>
 
 ### 28
 Q: En un ACP, la varianza de una componente principal es igual a:
@@ -25,8 +34,14 @@ B) El autovalor asociado.
 C) La comunalidad.
 D) El determinante de la matriz de correlaciones.
 ANS: B
-EXP: El autovalor \(\lambda_j\) es la varianza de la componente \(j\); el autovector da los coeficientes de la combinación lineal (B).
-La A es un vector, no una varianza. La C es una propiedad de cada variable: la parte de su varianza que explican las componentes retenidas. La D es el producto de todos los autovalores.
+EXP: <b>Teoría.</b> En el ACP:
+los <i>coeficientes</i> de la componente j son el <i>autovector</i> j de S o de R;
+su <i>varianza</i> es el <i>autovalor</i> \(\lambda_j\).
+La proporción explicada es \(\lambda_j/\sum\lambda_i\).
+
+<b>Por qué la B.</b> El autovalor.
+
+<ul><li><b>A:</b> el autovector es un vector de coeficientes.</li><li><b>C:</b> la comunalidad es propia de cada variable.</li><li><b>D:</b> el determinante es el producto de los autovalores.</li></ul>
 
 ### 29
 Q: En un ACP sobre la matriz de correlaciones de 8 variables, el primer autovalor es 3,2. ¿Qué porcentaje de la varianza total explica?
@@ -35,8 +50,11 @@ B) 3,2 %
 C) 40 %
 D) 25,6 %
 ANS: C
-EXP: Con variables tipificadas la varianza total es 8: \(3{,}2/8 = 0{,}40\) (C).
-La A divide por 10. La B toma el autovalor como si fuera un porcentaje. La D multiplica 3,2 por 8 en lugar de dividir.
+EXP: <b>Teoría.</b> Con la <i>matriz de correlaciones</i>, cada variable tipificada tiene varianza 1, así que la <i>varianza total es p</i>, el número de variables. El porcentaje que explica la componente j es <i>\(\lambda_j/p\)</i>.
+
+<b>Resolución (→ C).</b> 3,2/8 = 0,40, es decir, el 40 %.
+
+<ul><li><b>A:</b> divide entre 10.</li><li><b>B:</b> toma el autovalor como un porcentaje.</li><li><b>D:</b> multiplica en vez de dividir.</li></ul>
 
 ### 30
 Q: Los autovalores de un ACP sobre la matriz de correlaciones de cinco variables son 2,5; 1,3; 0,6; 0,4 y 0,2. Según el criterio de Kaiser, ¿cuántas componentes se retienen y qué varianza explican?
@@ -45,8 +63,11 @@ B) 3, el 88 %
 C) 1, el 50 %
 D) 2, el 38 %
 ANS: A
-EXP: Se retienen los autovalores mayores que 1, es decir, 2,5 y 1,3: \(3{,}8/5 = 76\,\%\) (A). El total es 5, el número de variables.
-La B incluye el tercero, que es menor que 1. La C se queda solo con la primera componente, aunque la segunda también supera 1. La D retiene las dos correctas, pero divide por 10 en lugar de por 5.
+EXP: <b>Teoría.</b> El <i>criterio de Kaiser</i> retiene las componentes con <i>autovalor &gt; 1</i> cuando se usa la matriz de correlaciones. La razón: una componente debe explicar más que una variable original, cuya varianza tipificada es 1. La varianza explicada es la suma de los autovalores retenidos dividida entre p.
+
+<b>Resolución (→ A).</b> Hay dos autovalores mayores que 1: 2,5 y 1,3. (2,5 + 1,3)/5 = 3,8/5 = 76 %.
+
+<ul><li><b>B:</b> 0,6 es menor que 1.</li><li><b>C:</b> 1,3 también supera 1.</li><li><b>D:</b> divide entre 10 en vez de entre 5.</li></ul>
 
 ### 31
 Q: ¿Cuándo es preferible realizar el ACP sobre la matriz de correlaciones en lugar de la de covarianzas?
@@ -55,8 +76,11 @@ B) Cuando se quieren conservar las unidades originales.
 C) Cuando hay menos de tres variables.
 D) Cuando las variables están en unidades o escalas muy diferentes.
 ANS: D
-EXP: El ACP depende de la escala: con covarianzas, la variable de mayor varianza acapara la primera componente. La matriz de correlaciones equivale a tipificar (D).
-La A describe la situación en la que se puede usar la de covarianzas. La B sería un motivo para usar covarianzas. La C no guarda relación con la elección.
+EXP: <b>Teoría.</b> El ACP <i>no es invariante ante cambios de escala</i>. Con la matriz de covarianzas, una variable en euros acapararía la primera componente solo por sus unidades. Solución: <i>tipificar</i>, es decir, usar la <i>matriz de correlaciones</i> (ACP normado). Es la opción por defecto de SPSS. La matriz S es adecuada si todas las variables están en la misma escala.
+
+<b>Por qué la D.</b> Unidades o escalas distintas.
+
+<ul><li><b>A:</b> en ese caso se puede usar S.</li><li><b>B:</b> conservar las unidades sería un motivo para usar S.</li><li><b>C:</b> el número de variables no es el criterio.</li></ul>
 
 ### 32
 Q: En el gráfico de sedimentación (<i>scree plot</i>) se representan:
@@ -65,8 +89,11 @@ B) Los autovalores en orden decreciente.
 C) Las puntuaciones de los casos en dos componentes.
 D) Las distancias de fusión de los conglomerados.
 ANS: B
-EXP: Muestra los autovalores frente al número de componente; se conservan los anteriores al codo (B), criterio de Cattell.
-La A es una columna de una tabla, no este gráfico. La C corresponde al gráfico de puntuaciones o al biplot. La D, al dendrograma.
+EXP: <b>Teoría.</b> El <i>gráfico de sedimentación</i> (scree plot, de Cattell) representa los <i>autovalores en orden decreciente</i> frente al número de componente. Se conservan las componentes anteriores al <i>«codo»</i>, donde la curva se aplana. Otros criterios son Kaiser, el porcentaje de varianza y el análisis paralelo.
+
+<b>Por qué la B.</b> Autovalores ordenados.
+
+<ul><li><b>A:</b> las comunalidades van en una tabla.</li><li><b>C:</b> las puntuaciones se representan en el biplot.</li><li><b>D:</b> las distancias de fusión se representan en el dendrograma.</li></ul>
 
 ### 33
 Q: Un ítem tiene cargas 0,8 en el factor 1 y 0,3 en el factor 2 (solución ortogonal). ¿Cuál es su comunalidad?
@@ -75,8 +102,13 @@ B) 0,55
 C) 0,73
 D) 0,24
 ANS: C
-EXP: Es la suma de los cuadrados de las cargas de la fila: \(0{,}64 + 0{,}09 = 0{,}73\) (C). Los dos factores explican el 73 % de la varianza del ítem.
-La A suma las cargas sin elevarlas al cuadrado. La B es su media. La D las multiplica, operación que se usa para reproducir correlaciones entre dos variables distintas.
+EXP: <b>Teoría.</b> En la matriz de cargas:
+<i>por filas</i>: la suma de los cuadrados de las cargas de una variable es su <i>comunalidad</i> \(h^2\), la parte de su varianza que explican los factores;
+<i>por columnas</i>: la suma de los cuadrados de las cargas de un factor es su autovalor.
+
+<b>Resolución (→ C).</b> 0,8² + 0,3² = 0,64 + 0,09 = 0,73. Los factores explican el 73 % de la varianza del ítem.
+
+<ul><li><b>A:</b> suma las cargas sin elevarlas al cuadrado.</li><li><b>B:</b> es su media.</li><li><b>D:</b> el producto de cargas sirve para reproducir correlaciones.</li></ul>
 
 ### 34
 Q: Si la comunalidad de una variable en un análisis factorial es 0,64, su unicidad es:
@@ -85,8 +117,13 @@ B) 0,80
 C) 0,64
 D) 0,41
 ANS: A
-EXP: La varianza de una variable tipificada es 1, suma de comunalidad y unicidad: \(1 - 0{,}64 = 0{,}36\) (A).
-La B es la raíz cuadrada de la comunalidad. La C supone que ambas son iguales. La D es el cuadrado de 0,64, que carece de significado en este contexto.
+EXP: <b>Teoría.</b> En el análisis factorial, la varianza de cada variable tipificada (1) se reparte en dos partes: <i>\(1 = h^2 + \psi\)</i>.
+<i>Comunalidad</i> \(h^2\): lo que comparte con las demás a través de los factores.
+<i>Unicidad</i> ψ: lo propio de la variable más el error de medida.
+
+<b>Resolución (→ A).</b> 1 − 0,64 = 0,36.
+
+<ul><li><b>B:</b> es la raíz de la comunalidad.</li><li><b>C:</b> supone que las dos partes son iguales.</li><li><b>D:</b> es el cuadrado de 0,64, sin significado aquí.</li></ul>
 
 ### 35
 Q: ¿Qué diferencia fundamental hay entre componentes principales y análisis factorial?
@@ -95,8 +132,13 @@ B) Los componentes principales requieren normalidad y el factorial no.
 C) Los componentes principales solo se aplican a dos variables.
 D) El ACP analiza la varianza total; el factorial, solo la varianza común.
 ANS: D
-EXP: El ACP trabaja con unos en la diagonal (toda la varianza), y el factorial, con comunalidades: separa la parte común de la única (D).
-La A es falsa: ambos parten de variables cuantitativas. La B también, pues el ACP es descriptivo y no exige normalidad. La C carece de base.
+EXP: <b>Teoría.</b> ACP y factorial se confunden a menudo:
+<i>ACP</i>: analiza la <i>varianza total</i> con unos en la diagonal de R; es una transformación exacta, sin modelo ni error;
+<i>factorial</i>: analiza solo la <i>varianza común</i>, con comunalidades estimadas en la diagonal; es un modelo con error.
+
+<b>Por qué la D.</b> Varianza total frente a común.
+
+<ul><li><b>A:</b> los dos usan variables cuantitativas.</li><li><b>B:</b> el ACP es descriptivo y no exige normalidad.</li><li><b>C:</b> no se limita a dos variables.</li></ul>
 
 ### 36
 Q: En el modelo del análisis factorial:
@@ -105,8 +147,11 @@ B) Cada variable observada es combinación de factores comunes más un factor ú
 C) No existe término de error.
 D) Hay siempre tantos factores como variables.
 ANS: B
-EXP: \(X_i = \sum l_{ij}F_j + \varepsilon_i\): los factores latentes originan las respuestas (B).
-La A y la C describen las componentes principales, transformación exacta de las variables. La D anularía la utilidad de la técnica, que busca menos factores que variables.
+EXP: <b>Teoría.</b> El <i>modelo factorial</i> (Spearman, 1904) supone que unos factores latentes causan las respuestas: <i>\(X_i = l_{i1}F_1 + \dots + l_{im}F_m + \varepsilon_i\)</i>, con m &lt; p. Cada variable es una combinación de <i>factores comunes</i> más un <i>factor único</i>. En el ACP la dirección es la contraria: componente = combinación de variables.
+
+<b>Por qué la B.</b> Es el modelo factorial.
+
+<ul><li><b>A:</b> describe las componentes principales.</li><li><b>C:</b> el modelo sí tiene error.</li><li><b>D:</b> se buscan menos factores que variables.</li></ul>
 
 ### 37
 Q: La prueba de esfericidad de Bartlett contrasta la hipótesis nula de que:
@@ -115,8 +160,11 @@ B) Las varianzas de los grupos son iguales.
 C) La matriz de correlaciones es la matriz identidad.
 D) Las variables siguen una distribución normal.
 ANS: C
-EXP: Si la matriz fuera la identidad, no habría correlaciones y no tendría sentido factorizar; interesa rechazarla (C).
-La A se refiere al tipo de rotación. La B es la otra prueba de Bartlett, la de homogeneidad de varianzas del ANOVA. La D se contrasta con Shapiro–Wilk o Kolmogorov–Smirnov.
+EXP: <b>Teoría.</b> Antes de factorizar hay que comprobar que tiene sentido. La <i>prueba de esfericidad de Bartlett</i> contrasta \(H_0\): <i>R es la matriz identidad</i>, es decir, no hay correlaciones. Interesa <i>rechazarla</i> (p &lt; 0,05). Se complementa con el KMO.
+
+<b>Por qué la C.</b> R = identidad.
+
+<ul><li><b>A:</b> que los factores estén o no correlacionados depende del tipo de rotación.</li><li><b>B:</b> es la otra prueba de Bartlett, la de homogeneidad de varianzas.</li><li><b>D:</b> la normalidad se contrasta con otras pruebas.</li></ul>
 
 ### 38
 Q: Un valor KMO de 0,45 indica que:
@@ -125,8 +173,11 @@ B) Los factores explican el 45 % de la varianza.
 C) La adecuación muestral es excelente.
 D) Hay que retener cuatro o cinco factores.
 ANS: A
-EXP: Por debajo de 0,50 el KMO se considera inaceptable: las correlaciones parciales son grandes respecto de las simples (A).
-La B confunde el KMO con el porcentaje de varianza explicada. La C exigiría un valor de 0,90 o más. La D no se deduce: el número de factores depende de los autovalores.
+EXP: <b>Teoría.</b> El <i>KMO</i> (Kaiser–Meyer–Olkin) compara las correlaciones simples con las parciales. Va de 0 a 1, y cerca de 1 indica factores comunes. Valoración de Kaiser: ≥ 0,90 excelente; 0,80–0,89 buena; 0,70–0,79 aceptable; 0,60–0,69 mediocre; 0,50–0,59 mala; <i>&lt; 0,50 inaceptable</i>.
+
+<b>Por qué la A.</b> 0,45 es inaceptable.
+
+<ul><li><b>B:</b> confunde el KMO con la varianza explicada.</li><li><b>C:</b> excelente exige ≥ 0,90.</li><li><b>D:</b> el número de factores sale de los autovalores.</li></ul>
 
 ### 39
 Q: ¿Qué finalidad tiene la rotación de factores?
@@ -135,8 +186,11 @@ B) Reducir las comunalidades.
 C) Incrementar el número de factores.
 D) Facilitar la interpretación buscando una estructura simple.
 ANS: D
-EXP: Se busca que cada variable tenga una carga alta en un factor y bajas en los demás (D).
-La A es falsa: la varianza total explicada no cambia, solo se reparte de otra manera. La B también: las comunalidades permanecen iguales en una rotación ortogonal. La C no ocurre: se rotan los factores ya extraídos.
+EXP: <b>Teoría.</b> La <i>rotación</i> gira los ejes en busca de la <i>estructura simple</i> de Thurstone: que cada variable tenga una carga alta en un factor y cercana a 0 en los demás. <i>No cambian</i> las comunalidades, la varianza total explicada ni las correlaciones reproducidas. <i>Cambian</i> las cargas y el reparto de la varianza entre factores.
+
+<b>Por qué la D.</b> Facilitar la interpretación.
+
+<ul><li><b>A:</b> la varianza total no cambia.</li><li><b>B:</b> las comunalidades no cambian.</li><li><b>C:</b> se rotan los factores ya extraídos.</li></ul>
 
 ### 40
 Q: La rotación varimax es:
@@ -145,8 +199,13 @@ B) Ortogonal, y mantiene los factores incorrelacionados.
 C) Un método de extracción de factores.
 D) Un criterio para decidir el número de factores.
 ANS: B
-EXP: Varimax conserva los ejes perpendiculares y maximiza la varianza de las cargas al cuadrado de cada factor (B).
-La A corresponde a oblimin o promax. La C incluiría ejes principales o máxima verosimilitud. La D, a Kaiser, la sedimentación o el análisis paralelo.
+EXP: <b>Teoría.</b> Tipos de rotación:
+<i>ortogonal</i>: ejes perpendiculares y factores incorrelacionados; <i>varimax</i> (simplifica los factores y es la más usada), quartimax (simplifica las variables) y equamax (compromiso);
+<i>oblicua</i>: los factores pueden correlacionarse; oblimin directo y promax.
+
+<b>Por qué la B.</b> Varimax es ortogonal.
+
+<ul><li><b>A:</b> las oblicuas son oblimin y promax.</li><li><b>C:</b> la extracción se hace con ejes principales o máxima verosimilitud.</li><li><b>D:</b> el número de factores se decide con Kaiser, la sedimentación o el análisis paralelo.</li></ul>
 
 ### 41
 Q: ¿Cuál de las siguientes es una rotación oblicua?
@@ -155,8 +214,11 @@ B) Quartimax.
 C) Oblimin.
 D) Equamax.
 ANS: C
-EXP: Oblimin directo permite que los factores se correlacionen; promax es la otra oblicua habitual (C).
-La A, la B y la D son ortogonales: varimax simplifica los factores (columnas), quartimax, las variables (filas), y equamax busca un compromiso entre ambas.
+EXP: <b>Teoría.</b> Las rotaciones <i>oblicuas</i>, <i>oblimin directo</i> y <i>promax</i>, permiten que los factores se correlacionen. En ciencias sociales suelen ser más realistas, porque las dimensiones de satisfacción están relacionadas. Con ellas hay dos matrices: la de configuración y la de estructura.
+
+<b>Por qué la C.</b> Oblimin.
+
+<ul><li><b>A:</b> varimax es ortogonal.</li><li><b>B:</b> quartimax es ortogonal.</li><li><b>D:</b> equamax es ortogonal.</li></ul>
 
 ### 42
 Q: En un análisis con 6 variables tipificadas, dos factores rotados por varimax tienen sumas de cuadrados de las cargas de 2,30 y 2,16. Antes de rotar, la varianza total explicada por ambos era:
@@ -165,8 +227,11 @@ B) 38,3 %
 C) 44,6 %
 D) No se puede saber, porque la rotación la modifica.
 ANS: A
-EXP: La rotación ortogonal conserva el total: \((2{,}30+2{,}16)/6 = 4{,}46/6 = 74{,}3\,\%\) (A).
-La B es solo la parte del primer factor. La C divide por 10 en lugar de por 6. La D confunde el total, que es invariable, con el reparto entre factores, que sí cambia.
+EXP: <b>Teoría.</b> Una rotación ortogonal <i>conserva la varianza total explicada</i>; solo la <i>reparte</i> de otra forma entre los factores. Con variables tipificadas, el porcentaje es la suma de las sumas de cuadrados dividida entre p.
+
+<b>Resolución (→ A).</b> (2,30 + 2,16)/6 = 4,46/6 = 74,3 %, el mismo antes y después de rotar.
+
+<ul><li><b>B:</b> es solo el primer factor.</li><li><b>C:</b> divide entre 10.</li><li><b>D:</b> el total no cambia; solo el reparto.</li></ul>
 
 ### 43
 Q: En un modelo con un solo factor, dos ítems tienen cargas 0,9 y 0,7. La correlación entre ellos que reproduce el modelo es:
@@ -175,8 +240,11 @@ B) 0,80
 C) 0,20
 D) 0,63
 ANS: D
-EXP: Es el producto de las cargas: \(0{,}9\cdot0{,}7 = 0{,}63\) (D).
-La A las suma, y una correlación no puede superar 1. La B es su media. La C es su diferencia.
+EXP: <b>Teoría.</b> El modelo factorial reproduce las correlaciones. Con un solo factor, la correlación entre dos ítems es el <i>producto de sus cargas</i>: \(r_{ij} = l_i\,l_j\). Con varios factores ortogonales, se suman los productos: \(r_{ij} = \sum_k l_{ik}l_{jk}\).
+
+<b>Resolución (→ D).</b> 0,9 · 0,7 = 0,63.
+
+<ul><li><b>A:</b> suma las cargas, y una correlación no puede pasar de 1.</li><li><b>B:</b> es la media de las cargas.</li><li><b>C:</b> es la diferencia de las cargas.</li></ul>
 
 ### 44
 Q: Un investigador tiene una teoría previa sobre qué ítems miden cada dimensión y quiere comprobar si los datos se ajustan a ella. Debe emplear:
@@ -185,8 +253,13 @@ B) Análisis factorial confirmatorio.
 C) Análisis de conglomerados.
 D) Análisis de correspondencias.
 ANS: B
-EXP: El confirmatorio fija de antemano qué cargas son nulas y evalúa el ajuste con índices como CFI o RMSEA (B).
-La A se usa cuando no hay hipótesis previa y se deja que los datos propongan la estructura. La C agrupa casos. La D representa tablas de contingencia.
+EXP: <b>Teoría.</b> Hay dos tipos de análisis factorial:
+<i>exploratorio</i> (AFE): sin hipótesis previa; todos los ítems cargan en todos los factores y los datos proponen la estructura;
+<i>confirmatorio</i> (AFC): parte de una <i>hipótesis previa</i>; fija a 0 algunas cargas y <i>contrasta el ajuste</i> con índices como CFI, TLI, RMSEA o SRMR.
+
+<b>Por qué la B.</b> Hay una teoría previa que contrastar.
+
+<ul><li><b>A:</b> el exploratorio se usa sin hipótesis.</li><li><b>C:</b> los conglomerados agrupan casos.</li><li><b>D:</b> las correspondencias analizan tablas de contingencia.</li></ul>
 
 ### 45
 Q: En un análisis factorial, la carga de una variable en un factor (solución ortogonal, variables tipificadas) se interpreta como:
@@ -195,8 +268,11 @@ B) La varianza única de la variable.
 C) La correlación entre la variable y el factor.
 D) El número de casos del factor.
 ANS: C
-EXP: Con factores ortogonales y variables tipificadas, la carga es un coeficiente de correlación, entre −1 y 1 (C). Su cuadrado es la proporción de varianza de la variable explicada por ese factor.
-La A y la D carecen de sentido en esta técnica. La B es la parte que los factores comunes no explican.
+EXP: <b>Teoría.</b> Con variables tipificadas y factores ortogonales, la <i>carga</i> o saturación es la <i>correlación entre la variable y el factor</i>, entre −1 y 1. Su cuadrado es la proporción de la varianza de la variable que explica ese factor. Como orientación, se interpretan las cargas de 0,40 o más.
+
+<b>Por qué la C.</b> Es una correlación.
+
+<ul><li><b>A:</b> no es una probabilidad.</li><li><b>B:</b> la varianza única es la unicidad.</li><li><b>D:</b> no tiene sentido en esta técnica.</li></ul>
 
 ### 46
 Q: La suma de los cuadrados de las cargas de una columna de la matriz de componentes (sin rotar) es:
@@ -205,8 +281,11 @@ B) La comunalidad de una variable.
 C) Siempre 1.
 D) El índice KMO.
 ANS: A
-EXP: Por columnas se obtiene la varianza que explica la componente, su autovalor (A).
-La B se obtiene sumando por filas. La C es la suma de los cuadrados del autovector, antes de multiplicarlo por la raíz del autovalor. La D se calcula con correlaciones simples y parciales.
+EXP: <b>Teoría.</b> La carga se obtiene como <i>\(l_{ij} = v_{ij}\sqrt{\lambda_j}\)</i>. Por eso, la suma de los cuadrados de las cargas de una <i>columna</i> es \(\lambda_j \sum v_{ij}^2 = \lambda_j\), porque el autovector tiene longitud 1. Es decir, da el <i>autovalor</i>.
+
+<b>Por qué la A.</b> El autovalor.
+
+<ul><li><b>B:</b> la comunalidad se suma por filas.</li><li><b>C:</b> 1 es la suma de los cuadrados del autovector.</li><li><b>D:</b> el KMO usa correlaciones simples y parciales.</li></ul>
 
 ### 47
 Q: El análisis paralelo de Horn decide el número de componentes comparando los autovalores obtenidos con:
@@ -215,8 +294,11 @@ B) Los de otra encuesta real.
 C) Las comunalidades de las variables.
 D) Los de matrices de datos aleatorios del mismo tamaño.
 ANS: D
-EXP: Se retienen las componentes cuyos autovalores superan a los que produciría el azar con igual número de casos y variables (D).
-La A es el criterio de Kaiser. La B no forma parte del método. La C no son comparables: se refieren a variables, no a componentes.
+EXP: <b>Teoría.</b> El <i>análisis paralelo de Horn</i> retiene las componentes cuyos autovalores <i>superan a los obtenidos con datos aleatorios</i> del mismo tamaño, con los mismos n y p. Es el criterio más recomendado hoy, porque corrige la tendencia de Kaiser a retener de más.
+
+<b>Por qué la D.</b> Lo compara con datos aleatorios.
+
+<ul><li><b>A:</b> comparar con 1 es el criterio de Kaiser.</li><li><b>B:</b> no forma parte del método.</li><li><b>C:</b> las comunalidades son de las variables, no de las componentes.</li></ul>
 
 ### 48
 Q: Con dos variables tipificadas cuya correlación es 0,6, los autovalores de la matriz de correlaciones son:
@@ -225,8 +307,11 @@ B) 1,6 y 0,4
 C) 1 y 1
 D) 1,36 y 0,64
 ANS: B
-EXP: Para una matriz 2×2 de correlaciones son \(1+r\) y \(1-r\): 1,6 y 0,4. Suman 2, la traza (B).
-La A suma 1, no 2. La C correspondería a \(r = 0\). La D usa \(1 \pm r^2\), expresión sin relación con los autovalores.
+EXP: <b>Teoría.</b> Con dos variables, la matriz de correlaciones es \(\begin{pmatrix}1&amp;r\\r&amp;1\end{pmatrix}\). Sus autovalores son <i>\(1 + r\)</i> y <i>\(1 - r\)</i>: suman 2, la traza, y su producto es \(1 - r^2\), el determinante. Cuanto mayor es r, más varianza recoge la primera componente.
+
+<b>Resolución (→ B).</b> 1 + 0,6 = 1,6 y 1 − 0,6 = 0,4.
+
+<ul><li><b>A:</b> suman 1, no 2.</li><li><b>C:</b> correspondería a r = 0.</li><li><b>D:</b> usa \(1 \pm r^2\).</li></ul>
 
 ### 49
 Q: Un ACP con \(S = \begin{pmatrix}6&2\\2&3\end{pmatrix}\) tiene autovalores 7 y 2. ¿Qué porcentaje de la varianza explica la primera componente?
@@ -235,8 +320,11 @@ B) 66,7 %
 C) 77,8 %
 D) 350 %
 ANS: C
-EXP: La varianza total es la traza, \(6+3 = 9 = 7+2\): \(7/9 = 77{,}8\,\%\) (C).
-La A divide por 10. La B usa la varianza de la primera variable (6/9), no la de la componente. La D divide un autovalor por el otro (7/2).
+EXP: <b>Teoría.</b> Con la matriz de covarianzas S, la <i>varianza total es la traza</i> de S, que coincide con la suma de los autovalores. La proporción que explica la componente j es \(\lambda_j/\text{traza}\).
+
+<b>Resolución (→ C).</b> Traza: 6 + 3 = 9 = 7 + 2. 7/9 = 77,8 %.
+
+<ul><li><b>A:</b> divide entre 10.</li><li><b>B:</b> usa la varianza de la primera variable.</li><li><b>D:</b> divide un autovalor entre el otro.</li></ul>
 
 ### 50
 Q: El método de extracción de ejes principales se caracteriza por:
@@ -245,5 +333,11 @@ B) Analizar toda la varianza, incluida la única.
 C) Aplicarse solo tras una rotación oblicua.
 D) Exigir siempre normalidad multivariante.
 ANS: A
-EXP: Trabaja con la varianza común: coloca las comunalidades estimadas en la diagonal e itera hasta que se estabilizan (A).
-La B describe la extracción por componentes principales. La C invierte las fases: primero se extrae y después se rota. La D es un requisito del método de máxima verosimilitud.
+EXP: <b>Teoría.</b> Métodos de extracción de factores:
+componentes principales: unos en la diagonal, toda la varianza;
+<i>ejes principales</i>: pone en la diagonal <i>comunalidades estimadas</i>, empezando por la correlación múltiple al cuadrado, e <i>itera hasta que se estabilizan</i>;
+máxima verosimilitud: exige normalidad multivariante.
+
+<b>Por qué la A.</b> Comunalidades e iteración.
+
+<ul><li><b>B:</b> describe la extracción por componentes principales.</li><li><b>C:</b> primero se extrae y después se rota.</li><li><b>D:</b> la normalidad la exige máxima verosimilitud.</li></ul>

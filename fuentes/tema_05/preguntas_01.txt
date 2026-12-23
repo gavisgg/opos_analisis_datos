@@ -5,9 +5,11 @@ B) Un lenguaje normalizado para definir, consultar, manipular y controlar datos 
 C) Un lenguaje de programación de propósito general.
 D) Un modelo de datos.
 ANS: B
-EXP: SQL es un lenguaje de datos que abarca definición, consulta, manipulación y control (B).
+EXP: <b>Teoría.</b> <i>SQL</i> (Structured Query Language) es el <i>lenguaje normalizado</i> de las bases de datos relacionales. Abarca cuatro funciones: definición, consulta, manipulación y control. No es un SGBD (Oracle, PostgreSQL o Access son SGBD que lo entienden). Tampoco es un lenguaje de propósito general: su núcleo no tiene bucles ni variables, y eso lo añaden extensiones como PL/SQL.
 
-La A confunde el lenguaje con los productos que lo entienden, como Oracle o PostgreSQL. La C no se ajusta: el núcleo de SQL no tiene bucles ni variables, que aportan extensiones como PL/SQL. La D corresponde al modelo relacional, en el que SQL se basa.
+<b>Por qué la B.</b> Es la definición.
+
+<ul><li><b>A:</b> confunde el lenguaje con los productos que lo usan.</li><li><b>C:</b> es un sublenguaje de datos.</li><li><b>D:</b> el modelo es el relacional, en el que SQL se basa.</li></ul>
 
 ### 2
 Q: ¿Quiénes diseñaron SEQUEL, el antecesor de SQL?
@@ -16,9 +18,11 @@ B) Chen y Bachman.
 C) Inmon y Kimball.
 D) Chamberlin y Boyce.
 ANS: D
-EXP: Donald Chamberlin y Raymond Boyce lo diseñaron en IBM en 1974 (D).
+EXP: <b>Teoría.</b> Historia de SQL. <i>Codd</i> (IBM, 1970) creó el <i>modelo relacional</i>, no el lenguaje. <i>Chamberlin y Boyce</i> (IBM, San José, 1974) diseñaron <i>SEQUEL</i>, que se probó en el prototipo System R. Luego se acortó a SQL por un conflicto de marca. El primer producto comercial fue de Oracle (1979).
 
-La A incluye a Codd, autor del modelo relacional en 1970, no del lenguaje. La B une el modelo entidad-relación con las bases en red. La C son autores de referencia en almacenes de datos. El error habitual es atribuir el lenguaje a Codd.
+<b>Por qué la D.</b> Chamberlin y Boyce.
+
+<ul><li><b>A:</b> Codd creó el modelo, no el lenguaje.</li><li><b>B:</b> no son los autores de SEQUEL.</li><li><b>C:</b> tampoco.</li></ul>
 
 ### 3
 Q: ¿Con qué número se identifica la norma internacional de SQL?
@@ -27,9 +31,11 @@ B) ISO/IEC 27001.
 C) ISO 9001.
 D) ISO 8601.
 ANS: A
-EXP: El estándar de SQL es la norma ISO/IEC 9075 (A).
+EXP: <b>Teoría.</b> El estándar de SQL se llama oficialmente <i>ISO/IEC 9075</i> (Information technology — Database languages — SQL). Lo elaboran ISO e IEC. El primer estándar fue de ANSI en 1986 y lo adoptó ISO en 1987.
 
-La B trata de los sistemas de gestión de la seguridad de la información. La C, de los sistemas de gestión de la calidad. La D, de la representación de fechas y horas, cuyo formato año-mes-día usan los literales de fecha de SQL.
+<b>Por qué la A.</b> ISO/IEC 9075.
+
+<ul><li><b>B:</b> no es la norma de SQL.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 4
 Q: ¿Qué versión del estándar introdujo las funciones de ventana y la sentencia MERGE?
@@ -38,9 +44,11 @@ B) SQL:1999.
 C) SQL:2003.
 D) SQL:2016.
 ANS: C
-EXP: SQL:2003 incorporó las funciones de ventana, MERGE y las secuencias (C).
+EXP: <b>Teoría.</b> Hitos del estándar SQL. <i>SQL-92</i> trajo JOIN explícito, CASE y COALESCE. <i>SQL:1999</i>, la recursión (WITH RECURSIVE), los disparadores y los roles. <i>SQL:2003</i>, las <i>funciones de ventana, MERGE</i>, las secuencias y XML. SQL:2008, TRUNCATE y FETCH FIRST. <i>SQL:2016</i>, JSON. SQL:2023, los grafos.
 
-La A aportó la sintaxis explícita de JOIN, CASE y COALESCE. La B, las consultas recursivas, los disparadores y los roles. La D, las funciones para JSON. Conviene asociar cada versión con dos o tres novedades.
+<b>Por qué la C.</b> SQL:2003.
+
+<ul><li><b>A:</b> SQL-92 trajo JOIN, CASE y COALESCE.</li><li><b>B:</b> SQL:1999 trajo recursión, disparadores y roles.</li><li><b>D:</b> SQL:2016 trajo JSON.</li></ul>
 
 ### 5
 Q: Decir que SQL es un lenguaje declarativo significa que:
@@ -49,9 +57,11 @@ B) Se indica qué resultado se quiere y no cómo obtenerlo.
 C) Solo sirve para declarar tablas.
 D) Se ejecuta línea a línea en el orden en que se escribe.
 ANS: B
-EXP: El usuario describe el resultado y el optimizador decide el plan de ejecución (B).
+EXP: <b>Teoría.</b> Un lenguaje <i>declarativo</i> indica <i>qué</i> resultado se quiere, no <i>cómo</i> obtenerlo. En SQL, el <i>optimizador de consultas</i> decide el plan de ejecución: si usa un índice, en qué orden lee… En un lenguaje imperativo (C, Python, VBA), el programador escribe el algoritmo paso a paso.
 
-La A confunde «declarativo» con la declaración de variables de otros lenguajes. La C lo reduciría al DDL. La D describe un lenguaje imperativo; en SQL, el orden lógico de evaluación ni siquiera coincide con el de escritura.
+<b>Por qué la B.</b> Qué, no cómo.
+
+<ul><li><b>A:</b> confunde «declarativo» con declarar variables.</li><li><b>C:</b> lo reduciría al DDL.</li><li><b>D:</b> describe un lenguaje imperativo.</li></ul>
 
 ### 6
 Q: ¿Qué cláusula de SQL corresponde a la selección (σ) del álgebra relacional?
@@ -60,9 +70,11 @@ B) FROM.
 C) GROUP BY.
 D) WHERE.
 ANS: D
-EXP: La selección elige filas según una condición, como WHERE (D).
+EXP: <b>Teoría.</b> Equivalencias entre el álgebra relacional y SQL. <i>Selección σ</i> (elige filas) = <i>WHERE</i>. <i>Proyección π</i> (elige columnas) = la <i>lista del SELECT</i>. Producto × = CROSS JOIN o varias tablas en el FROM. Por eso la palabra SELECT no es la selección del álgebra.
 
-La A es la trampa: la lista del SELECT elige columnas y corresponde a la proyección (π). La B indica las tablas de origen; con varias, da el producto cartesiano. La C forma grupos, operación que no existe en el álgebra básica.
+<b>Por qué la D.</b> WHERE.
+
+<ul><li><b>A:</b> SELECT es la proyección.</li><li><b>B:</b> FROM indica las tablas de origen.</li><li><b>C:</b> GROUP BY no está en el álgebra básica.</li></ul>
 
 ### 7
 Q: ¿Cuál de las siguientes sentencias pertenece al DDL?
@@ -71,9 +83,11 @@ B) UPDATE.
 C) INSERT.
 D) GRANT.
 ANS: A
-EXP: ALTER TABLE modifica la estructura de una tabla: es definición de datos (A).
+EXP: <b>Teoría.</b> Los cinco sublenguajes de SQL. <i>DDL</i> (estructura): CREATE, ALTER, DROP, TRUNCATE. DQL: SELECT. <i>DML</i> (filas): INSERT, UPDATE, DELETE, MERGE. <i>DCL</i> (permisos): GRANT, REVOKE. TCL: COMMIT, ROLLBACK, SAVEPOINT. ALTER cambia el diseño; UPDATE, los valores.
 
-La B y la C pertenecen al DML, porque cambian filas. La D es DCL, porque concede permisos. La pareja ALTER-UPDATE es la más confundida: la primera cambia el diseño y la segunda, los valores.
+<b>Por qué la A.</b> ALTER TABLE es DDL.
+
+<ul><li><b>B:</b> UPDATE es DML.</li><li><b>C:</b> INSERT es DML.</li><li><b>D:</b> GRANT es DCL.</li></ul>
 
 ### 8
 Q: ¿Cuál de las siguientes listas contiene SOLO sentencias DML?
@@ -82,9 +96,11 @@ B) INSERT, DROP, DELETE.
 C) INSERT, UPDATE, DELETE.
 D) UPDATE, COMMIT, DELETE.
 ANS: C
-EXP: INSERT, UPDATE y DELETE modifican las filas: son DML (C).
+EXP: <b>Teoría.</b> El <i>DML</i> es INSERT, UPDATE, DELETE y MERGE, porque actúan sobre las filas. CREATE y DROP son DDL y COMMIT es TCL. En una pregunta de «solo X», basta una sentencia ajena para descartar la lista entera.
 
-La A incluye CREATE, que es DDL. La B, DROP, también DDL. La D, COMMIT, que es TCL. Basta con una sentencia ajena para descartar la lista entera.
+<b>Por qué la C.</b> Las tres son DML.
+
+<ul><li><b>A:</b> CREATE es DDL.</li><li><b>B:</b> DROP es DDL.</li><li><b>D:</b> COMMIT es TCL.</li></ul>
 
 ### 9
 Q: COMMIT y ROLLBACK son sentencias:
@@ -93,9 +109,11 @@ B) DCL, en la clasificación de cinco sublenguajes.
 C) DQL.
 D) TCL.
 ANS: D
-EXP: Controlan transacciones: confirman o deshacen los cambios (D).
+EXP: <b>Teoría.</b> El <i>TCL</i> delimita las transacciones: <i>COMMIT</i> confirma, <i>ROLLBACK</i> deshace, SAVEPOINT marca un punto intermedio y SET TRANSACTION fija sus propiedades. En la clasificación clásica de tres sublenguajes, estas sentencias se incluyen en el DCL.
 
-La A define objetos. La B, en la clasificación de cinco, se reserva a GRANT y REVOKE; solo en la clásica de tres se incluyen ahí las de transacciones. La C contiene únicamente SELECT.
+<b>Por qué la D.</b> TCL.
+
+<ul><li><b>A:</b> el DDL define objetos.</li><li><b>B:</b> con cinco sublenguajes, el DCL es solo GRANT y REVOKE.</li><li><b>C:</b> el DQL es SELECT.</li></ul>
 
 ### 10
 Q: ¿Qué tipo de dato es el más adecuado para guardar importes exactos con dos decimales?
@@ -104,9 +122,11 @@ B) DECIMAL(10,2).
 C) REAL.
 D) VARCHAR(10).
 ANS: B
-EXP: DECIMAL es exacto y permite fijar dos decimales (B).
+EXP: <b>Teoría.</b> Hay dos tipos numéricos. Los <i>exactos</i> son INTEGER y <i>DECIMAL(p,s)</i>/NUMERIC, de coma fija, adecuados para importes y notas. Los <i>aproximados</i> son FLOAT, REAL y DOUBLE: tienen más rango, pero errores de redondeo (0,1 + 0,2 puede no dar 0,3).
 
-La A y la C son de coma flotante: aproximadas, con posibles errores de redondeo. La D guarda texto, con el que no se puede operar correctamente y cuya ordenación es alfabética.
+<b>Por qué la B.</b> DECIMAL(10,2) es exacto y tiene 2 decimales.
+
+<ul><li><b>A:</b> FLOAT es aproximado.</li><li><b>C:</b> REAL es aproximado.</li><li><b>D:</b> con texto no se calcula bien.</li></ul>
 
 ### 11
 Q: ¿Cuál es el mayor valor que cabe en una columna DECIMAL(5,2)?
@@ -115,9 +135,11 @@ B) 99999,99.
 C) 99,999.
 D) 9999,9.
 ANS: A
-EXP: El 5 es el total de dígitos y el 2, los decimales: quedan 3 enteros, 999,99 (A).
+EXP: <b>Teoría.</b> En <i>DECIMAL(p,s)</i>, p es la precisión (el <i>total</i> de dígitos) y s la escala (los dígitos <i>decimales</i>). Por tanto, los dígitos enteros son p − s.
 
-La B interpreta el 5 como el número de dígitos enteros, que es el error típico. La C intercambia las dos cifras. La D tiene 5 dígitos, pero un solo decimal en lugar de dos.
+<b>Resolución (→ A).</b> 5 − 2 = 3 enteros y 2 decimales: el máximo es 999,99.
+
+<ul><li><b>B:</b> toma el 5 como dígitos enteros.</li><li><b>C:</b> intercambia las cifras.</li><li><b>D:</b> solo tiene un decimal.</li></ul>
 
 ### 12
 Q: ¿Qué diferencia hay entre CHAR(10) y VARCHAR(10)?
@@ -126,9 +148,11 @@ B) CHAR tiene longitud variable y VARCHAR, fija.
 C) CHAR tiene longitud fija y VARCHAR, variable con un máximo de 10.
 D) Ninguna.
 ANS: C
-EXP: CHAR ocupa siempre la longitud declarada, rellenando con espacios; VARCHAR, solo la necesaria (C).
+EXP: <b>Teoría.</b> <i>CHAR(n)</i> tiene longitud <i>fija</i>: si el valor es más corto, se rellena con espacios a la derecha. Sirve para códigos de longitud constante. <i>VARCHAR(n)</i> tiene longitud <i>variable</i> con un máximo de n y ocupa solo lo que mide el valor. «VAR» viene de variable.
 
-La A es falsa: ambos guardan cadenas, que pueden contener dígitos. La B intercambia las definiciones; ayuda recordar que VAR viene de variable. La D ignora la diferencia de almacenamiento.
+<b>Por qué la C.</b> Fija frente a variable.
+
+<ul><li><b>A:</b> los dos guardan cadenas.</li><li><b>B:</b> intercambia las definiciones.</li><li><b>D:</b> sí hay diferencia.</li></ul>
 
 ### 13
 Q: ¿Cuántas restricciones PRIMARY KEY puede tener una tabla?
@@ -137,9 +161,11 @@ B) Como máximo una, aunque puede abarcar varias columnas.
 C) Una por cada clave ajena.
 D) Dos: la natural y la subrogada.
 ANS: B
-EXP: Solo hay una clave primaria, que puede ser compuesta (B).
+EXP: <b>Teoría.</b> Una tabla tiene <i>como máximo una PRIMARY KEY</i>, pero puede ser <i>compuesta</i> (varias columnas, como (nia, cod) en matricula). Las claves alternativas se declaran con <i>UNIQUE</i>, y puede haber varias.
 
-La A confunde las columnas de la clave con el número de claves. La C no tiene base: las claves ajenas son independientes. La D describe dos tipos de clave, pero solo una puede ser la primaria; la otra se declara UNIQUE.
+<b>Por qué la B.</b> Una sola clave primaria, que puede ser compuesta.
+
+<ul><li><b>A:</b> confunde las columnas de la clave con el número de claves.</li><li><b>C:</b> las claves ajenas son independientes.</li><li><b>D:</b> solo una puede ser primaria; la otra se declara UNIQUE.</li></ul>
 
 ### 14
 Q: ¿Qué diferencia hay entre PRIMARY KEY y UNIQUE?
@@ -148,9 +174,11 @@ B) Una clave ajena no puede referenciar una columna UNIQUE.
 C) PRIMARY KEY admite nulos y UNIQUE, no.
 D) UNIQUE admite nulos y puede haber varias por tabla.
 ANS: D
-EXP: La clave primaria es única por tabla y no admite nulos; las restricciones UNIQUE pueden ser varias y admiten nulos (D).
+EXP: <b>Teoría.</b> Diferencias entre PRIMARY KEY y UNIQUE. PRIMARY KEY: <i>una</i> por tabla, <i>sin nulos</i>; equivale a UNIQUE + NOT NULL. UNIQUE: <i>varias</i> por tabla, <i>admite nulos</i> (el estándar permite varios, porque dos nulos no son iguales). Las dos impiden duplicados y las dos pueden ser referenciadas por una clave ajena.
 
-La A contradice su nombre. La B es falsa: una clave ajena puede apuntar a una clave primaria o a una columna UNIQUE. La C invierte la regla sobre los nulos.
+<b>Por qué la D.</b> UNIQUE admite nulos y puede haber varias.
+
+<ul><li><b>A:</b> UNIQUE sí impide duplicados.</li><li><b>B:</b> una clave ajena puede apuntar a una columna UNIQUE.</li><li><b>C:</b> invierte la regla de los nulos.</li></ul>
 
 ### 15
 Q: Una columna tiene la restricción <code>CHECK (nota BETWEEN 0 AND 10)</code> y admite nulos. Se inserta una fila con nota nula. ¿Qué ocurre?
@@ -159,9 +187,11 @@ B) Se rechaza, porque la condición no es verdadera.
 C) Se guarda un 0.
 D) Se elimina la restricción.
 ANS: A
-EXP: CHECK solo rechaza las filas con condición falsa; con un nulo, la condición es desconocida y la fila se acepta (A).
+EXP: <b>Teoría.</b> En la lógica de tres valores, una comparación con NULL da <i>desconocido</i>. El <i>WHERE</i> solo deja pasar lo verdadero. El <i>CHECK</i>, al revés, solo rechaza lo <i>falso</i>: si la condición es desconocida, la fila se acepta.
 
-La B aplica la regla del WHERE, que sí exige que la condición sea verdadera. La C inventa una conversión. La D es imposible: una inserción no cambia el diseño.
+<b>Por qué la A.</b> NULL BETWEEN 0 AND 10 es desconocido, así que la fila se acepta.
+
+<ul><li><b>B:</b> aplica la regla del WHERE.</li><li><b>C:</b> no se convierte a 0.</li><li><b>D:</b> una inserción no cambia el diseño.</li></ul>
 
 ### 16
 Q: Si una clave ajena se define sin indicar la acción ON DELETE, al borrar una fila padre con filas hijas:
@@ -170,9 +200,11 @@ B) Las hijas quedan con la clave ajena nula.
 C) Se rechaza el borrado.
 D) Las hijas quedan huérfanas.
 ANS: C
-EXP: La acción por defecto es NO ACTION, que rechaza el borrado (C).
+EXP: <b>Teoría.</b> Acciones referenciales al borrar la fila padre. <i>NO ACTION</i>, la opción por defecto, rechaza el borrado, igual que RESTRICT. <i>CASCADE</i> borra también las hijas. <i>SET NULL</i> pone la clave ajena a nulo. <i>SET DEFAULT</i> le asigna su valor por defecto. Si no se escribe nada, la acción es NO ACTION.
 
-La A exige ON DELETE CASCADE. La B, ON DELETE SET NULL. La D es lo que la integridad referencial impide siempre, sea cual sea la acción elegida.
+<b>Por qué la C.</b> Por defecto se rechaza el borrado.
+
+<ul><li><b>A:</b> exige ON DELETE CASCADE.</li><li><b>B:</b> exige SET NULL.</li><li><b>D:</b> la integridad lo impide siempre.</li></ul>
 
 ### 17
 Q: <code>matricula.nia</code> es clave ajena hacia <code>estudiante</code> con ON DELETE CASCADE. ¿Qué ocurre al borrar una matrícula?
@@ -181,9 +213,11 @@ B) Se borra solo la matrícula.
 C) Se rechaza la operación.
 D) Se borran todas las matrículas del estudiante.
 ANS: B
-EXP: La cascada va de la tabla padre a la hija, nunca al revés: solo se borra la matrícula (B).
+EXP: <b>Teoría.</b> ON DELETE CASCADE se declara en la clave ajena (tabla <i>hija</i>) y propaga el borrado del <i>padre a las hijas</i>, nunca al revés. Borrar una fila hija no rompe la integridad.
 
-La A invierte el sentido de la propagación. La C no procede, porque borrar una fila hija nunca rompe la integridad. La D ocurriría al borrar al estudiante, que es la fila padre.
+<b>Por qué la B.</b> Borrar la matrícula (la fila hija) no afecta al estudiante.
+
+<ul><li><b>A:</b> invierte el sentido de la cascada.</li><li><b>C:</b> borrar una fila hija no rompe la integridad.</li><li><b>D:</b> eso pasaría al borrar al estudiante.</li></ul>
 
 ### 18
 Q: Se quiere añadir la columna «telefono» a la tabla estudiante, que ya tiene filas. ¿Qué sentencia es correcta?
@@ -192,9 +226,11 @@ B) <code>INSERT INTO estudiante (telefono) VALUES (VARCHAR(15));</code>
 C) <code>CREATE COLUMN telefono ON estudiante;</code>
 D) <code>ALTER TABLE estudiante ADD COLUMN telefono VARCHAR(15);</code>
 ANS: D
-EXP: Para cambiar la estructura de una tabla existente se usa ALTER TABLE (D). Las filas anteriores quedan con la columna nula.
+EXP: <b>Teoría.</b> <i>ALTER TABLE</i> (DDL) modifica la estructura sin perder datos: ADD COLUMN, DROP COLUMN, ALTER COLUMN, ADD CONSTRAINT… Al añadir una columna, las filas existentes reciben NULL o el valor DEFAULT. UPDATE (DML) cambia valores, no estructura.
 
-La A usa UPDATE, que modifica valores. La B inserta una fila y emplea un tipo como si fuera un valor. La C no existe en SQL.
+<b>Por qué la D.</b> ALTER TABLE … ADD COLUMN.
+
+<ul><li><b>A:</b> UPDATE no cambia la estructura.</li><li><b>B:</b> inserta una fila y usa un tipo como si fuera un valor.</li><li><b>C:</b> esa sentencia no existe.</li></ul>
 
 ### 19
 Q: ¿Qué afirmación sobre TRUNCATE TABLE es correcta?
@@ -203,9 +239,11 @@ B) Elimina la tabla y su estructura.
 C) Elimina todas las filas y conserva la estructura.
 D) Es una sentencia DML.
 ANS: C
-EXP: TRUNCATE vacía la tabla, que sigue existiendo (C).
+EXP: <b>Teoría.</b> <i>TRUNCATE TABLE</i> (SQL:2008) elimina <i>todas las filas</i> de una vez y conserva la estructura. No admite WHERE y se clasifica como <i>DDL</i>. DELETE borra filas elegidas (DML). DROP TABLE elimina la tabla entera.
 
-La A es propia de DELETE: TRUNCATE no permite elegir filas. La B corresponde a DROP TABLE. La D es falsa: se clasifica como DDL, aunque su efecto recuerde al de un DELETE sin condición.
+<b>Por qué la C.</b> Vacía la tabla y la conserva.
+
+<ul><li><b>A:</b> el WHERE es de DELETE.</li><li><b>B:</b> eso es DROP TABLE.</li><li><b>D:</b> es DDL.</li></ul>
 
 ### 20
 Q: ¿Cuál es un inconveniente de crear un índice?
@@ -214,9 +252,11 @@ B) Ralentiza las consultas con WHERE sobre esa columna.
 C) Obliga a reescribir las consultas.
 D) Impide crear claves ajenas.
 ANS: A
-EXP: El índice debe actualizarse en cada cambio de datos y ocupa espacio (A).
+EXP: <b>Teoría.</b> Un <i>índice</i> (normalmente un árbol B) acelera las búsquedas del WHERE, los JOIN, ORDER BY y las agrupaciones. A cambio, <i>ralentiza INSERT, UPDATE y DELETE</i>, porque hay que actualizarlo, y ocupa espacio. Es transparente: lo decide usar el optimizador.
 
-La B es lo contrario de su finalidad. La C es falsa: el índice es transparente y lo usa el optimizador. La D no tiene fundamento; de hecho, se recomienda indexar las claves ajenas.
+<b>Por qué la A.</b> Penaliza las escrituras.
+
+<ul><li><b>B:</b> acelera esas consultas.</li><li><b>C:</b> es transparente.</li><li><b>D:</b> se recomienda indexar las claves ajenas.</li></ul>
 
 ### 21
 Q: ¿Qué almacena una vista ordinaria (no materializada)?
@@ -225,9 +265,11 @@ B) Solo la definición de la consulta.
 C) Los datos y la consulta.
 D) Un índice de las tablas base.
 ANS: B
-EXP: La vista guarda el SELECT y lo ejecuta cada vez que se usa; por eso muestra datos actuales (B).
+EXP: <b>Teoría.</b> Una <i>vista</i> es una tabla virtual: el catálogo guarda <i>solo la definición</i> (el SELECT), que se ejecuta cada vez que se consulta. Por eso los datos están siempre actualizados. Una <i>vista materializada</i> guarda además el resultado y hay que refrescarla. Borrar una vista no borra datos.
 
-La A y la C describen, con matices, una vista materializada, que conserva el resultado y hay que refrescar. La D confunde la vista con una estructura de acceso. Al eliminar una vista no se pierden datos.
+<b>Por qué la B.</b> Solo la definición.
+
+<ul><li><b>A:</b> describe una vista materializada.</li><li><b>C:</b> también describe una materializada.</li><li><b>D:</b> confunde la vista con un índice.</li></ul>
 
 ### 22
 Q: ¿Para qué sirve WITH CHECK OPTION en una vista?
@@ -236,9 +278,11 @@ B) Para conceder permisos a otros usuarios.
 C) Para que la vista almacene los datos.
 D) Para rechazar las modificaciones que harían que la fila dejara de verse en la vista.
 ANS: D
-EXP: Impide insertar o modificar a través de la vista filas que no cumplan su condición (D).
+EXP: <b>Teoría.</b> En una vista con WHERE, una modificación hecha a través de ella podría dejar la fila fuera del filtro, de modo que «desaparecería» de la vista. <i>WITH CHECK OPTION</i> rechaza esas inserciones y modificaciones. No hay que confundirlo con WITH GRANT OPTION, que es de GRANT.
 
-La A la hace siempre el gestor. La B recuerda a WITH GRANT OPTION, de la sentencia GRANT. La C corresponde a las vistas materializadas. No hay que confundirla con la restricción CHECK de una tabla.
+<b>Por qué la D.</b> Impide que la fila salga de la vista.
+
+<ul><li><b>A:</b> la sintaxis la comprueba siempre el gestor.</li><li><b>B:</b> eso recuerda a WITH GRANT OPTION.</li><li><b>C:</b> eso es una vista materializada.</li></ul>
 
 ### 23
 Q: ¿Cuál de estas vistas es, en general, actualizable?
@@ -247,9 +291,11 @@ B) <code>SELECT DISTINCT departamento FROM profesor</code>
 C) <code>SELECT nia, nombre FROM estudiante WHERE id_tit = 1</code>
 D) <code>SELECT nombre FROM profesor UNION SELECT nombre FROM estudiante</code>
 ANS: C
-EXP: Se basa en una sola tabla, con columnas directas y sin agrupar: cada fila de la vista es una fila de la tabla (C).
+EXP: <b>Teoría.</b> Una vista es <i>actualizable</i> si el gestor puede trasladar cada cambio a una fila concreta de una tabla base. Para eso debe cumplir cuatro condiciones: una sola tabla; sin DISTINCT, GROUP BY, HAVING ni agregados; sin UNION, INTERSECT ni EXCEPT; y con columnas directas, no calculadas.
 
-La A usa agregación: no se sabe qué fila cambiar. La B usa DISTINCT, que funde varias filas. La D usa un operador de conjuntos, y no siempre se sabe de qué tabla procede la fila.
+<b>Por qué la C.</b> Una tabla, columnas directas y sin agrupar.
+
+<ul><li><b>A:</b> usa agregación.</li><li><b>B:</b> usa DISTINCT.</li><li><b>D:</b> usa un operador de conjuntos.</li></ul>
 
 ### 24
 Q: ¿Qué mecanismo genera valores numéricos automáticos para una clave primaria?
@@ -258,9 +304,11 @@ B) Una secuencia o una columna de identidad.
 C) Una aserción.
 D) Un índice agrupado.
 ANS: B
-EXP: Las secuencias (CREATE SEQUENCE) y las columnas IDENTITY generan números correlativos (B).
+EXP: <b>Teoría.</b> Para generar claves subrogadas, SQL:2003 ofrece dos mecanismos. La <i>secuencia</i> (CREATE SEQUENCE + NEXT VALUE FOR) y la <i>columna de identidad</i> (GENERATED … AS IDENTITY). En Access, el equivalente es la Autonumeración. Un <i>dominio</i> es un tipo con restricciones. Una <i>aserción</i> es una restricción general sobre varias tablas.
 
-La A es un tipo de dato con restricciones propias. La C, una condición general que puede afectar a varias tablas. La D determina el orden físico de las filas, pero no crea valores. En Access, el equivalente es la Autonumeración.
+<b>Por qué la B.</b> Secuencia o identidad.
+
+<ul><li><b>A:</b> un dominio es un tipo con restricciones.</li><li><b>C:</b> una aserción es una restricción general.</li><li><b>D:</b> un índice agrupado ordena físicamente, pero no genera valores.</li></ul>
 
 ### 25
 Q: En SQL embebido, un cursor sirve para:
@@ -269,6 +317,8 @@ B) Marcar la posición del ratón en un formulario.
 C) Ordenar una tabla.
 D) Evitar la inyección SQL.
 ANS: A
-EXP: El cursor permite que un lenguaje que trata los datos de uno en uno recorra un conjunto de filas (A), con DECLARE, OPEN, FETCH y CLOSE.
+EXP: <b>Teoría.</b> En SQL embebido, SQL devuelve conjuntos de filas, pero el lenguaje anfitrión procesa los datos de uno en uno: es el <i>desajuste de impedancia</i>. Se resuelve con un <i>cursor</i>, un puntero que recorre el resultado fila a fila mediante DECLARE CURSOR, OPEN, FETCH y CLOSE.
 
-La B toma la palabra en otro sentido. La C corresponde a ORDER BY. La D se consigue con consultas parametrizadas. El cursor resuelve el llamado desajuste de impedancia.
+<b>Por qué la A.</b> Recorre el resultado fila a fila.
+
+<ul><li><b>B:</b> usa la palabra en otro sentido.</li><li><b>C:</b> ordenar es tarea de ORDER BY.</li><li><b>D:</b> la inyección se evita con consultas parametrizadas.</li></ul>

@@ -5,8 +5,13 @@ B) Favorable, porque cumple en la mayoría de los años.
 C) Favorable, pero condicionado a las alegaciones.
 D) Desfavorable, porque solo cumple el criterio en tres de los cinco años y se exigen al menos cuatro.
 ANS: D
-EXP: Los cinco criterios del nivel básico deben cumplirse durante al menos cuatro de los cinco años. La satisfacción solo alcanza 2,5 en tres años (2,8; 3,0; 2,9), así que el nivel básico es desfavorable (D).
-(A) promedia los cinco años, pero la regla se aplica año a año. (B) confunde «mayoría» con «cuatro de cinco». (C) no existe una valoración condicionada.
+EXP: <b>Teoría.</b> Nivel básico: los cinco criterios deben cumplirse <i>año a año</i> durante <i>al menos cuatro de los cinco años</i>; la satisfacción de cada año debe ser ≥ 2,5. No se promedia el quinquenio.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Años con media ≥ 2,5: 2,8; 3,0; 2,9 → 3 años.</li><li>Años que fallan: 2,3 y 2,4 → 2 años.</li><li>3 &lt; 4 → criterio incumplido → básico desfavorable.</li></ol>
+
+<ul><li><b>A:</b> promedia los cinco años, pero la regla es anual.</li><li><b>B:</b> «mayoría» no es «cuatro de cinco».</li><li><b>C:</b> no existe valoración condicionada.</li></ul>
 
 ### 352
 Q: Ante un mal resultado en DOCENTIA-UV, ¿cuál es la respuesta prevista por la normativa de la UV?
@@ -15,8 +20,11 @@ B) La apertura de un expediente disciplinario.
 C) La pérdida automática de la docencia en el título.
 D) La reducción de la retribución básica.
 ANS: A
-EXP: La evaluación docente de la UV nunca funciona como sanción: ante un mal resultado, la respuesta es la formación, mediante un plan de formación personalizado (A).
-(B), (C) y (D) son medidas sancionadoras o retributivas que el Reglamento no asocia al resultado.
+EXP: <b>Teoría.</b> La evaluación docente de la UV <i>nunca funciona como sanción</i>: ante un mal resultado (no favorable o mejorable), la respuesta es la <i>formación</i>, con un plan de formación personalizado (arts. 23 y 28).
+
+<b>Por qué la A.</b> Formación, no sanción.
+
+<ul><li><b>B:</b> no hay expediente disciplinario.</li><li><b>C:</b> no se pierde la docencia.</li><li><b>D:</b> no se reduce la retribución básica.</li></ul>
 
 ### 353
 Q: En el caso resuelto del tema (182,28 puntos: dedicación 18,75; planificación 22,60; desarrollo 23,18; resultados 17,75), ¿qué dimensión tiene más margen de mejora respecto de su máximo?
@@ -25,8 +33,13 @@ B) Planificación.
 C) Resultados.
 D) Desarrollo.
 ANS: C
-EXP: Los márgenes son: dedicación 20 − 18,75 = 1,25; planificación 25 − 22,60 = 2,40; desarrollo 35 − 23,18 = 11,82; resultados 30 − 17,75 = 12,25. El mayor es el de resultados (C). En las dos dimensiones con más margen pesa sobre todo la encuesta.
-(A) y (B) están casi en su máximo. (D) tiene mucho margen (11,82), pero algo menos que resultados.
+EXP: <b>Teoría.</b> Margen de mejora de una dimensión = su máximo − su puntuación. Máximos: dedicación 20, planificación 25, desarrollo 35, resultados 30.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Dedicación: \( 20-18{,}75 = 1{,}25 \).</li><li>Planificación: \( 25-22{,}60 = 2{,}40 \).</li><li>Desarrollo: \( 35-23{,}18 = 11{,}82 \).</li><li>Resultados: \( 30-17{,}75 = 12{,}25 \) → el mayor.</li></ol>
+
+<ul><li><b>A:</b> casi en su máximo.</li><li><b>B:</b> casi en su máximo.</li><li><b>D:</b> mucho margen, pero menos que resultados.</li></ul>
 
 ### 354
 Q: ¿Qué consecuencia prevé el Reglamento para quien obtiene una calificación de satisfactorio, notable o excelente?
@@ -35,8 +48,11 @@ B) Que puede recomendarse alguna actividad formativa concreta, y la puntuación 
 C) La exención de las encuestas del siguiente quinquenio.
 D) Un complemento retributivo automático de cuantía fija.
 ANS: B
-EXP: Con satisfactorio, notable o excelente puede recomendarse alguna actividad formativa concreta, y la puntuación cuenta en los procedimientos que determine la UV (art. 27) (B).
-(A) corresponde a mejorable y no favorable. (C) no está prevista: las encuestas se pasan cada curso. (D) no está prevista: el quinquenio deriva del nivel básico, no de la categoría.
+EXP: <b>Teoría.</b> Consecuencias (art. 27): con <i>satisfactorio, notable o excelente</i> puede <i>recomendarse alguna actividad formativa concreta</i>, y la puntuación cuenta en los procedimientos que determine la UV (premios, contratación, sabáticos…). El plan obligatorio es para no favorable y mejorable.
+
+<b>Por qué la B.</b> Recomendación formativa + uso de la puntuación.
+
+<ul><li><b>A:</b> el plan personalizado es para mejorable y no favorable.</li><li><b>C:</b> las encuestas se pasan cada curso.</li><li><b>D:</b> el quinquenio deriva del básico, no de la categoría.</li></ul>
 
 ### 355
 Q: ¿Qué recorrido sigue el informe global anual de la evaluación docente de la UV (art. 29)?
@@ -45,8 +61,11 @@ B) El Rector o Rectora lo remite a ANECA, que lo publica.
 C) La Comisión de Garantías lo aprueba y lo envía al Claustre.
 D) El Comité lo presenta a la Comisión de Profesorado, que lo eleva al Consell de Govern, y después se hace público.
 ANS: D
-EXP: Según el artículo 29, el Comité presenta cada año un informe global a la Comisión de Profesorado, que lo eleva al Consell de Govern; después se hace público (D).
-(A) omite los órganos que intervienen. (B) confunde este informe con el seguimiento de la certificación. (C) atribuye a la Comisión de Garantías una función que no tiene: solo informa los recursos.
+EXP: <b>Teoría.</b> Art. 29: el <i>Comité</i> presenta cada año un informe global a la <i>Comisión de Profesorado</i>, que lo <i>eleva al Consell de Govern</i>; después se hace <i>público</i>.
+
+<b>Por qué la D.</b> Comité → Comisión de Profesorado → Consell de Govern → público.
+
+<ul><li><b>A:</b> omite los órganos.</li><li><b>B:</b> confunde con el seguimiento de la certificación.</li><li><b>C:</b> Garantías solo informa recursos.</li></ul>
 
 ### 356
 Q: En el informe del curso 2024-25 de DOCENTIA-UV, ¿qué porcentaje de las personas convocadas obtuvo el nivel básico favorable?
@@ -55,8 +74,11 @@ B) El 73,5 %.
 C) El 62,9 %.
 D) El 100 %.
 ANS: A
-EXP: El 96,3 % obtuvo el nivel básico favorable, el 1,2 % no favorable y el 2,5 % no pudo evaluarse por falta de evidencias, generalmente de encuestas (A).
-(B) y (C) son porcentajes de excelentes sobre otros denominadores. (D) ignora los no favorables y los no evaluables.
+EXP: <b>Teoría.</b> Informe 2024-25 (649 evaluadas): <i>96,3 % básico favorable</i>, 1,2 % no favorable, 2,5 % no evaluables (falta de evidencias, generalmente de encuestas).
+
+<b>Por qué la A.</b> 96,3 %.
+
+<ul><li><b>B:</b> excelentes sobre los evaluados en el avanzado.</li><li><b>C:</b> excelentes sobre los 625 con básico favorable.</li><li><b>D:</b> ignora los no favorables y los no evaluables.</li></ul>
 
 ### 357
 Q: En el informe de 2024-25 de DOCENTIA-UV, ¿cuál fue el principal motivo de que el 2,5 % de las personas no pudiera evaluarse?
@@ -65,8 +87,11 @@ B) Haberse jubilado durante el periodo.
 C) La falta de evidencias, generalmente de encuestas.
 D) Un empate en el subcomité.
 ANS: C
-EXP: El 2,5 % no pudo evaluarse por falta de evidencias, generalmente de encuestas (C). Por eso la guía exige mecanismos alternativos cuando las encuestas tienen baja representatividad.
-(A) no tiene relación: el recurso es posterior a la evaluación. (B) y (D) no son la causa que recoge el informe.
+EXP: <b>Teoría.</b> En 2024-25, el 2,5 % no pudo evaluarse <i>por falta de evidencias, generalmente de encuestas</i>. Por eso la guía exige mecanismos alternativos cuando las encuestas tienen baja representatividad.
+
+<b>Por qué la C.</b> Falta de evidencias de encuestas.
+
+<ul><li><b>A:</b> el recurso es posterior.</li><li><b>B:</b> no es la causa recogida.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 358
 Q: Un informe da tres porcentajes distintos de profesorado «excelente» en 2024-25 (60,6 %, 62,9 % y 73,5 %). ¿Qué conclusión es correcta?
@@ -75,8 +100,13 @@ B) Solo el menor es correcto, porque usa todas las personas.
 C) Ninguno es correcto, porque los porcentajes no pueden diferir.
 D) Los tres son correctos, porque usan distintos denominadores; el informe debe indicar siempre la base.
 ANS: D
-EXP: Los 393 excelentes son el 60,6 % de las 649 convocadas, el 62,9 % de las 625 con nivel básico favorable y el 73,5 % de las 535 evaluadas en el nivel avanzado. Los tres son correctos; un informe debe decir siempre sobre qué base calcula el porcentaje (D).
-(A) y (B) eligen un denominador sin razón. (C) olvida que el mismo numerador da porcentajes distintos con bases distintas.
+EXP: <b>Teoría.</b> Un porcentaje es numerador / <i>denominador</i>. Con el mismo numerador (393 excelentes), cambiar la base cambia el resultado; un informe debe decir siempre sobre qué base calcula.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Sobre 649 convocadas: \( 393/649 \approx 60{,}6\,\% \).</li><li>Sobre 625 con básico favorable: \( 393/625 \approx 62{,}9\,\% \).</li><li>Sobre 535 evaluadas en el avanzado: \( 393/535 \approx 73{,}5\,\% \).</li></ol>
+
+<ul><li><b>A:</b> elige el mayor sin razón.</li><li><b>B:</b> elige el menor sin razón.</li><li><b>C:</b> con bases distintas los porcentajes difieren.</li></ul>
 
 ### 359
 Q: ¿Qué aspecto de DOCENTIA-UV valoró positivamente el informe de evaluación externa de 2026?
@@ -85,8 +115,11 @@ B) Las plantillas comunes de los subcomités y los instrumentos específicos par
 C) La gran capacidad de discriminación de la categoría excelente.
 D) La precisión del indicador de tasa de respuesta de las encuestas.
 ANS: B
-EXP: El informe de 2026 valora la obligatoriedad y periodicidad, SysDocentia, los instrumentos para prácticas clínicas, las plantillas comunes de los subcomités y la vinculación con la contratación y la financiación de los centros (B).
-(A), (C) y (D) son lo contrario de debilidades que señala: cobertura del 74 %, falta de análisis de la discriminación e indicador impreciso de la tasa de respuesta.
+EXP: <b>Teoría.</b> Fortalezas según el informe de 2026: obligatoriedad y periodicidad, SysDocentia, <i>instrumentos específicos para prácticas clínicas</i>, <i>plantillas comunes de los subcomités</i>, vinculación a contratación y financiación de centros, y un 63 % que mejora en la segunda evaluación.
+
+<b>Por qué la B.</b> Son fortalezas citadas.
+
+<ul><li><b>A:</b> la cobertura (74 %) es una debilidad.</li><li><b>C:</b> la falta de análisis de la discriminación es una debilidad.</li><li><b>D:</b> el indicador de respuesta es impreciso.</li></ul>
 
 ### 360
 Q: Una profesora asociada tiene una dedicación teórica de 20 créditos. ¿Cuántos créditos debe impartir para obtener 6 puntos en el criterio 1.1?
@@ -95,9 +128,13 @@ B) 17,6.
 C) 7,2.
 D) 14,4.
 ANS: A
-EXP: Con M = 20, la puntuación es \( 10\cdot\frac{x-8}{12} \). Para 6 puntos:
-\[ 6=10\cdot\frac{x-8}{12}\;\Rightarrow\; x=8+0{,}6\cdot12=15{,}2 \]
-(A). (B) usa M = 24: 8 + 0,6 · 16. (C) calcula 0,6 · 12 sin sumar los 8 créditos del umbral. (D) multiplica 0,6 por 24 sin el umbral de 8.
+EXP: <b>Teoría.</b> Criterio 1.1: \( f(x)=10\cdot\frac{x-8}{M-8} \), con \(M\) = 24 o la dedicación teórica si es menor. Si conocemos los puntos, se despeja \(x\).
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>\( M = 20 \) → recorrido \( 20-8 = 12 \).</li><li>Plantear: \( 6 = 10\cdot\frac{x-8}{12} \) → \( x-8 = 0{,}6\cdot12 = 7{,}2 \).</li><li>\( x = 15{,}2 \) créditos.</li></ol>
+
+<ul><li><b>B:</b> usa \(M = 24\).</li><li><b>C:</b> olvida sumar los 8 del umbral.</li><li><b>D:</b> multiplica 0,6 por 24 sin el umbral.</li></ul>
 
 ### 361
 Q: Un profesor supera el nivel básico y obtiene 68 puntos en el nivel avanzado. ¿Cuántos puntos más necesitaría en el nivel avanzado para alcanzar la calificación de notable?
@@ -106,8 +143,13 @@ B) 107.
 C) 0.
 D) 7.
 ANS: D
-EXP: Su puntuación final es 100 + 68 = 168 (satisfactorio). Notable empieza en 175, así que le faltan 175 − 168 = 7 puntos (D).
-(A) son los que le faltan para excelente (190). (B) resta 68 de 175, olvidando los 100 puntos del nivel básico. (C) supone que ya es notable.
+EXP: <b>Teoría.</b> Total = 100 (básico) + avanzado. Notable empieza en 175; excelente, en 190.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Total actual: \( 100+68 = 168 \) (satisfactorio).</li><li>Distancia a notable: \( 175-168 = 7 \).</li></ol>
+
+<ul><li><b>A:</b> 22 son los que faltan para excelente.</li><li><b>B:</b> olvida los 100 del básico.</li><li><b>C:</b> 168 aún no es notable.</li></ul>
 
 ### 362
 Q: Un profesor suma 23 puntos en los criterios de dedicación, antes de aplicar el tope de la dimensión. Si mejorase 2 puntos en el criterio 1.2, ¿cuánto subiría su puntuación final?
@@ -116,8 +158,11 @@ B) 1.
 C) 0, porque la dimensión ya supera su máximo de 20.
 D) 3.
 ANS: C
-EXP: Cada dimensión se recorta a su máximo antes de sumar. Con 23 puntos la dedicación ya cuenta 20; con 25 seguiría contando 20, así que la puntuación final no cambia (C).
-(A) ignora el tope de la dimensión. (B) y (D) no tienen base en la fórmula.
+EXP: <b>Teoría.</b> Cada dimensión se recorta a su máximo antes de sumar. Una vez superado el tope, mejorar ese criterio no cambia nada (es el efecto de los topes que permiten compensar, pero también limitan).
+
+<b>Resolución (→ C).</b> Dedicación: \( \min(20, 23) = 20 \) y \( \min(20, 25) = 20 \). La aportación sigue siendo 20.
+
+<ul><li><b>A:</b> ignora el tope.</li><li><b>B:</b> no tiene base.</li><li><b>D:</b> no tiene base.</li></ul>
 
 ### 363
 Q: La media de un profesor en el ítem de cumplimiento de la guía docente (criterio 2.4, máximo 3) es 2,3. ¿Cuántos puntos obtiene en ese indicador?
@@ -126,8 +171,11 @@ B) 1,38.
 C) −0,3.
 D) 3.
 ANS: A
-EXP: Una media de 2,5 equivale a 0 puntos y la fórmula solo se aplica entre 2,5 y 4,5; por debajo de 2,5 la puntuación es 0 (A).
-(B) calcula 2,3/5 del máximo, sin el umbral. (C) aplica la fórmula fuera de su rango: no hay puntos negativos. (D) es el máximo, reservado a medias de 4,5 o más.
+EXP: <b>Teoría.</b> Conversión de encuestas: 2,5 → 0 puntos; 4,5 o más → máximo. La fórmula \( \text{máx}\cdot\frac{\bar x-2{,}5}{2} \) solo se aplica entre 2,5 y 4,5; <i>por debajo de 2,5 se obtienen 0 puntos</i> (no hay negativos).
+
+<b>Por qué la A.</b> 2,3 &lt; 2,5 → 0 puntos.
+
+<ul><li><b>B:</b> calcula 2,3/5 sin umbral.</li><li><b>C:</b> no hay puntos negativos.</li><li><b>D:</b> el máximo exige 4,5.</li></ul>
 
 ### 364
 Q: Un profesor con nivel básico favorable tiene sus dimensiones, ya recortadas, en 20, 25, 31 y 28 puntos. Si mejora 1 punto en resultados (que queda en 29 de 30), ¿cuánto sube su puntuación final?
@@ -136,8 +184,13 @@ B) 0, porque la suma de dimensiones (104) ya supera el tope de 100 del nivel ava
 C) 0,5.
 D) 2.
 ANS: B
-EXP: Tras recortar cada dimensión, la suma se recorta a 100: \( \min(100,\,104)=100 \). Con 105 seguiría siendo 100, de modo que la puntuación final es 200 en ambos casos (B).
-(A) aplica solo el tope de la dimensión, que aún no se alcanzaba, y olvida el del nivel. (C) y (D) no tienen base en la fórmula.
+EXP: <b>Teoría.</b> Segundo tope: la suma de dimensiones (ya recortadas) se recorta a 100. Si ya se supera 100, mejorar una dimensión no sube la nota final.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Suma actual: \( 20+25+31+28 = 104 \) → \( \min(100, 104) = 100 \).</li><li>Con la mejora: 105 → sigue siendo 100.</li><li>Final: 200 en ambos casos; sube 0.</li></ol>
+
+<ul><li><b>A:</b> olvida el tope del nivel.</li><li><b>C:</b> no tiene base.</li><li><b>D:</b> no tiene base.</li></ul>
 
 ### 365
 Q: ¿Qué total mínimo (número entero) debe obtenerse en la rúbrica del autoinforme para conseguir al menos 4 puntos en ese indicador?
@@ -146,8 +199,13 @@ B) 11.
 C) 8.
 D) 12.
 ANS: D
-EXP: Se exige \( t\cdot\frac{5}{14}\ge4 \), es decir, \( t\ge\frac{56}{5}=11{,}2 \). Como la rúbrica da enteros, hace falta 12, que dan 4,29 puntos (D).
-(B) 11 da \( 11\cdot5/14=3{,}93 \), por debajo de 4. (A) da 3,57. (C) aplica 4 · 2 sin la conversión.
+EXP: <b>Teoría.</b> Autoinforme: \( \text{puntos} = t\cdot5/14 \), con \(t\) entero (0–14). Para un mínimo de puntos se despeja \(t\) y se redondea <i>hacia arriba</i>.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>\( t\cdot5/14 \ge 4 \) → \( t \ge 56/5 = 11{,}2 \).</li><li>Entero mínimo: 12.</li><li>Comprobación: \( 12\cdot5/14 \approx 4{,}29 \); con 11 → 3,93.</li></ol>
+
+<ul><li><b>A:</b> 10 da 3,57.</li><li><b>B:</b> 11 da 3,93, menos de 4.</li><li><b>C:</b> 8 no aplica la conversión.</li></ul>
 
 ### 366
 Q: Una profesora de Filología Catalana imparte en valenciano 20 créditos de asignaturas de esa filología. ¿Cuántos puntos obtiene por ellos en el criterio 3.2?
@@ -156,8 +214,11 @@ B) 10.
 C) 0, porque el criterio excluye la docencia en las filologías correspondientes.
 D) 2.
 ANS: C
-EXP: El criterio 3.2 da 0,2 puntos por crédito impartido en la lengua propia de la UV o en lenguas extranjeras, salvo en las filologías correspondientes (C).
-(A) aplica 0,2 × 20 sin la excepción. (B) es el máximo del criterio. (D) usa 0,1 por crédito.
+EXP: <b>Teoría.</b> Criterio 3.2: 0,2 puntos por crédito impartido en la lengua propia de la UV o en lenguas extranjeras, <i>salvo en las filologías correspondientes</i> (allí la lengua es el objeto de la docencia, no una opción).
+
+<b>Por qué la C.</b> Excepción de las filologías.
+
+<ul><li><b>A:</b> aplica 0,2 × 20 sin la excepción.</li><li><b>B:</b> es el máximo.</li><li><b>D:</b> usa 0,1 por crédito.</li></ul>
 
 ### 367
 Q: En un grupo con 20 matriculados, ¿cuántas respuestas hacen falta, como mínimo, para que la encuesta docente sea válida?
@@ -166,8 +227,11 @@ B) 2.
 C) 10.
 D) 5.
 ANS: D
-EXP: La encuesta es válida con una respuesta de al menos el 20 % de los matriculados y un mínimo de 5 encuestas. El 20 % de 20 es 4, pero rige el mínimo de 5 (D).
-(A) olvida el mínimo de 5 encuestas. (B) aplica un 10 %. (C) aplica un 50 %.
+EXP: <b>Teoría.</b> Validez de una encuesta: al menos el <i>20 % de los matriculados</i> <i>y</i> un mínimo de <i>5 encuestas</i>. Se exige el mayor de los dos números.
+
+<b>Resolución (→ D).</b> 20 % de 20 = 4; mínimo absoluto = 5 → \( \max(4, 5) = 5 \).
+
+<ul><li><b>A:</b> olvida el mínimo de 5.</li><li><b>B:</b> aplica un 10 %.</li><li><b>C:</b> aplica un 50 %.</li></ul>
 
 ### 368
 Q: Un profesor no tiene incidencias de coordinación en los informes y obtiene una media de 3,5 en el ítem de coordinación de la encuesta. ¿Cuántos puntos obtiene en el criterio 2.5?
@@ -176,9 +240,13 @@ B) 7.
 C) 5.
 D) 1.
 ANS: A
-EXP: El criterio 2.5 da 5 puntos por ausencia de incidencias y hasta 2 por la encuesta:
-\[ 5+2\cdot\frac{3{,}5-2{,}5}{2}=5+1=6 \]
-(A). (B) da a la encuesta su máximo. (C) olvida la parte de encuesta. (D) olvida la parte de incidencias.
+EXP: <b>Teoría.</b> Criterio 2.5 (coordinación): <i>5 por ausencia de incidencias</i> + encuesta de coordinación (máx. 2) con \( 2\cdot\frac{\bar x-2{,}5}{2} \).
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Incidencias: 5.</li><li>Encuesta: \( 2\cdot(3{,}5-2{,}5)/2 = 1 \).</li><li>Total: 6.</li></ol>
+
+<ul><li><b>B:</b> da a la encuesta su máximo.</li><li><b>C:</b> olvida la encuesta.</li><li><b>D:</b> olvida las incidencias.</li></ul>
 
 ### 369
 Q: ¿En qué plazo se comunican al profesorado los resultados individuales de las encuestas docentes de la UV y de cuánto dispone para pedir que se incorporen alegaciones?
@@ -187,8 +255,11 @@ B) En dos meses desde el cierre de actas; quince días.
 C) En seis meses; un mes.
 D) Al día siguiente de la encuesta; cinco días.
 ANS: B
-EXP: Según el procedimiento de encuestas, los resultados individuales se comunican en dos meses desde el cierre de actas, y el profesorado puede pedir que se incorporen alegaciones en quince días (B).
-(A) mezcla el plazo de alegaciones al informe provisional (diez días hábiles). (C) mezcla el plazo del informe provisional (seis meses). (D) no corresponde al procedimiento.
+EXP: <b>Teoría.</b> Procedimiento de encuestas: los resultados individuales se comunican en <i>dos meses desde el cierre de actas</i>; el profesorado puede pedir que se incorporen alegaciones en <i>quince días</i>.
+
+<b>Por qué la B.</b> Dos meses; quince días.
+
+<ul><li><b>A:</b> diez hábiles es la alegación al informe provisional.</li><li><b>C:</b> seis meses es el informe provisional.</li><li><b>D:</b> no corresponde.</li></ul>
 
 ### 370
 Q: ¿Cuánto dura el periodo de realización de la encuesta docente de un grupo en la UV?
@@ -197,8 +268,11 @@ B) Todo el curso académico.
 C) Entre una y seis semanas.
 D) Tres meses, sin excepciones.
 ANS: C
-EXP: El periodo de la encuesta dura entre una y seis semanas, y no puede empezar antes de haber impartido el 70 % de la docencia (C).
-(A), (B) y (D) no corresponden al procedimiento del anexo II del Manual.
+EXP: <b>Teoría.</b> La encuesta docente no puede hacerse antes de haber impartido el 70 % de la docencia, y su periodo dura <i>entre una y seis semanas</i>.
+
+<b>Por qué la C.</b> Una a seis semanas.
+
+<ul><li><b>A:</b> no es un solo día.</li><li><b>B:</b> no dura todo el curso.</li><li><b>D:</b> no son tres meses.</li></ul>
 
 ### 371
 Q: ¿A qué profesorado se le pasa cada curso la encuesta docente de la UV?
@@ -207,8 +281,11 @@ B) Solo a quien lo solicita expresamente.
 C) A todo el profesorado, imparta las horas que imparta.
 D) Al que imparte 10 horas o más en un grupo, y solo sobre docencia no asistencial.
 ANS: D
-EXP: Se encuesta cada curso al profesorado que imparte 10 horas o más en un grupo, y solo sobre docencia no asistencial (D).
-(A) excluye sin base al profesorado contratado. (B) contradice el carácter sistemático de la encuesta. (C) olvida el umbral de 10 horas.
+EXP: <b>Teoría.</b> Se encuesta cada curso al profesorado que imparte <i>10 horas o más en un grupo</i>, y <i>solo sobre docencia no asistencial</i>.
+
+<b>Por qué la D.</b> Umbral de 10 horas, no asistencial.
+
+<ul><li><b>A:</b> incluye al contratado.</li><li><b>B:</b> es sistemática, no a petición.</li><li><b>C:</b> olvida el umbral de 10 horas.</li></ul>
 
 ### 372
 Q: En la convocatoria DOCENTIA-UV de 2026, el plazo de aportación de documentación terminó el 20 de noviembre. ¿Hasta cuándo, como máximo, tiene el subcomité para emitir el informe provisional?
@@ -217,8 +294,11 @@ B) Hasta el 20 de diciembre de 2026.
 C) Hasta el 20 de noviembre de 2027.
 D) Hasta el 4 de diciembre de 2026.
 ANS: A
-EXP: El subcomité emite el informe provisional en seis meses desde el fin del plazo de documentación (art. 14): del 20 de noviembre de 2026 al 20 de mayo de 2027 (A).
-(B) aplica un mes. (C) aplica un año. (D) aplica aproximadamente los diez días hábiles, que son el plazo de alegaciones, no el del informe.
+EXP: <b>Teoría.</b> Art. 14: el informe provisional se emite en <i>seis meses</i> desde el fin del plazo de documentación. Los plazos en meses se cuentan de fecha a fecha.
+
+<b>Resolución (→ A).</b> 20 de noviembre de 2026 + 6 meses = 20 de mayo de 2027.
+
+<ul><li><b>B:</b> aplica un mes.</li><li><b>C:</b> aplica un año.</li><li><b>D:</b> se aproxima a los diez días hábiles de alegaciones.</li></ul>
 
 ### 373
 Q: La Universitat Politècnica de València obtuvo la certificación de su modelo DOCENTIA el 27 de enero de 2025. Con la validez que fija la guía de 2025, ¿hasta qué fecha estaría vigente si no se renovara?
@@ -227,8 +307,11 @@ B) Hasta el 27 de enero de 2031.
 C) Hasta el 27 de enero de 2029.
 D) Hasta el 27 de enero de 2035.
 ANS: B
-EXP: La certificación tiene una validez de 6 años: 2025 + 6 = 2031 (B). Durante los cinco primeros la universidad envía informes anuales de seguimiento y en el sexto el informe de renovación.
-(A) aplica los 5 años de la versión de 2021. (C) aplica 4 años, que es la vigencia del convenio ANECA–AVAP. (D) aplica 10 años.
+EXP: <b>Teoría.</b> La certificación vale <i>6 años</i> (guía 2025): cinco informes anuales de seguimiento y, en el sexto, el de renovación.
+
+<b>Resolución (→ B).</b> 27/01/2025 + 6 años = 27/01/2031.
+
+<ul><li><b>A:</b> aplica los 5 años de 2021.</li><li><b>C:</b> aplica 4 años (convenio).</li><li><b>D:</b> aplica 10 años.</li></ul>
 
 ### 374
 Q: En el modelo de una universidad las encuestas del estudiantado pesan el 40 % del baremo, y se ha evaluado al 25 % del profesorado susceptible de evaluación. ¿Puede obtener la certificación DOCENTIA?
@@ -237,8 +320,13 @@ B) No, porque el peso de las encuestas es insuficiente.
 C) Sí, porque basta con cumplir uno de los dos «30 %».
 D) No: el peso de las encuestas es suficiente, pero no ha evaluado al menos al 30 % del profesorado.
 ANS: D
-EXP: Hay dos «30 %» distintos: el peso mínimo de las encuestas en el baremo (condición de diseño), que se cumple con un 40 %, y el porcentaje mínimo de profesorado evaluado para certificar, que no se cumple con un 25 % (D).
-(A) da por cumplido el segundo requisito. (B) confunde cuál de los dos falla. (C) inventa que baste uno de los dos.
+EXP: <b>Teoría.</b> Hay dos «30 %» distintos: el <i>peso mínimo de las encuestas</i> en el baremo (condición de diseño) y el <i>profesorado mínimo evaluado</i> para certificar (condición de certificación). Deben cumplirse ambos.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Encuestas: 40 % ≥ 30 % → cumple.</li><li>Profesorado evaluado: 25 % &lt; 30 % → no cumple.</li><li>Falta un requisito → no puede certificar.</li></ol>
+
+<ul><li><b>A:</b> da por cumplido el segundo.</li><li><b>B:</b> el que falla es el otro.</li><li><b>C:</b> deben cumplirse los dos.</li></ul>
 
 ### 375
 Q: Una agencia forma un panel DOCENTIA con una presidenta académica, una secretaria del personal técnico de la agencia y un vocal académico. ¿Cumple las reglas de composición?
@@ -247,5 +335,8 @@ B) Sí, si la secretaria vota.
 C) No: los paneles tienen al menos cuatro miembros y las vocalías deben incluir, al menos, una persona del estudiantado.
 D) No, porque la presidencia debe ejercerla el personal técnico.
 ANS: C
-EXP: Los paneles tienen al menos cuatro miembros: presidencia académica, secretaría técnica de la agencia (con voz y sin voto) y vocalías con al menos una persona académica y una del estudiantado (C).
-(A) olvida la vocalía estudiantil. (B) es falsa: la secretaría tiene voz pero no voto, y eso no suple la vocalía que falta. (D) invierte los papeles: la presidencia es académica.
+EXP: <b>Teoría.</b> Composición mínima de un panel: <i>al menos cuatro miembros</i>: presidencia académica (voz y voto), secretaría técnica de la agencia (voz sin voto) y vocalías con <i>al menos una persona académica y una del estudiantado</i>.
+
+<b>Por qué la C.</b> Tiene tres miembros y le falta la vocalía estudiantil.
+
+<ul><li><b>A:</b> olvida la vocalía estudiantil.</li><li><b>B:</b> la secretaría no vota y no suple la vocalía.</li><li><b>D:</b> la presidencia es académica.</li></ul>

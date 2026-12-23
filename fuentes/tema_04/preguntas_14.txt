@@ -5,8 +5,11 @@ B) Cada asignatura tiene como máximo una encuesta.
 C) Cada asignatura puede no tener ninguna encuesta o tener muchas.
 D) Cada encuesta se refiere a muchas asignaturas.
 ANS: A
-EXP: En la pata de gallo la raya perpendicular significa «uno», el círculo «cero» y la pata de gallo «muchos»; el símbolo más cercano a la entidad es el máximo y el más alejado, el mínimo. Del lado de ENCUESTA, mínimo uno y máximo muchos: cada asignatura tiene al menos una encuesta y puede tener muchas (A).
-(B) El máximo es la pata de gallo, «muchos», no «uno». (C) Para un mínimo de cero haría falta un círculo, y lo que hay es una raya. (D) El símbolo junto a ENCUESTA indica cuántas encuestas se asocian con una asignatura, no al revés.
+EXP: <b>Teoría.</b> En la pata de gallo, cada extremo tiene dos símbolos: raya = uno, círculo = cero, pata = muchos. El símbolo <i>más cercano</i> a la entidad es el <i>máximo</i> y el más alejado, el <i>mínimo</i>. Los símbolos junto a una entidad dicen cuántas ocurrencias de ella se asocian con una de la otra.
+
+<b>Resolución (→ A).</b> Junto a ENCUESTA, el mínimo es la raya (1) y el máximo la pata (N): cada asignatura tiene (1,N) encuestas.
+
+<ul><li><b>B:</b> el máximo es «muchos».</li><li><b>C:</b> el mínimo cero exigiría un círculo.</li><li><b>D:</b> lee el símbolo en el sentido contrario.</li></ul>
 
 ### 327
 Q: En el modelo relacional, ¿cómo se caracterizan los resultados de las consultas y los resultados intermedios?
@@ -15,8 +18,11 @@ B) No son relaciones, porque pueden tener filas repetidas.
 C) Son vistas definidas en el catálogo.
 D) Son relaciones sin nombre y no persistentes.
 ANS: D
-EXP: Al enumerar los tipos de relaciones, el tema indica que los resultados de consultas y los resultados intermedios o temporales son relaciones sin nombre y no persistentes (D).
-(A) Las relaciones base son las tablas con nombre que se almacenan; el resultado de una consulta no se guarda. (C) Una vista es una relación con nombre definida sobre otras, no el resultado suelto de una consulta. (B) Por la propiedad de cierre, el resultado de los operadores relacionales es otra relación.
+EXP: <b>Teoría.</b> Tipos de relación según el modelo relacional. Las <i>relaciones base</i> tienen nombre y datos almacenados. Las <i>vistas</i> tienen nombre y son virtuales. Las <i>instantáneas</i> almacenan datos refrescados. Los <i>resultados de consultas</i> e intermedios son relaciones <i>sin nombre y no persistentes</i>.
+
+<b>Por qué la D.</b> Sin nombre y no persistentes.
+
+<ul><li><b>A:</b> el resultado de una consulta no se guarda.</li><li><b>B:</b> por la propiedad de cierre, el resultado es una relación.</li><li><b>C:</b> la vista tiene nombre y definición guardada.</li></ul>
 
 ### 328
 Q: La clave ajena «depto» de PROFESOR referencia la clave primaria «cod_dep» de DEPARTAMENTO. ¿Qué exige el modelo relacional?
@@ -25,8 +31,11 @@ B) Que la clave ajena no admita nunca nulos.
 C) Que ambas estén definidas sobre el mismo dominio, aunque se llamen distinto.
 D) Que la clave ajena sea también clave primaria de PROFESOR.
 ANS: C
-EXP: Según el tema, la clave ajena y la clave primaria referenciada deben estar definidas sobre el mismo dominio, pero no hace falta que se llamen igual; por eso «depto» puede referenciar a «cod_dep» (C).
-(A) El nombre puede ser distinto; lo que importa es el dominio. (B) La clave ajena puede ser nula si la relación es opcional. (D) La clave ajena no tiene por qué formar parte de la clave primaria de la tabla que la contiene.
+EXP: <b>Teoría.</b> La clave ajena y la clave primaria referenciada deben estar definidas sobre el <i>mismo dominio</i>, pero <i>no hace falta que se llamen igual</i>. La clave ajena puede admitir nulos y repetirse, y puede formar parte o no de la clave primaria de su tabla.
+
+<b>Por qué la C.</b> Mismo dominio, aunque el nombre sea distinto.
+
+<ul><li><b>A:</b> el nombre puede ser distinto.</li><li><b>B:</b> la clave ajena puede ser nula.</li><li><b>D:</b> no tiene por qué ser clave primaria.</li></ul>
 
 ### 329
 Q: De las acciones de integridad referencial que define el modelo relacional, ¿cuál NO está disponible en Access?
@@ -35,8 +44,11 @@ B) Borrar en cascada.
 C) Actualizar en cascada.
 D) Poner el valor por defecto (SET DEFAULT).
 ANS: D
-EXP: En la tabla de opciones de integridad referencial, el valor por defecto (SET DEFAULT), que da a la clave ajena de las filas hijas su valor predeterminado, figura como «No disponible» en Access (D).
-(A) Access restringe por defecto: no deja eliminar un registro principal con registros relacionados. (B) Lo permite la opción «Eliminar en cascada los registros relacionados». (C) Lo permite la opción «Actualizar en cascada los campos relacionados».
+EXP: <b>Teoría.</b> Opciones de integridad referencial y su equivalente en Access. RESTRICT: exigir integridad sin cascadas. CASCADE: «Eliminar en cascada» y «Actualizar en cascada». <i>SET NULL</i>: no está disponible en la ventana Relaciones. <i>SET DEFAULT</i>: no está disponible.
+
+<b>Por qué la D.</b> SET DEFAULT no está disponible.
+
+<ul><li><b>A:</b> Access restringe por defecto.</li><li><b>B:</b> existe «Eliminar en cascada».</li><li><b>C:</b> existe «Actualizar en cascada».</li></ul>
 
 ### 330
 Q: Sobre las reglas de Codd para un SGBD «completamente relacional», ¿qué afirmación es correcta?
@@ -45,8 +57,11 @@ B) Se publicaron en 1970, en el mismo artículo que el modelo relacional, y son 
 C) Las cumplen al cien por cien los principales productos comerciales.
 D) Se publicaron en 1976, junto con el modelo entidad-relación.
 ANS: A
-EXP: En 1985 Codd publicó doce reglas, más una regla previa, la regla cero. El tema subraya que las «doce reglas» son en realidad trece, numeradas de la 0 a la 12, y que ningún producto comercial las cumple todas al cien por cien (A).
-(B) En 1970 se publicó el artículo del modelo relacional, no las reglas, que además son trece con la cero. (C) Ningún producto comercial las cumple todas. (D) 1976 es el año del modelo E/R de Chen.
+EXP: <b>Teoría.</b> Codd publicó en <i>1985</i> doce reglas más una regla previa, la <i>regla cero</i>. Son, por tanto, <i>trece</i>, numeradas de la 0 a la 12. Sirven para decidir si un SGBD es «completamente relacional». Ningún producto comercial las cumple todas al cien por cien.
+
+<b>Por qué la A.</b> 1985; son trece, de la 0 a la 12.
+
+<ul><li><b>B:</b> 1970 es el artículo del modelo relacional.</li><li><b>C:</b> ningún producto las cumple todas.</li><li><b>D:</b> 1976 es el modelo de Chen.</li></ul>
 
 ### 331
 Q: ¿Qué exige la regla 5 de Codd, del sublenguaje de datos completo?
@@ -55,8 +70,11 @@ B) Que exista al menos un lenguaje que permita definir datos y vistas, manipular
 C) Que todo dato sea accesible combinando tabla, clave primaria y columna.
 D) Que las aplicaciones funcionen igual con datos centralizados o distribuidos.
 ANS: B
-EXP: La regla 5, del sublenguaje de datos completo, exige al menos un lenguaje de sintaxis bien definida que permita definir datos y vistas, manipular datos, y expresar restricciones de integridad, autorizaciones y transacciones (B).
-(A) Es la regla 6, de actualización de vistas. (C) Es la regla 2, del acceso garantizado. (D) Es la regla 11, de independencia de la distribución.
+EXP: <b>Teoría.</b> La <i>regla 5</i> de Codd, del sublenguaje de datos completo, exige al menos un lenguaje de sintaxis bien definida. Ese lenguaje debe permitir <i>definir</i> datos y vistas, <i>manipular</i> datos y expresar restricciones de <i>integridad</i>, <i>autorizaciones</i> y <i>transacciones</i>. SQL cumple ese papel.
+
+<b>Por qué la B.</b> Es la regla 5.
+
+<ul><li><b>A:</b> es la regla 6.</li><li><b>C:</b> es la regla 2.</li><li><b>D:</b> es la regla 11.</li></ul>
 
 ### 332
 Q: ¿Qué establece la regla 6 de Codd?
@@ -65,8 +83,11 @@ B) Que los metadatos se guarden en tablas.
 C) Que todas las vistas que sean teóricamente actualizables puedan ser actualizadas por el sistema.
 D) Que las operaciones de inserción, modificación y borrado actúen sobre conjuntos de filas.
 ANS: C
-EXP: La regla 6 es la de actualización de vistas: todas las vistas que sean teóricamente actualizables deben poder ser actualizadas por el sistema (C).
-(A) Es la regla 8, de independencia física. (B) Es la regla 4, del catálogo dinámico en línea basado en el modelo relacional. (D) Es la regla 7, de inserción, actualización y borrado de alto nivel.
+EXP: <b>Teoría.</b> Reglas de Codd: la 4, catálogo relacional; la 5, sublenguaje completo; la <i>6, actualización de vistas</i> (las vistas teóricamente actualizables deben poder actualizarse); la 7, operaciones de alto nivel sobre conjuntos; la 8, independencia física.
+
+<b>Por qué la C.</b> Es la regla 6.
+
+<ul><li><b>A:</b> es la regla 8.</li><li><b>B:</b> es la regla 4.</li><li><b>D:</b> es la regla 7.</li></ul>
 
 ### 333
 Q: La universidad traslada parte de sus tablas a un segundo servidor y las aplicaciones siguen funcionando sin cambios. ¿Qué regla de Codd se cumple?
@@ -75,8 +96,11 @@ B) La regla 12, de la no subversión.
 C) La regla 10, de independencia de la integridad.
 D) La regla 11, de independencia de la distribución.
 ANS: D
-EXP: La regla 11, de independencia de la distribución, exige que las aplicaciones funcionen igual tanto si los datos están centralizados como si están distribuidos, que es lo que describe el enunciado (D).
-(A) La regla 9 se refiere a cambios en las tablas que preservan la información, como añadir una columna. (B) La regla 12 impide que un lenguaje de bajo nivel se salte las reglas de integridad. (C) La regla 10 exige que las restricciones de integridad se guarden en el catálogo, no en los programas.
+EXP: <b>Teoría.</b> Las reglas de independencia de Codd son cuatro. La <i>8</i>, física: cambios de almacenamiento. La <i>9</i>, lógica: cambios en las tablas que preservan la información. La <i>10</i>, de la integridad: las restricciones van en el catálogo. La <i>11</i>, de la distribución: las aplicaciones funcionan igual con datos centralizados o distribuidos.
+
+<b>Por qué la D.</b> Llevar tablas a otro servidor sin cambiar las aplicaciones es la regla 11.
+
+<ul><li><b>A:</b> la 9 trata cambios como añadir una columna.</li><li><b>B:</b> la 12 es la no subversión.</li><li><b>C:</b> la 10 trata de las restricciones.</li></ul>
 
 ### 334
 Q: ¿Cuáles son los operadores unarios del álgebra relacional, es decir, los que actúan sobre una sola relación?
@@ -85,8 +109,11 @@ B) Unión, diferencia y producto cartesiano.
 C) Intersección, combinación y división.
 D) Selección, unión y combinación.
 ANS: A
-EXP: Por el número de operandos, el tema clasifica como unarios la selección, la proyección y el renombrado; todos los demás son binarios (A).
-(B) Unión, diferencia y producto cartesiano son primitivos, pero binarios: actúan sobre dos relaciones. (C) Son los operadores derivados, también binarios. (D) Mezcla un unario (selección) con dos binarios (unión y combinación).
+EXP: <b>Teoría.</b> Por el número de operandos, los operadores del álgebra son <i>unarios</i> (selección, proyección y renombrado) o <i>binarios</i> (todos los demás). Por su carácter, son primitivos (σ, π, ∪, −, ×) o derivados (∩, ⋈, ÷).
+
+<b>Por qué la A.</b> Selección, proyección y renombrado.
+
+<ul><li><b>B:</b> son primitivos, pero binarios.</li><li><b>C:</b> son derivados y binarios.</li><li><b>D:</b> mezcla un unario con dos binarios.</li></ul>
 
 ### 335
 Q: Para obtener los pares de empleados que tienen el mismo jefe hay que combinar la relación EMPLEADO consigo misma. ¿Qué operador hace falta para distinguir las dos copias?
@@ -95,8 +122,11 @@ B) La división.
 C) El renombrado (ρ).
 D) La diferencia.
 ANS: C
-EXP: El renombrado (ρ, ro) cambia el nombre de una relación o de sus atributos, y el tema indica que hace falta, por ejemplo, para combinar una relación consigo misma (C).
-(A) La proyección elige columnas, pero no da un nombre distinto a cada copia de la relación. (B) La división responde a consultas del tipo «los que están con todos». (D) La diferencia devuelve las filas de una relación que no están en la otra.
+EXP: <b>Teoría.</b> El <i>renombrado</i> (ρ, ro) cambia el nombre de una relación o de sus atributos. Hace falta, por ejemplo, para <i>combinar una relación consigo misma</i>: así se distinguen las dos copias (E1.jefe = E2.jefe).
+
+<b>Por qué la C.</b> El renombrado.
+
+<ul><li><b>A:</b> la proyección elige columnas.</li><li><b>B:</b> la división responde a «para todos».</li><li><b>D:</b> la diferencia resta filas.</li></ul>
 
 ### 336
 Q: ¿Qué cláusula de SQL corresponde al producto cartesiano del álgebra relacional?
@@ -105,8 +135,11 @@ B) CROSS JOIN.
 C) EXCEPT.
 D) UNION.
 ANS: B
-EXP: En la tabla de equivalencias del tema, el producto cartesiano (×), binario y primitivo, devuelve todas las combinaciones de filas y corresponde en SQL a CROSS JOIN (B).
-(A) INTERSECT corresponde a la intersección. (C) EXCEPT corresponde a la diferencia. (D) UNION corresponde a la unión.
+EXP: <b>Teoría.</b> Equivalencias entre el álgebra y SQL. σ = WHERE. π = SELECT DISTINCT. ∪ = UNION. − = EXCEPT/MINUS. <i>× = CROSS JOIN</i>. ∩ = INTERSECT. ⋈ = JOIN … ON. La división no tiene equivalente directo.
+
+<b>Por qué la B.</b> CROSS JOIN.
+
+<ul><li><b>A:</b> INTERSECT es la intersección.</li><li><b>C:</b> EXCEPT es la diferencia.</li><li><b>D:</b> UNION es la unión.</li></ul>
 
 ### 337
 Q: ¿Cómo se transforma en tablas la relación ternaria «un profesor imparte una asignatura a un grupo»?
@@ -115,8 +148,11 @@ B) Fusionando las tres entidades en una sola tabla.
 C) Con dos tablas de unión, una para cada pareja de entidades.
 D) Con una tabla nueva que tiene como claves ajenas las claves de las tres entidades participantes.
 ANS: D
-EXP: Según las reglas de transformación del tema, una relación ternaria (n-aria) se convierte en una tabla nueva con las claves de todas las entidades participantes como claves ajenas (D).
-(A) Una sola clave ajena basta para una relación 1:N binaria, no para una ternaria. (B) Fusionar entidades distintas en una tabla provocaría redundancias y anomalías. (C) Partir la relación en parejas pierde el hecho de que se trata de una única relación entre las tres entidades.
+EXP: <b>Teoría.</b> Una relación <i>ternaria</i> (o n-aria) se transforma en una <i>tabla nueva</i> que tiene como claves ajenas las claves de <i>todas</i> las entidades participantes. Si se partiera en parejas, se perdería el hecho de que es una sola relación entre las tres.
+
+<b>Por qué la D.</b> Una tabla con las tres claves.
+
+<ul><li><b>A:</b> una sola clave ajena basta para una 1:N binaria.</li><li><b>B:</b> fusionar las entidades genera anomalías.</li><li><b>C:</b> partirla en parejas pierde información.</li></ul>
 
 ### 338
 Q: Al pasar a tablas la entidad ESTUDIANTE, ¿qué se hace con su atributo compuesto «dirección» (calle, número y código postal)?
@@ -125,8 +161,11 @@ B) Se crea una tabla nueva con la clave de ESTUDIANTE y la dirección.
 C) No se almacena, porque se puede calcular.
 D) Se guarda en una sola columna con los tres datos separados por punto y coma.
 ANS: A
-EXP: El tema da la regla: atributo compuesto → una columna por cada componente. La dirección se convierte en las columnas calle, número y código postal (A).
-(B) Una tabla nueva es la solución para los atributos multivaluados. (C) Lo que normalmente no se almacena es el atributo derivado. (D) Varios valores en una celda incumplirían la atomicidad que exige la primera forma normal.
+EXP: <b>Teoría.</b> Cada tipo de atributo se transforma de una forma. El <i>compuesto</i> da una columna por componente. El <i>multivaluado</i> da una tabla nueva. El <i>derivado</i> normalmente no se almacena.
+
+<b>Por qué la A.</b> Calle, número y código postal pasan a ser tres columnas.
+
+<ul><li><b>B:</b> es la solución para los multivaluados.</li><li><b>C:</b> lo que no se almacena es el derivado.</li><li><b>D:</b> incumpliría la 1FN.</li></ul>
 
 ### 339
 Q: En la tabla actual de PERSONAL, todas las personas apellidadas García trabajan en el mismo servicio. ¿Puede afirmarse por eso que apellido → servicio?
@@ -135,8 +174,11 @@ B) Sí, siempre que la tabla tenga más de diez filas.
 C) No, porque la dependencia funcional es una propiedad del significado de los datos, no de los valores que haya casualmente en la tabla.
 D) No, porque una dependencia funcional solo puede tener la clave primaria en su lado izquierdo.
 ANS: C
-EXP: El tema advierte que la dependencia funcional es una propiedad del significado de los datos, que se deduce de las reglas de la realidad que se modela, y no de los valores que haya casualmente en la tabla. Nada impide que se incorpore otra persona García en otro servicio (C).
-(A) Que se cumpla en los datos de hoy no la convierte en una regla del dominio. (B) El número de filas es irrelevante: la dependencia se deduce del significado. (D) El determinante puede ser cualquier conjunto de atributos; por ejemplo, cod_tit → nom_tit en una tabla cuya clave es cod_asig.
+EXP: <b>Teoría.</b> La <i>dependencia funcional</i> es una propiedad del <i>significado</i> de los datos: se deduce de las reglas de la realidad, no de los valores que haya casualmente en la tabla. Que hoy se cumpla en los datos no la convierte en una regla.
+
+<b>Por qué la C.</b> Mañana puede entrar otra persona García en otro servicio.
+
+<ul><li><b>A:</b> confunde una coincidencia con una regla.</li><li><b>B:</b> el número de filas es irrelevante.</li><li><b>D:</b> el determinante puede ser cualquier conjunto de atributos.</li></ul>
 
 ### 340
 Q: Si se cumple \( A \rightarrow B \), entonces también se cumple \( AC \rightarrow BC \). ¿Qué axioma de Armstrong se aplica?
@@ -145,8 +187,11 @@ B) Aumentatividad.
 C) Transitividad.
 D) Descomposición.
 ANS: B
-EXP: La aumentatividad (o aumento) dice que si \( X \rightarrow Y \), entonces \( XZ \rightarrow YZ \): se añade el mismo atributo a los dos lados. Con X = A, Y = B y Z = C se obtiene \( AC \rightarrow BC \) (B).
-(A) La reflexividad dice que si Y está contenido en X, entonces \( X \rightarrow Y \). (C) La transitividad encadena dos dependencias. (D) La descomposición es una regla derivada, no uno de los tres axiomas, y separa un lado derecho compuesto.
+EXP: <b>Teoría.</b> La <i>aumentatividad</i> de Armstrong dice que si X → Y, entonces XZ → YZ: se puede añadir el mismo atributo a los dos lados. Los otros axiomas son la reflexividad (Y ⊆ X ⇒ X → Y) y la transitividad.
+
+<b>Resolución (→ B).</b> Con X = A, Y = B y Z = C se obtiene AC → BC.
+
+<ul><li><b>A:</b> la reflexividad parte de Y ⊆ X.</li><li><b>C:</b> la transitividad encadena dependencias.</li><li><b>D:</b> la descomposición es derivada.</li></ul>
 
 ### 341
 Q: R(A, B, C) tiene las dependencias \( A \rightarrow B \), \( B \rightarrow A \) y \( A \rightarrow C \). ¿Cuántas claves candidatas tiene?
@@ -155,8 +200,13 @@ B) Una, {A, B}.
 C) Tres: {A}, {B} y {C}.
 D) Dos: {A} y {B}.
 ANS: D
-EXP: Se calculan los cierres. \( A^{+} = \{A, B, C\} \): A es clave. \( B^{+} \): B da A y A da C, así que \( B^{+} = \{A, B, C\} \): B también es clave. \( C^{+} = \{C\} \): no lo es. Hay dos claves candidatas, {A} y {B} (D).
-(A) Olvida que B determina A y, con ella, todo lo demás. (B) {A, B} no es mínima: cada atributo por sí solo ya es clave. (C) C no determina nada más que a sí mismo.
+EXP: <b>Teoría.</b> Para hallar las claves candidatas se calcula el cierre de cada candidato. Si contiene todos los atributos, es superclave; si además es mínimo, es clave candidata. Puede haber varias claves candidatas.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>\( A^{+} \): A → B y A → C dan {A, B, C}. A es clave.</li><li>\( B^{+} \): B → A y luego A → C dan {A, B, C}. B es clave.</li><li>\( C^{+} = \{C\} \). C no es clave.</li></ol>
+
+<ul><li><b>A:</b> olvida B.</li><li><b>B:</b> {A, B} no es mínima.</li><li><b>C:</b> C no es clave.</li></ul>
 
 ### 342
 Q: ¿Quién introdujo las tres primeras formas normales y en qué periodo?
@@ -165,8 +215,11 @@ B) Chen, en 1976.
 C) Boyce y Codd, en 1985.
 D) Härder y Reuter, en 1983.
 ANS: A
-EXP: El tema indica que la normalización fue introducida por Codd, que definió las tres primeras formas normales en 1970-1972 (A).
-(B) Chen propuso en 1976 el modelo entidad-relación, no las formas normales. (C) 1985 es el año de las doce reglas de Codd, y la FNBC no es una de las tres primeras. (D) Härder y Reuter acuñaron el acrónimo ACID.
+EXP: <b>Teoría.</b> La <i>normalización</i> la introdujo <i>Codd</i>, que definió las tres primeras formas normales entre <i>1970 y 1972</i>. Su objetivo es eliminar la redundancia y las anomalías de inserción, borrado y modificación.
+
+<b>Por qué la A.</b> Codd, 1970-1972.
+
+<ul><li><b>B:</b> Chen propuso el modelo E/R.</li><li><b>C:</b> 1985 es el año de las reglas de Codd.</li><li><b>D:</b> Härder y Reuter acuñaron ACID.</li></ul>
 
 ### 343
 Q: El nombre de cada departamento se repite en todas las filas de la tabla de profesorado. Al cambiar de nombre un departamento, se actualizan unas filas y se olvidan otras, y la base queda incoherente. ¿De qué anomalía se trata?
@@ -175,8 +228,11 @@ B) De borrado.
 C) De modificación (actualización).
 D) De lectura sucia.
 ANS: C
-EXP: El tema define la anomalía de modificación (actualización): un cambio obliga a modificar muchas filas y, si se olvida alguna, la base de datos queda incoherente; su ejemplo es cambiar el nombre de un departamento en todas las filas donde aparece (C).
-(A) La de inserción impide registrar un dato hasta que exista otro. (B) La de borrado hace perder información al eliminar una fila. (D) La lectura sucia es una anomalía de concurrencia entre transacciones, no de diseño.
+EXP: <b>Teoría.</b> La <i>anomalía de modificación</i> aparece cuando un dato está repetido en muchas filas. Al cambiarlo hay que modificarlas todas, y si se olvida alguna, la base queda <i>incoherente</i>. Se corrige normalizando: el nombre del departamento se guarda una sola vez en DEPARTAMENTO.
+
+<b>Por qué la C.</b> Es una anomalía de modificación.
+
+<ul><li><b>A:</b> la de inserción impide dar de alta un dato.</li><li><b>B:</b> la de borrado pierde información.</li><li><b>D:</b> la lectura sucia es un problema de concurrencia.</li></ul>
 
 ### 344
 Q: Se necesita un índice para búsquedas exactas y también por rangos, como «notas entre 5 y 7». ¿Qué estructura de índice es la más adecuada?
@@ -185,8 +241,11 @@ B) Árbol B (o B+).
 C) Mapa de bits.
 D) Ninguna: los índices solo sirven para búsquedas exactas.
 ANS: B
-EXP: El índice de árbol B (o B+) es el más habitual: un árbol equilibrado, bueno para búsquedas exactas y por rangos (B).
-(A) El hash es muy rápido en búsquedas exactas, pero inútil para rangos. (C) El mapa de bits se reserva para columnas con pocos valores distintos, en almacenes de datos. (D) El árbol B sirve precisamente para búsquedas por rangos.
+EXP: <b>Teoría.</b> El índice de <i>árbol B</i> (o B+) es un árbol equilibrado y el tipo más habitual. Sirve para búsquedas <i>exactas y por rangos</i>, porque mantiene el orden. El hash solo sirve para búsquedas exactas. El mapa de bits se usa para columnas con pocos valores.
+
+<b>Por qué la B.</b> Árbol B.
+
+<ul><li><b>A:</b> el hash no sirve para rangos.</li><li><b>C:</b> el mapa de bits es para pocos valores.</li><li><b>D:</b> el árbol B sirve para rangos.</li></ul>
 
 ### 345
 Q: Sobre un índice compuesto, formado por varias columnas, ¿qué afirmación recoge el tema?
@@ -195,8 +254,11 @@ B) No admite nunca valores repetidos.
 C) Es siempre de tipo hash.
 D) El orden de las columnas importa.
 ANS: D
-EXP: El tema clasifica los índices en simples (una columna) o compuestos (varias columnas) y añade, para estos, que el orden de las columnas importa (D).
-(A) Solo puede haber uno por tabla del índice agrupado (clustered), no del compuesto. (B) Un índice compuesto puede ser único o no único, con duplicados. (C) Ser compuesto no determina la estructura: puede ser de árbol B u otro tipo.
+EXP: <b>Teoría.</b> Tipos de índice. Por unicidad: <i>único</i> o no único. Por número de columnas: <i>simple</i> o <i>compuesto</i>; en el compuesto, <i>el orden de las columnas importa</i>. Por organización: <i>agrupado</i> (solo uno por tabla) o no agrupado.
+
+<b>Por qué la D.</b> En un índice compuesto importa el orden.
+
+<ul><li><b>A:</b> el límite de uno por tabla es del agrupado.</li><li><b>B:</b> puede ser único o no.</li><li><b>C:</b> puede ser de árbol B u otro tipo.</li></ul>
 
 ### 346
 Q: ¿Qué emparejamiento de extensión y contenido de Access es correcto?
@@ -205,8 +267,11 @@ B) .accdt: archivo de bloqueo; .mdb: base solo de ejecución.
 C) .accdt: base solo de ejecución; .mdb: formato actual desde Access 2007.
 D) .accdt: base en modo runtime; .mdb: plantilla.
 ANS: A
-EXP: En la tabla de extensiones del tema, .accdt es una plantilla y .mdb es el formato anterior (hasta Access 2003); el actual, desde Access 2007, es .accdb (A).
-(B) El archivo de bloqueo es .laccdb (antes .ldb) y la base solo de ejecución es .accde. (C) La base solo de ejecución es .accde, y el formato actual es .accdb, no .mdb. (D) El .accdb con la extensión cambiada que se abre en modo runtime es .accdr.
+EXP: <b>Teoría.</b> Extensiones de Access. <i>.accdb</i>: formato actual, desde 2007. <i>.mdb</i>: formato anterior, hasta 2003. <i>.accde</i>: solo ejecución. <i>.accdr</i>: modo runtime. <i>.accdt</i>: plantilla. <i>.laccdb</i>: archivo de bloqueo (antes .ldb).
+
+<b>Por qué la A.</b> .accdt es una plantilla y .mdb, el formato anterior.
+
+<ul><li><b>B:</b> el bloqueo es .laccdb y la base de solo ejecución, .accde.</li><li><b>C:</b> el formato actual es .accdb.</li><li><b>D:</b> el modo runtime es .accdr.</li></ul>
 
 ### 347
 Q: ¿Cuántos objetos puede contener, como máximo, una base de datos de Access?
@@ -215,8 +280,11 @@ B) 2 048.
 C) 32 768.
 D) 65 535.
 ANS: C
-EXP: En la tabla de límites de Access figura un máximo de 32 768 objetos en una base de datos (C).
-(A) 255 es el máximo de campos en una tabla, de caracteres en un Texto corto, de usuarios simultáneos y de campos en el resultado de una consulta. (B) 2 048 no aparece entre los límites del tema. (D) 65 535 es el número de caracteres de un Texto largo escritos en la interfaz.
+EXP: <b>Teoría.</b> Límites de Access: 2 GB por archivo; <i>32 768 objetos</i> por base; 255 usuarios, campos por tabla y caracteres de Texto corto; 64 caracteres por nombre; 32 índices; 10 campos por clave.
+
+<b>Por qué la C.</b> 32 768 objetos.
+
+<ul><li><b>A:</b> 255 es otro límite.</li><li><b>B:</b> 2 048 no aparece en el tema.</li><li><b>D:</b> 65 535 son los caracteres de Texto largo escritos en la interfaz.</li></ul>
 
 ### 348
 Q: ¿Cuántos usuarios simultáneos admite una base de datos de Access, según el tema?
@@ -225,8 +293,11 @@ B) 10, como máximo absoluto.
 C) 32, tantos como índices por tabla.
 D) Uno solo: Access no permite el modo compartido.
 ANS: A
-EXP: La tabla de límites indica 255 usuarios simultáneos como límite teórico, y añade que en la práctica conviene que sean muchos menos (A).
-(B) 10 es el número de campos de una clave principal y de niveles de agrupación de un informe. (C) 32 es el número de índices por tabla y de tablas en una consulta. (D) Access sí admite el modo compartido: al abrir la base así crea el archivo de bloqueo .laccdb.
+EXP: <b>Teoría.</b> Access admite <i>255 usuarios simultáneos</i> como límite teórico; en la práctica conviene que sean muchos menos. Al abrir la base en modo compartido se crea el archivo de bloqueo .laccdb.
+
+<b>Por qué la A.</b> 255 como límite teórico.
+
+<ul><li><b>B:</b> 10 es el límite de campos de una clave.</li><li><b>C:</b> 32 es el límite de índices.</li><li><b>D:</b> sí admite el modo compartido.</li></ul>
 
 ### 349
 Q: ¿Qué capacidad tiene un campo Texto largo de Access?
@@ -235,8 +306,11 @@ B) 8 192 caracteres.
 C) 64 caracteres.
 D) 65 535 caracteres si se escriben en la interfaz, y hasta 1 GB por programa.
 ANS: D
-EXP: En la tabla de límites, el Texto largo admite 65 535 caracteres si se escriben en la interfaz y hasta 1 GB por programa (D).
-(A) 255 caracteres es el límite del Texto corto. (B) 8 192 caracteres es el tamaño de un Hipervínculo. (C) 64 caracteres es el máximo del nombre de un objeto o de un campo.
+EXP: <b>Teoría.</b> Tipos de texto en Access. El <i>Texto corto</i> admite hasta 255 caracteres. El <i>Texto largo</i> (antes Memo) admite <i>65 535 caracteres</i> si se escriben en la interfaz y hasta <i>1 GB</i> por programa. El Hipervínculo llega a 8 192 caracteres.
+
+<b>Por qué la D.</b> 65 535 en la interfaz y 1 GB por programa.
+
+<ul><li><b>A:</b> 255 es el Texto corto.</li><li><b>B:</b> 8 192 es el Hipervínculo.</li><li><b>C:</b> 64 es el máximo de un nombre.</li></ul>
 
 ### 350
 Q: ¿Cuál de los siguientes límites de Access NO es 255?
@@ -245,5 +319,8 @@ B) Caracteres en un Texto corto.
 C) Campos en el resultado de una consulta.
 D) Índices en una tabla.
 ANS: D
-EXP: El tema advierte del cruce: 255 aparece cuatro veces (campos por tabla, caracteres de Texto corto, usuarios y campos de una consulta), pero los nombres tienen 64 y los índices son 32. Los índices de una tabla no llegan a 255: el máximo es 32 (D).
-(A) Una tabla admite 255 campos. (B) Un Texto corto admite 255 caracteres. (C) El resultado de una consulta admite 255 campos.
+EXP: <b>Teoría.</b> El 255 aparece cuatro veces en los límites de Access: campos por tabla, caracteres de Texto corto, usuarios y campos del resultado de una consulta. Pero un nombre tiene como máximo <i>64</i> caracteres y una tabla, <i>32</i> índices.
+
+<b>Por qué la D.</b> Los índices son 32.
+
+<ul><li><b>A:</b> sí son 255.</li><li><b>B:</b> sí son 255.</li><li><b>C:</b> sí son 255.</li></ul>

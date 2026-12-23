@@ -5,8 +5,11 @@ B) El optimista.
 C) El de dos fases.
 D) El obligatorio.
 ANS: B
-EXP: El control optimista supone que los conflictos son raros y los comprueba en el momento de guardar (B).
-El pesimista (A) bloquea desde que se empieza a editar; las dos fases (C) son un protocolo de bloqueo; «obligatorio» (D) es un tipo de control de acceso, no de concurrencia.
+EXP: <b>Teoría.</b> Hay dos formas de controlar la concurrencia según cuándo se comprueban los conflictos. El <i>pesimista</i> supone que habrá conflictos y bloquea el dato desde que se empieza a editar. El <i>optimista</i> supone que son raros: no bloquea y, al guardar, comprueba si otro cambió el dato. En Access equivalen a «Registro modificado» y «Sin bloquear».
+
+<b>Por qué la B.</b> Sin bloqueo y comprobación al guardar: optimista.
+
+<ul><li><b>A:</b> bloquea desde el inicio de la edición.</li><li><b>C:</b> el 2PL es un protocolo de bloqueo.</li><li><b>D:</b> el MAC es un control de acceso, no de concurrencia.</li></ul>
 
 ### 127
 Q: En una arquitectura de tres capas, ¿qué se sitúa entre el navegador del usuario y el servidor de datos?
@@ -15,8 +18,11 @@ B) Un terminal sin capacidad de proceso.
 C) Un servidor de aplicaciones con la lógica de negocio.
 D) El diccionario de datos.
 ANS: C
-EXP: La capa intermedia contiene la lógica de la aplicación; el cliente se limita a la presentación (C).
-Un SGBD de respaldo (A) no es una capa; los terminales «tontos» (B) son de la arquitectura centralizada; el diccionario (D) forma parte del SGBD.
+EXP: <b>Teoría.</b> Arquitecturas. <i>Centralizada</i>: un mainframe con terminales «tontos». <i>Cliente-servidor de dos capas</i>: el cliente lleva la interfaz y la lógica, y el servidor el SGBD. <i>Tres capas</i>: cliente de presentación (navegador), <i>servidor de aplicaciones</i> (lógica de negocio) y servidor de datos; es la habitual en la web.
+
+<b>Por qué la C.</b> La capa intermedia es el servidor de aplicaciones.
+
+<ul><li><b>A:</b> un SGBD de respaldo no es una capa.</li><li><b>B:</b> los terminales son de la arquitectura centralizada.</li><li><b>D:</b> el diccionario está dentro del SGBD.</li></ul>
 
 ### 128
 Q: ¿Qué es ODBC?
@@ -25,8 +31,11 @@ B) Un lenguaje de consulta orientado a objetos.
 C) Un formato de archivo de Access.
 D) Un protocolo de bloqueo.
 ANS: A
-EXP: Open Database Connectivity permite que un cliente se comunique con distintos SGBD (A); Access la usa para vincular tablas de SQL Server u Oracle.
-El lenguaje orientado a objetos (B) es OQL; los formatos de Access (C) son .accdb y similares; el bloqueo (D) es un asunto interno del SGBD.
+EXP: <b>Teoría.</b> <i>ODBC</i> (Open Database Connectivity) es una interfaz estándar con la que un cliente se conecta a distintos SGBD; JDBC es su equivalente para Java. Access la usa para vincular tablas de SQL Server u Oracle y para las consultas de paso a través.
+
+<b>Por qué la A.</b> Interfaz estándar de conexión.
+
+<ul><li><b>B:</b> el lenguaje orientado a objetos es OQL.</li><li><b>C:</b> los formatos de Access son .accdb y similares.</li><li><b>D:</b> el bloqueo es interno del SGBD.</li></ul>
 
 ### 129
 Q: ¿Qué diferencia hay entre el esquema y la instancia de una base de datos?
@@ -35,8 +44,11 @@ B) El esquema son los índices, y la instancia, las tablas.
 C) Ninguna; son sinónimos.
 D) El esquema es la descripción de la estructura, y la instancia, los datos almacenados en un momento dado.
 ANS: D
-EXP: El esquema o intensión cambia poco; la instancia o extensión cambia continuamente (D).
-La (A) invierte la estabilidad; los índices (B) son solo una parte del esquema interno; no son sinónimos (C).
+EXP: <b>Teoría.</b> El <i>esquema</i> (intensión) describe la estructura y cambia poco. La <i>instancia</i> (extensión, ocurrencia) es el conjunto de datos almacenados en un momento concreto y cambia con cada alta o baja.
+
+<b>Por qué la D.</b> Estructura frente a datos del momento.
+
+<ul><li><b>A:</b> invierte cuál es estable.</li><li><b>B:</b> los índices son solo una parte del esquema interno.</li><li><b>C:</b> no son sinónimos.</li></ul>
 
 ### 130
 Q: ¿Qué grupo normalizó el modelo en red?
@@ -45,8 +57,11 @@ B) CODASYL.
 C) ODMG.
 D) IBM.
 ANS: B
-EXP: El modelo en red lo normalizó CODASYL, en el informe de su subgrupo DBTG de 1971 (B).
-ANSI (A) se asocia a la arquitectura de tres niveles; ODMG (C), al estándar de bases de datos orientadas a objetos; IBM (D) creó IMS, jerárquico, y en ella trabajaba Codd.
+EXP: <b>Teoría.</b> Modelos lógicos. <i>Jerárquico</i>: árbol con un solo padre (IMS, de IBM). <i>En red</i>: grafo, varios padres, normalizado por <i>CODASYL</i> (subgrupo DBTG, 1971), con conjuntos propietario-miembro. <i>Relacional</i>: Codd, 1970. <i>OO</i>: estándar ODMG, lenguaje OQL.
+
+<b>Por qué la B.</b> CODASYL.
+
+<ul><li><b>A:</b> ANSI se asocia a la arquitectura de tres niveles.</li><li><b>C:</b> ODMG es el estándar de orientación a objetos.</li><li><b>D:</b> IBM creó IMS, que es jerárquico.</li></ul>
 
 ### 131
 Q: Según el teorema CAP, un sistema distribuido no puede garantizar a la vez más de dos de estas propiedades:
@@ -55,8 +70,11 @@ B) clave, atributo y predicado.
 C) coherencia, disponibilidad y tolerancia a particiones.
 D) concurrencia, aislamiento y permanencia.
 ANS: C
-EXP: CAP corresponde a Consistency, Availability y Partition tolerance (C).
-Las otras opciones mezclan términos de ACID (A y D) o del modelo relacional (B) que no forman el teorema de Brewer.
+EXP: <b>Teoría.</b> El <i>teorema CAP</i> (Brewer) dice que un sistema distribuido no garantiza a la vez más de dos de estas propiedades: <i>Coherencia</i> (todos los nodos ven lo mismo), <i>Disponibilidad</i> (toda petición recibe respuesta) y <i>Tolerancia a particiones</i>. Por eso muchas NoSQL siguen BASE (coherencia eventual) en lugar de ACID.
+
+<b>Por qué la C.</b> Son las tres letras de CAP.
+
+<ul><li><b>A:</b> mezcla términos de ACID.</li><li><b>B:</b> son conceptos del modelo relacional.</li><li><b>D:</b> también mezcla ACID.</li></ul>
 
 ### 132
 Q: MongoDB es un SGBD NoSQL de tipo:
@@ -65,8 +83,11 @@ B) clave-valor.
 C) de grafos.
 D) de columnas.
 ANS: A
-EXP: MongoDB guarda documentos semiestructurados agrupados en colecciones (A).
-Son de clave-valor (B) Redis o DynamoDB; de grafos (C), Neo4j; de columnas (D), Cassandra o HBase.
+EXP: <b>Teoría.</b> Familias NoSQL: <i>clave-valor</i> (Redis, DynamoDB); <i>documentales</i>, con documentos JSON o XML agrupados en colecciones (MongoDB, CouchDB); <i>de columnas</i> (Cassandra, HBase); <i>de grafos</i> (Neo4j).
+
+<b>Por qué la A.</b> MongoDB es documental.
+
+<ul><li><b>B:</b> clave-valor son Redis y DynamoDB.</li><li><b>C:</b> de grafos es Neo4j.</li><li><b>D:</b> de columnas son Cassandra y HBase.</li></ul>
 
 ### 133
 Q: En la notación de Chen, un atributo multivaluado, como los teléfonos de una persona, se representa con:
@@ -75,8 +96,11 @@ B) una elipse discontinua.
 C) un rombo.
 D) una elipse doble.
 ANS: D
-EXP: La elipse doble indica varios valores por ocurrencia (D).
-El rectángulo doble (A) es una entidad débil; la elipse discontinua (B), un atributo derivado; el rombo (C), una relación.
+EXP: <b>Teoría.</b> Símbolos de Chen: rectángulo = entidad; rectángulo doble = entidad débil; rombo = relación; rombo doble = relación identificadora; elipse = atributo; <i>elipse doble = multivaluado</i>; elipse discontinua = derivado; subrayado = clave; triángulo = jerarquía.
+
+<b>Por qué la D.</b> Elipse doble.
+
+<ul><li><b>A:</b> es una entidad débil.</li><li><b>B:</b> es un atributo derivado.</li><li><b>C:</b> es una relación.</li></ul>
 
 ### 134
 Q: La edad, calculada a partir de la fecha de nacimiento, es un atributo:
@@ -85,8 +109,11 @@ B) derivado.
 C) multivaluado.
 D) identificador.
 ANS: B
-EXP: Se obtiene de otro atributo y normalmente no se almacena: es derivado (B).
-Compuesto (A) sería la dirección; multivaluado (C), los idiomas; identificador (D), el DNI.
+EXP: <b>Teoría.</b> Tipos de atributo: <i>simple</i> o <i>compuesto</i> (dirección = calle + número + CP); <i>monovaluado</i> o <i>multivaluado</i> (idiomas); <i>almacenado</i> o <i>derivado</i> (se calcula a partir de otros, como la edad; normalmente no se guarda); <i>identificador</i> (DNI).
+
+<b>Por qué la B.</b> Se calcula: derivado.
+
+<ul><li><b>A:</b> compuesto sería la dirección.</li><li><b>C:</b> multivaluado serían los idiomas.</li><li><b>D:</b> identificador sería el DNI.</li></ul>
 
 ### 135
 Q: {dni, nombre} identifica a cada profesor, pero también lo hace {dni} por sí solo. ¿Qué es {dni, nombre}?
@@ -95,8 +122,11 @@ B) Una clave ajena.
 C) Una superclave no mínima.
 D) Una clave alternativa.
 ANS: C
-EXP: Identifica de forma única, pero le sobra un atributo: es superclave, no candidata (C).
-La clave candidata (A) exige minimalidad; la ajena (B) referencia a otra tabla; la alternativa (D) es una candidata no elegida.
+EXP: <b>Teoría.</b> Una <i>superclave</i> identifica cada ocurrencia, aunque le sobren atributos. Una <i>clave candidata</i> es una superclave <i>mínima</i>: si se quita cualquier atributo, deja de identificar. Prueba: si un subconjunto también identifica, no es mínima.
+
+<b>Por qué la C.</b> {dni} ya identifica, así que a {dni, nombre} le sobra nombre.
+
+<ul><li><b>A:</b> la candidata exige minimalidad.</li><li><b>B:</b> la ajena referencia otra tabla.</li><li><b>D:</b> la alternativa es una candidata no elegida.</li></ul>
 
 ### 136
 Q: «Un empleado es jefe de otros empleados» es una relación:
@@ -105,8 +135,11 @@ B) binaria.
 C) ternaria.
 D) débil.
 ANS: A
-EXP: Solo participa la entidad EMPLEADO, relacionada consigo misma, con dos roles distintos (A).
-La binaria (B) une dos entidades; la ternaria (C), tres; la débil (D) une una entidad débil con su propietaria.
+EXP: <b>Teoría.</b> El <i>grado</i> de una relación E/R es el número de entidades que participan. <i>Unaria o reflexiva</i> (grado 1): una entidad se relaciona consigo misma y cada extremo tiene un <i>rol</i> distinto (jefe y subordinado). Binaria: grado 2. Ternaria: grado 3.
+
+<b>Por qué la A.</b> Solo participa EMPLEADO.
+
+<ul><li><b>B:</b> la binaria une dos entidades.</li><li><b>C:</b> la ternaria une tres.</li><li><b>D:</b> la débil une una entidad débil con su propietaria.</li></ul>
 
 ### 137
 Q: La notación (0,N) junto a los profesores de un departamento significa que un departamento:
@@ -115,8 +148,11 @@ B) tiene como máximo un profesor.
 C) tiene exactamente N profesores.
 D) puede no tener ninguno o tener muchos.
 ANS: D
-EXP: El mínimo 0 indica participación opcional y el máximo N, varios (D).
-Tener siempre alguno (A) sería (1,N); como máximo uno (B), (0,1); la N no es un número fijo (C).
+EXP: <b>Teoría.</b> La notación <i>(mín, máx)</i> combina participación y cardinalidad. Mínimo 0 = participación <i>parcial</i> (opcional); mínimo 1 = <i>total</i> (obligatoria). Máximo 1 o N. Combinaciones: (0,1), (1,1), (0,N), (1,N).
+
+<b>Por qué la D.</b> 0 = puede no tener ninguno; N = muchos.
+
+<ul><li><b>A:</b> sería (1,N).</li><li><b>B:</b> sería (0,1).</li><li><b>C:</b> N no es un número fijo.</li></ul>
 
 ### 138
 Q: En la notación de pata de gallo, ¿qué indica un círculo en el extremo de una línea?
@@ -125,8 +161,11 @@ B) Cero, es decir, opcionalidad.
 C) Uno.
 D) Clave primaria.
 ANS: B
-EXP: El círculo representa el cero: la participación es opcional (B).
-«Muchos» (A) es la pata de gallo; «uno» (C), la raya perpendicular; la clave (D) se señala dentro de la caja de la entidad.
+EXP: <b>Teoría.</b> Pata de gallo: las relaciones son líneas sin rombo. En los extremos, <i>raya perpendicular = uno</i>, <i>círculo = cero</i> (opcional) y <i>pata de gallo = muchos</i>. El símbolo más cercano a la entidad es el máximo y el más alejado, el mínimo.
+
+<b>Por qué la B.</b> El círculo es el cero.
+
+<ul><li><b>A:</b> «muchos» es la pata de gallo.</li><li><b>C:</b> «uno» es la raya.</li><li><b>D:</b> la clave se marca dentro de la caja.</li></ul>
 
 ### 139
 Q: Una PERSONA puede ser ESTUDIANTE, PROFESOR, ambas cosas o ninguna. La jerarquía es:
@@ -135,8 +174,11 @@ B) total y solapada.
 C) parcial y solapada.
 D) parcial y exclusiva.
 ANS: C
-EXP: Hay personas de ningún subtipo (parcial) y personas en ambos (solapada) (C).
-Sería total (A y B) si todas pertenecieran a algún subtipo, y exclusiva (A y D) si nadie pudiera estar en dos.
+EXP: <b>Teoría.</b> Una jerarquía se clasifica con dos preguntas independientes. ¿Está toda ocurrencia en algún subtipo? Sí: <i>total</i>; no: <i>parcial</i>. ¿Puede estar en varios? No: <i>exclusiva</i>; sí: <i>solapada</i>.
+
+<b>Por qué la C.</b> «Ninguna» → parcial; «ambas» → solapada.
+
+<ul><li><b>A:</b> falla en las dos preguntas.</li><li><b>B:</b> no es total.</li><li><b>D:</b> no es exclusiva.</li></ul>
 
 ### 140
 Q: En el E/R extendido, reunir en un supertipo los atributos comunes de PDI y PTGAS es un proceso de:
@@ -145,8 +187,11 @@ B) especialización.
 C) agregación.
 D) normalización.
 ANS: A
-EXP: La generalización es ascendente: de los subtipos al supertipo (A).
-La especialización (B) es el proceso inverso; la agregación (C) trata una relación como una entidad; la normalización (D) descompone tablas.
+EXP: <b>Teoría.</b> En el E/R extendido, la <i>generalización</i> es ascendente: reúne en un supertipo los atributos comunes de varios subtipos. La <i>especialización</i> es descendente: divide una entidad en subtipos. La <i>agregación</i> trata una relación con sus entidades como una entidad de nivel superior.
+
+<b>Por qué la A.</b> De subtipos a supertipo: generalización.
+
+<ul><li><b>B:</b> la especialización va al revés.</li><li><b>C:</b> la agregación trata una relación como entidad.</li><li><b>D:</b> la normalización descompone tablas.</li></ul>
 
 ### 141
 Q: ¿Qué es el dominio de un atributo?
@@ -155,8 +200,11 @@ B) La tabla a la que pertenece.
 C) El valor más frecuente.
 D) El conjunto de valores posibles que puede tomar.
 ANS: D
-EXP: Por ejemplo, para una nota, los reales entre 0 y 10 (D).
-El número de filas (A) es la cardinalidad; la tabla (B) es la relación; el valor más frecuente (C) es la moda, un concepto estadístico.
+EXP: <b>Teoría.</b> El <i>dominio</i> es el conjunto de valores atómicos y homogéneos que puede tomar un atributo (para una nota, los reales entre 0 y 10). La <i>restricción de dominio</i> exige que cada valor pertenezca a él.
+
+<b>Por qué la D.</b> Es la definición.
+
+<ul><li><b>A:</b> el número de filas es la cardinalidad.</li><li><b>B:</b> la tabla es la relación.</li><li><b>C:</b> el valor más frecuente es la moda.</li></ul>
 
 ### 142
 Q: ¿Qué es una vista en el modelo relacional?
@@ -165,8 +213,11 @@ B) Una relación virtual definida mediante una consulta, que no almacena datos p
 C) Un índice compuesto.
 D) Un informe impreso.
 ANS: B
-EXP: Solo se guarda su definición, y su contenido se calcula al usarla (B).
-Una copia almacenada (A) es una instantánea o vista materializada; un índice (C) es una estructura de acceso; un informe (D) presenta los datos con formato.
+EXP: <b>Teoría.</b> Tipos de relación: <i>base</i> (tablas con datos almacenados); <i>vistas</i> (virtuales, definidas por una consulta: solo se guarda la definición y su contenido se calcula al usarlas); <i>instantáneas</i> o vistas materializadas (con datos guardados y refrescados). En Access hacen de vista las consultas de selección guardadas.
+
+<b>Por qué la B.</b> Relación virtual sin datos propios.
+
+<ul><li><b>A:</b> una copia almacenada sería una instantánea.</li><li><b>C:</b> un índice es una estructura de acceso.</li><li><b>D:</b> un informe presenta datos.</li></ul>
 
 ### 143
 Q: ¿Qué establece la regla 12 de Codd, de la no subversión?
@@ -175,8 +226,11 @@ B) Que las vistas actualizables deben poder actualizarse.
 C) Que un lenguaje de bajo nivel no puede usarse para saltarse las reglas de integridad.
 D) Que los datos distribuidos se usan igual que los centralizados.
 ANS: C
-EXP: La regla 12 impide que el acceso registro a registro eluda las restricciones del lenguaje relacional (C).
-La (A) es la regla 1, de la información; la (B), la 6; la (D), la 11, de independencia de la distribución.
+EXP: <b>Teoría.</b> Reglas de Codd que se preguntan: 1 información; 6 actualización de vistas; 10 independencia de la integridad; 11 <i>independencia de la distribución</i>; 12 <i>no subversión</i>: un lenguaje de bajo nivel (registro a registro) no puede saltarse la integridad definida en el lenguaje relacional.
+
+<b>Por qué la C.</b> Es la regla 12.
+
+<ul><li><b>A:</b> es la regla 1.</li><li><b>B:</b> es la regla 6.</li><li><b>D:</b> es la regla 11.</li></ul>
 
 ### 144
 Q: ¿Qué regla de Codd exige que los metadatos se guarden en tablas y se consulten con el mismo lenguaje que los datos?
@@ -185,8 +239,11 @@ B) La 1.
 C) La 8.
 D) La 10.
 ANS: A
-EXP: La regla 4 es la del catálogo dinámico en línea basado en el modelo relacional (A).
-La 1 (B) es la de la información; la 8 (C), la independencia física; la 10 (D), la independencia de la integridad.
+EXP: <b>Teoría.</b> Reglas de Codd: <i>4</i>, catálogo dinámico en línea basado en el modelo relacional (los metadatos van en tablas y se consultan con el mismo lenguaje); 1, información; 8, independencia física; 9, independencia lógica; 10, independencia de la integridad.
+
+<b>Por qué la A.</b> Regla 4.
+
+<ul><li><b>B:</b> la 1 dice que todo está en tablas.</li><li><b>C:</b> la 8 es la independencia física.</li><li><b>D:</b> la 10 es la independencia de la integridad.</li></ul>
 
 ### 145
 Q: ¿Cuál de estos operadores del álgebra relacional NO es primitivo?
@@ -195,8 +252,11 @@ B) La diferencia.
 C) El producto cartesiano.
 D) La división.
 ANS: D
-EXP: La división se puede expresar con los primitivos: es un operador derivado, como la intersección y la combinación (D).
-Los primitivos son selección, proyección (A), unión, diferencia (B) y producto cartesiano (C).
+EXP: <b>Teoría.</b> Operadores <i>primitivos</i> del álgebra relacional (cinco, más el renombrado): selección, proyección, unión, diferencia y producto cartesiano. Operadores <i>derivados</i>, que se expresan con los primitivos: intersección, combinación y <i>división</i>.
+
+<b>Por qué la D.</b> La división es derivada.
+
+<ul><li><b>A:</b> la proyección es primitiva.</li><li><b>B:</b> la diferencia es primitiva.</li><li><b>C:</b> el producto es primitivo.</li></ul>
 
 ### 146
 Q: R tiene 10 filas y los valores de la columna «tit» son GEST (6 veces), GMAT (3) y GFIS (1). ¿Cuántas filas tiene la proyección de R sobre «tit»?
@@ -205,8 +265,11 @@ B) 3.
 C) 1.
 D) 6.
 ANS: B
-EXP: El resultado es una relación, sin filas duplicadas: GEST, GMAT y GFIS (B).
-10 (A) sería el resultado de SELECT sin DISTINCT; 1 (C) y 6 (D) son frecuencias de valores concretos.
+EXP: <b>Teoría.</b> La <i>proyección</i> π elige columnas y, como el resultado es una relación (un conjunto), <i>elimina las filas duplicadas</i>. Equivale a SELECT DISTINCT. Cardinalidad del resultado = número de valores distintos.
+
+<b>Resolución (→ B).</b> Valores distintos de «tit»: GEST, GMAT y GFIS, es decir, 3.
+
+<ul><li><b>A:</b> sería SELECT sin DISTINCT.</li><li><b>C:</b> es la frecuencia de GFIS.</li><li><b>D:</b> es la frecuencia de GEST.</li></ul>
 
 ### 147
 Q: E tiene 4 estudiantes y M 6 matrículas, todas de los estudiantes 1, 2 y 3. ¿Qué cardinalidad tiene la combinación externa izquierda de E con M por «id_est»?
@@ -215,8 +278,13 @@ B) 4.
 C) 7.
 D) 24.
 ANS: C
-EXP: Las 6 filas emparejadas más el estudiante 4, sin matrícula, completado con nulos: 7 (C).
-6 (A) es la combinación interna; 4 (B), el número de estudiantes; 24 (D), el producto cartesiano.
+EXP: <b>Teoría.</b> La combinación <i>interna</i> solo devuelve las tuplas emparejadas. La <i>externa izquierda</i> (⟕) conserva además las de la izquierda que no tienen pareja, rellenando con nulos. Derecha (⟖): las de la derecha. Completa (⟗): las de ambas.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Emparejadas: las 6 matrículas, cada una con su estudiante.</li><li>Sin pareja en E: el estudiante 4, que aparece con nulos.</li><li>Total: 6 + 1 = 7.</li></ol>
+
+<ul><li><b>A:</b> es la combinación interna.</li><li><b>B:</b> es el número de estudiantes.</li><li><b>D:</b> es el producto cartesiano, \( 4 \cdot 6 \).</li></ul>
 
 ### 148
 Q: ¿Qué expresión equivale a la combinación de R y S con la condición θ?
@@ -225,8 +293,11 @@ B) Una proyección de la unión de R y S.
 C) La diferencia entre R y S.
 D) La división de R entre S.
 ANS: A
-EXP: La combinación es un producto cartesiano seguido de una selección (A).
-La unión (B) y la diferencia (C) exigen relaciones compatibles y no emparejan filas; la división (D) responde a preguntas de tipo «para todos».
+EXP: <b>Teoría.</b> La <i>combinación</i> ⋈ es un operador derivado: \( R \bowtie_{\theta} S = \sigma_{\theta}(R \times S) \), un producto cartesiano seguido de una selección. Variantes: θ-combinación (cualquier comparación), equicombinación (igualdad) y natural (igualdad en los atributos homónimos, sin repetirlos).
+
+<b>Por qué la A.</b> Selección sobre el producto.
+
+<ul><li><b>B:</b> la unión no empareja filas.</li><li><b>C:</b> la diferencia tampoco.</li><li><b>D:</b> la división responde a «para todos».</li></ul>
 
 ### 149
 Q: X = {1, 2, 3, 5} e Y = {2, 5, 7}. ¿Cuál es la intersección de X e Y?
@@ -235,8 +306,11 @@ B) {7}.
 C) {1, 2, 3, 5, 7}.
 D) {2, 5}.
 ANS: D
-EXP: La intersección reúne los elementos que están en los dos conjuntos a la vez, y los comunes son 2 y 5 (D).
-{1, 3} (A) es X − Y; {7} (B) es Y − X; la (C) es la unión.
+EXP: <b>Teoría.</b> Operadores de conjuntos: <i>unión</i>, lo que está en R o en S; <i>intersección</i>, lo que está en ambas (derivada: \( R \cap S = R - (R - S) \)); <i>diferencia</i>, lo que está en R y no en S. Unión e intersección son conmutativas; la diferencia, no.
+
+<b>Resolución (→ D).</b> Comunes a {1, 2, 3, 5} y {2, 5, 7}: 2 y 5.
+
+<ul><li><b>A:</b> es X − Y.</li><li><b>B:</b> es Y − X.</li><li><b>C:</b> es la unión.</li></ul>
 
 ### 150
 Q: ¿Qué diferencia al álgebra relacional del cálculo relacional?
@@ -245,5 +319,8 @@ B) El álgebra indica la secuencia de operaciones; el cálculo describe el resul
 C) El álgebra tiene más capacidad expresiva.
 D) El cálculo solo opera con números.
 ANS: B
-EXP: El álgebra es procedimental y el cálculo, declarativo, con capacidad expresiva equivalente (B).
-La (A) invierte los adjetivos; son equivalentes, por lo que la (C) es falsa; el cálculo relacional maneja tuplas o dominios de cualquier tipo (D).
+EXP: <b>Teoría.</b> El modelo relacional tiene dos lenguajes formales con la misma capacidad expresiva. El <i>álgebra relacional</i> es procedimental: indica la secuencia de operaciones. El <i>cálculo relacional</i> (de tuplas o de dominios) es declarativo: describe el resultado con un predicado lógico. SQL toma de los dos.
+
+<b>Por qué la B.</b> Secuencia frente a predicado.
+
+<ul><li><b>A:</b> invierte los adjetivos.</li><li><b>C:</b> tienen la misma capacidad expresiva.</li><li><b>D:</b> el cálculo no se limita a números.</li></ul>

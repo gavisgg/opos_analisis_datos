@@ -5,9 +5,11 @@ B) La mitad del total de sus títulos, con independencia del nivel.
 C) Al menos la mitad de los títulos de grado, la mitad de los de máster y la mitad de los de doctorado que imparta.
 D) Al menos un título de cada nivel.
 ANS: C
-EXP: La exigencia de la mitad se aplica por separado a cada nivel que se imparta en el centro (C). Se suma a la certificación de la implantación del sistema interno.
+EXP: <b>Teoría.</b> El art. 14 del RD 640/2021 (redacción original, vigente) exige dos requisitos <i>acumulativos</i> para la acreditación institucional de un centro: (1) haber renovado la acreditación de al menos la mitad de los grados, la mitad de los másteres y la mitad de los doctorados que imparta, <i>por separado en cada nivel</i>; y (2) tener certificada la implantación de su sistema interno por una agencia española inscrita en EQAR.
 
-La A es más exigente que la norma. La B es la trampa: un centro con muchos grados acreditados y ningún máster acreditado cumpliría la mitad global, pero no la mitad por niveles. La D sería insuficiente en centros con muchos títulos por nivel.
+<b>Por qué la C.</b> Recoge la regla de «la mitad por niveles».
+
+<ul><li><b>A:</b> exige todos los títulos, más de lo que pide la norma.</li><li><b>B:</b> la trampa: la mitad global no vale; un centro con muchos grados acreditados y ningún máster la cumpliría sin cumplir la norma.</li><li><b>D:</b> un título por nivel puede quedar muy por debajo de la mitad.</li></ul>
 
 ### 27
 Q: Un centro imparte 6 grados (4 con la acreditación renovada), 5 másteres (2 con la acreditación renovada) y ningún doctorado. Tiene certificada la implantación de su sistema interno. ¿Puede obtener la acreditación institucional?
@@ -16,9 +18,13 @@ B) No, porque en los másteres no alcanza la mitad.
 C) Sí, porque la certificación del sistema interno basta por sí sola.
 D) No, porque es imprescindible impartir doctorado.
 ANS: B
-EXP: La mitad se exige en cada nivel. En grado cumple (4 de 6), pero en máster solo tiene 2 de 5, el 40 %; necesitaría al menos 3. La correcta es la B.
+EXP: <b>Teoría.</b> Para la acreditación institucional (art. 14 RD 640/2021) se necesita la mitad de los títulos de <i>cada</i> nivel que imparta el centro con la acreditación renovada, además del sistema interno certificado. Los niveles que el centro no imparte no cuentan.
 
-La A calcula la proporción global (6/11 = 54,5 %), que la norma no utiliza. La C olvida que los dos requisitos son acumulativos. La D es falsa: el requisito se refiere a los niveles que el centro imparta, y muchos centros no ofrecen doctorado.
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Grado: 4 de 6 = 66,7 % ≥ 50 % → cumple.</li><li>Máster: 2 de 5 = 40 % &lt; 50 % → no cumple (necesitaría 3).</li><li>Doctorado: no imparte, así que no se exige.</li><li>Sistema interno certificado: sí, pero el requisito es acumulativo y falla el máster.</li></ol>
+
+<ul><li><b>A:</b> usa la proporción global (6/11 = 54,5 %), que la norma no admite.</li><li><b>C:</b> la certificación no basta sola: los dos requisitos son acumulativos.</li><li><b>D:</b> solo cuentan los niveles que se imparten; no hace falta doctorado.</li></ul>
 
 ### 28
 Q: ¿Qué requisito relativo al sistema interno exige el RD 640/2021 para la acreditación institucional?
@@ -27,9 +33,11 @@ B) La valoración positiva de su diseño por la propia universidad.
 C) La certificación ISO 9001 vigente.
 D) La aprobación del manual por el Consejo de Universidades.
 ANS: A
-EXP: Se exige la certificación de la implantación del sistema interno, expedida por una agencia española inscrita en EQAR conforme al protocolo de la Conferencia General de Política Universitaria (A).
+EXP: <b>Teoría.</b> AUDIT distingue dos fases: la <i>evaluación del diseño</i> (sobre el papel: manual y procedimientos) y la <i>certificación de la implantación</i> (con visita, tras un periodo de funcionamiento real). El RD 640/2021 exige la segunda, expedida por una agencia española inscrita en EQAR y según el protocolo aprobado en la Conferencia General de Política Universitaria. En la UV la expide la AVAP con AUDIT-AVAP.
 
-La B falla doblemente: el diseño no basta y la evaluación ha de ser externa. La C es una norma de gestión de la calidad general, que no sustituye a este requisito. La D es falsa: el manual lo aprueba la Junta de Centro.
+<b>Por qué la A.</b> Es exactamente el requisito legal: implantación, certificada por agencia en EQAR.
+
+<ul><li><b>B:</b> doble error: el diseño no basta y la evaluación ha de ser externa.</li><li><b>C:</b> ISO 9001 es una norma general de gestión de la calidad; no sustituye al requisito.</li><li><b>D:</b> el manual lo aprueba la Junta de Centro, no el Consejo de Universidades.</li></ul>
 
 ### 29
 Q: ¿Quién resuelve la solicitud de acreditación institucional de un centro universitario?
@@ -38,9 +46,11 @@ B) El Consejo de Ministros.
 C) La Generalitat Valenciana.
 D) El Consejo de Universidades.
 ANS: D
-EXP: Resuelve el Consejo de Universidades, en un plazo máximo de seis meses y con silencio estimatorio (D).
+EXP: <b>Teoría.</b> Procedimiento de acreditación institucional: la universidad lo solicita al Consejo de Universidades; este lo traslada, a través de la Secretaría General de Universidades, a ANECA o a la agencia autonómica en EQAR; la agencia emite un <i>informe vinculante</i>; y el <i>Consejo de Universidades resuelve</i> en un máximo de seis meses, con silencio estimatorio. El centro acreditado se inscribe en el RUCT.
 
-La A describe el papel de la agencia: su informe es vinculante, pero un informe no es la resolución. La B interviene al declarar el carácter oficial de los títulos. La C tiene competencias en la implantación y autorización de títulos, pero no resuelve la acreditación institucional.
+<b>Por qué la D.</b> El órgano que resuelve es el Consejo de Universidades.
+
+<ul><li><b>A:</b> la agencia informa (de forma vinculante), pero un informe no es una resolución.</li><li><b>B:</b> el Consejo de Ministros declara el carácter oficial de los títulos, no acredita centros.</li><li><b>C:</b> la Generalitat autoriza la implantación de títulos, pero no resuelve esta acreditación.</li></ul>
 
 ### 30
 Q: ¿Cuál es el efecto principal de la acreditación institucional de un centro?
@@ -49,9 +59,11 @@ B) Comporta la renovación de la acreditación de todos los títulos oficiales q
 C) Exime al centro de mantener un sistema interno de calidad.
 D) Acredita al conjunto de la universidad durante ocho años.
 ANS: B
-EXP: Mientras el centro está acreditado, sus títulos oficiales se consideran con la acreditación renovada, sin evaluación título a título (B).
+EXP: <b>Teoría.</b> La acreditación institucional cambia la unidad de evaluación: en lugar de evaluar título a título, se acredita el <i>centro</i>. Se «instrumenta mediante el sistema interno de garantía de la calidad» y su efecto principal es que comporta la <i>renovación de la acreditación de todos los títulos oficiales</i> que imparte el centro. Dura seis años.
 
-La A es falsa: los títulos nuevos se siguen verificando, aunque en un plazo reducido de cuatro meses. La C es contradictoria, porque la acreditación se instrumenta precisamente mediante el sistema interno. La D contiene dos errores: afecta al centro, no a la universidad, y dura seis años.
+<b>Por qué la B.</b> Es el efecto que fija el art. 14 RD 640/2021.
+
+<ul><li><b>A:</b> los títulos nuevos siguen necesitando verificación, aunque en un plazo reducido de cuatro meses.</li><li><b>C:</b> es al revés: el sistema interno es justamente el instrumento de la acreditación.</li><li><b>D:</b> dos errores: se acredita el centro (no la universidad) y por seis años (no ocho).</li></ul>
 
 ### 31
 Q: ¿Cuál es la validez de la acreditación institucional de un centro?
@@ -60,9 +72,11 @@ B) Cinco años.
 C) Seis años.
 D) Ocho años.
 ANS: C
-EXP: Debe renovarse antes de que transcurran seis años desde la última resolución (C).
+EXP: <b>Teoría.</b> La acreditación institucional debe renovarse antes de que pasen <i>seis años</i> desde la última resolución. En la renovación informa un panel de expertos externos y se tienen en cuenta los informes de seguimiento de los títulos. Si la renovación se deniega, el centro vuelve a renovar título a título.
 
-La A es el plazo del informe de seguimiento de los títulos. La B es el intervalo máximo entre evaluaciones externas de las agencias, según el criterio 3.7 de los ESG. La D es el plazo de renovación de la acreditación de los grados de 300 o 360 créditos, pero no se aplica a los centros.
+<b>Por qué la C.</b> La validez es de seis años.
+
+<ul><li><b>A:</b> tres años es el informe de seguimiento de un título.</li><li><b>B:</b> cinco años es la evaluación externa de las agencias (criterio 3.7 de los ESG).</li><li><b>D:</b> ocho años es la renovación de los grados de 300 o 360 créditos; no se aplica a centros.</li></ul>
 
 ### 32
 Q: La Sentencia del Tribunal Supremo de 6 de octubre de 2026 tuvo como consecuencia, en materia de acreditación institucional:
@@ -71,9 +85,11 @@ B) La nulidad del RD 640/2021 completo, de modo que desaparece la acreditación 
 C) La nulidad del RD 822/2021, de modo que vuelve a aplicarse el RD 1393/2007.
 D) La inconstitucionalidad del artículo 5 de la LOSU.
 ANS: A
-EXP: La sentencia declaró nulo el RD 905/2025, que había modificado, entre otros, el artículo 14 del RD 640/2021; por eso se aplica la redacción original de 2021 (A).
+EXP: <b>Teoría.</b> El RD 905/2025, de 7 de octubre, modificó varios preceptos del RD 640/2021, entre ellos su art. 14. La Sentencia del Tribunal Supremo de 6 de octubre de 2026 (BOE de 23 de octubre de 2026) declaró <i>nulo el RD 905/2025</i>. Al anularse la norma modificadora, vuelve a aplicarse la redacción original de 2021 del art. 14: la mitad de los títulos por nivel y la implantación certificada.
 
-La B exagera el alcance: se anula la norma modificadora, no la modificada. La C afecta a otra norma que no fue objeto de ese fallo. La D es imposible: el Tribunal Supremo no declara la inconstitucionalidad de leyes, función del Tribunal Constitucional.
+<b>Por qué la A.</b> Describe exactamente el efecto de la sentencia.
+
+<ul><li><b>B:</b> se anula la norma que modificaba, no el RD 640/2021, que sigue vigente.</li><li><b>C:</b> el RD 822/2021 no fue objeto de ese fallo.</li><li><b>D:</b> el Supremo no declara leyes inconstitucionales; eso corresponde al Tribunal Constitucional.</li></ul>
 
 ### 33
 Q: ¿Qué programa de ANECA orienta el diseño y certifica la implantación de los sistemas internos de los centros?
@@ -82,9 +98,11 @@ B) ACREDITA.
 C) VERIFICA.
 D) AUDIT.
 ANS: D
-EXP: AUDIT, nacido a finales de 2007, orienta el diseño de los sistemas internos y certifica su implantación (D).
+EXP: <b>Teoría.</b> Programas de ANECA, cada uno con un objeto: VERIFICA (memorias de títulos nuevos, ex ante), MONITOR (seguimiento de títulos), ACREDITA (renovación de la acreditación, ex post), <i>AUDIT</i> (sistemas internos de los centros), DOCENTIA (evaluación docente del profesorado) y ACADEMIA/PEP (acreditación del profesorado). AUDIT nació a finales de 2007 con AQU y ACSUG.
 
-La A se ocupa del seguimiento de los títulos implantados. La B evalúa la renovación de la acreditación de los títulos. La C evalúa las propuestas de planes de estudios nuevos. Las tres tratan de títulos; AUDIT es la única de la lista que trata del sistema del centro.
+<b>Por qué la D.</b> AUDIT es el único que trata del sistema del centro: orienta su diseño y certifica su implantación.
+
+<ul><li><b>A:</b> MONITOR es el seguimiento de los títulos.</li><li><b>B:</b> ACREDITA es la renovación de la acreditación de los títulos.</li><li><b>C:</b> VERIFICA evalúa los planes de estudios nuevos.</li></ul>
 
 ### 34
 Q: ¿Con qué modelo se certifican los sistemas internos de los centros de la Universitat de València?
@@ -93,9 +111,11 @@ B) IMPLANTA.
 C) AUDIT-AVAP.
 D) DOCENTIA-UV.
 ANS: C
-EXP: La AVAP aplica su propio programa AUDIT-AVAP, derivado del modelo AUDIT de ANECA, al que la UV adaptó su SAIQ en 2025 (C).
+EXP: <b>Teoría.</b> Cada agencia tiene su modelo para certificar sistemas internos: ANECA, AUDIT; Madrid (Fundación madri+d), SISCAL; Andalucía, IMPLANTA; la AVAP, su propio <i>AUDIT-AVAP</i>, derivado de AUDIT, al que la UV adaptó su SAIQ en 2025. DOCENTIA no certifica sistemas: evalúa la docencia del profesorado.
 
-La A es el modelo de la Fundación para el Conocimiento madri+d, de la Comunidad de Madrid. La B es el modelo andaluz. La D evalúa la actividad docente del profesorado y no certifica el sistema interno de un centro.
+<b>Por qué la C.</b> La UV, al estar en la Comunitat Valenciana, se certifica con la AVAP mediante AUDIT-AVAP.
+
+<ul><li><b>A:</b> SISCAL es el modelo madrileño.</li><li><b>B:</b> IMPLANTA es el modelo andaluz.</li><li><b>D:</b> DOCENTIA evalúa al profesorado, no el sistema de un centro.</li></ul>
 
 ### 35
 Q: ¿Qué criterios de AUDIT-AVAP excluyen del alcance los centros de la UV?
@@ -104,9 +124,11 @@ B) Los criterios 1, 2 y 3: política, programas y orientación de las enseñanza
 C) Los criterios 4 y 5: personal y recursos materiales.
 D) Los criterios 9 y 10: publicación de información y mantenimiento del sistema.
 ANS: A
-EXP: Solo los criterios 6, 7 y 8 son excluibles y los centros de la UV los excluyen, porque no tienen la responsabilidad de esas actividades, que recae en otros órganos de la universidad (A).
+EXP: <b>Teoría.</b> AUDIT-AVAP tiene 10 criterios. Solo tres son excluibles: 6 (I+D+i y transferencia), 7 (vinculación con el medio) y 8 (dimensión externa). Los centros de la UV los excluyen porque esas actividades dependen de otros órganos (departamentos, institutos y Escola de Doctorat; extensión universitaria; Relaciones Internacionales). Así, su SAIQ se limita a la docencia de los títulos oficiales.
 
-La B, la C y la D citan criterios que no pueden excluirse, ya que constituyen el núcleo del sistema: política, programas, enseñanza, personal, recursos, información pública y mantenimiento del propio SAIQ.
+<b>Por qué la A.</b> Son exactamente los tres criterios excluidos.
+
+<ul><li><b>B:</b> la política, los programas y la orientación al estudiantado son núcleo del sistema y no se pueden excluir.</li><li><b>C:</b> el personal y los recursos tampoco son excluibles.</li><li><b>D:</b> la información pública y el mantenimiento del SAIC son obligatorios.</li></ul>
 
 ### 36
 Q: En la certificación AUDIT-AVAP, un centro obtiene nueve criterios «satisfactorio» y uno «insuficiente». ¿Cuál es el resultado?
@@ -115,9 +137,11 @@ B) Desfavorable, porque basta un criterio insuficiente.
 C) Favorable con validez reducida a tres años.
 D) Depende del voto de calidad del vicerrectorado.
 ANS: B
-EXP: Los criterios se valoran como satisfactorio, suficiente o insuficiente, y un solo insuficiente hace desfavorable el informe (B).
+EXP: <b>Teoría.</b> En la certificación AUDIT-AVAP, una comisión de evaluación externa (con un vocal estudiante) visita el centro y una comisión de certificación emite el informe, favorable o desfavorable. Cada criterio se valora como <i>satisfactorio, suficiente o insuficiente</i>, y <i>basta un criterio insuficiente</i> para que el informe sea desfavorable: no hay compensación entre criterios. La validez es de seis años.
 
-La A aplica una compensación entre criterios que el modelo no permite. La C inventa una certificación reducida: la validez es de seis años. La D es falsa porque decide una comisión de certificación externa; el vicerrectorado pertenece a la universidad evaluada.
+<b>Por qué la B.</b> Un insuficiente arrastra todo el informe.
+
+<ul><li><b>A:</b> aplica una media que compensa criterios; el modelo no lo permite.</li><li><b>C:</b> no existe una certificación con validez reducida.</li><li><b>D:</b> decide una comisión externa; el vicerrectorado pertenece a la universidad evaluada.</li></ul>
 
 ### 37
 Q: ¿Qué diferencia hay entre la evaluación del diseño y la certificación de la implantación en el programa AUDIT?
@@ -126,9 +150,11 @@ B) La primera se aplica a los másteres y la segunda, a los grados.
 C) La primera exige visita al centro y la segunda es solo documental.
 D) La primera revisa la documentación del sistema; la segunda comprueba, con visita, que funciona y produce mejoras.
 ANS: D
-EXP: El diseño se evalúa «sobre el papel» (manual y procedimientos); la implantación, tras un periodo de funcionamiento real y con visita al centro (D). La acreditación institucional exige la segunda.
+EXP: <b>Teoría.</b> AUDIT tiene dos fases. La <i>evaluación del diseño</i> (hoy opcional) revisa «sobre el papel» el manual y los procedimientos antes de implantarlos: «¿está bien pensado?». La <i>certificación de la implantación</i>, tras un periodo de funcionamiento real y con visita, comprueba que el sistema genera evidencias y mejoras: «¿funciona de verdad?». Solo esta sirve para la acreditación institucional.
 
-La A es falsa: ambas las realiza la agencia. La B es falsa porque el sistema abarca todos los títulos del centro. La C invierte las características de las dos fases.
+<b>Por qué la D.</b> Describe bien las dos fases.
+
+<ul><li><b>A:</b> las dos las realiza la agencia; el Consejo de Ministros no interviene.</li><li><b>B:</b> ambas abarcan todos los títulos del centro, no un nivel concreto.</li><li><b>C:</b> invierte las fases: la visita es de la implantación.</li></ul>
 
 ### 38
 Q: ¿Cuántas dimensiones y cuántos procedimientos tiene el SAIQ de los centros de la UV?
@@ -137,9 +163,11 @@ B) 5 dimensiones y 30 procedimientos.
 C) 7 dimensiones y 34 procedimientos.
 D) 7 dimensiones y 43 procedimientos.
 ANS: C
-EXP: Son siete dimensiones (PF, OE, RH, RM, DE, RE y SG), con 2 + 4 + 8 + 2 + 7 + 3 + 8 = 34 procedimientos (C).
+EXP: <b>Teoría.</b> El SAIQ de la UV agrupa sus procedimientos en 7 dimensiones con códigos de dos letras: PF (programa formativo), OE (organización de la enseñanza), RH (recursos humanos), RM (recursos materiales), DE (desarrollo de la enseñanza), RE (resultados) y SG (sistema de garantía).
 
-La A mezcla los 10 criterios de AUDIT-AVAP con los 24 de los ESG. La B no corresponde al sistema de la UV. La D acierta en las dimensiones, pero baila las cifras de los procedimientos. La suma por dimensiones es la mejor comprobación.
+<b>Resolución (→ C).</b> Suma de procedimientos por dimensión: 2 + 4 + 8 + 2 + 7 + 3 + 8 = 34. Las más pobladas son RH y SG, con 8.
+
+<ul><li><b>A:</b> mezcla los 10 criterios de AUDIT-AVAP con los 24 de los ESG.</li><li><b>B:</b> no corresponde al sistema de la UV.</li><li><b>D:</b> acierta en las 7 dimensiones, pero invierte las cifras (43 en lugar de 34).</li></ul>
 
 ### 39
 Q: ¿A qué dimensión del SAIQ pertenece el procedimiento de orientación académica y profesional al estudiantado?
@@ -148,9 +176,11 @@ B) Organización de la enseñanza (OE).
 C) Programa formativo (PF).
 D) Recursos materiales y servicios (RM).
 ANS: A
-EXP: Es el procedimiento DE1, dentro de la dimensión Desarrollo de la enseñanza (A), que agrupa también la movilidad, las prácticas, el trabajo fin de estudios y la evaluación del aprendizaje.
+EXP: <b>Teoría.</b> La dimensión DE (Desarrollo de la enseñanza) agrupa lo que ocurre mientras el estudiantado cursa el título: DE1 orientación académica y profesional, DE2 movilidad recibida, DE3 movilidad enviada, DE4 prácticas externas, DE5 trabajo fin de estudios, DE6 desarrollo y DE7 evaluación del proceso de enseñanza-aprendizaje.
 
-La B reúne la captación, la admisión y matrícula, la programación académica y las guías docentes. La C se limita a la revisión de los perfiles de egreso y de ingreso. La D gestiona recursos y servicios, pero no la orientación.
+<b>Por qué la A.</b> La orientación es DE1.
+
+<ul><li><b>B:</b> OE recoge lo previo a la docencia: captación, admisión y matrícula, programación académica y guías docentes.</li><li><b>C:</b> PF se limita a revisar los perfiles de egreso (PF1) y de ingreso (PF2).</li><li><b>D:</b> RM gestiona los recursos materiales y los servicios, no la orientación.</li></ul>
 
 ### 40
 Q: ¿Qué procedimiento regula la movilidad del estudiantado enviado a otras universidades?
@@ -159,9 +189,11 @@ B) DE3.
 C) DE4.
 D) OE2.
 ANS: B
-EXP: DE3 regula la movilidad del estudiantado enviado o saliente (B).
+EXP: <b>Teoría.</b> En la dimensión DE, la movilidad tiene dos procedimientos: DE2, estudiantado <i>recibido</i> (entrante), y DE3, estudiantado <i>enviado</i> (saliente). Regla para recordarlo: primero se recibe (2) y después se envía (3). DE4 son las prácticas externas.
 
-La A es la pareja con la que se confunde: DE2 se ocupa del estudiantado recibido o entrante. La C trata de las prácticas externas curriculares. La D regula la selección, la admisión, la matriculación y el reconocimiento y transferencia de créditos. Conviene memorizar el orden: primero se recibe (2) y después se envía (3).
+<b>Por qué la B.</b> «Enviado a otras universidades» es movilidad saliente: DE3.
+
+<ul><li><b>A:</b> DE2 es la pareja con la que se confunde: la movilidad entrante.</li><li><b>C:</b> DE4 son las prácticas externas curriculares.</li><li><b>D:</b> OE2 trata de selección, admisión, matrícula y reconocimiento de créditos.</li></ul>
 
 ### 41
 Q: El procedimiento de captación y selección del PDI es RH2. ¿Qué código tiene el equivalente para el PTGAS?
@@ -170,9 +202,11 @@ B) RH4.
 C) RH5.
 D) RH6.
 ANS: D
-EXP: Los procedimientos RH1 a RH4 son del PDI y RH5 a RH8, del PTGAS, en el mismo orden. Basta sumar cuatro: RH2 + 4 = RH6 (D).
+EXP: <b>Teoría.</b> La dimensión RH tiene 8 procedimientos en dos bloques paralelos: RH1–RH4 para el PDI y RH5–RH8 para el PTGAS, en el mismo orden: política, captación y selección, evaluación y promoción, formación. Para pasar del PDI a su equivalente PTGAS basta <i>sumar 4</i>.
 
-La A es la evaluación, promoción e incentivos del PDI. La B es la formación del PDI. La C es la definición y revisión de la política del PTGAS, equivalente a RH1 y no a RH2.
+<b>Resolución (→ D).</b> RH2 (captación y selección del PDI) + 4 = RH6 (captación y selección del PTGAS).
+
+<ul><li><b>A:</b> RH3 es la evaluación y promoción del PDI.</li><li><b>B:</b> RH4 es la formación del PDI.</li><li><b>C:</b> RH5 es la política del PTGAS, equivalente a RH1, no a RH2.</li></ul>
 
 ### 42
 Q: ¿Qué procedimiento considera la Unitat de Qualitat el más importante del sistema, por ser la base para el desarrollo del resto?
@@ -181,9 +215,11 @@ B) DE6, desarrollo del proceso de enseñanza-aprendizaje.
 C) SG1, elaboración y revisión de la política y los objetivos de calidad.
 D) SG2, auditoría interna.
 ANS: C
-EXP: La UQ destaca SG1 porque la política y los objetivos de calidad establecen la base del resto de los procedimientos (C).
+EXP: <b>Teoría.</b> SG1 (elaboración y revisión de la política y los objetivos de calidad) fija el rumbo del centro: qué se quiere conseguir y con qué indicadores. Por eso la Unitat de Qualitat lo considera <i>el procedimiento más importante del SAIQ</i>, base de todos los demás. En el mapa de procesos es estratégico.
 
-La A aporta información de entrada para todos los demás, función transversal que puede inducir a error, pero no fija el rumbo. La B es el núcleo de la actividad docente. La D comprueba que el sistema se cumple, lo que presupone que la política y los objetivos ya existen.
+<b>Por qué la C.</b> Es el procedimiento que la UQ destaca como base del resto.
+
+<ul><li><b>A:</b> RE1 aporta datos de entrada a todo el sistema, pero no fija los objetivos.</li><li><b>B:</b> DE6 es el núcleo de la docencia, no la base del sistema.</li><li><b>D:</b> SG2 comprueba que el sistema se cumple, lo que presupone que la política ya existe.</li></ul>
 
 ### 43
 Q: En el mapa de procesos del SAIQ de la UV, ¿cuáles son los procesos estratégicos?
@@ -192,9 +228,11 @@ B) SG5, SG6 y SG7.
 C) RE1, RE2 y RE3.
 D) RM1, RM2, SG4 y SG8.
 ANS: A
-EXP: Los estratégicos son los que define la dirección como políticas de funcionamiento: la de calidad (SG1), la del PDI (RH1) y la del PTGAS (RH5). La correcta es la A.
+EXP: <b>Teoría.</b> El mapa de procesos clasifica los procedimientos por su <i>función</i>: <i>estratégicos</i> (políticas definidas por la dirección), <i>clave</i> (crear, modificar, suprimir y desarrollar títulos), <i>de soporte</i> (gestionan recursos) y, transversalmente, <i>seguimiento y mejora</i> (SG2 y RE1–RE3). Solo son estratégicas las tres políticas: SG1 (calidad), RH1 (PDI) y RH5 (PTGAS).
 
-La B reúne el ciclo de vida del título (diseño, modificación y extinción), que son procesos clave. La C corresponde al seguimiento y la mejora continua, junto con SG2. La D agrupa procesos de soporte, que gestionan recursos.
+<b>Por qué la A.</b> Son exactamente las tres políticas.
+
+<ul><li><b>B:</b> el ciclo de vida del título (diseño, cambio y extinción) es un proceso clave.</li><li><b>C:</b> RE1–RE3 son de seguimiento y mejora.</li><li><b>D:</b> son procesos de soporte.</li></ul>
 
 ### 44
 Q: Según la Unitat de Qualitat, los procesos clave son los que están:
@@ -203,9 +241,11 @@ B) Directamente relacionados con la creación, modificación y supresión de un 
 C) Dedicados a la gestión de los recursos necesarios para otros procesos.
 D) Reservados a la auditoría externa.
 ANS: B
-EXP: Los procesos clave se relacionan directamente con la creación, modificación y supresión de un título, y con su desarrollo (B).
+EXP: <b>Teoría.</b> Las tres categorías del mapa de procesos de la UV son las siguientes. Los <i>estratégicos</i> los define la dirección como políticas de funcionamiento. Los <i>clave</i> están directamente relacionados con la creación, modificación y supresión de un título y con su desarrollo. Los <i>de soporte</i> gestionan los recursos que necesitan los otros dos. Además, SG2 y RE acompañan a todos como seguimiento y mejora.
 
-La A define los procesos estratégicos. La C define los de soporte, que proporcionan los recursos necesarios para realizar los estratégicos y los clave. La D no es ninguna categoría del mapa: la auditoría que aparece en él es la interna (SG2), situada en el seguimiento y la mejora.
+<b>Por qué la B.</b> Es la definición literal de proceso clave.
+
+<ul><li><b>A:</b> define los procesos estratégicos.</li><li><b>C:</b> define los de soporte.</li><li><b>D:</b> no es una categoría; la auditoría del mapa es la interna (SG2), de seguimiento.</li></ul>
 
 ### 45
 Q: ¿Cuántos capítulos tiene el manual del SAIQ de un centro de la UV y cuántos corresponden a las dimensiones?
@@ -214,9 +254,11 @@ B) 8 capítulos, de los que 5 son de dimensiones.
 C) 12 capítulos, de los que 7 son de dimensiones.
 D) 10 capítulos, de los que 7 son de dimensiones.
 ANS: D
-EXP: El manual tiene 10 capítulos: tres introductorios (sistema, centro y estructura) y siete que desarrollan las siete dimensiones (D).
+EXP: <b>Teoría.</b> El manual del SAIQ de cada centro (MSAIQ/MSAIC) tiene 10 capítulos. Los 3 primeros son introductorios: el SAIQ, la presentación del centro y la estructura (órganos y grupos de interés). Los capítulos 4 a 10 corresponden uno a uno a las 7 dimensiones (PF, OE, RH, RM, DE, RE, SG).
 
-La A olvida los tres capítulos introductorios. La B no se corresponde ni con el total ni con el número de dimensiones. La C acierta en las siete dimensiones, pero añade dos capítulos que no existen.
+<b>Resolución (→ D).</b> 3 introductorios + 7 de dimensiones = 10.
+
+<ul><li><b>A:</b> olvida los tres capítulos introductorios.</li><li><b>B:</b> no cuadra ni el total ni las dimensiones (son 7, no 5).</li><li><b>C:</b> acierta en las 7 dimensiones, pero suma dos capítulos inexistentes.</li></ul>
 
 ### 46
 Q: ¿Con qué periodicidad mínima se revisa el manual del SAIQ de un centro de la UV?
@@ -225,9 +267,11 @@ B) Cada año, coincidiendo con el inicio del curso.
 C) Cada seis años, coincidiendo con la certificación.
 D) Solo cuando lo requiere la AVAP.
 ANS: A
-EXP: El manual se revisa al menos cada cuatro años y siempre que haya cambios que lo exijan, en cuyo caso se actualizan solo los capítulos afectados (A).
+EXP: <b>Teoría.</b> Plazos mínimos de revisión del SAIQ de la UV: <i>manual, cada 4 años</i> (o antes si hay cambios, actualizando solo los capítulos afectados); procedimientos, batería de indicadores y cuestionarios, cada 3 años; evidencias, 6 años de archivo. Truco: el manual es el documento más estable, así que tiene el plazo más largo.
 
-La B es una periodicidad propia de algunos informes, no del manual. La C confunde la revisión con los seis años de validez de la certificación y de archivo de las evidencias. La D haría del manual un documento reactivo, contrario a la mejora continua.
+<b>Por qué la A.</b> Cuatro años, o antes si es necesario.
+
+<ul><li><b>B:</b> la revisión anual es propia de algunos informes, no del manual.</li><li><b>C:</b> seis años es la validez de la certificación y el archivo de evidencias.</li><li><b>D:</b> haría del manual algo reactivo, contrario a la mejora continua.</li></ul>
 
 ### 47
 Q: ¿Durante cuánto tiempo se archivan, con carácter general, las evidencias de los procedimientos del SAIQ?
@@ -236,9 +280,11 @@ B) Tres años.
 C) Seis años.
 D) Diez años.
 ANS: C
-EXP: Las evidencias se conservan seis años, plazo coherente con la validez de la certificación y de la acreditación (C).
+EXP: <b>Teoría.</b> Una <i>evidencia</i> es el documento o registro que demuestra que algo se ha hecho (un acta, un informe, una tabla). Las del SAIQ se archivan <i>seis años</i>, plazo coherente con la validez de la certificación AUDIT-AVAP y de la acreditación: así, en cada evaluación externa la agencia puede ver toda la evolución desde la anterior.
 
-La A haría imposible demostrar la evolución del sistema ante la agencia. La B es la periodicidad mínima de revisión de los procedimientos, de la batería de indicadores y de los cuestionarios. La D no es el plazo establecido en los procedimientos.
+<b>Por qué la C.</b> Seis años de archivo.
+
+<ul><li><b>A:</b> un año no permitiría demostrar la evolución ante la agencia.</li><li><b>B:</b> tres años es la revisión mínima de procedimientos, indicadores y cuestionarios.</li><li><b>D:</b> diez años no es el plazo de los procedimientos.</li></ul>
 
 ### 48
 Q: ¿Qué identifica el código E.RE1.1 en la documentación del SAIQ?
@@ -247,9 +293,11 @@ B) La primera evidencia del procedimiento RE1.
 C) La primera encuesta de la dimensión Resultados.
 D) La edición 1.1 del procedimiento RE1.
 ANS: B
-EXP: La letra inicial E significa evidencia, RE1 identifica el procedimiento y el último número, el orden. E.RE1.1 es la batería de indicadores (B).
+EXP: <b>Teoría.</b> Codificación del SAIQ: la letra inicial indica el tipo (<b>E</b> = evidencia, <b>I</b> = indicador), luego va el código del procedimiento y al final el número de orden. Ejemplos: E.RE1.1 (evidencia 1 de RE1, la batería de indicadores), I.RE2.01 (indicador 1 de RE2) y E.A.A. (acta de aprobación).
 
-La A llevaría la inicial I, como I.RE2.01. La C interpreta la E como «encuesta», que no es su significado. La D confunde la codificación de evidencias con el control de versiones del procedimiento.
+<b>Por qué la B.</b> E = evidencia, RE1 = procedimiento, 1 = primera.
+
+<ul><li><b>A:</b> un indicador empezaría por I.</li><li><b>C:</b> la E no significa «encuesta».</li><li><b>D:</b> confunde la codificación de evidencias con el control de versiones.</li></ul>
 
 ### 49
 Q: ¿Con qué documento concluyen todos los procedimientos del SAIQ de la UV?
@@ -258,9 +306,11 @@ B) Con una auditoría externa.
 C) Con un recurso ante la Junta de Centro.
 D) Con un informe de evaluación que recoge puntos fuertes, puntos débiles y propuestas de mejora.
 ANS: D
-EXP: Todos concluyen con un informe de evaluación, con la misma estructura en todos los centros, que concreta puntos fuertes, puntos débiles y propuestas de mejora (D).
+EXP: <b>Teoría.</b> Todos los procedimientos del SAIQ terminan en un <i>informe de evaluación</i> con la misma estructura en todos los centros: aspectos que analizar, plan de mejoras anterior, resultados de indicadores y encuestas y, al final, <i>puntos fuertes, puntos débiles y propuestas de mejora</i>. Es lo que une las fases «verificar» y «actuar» del ciclo PDCA.
 
-La A no es el cierre del procedimiento: la evaluación es del centro. La B ocurre en la certificación, no en cada procedimiento. La C es un concepto administrativo ajeno. El informe es el elemento que enlaza las fases de verificar y actuar del ciclo PDCA.
+<b>Por qué la D.</b> Es el cierre común de todos los procedimientos.
+
+<ul><li><b>A:</b> la evaluación la hace el centro, no el vicerrectorado por resolución.</li><li><b>B:</b> la auditoría externa ocurre en la certificación, no en cada procedimiento.</li><li><b>C:</b> un recurso es un concepto administrativo ajeno al SAIQ.</li></ul>
 
 ### 50
 Q: ¿Quién preside el Comité de Calidad del Centro?
@@ -269,6 +319,8 @@ B) La persona que dirige la Unitat de Qualitat.
 C) El decano o la decana, en todo caso.
 D) La persona que preside la Comisión de Título más antigua.
 ANS: A
-EXP: La presidencia corresponde a la persona Responsable de Calidad del Centro, nombrada por el Equipo de Dirección (A).
+EXP: <b>Teoría.</b> El Comité de Calidad del Centro es el órgano central del SAIQ. Lo componen: la persona <i>Responsable de Calidad del Centro, que lo preside</i>; las presidencias de todas las Comisiones de Título; un estudiante; un representante del PTGAS; y un miembro de la Unitat de Qualitat designado por su dirección. La persona Responsable la nombra el Equipo de Dirección, preferentemente de entre sus miembros.
 
-La B es falsa: la UQ participa con un miembro designado por su dirección, sin presidir. La C confunde el liderazgo del centro con la presidencia del comité; el decanato no la ejerce por razón de su cargo. La D es falsa: quienes presiden las Comisiones de Título son miembros, sin prelación por antigüedad.
+<b>Por qué la A.</b> Lo preside la persona Responsable de Calidad.
+
+<ul><li><b>B:</b> la UQ participa con un miembro, sin presidir.</li><li><b>C:</b> el decanato no lo preside por razón de su cargo.</li><li><b>D:</b> las presidencias de Comisiones de Título son vocales, sin prelación por antigüedad.</li></ul>

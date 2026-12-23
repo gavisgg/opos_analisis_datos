@@ -5,8 +5,16 @@ B) Con COUNT(DISTINCT nia), igual que en el estándar.
 C) Con COUNT(*) OVER (PARTITION BY nia).
 D) Con TRUNCATE y después COUNT(*).
 ANS: A
-EXP: Entre las particularidades del SQL de Access, el tema señala que no admite COUNT(DISTINCT …): se cuenta sobre una subconsulta con SELECT DISTINCT (A).
-(B) Es la forma estándar, pero Access no la admite. (C) Access no tiene funciones de ventana. (D) Access no tiene TRUNCATE y, además, vaciar la tabla no sirve para contar.
+EXP: <b>Teoría.</b> El SQL de Access tiene varias limitaciones:
+<i>no admite COUNT(DISTINCT …)</i>;
+no tiene CTE, funciones de ventana ni TRUNCATE;
+no tiene FULL JOIN;
+con tres o más tablas exige anidar los JOIN entre paréntesis.
+Para contar valores distintos se cuenta sobre una subconsulta: SELECT COUNT(*) FROM (SELECT DISTINCT nia FROM matricula).
+
+<b>Por qué la A.</b> Se cuenta sobre una subconsulta con SELECT DISTINCT.
+
+<ul><li><b>B:</b> Access no admite esa forma.</li><li><b>C:</b> Access no tiene funciones de ventana.</li><li><b>D:</b> Access no tiene TRUNCATE, y vaciar la tabla no sirve para contar.</li></ul>
 
 ### 352
 Q: La tabla cruzada de Access TRANSFORM Avg(r.valor) … PIVOT r.item se reescribe en SQL estándar con AVG(CASE WHEN r.item = 1 THEN r.valor END) AS item_1 y AVG(CASE WHEN r.item = 2 THEN r.valor END) AS item_2, agrupando por asignatura. Las respuestas de MAT101 son: ítem 1, 4 y 5; ítem 2, 3 y nulo. ¿Qué fila sale para MAT101?
@@ -15,8 +23,11 @@ B) item_1 = 2,25 e item_2 = 1,5.
 C) item_1 = 4,5 e item_2 = 3,0.
 D) item_1 = 9 e item_2 = 3.
 ANS: C
-EXP: El CASE sin ELSE devuelve nulo para las filas del otro ítem, y AVG ignora los nulos. Ítem 1: (4 + 5)/2 = 4,5. Ítem 2: solo cuenta el 3, porque la respuesta en blanco es nula: 3,0. Coincide con la fila MAT101 del resultado del tema (C).
-(A) Dividir el ítem 2 entre dos contaría el nulo como cero. (B) Dividir entre cuatro mezclaría las filas de los dos ítems. (D) Son sumas, no medias.
+EXP: <b>Teoría.</b> La tabla cruzada (TRANSFORM … PIVOT en Access) se reescribe en el estándar con <i>agregación condicional</i>. Cada columna es AVG(CASE WHEN item = k THEN valor END). El CASE sin ELSE devuelve NULL en las filas del otro ítem, y <i>AVG ignora los nulos</i>, también las respuestas en blanco.
+
+<b>Resolución (→ C).</b> Ítem 1: \( (4+5)/2 = 4{,}5 \). Ítem 2: solo cuenta el 3, porque el otro valor es nulo, así que da 3,0.
+
+<ul><li><b>A:</b> cuenta el nulo como 0.</li><li><b>B:</b> mezcla los dos ítems.</li><li><b>D:</b> son sumas, no medias.</li></ul>
 
 ### 353
 Q: ¿Por qué el tema desaconseja usar SELECT * en las aplicaciones?
@@ -25,8 +36,17 @@ B) Porque impide usar índices en el WHERE.
 C) Porque devuelve las filas en orden aleatorio.
 D) Porque transfiere datos innecesarios y se rompe cuando cambia la tabla; pedir solo las columnas necesarias es también minimización de datos.
 ANS: D
-EXP: Entre las buenas prácticas, el tema indica que no hay que usar SELECT * en aplicaciones: transfiere datos innecesarios y se rompe cuando cambia la tabla; pedir solo las columnas necesarias es también minimización de datos (D).
-(A) El asterisco es estándar: devuelve todas las columnas en su orden de definición. (B) Lo que impide usar un índice es, por ejemplo, aplicar una función a la columna indexada. (C) El orden depende de ORDER BY, no del asterisco.
+EXP: <b>Teoría.</b> Buenas prácticas de rendimiento:
+<i>no usar SELECT * en aplicaciones</i>: transfiere datos innecesarios, se rompe cuando cambia la tabla, y pedir solo lo necesario es <i>minimización de datos</i>;
+filtrar cuanto antes con WHERE;
+indexar las claves ajenas;
+escribir condiciones sargables;
+usar UNION ALL cuando no haya duplicados;
+revisar el plan con EXPLAIN.
+
+<b>Por qué la D.</b> Transfiere de más, es frágil y va contra la minimización.
+
+<ul><li><b>A:</b> el asterisco es estándar.</li><li><b>B:</b> el uso de índices depende del WHERE.</li><li><b>C:</b> el orden depende de ORDER BY.</li></ul>
 
 ### 354
 Q: Dos consultas que se apilan no pueden tener filas en común. ¿Qué operador recomienda el tema y por qué?
@@ -35,8 +55,11 @@ B) UNION ALL, porque evita el trabajo de eliminar duplicados.
 C) INTERSECT, porque es el más rápido.
 D) EXCEPT, porque conserva todas las filas.
 ANS: B
-EXP: Entre las buenas prácticas de rendimiento: UNION ALL en lugar de UNION si no puede haber duplicados o no importan, porque evita el trabajo de eliminarlos (B).
-(A) UNION haría un trabajo de eliminación inútil si no hay duplicados. (C) INTERSECT devuelve solo las filas comunes, que aquí no existen. (D) EXCEPT devuelve las de la primera consulta que no están en la segunda.
+EXP: <b>Teoría.</b> UNION elimina duplicados, y para ello tiene que comparar filas. <i>UNION ALL</i> las conserva todas y es <i>más rápido</i>. Si no puede haber duplicados, o no importan, conviene usar UNION ALL para evitar ese trabajo inútil.
+
+<b>Por qué la B.</b> UNION ALL.
+
+<ul><li><b>A:</b> haría un trabajo inútil.</li><li><b>C:</b> INTERSECT devuelve las filas comunes.</li><li><b>D:</b> EXCEPT devuelve una diferencia.</li></ul>
 
 ### 355
 Q: Frente a la inyección SQL, ¿cuál de estas medidas NO la evita, según el tema?
@@ -45,8 +68,16 @@ B) Usar consultas parametrizadas.
 C) Validar las entradas (tipo, longitud y valores permitidos).
 D) No mostrar al usuario los mensajes de error internos del gestor.
 ANS: A
-EXP: El tema lo advierte: el cifrado de las comunicaciones o una contraseña robusta no evitan este ataque, porque la sentencia maliciosa la ejecuta la propia aplicación, ya autenticada (A).
-(B) Las consultas parametrizadas son la primera defensa: los valores viajan aparte y se tratan como datos. (C) La validación de entradas es otra de las defensas citadas. (D) No mostrar los errores internos también figura entre las defensas.
+EXP: <b>Teoría.</b> Defensas frente a la inyección SQL:
+1. consultas parametrizadas;
+2. validación de entradas;
+3. mínimo privilegio;
+4. no mostrar los errores internos.
+<i>El cifrado y las contraseñas robustas no la evitan</i>, porque la sentencia maliciosa la ejecuta la propia aplicación, que ya está autenticada.
+
+<b>Por qué la A.</b> Ni el cifrado ni la contraseña sirven contra este ataque.
+
+<ul><li><b>B:</b> es la principal defensa.</li><li><b>C:</b> es una defensa.</li><li><b>D:</b> también es una defensa.</li></ul>
 
 ### 356
 Q: ¿Qué medida de mínimo privilegio cita el tema como defensa frente a la inyección SQL?
@@ -55,8 +86,11 @@ B) Que la aplicación se conecte como administrador para evitar errores de permi
 C) Que la cuenta de la aplicación no pueda borrar tablas.
 D) Que se use SELECT * para no tener que conceder permisos por columnas.
 ANS: C
-EXP: Entre las defensas, por orden de importancia, el tema cita el mínimo privilegio: la cuenta de la aplicación no debe poder borrar tablas (C).
-(A) Compartir contraseñas no limita los privilegios y no figura entre las defensas. (B) Conectarse como administrador es lo contrario del mínimo privilegio. (D) SELECT * se desaconseja en las aplicaciones.
+EXP: <b>Teoría.</b> Aplicar el <i>mínimo privilegio</i> a la inyección significa que la cuenta con la que se conecta la aplicación tenga solo los permisos imprescindibles. En concreto, <i>no debe poder borrar tablas</i>. Así, aunque se cuele una sentencia maliciosa, el daño queda limitado.
+
+<b>Por qué la C.</b> La cuenta de la aplicación no puede borrar tablas.
+
+<ul><li><b>A:</b> compartir contraseñas no limita privilegios.</li><li><b>B:</b> conectarse como administrador es lo contrario.</li><li><b>D:</b> SELECT * se desaconseja.</li></ul>
 
 ### 357
 Q: En la base de ejemplo, ¿cuántas filas devuelve SELECT * FROM estudiante WHERE email IS NULL OR id_tit IS NULL?
@@ -65,8 +99,11 @@ B) 2.
 C) 7.
 D) 3.
 ANS: D
-EXP: No tienen correo Núria Vives (1003) y Quim Ferrer (1006); no tiene titulación Rosa Navarro (1007). Con OR basta una de las dos condiciones: 3 filas (D).
-(A) Solo contaría a Rosa, olvidando a quienes no tienen correo. (B) Solo contaría a quienes no tienen correo. (C) IS NULL da verdadero o falso y filtra con normalidad; no devuelve todas las filas.
+EXP: <b>Teoría.</b> <i>IS NULL</i> es el predicado para buscar nulos. Nunca da desconocido: siempre verdadero o falso. Con <i>OR</i> basta que se cumpla una de las dos condiciones.
+
+<b>Resolución (→ D).</b> Sin email: 1003 y 1006. Sin titulación: 1007. Son 3 filas distintas.
+
+<ul><li><b>A:</b> olvida las filas sin correo.</li><li><b>B:</b> olvida a Rosa.</li><li><b>C:</b> el filtro sí descarta filas.</li></ul>
 
 ### 358
 Q: En la base de ejemplo, ¿qué devuelve SELECT departamento, COUNT(*) FROM profesor GROUP BY departamento HAVING COUNT(*) > 1?
@@ -75,8 +112,11 @@ B) Dos filas: Estadística, 3 y Psicología, 2.
 C) Tres filas, una por departamento.
 D) Un error, porque HAVING no admite COUNT(*).
 ANS: B
-EXP: Por departamento hay: Estadística, 3 (Ana Ferrer, Lluís Soler y Jordi Vidal); Psicología, 2 (Marta Gil y Carla Mora); Derecho Civil, 1 (Pau Ribes). HAVING descarta el grupo con un solo profesor: quedan dos filas (B).
-(A) Psicología también tiene más de uno. (C) Derecho Civil, con 1, no cumple COUNT(*) > 1. (D) HAVING filtra grupos y admite funciones de agregación.
+EXP: <b>Teoría.</b> GROUP BY forma una fila por departamento y HAVING filtra los <i>grupos</i> según un agregado. En el HAVING pueden usarse funciones de agregación como COUNT(*).
+
+<b>Resolución (→ B).</b> Estadística tiene 3, Psicología 2 y Derecho Civil 1. Con COUNT(*) &gt; 1 quedan Estadística y Psicología.
+
+<ul><li><b>A:</b> olvida Psicología.</li><li><b>C:</b> Derecho Civil, con 1, no cumple.</li><li><b>D:</b> HAVING admite agregados.</li></ul>
 
 ### 359
 Q: En la base de ejemplo, ¿qué devuelve SELECT SUM(creditos) FROM asignatura WHERE id_tit = 3?
@@ -85,8 +125,11 @@ B) 15,0.
 C) 2.
 D) 9,0.
 ANS: B
-EXP: La titulación 3 (Grado en Derecho) tiene DER101, con 9,0 créditos, y DER102, con 6,0. La suma es 15,0 (B).
-(A) Es la media de los dos valores, no la suma. (C) Es el número de asignaturas, lo que daría COUNT(*). (D) Solo cuenta los créditos de DER101.
+EXP: <b>Teoría.</b> SUM suma los valores de las filas que pasan el WHERE. COUNT las contaría y AVG daría la media.
+
+<b>Resolución (→ B).</b> Las asignaturas de id_tit = 3 son DER101 (9,0) y DER102 (6,0). \( 9 + 6 = 15{,}0 \).
+
+<ul><li><b>A:</b> es la media.</li><li><b>C:</b> es el recuento.</li><li><b>D:</b> solo cuenta DER101.</li></ul>
 
 ### 360
 Q: Las respuestas al ítem 2 son 3, NULL, 4, 4, NULL y 2. ¿Qué devuelve SELECT AVG(valor) FROM respuesta WHERE item = 2?
@@ -95,8 +138,11 @@ B) 3,5.
 C) 3,25.
 D) 13.
 ANS: C
-EXP: AVG ignora los nulos: suma los cuatro valores válidos (3 + 4 + 4 + 2 = 13) y divide entre 4: 3,25 (C).
-(A) Es 13/6: dividir entre todas las filas equivale a SUM(valor)/COUNT(*), no a AVG. (B) No corresponde a ningún cálculo correcto sobre esos datos. (D) Es la suma, SUM(valor).
+EXP: <b>Teoría.</b> <i>AVG = SUM / COUNT(col)</i>: los nulos no entran ni en la suma ni en el denominador. Si se quieren contar como cero, hay que usar COALESCE.
+
+<b>Resolución (→ C).</b> Valores no nulos: 3 + 4 + 4 + 2 = 13, que son 4 valores. \( 13/4 = 3{,}25 \).
+
+<ul><li><b>A:</b> es 13/6, contando los nulos.</li><li><b>B:</b> no corresponde a ningún cálculo.</li><li><b>D:</b> es la suma.</li></ul>
 
 ### 361
 Q: En la base de ejemplo, ¿qué devuelve SELECT id_enc FROM encuesta EXCEPT SELECT id_enc FROM respuesta?
@@ -105,8 +151,11 @@ B) Ninguna fila, porque las dos tablas tienen la columna id_enc.
 C) Las 13 respuestas que no son encuestas.
 D) La encuesta 5, que no tiene respuestas.
 ANS: D
-EXP: EXCEPT devuelve las filas de la primera consulta que no están en la segunda, sin duplicados. Las encuestas son 1 a 5, y en respuesta aparecen 1, 2, 3 y 4; queda la encuesta 5, en borrador y sin respuestas (D).
-(A) Son justo las que sí están en respuesta, lo que daría INTERSECT. (B) Tener columnas con el mismo nombre no impide la operación; lo que se comparan son los valores. (C) EXCEPT devuelve filas de la primera consulta, la de encuesta.
+EXP: <b>Teoría.</b> <i>EXCEPT</i> devuelve las filas de la primera consulta que <i>no aparecen</i> en la segunda, sin duplicados. Compara valores, no nombres de columna. Es una alternativa a NOT EXISTS para encontrar «lo que no tiene pareja».
+
+<b>Resolución (→ D).</b> Las encuestas son {1, 2, 3, 4, 5}. En respuesta aparecen {1, 2, 3, 4}. La diferencia es {5}.
+
+<ul><li><b>A:</b> sería INTERSECT.</li><li><b>B:</b> que las columnas se llamen igual no impide nada.</li><li><b>C:</b> el resultado son filas de encuesta.</li></ul>
 
 ### 362
 Q: En la base de ejemplo, ¿cuántas filas devuelve SELECT cod FROM asignatura WHERE id_prof IN (SELECT id_prof FROM profesor WHERE departamento = 'Estadística')?
@@ -115,8 +164,13 @@ B) 3.
 C) 4.
 D) 7.
 ANS: B
-EXP: Los profesores de Estadística son el 1, el 2 y el 6. Coordinan MAT101 (profesor 2), MAT102 (1) y MCD101 (1); el 6 no coordina ninguna. Salen 3 filas (B).
-(A) Olvida que la profesora 1 coordina dos asignaturas. (C) Ninguna otra asignatura tiene un profesor de Estadística. (D) IN filtra las asignaturas; no devuelve todas.
+EXP: <b>Teoría.</b> Una subconsulta de columna con <i>IN</i> devuelve una lista de valores, y la consulta exterior se queda con las filas cuyo valor está en ella. Cada fila exterior que cumple aparece una vez.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>La subconsulta da los profesores de Estadística: 1, 2 y 6.</li><li>Asignaturas con id_prof en esa lista: MAT101 (2), MAT102 (1) y MCD101 (1).</li><li>El profesor 6 no coordina ninguna. Total: 3.</li></ol>
+
+<ul><li><b>A:</b> olvida que la profesora 1 coordina dos.</li><li><b>C:</b> no hay más asignaturas que cumplan.</li><li><b>D:</b> el filtro sí descarta asignaturas.</li></ul>
 
 ### 363
 Q: En la base de ejemplo, ¿cuántas filas devuelve SELECT nombre FROM estudiante WHERE f_nac BETWEEN '2004-01-01' AND '2004-12-31'?
@@ -125,8 +179,11 @@ B) 2.
 C) 3.
 D) 0.
 ANS: B
-EXP: Nacieron en 2004 Laura Pons (2004-03-15) y Paula Martí (2004-09-30). BETWEEN incluye los dos extremos: 2 filas (B).
-(A) Olvida a una de las dos estudiantes. (C) Núria Vives nació en 2005 y Marc Soler en 2003: no están en el intervalo. (D) Las fechas en formato año-mes-día se comparan con normalidad.
+EXP: <b>Teoría.</b> BETWEEN incluye los dos extremos. Las fechas en formato ISO año-mes-día se ordenan cronológicamente, así que BETWEEN funciona igual que con números. El literal estándar sería DATE '2004-01-01'.
+
+<b>Resolución (→ B).</b> Nacieron en 2004 Laura (2004-03-15) y Paula (2004-09-30): 2 filas.
+
+<ul><li><b>A:</b> olvida una de las dos.</li><li><b>C:</b> las demás fechas son de 2005 o de 2003 y anteriores.</li><li><b>D:</b> las fechas se comparan con normalidad.</li></ul>
 
 ### 364
 Q: ¿Qué devuelve SELECT COUNT(CASE WHEN estado = 'cerrada' THEN 1 END) FROM encuesta en la base de ejemplo?
@@ -135,8 +192,11 @@ B) 0, porque el CASE no tiene ELSE.
 C) 3, porque el CASE sin ELSE da nulo en las encuestas no cerradas y COUNT ignora los nulos.
 D) Un error, porque COUNT no admite expresiones CASE.
 ANS: C
-EXP: Hay tres encuestas cerradas (1, 2 y 3). Para ellas el CASE devuelve 1; para las otras dos, al no haber ELSE, devuelve NULL. COUNT(expresión) solo cuenta los valores no nulos: 3 (C).
-(A) Eso haría COUNT(*), que cuenta filas. (B) La falta de ELSE solo afecta a las filas que no cumplen la condición. (D) Una función de agregación admite cualquier expresión, también un CASE.
+EXP: <b>Teoría.</b> <i>COUNT(expresión)</i> cuenta los valores <i>no nulos</i>. El CASE sin ELSE devuelve NULL cuando no se cumple la condición. Por eso COUNT(CASE WHEN condición THEN 1 END) cuenta las filas que la cumplen. Es otra forma de agregación condicional, equivalente a SUM(CASE … THEN 1 ELSE 0 END).
+
+<b>Resolución (→ C).</b> Las encuestas cerradas son la 1, la 2 y la 3, así que da 3. Las otras dos dan NULL y no cuentan.
+
+<ul><li><b>A:</b> sería COUNT(*).</li><li><b>B:</b> la falta de ELSE solo afecta a las filas que no cumplen.</li><li><b>D:</b> COUNT admite cualquier expresión.</li></ul>
 
 ### 365
 Q: En la base de ejemplo, ¿qué devuelve SELECT MAX(f_nac) FROM estudiante?
@@ -145,8 +205,11 @@ B) Un error, porque MAX solo admite números.
 C) El número 7.
 D) 2005-01-20, la fecha más reciente, la de Núria Vives.
 ANS: D
-EXP: MAX admite también fechas y devuelve la mayor, es decir, la más reciente: 2005-01-20, de Núria Vives, la estudiante más joven (D).
-(A) 2001-05-12 (Quim Ferrer) es la fecha mínima, la que daría MIN. (B) MIN, MAX y COUNT admiten también cadenas y fechas; SUM y AVG solo números. (C) 7 es el número de estudiantes, lo que daría COUNT(*).
+EXP: <b>Teoría.</b> <i>MIN, MAX y COUNT admiten también fechas</i> y cadenas. Con fechas, MAX devuelve la <i>más reciente</i> y MIN la más antigua. SUM y AVG solo admiten números.
+
+<b>Resolución (→ D).</b> La fecha más reciente es 2005-01-20, la de Núria Vives.
+
+<ul><li><b>A:</b> es la fecha mínima, la que daría MIN.</li><li><b>B:</b> MAX admite fechas.</li><li><b>C:</b> es el número de filas.</li></ul>
 
 ### 366
 Q: En la base de ejemplo, ¿qué devuelve SELECT nombre FROM profesor p WHERE EXISTS (SELECT 1 FROM profesor x WHERE x.id_jefe = p.id_prof)?
@@ -155,8 +218,11 @@ B) Los profesores que son jefes de alguien: Ana Ferrer y Marta Gil.
 C) Todos los profesores, porque SELECT 1 siempre devuelve una fila.
 D) Ninguno, porque una tabla no puede consultarse a sí misma.
 ANS: B
-EXP: La subconsulta, correlacionada, busca profesores cuyo id_jefe sea el del profesor exterior. Son jefes Ana Ferrer (de Lluís Soler y Jordi Vidal) y Marta Gil (de Carla Mora) (B).
-(A) Serían los que tienen id_jefe no nulo, otra pregunta distinta. (C) EXISTS solo es verdadero si la subconsulta devuelve alguna fila, y SELECT 1 no cambia eso. (D) Con alias distintos, una tabla puede usarse dentro de su propia subconsulta.
+EXP: <b>Teoría.</b> <i>EXISTS</i> con una subconsulta <i>correlacionada</i> se evalúa una vez por cada fila exterior y es verdadero si la subconsulta devuelve alguna fila. Una tabla puede consultarse a sí misma con dos alias distintos. Aquí se busca, para cada profesor p, si existe otro profesor x cuyo jefe sea p.
+
+<b>Resolución (→ B).</b> Ana (id 1) es jefa de 2 y de 6. Marta (id 3) es jefa de 5. Salen Ana Ferrer y Marta Gil.
+
+<ul><li><b>A:</b> son los que tienen jefe, la pregunta contraria.</li><li><b>C:</b> EXISTS depende de que la subconsulta encuentre filas.</li><li><b>D:</b> con alias distintos sí se puede.</li></ul>
 
 ### 367
 Q: Las respuestas de la encuesta 3 son 5, 5, 4 y NULL. ¿Qué devuelve SUM(valor) OVER (PARTITION BY id_enc) en sus filas?
@@ -165,8 +231,11 @@ B) Una sola fila con 14.
 C) 5, 10, 14 y 14, acumulando.
 D) NULL en las cuatro filas, porque hay un nulo.
 ANS: A
-EXP: La función de ventana calcula la suma de la partición sin agrupar: conserva todas las filas y pone en cada una el total de su encuesta. SUM ignora el nulo: 5 + 5 + 4 = 14, repetido en las cuatro filas (A).
-(B) Una sola fila por encuesta es lo que daría GROUP BY. (C) El acumulado exigiría ORDER BY dentro del OVER. (D) Las funciones de agregación, también en ventana, ignoran los nulos.
+EXP: <b>Teoría.</b> Una función de ventana con <i>PARTITION BY sin ORDER BY</i> pone en <i>cada fila</i> el total de su partición. <i>No reduce filas</i>, a diferencia de GROUP BY, y sigue ignorando los nulos.
+
+<b>Resolución (→ A).</b> 5 + 5 + 4 = 14, con el nulo ignorado, repetido en las 4 filas.
+
+<ul><li><b>B:</b> una fila por grupo es lo que daría GROUP BY.</li><li><b>C:</b> el acumulado exigiría ORDER BY.</li><li><b>D:</b> SUM ignora el nulo.</li></ul>
 
 ### 368
 Q: Se aplica NTILE(2) OVER (ORDER BY nia) a los 7 estudiantes. ¿Cómo quedan los grupos?
@@ -175,8 +244,11 @@ B) Siete grupos de una fila.
 C) Un grupo de 4 filas y otro de 3.
 D) Un grupo de 7 filas y otro vacío.
 ANS: C
-EXP: NTILE(n) reparte las filas en n grupos de tamaño lo más parecido posible. Siete filas en dos grupos solo pueden quedar en 4 y 3 (C).
-(A) Una fila no puede partirse. (B) Siete grupos los daría NTILE(7). (D) Dejar un grupo vacío no es el reparto más parecido posible.
+EXP: <b>Teoría.</b> <i>NTILE(n)</i> reparte las filas ordenadas en <i>n grupos de tamaño lo más parecido posible</i>. Si no salen exactos, los primeros grupos llevan una fila más. NTILE(4) da cuartiles.
+
+<b>Resolución (→ C).</b> 7 filas entre 2 grupos: 4 y 3.
+
+<ul><li><b>A:</b> las filas no se parten.</li><li><b>B:</b> eso sería NTILE(7).</li><li><b>D:</b> no es un reparto equilibrado.</li></ul>
 
 ### 369
 Q: Las respuestas de la encuesta 1, por id_resp, valen 4, 5, 3 y NULL. ¿Qué devuelve SUM(valor) OVER (ORDER BY id_resp)?
@@ -185,8 +257,13 @@ B) 12 en las cuatro filas.
 C) 4, 5, 3 y NULL.
 D) 4, 9, 12 y 12.
 ANS: D
-EXP: Con un agregado y ORDER BY en el OVER se obtiene un acumulado. Fila a fila: 4; 4 + 5 = 9; 9 + 3 = 12; y en la última, SUM ignora el nulo, así que el acumulado sigue en 12 (D).
-(A) El nulo no anula la suma de las filas anteriores: SUM ignora los nulos. (B) El total en todas las filas se obtendría sin ORDER BY en el OVER. (C) Son los valores originales, sin acumular.
+EXP: <b>Teoría.</b> Un agregado con <i>ORDER BY dentro del OVER</i> calcula un <i>acumulado</i> hasta la fila actual. SUM ignora los nulos, así que en una fila con valor nulo el acumulado se queda igual.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Fila 1: 4.</li><li>Fila 2: 4 + 5 = 9.</li><li>Fila 3: 9 + 3 = 12.</li><li>Fila 4: valor nulo, el acumulado sigue en 12.</li></ol>
+
+<ul><li><b>A:</b> el nulo no anula el acumulado.</li><li><b>B:</b> sería el resultado sin ORDER BY.</li><li><b>C:</b> son los valores sin acumular.</li></ul>
 
 ### 370
 Q: En la base de ejemplo, ¿cuántas filas devuelve SELECT nia FROM estudiante WHERE COALESCE(email, 'sin correo') = 'sin correo'?
@@ -195,8 +272,11 @@ B) 2.
 C) 7.
 D) 1.
 ANS: B
-EXP: COALESCE devuelve el primer argumento no nulo. Para Núria Vives (1003) y Quim Ferrer (1006), que no tienen correo, devuelve 'sin correo'; para los demás, su correo. Cumplen la igualdad 2 filas (B).
-(A) COALESCE es una expresión escalar y puede usarse en el WHERE. (C) Los estudiantes con correo devuelven su dirección, que no es 'sin correo'. (D) Son dos los estudiantes sin correo.
+EXP: <b>Teoría.</b> <i>COALESCE</i> devuelve el primer argumento no nulo. Es una expresión escalar, así que puede usarse en SELECT, WHERE, ORDER BY… COALESCE(email, 'sin correo') = 'sin correo' equivale aquí a email IS NULL.
+
+<b>Resolución (→ B).</b> Sin correo están 1003 y 1006: 2 filas.
+
+<ul><li><b>A:</b> COALESCE puede usarse en el WHERE.</li><li><b>C:</b> los demás devuelven su correo.</li><li><b>D:</b> son dos, no uno.</li></ul>
 
 ### 371
 Q: En la base de ejemplo hay 5 encuestas, una en borrador. ¿Qué devuelve SELECT COUNT(NULLIF(estado, 'borrador')) FROM encuesta?
@@ -205,8 +285,11 @@ B) 5.
 C) 1.
 D) 4.
 ANS: D
-EXP: NULLIF(a, b) devuelve NULL si a = b, y a en otro caso. Para la encuesta en borrador da NULL; para las otras cuatro, su estado. COUNT(expresión) no cuenta el nulo: 4 (D).
-(B) Es COUNT(*), que cuenta todas las filas. (C) Sería contar solo las encuestas en borrador. (A) COUNT nunca devuelve NULL: como mínimo, 0.
+EXP: <b>Teoría.</b> <i>NULLIF(a, b)</i> convierte en NULL el valor que coincide con b. Combinado con COUNT(expresión), que ignora los nulos, cuenta las filas cuyo valor no es b. COUNT nunca devuelve NULL: como mínimo, 0.
+
+<b>Resolución (→ D).</b> La encuesta en borrador pasa a NULL. Se cuentan las otras 4.
+
+<ul><li><b>A:</b> COUNT no devuelve NULL.</li><li><b>B:</b> es COUNT(*).</li><li><b>C:</b> son las que están en borrador.</li></ul>
 
 ### 372
 Q: ¿Cuántas filas devuelve SELECT SUBSTRING(cod FROM 1 FOR 3), COUNT(*) FROM asignatura GROUP BY SUBSTRING(cod FROM 1 FOR 3)?
@@ -215,8 +298,11 @@ B) 3.
 C) 4: DER, MAT, MCD y PSI.
 D) 1.
 ANS: C
-EXP: SUBSTRING(cod FROM 1 FOR 3) toma los tres primeros caracteres del código: MAT (MAT101, MAT102), PSI (PSI101, PSI102), DER (DER101, DER102) y MCD (MCD101). Se forma un grupo por cada prefijo distinto: 4 filas (C).
-(A) Se agrupa por el prefijo, no por el código completo. (B) Olvida el prefijo MCD de Minería de Datos. (D) Una sola fila saldría sin GROUP BY.
+EXP: <b>Teoría.</b> Se puede agrupar por una <i>expresión</i>, no solo por una columna. Se forma un grupo por cada valor distinto de la expresión. SUBSTRING(c FROM 1 FOR 3) toma los tres primeros caracteres.
+
+<b>Resolución (→ C).</b> Los prefijos son MAT (2 asignaturas), PSI (2), DER (2) y MCD (1). Son 4 grupos.
+
+<ul><li><b>A:</b> agrupa por el código completo.</li><li><b>B:</b> olvida MCD.</li><li><b>D:</b> sería el resultado sin GROUP BY.</li></ul>
 
 ### 373
 Q: En la base de ejemplo, PSI101 la cursan 1001, 1003 y 1004, y PSI102, 1003 y 1004. ¿Cuántas filas devuelve la intersección de los nia de ambas asignaturas?
@@ -225,8 +311,15 @@ B) 3.
 C) 1.
 D) 2.
 ANS: D
-EXP: INTERSECT devuelve las filas que están en las dos consultas: 1003 (Núria Vives) y 1004 (Òscar Blasco). Son 2 filas (D).
-(A) Sería UNION ALL: 3 + 2 filas. (B) Sería UNION, que elimina los repetidos: 1001, 1003 y 1004. (C) Sería EXCEPT en el sentido de PSI101 menos PSI102: solo 1001.
+EXP: <b>Teoría.</b> Con los conjuntos {1001, 1003, 1004} y {1003, 1004}:
+UNION ALL los apila (3 + 2 = 5);
+UNION quita duplicados (3);
+<i>INTERSECT</i> da los <i>comunes</i>;
+EXCEPT da los de la primera que no están en la segunda.
+
+<b>Resolución (→ D).</b> Los comunes son 1003 y 1004: 2.
+
+<ul><li><b>A:</b> es UNION ALL.</li><li><b>B:</b> es UNION.</li><li><b>C:</b> es PSI101 EXCEPT PSI102.</li></ul>
 
 ### 374
 Q: Las 5 encuestas tienen en total 13 respuestas, y la encuesta 5 no tiene ninguna. ¿Cuántas filas devuelve SELECT * FROM encuesta e LEFT JOIN respuesta r ON r.id_enc = e.id_enc?
@@ -235,8 +328,11 @@ B) 14.
 C) 18.
 D) 65.
 ANS: B
-EXP: LEFT JOIN devuelve las parejas (P) más las filas de la izquierda sin pareja (I). Las 13 respuestas emparejan con su encuesta, y la encuesta 5 aparece una vez con nulos: 13 + 1 = 14 (B).
-(A) Es el INNER JOIN, que pierde la encuesta sin respuestas. (C) Suma las filas de las dos tablas, lo que no corresponde a ninguna combinación. (D) Es el producto cartesiano, 5 · 13.
+EXP: <b>Teoría.</b> LEFT JOIN = P + I: las parejas más las filas de la izquierda sin pareja, que aparecen una vez con nulos en las columnas de la derecha. Cada fila de la derecha aparece tantas veces como parejas tenga.
+
+<b>Resolución (→ B).</b> P = 13, porque cada respuesta tiene su encuesta. I = 1, la encuesta 5. Total: 14.
+
+<ul><li><b>A:</b> es el INNER.</li><li><b>C:</b> suma las dos tablas.</li><li><b>D:</b> es el producto cartesiano, \( 5 \cdot 13 \).</li></ul>
 
 ### 375
 Q: Las encuestas cerradas (1, 2 y 3) tienen respuestas válidas que suman 35, con 9 valores no nulos y 2 nulos. ¿Qué devuelve SELECT AVG(r.valor) FROM encuesta e JOIN respuesta r ON r.id_enc = e.id_enc WHERE e.estado = 'cerrada'?
@@ -245,5 +341,10 @@ B) Aproximadamente 3,18.
 C) 35.
 D) 11.
 ANS: A
-EXP: La combinación y el WHERE dejan las 11 respuestas de las encuestas cerradas. AVG ignora los 2 nulos: 35 / 9 ≈ 3,89 (A).
-(B) Es 35/11: dividir también entre los nulos equivaldría a SUM/COUNT(*). (C) Es la suma, no la media. (D) Es el número de filas, lo que daría COUNT(*).
+EXP: <b>Teoría.</b> Primero se combinan las tablas y se filtra con el WHERE. Después se agrega, y AVG ignora los nulos.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Las encuestas cerradas son la 1, la 2 y la 3. Tienen 11 respuestas, 2 de ellas nulas.</li><li>La suma de los valores no nulos es 35, sobre 9 valores.</li><li>\( 35/9 \approx 3{,}89 \).</li></ol>
+
+<ul><li><b>B:</b> 35/11 incluye los nulos.</li><li><b>C:</b> es la suma.</li><li><b>D:</b> es el número de filas.</li></ul>

@@ -5,8 +5,11 @@ B) Que el programa se guarda en la misma memoria que los datos.
 C) Que los datos se representan en decimal.
 D) Que no existe memoria volátil.
 ANS: B
-EXP: Es el concepto de programa almacenado: instrucciones y datos comparten memoria, codificados en binario (B).
-Un mismo procesador ejecuta distintos programas (A); la codificación es binaria (C); la memoria principal sí es volátil (D).
+EXP: <b>Teoría.</b> La arquitectura de <i>Von Neumann</i> (1945) se basa en el <i>programa almacenado</i>: las instrucciones se guardan <i>en la misma memoria que los datos</i>, codificadas en binario. Sus componentes son la CPU (unidad de control, ALU y registros), la memoria, la entrada y salida, y los buses.
+
+<b>Por qué la B.</b> Programa y datos comparten la misma memoria.
+
+<ul><li><b>A:</b> un mismo procesador ejecuta muchos programas.</li><li><b>C:</b> la codificación es binaria.</li><li><b>D:</b> la RAM es volátil.</li></ul>
 
 ### 102
 Q: ¿Cuál es el orden del ciclo de instrucción del procesador?
@@ -15,8 +18,15 @@ B) Decodificación, búsqueda, ejecución.
 C) Búsqueda, ejecución, decodificación.
 D) Búsqueda, decodificación, ejecución.
 ANS: D
-EXP: Se lee la instrucción, se interpreta y se realiza: fetch, decode, execute (D).
-No se puede ejecutar lo que aún no se ha leído (A), ni decodificar antes de buscar (B), ni ejecutar antes de decodificar (C).
+EXP: <b>Teoría.</b> El procesador repite sin parar el <i>ciclo de instrucción</i>:
+<i>búsqueda</i>: lee la instrucción a la que apunta el contador de programa;
+<i>decodificación</i>: la unidad de control averigua qué operación es;
+<i>ejecución</i>: la realiza y actualiza el contador de programa.
+En inglés: fetch, decode, execute.
+
+<b>Por qué la D.</b> Búsqueda, decodificación y ejecución.
+
+<ul><li><b>A:</b> no se puede ejecutar lo que aún no se ha leído.</li><li><b>B:</b> no se puede decodificar antes de buscar.</li><li><b>C:</b> no se puede ejecutar antes de decodificar.</li></ul>
 
 ### 103
 Q: ¿Qué es el firmware?
@@ -25,8 +35,11 @@ B) Un virus que ataca la memoria.
 C) La parte física del ordenador.
 D) Un programa de contabilidad.
 ANS: A
-EXP: Es un caso intermedio entre hardware y software, como la BIOS o UEFI (A).
-No es un programa malicioso (B); la parte física (C) es el hardware; la contabilidad (D) es software de aplicación.
+EXP: <b>Teoría.</b> El <i>hardware</i> es la parte física y el <i>software</i>, la lógica: los programas y sus datos. A medio camino está el <i>firmware</i>: <i>software grabado en memoria no volátil</i> del propio dispositivo, como la BIOS o UEFI de un PC.
+
+<b>Por qué la A.</b> Es software grabado en memoria no volátil.
+
+<ul><li><b>B:</b> el firmware no es un virus.</li><li><b>C:</b> la parte física es el hardware.</li><li><b>D:</b> un programa de contabilidad es software de aplicación.</li></ul>
 
 ### 104
 Q: ¿Qué característica tiene la memoria RAM?
@@ -35,8 +48,11 @@ B) Solo permite el acceso secuencial.
 C) Es volátil y de acceso directo.
 D) Forma parte de la unidad de control.
 ANS: C
-EXP: Pierde su contenido al apagarse y cada celda tiene una dirección (C).
-Conservar los datos (A) es propio de la memoria secundaria; el acceso no es secuencial (B); la unidad de control (D) está en la CPU.
+EXP: <b>Teoría.</b> La <i>memoria principal</i> (RAM) guarda los programas en ejecución y sus datos. Es <i>volátil</i>, porque se borra al apagar el equipo. Y es de <i>acceso directo</i>, porque cada celda tiene una dirección. Lo que se quiere conservar se guarda en la memoria secundaria, como los discos.
+
+<b>Por qué la C.</b> Es volátil y de acceso directo.
+
+<ul><li><b>A:</b> conservar los datos es propio de la memoria secundaria.</li><li><b>B:</b> el acceso no es secuencial.</li><li><b>D:</b> la unidad de control está en la CPU.</li></ul>
 
 ### 105
 Q: ¿Qué relación hay entre las instrucciones de ensamblador y las de lenguaje máquina?
@@ -45,8 +61,14 @@ B) En general, una a una.
 C) Ninguna; el ensamblador no se traduce.
 D) Muchas de ensamblador equivalen a una de máquina.
 ANS: B
-EXP: Cada mnemónico se corresponde con una instrucción de máquina (B).
-Una a muchas (A) es la relación de los lenguajes de alto nivel; el ensamblador sí se traduce (C); la relación inversa (D) no se da.
+EXP: <b>Teoría.</b> Niveles de lenguaje:
+<i>lenguaje máquina</i>: binario, el único que entiende el procesador;
+<i>ensamblador</i>: <i>mnemónicos</i> como MOV, en general <i>uno a uno</i> con las instrucciones de máquina, y necesita traducirse;
+<i>alto nivel</i>: cada instrucción equivale a muchas de máquina.
+
+<b>Por qué la B.</b> En general, una a una.
+
+<ul><li><b>A:</b> esa relación es la de los lenguajes de alto nivel.</li><li><b>C:</b> el ensamblador sí se traduce.</li><li><b>D:</b> la relación es justo la inversa.</li></ul>
 
 ### 106
 Q: ¿Cuál fue el primer lenguaje de alto nivel?
@@ -55,8 +77,11 @@ B) Java.
 C) C.
 D) Fortran.
 ANS: D
-EXP: Fortran, de 1957, se considera el primer lenguaje de alto nivel (D).
-Pascal (A) y C (C) son de los años setenta, y Java (B), de los noventa.
+EXP: <b>Teoría.</b> Los lenguajes de <i>tercera generación</i> son de alto nivel y procedimentales: se indica paso a paso cómo resolver el problema. Ejemplos: Fortran, COBOL, BASIC, Pascal, C, Java y Python. <i>Fortran (1957)</i> fue el primer lenguaje de alto nivel.
+
+<b>Por qué la D.</b> Fortran.
+
+<ul><li><b>A:</b> Pascal es posterior.</li><li><b>B:</b> Java también.</li><li><b>C:</b> C también.</li></ul>
 
 ### 107
 Q: ¿A qué generación de lenguajes pertenece el ensamblador?
@@ -65,8 +90,16 @@ B) A la primera.
 C) A la tercera.
 D) A la cuarta.
 ANS: A
-EXP: La 2GL es la de los lenguajes ensambladores, con mnemónicos (A).
-La primera (B) es el lenguaje máquina; la tercera (C), los lenguajes de alto nivel procedimentales; la cuarta (D), los no procedimentales, como SQL.
+EXP: <b>Teoría.</b> Generaciones de lenguajes:
+<i>1GL</i>: lenguaje máquina;
+<i>2GL</i>: <i>ensambladores</i>, con mnemónicos;
+<i>3GL</i>: alto nivel procedimental (C, Python);
+<i>4GL</i>: no procedimentales, se indica qué se quiere (SQL, SAS);
+5GL: se asocia con Prolog.
+
+<b>Por qué la A.</b> La segunda.
+
+<ul><li><b>B:</b> la primera es el lenguaje máquina.</li><li><b>C:</b> la tercera es la de alto nivel.</li><li><b>D:</b> la cuarta es la de SQL y similares.</li></ul>
 
 ### 108
 Q: ¿Qué fase de la compilación comprueba que no se sume un número con una fecha?
@@ -75,8 +108,15 @@ B) El análisis sintáctico.
 C) El análisis semántico.
 D) La optimización.
 ANS: C
-EXP: La compatibilidad de tipos es una comprobación de significado: análisis semántico (C).
-El léxico (A) forma los tokens; el sintáctico (B) comprueba la gramática; la optimización (D) mejora el código intermedio.
+EXP: <b>Teoría.</b> Fases de análisis de un compilador:
+<i>léxico</i>: forma los tokens y elimina espacios y comentarios;
+<i>sintáctico</i>: comprueba la gramática y construye el árbol;
+<i>semántico</i>: comprueba el <i>sentido</i>, es decir, que las variables estén declaradas, que los <i>tipos sean compatibles</i> y que el número de argumentos sea correcto.
+Regla para recordar todas las fases: L-S-S / I-O-O.
+
+<b>Por qué la C.</b> Es una compatibilidad de tipos, así que la comprueba el análisis semántico.
+
+<ul><li><b>A:</b> el léxico forma tokens.</li><li><b>B:</b> el sintáctico comprueba la gramática.</li><li><b>D:</b> la optimización mejora el código.</li></ul>
 
 ### 109
 Q: ¿Qué guarda la tabla de símbolos de un compilador?
@@ -85,8 +125,11 @@ B) Cada identificador con su tipo, su ámbito y su dirección.
 C) El código ejecutable.
 D) Los comentarios del programa.
 ANS: B
-EXP: La usan todas las fases para consultar los datos de cada identificador (B).
-Los errores (A) los trata el gestor de errores; el ejecutable (C) lo genera el enlazador; los comentarios (D) se eliminan en el análisis léxico.
+EXP: <b>Teoría.</b> Todas las fases del compilador usan dos elementos comunes. La <i>tabla de símbolos</i> anota <i>cada identificador con su tipo, su ámbito y su dirección</i>. El <i>gestor de errores</i> informa de los problemas e intenta seguir para encontrar más.
+
+<b>Por qué la B.</b> Identificador, tipo, ámbito y dirección.
+
+<ul><li><b>A:</b> los mensajes de error son cosa del gestor de errores.</li><li><b>C:</b> el ejecutable lo genera el enlazador.</li><li><b>D:</b> los comentarios se eliminan en el análisis léxico.</li></ul>
 
 ### 110
 Q: ¿Qué hace el cargador (loader)?
@@ -95,8 +138,11 @@ B) Une los módulos objeto.
 C) Detecta los errores lógicos.
 D) Copia el ejecutable del disco a la memoria y le cede el control.
 ANS: D
-EXP: Es la parte del sistema operativo que pone el programa en memoria para ejecutarlo (D).
-Traducir (A) corresponde al compilador; unir módulos (B), al enlazador; los errores lógicos (C) se buscan con pruebas y depuración.
+EXP: <b>Teoría.</b> La cadena completa es: fuente → <i>compilador</i> → objeto → <i>enlazador</i>, que une los módulos con las bibliotecas → ejecutable → <i>cargador</i>. El cargador forma parte del sistema operativo: <i>copia el ejecutable del disco a la memoria</i>, ajusta las direcciones y <i>le cede el control</i>.
+
+<b>Por qué la D.</b> Lleva el ejecutable a la memoria y le cede el control.
+
+<ul><li><b>A:</b> traducir es tarea del compilador.</li><li><b>B:</b> unir módulos es tarea del enlazador.</li><li><b>C:</b> los errores lógicos se buscan con pruebas.</li></ul>
 
 ### 111
 Q: ¿Qué es la compilación JIT?
@@ -105,8 +151,11 @@ B) La compilación para un procesador distinto del propio.
 C) La traducción de un lenguaje de alto nivel a otro.
 D) La comprobación previa de la sintaxis.
 ANS: A
-EXP: Just in time: la máquina virtual compila sobre la marcha las partes más usadas del bytecode (A).
-Compilar para otra plataforma (B) es la compilación cruzada; traducir entre lenguajes de alto nivel (C), la transpilación; la sintaxis (D) se comprueba en el análisis.
+EXP: <b>Teoría.</b> En el <i>modelo mixto</i>, el programa se compila a <i>bytecode</i> y lo ejecuta una máquina virtual. La compilación <i>JIT</i> (just in time) traduce a código máquina real, <i>durante la ejecución</i>, los fragmentos más usados. Otros términos: el <i>compilador cruzado</i> genera código para otra plataforma; el <i>transpilador</i> traduce de un lenguaje de alto nivel a otro.
+
+<b>Por qué la A.</b> Compila sobre la marcha los fragmentos más usados.
+
+<ul><li><b>B:</b> eso es la compilación cruzada.</li><li><b>C:</b> eso es la transpilación.</li><li><b>D:</b> eso es el análisis sintáctico.</li></ul>
 
 ### 112
 Q: ¿Cuál es el inconveniente principal de un intérprete frente a un compilador?
@@ -115,8 +164,11 @@ B) Genera ejecutables demasiado grandes.
 C) La ejecución suele ser más lenta, porque traduce mientras ejecuta.
 D) Solo funciona en una plataforma.
 ANS: C
-EXP: Cada ejecución exige traducir de nuevo, lo que resta velocidad (C).
-La interactividad (A) es su ventaja; no genera ejecutables (B); el mismo código fuente funciona donde haya intérprete (D).
+EXP: <b>Teoría.</b> El <i>intérprete</i> traduce y ejecuta instrucción a instrucción, sin generar un ejecutable. Ventajas: interactividad y portabilidad, porque el mismo fuente funciona donde haya intérprete. Inconveniente: <i>es más lento</i>, porque traduce cada vez; un bucle de 1.000 vueltas se traduce 1.000 veces.
+
+<b>Por qué la C.</b> La ejecución es más lenta.
+
+<ul><li><b>A:</b> la interactividad es una ventaja del intérprete.</li><li><b>B:</b> el intérprete no genera ejecutables.</li><li><b>D:</b> su ventaja es justamente la portabilidad.</li></ul>
 
 ### 113
 Q: ¿Cuántos bytes tiene un kibibyte (KiB)?
@@ -125,8 +177,14 @@ B) 1024.
 C) 512.
 D) 8192.
 ANS: B
-EXP: El prefijo binario kibi equivale a 2¹⁰ = 1024 (B).
-1000 (A) es un kilobyte decimal (kB); 512 (C) es 2⁹; 8192 (D) son los bits de un KiB.
+EXP: <b>Teoría.</b> Hay dos tipos de prefijos:
+decimales (SI): 1 <i>kB</i> = 10³ = 1.000 bytes;
+binarios (IEC): 1 <i>KiB</i> = 2¹⁰ = <i>1.024 bytes</i>.
+Por tradición, a menudo se dice «1 KB = 1.024 bytes». Si una pregunta distingue entre kB y KiB, la respuesta rigurosa es la de los prefijos.
+
+<b>Por qué la B.</b> 1.024 bytes.
+
+<ul><li><b>A:</b> 1.000 bytes es un kB.</li><li><b>C:</b> 512 es 2⁹.</li><li><b>D:</b> 8.192 son los bits de un KiB.</li></ul>
 
 ### 114
 Q: ¿Cuál es el valor decimal de \(\text{1F}_{16}\)?
@@ -135,8 +193,11 @@ B) 25.
 C) 115.
 D) 31.
 ANS: D
-EXP: 1·16 + 15 = 31 (D).
-16 (A) olvida la F; 25 (B) toma la F como 9; 115 (C) yuxtapone 1 y 15 en lugar de aplicar los pesos.
+EXP: <b>Teoría.</b> En base 16, cada cifra tiene un peso: 16⁰ = 1, 16¹ = 16, 16² = 256… Las letras valen A = 10, B = 11, C = 12, D = 13, E = 14 y F = 15. El valor es la suma de cada cifra por su peso.
+
+<b>Resolución (→ D).</b> \( 1 \cdot 16 + 15 \cdot 1 = 31 \).
+
+<ul><li><b>A:</b> no suma la F.</li><li><b>B:</b> toma la F como si valiera 9.</li><li><b>C:</b> junta 1 y 15 sin aplicar los pesos.</li></ul>
 
 ### 115
 Q: ¿Cuál es el valor octal de \(110101_2\)?
@@ -145,8 +206,11 @@ B) 35.
 C) 53.
 D) 311.
 ANS: A
-EXP: Se agrupan de tres en tres: 110 = 6 y 101 = 5, es decir, \(65_8\) (A).
-35 (B) corresponde a 11 0101 en hexadecimal; 53 (C) es el valor en decimal; 311 (D) resulta de agrupar de dos en dos.
+EXP: <b>Teoría.</b> Para pasar de binario a octal, se forman <i>grupos de 3 bits</i> desde la derecha, porque 2³ = 8. Cada grupo se convierte en una cifra octal. Para pasar a hexadecimal, los grupos son de 4 bits, porque 2⁴ = 16.
+
+<b>Resolución (→ A).</b> 110 | 101 → 6 | 5 → \( 65_8 \).
+
+<ul><li><b>B:</b> es el resultado en hexadecimal.</li><li><b>C:</b> es el valor en decimal.</li><li><b>D:</b> agrupa de 2 en 2.</li></ul>
 
 ### 116
 Q: ¿Cuál es el resultado de \(1011_2 + 0110_2\)?
@@ -155,8 +219,16 @@ B) \(11101_2\)
 C) \(10001_2\)
 D) \(10011_2\)
 ANS: C
-EXP: 11 + 6 = 17, que en binario es 10001 (C).
-1101 (A) vale 13, resultado de ignorar los acarreos; 11101 (B) vale 29; 10011 (D) vale 19.
+EXP: <b>Teoría.</b> Reglas de la suma binaria:
+0 + 0 = 0;
+0 + 1 = 1;
+1 + 1 = 10, es decir, se escribe 0 y se lleva 1;
+1 + 1 + 1 = 11.
+Para comprobar el resultado, se pasa todo a decimal.
+
+<b>Resolución (→ C).</b> \( 1011_2 = 11 \) y \( 0110_2 = 6 \). Su suma es 17, y \( 17 = 16 + 1 = 10001_2 \).
+
+<ul><li><b>A:</b> vale 13, porque ignora los acarreos.</li><li><b>B:</b> vale 29.</li><li><b>D:</b> vale 19.</li></ul>
 
 ### 117
 Q: ¿Cuántos bits dedica a la mantisa el formato de simple precisión de IEEE 754?
@@ -165,8 +237,14 @@ B) 23.
 C) 32.
 D) 52.
 ANS: B
-EXP: Los 32 bits se reparten en 1 de signo, 8 de exponente y 23 de mantisa (B).
-8 (A) son los del exponente; 32 (C), el total; 52 (D), los de la mantisa en doble precisión.
+EXP: <b>Teoría.</b> La norma <i>IEEE 754</i> guarda cada número como signo, exponente sesgado y mantisa:
+<i>simple precisión</i>: 32 bits = 1 de signo + 8 de exponente (sesgo 127) + <i>23 de mantisa</i>;
+<i>doble precisión</i>: 64 bits = 1 + 11 (sesgo 1023) + 52.
+El «1,» inicial de la mantisa no se guarda.
+
+<b>Por qué la B.</b> 23 bits.
+
+<ul><li><b>A:</b> 8 son los bits del exponente.</li><li><b>C:</b> 32 es el total.</li><li><b>D:</b> 52 es la mantisa en doble precisión.</li></ul>
 
 ### 118
 Q: En la norma IEEE 754, ¿qué representa NaN?
@@ -175,8 +253,15 @@ B) El valor más grande posible.
 C) Un dato ausente en una tabla.
 D) El resultado de una operación indefinida, como 0/0.
 ANS: D
-EXP: Not a Number: el resultado de operaciones sin sentido numérico (D).
-Existe el cero negativo (A), pero es otro valor; el mayor valor (B) es infinito o el máximo representable; el dato ausente (C) es NA o NULL, un concepto distinto.
+EXP: <b>Teoría.</b> IEEE 754 reserva varios valores especiales:
++∞ y −∞, por ejemplo al dividir un real entre cero;
+<i>NaN</i> (Not a Number), resultado de <i>operaciones indefinidas</i> como 0/0 o ∞ − ∞;
+dos ceros, +0 y −0.
+No hay que confundir NaN con el valor ausente (NA en R, NULL en SQL).
+
+<b>Por qué la D.</b> Es el resultado de una operación indefinida.
+
+<ul><li><b>A:</b> −0 es otro valor especial.</li><li><b>B:</b> lo más parecido sería ∞.</li><li><b>C:</b> un dato ausente es NA o NULL.</li></ul>
 
 ### 119
 Q: ¿Cuál es el valor decimal de \(0{,}11_2\)?
@@ -185,8 +270,11 @@ B) 0,11.
 C) 0,3.
 D) 0,5.
 ANS: A
-EXP: Los pesos a la derecha de la coma son 0,5 y 0,25, que suman 0,75 (A).
-0,11 (B) lee el número como si fuera decimal; 0,3 (C) convierte los dos unos en 3 y les pone coma; 0,5 (D) solo cuenta la primera cifra.
+EXP: <b>Teoría.</b> A la derecha de la coma, los pesos binarios son potencias negativas de 2: 2⁻¹ = 0,5, 2⁻² = 0,25, 2⁻³ = 0,125… El valor se obtiene sumando los pesos de las posiciones que tienen un 1.
+
+<b>Resolución (→ A).</b> \( 0{,}5 + 0{,}25 = 0{,}75 \).
+
+<ul><li><b>B:</b> lee el número como si fuera decimal.</li><li><b>C:</b> convierte «11» en un 3.</li><li><b>D:</b> solo cuenta la primera cifra.</li></ul>
 
 ### 120
 Q: ¿Qué diferencia hay entre Unicode y UTF-8?
@@ -195,8 +283,11 @@ B) Unicode es una fuente tipográfica.
 C) Unicode asigna un número a cada carácter; UTF-8 es una forma de guardarlo en bytes.
 D) UTF-8 solo incluye el alfabeto inglés.
 ANS: C
-EXP: Unicode es el catálogo, y UTF-8, una de sus codificaciones, con 1 a 4 bytes por carácter (C).
-No son sinónimos (A) ni se trata de tipos de letra (B); el alfabeto inglés con 128 caracteres (D) es ASCII.
+EXP: <b>Teoría.</b> <i>Unicode</i> es un <i>catálogo</i> que asigna un número, el punto de código, a cada carácter. <i>UTF-8</i> es una <i>forma de guardarlo en bytes</i>: usa de 1 a 4 bytes y es compatible con ASCII. Por ejemplo, la ñ es U+00F1 y en UTF-8 ocupa dos bytes, C3 B1. ASCII, en cambio, tiene 7 bits y 128 caracteres, sin ñ.
+
+<b>Por qué la C.</b> Unicode es el catálogo y UTF-8, la codificación.
+
+<ul><li><b>A:</b> no son sinónimos.</li><li><b>B:</b> no son tipos de letra.</li><li><b>D:</b> el que se limita al alfabeto inglés es ASCII.</li></ul>
 
 ### 121
 Q: Un CSV muestra «MatemÃ¡ticas» en lugar de «Matemáticas». ¿Cuál es la causa?
@@ -205,8 +296,11 @@ B) Un fichero UTF-8 se ha leído con una codificación de un byte, como Latin-1.
 C) El fichero está cifrado.
 D) Un error del teclado.
 ANS: B
-EXP: La á ocupa dos bytes en UTF-8 y, al leerse de uno en uno, aparecen dos caracteres extraños (B).
-No hay daño (A) ni cifrado (C), porque el resto del texto es correcto; el síntoma no depende del teclado (D).
+EXP: <b>Teoría.</b> En UTF-8, las letras con tilde y la ñ ocupan <i>2 bytes</i>. <i>Latin-1</i> (ISO 8859-1) usa 1 byte por carácter. Si se lee UTF-8 como Latin-1, cada byte se muestra como un carácter, y aparece una <i>«Ã» seguida de otro signo</i>. La solución es indicar la codificación correcta al leer el fichero.
+
+<b>Por qué la B.</b> Se ha leído UTF-8 como Latin-1.
+
+<ul><li><b>A:</b> el resto del texto se ve bien, así que el fichero no está dañado.</li><li><b>C:</b> el fichero no está cifrado.</li><li><b>D:</b> el teclado no tiene nada que ver.</li></ul>
 
 ### 122
 Q: En una encuesta, 'Z' aparece antes que 'a' al ordenar por código ASCII. ¿Por qué?
@@ -215,8 +309,11 @@ B) Porque ASCII ordena de mayor a menor.
 C) Porque 'a' no existe en ASCII.
 D) Porque las mayúsculas tienen códigos menores que las minúsculas.
 ANS: D
-EXP: 'Z' es 90 y 'a' es 97: todas las mayúsculas van antes (D).
-La Z no es vocal (A); la ordenación es ascendente por código (B); 'a' sí pertenece a ASCII (C).
+EXP: <b>Teoría.</b> Valores ASCII que conviene recordar: '0' = 48, 'A' = 65, 'a' = 97 y el espacio = 32. Las <i>mayúsculas van antes que las minúsculas</i>, y entre una mayúscula y su minúscula hay 32 posiciones. Por eso, al ordenar por código, «Zaragoza» queda antes que «alicante».
+
+<b>Resolución (→ D).</b> 'Z' = 65 + 25 = 90, que es menor que 'a' = 97.
+
+<ul><li><b>A:</b> la Z no es una vocal.</li><li><b>B:</b> la ordenación es ascendente.</li><li><b>C:</b> la 'a' sí está en ASCII.</li></ul>
 
 ### 123
 Q: ¿Qué es una constante en un programa?
@@ -225,8 +322,11 @@ B) Un valor escrito directamente en el código, sin nombre.
 C) Una variable global.
 D) Una variable que se incrementa en 1.
 ANS: A
-EXP: Se define una vez y mantiene su valor, como NOTA_CORTE = 5 (A).
-Un valor sin nombre (B) es un literal; una variable global (C) puede cambiar; la que se incrementa en 1 (D) es un contador.
+EXP: <b>Teoría.</b> Una <i>constante</i> es un <i>dato con nombre cuyo valor no puede cambiar</i> durante la ejecución, como PI o NOTA_CORTE = 5. Hace el código más legible y permite cambiar el valor en un solo sitio. No hay que confundirla con un literal, que es un valor escrito tal cual, sin nombre.
+
+<b>Por qué la A.</b> Tiene nombre y su valor no cambia.
+
+<ul><li><b>B:</b> eso es un literal.</li><li><b>C:</b> una variable global sí puede cambiar.</li><li><b>D:</b> eso es un contador.</li></ul>
 
 ### 124
 Q: ¿Qué identificador NO es válido en la mayoría de los lenguajes?
@@ -235,8 +335,11 @@ B) _nota
 C) 2nota
 D) notaFinal
 ANS: C
-EXP: Un identificador no puede empezar por una cifra (C).
-Puede contener cifras después (A), empezar por guion bajo (B) y combinar mayúsculas y minúsculas (D).
+EXP: <b>Teoría.</b> Regla casi universal para los <i>identificadores</i>: empiezan por <i>letra o guion bajo</i> y siguen con letras, cifras o guiones bajos. No pueden contener espacios ni coincidir con una palabra reservada. El análisis léxico rechaza los nombres mal formados, como 2nota.
+
+<b>Por qué la C.</b> Empieza por una cifra.
+
+<ul><li><b>A:</b> las cifras se admiten después de la primera letra.</li><li><b>B:</b> se puede empezar por guion bajo.</li><li><b>D:</b> se pueden combinar mayúsculas y minúsculas.</li></ul>
 
 ### 125
 Q: ¿Cuál es el uso de una variable bandera (flag)?
@@ -245,5 +348,11 @@ B) Guardar la dirección de otro dato.
 C) Contar las vueltas de un bucle.
 D) Recordar, con un valor lógico, si ha ocurrido algo.
 ANS: D
-EXP: Es un interruptor: encontrado ← verdadero (D).
-Sumar cantidades (A) es función de un acumulador; guardar una dirección (B), de un puntero; contar vueltas (C), de un contador.
+EXP: <b>Teoría.</b> Variables con un papel típico:
+<i>contador</i>: suma una cantidad fija, por ejemplo i ← i + 1;
+<i>acumulador</i>: suma cantidades variables;
+<i>bandera</i> o interruptor: variable <i>lógica que recuerda si algo ha ocurrido</i>, por ejemplo encontrado ← verdadero.
+
+<b>Por qué la D.</b> Es una bandera.
+
+<ul><li><b>A:</b> eso es un acumulador.</li><li><b>B:</b> eso es un puntero.</li><li><b>C:</b> eso es un contador.</li></ul>

@@ -5,8 +5,11 @@ B) Se borra la profesora, y también Lluís Soler y Jordi Vidal, en cascada.
 C) La sentencia se rechaza, porque la clave ajena reflexiva id_jefe tiene la acción por defecto, NO ACTION, y hay profesores que la referencian.
 D) Se borra la profesora y el id_jefe de Lluís Soler y Jordi Vidal se pone a NULL.
 ANS: C
-EXP: Si no se escribe nada, la acción referencial es NO ACTION: la operación sobre el padre se rechaza si quedan hijas que lo referencian. Aunque las asignaturas tengan SET NULL, la clave ajena reflexiva id_jefe sigue teniendo NO ACTION y la profesora 1 es jefa de los profesores 2 y 6. Como una fila incumple las restricciones, la sentencia completa falla y no cambia nada (C).
-(A) Sería el efecto si solo existiera la clave ajena de asignatura; la de id_jefe impide el borrado. (B) CASCADE no se ha declarado en id_jefe. (D) SET NULL tampoco se ha declarado en id_jefe.
+EXP: <b>Teoría.</b> Cada clave ajena tiene su propia acción referencial. <i>Si no se escribe ninguna, es NO ACTION</i>: se rechaza el borrado del padre si quedan hijas. Basta que una sola clave ajena lo impida para que la <i>sentencia completa falle</i> y no cambie nada, aunque otras tengan SET NULL o CASCADE.
+
+<b>Resolución (→ C).</b> Por asignatura.id_prof (SET NULL) el borrado se permitiría. Por profesor.id_jefe (NO ACTION), la 1 es jefa de 2 y de 6, así que se rechaza. Gana el rechazo.
+
+<ul><li><b>A:</b> ignora la clave ajena id_jefe.</li><li><b>B:</b> CASCADE no está declarado.</li><li><b>D:</b> SET NULL no está declarado en id_jefe.</li></ul>
 
 ### 377
 Q: En la base de ejemplo, encuesta tiene la restricción UNIQUE (cod, curso_acad) y ya existe la encuesta 1 de MAT101 para 2025-26. ¿Qué ocurre con INSERT INTO encuesta (id_enc, cod, curso_acad) VALUES (6, 'MAT101', '2025-26')?
@@ -15,8 +18,11 @@ B) Se acepta, porque el id_enc 6 no existe.
 C) Se acepta y la nueva encuesta queda con estado nulo.
 D) Se acepta y sustituye a la encuesta 1.
 ANS: A
-EXP: El UNIQUE (cod, curso_acad) se declaró para que hubiera una encuesta por asignatura y curso: la combinación MAT101 / 2025-26 ya existe, así que la inserción se rechaza (A).
-(B) La clave primaria no se repite, pero la restricción UNIQUE sobre la combinación sí se incumple. (C) Además, la columna estado tomaría su DEFAULT 'borrador', no un nulo. (D) Un INSERT nunca sustituye filas existentes; eso sería un MERGE.
+EXP: <b>Teoría.</b> Un <i>UNIQUE</i> sobre varias columnas impide repetir la <i>combinación</i> de valores, aunque cada valor por separado pueda repetirse. UNIQUE (cod, curso_acad) significa «una encuesta por asignatura y curso». La clave primaria es otra restricción distinta.
+
+<b>Por qué la A.</b> La combinación MAT101 / 2025-26 ya existe.
+
+<ul><li><b>B:</b> la clave primaria no se repite, pero el UNIQUE sí falla.</li><li><b>C:</b> además, estado tomaría el valor 'borrador'.</li><li><b>D:</b> un INSERT no sustituye filas.</li></ul>
 
 ### 378
 Q: En la base de ejemplo, la columna estado de encuesta tiene CHECK (estado IN ('borrador', 'abierta', 'cerrada')). ¿Qué ocurre con INSERT INTO encuesta VALUES (6, 'PSI102', '2025-26', 'pendiente')?
@@ -25,8 +31,11 @@ B) Se acepta con el estado 'borrador', el valor por defecto.
 C) Se acepta y el estado queda nulo.
 D) Se rechaza, porque la condición del CHECK es falsa para 'pendiente'.
 ANS: D
-EXP: Un CHECK rechaza la fila cuando la condición es falsa. 'pendiente' no está en la lista, así que estado IN (…) es falso y la inserción falla (D).
-(A) Es al revés: el CHECK acepta las condiciones desconocidas y rechaza las falsas. (B) El DEFAULT solo se aplica cuando el INSERT no menciona la columna. (C) El gestor no convierte un valor no válido en nulo: rechaza la sentencia.
+EXP: <b>Teoría.</b> <i>CHECK rechaza solo si la condición es falsa</i>. Si es verdadera o desconocida, por ejemplo con un nulo, la acepta. El DEFAULT solo se aplica cuando la columna no se menciona. Un valor no válido no se transforma: la sentencia se rechaza.
+
+<b>Por qué la D.</b> 'pendiente' IN (…) es falso.
+
+<ul><li><b>A:</b> CHECK rechaza las condiciones falsas, no las desconocidas.</li><li><b>B:</b> la columna sí se menciona.</li><li><b>C:</b> el valor no se convierte en nulo.</li></ul>
 
 ### 379
 Q: Se ejecuta UPDATE asignatura SET id_prof = (SELECT id_prof FROM profesor WHERE nombre = 'Jordi Vidal') WHERE cod = 'DER102'. Antes, Jordi Vidal (profesor 6) era el único profesor sin asignaturas y DER102 no tenía profesor. ¿Cuántos profesores quedan sin asignaturas?
@@ -35,8 +44,11 @@ B) 0.
 C) 2.
 D) Ninguno, porque la sentencia da error al usar una subconsulta en el SET.
 ANS: B
-EXP: La subconsulta escalar devuelve 6, y DER102 pasa a tener como profesor a Jordi Vidal. Como él era el único sin asignaturas, ya no queda ningún profesor sin asignaturas (B).
-(A) Jordi Vidal deja de estar sin asignaturas. (C) Nadie más ha perdido su asignatura. (D) El tema admite que el valor del SET venga de una subconsulta, con este mismo ejemplo.
+EXP: <b>Teoría.</b> En UPDATE, el valor del SET puede venir de una <i>subconsulta escalar</i>, por ejemplo para buscar un identificador por su nombre. Si la subconsulta devuelve una fila, se asigna ese valor.
+
+<b>Resolución (→ B).</b> La subconsulta devuelve 6, y DER102 pasa a tener a Jordi Vidal como profesor. Él era el único sin asignaturas, así que ya no queda ninguno.
+
+<ul><li><b>A:</b> Jordi Vidal ya tiene asignatura.</li><li><b>C:</b> nadie ha perdido la suya.</li><li><b>D:</b> el SET admite subconsultas.</li></ul>
 
 ### 380
 Q: En la base de ejemplo, ¿cuántas matrículas tienen una nota superior a la media de su propia asignatura, con WHERE m.nota > (SELECT AVG(x.nota) FROM matricula x WHERE x.cod = m.cod)? (Medias: DER101 5,5; DER102 6,0; MAT101 6,25; MAT102 7,0; PSI101 7,83; PSI102 6,5.)
@@ -45,8 +57,13 @@ B) 6.
 C) 4.
 D) 10.
 ANS: C
-EXP: Es una subconsulta correlacionada: compara cada nota con la media de su asignatura. Superan la suya 8,5 en MAT101, 9,5 y 9,0 en PSI101 y 7,5 en DER101: 4 filas. Las asignaturas con una sola nota (DER102, MAT102, PSI102) no pueden superar su propia media (C).
-(A) Son las 5 que superan la media general (6,65), otra consulta del tema. (B) No coincide con el número de notas que superan la media de su asignatura. (D) Son todas las notas no nulas.
+EXP: <b>Teoría.</b> Una subconsulta <i>correlacionada</i> se evalúa para cada fila exterior: aquí calcula la media de la asignatura de cada matrícula. Una nota nunca supera la media de un grupo en el que es la única nota. Las notas nulas no cumplen nota &gt; …
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>MAT101 (media 6,25): supera 8,5.</li><li>PSI101 (7,83): superan 9,5 y 9,0.</li><li>DER101 (5,5): supera 7,5.</li><li>DER102, MAT102 y PSI102 tienen una sola nota: ninguna supera su media. Total: 4.</li></ol>
+
+<ul><li><b>A:</b> son las que superan la media general.</li><li><b>B:</b> no corresponde.</li><li><b>D:</b> son todas las notas no nulas.</li></ul>
 
 ### 381
 Q: Las notas de MAT101 son 8,5 y 4,0, sin nulos. ¿Cuántas matrículas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT101')?
@@ -55,8 +72,11 @@ B) 8: las mayores que 4,0.
 C) 0.
 D) 2: las notas 9,5 y 9,0.
 ANS: D
-EXP: Si la lista no está vacía ni contiene nulos, x > ALL (…) equivale a ser mayor que el máximo. El máximo de MAT101 es 8,5, y solo lo superan 9,5 y 9,0: 2 filas (D).
-(B) Ser mayor que el mínimo es lo que haría > ANY. (C) La lista no está vacía ni tiene nulos, así que la condición funciona con normalidad. (A) 8,5 no es mayor que 8,5.
+EXP: <b>Teoría.</b> Si la lista no está vacía ni contiene nulos, x &gt; ALL (lista) equivale a <i>x &gt; máximo de la lista</i>, y x &gt; ANY a x &gt; mínimo. La desigualdad es estricta: un valor igual al máximo no cumple.
+
+<b>Resolución (→ D).</b> El máximo de MAT101 es 8,5. Lo superan 9,5 y 9,0: 2 filas.
+
+<ul><li><b>A:</b> 8,5 no es mayor que 8,5.</li><li><b>B:</b> es &gt; ANY, mayor que el mínimo.</li><li><b>C:</b> la lista es normal y sí hay notas que cumplen.</li></ul>
 
 ### 382
 Q: Las notas de MAT102 son 7,0 y NULL. ¿Cuántas filas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT102')?
@@ -65,8 +85,11 @@ B) 10: todas las notas no nulas.
 C) 1: la nota 9,5.
 D) 0: la comparación con el nulo es desconocida y la condición nunca llega a ser verdadera.
 ANS: D
-EXP: > ALL exige que la comparación se cumpla con todos los valores. Con el NULL, nota > NULL es desconocida, y TRUE AND UNKNOWN = UNKNOWN; el WHERE descarta la fila. Por eso las equivalencias con el máximo solo valen si la lista no contiene nulos (D).
-(A) Sería el resultado si la lista no tuviera el nulo. (B) Ni siquiera sin el nulo pasarían todas. (C) Tampoco la nota más alta supera un valor desconocido.
+EXP: <b>Teoría.</b> x &gt; ALL (lista) equivale a un AND de comparaciones. Si la lista contiene un NULL, la comparación x &gt; NULL es desconocida, y <i>V AND D = D</i>. Por eso la condición <i>nunca es verdadera</i>. Las equivalencias con el máximo y el mínimo solo valen sin nulos.
+
+<b>Resolución (→ D).</b> Para cualquier nota: (nota &gt; 7,0) AND desconocido da, como mucho, desconocido. Resultado: 0 filas.
+
+<ul><li><b>A:</b> sería el resultado sin el nulo.</li><li><b>B:</b> tampoco pasarían todas sin el nulo.</li><li><b>C:</b> ni la nota más alta supera un valor desconocido.</li></ul>
 
 ### 383
 Q: Con el CASE del tema (nulo → 'No presentado'; ≥ 9 → 'Sobresaliente'; ≥ 7 → 'Notable'; ≥ 5 → 'Aprobado'; en otro caso, 'Suspenso'), ¿cuántas de las 12 matrículas se califican 'Aprobado'? (Notas no nulas: 8,5; 7,0; 9,5; 4,0; 9,0; 6,5; 5,0; 7,5; 6,0; 3,5.)
@@ -75,8 +98,11 @@ B) 3.
 C) 5.
 D) 2.
 ANS: B
-EXP: CASE devuelve el resultado de la primera condición verdadera. Llegan a 'Aprobado' las notas que no alcanzan 7 pero sí 5: 6,5, 5,0 y 6,0. Son 3 (B).
-(A) 8 son todas las notas de al menos 5, pero las de 7 o más se quedan en 'Notable' o 'Sobresaliente'. (C) No coincide con ningún tramo. (D) Son las notas inferiores a 5, que reciben 'Suspenso'.
+EXP: <b>Teoría.</b> CASE devuelve el resultado de la <i>primera condición verdadera</i>, en orden. Las condiciones funcionan como tramos: una nota llega a 'Aprobado' solo si no ha entrado en los WHEN anteriores, es decir, si es al menos 5 pero menor que 7.
+
+<b>Resolución (→ B).</b> Notas entre 5 y 7, sin llegar a 7: 6,5, 5,0 y 6,0. Son 3.
+
+<ul><li><b>A:</b> incluye las de Notable y Sobresaliente.</li><li><b>C:</b> no corresponde a ningún tramo.</li><li><b>D:</b> son los suspensos.</li></ul>
 
 ### 384
 Q: Las notas de PSI101 son 9,5, 9,0 y 5,0. ¿Qué devuelve SELECT ROUND(AVG(nota), 1) FROM matricula WHERE cod = 'PSI101'?
@@ -85,8 +111,11 @@ B) 23,5.
 C) 7,8.
 D) 8.
 ANS: C
-EXP: La media es 23,5 / 3 = 7,833…; ROUND(…, 1) la redondea a un decimal: 7,8 (C).
-(A) 7,83 es el redondeo a dos decimales, el que usa el tema con ROUND(AVG(nota), 2). (B) 23,5 es la suma. (D) Sería el redondeo a cero decimales.
+EXP: <b>Teoría.</b> <i>ROUND(x, d)</i> redondea x a d decimales. El tema usa ROUND(AVG(nota), 2) para mostrar las medias con dos decimales. Con d = 1 queda un decimal y con d = 0 un entero.
+
+<b>Resolución (→ C).</b> \( 23{,}5/3 = 7{,}833… \). Redondeado a 1 decimal: 7,8.
+
+<ul><li><b>A:</b> es el redondeo a 2 decimales.</li><li><b>B:</b> es la suma.</li><li><b>D:</b> es el redondeo a 0 decimales.</li></ul>
 
 ### 385
 Q: Se calcula ROW_NUMBER() OVER (PARTITION BY id_tit ORDER BY f_nac) sobre los estudiantes. En la titulación 3 están Paula Martí (2004-09-30) y Quim Ferrer (2001-05-12). ¿Quién recibe el número 1?
@@ -95,8 +124,11 @@ B) Paula Martí, porque aparece antes en la tabla.
 C) Los dos, porque ROW_NUMBER repite números.
 D) Nadie: ROW_NUMBER necesita GROUP BY.
 ANS: A
-EXP: PARTITION BY id_tit numera cada titulación por separado, y ORDER BY f_nac ordena de la fecha más antigua a la más reciente. En la titulación 3, la más antigua es la de Quim Ferrer (2001-05-12): recibe el 1 (A).
-(B) El orden de la tabla no importa: manda el ORDER BY del OVER. (C) ROW_NUMBER da números distintos incluso ante empates. (D) Las funciones de ventana no necesitan GROUP BY.
+EXP: <b>Teoría.</b> <i>ROW_NUMBER() OVER (PARTITION BY p ORDER BY o)</i> vuelve a empezar en 1 en cada partición y numera según el orden indicado. No repite números y no necesita GROUP BY. Las fechas en orden ascendente van de la más antigua a la más reciente.
+
+<b>Por qué la A.</b> Dentro de la titulación 3, la fecha más antigua es la de Quim (2001).
+
+<ul><li><b>B:</b> el orden físico de la tabla no importa.</li><li><b>C:</b> ROW_NUMBER no repite números.</li><li><b>D:</b> no necesita GROUP BY.</li></ul>
 
 ### 386
 Q: ¿Cuántas matrículas devuelve la consulta que busca las de asignaturas de una titulación distinta de la del estudiante: … JOIN estudiante e ON e.nia = m.nia WHERE e.id_tit <> (SELECT a.id_tit FROM asignatura a WHERE a.cod = m.cod)?
@@ -105,8 +137,11 @@ B) 12.
 C) 2.
 D) 1: la de Laura Pons, de Matemáticas, en PSI101.
 ANS: D
-EXP: La subconsulta escalar correlacionada da la titulación de cada asignatura. Todas las matrículas son de la titulación del estudiante salvo la de Laura Pons (titulación 1) en PSI101 (titulación 2), uno de los «casos raros» del tema: 1 fila (D).
-(A) Olvida precisamente ese caso. (B) Serían todas las matrículas. (C) Rosa Navarro, sin titulación, no tiene matrículas, así que no añade ninguna fila.
+EXP: <b>Teoría.</b> Una subconsulta escalar correlacionada puede ir en el WHERE y compararse con una columna. Aquí obtiene la titulación de la asignatura de cada matrícula. El JOIN con estudiante solo incluye a quienes tienen matrículas.
+
+<b>Resolución (→ D).</b> Solo hay un caso de asignatura de otra titulación: Laura Pons (titulación 1) en PSI101 (titulación 2). 1 fila.
+
+<ul><li><b>A:</b> olvida el caso de Laura.</li><li><b>B:</b> serían todas las matrículas.</li><li><b>C:</b> Rosa no tiene matrículas y no aporta filas.</li></ul>
 
 ### 387
 Q: ¿Cuántas filas devuelve FROM matricula m JOIN asignatura a ON a.cod = m.cod JOIN titulacion t ON t.id_tit = a.id_tit WHERE t.rama = 'Salud'?
@@ -115,8 +150,13 @@ B) 5.
 C) 2.
 D) 7.
 ANS: B
-EXP: La única titulación de la rama Salud es el Grado en Psicología, con PSI101 (3 matrículas: 1001, 1003 y 1004) y PSI102 (2: 1003 y 1004). Son 5 filas (B).
-(A) Solo cuenta PSI101. (C) Solo cuenta PSI102, o las dos asignaturas. (D) No hay más matrículas de asignaturas de Psicología.
+EXP: <b>Teoría.</b> Las combinaciones se encadenan: para unir 3 tablas hacen falta al menos 2 condiciones. El filtro del WHERE sobre la tabla del extremo, titulacion, se aplica a todas las filas combinadas.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>La rama Salud corresponde a la titulación 2, Psicología.</li><li>Sus asignaturas son PSI101 y PSI102.</li><li>Matrículas: 3 en PSI101 y 2 en PSI102, en total 5.</li></ol>
+
+<ul><li><b>A:</b> solo cuenta PSI101.</li><li><b>C:</b> solo cuenta PSI102.</li><li><b>D:</b> no hay más matrículas de Psicología.</li></ul>
 
 ### 388
 Q: ¿Cuántas filas devuelve la autocombinación FROM profesor p JOIN profesor q ON p.departamento = q.departamento AND p.id_prof < q.id_prof? (Estadística: profesores 1, 2 y 6; Psicología: 3 y 5; Derecho Civil: 4.)
@@ -125,8 +165,11 @@ B) 9.
 C) 4.
 D) 3.
 ANS: C
-EXP: Cada fila es una pareja de profesores del mismo departamento, contada una sola vez gracias a p.id_prof < q.id_prof. Estadística da 3 parejas (1-2, 1-6, 2-6); Psicología, 1 (3-5); Derecho Civil, ninguna. Total: 4 (C).
-(A) Sería el resultado con p.id_prof <> q.id_prof: cada pareja aparecería dos veces, una en cada sentido. (B) No corresponde a las parejas posibles. (D) Olvida la pareja de Psicología.
+EXP: <b>Teoría.</b> En una autocombinación para formar <i>parejas</i>, la condición p.id &lt; q.id hace que cada pareja salga <i>una sola vez</i> y evita emparejar una fila consigo misma. Con &lt;&gt; cada pareja saldría dos veces. Un grupo de n elementos forma \( n(n-1)/2 \) parejas.
+
+<b>Resolución (→ C).</b> Estadística, con 3 profesores: \( 3 \cdot 2/2 = 3 \). Psicología, con 2: 1. Derecho Civil, con 1: 0. Total: 4.
+
+<ul><li><b>A:</b> sería con &lt;&gt;, cada pareja dos veces.</li><li><b>B:</b> no corresponde.</li><li><b>D:</b> olvida Psicología.</li></ul>
 
 ### 389
 Q: Se define WITH media_asig AS (SELECT cod, AVG(nota) AS media FROM matricula GROUP BY cod) y se cuentan las filas con media < (SELECT AVG(media) FROM media_asig). Las medias son 5,5; 6,0; 6,25; 7,0; 7,83 y 6,5, y su media es 6,51. ¿Cuántas cumplen la condición?
@@ -135,8 +178,11 @@ B) 2.
 C) 4.
 D) 3.
 ANS: C
-EXP: La CTE se usa dos veces: como origen y dentro de la subconsulta que calcula la media de medias (6,51). Quedan por debajo 5,5, 6,0, 6,25 y 6,5: 4 asignaturas (C).
-(B) Son las que quedan por encima (7,0 y 7,83), como en el ejemplo del tema. (A) Son todas las asignaturas con matrículas. (D) Olvida que 6,5 también es menor que 6,51.
+EXP: <b>Teoría.</b> Una <i>CTE</i> puede usarse <i>varias veces</i> en la misma sentencia: como tabla principal y dentro de una subconsulta. Así se calcula la media de las medias y se compara cada grupo con ella.
+
+<b>Resolución (→ C).</b> Las medias por debajo de 6,51 son 5,5, 6,0, 6,25 y 6,5: 4.
+
+<ul><li><b>A:</b> son todas las asignaturas.</li><li><b>B:</b> son las que quedan por encima.</li><li><b>D:</b> olvida que 6,5 es menor que 6,51.</li></ul>
 
 ### 390
 Q: Se ejecuta el MERGE del tema (MERGE INTO estudiante … USING carga_matricula … ON (d.nia = o.nia) WHEN MATCHED THEN UPDATE … WHEN NOT MATCHED THEN INSERT …). La carga contiene a 1007, que ya existe, y a 1008, que no existe. ¿Qué ocurre?
@@ -145,8 +191,11 @@ B) Solo se actualiza 1007, porque MERGE no inserta.
 C) La sentencia falla, porque 1007 ya existe.
 D) 1007 se actualiza (email e id_tit) y 1008 se inserta.
 ANS: D
-EXP: MERGE compara destino y origen: las filas que coinciden se modifican y las que no, se insertan (upsert). 1007 coincide y se actualiza; 1008 no coincide y se inserta (D).
-(A) Las filas que coinciden se modifican, no se insertan de nuevo. (B) La rama WHEN NOT MATCHED inserta. (C) Que una fila ya exista es justo el caso que MERGE resuelve con la actualización.
+EXP: <b>Teoría.</b> <i>MERGE</i> compara el destino con el origen mediante la condición ON. Las filas que coinciden (WHEN MATCHED) se actualizan y las que no (WHEN NOT MATCHED) se insertan. Es un upsert en una sola sentencia.
+
+<b>Por qué la D.</b> 1007 coincide y se actualiza; 1008 no coincide y se inserta.
+
+<ul><li><b>A:</b> la fila que coincide no se inserta otra vez.</li><li><b>B:</b> MERGE también inserta.</li><li><b>C:</b> es justo el caso que MERGE resuelve.</li></ul>
 
 ### 391
 Q: Las encuestas de la base son de MAT101, MAT102, PSI101, DER101 y MCD101. ¿Cuántas filas inserta INSERT INTO encuesta (id_enc, cod, curso_acad) SELECT 5 + ROW_NUMBER() OVER (ORDER BY a.cod), a.cod, '2025-26' FROM asignatura a WHERE NOT EXISTS (SELECT 1 FROM encuesta e WHERE e.cod = a.cod)?
@@ -155,8 +204,11 @@ B) 2: DER102 y PSI102, con estado 'borrador'.
 C) 5, una por encuesta existente.
 D) Ninguna, porque INSERT no admite SELECT.
 ANS: B
-EXP: NOT EXISTS deja las asignaturas sin encuesta: DER102 y PSI102. Se insertan con id_enc 6 y 7, y el estado, que no se menciona, toma su DEFAULT 'borrador', como en el resultado del tema (B).
-(A) Las asignaturas que ya tienen encuesta no pasan el filtro. (C) El SELECT parte de asignatura, no de encuesta. (D) INSERT … SELECT copia filas de otras tablas sin VALUES.
+EXP: <b>Teoría.</b> INSERT … SELECT copia el resultado de una consulta, sin VALUES. Con NOT EXISTS se insertan solo las filas que faltan. ROW_NUMBER sirve para generar identificadores consecutivos. Las columnas no mencionadas toman su DEFAULT.
+
+<b>Resolución (→ B).</b> Las asignaturas sin encuesta son DER102 y PSI102. Se insertan con id 6 y 7 y estado 'borrador'.
+
+<ul><li><b>A:</b> las asignaturas con encuesta no pasan el filtro.</li><li><b>C:</b> el SELECT parte de asignatura.</li><li><b>D:</b> INSERT sí admite SELECT.</li></ul>
 
 ### 392
 Q: Se ejecuta ALTER TABLE encuesta ADD COLUMN canal VARCHAR(10) DEFAULT 'web' sobre la tabla, que ya tiene 5 filas. ¿Qué valor toma canal en esas filas?
@@ -165,8 +217,11 @@ B) La sentencia falla, porque la tabla tiene filas.
 C) 'web' en todas.
 D) 'web' solo en las encuestas cerradas.
 ANS: C
-EXP: Al añadir una columna, las filas ya existentes reciben NULL o, si se indica, el valor DEFAULT. Aquí se indica DEFAULT 'web', así que las 5 filas lo toman (C).
-(A) Sería el resultado sin DEFAULT. (B) Lo que no se puede añadir a una tabla con filas es una columna NOT NULL sin valor por defecto; esta tiene DEFAULT. (D) El DEFAULT no depende de los valores de otras columnas.
+EXP: <b>Teoría.</b> Con ADD COLUMN, las filas existentes reciben el <i>DEFAULT</i> si se indica y, si no, NULL. Por eso una columna NOT NULL solo puede añadirse a una tabla con filas si tiene DEFAULT.
+
+<b>Por qué la C.</b> Las 5 filas toman 'web'.
+
+<ul><li><b>A:</b> sería el resultado sin DEFAULT.</li><li><b>B:</b> la columna no es NOT NULL y además tiene DEFAULT.</li><li><b>D:</b> el DEFAULT no depende de otras columnas.</li></ul>
 
 ### 393
 Q: Una columna se declara CHAR(6) y se guarda en ella el valor 'MAT1'. ¿Qué ocurre?
@@ -175,8 +230,11 @@ B) Ocupa solo 4 caracteres.
 C) Se rechaza, porque el valor no mide exactamente 6.
 D) Se completa con ceros a la izquierda.
 ANS: A
-EXP: CHAR(n) es de longitud fija: si el valor es más corto, se rellena con espacios a la derecha; CHAR(10) ocupa siempre 10 caracteres (A).
-(B) Ocupar solo lo que mide el valor es lo propio de VARCHAR. (C) Los valores más cortos se admiten y se rellenan. (D) El relleno es con espacios, no con ceros.
+EXP: <b>Teoría.</b> <i>CHAR(n)</i> es de <i>longitud fija</i>: si el valor es más corto, se <i>rellena con espacios a la derecha</i> hasta n caracteres. Es adecuado para códigos de longitud constante. VARCHAR(n) es variable y ocupa solo lo que mide el valor, con un máximo de n.
+
+<b>Por qué la A.</b> 'MAT1' se guarda con dos espacios a la derecha.
+
+<ul><li><b>B:</b> eso es VARCHAR.</li><li><b>C:</b> los valores cortos se admiten.</li><li><b>D:</b> el relleno es con espacios, no con ceros.</li></ul>
 
 ### 394
 Q: El tema calcula ROUND(nota - AVG(nota) OVER (PARTITION BY cod), 2) en PSI101, cuya media es 7,83. ¿Qué valor obtiene la matrícula de 1004, con un 5,0?
@@ -185,8 +243,11 @@ B) 7,83.
 C) −2,25.
 D) −2,83.
 ANS: D
-EXP: La ventana pone en cada fila la media de su asignatura sin agruparlas, y la expresión resta: 5,0 − 7,83 = −2,83, el valor que muestra el resultado del tema (D).
-(A) Tiene el signo cambiado: la nota está por debajo de la media. (B) Es la media de la asignatura, no la diferencia. (C) −2,25 es la diferencia de 1002 en MAT101 (4,0 − 6,25).
+EXP: <b>Teoría.</b> Una función de ventana puede formar parte de una <i>expresión</i>. nota − AVG(nota) OVER (PARTITION BY cod) da la desviación de cada nota respecto a la media de su asignatura, sin agrupar filas. El signo negativo indica que la nota está por debajo de la media.
+
+<b>Resolución (→ D).</b> \( 5{,}0 - 7{,}83 = -2{,}83 \).
+
+<ul><li><b>A:</b> tiene el signo cambiado.</li><li><b>B:</b> es la media.</li><li><b>C:</b> corresponde a 1002 en MAT101.</li></ul>
 
 ### 395
 Q: En la sintaxis del TCL, ¿qué hace COMMIT WORK?
@@ -195,8 +256,11 @@ B) Lo mismo que COMMIT: WORK es una palabra opcional, y la sentencia confirma lo
 C) Abre una transacción de trabajo.
 D) Marca un punto de guardado llamado WORK.
 ANS: B
-EXP: La tabla del TCL escribe COMMIT [WORK] y ROLLBACK [WORK]: WORK va entre corchetes, es decir, es opcional. COMMIT confirma: los cambios son permanentes y visibles para los demás (B).
-(A) Confirma todos los cambios pendientes de la transacción. (C) La transacción se inicia con START TRANSACTION (o BEGIN), o implícitamente. (D) Los puntos de guardado se crean con SAVEPOINT nombre.
+EXP: <b>Teoría.</b> En la notación de sintaxis, lo que va entre corchetes es <i>opcional</i>. Por eso COMMIT [WORK] y ROLLBACK [WORK] equivalen a COMMIT y ROLLBACK. COMMIT hace los cambios <i>permanentes y visibles</i> para los demás.
+
+<b>Por qué la B.</b> WORK es opcional, y COMMIT confirma.
+
+<ul><li><b>A:</b> confirma todos los cambios pendientes.</li><li><b>C:</b> la transacción se abre con START TRANSACTION.</li><li><b>D:</b> los puntos de guardado se crean con SAVEPOINT.</li></ul>
 
 ### 396
 Q: Como ningún SGBD implementa el estándar completo, la portabilidad de SQL es limitada. ¿Qué tipo de consulta funciona igual en todos los gestores, según el tema?
@@ -205,8 +269,11 @@ B) Las que usan funciones de fecha y de cadena.
 C) Una consulta sencilla del tipo SELECT … FROM … WHERE … GROUP BY.
 D) Los procedimientos escritos en el lenguaje procedimental del gestor.
 ANS: C
-EXP: El tema explica que la consecuencia práctica de los dialectos es la portabilidad limitada: una consulta sencilla (SELECT … FROM … WHERE … GROUP BY) funciona igual en todos los gestores, pero la forma de limitar filas, las funciones de fecha y de cadena o el lenguaje procedimental cambian de uno a otro (C).
-(A) Limitar filas es la cláusula con más variantes (FETCH FIRST, LIMIT, TOP, ROWNUM). (B) Las funciones de fecha y de cadena cambian según el gestor. (D) Cada gestor tiene su lenguaje procedimental (PL/SQL, Transact-SQL, PL/pgSQL…).
+EXP: <b>Teoría.</b> Desde SQL:1999, un producto conforme solo está obligado a cumplir el núcleo (Core SQL), así que la portabilidad es limitada. Lo <i>básico</i>, SELECT … FROM … WHERE … GROUP BY, funciona igual en todos los gestores. Varían la limitación de filas, las funciones de fecha y de cadena y el lenguaje procedimental.
+
+<b>Por qué la C.</b> La consulta básica.
+
+<ul><li><b>A:</b> limitar filas es lo que más varía.</li><li><b>B:</b> las funciones de fecha y cadena varían.</li><li><b>D:</b> cada gestor tiene su lenguaje procedimental.</li></ul>
 
 ### 397
 Q: ¿Qué parte de ALTER TABLE admite SQLite, según el tema?
@@ -215,8 +282,11 @@ B) Todas las formas del estándar.
 C) Solo ADD CONSTRAINT.
 D) Ninguna: en SQLite hay que borrar y recrear siempre la tabla.
 ANS: A
-EXP: El tema indica que SQLite solo admite una parte de ALTER TABLE: añadir, renombrar y eliminar columnas; no permite ADD CONSTRAINT (A).
-(B) Solo admite una parte. (C) Es precisamente ADD CONSTRAINT lo que no permite. (D) Sí admite esas tres operaciones sobre columnas.
+EXP: <b>Teoría.</b> SQLite tiene varias limitaciones respecto al estándar. Solo admite una parte de ALTER TABLE: <i>añadir, renombrar y eliminar columnas</i>, pero <i>no ADD CONSTRAINT</i>. Además, no comprueba las claves ajenas sin el PRAGMA y sus vistas son de solo lectura.
+
+<b>Por qué la A.</b> Columnas sí, ADD CONSTRAINT no.
+
+<ul><li><b>B:</b> solo admite una parte.</li><li><b>C:</b> ADD CONSTRAINT es justo lo que no admite.</li><li><b>D:</b> sí admite esas operaciones.</li></ul>
 
 ### 398
 Q: La consulta SELECT nombre, creditos * 25 AS horas FROM asignatura WHERE horas > 150 usa en el WHERE un alias del SELECT. ¿Cómo reaccionan los gestores, según el tema?
@@ -225,8 +295,11 @@ B) Todos la rechazan, también SQLite y Access.
 C) Solo la rechaza Access.
 D) Oracle, SQL Server y PostgreSQL dan error; SQLite, y Access pidiendo un parámetro, no avisan; el examen sigue el estándar, que la considera errónea.
 ANS: D
-EXP: En SQL estándar la consulta es errónea, porque el WHERE se evalúa antes que el SELECT y el alias todavía no existe. El tema añade que Oracle, SQL Server y PostgreSQL dan error, que algunos gestores permisivos (SQLite, y Access pidiendo un parámetro) no avisan, y que el examen sigue el estándar (D).
-(A) En el estándar el alias no existe aún al evaluar el WHERE. (B) SQLite y Access no avisan. (C) Access no da error: pide un parámetro.
+EXP: <b>Teoría.</b> En el estándar, el WHERE se evalúa antes que el SELECT, así que <i>no puede usar sus alias</i>: hay que repetir la expresión. Oracle, SQL Server y PostgreSQL dan error. SQLite, y Access pidiendo un parámetro, no avisan. <i>El examen sigue el estándar.</i>
+
+<b>Por qué la D.</b> Recoge el comportamiento de cada gestor.
+
+<ul><li><b>A:</b> en el estándar el alias aún no existe.</li><li><b>B:</b> SQLite y Access no avisan.</li><li><b>C:</b> Access pide un parámetro, no da error.</li></ul>
 
 ### 399
 Q: ¿Qué valores puede tomar la condición EXISTS (subconsulta)?
@@ -235,8 +308,11 @@ B) Solo verdadero o falso, nunca desconocido.
 C) El número de filas de la subconsulta.
 D) El primer valor devuelto por la subconsulta.
 ANS: B
-EXP: EXISTS es verdadero si la subconsulta devuelve al menos una fila, sea cual sea su contenido, y el tema precisa que solo puede ser verdadero o falso, nunca desconocido; por eso NOT EXISTS no sufre el problema de NOT IN con nulos (B).
-(A) Los nulos del contenido no afectan: solo importa si hay filas. (C) Devolver un número de filas es propio de COUNT. (D) EXISTS no devuelve valores de la subconsulta; por eso da igual escribir SELECT 1 o SELECT *.
+EXP: <b>Teoría.</b> <i>EXISTS</i> es verdadero si la subconsulta devuelve al menos una fila, sin importar su contenido, aunque tenga nulos. <i>Solo puede ser verdadero o falso</i>, nunca desconocido. Por eso NOT EXISTS es la alternativa segura a NOT IN cuando hay nulos.
+
+<b>Por qué la B.</b> Solo verdadero o falso.
+
+<ul><li><b>A:</b> los nulos del contenido no afectan.</li><li><b>C:</b> el número de filas lo da COUNT.</li><li><b>D:</b> EXISTS no devuelve valores.</li></ul>
 
 ### 400
 Q: ¿Cuál de estas sentencias del DCL está bien escrita?
@@ -245,5 +321,8 @@ B) GRANT SELECT ON encuesta FROM ana;
 C) REVOKE SELECT ON encuesta FROM ana;
 D) GRANT ana TO SELECT ON encuesta;
 ANS: C
-EXP: El tema recuerda que el orden es siempre GRANT … TO y REVOKE … FROM. REVOKE SELECT ON encuesta FROM ana retira a ana el permiso de consulta (C).
-(A) REVOKE se escribe con FROM, no con TO. (B) GRANT se escribe con TO, no con FROM. (D) Mezcla la concesión de un rol con la de un privilegio y altera el orden de la sintaxis.
+EXP: <b>Teoría.</b> Sintaxis del DCL: <i>GRANT</i> privilegio ON objeto <i>TO</i> usuario, y <i>REVOKE</i> privilegio ON objeto <i>FROM</i> usuario. Se concede «a» y se retira «de». Un rol se concede con GRANT rol TO usuario.
+
+<b>Por qué la C.</b> REVOKE … FROM.
+
+<ul><li><b>A:</b> REVOKE va con FROM.</li><li><b>B:</b> GRANT va con TO.</li><li><b>D:</b> el orden está alterado.</li></ul>

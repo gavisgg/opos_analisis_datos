@@ -5,8 +5,11 @@ B) Ninguno: el estándar los prohíbe.
 C) Uno solo, porque el índice agrupado determina el orden físico de las filas; los no agrupados pueden ser varios.
 D) Dos: uno ascendente y otro descendente.
 ANS: C
-EXP: El tema explica que un índice agrupado (clustered) determina el orden físico de las filas, por lo que solo puede haber uno por tabla; los no agrupados son estructuras separadas y puede haber varios (C).
-(A) Las filas solo pueden estar almacenadas físicamente en un orden. (B) El estándar no regula los índices, que pertenecen al nivel físico; no los prohíbe. (D) No hay dos órdenes físicos posibles a la vez.
+EXP: <b>Teoría.</b> Un <i>índice agrupado</i> (clustered) determina el <i>orden físico</i> de las filas en disco. Como las filas solo pueden estar guardadas en un orden, <i>solo puede haber uno por tabla</i>. Los índices no agrupados son estructuras separadas que apuntan a las filas, y puede haber varios.
+
+<b>Por qué la C.</b> Uno solo, porque fija el orden físico.
+
+<ul><li><b>A:</b> las filas solo tienen un orden físico.</li><li><b>B:</b> el estándar no regula los índices, pero no los prohíbe.</li><li><b>D:</b> no caben dos órdenes físicos a la vez.</li></ul>
 
 ### 327
 Q: La unidad de calidad define la tasa de rendimiento en una vista y todos los informes la consultan. ¿Qué utilidad de las vistas, según el tema, se aprovecha?
@@ -15,8 +18,11 @@ B) La materialización: la vista guarda el resultado y no se recalcula.
 C) La integridad referencial entre las tablas base.
 D) La aceleración de las inserciones.
 ANS: A
-EXP: Entre las utilidades de las vistas, el tema cita la seguridad, la simplicidad, la independencia lógica y la coherencia: un indicador (por ejemplo, la tasa de rendimiento) se define una sola vez y todos lo calculan igual (A).
-(B) Una vista ordinaria solo guarda la definición y se recalcula en cada uso; guardar el resultado es propio de la vista materializada. (C) La integridad referencial la garantizan las claves ajenas. (D) Las vistas no aceleran las inserciones.
+EXP: <b>Teoría.</b> Utilidades de las vistas: seguridad, simplicidad, independencia lógica y <i>coherencia</i>. Esta última significa que un indicador, como la tasa de rendimiento, <i>se define una sola vez</i> y todos lo calculan igual. Una vista ordinaria no guarda datos: se recalcula en cada uso.
+
+<b>Por qué la A.</b> Coherencia.
+
+<ul><li><b>B:</b> guardar el resultado es propio de la vista materializada.</li><li><b>C:</b> la integridad referencial la dan las claves ajenas.</li><li><b>D:</b> las vistas no aceleran las inserciones.</li></ul>
 
 ### 328
 Q: ¿Cómo pueden existir a la vez dos tablas llamadas encuesta en la misma base de datos?
@@ -25,8 +31,11 @@ B) Usando un índice único sobre el nombre de la tabla.
 C) Declarando una como vista materializada.
 D) Situándolas en esquemas distintos, como calidad.encuesta y pruebas.encuesta, porque la jerarquía del estándar es catálogo → esquema → objeto.
 ANS: D
-EXP: El esquema es un contenedor con nombre que agrupa objetos de un mismo propietario y permite que existan dos tablas con el mismo nombre en esquemas distintos, como calidad.encuesta y pruebas.encuesta; la jerarquía del estándar es catálogo → esquema → objeto (D).
-(A) El nombre es único dentro de cada esquema, no en todo el gestor. (B) Un índice actúa sobre los valores de las columnas, no sobre los nombres de las tablas. (C) Una vista materializada es un objeto más y tampoco podría repetir nombre en el mismo esquema.
+EXP: <b>Teoría.</b> Un <i>esquema</i> es un contenedor con nombre que agrupa los objetos de un propietario. Los nombres son únicos <i>dentro de cada esquema</i>, así que dos esquemas pueden tener tablas con el mismo nombre: calidad.encuesta y pruebas.encuesta. La jerarquía es catálogo → esquema → objeto.
+
+<b>Por qué la D.</b> En esquemas distintos.
+
+<ul><li><b>A:</b> la unicidad es por esquema.</li><li><b>B:</b> un índice trabaja con valores, no con nombres de tablas.</li><li><b>C:</b> tampoco podría repetir nombre en el mismo esquema.</li></ul>
 
 ### 329
 Q: ¿Qué hace la sentencia DROP SCHEMA calidad CASCADE?
@@ -35,8 +44,11 @@ B) Elimina el esquema y todo su contenido.
 C) Elimina el esquema solo si está vacío.
 D) Retira los privilegios del propietario del esquema.
 ANS: B
-EXP: En el ejemplo del tema, DROP SCHEMA calidad CASCADE elimina el esquema y todo su contenido (B).
-(A) Vaciar tablas conservando su estructura es lo que hace TRUNCATE. (C) Con CASCADE se eliminan también los objetos contenidos; rechazar la operación si hay dependencias es lo propio de RESTRICT. (D) Retirar privilegios corresponde a REVOKE.
+EXP: <b>Teoría.</b> Al eliminar objetos con DROP, <i>CASCADE</i> elimina también todo lo que contiene o depende del objeto, y <i>RESTRICT</i> rechaza la operación si hay dependencias. DROP SCHEMA calidad CASCADE elimina el esquema <i>y todo su contenido</i>.
+
+<b>Por qué la B.</b> Elimina el esquema con todo su contenido.
+
+<ul><li><b>A:</b> vaciar tablas es TRUNCATE.</li><li><b>C:</b> eso es lo que hace RESTRICT.</li><li><b>D:</b> retirar privilegios es REVOKE.</li></ul>
 
 ### 330
 Q: ¿Cómo se obtienen en Oracle el valor siguiente y el actual de una secuencia?
@@ -45,8 +57,16 @@ B) Con AUTO_INCREMENT.
 C) Con seq.NEXTVAL y seq.CURRVAL.
 D) Con nextval('seq') y SERIAL.
 ANS: C
-EXP: La tabla de autonumeración del tema indica que Oracle usa secuencias con seq.NEXTVAL y seq.CURRVAL, y que tiene columnas de identidad desde la versión 12c (C).
-(A) IDENTITY(1,1) es la forma de SQL Server. (B) AUTO_INCREMENT es la de MySQL y MariaDB. (D) nextval('seq') y SERIAL son de PostgreSQL.
+EXP: <b>Teoría.</b> Cada gestor autonumera a su manera:
+estándar: NEXT VALUE FOR o IDENTITY;
+<i>Oracle</i>: secuencias con <i>seq.NEXTVAL</i> y <i>seq.CURRVAL</i>, e identidad desde la versión 12c;
+PostgreSQL: SERIAL y nextval('seq');
+SQL Server: IDENTITY(1,1);
+MySQL: AUTO_INCREMENT.
+
+<b>Por qué la C.</b> NEXTVAL y CURRVAL.
+
+<ul><li><b>A:</b> es de SQL Server.</li><li><b>B:</b> es de MySQL.</li><li><b>D:</b> es de PostgreSQL.</li></ul>
 
 ### 331
 Q: En SQL Server, ¿qué significan los dos números de IDENTITY(1,1)?
@@ -55,8 +75,11 @@ B) El número mínimo y el máximo de filas.
 C) La precisión y la escala.
 D) La columna de inicio y la columna de fin.
 ANS: A
-EXP: Según la tabla de autonumeración, SQL Server usa IDENTITY(1,1), donde los números son el inicio y el incremento; además, tiene secuencias desde 2012 (A).
-(B) No limita el número de filas. (C) Precisión y escala son los dos parámetros de DECIMAL(p,s). (D) La identidad se define sobre una sola columna.
+EXP: <b>Teoría.</b> En SQL Server, <i>IDENTITY(inicio, incremento)</i> define una columna autonumerada: IDENTITY(1,1) empieza en 1 y suma 1 en cada fila. SQL Server tiene también secuencias desde la versión de 2012.
+
+<b>Por qué la A.</b> El inicio y el incremento.
+
+<ul><li><b>B:</b> no limita el número de filas.</li><li><b>C:</b> precisión y escala son los parámetros de DECIMAL.</li><li><b>D:</b> la identidad se define sobre una sola columna.</li></ul>
 
 ### 332
 Q: ¿Cómo se toma en SQL estándar el siguiente valor de la secuencia seq_resp al insertar una respuesta?
@@ -65,8 +88,11 @@ B) AUTOINCREMENT(seq_resp).
 C) IDENTITY(seq_resp).
 D) NEXT VALUE FOR seq_resp.
 ANS: D
-EXP: El ejemplo estándar del tema crea la secuencia con CREATE SEQUENCE seq_resp START WITH 1 INCREMENT BY 1 y toma sus valores con NEXT VALUE FOR seq_resp dentro del INSERT (D).
-(A) NEXTVAL es la sintaxis de Oracle. (B) AUTOINCREMENT aparece en el DDL de Access y en SQLite, no como forma de leer una secuencia estándar. (C) IDENTITY es la forma de SQL Server de declarar una columna autonumerada.
+EXP: <b>Teoría.</b> Secuencias en el estándar (SQL:2003). Se crean con CREATE SEQUENCE seq START WITH 1 INCREMENT BY 1, y su siguiente valor se toma con <i>NEXT VALUE FOR seq</i>, por ejemplo dentro de un INSERT … VALUES. No garantizan que no haya huecos.
+
+<b>Por qué la D.</b> NEXT VALUE FOR seq_resp.
+
+<ul><li><b>A:</b> es la sintaxis de Oracle.</li><li><b>B:</b> no es la forma de leer una secuencia estándar.</li><li><b>C:</b> IDENTITY es de SQL Server.</li></ul>
 
 ### 333
 Q: Se quiere vaciar con TRUNCATE TABLE la tabla titulacion, a la que apuntan las claves ajenas de asignatura y estudiante. ¿Qué indica el tema?
@@ -75,8 +101,11 @@ B) Que, en general, TRUNCATE tampoco se permite sobre una tabla a la que apuntan
 C) Que TRUNCATE pone a NULL las claves ajenas de las tablas hijas.
 D) Que TRUNCATE se ejecuta y deja las claves ajenas de las hijas sin comprobar.
 ANS: B
-EXP: Tras la tabla comparativa de DELETE, TRUNCATE y DROP, el tema añade que, en general, TRUNCATE tampoco se permite sobre una tabla a la que apuntan claves ajenas de otras (B).
-(A) TRUNCATE no propaga el borrado a otras tablas. (C) Poner a nulo la clave ajena es la acción SET NULL, ligada al borrado de filas padre con DELETE. (D) Dejaría filas hijas huérfanas, que es lo que impide la integridad referencial.
+EXP: <b>Teoría.</b> TRUNCATE vacía la tabla de golpe, sin evaluar fila a fila ni activar disparadores. Por eso, <i>en general, no se permite sobre una tabla a la que apuntan claves ajenas</i> de otras: dejaría filas hijas huérfanas. Las acciones referenciales están pensadas para el DELETE fila a fila.
+
+<b>Por qué la B.</b> En general no se permite.
+
+<ul><li><b>A:</b> TRUNCATE no propaga el borrado.</li><li><b>C:</b> SET NULL está ligado a DELETE.</li><li><b>D:</b> violaría la integridad referencial.</li></ul>
 
 ### 334
 Q: ¿Qué hacen SQLite y MySQL en modo permisivo con SELECT cod, nia, AVG(nota) FROM matricula GROUP BY cod?
@@ -85,8 +114,11 @@ B) Agrupan automáticamente también por nia.
 C) La aceptan y devuelven un valor arbitrario de nia dentro de cada grupo, lo que es una desviación del estándar.
 D) Devuelven NULL en la columna nia.
 ANS: C
-EXP: El tema explica que la consulta incumple la regla de oro del GROUP BY y que el estándar y casi todos los gestores la rechazan; SQLite y MySQL en modo permisivo la aceptan y devuelven un valor arbitrario del grupo, pero eso es una desviación del estándar (C).
-(A) Lo que la rechaza es el estándar y la mayoría de gestores, no estos dos en modo permisivo. (B) No añaden nia al GROUP BY: devuelven un valor cualquiera. (D) No ponen nulos: muestran uno de los valores del grupo.
+EXP: <b>Teoría.</b> La regla del GROUP BY dice que una columna que se muestra debe agruparse o agregarse. El estándar y casi todos los gestores <i>rechazan</i> la consulta que la incumple. <i>SQLite y MySQL en modo permisivo</i> la aceptan y devuelven un <i>valor arbitrario</i> del grupo, lo que es una desviación del estándar. En el examen manda el estándar.
+
+<b>Por qué la C.</b> La aceptan con un nia cualquiera.
+
+<ul><li><b>A:</b> la rechaza el estándar, no estos gestores en modo permisivo.</li><li><b>B:</b> no agrupan también por nia.</li><li><b>D:</b> no ponen nulos.</li></ul>
 
 ### 335
 Q: ¿Con qué limitaban el número de filas las versiones antiguas de Oracle, antes de admitir FETCH FIRST en la versión 12c?
@@ -95,8 +127,11 @@ B) Con TOP.
 C) Con LIMIT.
 D) Con SAMPLE.
 ANS: A
-EXP: Según el tema, la limitación de filas es la cláusula con más variantes: LIMIT en MySQL, PostgreSQL y SQLite; TOP en SQL Server y Access; y ROWNUM en las versiones antiguas de Oracle, que admite FETCH FIRST desde la 12c (A).
-(B) TOP es de SQL Server y Access. (C) LIMIT es de MySQL, PostgreSQL y SQLite. (D) SAMPLE no aparece en el tema.
+EXP: <b>Teoría.</b> Formas de limitar filas: FETCH FIRST n ROWS ONLY en el estándar; LIMIT en MySQL, PostgreSQL y SQLite; TOP en SQL Server y Access; FETCH FIRST en Oracle desde la 12c, y <i>ROWNUM</i> en sus versiones anteriores.
+
+<b>Por qué la A.</b> ROWNUM.
+
+<ul><li><b>B:</b> TOP es de SQL Server y Access.</li><li><b>C:</b> LIMIT es de MySQL, PostgreSQL y SQLite.</li><li><b>D:</b> no aparece en el tema.</li></ul>
 
 ### 336
 Q: ¿Cuál de estos gestores NO ofrece la sentencia MERGE, según el tema?
@@ -105,8 +140,11 @@ B) SQL Server.
 C) Db2.
 D) Access.
 ANS: D
-EXP: El tema indica que MERGE lo ofrecen Oracle, SQL Server, Db2 y PostgreSQL (desde la versión 15); MySQL usa INSERT … ON DUPLICATE KEY UPDATE; SQLite y PostgreSQL, INSERT … ON CONFLICT DO UPDATE; y Access no lo tiene (D).
-(A), (B) y (C) Oracle, SQL Server y Db2 figuran entre los gestores que ofrecen MERGE.
+EXP: <b>Teoría.</b> MERGE (SQL:2003) lo ofrecen Oracle, SQL Server, Db2 y PostgreSQL 15. Las alternativas son ON DUPLICATE KEY UPDATE en MySQL y ON CONFLICT DO UPDATE en SQLite y PostgreSQL. <i>Access no tiene ninguna</i>.
+
+<b>Por qué la D.</b> Access.
+
+<ul><li><b>A:</b> Oracle sí lo ofrece.</li><li><b>B:</b> SQL Server también.</li><li><b>C:</b> Db2 también.</li></ul>
 
 ### 337
 Q: ¿En qué momentos puede ejecutarse un disparador respecto a la operación que lo provoca, y para qué sirve según el tema?
@@ -115,8 +153,11 @@ B) Antes (BEFORE), después (AFTER) o en lugar (INSTEAD OF) de la operación; si
 C) Solo cuando se llama con CALL; sirve para devolver un valor.
 D) Solo al arrancar el gestor; sirve para crear las tablas.
 ANS: B
-EXP: Un disparador es un bloque de código que el SGBD ejecuta automáticamente ante un INSERT, UPDATE o DELETE sobre una tabla, antes (BEFORE), después (AFTER) o en lugar (INSTEAD OF) de la operación; sirve para auditorías y reglas que no caben en un CHECK (B).
-(A) No está ligado al COMMIT, sino a los eventos de modificación. (C) Lo que se llama con CALL es un procedimiento almacenado; el disparador no devuelve valor. (D) El evento que lo activa es una modificación de datos.
+EXP: <b>Teoría.</b> Un <i>disparador</i> es código que el SGBD ejecuta automáticamente ante un INSERT, UPDATE o DELETE sobre una tabla. Puede actuar <i>BEFORE</i>, <i>AFTER</i> o <i>INSTEAD OF</i> la operación. Sirve para <i>auditorías</i> y para reglas que no caben en un CHECK, como las que afectan a varias tablas.
+
+<b>Por qué la B.</b> Antes, después o en lugar de la operación; para auditorías y reglas.
+
+<ul><li><b>A:</b> no depende del COMMIT.</li><li><b>C:</b> lo que se llama con CALL es un procedimiento.</li><li><b>D:</b> no se activa al arrancar el gestor.</li></ul>
 
 ### 338
 Q: La tabla matricula tiene el disparador del tema, AFTER UPDATE OF nota … FOR EACH ROW, que inserta en auditoria (nia, cod, antes, despues) los valores OLD y NEW. Se ejecuta UPDATE matricula SET nota = 5 WHERE cod = 'DER101', que afecta a 1005 (7,5) y a 1006 (3,5). ¿Qué filas se añaden a auditoria?
@@ -125,8 +166,13 @@ B) Ninguna, porque el disparador solo actúa sobre inserciones.
 C) Dos filas: (1005, DER101, 7,5, 5) y (1006, DER101, 3,5, 5).
 D) Dos filas con antes = 5 y despues = 5.
 ANS: C
-EXP: FOR EACH ROW hace que el disparador se ejecute una vez por cada fila modificada; OLD guarda el valor anterior y NEW el posterior, como en el ejemplo del tema (3,5 → 5,0). La sentencia modifica dos filas, así que se añaden (1005, DER101, 7,5, 5) y (1006, DER101, 3,5, 5) (C).
-(A) Una sola fila correspondería a un disparador por sentencia, no FOR EACH ROW. (B) Es un disparador AFTER UPDATE OF nota: actúa justo al modificar la nota. (D) OLD conserva la nota anterior a la modificación.
+EXP: <b>Teoría.</b> Con <i>FOR EACH ROW</i>, el disparador se ejecuta <i>una vez por cada fila afectada</i>. Dentro de él, <i>OLD</i> es la fila antes del cambio y <i>NEW</i> la fila después.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>El UPDATE modifica 2 filas, así que el disparador se ejecuta 2 veces.</li><li>Para 1005: OLD.nota = 7,5 y NEW.nota = 5.</li><li>Para 1006: OLD.nota = 3,5 y NEW.nota = 5.</li></ol>
+
+<ul><li><b>A:</b> sería un disparador por sentencia.</li><li><b>B:</b> AFTER UPDATE OF nota actúa precisamente aquí.</li><li><b>D:</b> OLD conserva la nota anterior.</li></ul>
 
 ### 339
 Q: En el estándar, ¿cómo empieza una transacción?
@@ -135,8 +181,11 @@ B) Solo con SAVEPOINT.
 C) Solo con COMMIT.
 D) Solo al conectarse al gestor por primera vez en el día.
 ANS: A
-EXP: La tabla del TCL indica que START TRANSACTION (BEGIN en varios gestores) inicia la transacción, y que en el estándar comienza también de forma implícita con la primera sentencia (A).
-(B) SAVEPOINT marca un punto intermedio dentro de una transacción ya iniciada. (C) COMMIT la termina confirmando los cambios. (D) No está ligada a la conexión, sino a las sentencias.
+EXP: <b>Teoría.</b> Una transacción se inicia con <i>START TRANSACTION</i> (BEGIN en varios gestores). En el estándar también empieza <i>implícitamente con la primera sentencia</i>. Termina con COMMIT, que confirma, o con ROLLBACK, que deshace.
+
+<b>Por qué la A.</b> START TRANSACTION o de forma implícita.
+
+<ul><li><b>B:</b> SAVEPOINT marca un punto dentro de una transacción.</li><li><b>C:</b> COMMIT la termina.</li><li><b>D:</b> no depende de la conexión.</li></ul>
 
 ### 340
 Q: Un gestor trabaja en modo de autoconfirmación (autocommit) y no se ha abierto ninguna transacción explícita. Tras un UPDATE equivocado se ejecuta ROLLBACK. ¿Qué ocurre?
@@ -145,8 +194,11 @@ B) Se deshacen todos los cambios del día.
 C) Se deshace solo si el UPDATE afectaba a una fila.
 D) No hay nada que deshacer: en ese modo cada sentencia se confirma por separado.
 ANS: D
-EXP: El tema explica que muchos gestores confirman cada sentencia por separado si no se ha abierto una transacción de forma explícita; en ese modo no hay nada que deshacer. El UPDATE ya quedó confirmado (D).
-(A) ROLLBACK deshace lo no confirmado, y el UPDATE ya se confirmó. (B) Nada de lo confirmado puede deshacerse con ROLLBACK. (C) El número de filas afectadas no cambia el hecho de que la sentencia ya está confirmada.
+EXP: <b>Teoría.</b> En modo <i>autocommit</i>, muchos gestores confirman <i>cada sentencia por separado</i> si no se ha abierto una transacción explícita. ROLLBACK solo deshace lo que no está confirmado. Por eso, para poder deshacer, hay que abrir antes una transacción.
+
+<b>Por qué la D.</b> El UPDATE ya estaba confirmado.
+
+<ul><li><b>A:</b> ROLLBACK no deshace lo ya confirmado.</li><li><b>B:</b> tampoco deshace lo confirmado antes.</li><li><b>C:</b> el número de filas no influye.</li></ul>
 
 ### 341
 Q: Se ejecuta: BEGIN; UPDATE matricula SET nota = 6 WHERE nia = 1002 AND cod = 'MAT102'; SAVEPOINT sp1; DELETE FROM matricula WHERE cod = 'PSI101'; ROLLBACK; COMMIT;. Antes, la nota de 1002 en MAT102 era nula y PSI101 tenía 3 matrículas. ¿Qué queda?
@@ -155,8 +207,11 @@ B) Nota nula y 3 matrículas de PSI101.
 C) Nota 6 y ninguna matrícula de PSI101.
 D) Nota nula y ninguna matrícula de PSI101.
 ANS: B
-EXP: A diferencia del ejemplo del tema, aquí se ejecuta ROLLBACK sin TO SAVEPOINT, que deshace todos los cambios desde el inicio de la transacción: tanto el UPDATE como el DELETE. El COMMIT posterior no tiene nada que confirmar. La nota sigue nula y PSI101 conserva sus 3 matrículas (B).
-(A) Es el resultado de ROLLBACK TO SAVEPOINT sp1, que solo deshace lo posterior al punto de guardado. (C) y (D) El borrado se deshace con cualquiera de los dos ROLLBACK.
+EXP: <b>Teoría.</b> <i>ROLLBACK</i> a secas deshace <i>toda la transacción</i> desde su inicio, aunque haya puntos de guardado. ROLLBACK TO SAVEPOINT solo deshace lo posterior al punto. Un COMMIT después de un ROLLBACK no tiene nada que confirmar.
+
+<b>Resolución (→ B).</b> Se deshacen el UPDATE y el DELETE. La nota sigue nula y PSI101 conserva sus 3 matrículas.
+
+<ul><li><b>A:</b> sería el resultado de ROLLBACK TO sp1.</li><li><b>C:</b> el DELETE se deshace.</li><li><b>D:</b> el DELETE se deshace.</li></ul>
 
 ### 342
 Q: Al conceder un privilegio, WITH GRANT OPTION permite a quien lo recibe concederlo a su vez. ¿Cuál es la opción equivalente para los roles?
@@ -165,8 +220,11 @@ B) WITH ROLE OPTION.
 C) WITH ADMIN OPTION.
 D) CASCADE.
 ANS: C
-EXP: El tema indica que con WITH GRANT OPTION quien recibe el privilegio puede, a su vez, concederlo, y que para los roles la opción equivalente es WITH ADMIN OPTION (C).
-(A) WITH CHECK OPTION es una cláusula de las vistas que impide que una fila «salga» de ellas. (B) No es una opción que aparezca en el tema. (D) CASCADE, en REVOKE, retira también los privilegios que esa persona había concedido.
+EXP: <b>Teoría.</b> Al conceder un privilegio, <i>WITH GRANT OPTION</i> permite a quien lo recibe concederlo a otros. Para los roles, la opción equivalente es <i>WITH ADMIN OPTION</i>. REVOKE … CASCADE retira también las concesiones que se hicieron a partir de esa.
+
+<b>Por qué la C.</b> WITH ADMIN OPTION.
+
+<ul><li><b>A:</b> WITH CHECK OPTION es una cláusula de las vistas.</li><li><b>B:</b> no aparece en el tema.</li><li><b>D:</b> CASCADE es una opción de REVOKE.</li></ul>
 
 ### 343
 Q: ¿Qué hace GRANT SELECT ON v_indicadores TO PUBLIC?
@@ -175,8 +233,11 @@ B) Publica la vista en internet.
 C) Concede el permiso solo al rol llamado PUBLIC creado previamente por la unidad.
 D) Convierte la vista en una tabla de solo lectura.
 ANS: A
-EXP: En los ejemplos del DCL, GRANT SELECT ON v_indicadores TO PUBLIC concede el privilegio a todos los usuarios (A).
-(B) Es un permiso dentro del gestor, no una publicación externa. (C) PUBLIC designa a todos los usuarios, no a un rol creado por la unidad. (D) GRANT no cambia la naturaleza del objeto: solo concede privilegios.
+EXP: <b>Teoría.</b> <i>PUBLIC</i> designa a <i>todos los usuarios</i>. GRANT SELECT ON v_indicadores TO PUBLIC permite a cualquiera consultar la vista. Combinado con vistas, es una forma de publicar indicadores sin dar acceso a las tablas base.
+
+<b>Por qué la A.</b> Todos pueden consultar la vista.
+
+<ul><li><b>B:</b> es un permiso dentro del gestor, no una publicación.</li><li><b>C:</b> PUBLIC no es un rol creado por la unidad.</li><li><b>D:</b> GRANT no transforma la vista.</li></ul>
 
 ### 344
 Q: ¿Qué afirmación sobre la sentencia DENY es correcta, según el tema?
@@ -185,8 +246,11 @@ B) Pertenece al TCL.
 C) Es sinónimo de REVOKE … CASCADE en todos los gestores.
 D) Existe en SQL Server, pero no en el estándar.
 ANS: D
-EXP: El recuadro «DCL y TCL en el test» advierte que DENY existe en SQL Server, pero no en el estándar (D).
-(A) La sentencia estándar para retirar privilegios es REVOKE. (B) Los privilegios son materia del DCL, no del TCL. (C) El tema no la presenta como sinónimo de REVOKE, y no es estándar.
+EXP: <b>Teoría.</b> El DCL estándar tiene dos sentencias: <i>GRANT</i>, que concede, y <i>REVOKE</i>, que retira. <i>DENY</i>, que niega expresamente un permiso, <i>existe en SQL Server pero no en el estándar</i>.
+
+<b>Por qué la D.</b> DENY es propia de SQL Server.
+
+<ul><li><b>A:</b> la sentencia estándar para retirar es REVOKE.</li><li><b>B:</b> los permisos son DCL, no TCL.</li><li><b>C:</b> no es sinónimo de REVOKE.</li></ul>
 
 ### 345
 Q: A un analista se le concede GRANT SELECT sobre una vista de la tabla estudiante sin el correo. ¿Puede consultar directamente la tabla estudiante?
@@ -195,8 +259,11 @@ B) No: GRANT SELECT sobre una vista no da acceso a la tabla base.
 C) Sí, pero solo las columnas que también están en la vista.
 D) Sí, si la vista tiene WITH CHECK OPTION.
 ANS: B
-EXP: El tema lo resume: GRANT SELECT sobre una vista no da acceso a la tabla base. Por eso una vista combinada con GRANT da acceso a ciertas columnas o filas sin abrir la tabla entera (B).
-(A) y (C) El permiso se limita a la vista. (D) WITH CHECK OPTION controla las modificaciones hechas a través de la vista, no los permisos.
+EXP: <b>Teoría.</b> <i>GRANT SELECT sobre una vista no da acceso a la tabla base</i>. Por eso una vista combinada con GRANT sirve para mostrar solo ciertas columnas o filas, por ejemplo sin el correo. Es una aplicación de la minimización de datos y del mínimo privilegio.
+
+<b>Por qué la B.</b> El permiso se limita a la vista.
+
+<ul><li><b>A:</b> el permiso no se extiende a la tabla.</li><li><b>C:</b> tampoco para las columnas de la vista.</li><li><b>D:</b> WITH CHECK OPTION trata de modificaciones, no de permisos.</li></ul>
 
 ### 346
 Q: ¿Qué principio de la protección de datos aplica el DCL al limitar el acceso de cada persona a lo que necesita para su función?
@@ -205,8 +272,11 @@ B) El principio de transparencia de distribución.
 C) El principio de mínimo privilegio.
 D) El principio de no subversión.
 ANS: C
-EXP: El tema presenta el DCL como una pieza de la protección de datos (tema 3): el acceso de cada persona debe limitarse a lo que necesita para su función, el principio de mínimo privilegio (C).
-(A) La autoconfirmación es un modo de trabajo de las transacciones. (B) La transparencia de distribución es una propiedad de las bases de datos distribuidas. (D) La no subversión es una regla de Codd sobre los lenguajes de bajo nivel.
+EXP: <b>Teoría.</b> El DCL forma parte de la protección de datos (tema 3). El acceso de cada persona debe limitarse a lo que necesita para su función: es el <i>principio de mínimo privilegio</i>. Se aplica con roles, privilegios por columna y vistas.
+
+<b>Por qué la C.</b> Mínimo privilegio.
+
+<ul><li><b>A:</b> la autoconfirmación es un modo de las transacciones.</li><li><b>B:</b> no es el principio que aplica el DCL.</li><li><b>D:</b> tampoco lo es.</li></ul>
 
 ### 347
 Q: Según la tabla de dialectos del tema, ¿con qué se obtiene la fecha actual en Oracle?
@@ -215,8 +285,16 @@ B) GETDATE().
 C) CURDATE().
 D) Date().
 ANS: A
-EXP: La tabla de dialectos da, para la fecha actual: CURRENT_DATE en el estándar y en PostgreSQL, Date() en Access, GETDATE() en SQL Server, CURDATE() en MySQL y SYSDATE en Oracle (A).
-(B) GETDATE() es de SQL Server. (C) CURDATE() es de MySQL. (D) Date() es de Access.
+EXP: <b>Teoría.</b> La fecha actual en cada dialecto:
+estándar y PostgreSQL: CURRENT_DATE;
+Access: Date();
+SQL Server: GETDATE();
+MySQL: CURDATE();
+<i>Oracle: SYSDATE</i>.
+
+<b>Por qué la A.</b> SYSDATE.
+
+<ul><li><b>B:</b> es de SQL Server.</li><li><b>C:</b> es de MySQL.</li><li><b>D:</b> es de Access.</li></ul>
 
 ### 348
 Q: ¿A qué gestor corresponden las funciones condicionales IIf y Switch?
@@ -225,8 +303,16 @@ B) A MySQL.
 C) A PostgreSQL.
 D) A Access.
 ANS: D
-EXP: En la fila «Condicional» de la tabla de dialectos: CASE en el estándar; IIf y Switch en Access; CASE e IIF en SQL Server; CASE e IF() en MySQL; CASE en PostgreSQL; CASE y DECODE en Oracle (D).
-(A) Oracle añade DECODE. (B) MySQL añade IF(). (C) PostgreSQL usa CASE.
+EXP: <b>Teoría.</b> Funciones condicionales en cada dialecto:
+estándar y PostgreSQL: CASE;
+<i>Access: IIf y Switch</i>;
+SQL Server: CASE e IIF;
+MySQL: CASE e IF();
+Oracle: CASE y DECODE.
+
+<b>Por qué la D.</b> Access.
+
+<ul><li><b>A:</b> Oracle añade DECODE.</li><li><b>B:</b> MySQL añade IF().</li><li><b>C:</b> PostgreSQL usa CASE.</li></ul>
 
 ### 349
 Q: ¿Cómo escribe la tabla de dialectos del tema el literal de fecha 9 de noviembre de 2026 en SQL Server?
@@ -235,8 +321,15 @@ B) '20261109'.
 C) #11/09/2026#.
 D) SYSDATE('2026-11-09').
 ANS: B
-EXP: En la fila «Literal de fecha»: DATE '2026-11-09' en el estándar, PostgreSQL y Oracle; #11/09/2026# en Access; '20261109' en SQL Server; '2026-11-09' en MySQL (B).
-(A) Es la forma estándar, que también usan PostgreSQL y Oracle. (C) Es la forma de Access, con almohadillas y en orden mes/día/año. (D) SYSDATE es la fecha actual en Oracle, no un literal.
+EXP: <b>Teoría.</b> Literales de fecha en cada dialecto:
+estándar, PostgreSQL y Oracle: DATE '2026-11-09';
+Access: #11/09/2026#;
+<i>SQL Server: '20261109'</i>;
+MySQL: '2026-11-09'.
+
+<b>Por qué la B.</b> '20261109'.
+
+<ul><li><b>A:</b> es la forma estándar.</li><li><b>C:</b> es la de Access.</li><li><b>D:</b> SYSDATE da la fecha actual, no es un literal.</li></ul>
 
 ### 350
 Q: Según la tabla de dialectos, ¿qué ocurre en MySQL con EXCEPT y con FULL JOIN?
@@ -245,5 +338,8 @@ B) No tiene ninguno de los dos.
 C) Tiene EXCEPT desde la versión 8.0.31, pero no FULL JOIN.
 D) Tiene FULL JOIN, pero usa MINUS en lugar de EXCEPT.
 ANS: C
-EXP: La tabla de dialectos indica para MySQL «EXCEPT (8.0.31)» en la diferencia de conjuntos y «No» en FULL JOIN (C).
-(A) EXCEPT llegó en la 8.0.31 y FULL JOIN no lo tiene. (B) EXCEPT sí está disponible desde esa versión. (D) MINUS es el nombre de Oracle, y MySQL no tiene FULL JOIN.
+EXP: <b>Teoría.</b> Diferencia de conjuntos: EXCEPT en el estándar, SQL Server y PostgreSQL; MINUS en Oracle; Access no la tiene; <i>MySQL solo desde la versión 8.0.31</i>. FULL JOIN no lo tienen Access ni <i>MySQL</i>.
+
+<b>Por qué la C.</b> EXCEPT desde la 8.0.31 y sin FULL JOIN.
+
+<ul><li><b>A:</b> no tiene FULL JOIN.</li><li><b>B:</b> EXCEPT sí existe desde esa versión.</li><li><b>D:</b> MINUS es de Oracle.</li></ul>

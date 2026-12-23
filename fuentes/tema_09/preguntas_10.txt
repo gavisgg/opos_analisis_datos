@@ -5,8 +5,14 @@ B) La tasa de respuesta baja y lenta, y que no se controla quién responde ni en
 C) Que es el modo más caro.
 D) El efecto de recencia, por ser un modo auditivo.
 ANS: B
-EXP: La encuesta postal es barata, sin entrevistador y con anonimato, pero su tasa de respuesta es baja y lenta, no se controla quién responde ni en qué orden, exige saber leer y deja más respuestas en blanco (B).
-No hay entrevistador (A). El modo más caro es el presencial (C), y la recencia es propia del teléfono, porque el papel es un modo visual (D).
+EXP: <b>Teoría.</b> La <i>encuesta postal</i> (papel autoadministrado):
+ventajas: es barata, no tiene efecto del entrevistador, da tiempo para reflexionar y ofrece anonimato;
+inconvenientes: la <i>tasa de respuesta es baja y lenta</i>, <i>no se controla quién responde ni en qué orden</i>, exige saber leer y deja más respuestas en blanco.
+Es un modo visual, así que favorece la primacía.
+
+<b>Por qué la B.</b> Respuesta baja y sin control.
+
+<ul><li><b>A:</b> no hay entrevistador.</li><li><b>C:</b> el modo más caro es el presencial.</li><li><b>D:</b> la recencia es propia del teléfono.</li></ul>
 
 ### 227
 Q: ¿Cuál es una ventaja propia de la encuesta web (CAWI)?
@@ -15,8 +21,13 @@ B) La ausencia de error de cobertura.
 C) La ausencia de abandono a mitad del cuestionario.
 D) La grabación automática sin errores de transcripción, con filtros y validaciones, y la obtención de paradatos.
 ANS: D
-EXP: La encuesta web es la más barata y rápida, graba automáticamente (sin errores de transcripción), aplica filtros, validaciones y aleatorización y permite obtener paradatos (D).
-Su tasa de respuesta es baja (A); tiene error de cobertura, el de quienes no tienen acceso a internet (B), y sufre abandono a mitad del cuestionario (C).
+EXP: <b>Teoría.</b> La encuesta <i>web (CAWI)</i>:
+ventajas: es la más barata y rápida; tiene <i>grabación automática</i>, sin errores de transcripción; aplica <i>filtros, validaciones y aleatorización</i>; da anonimato percibido y <i>paradatos</i>;
+inconvenientes: error de cobertura, tasa de respuesta baja, autoselección, abandono a mitad y satisficing.
+
+<b>Por qué la D.</b> Grabación automática y paradatos.
+
+<ul><li><b>A:</b> su tasa de respuesta es baja.</li><li><b>B:</b> excluye a quien no tiene acceso a internet.</li><li><b>C:</b> sufre abandono a mitad del cuestionario.</li></ul>
 
 ### 228
 Q: En el contexto universitario, ¿cuál es el punto débil de la encuesta en línea?
@@ -25,8 +36,11 @@ B) La cobertura, porque gran parte del colectivo no tiene correo institucional.
 C) El efecto del entrevistador.
 D) El coste, superior al de la encuesta presencial.
 ANS: A
-EXP: En la universidad la encuesta en línea tiene poca dificultad de cobertura, porque todo el colectivo dispone de correo institucional; su punto débil es la no respuesta y la autoselección (A).
-Por eso la cobertura no es el problema (B). No hay entrevistador (C), y es el modo más barato (D).
+EXP: <b>Teoría.</b> En la universidad todo el colectivo tiene correo institucional, así que la encuesta en línea apenas tiene problema de cobertura. Su <i>punto débil</i> es la <i>no respuesta y la autoselección</i>: responden más los muy satisfechos y los muy insatisfechos.
+
+<b>Por qué la A.</b> No respuesta y autoselección.
+
+<ul><li><b>B:</b> la cobertura no es el problema.</li><li><b>C:</b> no hay entrevistador.</li><li><b>D:</b> es el modo más barato.</li></ul>
 
 ### 229
 Q: Una pregunta cerrada que termina con la opción «Otro (especifique): ___» se denomina:
@@ -35,8 +49,14 @@ B) Dicotómica.
 C) Semicerrada o semiabierta.
 D) De ordenación.
 ANS: C
-EXP: La pregunta semicerrada o semiabierta es cerrada, pero añade una opción final «Otro (especifique)»; evita que la lista quede incompleta, aunque exige codificar la parte abierta (C).
-La abierta no ofrece opciones (A); la dicotómica, solo dos (B), y la de ordenación pide ordenar las opciones (D).
+EXP: <b>Teoría.</b> Tipos de pregunta según la respuesta:
+abierta: sin opciones;
+cerrada: dicotómica o de elección múltiple;
+<i>semicerrada o semiabierta</i>: cerrada con una opción final <i>«Otro (especifique)»</i>. Evita que la lista quede incompleta, pero obliga a codificar la parte abierta.
+
+<b>Por qué la C.</b> Semicerrada.
+
+<ul><li><b>A:</b> la abierta no ofrece opciones.</li><li><b>B:</b> la dicotómica ofrece solo dos.</li><li><b>D:</b> la de ordenación pide ordenar.</li></ul>
 
 ### 230
 Q: Una pregunta sobre la satisfacción con el servicio de deportes ofrece las opciones «muy satisfecho», «satisfecho» e «insatisfecho», sin ninguna para quien no lo ha usado. ¿Qué requisito incumple?
@@ -45,8 +65,14 @@ B) Que las opciones sean exhaustivas.
 C) Que la pregunta sea de filtro.
 D) Que la escala tenga punto medio.
 ANS: B
-EXP: Las opciones deben ser exhaustivas: toda persona debe encontrar la suya. Si falta «No he usado el servicio», la lista no es exhaustiva (B).
-Las opciones no se solapan, así que sí son excluyentes (A). La pregunta no tiene por qué ser de filtro (C), y la ausencia de punto medio no es el defecto señalado (D).
+EXP: <b>Teoría.</b> Las opciones de una pregunta cerrada deben ser:
+<i>exhaustivas</i>: <i>toda persona encuentra su opción</i>;
+excluyentes: no se solapan.
+Si falta «No he usado el servicio», la lista no es exhaustiva.
+
+<b>Por qué la B.</b> No es exhaustiva.
+
+<ul><li><b>A:</b> las opciones no se solapan.</li><li><b>C:</b> no tiene por qué ser de filtro.</li><li><b>D:</b> la falta de punto medio no es el defecto.</li></ul>
 
 ### 231
 Q: «Para comprobar su atención, marque la opción 2». ¿Qué tipo de pregunta es?
@@ -55,8 +81,16 @@ B) De filtro.
 C) De identificación.
 D) De introducción o rompehielos.
 ANS: A
-EXP: Las preguntas de control comprueban la sinceridad, la coherencia o la atención de quien responde; por ejemplo, pedir que se marque una opción concreta (A).
-Las de filtro deciden a quién se aplican las siguientes preguntas (B); las de identificación recogen datos sociodemográficos (C), y las de introducción son fáciles e interesantes para empezar (D).
+EXP: <b>Teoría.</b> Tipos de pregunta según su función:
+filtro: decide quién contesta lo siguiente;
+<i>control o consistencia</i>: comprueba la <i>sinceridad, la coherencia o la atención</i>, por ejemplo con «marque la opción 2»;
+introducción: fácil, al principio;
+alivio: descanso;
+identificación: datos sociodemográficos.
+
+<b>Por qué la A.</b> Control.
+
+<ul><li><b>B:</b> la de filtro decide quién contesta lo siguiente.</li><li><b>C:</b> la de identificación recoge datos sociodemográficos.</li><li><b>D:</b> la de introducción sirve para empezar.</li></ul>
 
 ### 232
 Q: Una pregunta ligera intercalada entre dos bloques exigentes, o antes de un tema delicado, se denomina:
@@ -65,8 +99,11 @@ B) Batería.
 C) Pregunta de control.
 D) Pregunta de alivio o amortiguadora.
 ANS: D
-EXP: Las preguntas de alivio o amortiguadoras suavizan el paso a un tema delicado o permiten descansar tras un bloque denso (D).
-La de filtro selecciona a quién se aplican las siguientes (A); la batería es un conjunto de preguntas con el mismo formato (B), y la de control comprueba la atención o la coherencia (C).
+EXP: <b>Teoría.</b> Las preguntas <i>de alivio o amortiguadoras</i> son ligeras. Sirven para <i>suavizar el paso a un tema delicado</i> o para <i>descansar tras un bloque denso</i>.
+
+<b>Por qué la D.</b> Alivio.
+
+<ul><li><b>A:</b> la de filtro decide a quién se aplican las siguientes.</li><li><b>B:</b> la batería agrupa preguntas con el mismo formato.</li><li><b>C:</b> la de control comprueba la atención.</li></ul>
 
 ### 233
 Q: Según su contenido, «¿Piensa matricularse en un máster el próximo curso?» es una pregunta:
@@ -75,8 +112,15 @@ B) De conocimiento.
 C) De intención.
 D) De opinión.
 ANS: C
-EXP: Según su contenido, las preguntas pueden ser de hechos, de opinión o actitud, de conocimiento y de intención; esta pregunta pide qué piensa hacer la persona: es de intención (C).
-Las de hechos preguntan qué es o qué ha hecho (A); las de conocimiento, qué sabe (B), y las de opinión, qué piensa o siente sobre algo (D).
+EXP: <b>Teoría.</b> Tipos de pregunta según su contenido:
+de hechos: qué es o qué ha hecho la persona;
+de opinión o actitud: qué piensa o siente;
+de conocimiento: qué sabe;
+<i>de intención</i>: <i>qué piensa hacer</i>.
+
+<b>Por qué la C.</b> Intención.
+
+<ul><li><b>A:</b> las de hechos preguntan por lo que ya ha ocurrido.</li><li><b>B:</b> las de conocimiento, por lo que se sabe.</li><li><b>D:</b> las de opinión, por lo que se piensa de algo.</li></ul>
 
 ### 234
 Q: ¿Qué ocurre, en general, con la fiabilidad de una escala de valoración según su número de puntos?
@@ -85,8 +129,13 @@ B) Con menos de 5 puntos baja; por encima de 7 apenas mejora.
 C) Es máxima con dos puntos.
 D) No depende del número de puntos.
 ANS: B
-EXP: Lo habitual es entre 5 y 7 puntos: con menos de 5 se pierde capacidad de discriminar y baja la fiabilidad; por encima de 7 apenas mejora y las personas no distinguen bien entre categorías (B).
-Por eso no aumenta sin límite (A) ni es máxima con dos puntos (C), y el número de categorías sí influye (D).
+EXP: <b>Teoría.</b> El número de puntos de una escala influye en la fiabilidad. Lo habitual es <i>de 5 a 7</i>:
+<i>con menos de 5</i>, se pierde discriminación y <i>baja la fiabilidad</i>;
+<i>por encima de 7</i>, la fiabilidad <i>apenas mejora</i> y las personas no distinguen bien las categorías.
+
+<b>Por qué la B.</b> Es esa regla.
+
+<ul><li><b>A:</b> la fiabilidad no aumenta sin límite.</li><li><b>C:</b> no es máxima con dos puntos.</li><li><b>D:</b> sí depende del número de puntos.</li></ul>
 
 ### 235
 Q: ¿Qué se recomienda sobre las etiquetas de las categorías de una escala?
@@ -95,8 +144,11 @@ B) No deben etiquetarse nunca, para no influir en la respuesta.
 C) Solo debe etiquetarse el punto medio.
 D) Las etiquetas deben ser distintas en cada ítem.
 ANS: A
-EXP: Se pueden etiquetar todas las categorías o solo los extremos. Etiquetar todas reduce la ambigüedad y mejora la fiabilidad; con escalas de muchos puntos, como de 0 a 10, se etiquetan solo los extremos (A).
-Sin etiquetas aumenta la ambigüedad (B); etiquetar solo el punto medio no es la recomendación (C), y cambiarlas en cada ítem dificulta la respuesta (D).
+EXP: <b>Teoría.</b> <i>Etiquetar todas las categorías</i> reduce la ambigüedad y <i>mejora la fiabilidad</i>. Con escalas de muchos puntos, como de 0 a 10, solo se etiquetan los <i>extremos</i>. Además, se mantiene el mismo sentido en todo el cuestionario.
+
+<b>Por qué la A.</b> Todas, o solo los extremos si hay muchos puntos.
+
+<ul><li><b>B:</b> sin etiquetas aumenta la ambigüedad.</li><li><b>C:</b> etiquetar solo el punto medio no es la recomendación.</li><li><b>D:</b> cambiarlas en cada ítem confunde.</li></ul>
 
 ### 236
 Q: En rigor, ¿qué estadísticos son los adecuados para describir un ítem Likert aislado?
@@ -105,8 +157,11 @@ B) El coeficiente de variación.
 C) La correlación de Pearson con el total.
 D) La mediana, la moda y los porcentajes.
 ANS: D
-EXP: Un ítem Likert aislado es estrictamente ordinal, de modo que lo riguroso es describirlo con la mediana, la moda y los porcentajes (D).
-Las medias y desviaciones típicas (A) suponen un nivel de intervalo; es una convención aceptada, sobre todo al sumar ítems, pero no lo riguroso. El coeficiente de variación (B) y la correlación de Pearson (C) también exigen nivel de intervalo.
+EXP: <b>Teoría.</b> Un ítem Likert aislado es <i>estrictamente ordinal</i>. Por eso lo riguroso es describirlo con <i>mediana, moda y porcentajes</i>. Tratarlo como de intervalo, con media y desviación típica, es una convención aceptada, sobre todo al sumar varios ítems.
+
+<b>Por qué la D.</b> Estadísticos ordinales.
+
+<ul><li><b>A:</b> la media y la desviación típica suponen nivel de intervalo.</li><li><b>B:</b> el coeficiente de variación también.</li><li><b>C:</b> la correlación de Pearson también.</li></ul>
 
 ### 237
 Q: En la escala de Thurstone, ¿cómo se obtiene la puntuación de la persona encuestada?
@@ -115,8 +170,14 @@ B) Contando cuántos ítems acumulativos acepta.
 C) Con la media (o la mediana) de los valores escalares de las afirmaciones con las que está de acuerdo.
 D) Restando las expectativas de las percepciones.
 ANS: C
-EXP: En la escala de Thurstone la persona solo indica con qué afirmaciones está de acuerdo, y su puntuación es la media (o la mediana) de los valores escalares de esas afirmaciones (C).
-Sumar los grados de acuerdo es propio de Likert (A); contar ítems acumulativos, de Guttman (B), y restar expectativas de percepciones, de SERVQUAL (D).
+EXP: <b>Teoría.</b> La escala de <i>Thurstone</i> se construye en dos fases:
+1) los jueces asignan a cada afirmación un valor escalar, que es la mediana de sus categorías;
+2) la persona encuestada <i>solo marca las afirmaciones con las que está de acuerdo</i>; su puntuación es la <i>media o la mediana de los valores escalares</i> de esas afirmaciones.
+Es laboriosa de construir y hoy se usa poco.
+
+<b>Por qué la C.</b> Media de los valores escalares.
+
+<ul><li><b>A:</b> sumar los grados de acuerdo es propio de Likert.</li><li><b>B:</b> contar ítems acumulativos es propio de Guttman.</li><li><b>D:</b> restar expectativas es propio de SERVQUAL.</li></ul>
 
 ### 238
 Q: Una escala de Guttman, aplicada a 80 personas con 5 ítems (400 respuestas), presenta 30 errores respecto del patrón acumulativo. ¿Cuánto vale el coeficiente de reproductibilidad y cómo se valora?
@@ -125,8 +186,11 @@ B) 0,075; insuficiente.
 C) 0,625; insuficiente.
 D) 0,925; insuficiente, porque debe superar 0,95.
 ANS: A
-EXP: Reproductibilidad = 1 − errores / total de respuestas = 1 − 30/400 = 0,925; como debe ser al menos 0,90, la escala es aceptable (A).
-0,075 es la proporción de errores, no la reproductibilidad (B); 0,625 resulta de dividir 30 entre 80 (C), y el umbral es 0,90, no 0,95 (D).
+EXP: <b>Teoría.</b> La escala de <i>Guttman</i> es acumulativa: quien acepta un ítem acepta todos los menos intensos. Su calidad se mide con el <i>coeficiente de reproductibilidad</i>, igual a 1 − errores/total de respuestas, que debe ser <i>≥ 0,90</i>.
+
+<b>Resolución (→ A).</b> 1 − 30/400 = 1 − 0,075 = 0,925, que es ≥ 0,90: aceptable.
+
+<ul><li><b>B:</b> 0,075 es la proporción de errores.</li><li><b>C:</b> divide 30 entre 80.</li><li><b>D:</b> el umbral es 0,90.</li></ul>
 
 ### 239
 Q: ¿Qué escala es un ejemplo clásico de escala acumulativa de Guttman?
@@ -135,8 +199,11 @@ B) La escala de distancia social de Bogardus.
 C) La escala SERVQUAL.
 D) La escala de suma constante.
 ANS: B
-EXP: El ejemplo clásico de escala acumulativa es la de distancia social de Bogardus: quien acepta un grado de proximidad acepta también los menos intensos (B).
-El diferencial semántico usa adjetivos bipolares (A); SERVQUAL es una escala de calidad de servicio de tipo Likert (C), y la de suma constante reparte 100 puntos (D).
+EXP: <b>Teoría.</b> La escala de <i>Guttman</i> (1944) es acumulativa y unidimensional: los ítems se ordenan por intensidad, y la puntuación total permite reconstruir el patrón de respuestas. El ejemplo clásico es la <i>escala de distancia social de Bogardus</i>: quien acepta un grado de proximidad acepta también los menos intensos.
+
+<b>Por qué la B.</b> Bogardus.
+
+<ul><li><b>A:</b> el diferencial semántico usa adjetivos bipolares.</li><li><b>C:</b> SERVQUAL es de tipo Likert.</li><li><b>D:</b> la de suma constante reparte 100 puntos.</li></ul>
 
 ### 240
 Q: Una escala en la que la persona marca un punto sobre una línea continua entre dos extremos se denomina:
@@ -145,8 +212,15 @@ B) Escala de ordenación.
 C) Comparación por pares.
 D) Escala visual analógica.
 ANS: D
-EXP: Entre las escalas gráficas, la línea continua en la que se marca un punto es la escala visual analógica (D).
-La de Guttman es acumulativa (A); la de ordenación pide ordenar elementos (B), y la comparación por pares elige entre dos opciones cada vez (C).
+EXP: <b>Teoría.</b> Otros formatos de respuesta:
+<i>escala visual analógica</i>: se <i>marca un punto en una línea continua</i> entre dos extremos;
+ordenación: se ordenan los elementos;
+comparación por pares: se elige entre dos cada vez;
+suma constante: se reparten 100 puntos.
+
+<b>Por qué la D.</b> Visual analógica.
+
+<ul><li><b>A:</b> la de Guttman es acumulativa.</li><li><b>B:</b> la de ordenación ordena elementos.</li><li><b>C:</b> la comparación por pares elige entre dos.</li></ul>
 
 ### 241
 Q: ¿Qué defecto tiene el ítem «El profesor siempre resuelve todas las dudas»?
@@ -155,8 +229,11 @@ B) Presuposición.
 C) Uso de absolutos («siempre», «todas»), que fuerzan el desacuerdo por un solo contraejemplo.
 D) Jerga técnica.
 ANS: C
-EXP: «Siempre», «nunca» o «todos» son absolutos: basta un contraejemplo para forzar el desacuerdo. Se suavizan o se eliminan (C).
-No hay dos negaciones (A); no da por hecho algo no preguntado (B), y no contiene términos técnicos ni siglas (D).
+EXP: <b>Teoría.</b> Los <i>absolutos</i> («siempre», «nunca», «todos») fuerzan el desacuerdo por un <i>solo contraejemplo</i>: basta que el profesor no resolviera una duda para que haya que estar en desacuerdo. Se suavizan o se eliminan.
+
+<b>Por qué la C.</b> Absolutos.
+
+<ul><li><b>A:</b> no hay negaciones.</li><li><b>B:</b> no da nada por hecho.</li><li><b>D:</b> no hay tecnicismos.</li></ul>
 
 ### 242
 Q: ¿Qué defecto tiene la pregunta «Valore la adecuación del SAIQ al programa AUDIT»?
@@ -165,8 +242,11 @@ B) Doble barril.
 C) Pregunta hipotética.
 D) Opciones no exhaustivas.
 ANS: A
-EXP: La pregunta usa siglas y tecnicismos (SAIQ, AUDIT) que el estudiantado puede no conocer; hay que usar lenguaje llano o explicarlos (A).
-No pregunta dos cosas a la vez (B) ni plantea una situación imaginaria (C), y el defecto no está en las opciones de respuesta (D).
+EXP: <b>Teoría.</b> La <i>jerga, los tecnicismos o las siglas</i> que quien responde puede no conocer, como SAIQ o AUDIT, producen respuestas al azar o en blanco. Se usa lenguaje llano o se explican los términos.
+
+<b>Por qué la A.</b> Jerga y siglas.
+
+<ul><li><b>B:</b> no pregunta por dos cosas.</li><li><b>C:</b> no plantea una situación imaginaria.</li><li><b>D:</b> el defecto no está en las opciones.</li></ul>
 
 ### 243
 Q: ¿Qué problema plantea la pregunta «¿Cuántas horas estudió en total el curso pasado?»?
@@ -175,8 +255,11 @@ B) Es una pregunta cargada.
 C) Presupone que la persona estudió.
 D) Exige un esfuerzo de memoria y cálculo excesivo: nadie lo sabe y se inventa la respuesta.
 ANS: D
-EXP: Exige demasiada memoria o cálculo; quien responde se inventa la cifra. Se corrige acotando el periodo de referencia, por ejemplo «en la última semana» (D).
-No contiene negaciones (A) ni términos con carga valorativa (B). Lo esencial no es una presuposición, sino la imposibilidad de recordar el dato (C).
+EXP: <b>Teoría.</b> Una <i>exigencia excesiva de memoria o cálculo</i> hace que nadie sepa el dato y que la persona <i>se lo invente</i>. Se corrige <i>acotando el periodo</i> de referencia, por ejemplo con «en la última semana».
+
+<b>Por qué la D.</b> Exigencia de memoria.
+
+<ul><li><b>A:</b> no hay negaciones.</li><li><b>B:</b> no hay términos valorativos.</li><li><b>C:</b> el problema es la imposibilidad de recordar, no una presuposición.</li></ul>
 
 ### 244
 Q: ¿Por qué se desaconseja preguntar «Si hubiera más becas, ¿estudiaría un máster?»?
@@ -185,8 +268,11 @@ B) Porque las respuestas sobre situaciones imaginarias predicen mal la conducta 
 C) Porque contiene dos negaciones.
 D) Porque sus opciones no son excluyentes.
 ANS: B
-EXP: Es una pregunta hipotética: las respuestas sobre situaciones imaginarias predicen mal lo que las personas harán realmente (B).
-No selecciona a quién se aplican las preguntas siguientes (A), no contiene negaciones (C), y el problema no está en las opciones de respuesta (D).
+EXP: <b>Teoría.</b> La <i>pregunta hipotética</i> («Si hubiera…, ¿haría…?») es poco útil, porque <i>las respuestas sobre situaciones imaginarias predicen mal la conducta real</i>. Es preferible preguntar por hechos o intenciones concretas.
+
+<b>Por qué la B.</b> Hipotética.
+
+<ul><li><b>A:</b> no es de filtro.</li><li><b>C:</b> no tiene negaciones.</li><li><b>D:</b> el problema no está en las opciones.</li></ul>
 
 ### 245
 Q: Tras una pregunta sobre un servicio excelente, la valoración del siguiente servicio se aleja de la anterior y resulta más baja. ¿Qué efecto de contexto es?
@@ -195,8 +281,14 @@ B) Efecto halo.
 C) Contraste.
 D) Primacía.
 ANS: C
-EXP: En el efecto de contraste la respuesta posterior se aleja de la anterior; en la asimilación, en cambio, se acerca a ella (C).
-Por eso no es asimilación (A). El efecto halo es la contaminación de una impresión general sobre los ítems concretos (B), y la primacía, la elección de las primeras opciones de una lista (D).
+EXP: <b>Teoría.</b> Efectos de contexto:
+asimilación: la respuesta posterior <i>se acerca</i> a la anterior;
+<i>contraste</i>: la respuesta posterior <i>se aleja</i>; tras un servicio excelente, el siguiente parece peor;
+halo o arrastre: una valoración contagia a las siguientes.
+
+<b>Por qué la C.</b> Contraste.
+
+<ul><li><b>A:</b> en la asimilación la respuesta se acercaría.</li><li><b>B:</b> el halo es contagio, no alejamiento.</li><li><b>D:</b> la primacía es elegir las primeras opciones.</li></ul>
 
 ### 246
 Q: En un cuestionario largo, las últimas preguntas tienen más respuestas en blanco y más respuestas en línea recta. ¿Qué efecto se observa?
@@ -205,8 +297,11 @@ B) Recencia.
 C) Deseabilidad social.
 D) Asimilación.
 ANS: A
-EXP: La fatiga hace que las últimas preguntas de un cuestionario largo se contesten peor, con más respuestas en blanco y más respuestas en línea recta (A).
-La recencia es la elección de las últimas opciones oídas por teléfono (B); la deseabilidad social, responder lo bien visto (C), y la asimilación, acercar una respuesta a la anterior (D).
+EXP: <b>Teoría.</b> La <i>fatiga</i> aparece en cuestionarios largos: las <i>últimas preguntas se contestan peor</i>, con más respuestas en blanco y más respuestas en línea recta (straightlining). Se previene con cuestionarios cortos y colocando lo importante antes.
+
+<b>Por qué la A.</b> Fatiga.
+
+<ul><li><b>B:</b> la recencia es elegir las últimas opciones oídas.</li><li><b>C:</b> la deseabilidad social es responder lo bien visto.</li><li><b>D:</b> la asimilación es acercarse a la respuesta anterior.</li></ul>
 
 ### 247
 Q: ¿Qué recoge la pregunta de satisfacción global si se coloca antes de las preguntas específicas?
@@ -215,8 +310,14 @@ B) Una impresión general no contaminada por las preguntas específicas.
 C) Una medida de la aquiescencia.
 D) Una pregunta de filtro.
 ANS: B
-EXP: Antes de las específicas, la pregunta global recoge una impresión general no contaminada; después, un juicio informado por los aspectos repasados. Lo esencial es mantener el mismo orden entre ediciones (B).
-El juicio informado corresponde a colocarla después (A). No mide la aquiescencia (C) ni decide a quién se aplican las preguntas siguientes (D).
+EXP: <b>Teoría.</b> Dónde se coloca la pregunta de satisfacción global:
+<i>antes</i> de las específicas: recoge una <i>impresión general no contaminada</i>;
+después: recoge un juicio «informado» por los aspectos repasados.
+Lo esencial es <i>mantener el mismo orden entre ediciones</i> para poder comparar.
+
+<b>Por qué la B.</b> Impresión no contaminada.
+
+<ul><li><b>A:</b> el juicio informado se obtiene colocándola después.</li><li><b>C:</b> no mide la aquiescencia.</li><li><b>D:</b> no es una pregunta de filtro.</li></ul>
 
 ### 248
 Q: Además de ser más difíciles de entender, ¿qué otro inconveniente tienen los ítems invertidos?
@@ -225,8 +326,11 @@ B) Impiden calcular el alfa de Cronbach.
 C) Obligan a usar escalas sin punto medio.
 D) Pueden formar un «factor de método» artificial en el análisis factorial.
 ANS: D
-EXP: Los ítems invertidos controlan la aquiescencia, pero tienen un coste: son más difíciles de entender y a veces forman un «factor de método» artificial en el análisis factorial (D).
-No aumentan la deseabilidad social (A); el alfa se calcula tras recodificarlos (B), y no condicionan el número de categorías de la escala (C).
+EXP: <b>Teoría.</b> Los <i>ítems invertidos</i> controlan la aquiescencia y detectan a quien responde sin leer. Tienen dos costes: son <i>más difíciles de entender</i> y a veces forman un <i>«factor de método» artificial</i> en el análisis factorial, porque se agrupan por su redacción y no por su contenido.
+
+<b>Por qué la D.</b> Factor de método.
+
+<ul><li><b>A:</b> no aumentan la deseabilidad social.</li><li><b>B:</b> alfa se calcula después de recodificarlos.</li><li><b>C:</b> no condicionan el número de categorías.</li></ul>
 
 ### 249
 Q: La tendencia de un evaluador a valorar sistemáticamente por encima de lo merecido se denomina:
@@ -235,8 +339,15 @@ B) Aquiescencia.
 C) Lenidad o benevolencia.
 D) Efecto de primacía.
 ANS: C
-EXP: La lenidad (benevolencia) consiste en valorar sistemáticamente por encima de lo merecido; su contraria es la severidad. Se reduce con anclajes concretos en las categorías (C).
-La tendencia central es evitar los extremos (A); la aquiescencia, estar de acuerdo con cualquier afirmación (B), y la primacía, elegir las primeras opciones (D).
+EXP: <b>Teoría.</b> Sesgos del evaluador:
+<i>lenidad o benevolencia</i>: valorar sistemáticamente <i>por encima de lo merecido</i>;
+severidad: valorar por debajo;
+tendencia central: evitar los extremos.
+La lenidad y la severidad se reducen con <i>anclajes concretos</i> en las categorías.
+
+<b>Por qué la C.</b> Lenidad.
+
+<ul><li><b>A:</b> la tendencia central es evitar los extremos.</li><li><b>B:</b> la aquiescencia es estar de acuerdo con todo.</li><li><b>D:</b> la primacía es elegir las primeras opciones.</li></ul>
 
 ### 250
 Q: Al preguntar por hechos pasados, se sitúa un acontecimiento como más reciente de lo que fue (efecto telescopio). ¿Qué sesgo es y cómo se reduce?
@@ -245,5 +356,8 @@ B) Aquiescencia; con ítems invertidos.
 C) Deseabilidad social; con anonimato.
 D) Satisficing; con preguntas de control de atención.
 ANS: A
-EXP: El sesgo de memoria es el olvido o el error al situar hechos en el tiempo, como el efecto telescopio; se reduce con periodos de referencia cortos y concretos (A).
-La aquiescencia se controla con ítems invertidos (B); la deseabilidad social, con anonimato (C), y el satisficing, con preguntas de control y cuestionarios cortos (D).
+EXP: <b>Teoría.</b> El <i>sesgo de memoria</i> incluye el olvido y el error al situar los hechos en el tiempo. El <i>efecto telescopio</i> consiste en recordar algo como más reciente de lo que fue. Se reduce con <i>periodos de referencia cortos y concretos</i>.
+
+<b>Por qué la A.</b> Memoria y periodos cortos.
+
+<ul><li><b>B:</b> la aquiescencia se controla con ítems invertidos.</li><li><b>C:</b> la deseabilidad social, con anonimato.</li><li><b>D:</b> el satisficing, con preguntas de control.</li></ul>

@@ -5,8 +5,14 @@ B) Solo si los 300 que responden se parecen a los 900 que no lo hacen.
 C) Nunca: esa frase es estadística descriptiva y no admite matices.
 D) Solo si la tasa de respuesta supera el 50 %.
 ANS: B
-EXP: El tema explica que decir «la media de quienes respondieron es 3,8» es estadística descriptiva, mientras que «la satisfacción media del grado es aproximadamente 3,8» es ya una inferencia, y solo es legítima si los 300 que responden se parecen a los 900 que no lo hacen (B).
-(A) El tamaño no garantiza nada si quienes responden son distintos de quienes no lo hacen. (C) Esa frase no es descriptiva: generaliza a toda la población. (D) El tema no fija ningún umbral de tasa de respuesta; lo decisivo es el parecido entre quienes responden y quienes no.
+EXP: <b>Teoría.</b> Hay que distinguir dos tipos de frase:
+«la media de <i>quienes respondieron</i> es 3,8» es estadística <i>descriptiva</i>;
+«la satisfacción media <i>del grado</i> es ≈ 3,8» es una <i>inferencia</i>.
+La inferencia solo es legítima si <i>quienes responden se parecen a quienes no lo hacen</i>. Si no se parecen, hay un sesgo que el tamaño de la muestra no corrige.
+
+<b>Por qué la B.</b> Exige que los 300 que responden representen a los 900 que no.
+
+<ul><li><b>A:</b> el tamaño no corrige el sesgo de no respuesta.</li><li><b>C:</b> la frase generaliza, así que no es descriptiva.</li><li><b>D:</b> el tema no fija ningún umbral; lo decisivo es el parecido.</li></ul>
 
 ### 302
 Q: Según la tabla comparativa del tema, ¿usa la probabilidad la estadística descriptiva?
@@ -15,8 +21,13 @@ B) Solo cuando calcula medias.
 C) No: resume y presenta los datos observados; la probabilidad es la herramienta fundamental de la inferencial.
 D) Solo con muestras de más de 30 datos.
 ANS: C
-EXP: En la tabla que compara las dos ramas, la descriptiva resume y presenta los datos que se tienen, sus conclusiones alcanzan solo a los datos observados y no usa la probabilidad; la inferencial saca conclusiones sobre la población a partir de una muestra, con un margen de error, y la probabilidad es su herramienta fundamental (C).
-(A) Eso se dice de la estadística inferencial. (B) La media es una herramienta descriptiva que no requiere probabilidad. (D) El tamaño de la muestra no cambia la naturaleza de la rama.
+EXP: <b>Teoría.</b> Las dos ramas de la estadística:
+<i>descriptiva</i>: resume y presenta los datos que se tienen, y sus conclusiones solo valen para ellos; <i>no usa la probabilidad</i>;
+<i>inferencial</i>: generaliza de la muestra a la población con un margen de error, y la <i>probabilidad es su herramienta fundamental</i>.
+
+<b>Por qué la C.</b> La descriptiva no usa la probabilidad.
+
+<ul><li><b>A:</b> eso se dice de la inferencial.</li><li><b>B:</b> la media no requiere probabilidad.</li><li><b>D:</b> el tamaño no cambia la naturaleza de la rama.</li></ul>
 
 ### 303
 Q: ¿Cómo se representan habitualmente una variable estadística, sus datos y los tamaños de la población y de la muestra?
@@ -25,8 +36,16 @@ B) La variable con minúscula (\(x\)) y los datos con mayúscula (\(X_i\)); la p
 C) La variable y los datos con letras griegas; la población y la muestra con \(\Sigma\).
 D) Todos con la misma letra, sin distinción de mayúsculas y minúsculas.
 ANS: A
-EXP: El tema indica que la variable se representa con una letra mayúscula (\(X\), \(Y\)), los datos con minúsculas y subíndice (\(x_1, x_2, \dots, x_n\)), el tamaño de la población con \(N\) mayúscula y el de la muestra con \(n\) minúscula (A).
-(B) Invierte todos los convenios. (C) Las letras griegas se reservan para los parámetros (\(\mu\), \(\sigma\)), y \(\Sigma\) es el símbolo del sumatorio. (D) Las mayúsculas y las minúsculas distinguen conceptos distintos.
+EXP: <b>Teoría.</b> Notación básica:
+<i>variable</i>: mayúscula, como X o Y;
+<i>datos</i>: minúscula con subíndice, \(x_1, \dots, x_n\);
+tamaño de la <i>población</i>: <i>N</i>;
+tamaño de la <i>muestra</i>: <i>n</i>.
+Las letras griegas se reservan para los parámetros, y \(\Sigma\) es el sumatorio.
+
+<b>Por qué la A.</b> Son esos convenios.
+
+<ul><li><b>B:</b> invierte todos los convenios.</li><li><b>C:</b> las letras griegas son para los parámetros.</li><li><b>D:</b> mayúsculas y minúsculas distinguen conceptos distintos.</li></ul>
 
 ### 304
 Q: ¿Qué diferencia un parámetro de un estadístico?
@@ -35,8 +54,14 @@ B) Los dos son siempre conocidos y fijos.
 C) El estadístico se escribe con letras griegas y el parámetro, con latinas.
 D) El parámetro resume la población: es fijo, pero normalmente desconocido; el estadístico se calcula con la muestra: es conocido, pero cambia de una muestra a otra.
 ANS: D
-EXP: Según el tema, un parámetro resume una característica de la población y es un valor fijo, aunque normalmente desconocido (\(\mu\), \(\sigma\), \(\pi\)); un estadístico se calcula con los datos de la muestra y es conocido, pero cambia de una muestra a otra (\(\bar{x}\), \(s\), \(p\)). Regla mnemotécnica: Parámetro–Población; eStadístico–mueStra (D).
-(A) Invierte las dos definiciones. (B) El parámetro suele ser desconocido y el estadístico varía con la muestra. (C) Es al revés: letras griegas para los parámetros y latinas para los estadísticos.
+EXP: <b>Teoría.</b> Hay que distinguir:
+<i>parámetro</i>: resume la <i>población</i>; es fijo, pero normalmente desconocido; letras griegas, como \(\mu\), \(\sigma\), \(\pi\);
+<i>estadístico</i>: se calcula con la <i>muestra</i>; es conocido, pero varía de una muestra a otra; letras latinas, como \(\bar{x}\), s, p.
+Regla mnemotécnica: Parámetro–Población, eStadístico–mueStra.
+
+<b>Por qué la D.</b> Es la definición de cada uno.
+
+<ul><li><b>A:</b> invierte las definiciones.</li><li><b>B:</b> el parámetro suele ser desconocido y el estadístico varía.</li><li><b>C:</b> es al revés: griegas para los parámetros.</li></ul>
 
 ### 305
 Q: «El estudiante n.º 17 ha respondido 4 en el ítem 5.» ¿Qué concepto ilustra esta frase?
@@ -45,8 +70,14 @@ B) Un dato u observación.
 C) Un parámetro.
 D) Una modalidad exhaustiva.
 ANS: B
-EXP: El tema define el dato u observación como el valor concreto que toma la variable en un individuo concreto, con el ejemplo «el estudiante n.º 17 ha respondido 4». La variable es la característica observada (la respuesta al ítem 5) (B).
-(A) La variable es la característica que se observa en todos los individuos, no el valor de uno de ellos. (C) Un parámetro resume a toda la población. (D) Las modalidades son los resultados posibles de la variable; ser exhaustivas es una condición del conjunto de modalidades.
+EXP: <b>Teoría.</b> Conceptos básicos:
+<i>variable</i>: la característica que se observa, como la respuesta al ítem 5;
+<i>modalidades</i>: sus resultados posibles;
+<i>dato u observación</i>: el <i>valor concreto en un individuo concreto</i>, como «el n.º 17 respondió 4».
+
+<b>Por qué la B.</b> Es un dato.
+
+<ul><li><b>A:</b> la variable es la característica, no un valor concreto.</li><li><b>C:</b> un parámetro resume la población.</li><li><b>D:</b> ser exhaustivas es una condición del conjunto de modalidades.</li></ul>
 
 ### 306
 Q: Una variable solo puede tomar los valores 0; 0,5; 1; 1,5; 2… ¿Cómo se clasifica?
@@ -55,8 +86,11 @@ B) Como continua, porque tiene decimales.
 C) Como cualitativa ordinal.
 D) Como continua, porque tiene muchos valores.
 ANS: A
-EXP: El tema advierte que discreta no significa «entera» ni «con pocos valores»: una variable que solo pudiera valer 0; 0,5; 1; 1,5… sería discreta, porque entre dos valores consecutivos no hay ningún otro posible (A).
-(B) Tener decimales no la hace continua. (C) Toma valores numéricos con los que se puede operar: es cuantitativa. (D) El número de valores no es lo que decide; lo que cuenta es si existen valores intermedios.
+EXP: <b>Teoría.</b> <i>Discreta no significa «entera» ni «con pocos valores»</i>. Lo esencial es que <i>entre dos valores consecutivos no hay ningún otro posible</i>. Una variable que solo pueda valer 0; 0,5; 1; 1,5… es discreta. En una continua, en cambio, entre dos valores caben infinitos.
+
+<b>Por qué la A.</b> No hay valores intermedios posibles.
+
+<ul><li><b>B:</b> tener decimales no la hace continua.</li><li><b>C:</b> es cuantitativa.</li><li><b>D:</b> el número de valores no es lo que decide.</li></ul>
 
 ### 307
 Q: ¿Qué otro nombre recibe, según el tema, la variable cualitativa ordinal?
@@ -65,8 +99,13 @@ B) Politómica.
 C) Cuasicuantitativa.
 D) Continua.
 ANS: C
-EXP: El tema clasifica las cualitativas en nominales (categorías sin orden) y ordinales o cuasicuantitativas (categorías con un orden natural, pero sin una distancia conocida entre ellas), como el nivel de estudios o «nada / poco / bastante / muy satisfecho» (C).
-(A) Dicotómica es la variable con solo dos categorías. (B) Politómica es la que tiene más de dos. (D) Continua es un tipo de variable cuantitativa.
+EXP: <b>Teoría.</b> Las variables cualitativas se dividen en:
+<i>nominales</i>: categorías sin orden;
+<i>ordinales</i> o <i>cuasicuantitativas</i>: con un orden natural, pero sin una distancia conocida entre categorías; por ejemplo, el nivel de estudios o «nada / poco / bastante / muy».
+
+<b>Por qué la C.</b> Cuasicuantitativa.
+
+<ul><li><b>A:</b> dicotómica significa dos categorías.</li><li><b>B:</b> politómica significa más de dos.</li><li><b>D:</b> continua es un tipo de variable cuantitativa.</li></ul>
 
 ### 308
 Q: Según la clasificación de Stevens (1946), ¿qué es medir?
@@ -75,8 +114,11 @@ B) Contar los individuos de cada categoría.
 C) Calcular la media de una variable.
 D) Comparar una muestra con la población.
 ANS: A
-EXP: El tema expone que, para Stevens, medir es asignar números a los objetos siguiendo una regla; según qué propiedades de los números se respetan en esa asignación, hay cuatro niveles o escalas de medida (A).
-(B) Contar es la única operación con sentido en la escala nominal, no la definición de medir. (C) La media es un estadístico que solo tiene sentido desde la escala de intervalo. (D) Comparar muestra y población es tarea de la inferencia.
+EXP: <b>Teoría.</b> Para Stevens, <i>medir es asignar números a los objetos siguiendo una regla</i>. Según qué propiedades de los números respete esa asignación (igualdad, orden, diferencias o cocientes), hay cuatro escalas: nominal, ordinal, de intervalo y de razón.
+
+<b>Por qué la A.</b> Es su definición.
+
+<ul><li><b>B:</b> contar es la operación propia de la escala nominal.</li><li><b>C:</b> la media es un estadístico.</li><li><b>D:</b> comparar muestra y población es tarea de la inferencia.</li></ul>
 
 ### 309
 Q: ¿En qué orden se presentan las escalas de medida de Stevens, de menos a más información?
@@ -85,8 +127,11 @@ B) Razón, intervalo, ordinal, nominal.
 C) Nominal, intervalo, ordinal, razón.
 D) Nominal, ordinal, intervalo, razón (regla mnemotécnica NOIR).
 ANS: D
-EXP: El tema ordena las cuatro escalas de menos a más información: nominal, ordinal, de intervalo y de razón, con la regla mnemotécnica NOIR. Cada escala añade una propiedad a las anteriores: igualdad, orden, diferencias y cocientes (D).
-(A) La nominal es la primera, y la de intervalo va antes que la de razón. (B) Es el orden inverso, de más a menos información. (C) La ordinal va antes que la de intervalo.
+EXP: <b>Teoría.</b> Las escalas de Stevens, de menos a más información, son <i>NOIR</i>: <i>Nominal, Ordinal, de Intervalo y de Razón</i>. Cada una añade una propiedad a la anterior: igualdad, orden, diferencias y cocientes. Lo que vale para una escala vale para todas las superiores.
+
+<b>Por qué la D.</b> NOIR.
+
+<ul><li><b>A:</b> el orden es incorrecto.</li><li><b>B:</b> es el orden inverso.</li><li><b>C:</b> la ordinal va antes que la de intervalo.</li></ul>
 
 ### 310
 Q: 20 °C y 10 °C equivalen a 68 °F y 50 °F. ¿Qué muestra este ejemplo del tema?
@@ -95,8 +140,11 @@ B) Que en una escala de intervalo el cociente cambia con la unidad elegida: 20 �
 C) Que los grados Celsius y Fahrenheit son escalas ordinales.
 D) Que 20 °C es exactamente el doble que 10 °C en cualquier escala.
 ANS: B
-EXP: El tema explica que en la escala de intervalo el cero es arbitrario: 0 °C no es ausencia de temperatura, y por eso 20 °C no es «el doble de calor» que 10 °C. En grados Fahrenheit serían 68 °F y 50 °F, y el cociente ya no sería 2 (B).
-(A) Celsius y Fahrenheit son de intervalo; la temperatura en kelvin es de razón. (C) Las diferencias tienen sentido y son comparables: no son ordinales. (D) El cociente 2 desaparece al cambiar de unidad.
+EXP: <b>Teoría.</b> En una <i>escala de intervalo</i>, el <i>cero es arbitrario</i>, así que los <i>cocientes no tienen sentido</i>: dependen de dónde se ponga el cero. 0 °C no es «ausencia de temperatura».
+
+<b>Resolución (→ B).</b> 20/10 = 2 en °C, pero 68/50 = 1,36 en °F. Si el cociente depende de la unidad, no expresa nada real.
+
+<ul><li><b>A:</b> los °F también son de intervalo.</li><li><b>C:</b> las diferencias sí tienen sentido, así que no son ordinales.</li><li><b>D:</b> el cociente 2 desaparece al cambiar de unidad.</li></ul>
 
 ### 311
 Q: ¿Por qué no tiene sentido calcular el coeficiente de variación de unas temperaturas en grados Celsius?
@@ -105,8 +153,11 @@ B) Porque las temperaturas no tienen media.
 C) Porque la desviación típica de una temperatura es siempre 0.
 D) Porque el coeficiente de variación solo se aplica a variables nominales.
 ANS: A
-EXP: Entre las preguntas clásicas sobre escalas, el tema indica que el coeficiente de variación exige escala de razón: como divide por la media, cambia si se desplaza el cero. No tiene sentido para temperaturas en °C ni, en rigor, para un ítem 1–5 (A).
-(B) La media sí puede calcularse en una escala de intervalo. (C) La desviación típica solo vale 0 si todos los datos son iguales. (D) En una variable nominal no hay media ni desviación típica.
+EXP: <b>Teoría.</b> El <i>CV</i> es \(s/\bar{x}\). La desviación típica no depende del cero, pero la <i>media sí</i>: si se desplaza el cero, cambia la media y con ella el CV. Por eso el CV <i>exige escala de razón</i>. No tiene sentido en °C ni, en rigor, en un ítem de 1 a 5.
+
+<b>Por qué la A.</b> Exige un cero absoluto.
+
+<ul><li><b>B:</b> la media sí existe en una escala de intervalo.</li><li><b>C:</b> s solo vale 0 si todos los datos son iguales.</li><li><b>D:</b> en una nominal no hay ni media ni s.</li></ul>
 
 ### 312
 Q: ¿Por qué un ítem Likert de 1 a 5 nunca es una escala de razón?
@@ -115,8 +166,11 @@ B) Porque sus valores no se pueden ordenar.
 C) Porque el 1 no es un cero absoluto: una valoración de 4 no es «el doble de satisfacción» que una de 2.
 D) Porque no puede calcularse su moda.
 ANS: C
-EXP: El tema explica que el ítem Likert es, en rigor, ordinal y que en la práctica se trata a menudo como de intervalo, pero que nunca es de razón: el 1 no es un cero absoluto, así que una valoración de 4 no es «el doble de satisfacción» que una de 2 (C).
-(A) El número de categorías influye en tratarlo como de intervalo, no en que sea de razón. (B) Sus categorías están ordenadas. (D) La moda puede calcularse en cualquier escala.
+EXP: <b>Teoría.</b> Un ítem Likert es <i>ordinal</i> en sentido estricto, y en la práctica a menudo se trata como de intervalo. <i>Nunca es de razón</i>: el 1 no es un cero absoluto, que significaría ausencia de satisfacción. Por eso un 4 no es «el doble» que un 2.
+
+<b>Por qué la C.</b> No tiene cero absoluto.
+
+<ul><li><b>A:</b> el número de categorías no decide si es de razón.</li><li><b>B:</b> sus categorías están ordenadas.</li><li><b>D:</b> la moda se puede calcular en cualquier escala.</li></ul>
 
 ### 313
 Q: Un ítem recibe 16 respuestas «de acuerdo» de 40 en un grado y 20 de 100 en otro. ¿Qué permite compararlos correctamente?
@@ -125,8 +179,11 @@ B) La frecuencia relativa: 16 de 40 (40 %) pesan más que 20 de 100 (20 %).
 C) La frecuencia absoluta acumulada.
 D) Ninguna: no pueden compararse grupos de distinto tamaño.
 ANS: B
-EXP: El tema indica que la frecuencia relativa permite comparar grupos de distinto tamaño: 16 respuestas de 40 (40 %) pesan más que 20 de 100 (20 %) (B).
-(A) Las frecuencias absolutas dependen del tamaño de cada grupo. (C) La acumulada suma las frecuencias de los valores menores o iguales, pero sigue dependiendo del tamaño. (D) Se pueden comparar precisamente con frecuencias relativas o porcentajes.
+EXP: <b>Teoría.</b> La <i>frecuencia absoluta</i> depende del tamaño del grupo. La <i>frecuencia relativa</i>, \(f_i = n_i/n\), o el porcentaje, la elimina y <i>permite comparar grupos de distinto tamaño</i>.
+
+<b>Resolución (→ B).</b> 16/40 = 40 % frente a 20/100 = 20 %: el primer grado tiene el doble de proporción.
+
+<ul><li><b>A:</b> las absolutas dependen del tamaño del grupo.</li><li><b>C:</b> la acumulada también depende del tamaño.</li><li><b>D:</b> sí se pueden comparar con porcentajes.</li></ul>
 
 ### 314
 Q: ¿A quién se debe la regla \(k = 1 + \log_2 n\) para fijar el número de intervalos, y en qué año se propuso?
@@ -135,8 +192,11 @@ B) A John W. Tukey, en 1977.
 C) A Stanley S. Stevens, en 1946.
 D) A Rensis Likert, en 1932.
 ANS: A
-EXP: El tema presenta la regla de Sturges (Herbert Sturges, 1926): \(k = 1 + \log_2 n = 1 + 3{,}322\,\log_{10} n\) (A).
-(B) Tukey propuso el análisis exploratorio de datos en 1977. (C) Stevens propuso las cuatro escalas de medida en 1946. (D) Likert propuso los ítems de grado de acuerdo en 1932.
+EXP: <b>Teoría.</b> La <i>regla de Sturges</i> la propuso <i>Herbert Sturges en 1926</i>: \(k = 1 + \log_2 n = 1 + 3{,}322\,\log_{10} n\). Da un número orientativo de intervalos para agrupar los datos.
+
+<b>Por qué la A.</b> Sturges, 1926.
+
+<ul><li><b>B:</b> Tukey propuso el análisis exploratorio en 1977.</li><li><b>C:</b> Stevens propuso las escalas en 1946.</li><li><b>D:</b> Likert propuso sus ítems en 1932.</li></ul>
 
 ### 315
 Q: ¿De dónde sale el factor 3,322 de la regla de Sturges, \(k = 1 + 3{,}322\,\log_{10} n\)?
@@ -145,8 +205,11 @@ B) Es la raíz cuadrada de 11.
 C) Es el número de intervalos recomendado para 100 datos.
 D) De pasar del logaritmo en base 2 al de base 10: \(\log_2 n = \log_{10} n / \log_{10} 2\), y \(1/\log_{10} 2 = 1/0{,}30103 = 3{,}322\).
 ANS: D
-EXP: El tema explica que, como las calculadoras suelen dar el logaritmo en base 10, se usa la conversión \(\log_2 n = \log_{10} n / \log_{10} 2 = 3{,}322 \log_{10} n\), porque \(1/\log_{10} 2 = 1/0{,}30103 = 3{,}322\) (D).
-(A) Tiene una justificación exacta: el cambio de base del logaritmo. (B) No guarda relación con la raíz de 11. (C) Para 100 datos Sturges da 7,64, es decir, unos 8 intervalos.
+EXP: <b>Teoría.</b> Cambio de base del logaritmo: <i>\(\log_2 n = \log_{10} n / \log_{10} 2\)</i>. Como las calculadoras suelen dar el logaritmo en base 10, la regla de Sturges se escribe con el factor <i>\(1/\log_{10} 2\)</i>.
+
+<b>Resolución (→ D).</b> \( \log_{10} 2 = 0{,}30103 \). 1/0,30103 = 3,322.
+
+<ul><li><b>A:</b> sí tiene justificación matemática exacta.</li><li><b>B:</b> no tiene relación con la raíz de 11.</li><li><b>C:</b> para 100 datos Sturges da unos 8 intervalos.</li></ul>
 
 ### 316
 Q: Según la regla de Sturges, ¿qué ocurre con el número de intervalos cada vez que se duplica el número de datos?
@@ -155,8 +218,11 @@ B) Basta añadir un intervalo más: el número de intervalos crece muy despacio.
 C) Se multiplica por la raíz cuadrada de 2.
 D) No cambia.
 ANS: B
-EXP: Como \(k = 1 + \log_2 n\) y \(\log_2(2n) = 1 + \log_2 n\), el tema concluye que cada vez que se duplica el número de datos basta añadir un intervalo más: el número de intervalos crece muy despacio (B).
-(A) Duplicar \(n\) solo suma 1 a \(k\). (C) Crecer con la raíz cuadrada es propio de la regla \(k \approx \sqrt{n}\). (D) Aumenta en una unidad.
+EXP: <b>Teoría.</b> En la regla de Sturges, \(k = 1 + \log_2 n\), el número de intervalos crece con el <i>logaritmo</i> de n, es decir, <i>muy despacio</i>. Como \(\log_2(2n) = 1 + \log_2 n\), <i>al duplicar n solo se suma un intervalo</i>.
+
+<b>Por qué la B.</b> Un intervalo más.
+
+<ul><li><b>A:</b> k no se duplica.</li><li><b>C:</b> crecer con la raíz es propio de la regla √n.</li><li><b>D:</b> k sí cambia: aumenta en uno.</li></ul>
 
 ### 317
 Q: Con 1.000 datos, ¿qué dan la regla de la raíz cuadrada y la de Sturges, y qué concluye el tema?
@@ -165,8 +231,14 @@ B) La raíz cuadrada da unos 11 y Sturges, unos 32.
 C) La raíz cuadrada da unos 32 y Sturges, unos 11: coinciden en muestras pequeñas, pero en las grandes la raíz da muchos más intervalos; ambas son orientativas.
 D) Las dos dan exactamente 1.000 intervalos.
 ANS: C
-EXP: La tabla del tema da, para \(n = 1.000\), \(\sqrt{n} = 31{,}62\) y Sturges \(= 10{,}97\) (se toman 11). Las dos reglas coinciden para muestras pequeñas (hasta unos 50 datos); para muestras grandes la raíz cuadrada da muchos más intervalos que Sturges. Ambas son solo orientativas (C).
-(A) Solo Sturges da unos 11. (B) Invierte los dos resultados. (D) Ninguna regla propone un intervalo por dato.
+EXP: <b>Teoría.</b> Las dos reglas para el número de intervalos:
+<i>raíz cuadrada</i>, \(k \approx \sqrt{n}\): crece deprisa;
+<i>Sturges</i>, \(1 + 3{,}322\log_{10} n\): crece despacio.
+Coinciden hasta unos 50 datos. Con muestras grandes, la raíz da muchos más intervalos. Las dos son orientativas.
+
+<b>Resolución (→ C).</b> √1000 ≈ 31,6. Sturges: 1 + 3,322 · 3 = 10,97 ≈ 11.
+
+<ul><li><b>A:</b> solo Sturges da unos 11.</li><li><b>B:</b> invierte los resultados.</li><li><b>D:</b> ninguna regla propone un intervalo por dato.</li></ul>
 
 ### 318
 Q: ¿Qué recomendación práctica da el tema sobre el número de intervalos, y por qué?
@@ -175,8 +247,13 @@ B) Uno por cada dato, para no perder información.
 C) Dos o tres, para que la tabla sea breve.
 D) Entre 5 y 15 (o 20): con pocos se oculta la forma de la distribución; con demasiados, la tabla no resume nada y aparecen intervalos vacíos.
 ANS: D
-EXP: El tema indica que no hay una regla única y que, como recomendación práctica, se usan entre 5 y 15 (o 20) intervalos: con pocos se oculta la forma de la distribución; con demasiados, la tabla no resume nada y aparecen intervalos vacíos (D).
-(A) No hay un número fijo. (B) Una fila por dato es lo que se quiere evitar al agrupar. (C) Con tan pocos intervalos se oculta la forma de la distribución.
+EXP: <b>Teoría.</b> No hay una regla única para el número de intervalos. En la práctica se recomiendan <i>entre 5 y 15 (o 20)</i>:
+<i>pocos</i>: se <i>oculta la forma</i> de la distribución;
+<i>demasiados</i>: la tabla <i>no resume</i> y aparecen intervalos vacíos.
+
+<b>Por qué la D.</b> Entre 5 y 15 (o 20), con esas razones.
+
+<ul><li><b>A:</b> no hay un número fijo.</li><li><b>B:</b> un intervalo por dato es justo lo que se quiere evitar.</li><li><b>C:</b> con tan pocos se oculta la forma.</li></ul>
 
 ### 319
 Q: Al construir una tabla con intervalos, ¿qué condiciones deben cumplir sus límites?
@@ -185,8 +262,15 @@ B) Que sean contiguos (sin huecos), no solapados y cubran todos los datos, empez
 C) Que el primer límite sea siempre 0.
 D) Que haya un hueco entre cada intervalo y el siguiente.
 ANS: B
-EXP: Entre los pasos para construir los intervalos, el tema indica que los límites se fijan (el primero, igual o algo menor que el mínimo) de forma que los intervalos sean contiguos, sin huecos, no solapados y cubran todos los datos (B).
-(A) Solaparse haría que un dato cayera en dos intervalos. (C) El primer límite depende del mínimo de los datos; empezar en 0 es una elección posible, no una regla. (D) Los intervalos deben ser contiguos.
+EXP: <b>Teoría.</b> Al construir intervalos, sus límites deben cumplir tres condiciones:
+<i>contiguos</i>: sin huecos;
+<i>no solapados</i>;
+<i>cubrir todos los datos</i>: el primer límite es igual o algo menor que el mínimo.
+Es la versión con intervalos de que las modalidades sean exhaustivas y excluyentes.
+
+<b>Por qué la B.</b> Cumple las tres.
+
+<ul><li><b>A:</b> si se solapan, un dato cae en dos intervalos.</li><li><b>C:</b> empezar en 0 es una elección, no una regla.</li><li><b>D:</b> los intervalos deben ser contiguos.</li></ul>
 
 ### 320
 Q: En un diagrama de barras, ¿qué significa la anchura de las barras y cuándo es cómodo dibujarlas horizontales?
@@ -195,8 +279,15 @@ B) La anchura es la amplitud del intervalo; se dibujan horizontales con pocas ca
 C) La anchura no significa nada (todas son iguales); las barras horizontales son cómodas cuando los nombres de las categorías son largos.
 D) La anchura indica el orden de las categorías; nunca se dibujan horizontales.
 ANS: C
-EXP: El tema explica que en el diagrama de barras todas tienen la misma anchura, que no significa nada: solo importa la altura. Las barras están separadas para indicar que las categorías son distintas, y pueden dibujarse horizontales, lo que resulta cómodo cuando los nombres de las categorías son largos (C).
-(A) Lo proporcional a la frecuencia es la altura. (B) Que la anchura sea la amplitud del intervalo es propio del histograma. (D) La anchura no indica el orden, y las barras sí pueden ser horizontales.
+EXP: <b>Teoría.</b> En el <i>diagrama de barras</i>:
+todas las barras tienen la <i>misma anchura, que no significa nada</i>: solo importa la altura;
+las barras están separadas porque las categorías son distintas;
+pueden dibujarse <i>horizontales</i>, cómodas con <i>nombres largos</i>.
+En el histograma, en cambio, la anchura es la amplitud del intervalo.
+
+<b>Por qué la C.</b> La anchura no significa nada y las horizontales van bien con nombres largos.
+
+<ul><li><b>A:</b> lo proporcional a la frecuencia es la altura.</li><li><b>B:</b> eso es propio del histograma.</li><li><b>D:</b> la anchura no indica orden, y sí pueden ser horizontales.</li></ul>
 
 ### 321
 Q: ¿Qué limitación y qué requisito señala el tema para el diagrama de tallo y hojas?
@@ -205,8 +296,11 @@ B) Pierde los valores originales y exige agrupar en intervalos.
 C) Solo se usa con más de 1.000 datos y debe dibujarse en tres dimensiones.
 D) Solo es práctico para conjuntos pequeños de datos cuantitativos (hasta un centenar, aproximadamente) y debe acompañarse de una clave que indique cómo leerlo.
 ANS: D
-EXP: El tema indica que el diagrama de tallo y hojas tiene el perfil de un histograma tumbado y conserva los valores originales, pero solo es práctico para conjuntos pequeños de datos cuantitativos (hasta un centenar, aproximadamente), y que siempre debe acompañarse de una clave que indique cómo leerlo (D).
-(A) Es para datos cuantitativos, y la clave es imprescindible. (B) Su ventaja es justamente conservar los datos originales. (C) Con muchos datos deja de ser práctico.
+EXP: <b>Teoría.</b> El diagrama de <i>tallo y hojas</i> tiene el perfil de un histograma tumbado y <i>conserva los valores originales</i>. Limitaciones: <i>solo es práctico con pocos datos cuantitativos</i> (hasta un centenar, aproximadamente) y <i>siempre necesita una clave</i> que indique cómo leerlo.
+
+<b>Por qué la D.</b> Pocos datos y clave obligatoria.
+
+<ul><li><b>A:</b> es para datos cuantitativos, y la clave es necesaria.</li><li><b>B:</b> su ventaja es justamente conservar los datos.</li><li><b>C:</b> con muchos datos deja de ser práctico.</li></ul>
 
 ### 322
 Q: Según la tabla de elección de gráficos, ¿qué gráficos son adecuados para una variable cuantitativa con pocos datos, si se quieren mostrar los datos originales?
@@ -215,8 +309,16 @@ B) El diagrama de sectores y el cartograma.
 C) El diagrama de Pareto y el pictograma.
 D) La ojiva y el gráfico de series temporales.
 ANS: A
-EXP: En la tabla que relaciona el tipo de variable con el gráfico, para una variable cuantitativa con datos originales y pocos se indican el diagrama de tallo y hojas y el diagrama de puntos (A).
-(B) Sectores y cartograma corresponden a variables cualitativas y a datos por territorios. (C) Pareto y pictograma se usan con variables nominales. (D) La ojiva es para datos acumulados y el gráfico de líneas, para la evolución en el tiempo.
+EXP: <b>Teoría.</b> Gráficos según el tipo de dato:
+cualitativa: barras, sectores, Pareto, pictograma;
+<i>cuantitativa, con pocos datos originales</i>: <i>tallo y hojas y diagrama de puntos</i>;
+datos agrupados: histograma, polígono, ojiva;
+tiempo: líneas;
+territorios: cartograma.
+
+<b>Por qué la A.</b> Tallo y hojas y diagrama de puntos.
+
+<ul><li><b>B:</b> sectores y cartograma son para datos cualitativos o por territorios.</li><li><b>C:</b> Pareto y pictograma son para variables nominales.</li><li><b>D:</b> la ojiva representa datos acumulados y el gráfico de líneas, la evolución en el tiempo.</li></ul>
 
 ### 323
 Q: Con intervalos de igual amplitud, ¿qué relación hay entre el área encerrada bajo el polígono de frecuencias y la del histograma?
@@ -225,8 +327,11 @@ B) Son iguales.
 C) El área del polígono es el doble.
 D) No tienen relación.
 ANS: B
-EXP: El tema indica que, para que el polígono de frecuencias «aterrice» en el eje, se añade en cada extremo un intervalo ficticio de frecuencia cero, y que, con amplitudes iguales, el área encerrada bajo el polígono es igual a la del histograma (B).
-(A) y (C) Los triángulos que el polígono quita a unos rectángulos se los añade fuera, de modo que el área se conserva. (D) El tema afirma que coinciden.
+EXP: <b>Teoría.</b> El <i>polígono de frecuencias</i> une las marcas de clase y se cierra con intervalos ficticios de frecuencia 0. Con amplitudes iguales, cada segmento quita a un rectángulo un triángulo y añade otro igual fuera de él. Por eso <i>el área bajo el polígono es igual a la del histograma</i>.
+
+<b>Por qué la B.</b> Son iguales.
+
+<ul><li><b>A:</b> el área no se reduce a la mitad.</li><li><b>C:</b> tampoco se duplica.</li><li><b>D:</b> sí tienen relación: coinciden.</li></ul>
 
 ### 324
 Q: ¿Qué permite ver un diagrama de dispersión (nube de puntos)?
@@ -235,8 +340,11 @@ B) La distribución de una variable cualitativa.
 C) Si existe relación entre las dos variables, su sentido (creciente o decreciente), su forma (lineal o curva), su intensidad y la presencia de puntos anómalos.
 D) La evolución de una variable a lo largo del tiempo.
 ANS: C
-EXP: El tema explica que el diagrama de dispersión representa dos variables cuantitativas medidas en los mismos individuos, cada uno como un punto \((x_i, y_i)\), y permite ver si existe relación entre ellas, su sentido, su forma, su intensidad y la presencia de puntos anómalos (C).
-(A) No resume las variables en su media. (B) Requiere dos variables cuantitativas. (D) La evolución en el tiempo se representa con un gráfico de líneas.
+EXP: <b>Teoría.</b> El <i>diagrama de dispersión</i> o nube de puntos representa <i>dos variables cuantitativas</i> medidas en los mismos individuos. Cada individuo es un punto \((x_i, y_i)\). Permite ver si hay relación entre las variables y su <i>sentido, forma, intensidad y puntos anómalos</i>. Es el primer paso antes de calcular r o la recta de regresión.
+
+<b>Por qué la C.</b> Muestra todo eso.
+
+<ul><li><b>A:</b> no resume las variables en su media.</li><li><b>B:</b> requiere dos variables cuantitativas.</li><li><b>D:</b> la evolución en el tiempo se representa con un gráfico de líneas.</li></ul>
 
 ### 325
 Q: En un gráfico, la segunda barra se dibuja un 200 % más alta que la primera, aunque el dato solo es un 5,1 % mayor. ¿Cuál es, aproximadamente, el factor de mentira de Tufte?
@@ -245,5 +353,8 @@ B) 2.
 C) 0,026.
 D) 39.
 ANS: D
-EXP: El factor de mentira es el cociente entre el tamaño del efecto que muestra el gráfico y el tamaño del efecto en los datos: \(200/5{,}1 \approx 39\). Un gráfico honrado tiene un factor próximo a 1 (D).
-(A) Un factor de 1 corresponde a un gráfico honrado. (B) Confunde el 200 % con el cociente de las alturas. (C) Es el cociente invertido, efecto en los datos entre efecto en el gráfico.
+EXP: <b>Teoría.</b> Tufte definió el <i>factor de mentira</i>: <i>efecto mostrado en el gráfico / efecto real en los datos</i>. Un gráfico honrado da ≈ 1. Los ejes truncados y los pictogramas ampliados disparan este factor.
+
+<b>Resolución (→ D).</b> 200/5,1 ≈ 39.
+
+<ul><li><b>A:</b> 1 correspondería a un gráfico honrado.</li><li><b>B:</b> confunde el 200 % con el cociente de las alturas.</li><li><b>C:</b> es el cociente invertido.</li></ul>

@@ -5,8 +5,11 @@ B) Porque falta un segundo WHEN.
 C) Porque la forma simple compara con =, y nota = NULL es desconocido.
 D) Porque NULL debe ir entre comillas.
 ANS: C
-EXP: Hay que usar la forma buscada: CASE WHEN nota IS NULL THEN … (C).
-CASE sí devuelve textos (A) y funciona con un solo WHEN (B); entre comillas (D), 'NULL' sería una cadena.
+EXP: <b>Teoría.</b> CASE tiene dos formas. La <i>simple</i>, CASE expr WHEN valor THEN …, compara la expresión con cada valor usando «=». La <i>buscada</i>, CASE WHEN condición THEN …, evalúa condiciones completas. Como NULL = NULL da desconocido, la forma simple <i>no detecta los nulos</i>: para eso se usa la buscada con IS NULL.
+
+<b>Por qué la C.</b> La comparación nota = NULL nunca es verdadera.
+
+<ul><li><b>A:</b> CASE puede devolver textos.</li><li><b>B:</b> basta un solo WHEN.</li><li><b>D:</b> 'NULL' entre comillas sería una cadena.</li></ul>
 
 ### 177
 Q: En <code>100 * SUM(aprob) / COUNT(*)</code>, ¿por qué suele escribirse 100.0 en lugar de 100?
@@ -15,8 +18,11 @@ B) Para evitar la división por cero.
 C) Para redondear el resultado.
 D) Porque el estándar prohíbe los enteros.
 ANS: A
-EXP: En muchos gestores la división entre enteros trunca: 1/2 da 0 (A).
-La división por cero (B) se evita con NULLIF; redondear (C) es cosa de ROUND; los enteros son válidos (D).
+EXP: <b>Teoría.</b> En muchos gestores, la división entre enteros es <i>entera</i> y descarta los decimales: 1/2 da 0. Al escribir <i>100.0</i>, uno de los operandos es decimal y la división también lo es. Para evitar la división entre cero se divide entre NULLIF(n, 0).
+
+<b>Por qué la A.</b> Fuerza la división decimal.
+
+<ul><li><b>B:</b> la división entre cero se evita con NULLIF.</li><li><b>C:</b> para redondear está ROUND.</li><li><b>D:</b> los enteros son perfectamente válidos.</li></ul>
 
 ### 178
 Q: ¿Cuáles son las dos partes de una CTE recursiva?
@@ -25,8 +31,11 @@ B) Un caso base y una parte recursiva, unidos por UNION ALL.
 C) Dos tablas físicas.
 D) Un GROUP BY y un HAVING.
 ANS: B
-EXP: La parte recursiva se repite hasta que no produce filas nuevas; sirve para recorrer jerarquías (B).
-No modifica datos (A) ni crea tablas físicas (C), y no necesita agrupación (D).
+EXP: <b>Teoría.</b> Una <i>CTE recursiva</i> (WITH RECURSIVE, SQL:1999) se refiere a sí misma. Tiene un <i>caso base</i> y una <i>parte recursiva</i> unidos por <i>UNION ALL</i>. La parte recursiva se repite hasta que deja de producir filas nuevas. Es la forma estándar de recorrer jerarquías, como la de jefes y subordinados.
+
+<b>Por qué la B.</b> Caso base y parte recursiva, con UNION ALL.
+
+<ul><li><b>A:</b> la CTE no modifica datos.</li><li><b>C:</b> no crea tablas físicas.</li><li><b>D:</b> no necesita agrupar.</li></ul>
 
 ### 179
 Q: ¿Qué reconoce a una función de ventana en una consulta?
@@ -35,8 +44,11 @@ B) La palabra DISTINCT.
 C) La cláusula FETCH.
 D) La cláusula OVER.
 ANS: D
-EXP: <code>función() OVER (…)</code> define la ventana sobre la que se calcula (D).
-HAVING (A) filtra grupos; DISTINCT (B) elimina duplicados; FETCH (C) limita filas.
+EXP: <b>Teoría.</b> Las funciones de ventana (SQL:2003) se reconocen por la cláusula <i>OVER</i>: función(…) OVER ([PARTITION BY …] [ORDER BY …] [marco]). PARTITION BY define los grupos, ORDER BY el orden del cálculo y el marco (ROWS BETWEEN) las filas que intervienen.
+
+<b>Por qué la D.</b> OVER.
+
+<ul><li><b>A:</b> HAVING filtra grupos.</li><li><b>B:</b> DISTINCT elimina duplicados.</li><li><b>C:</b> FETCH limita filas.</li></ul>
 
 ### 180
 Q: Las puntuaciones, de mayor a menor, son 10, 8, 8, 8 y 5. ¿Qué valor da <code>DENSE_RANK()</code> a la puntuación 5?
@@ -45,8 +57,11 @@ B) 4.
 C) 3.
 D) 2.
 ANS: C
-EXP: DENSE_RANK no deja huecos: 10 es 1, los tres 8 son 2 y 5 es 3 (C).
-5 (A) es el valor de RANK y de ROW_NUMBER; 4 (B) no corresponde a ninguna de las tres funciones; 2 (D) es el puesto de los 8.
+EXP: <b>Teoría.</b> <i>DENSE_RANK</i> da el mismo número a los empates y <i>no deja huecos</i>: el siguiente valor recibe el número consecutivo. RANK sí deja huecos y ROW_NUMBER nunca repite.
+
+<b>Resolución (→ C).</b> 10 recibe 1, los tres 8 reciben 2 y el 5 recibe 3. Con RANK, el 5 sería 5.
+
+<ul><li><b>A:</b> es lo que dan RANK y ROW_NUMBER.</li><li><b>B:</b> no corresponde a ninguna de las tres funciones.</li><li><b>D:</b> es el puesto de los 8.</li></ul>
 
 ### 181
 Q: ¿Qué hace <code>NTILE(4)</code>?
@@ -55,8 +70,11 @@ B) Devuelve la cuarta fila.
 C) Multiplica el valor por cuatro.
 D) Muestra las cuatro primeras filas.
 ANS: A
-EXP: Es la función para formar cuartiles (A).
-No selecciona una fila (B), no opera con los valores (C) ni limita el resultado (D).
+EXP: <b>Teoría.</b> <i>NTILE(n)</i> es una función de ventana que reparte las filas, según el orden de OVER, en <i>n grupos de tamaño lo más parecido posible</i> y devuelve el número de grupo de cada fila. Con NTILE(4) se obtienen cuartiles.
+
+<b>Por qué la A.</b> Forma cuatro grupos.
+
+<ul><li><b>B:</b> no selecciona una fila concreta.</li><li><b>C:</b> no opera con los valores.</li><li><b>D:</b> no limita el resultado.</li></ul>
 
 ### 182
 Q: ¿Qué calcula <code>SUM(valor) OVER (ORDER BY fecha)</code>?
@@ -65,8 +83,11 @@ B) La suma acumulada hasta cada fila.
 C) La media móvil.
 D) La diferencia con la fila anterior.
 ANS: B
-EXP: Un agregado con ORDER BY en la ventana produce un acumulado (B).
-Sin ORDER BY sería el total en cada fila (A); la media móvil (C) necesita AVG y un marco; la diferencia con la anterior (D), LAG.
+EXP: <b>Teoría.</b> Un agregado con OVER sin ORDER BY da el total de la partición en cada fila. <i>Con ORDER BY en el OVER</i>, el cálculo llega solo hasta la fila actual y el resultado es un <i>acumulado</i>. Para comparar con la fila anterior se usa LAG.
+
+<b>Por qué la B.</b> Es una suma acumulada.
+
+<ul><li><b>A:</b> pasaría sin ORDER BY.</li><li><b>C:</b> la media móvil usa AVG con un marco.</li><li><b>D:</b> eso se hace con LAG.</li></ul>
 
 ### 183
 Q: ¿Qué efecto tiene el ORDER BY escrito dentro de OVER?
@@ -75,8 +96,11 @@ B) Elimina los duplicados.
 C) Agrupa las filas.
 D) Ordena cada partición para el cálculo, no el resultado final.
 ANS: D
-EXP: Para ordenar el resultado hace falta otro ORDER BY al final de la consulta (D).
-Por eso la (A) es falsa; no elimina duplicados (B) ni agrupa (C), función análoga a la de PARTITION BY.
+EXP: <b>Teoría.</b> El <i>ORDER BY dentro de OVER</i> ordena cada partición <i>para el cálculo</i>, por ejemplo para numerar o acumular. <i>No ordena el resultado final</i>: para eso hace falta el ORDER BY de la consulta. PARTITION BY es lo que agrupa.
+
+<b>Por qué la D.</b> Solo fija el orden del cálculo.
+
+<ul><li><b>A:</b> el resultado final necesita su propio ORDER BY.</li><li><b>B:</b> no elimina duplicados.</li><li><b>C:</b> agrupar es tarea de PARTITION BY.</li></ul>
 
 ### 184
 Q: ¿Qué devuelve <code>EXTRACT(YEAR FROM DATE '2026-11-09')</code>?
@@ -85,8 +109,11 @@ B) '2026-11'.
 C) 2026.
 D) 9.
 ANS: C
-EXP: Extrae el año de la fecha (C).
-11 (A) sería EXTRACT(MONTH …); 9 (D), EXTRACT(DAY …); la función devuelve un número, no parte del texto (B).
+EXP: <b>Teoría.</b> Funciones estándar de fecha: CURRENT_DATE, CURRENT_TIMESTAMP y <i>EXTRACT(campo FROM fecha)</i>, que devuelve un <i>número</i>. Los campos posibles son YEAR, MONTH, DAY, etc.
+
+<b>Resolución (→ C).</b> YEAR de 2026-11-09 es 2026.
+
+<ul><li><b>A:</b> sería MONTH.</li><li><b>B:</b> EXTRACT devuelve un número, no texto.</li><li><b>D:</b> sería DAY.</li></ul>
 
 ### 185
 Q: ¿Qué función convierte la cadena '7' en un número entero?
@@ -95,8 +122,11 @@ B) TRIM('7').
 C) COUNT('7').
 D) UPPER('7').
 ANS: A
-EXP: CAST es la función estándar que cambia el tipo de una expresión (A).
-TRIM (B) quita espacios; COUNT (C) cuenta filas; UPPER (D) pasa a mayúsculas.
+EXP: <b>Teoría.</b> <i>CAST(x AS tipo)</i> es la función estándar de conversión de tipos: CAST('7' AS INTEGER) + 1 da 8. TRIM quita espacios, UPPER pasa a mayúsculas y COUNT cuenta.
+
+<b>Por qué la A.</b> CAST.
+
+<ul><li><b>B:</b> TRIM solo quita espacios.</li><li><b>C:</b> COUNT es una agregación.</li><li><b>D:</b> UPPER pasa a mayúsculas.</li></ul>
 
 ### 186
 Q: Se ejecuta <code>INSERT INTO titulacion VALUES (5, 'Grado en Historia')</code> y la tabla tiene cuatro columnas. ¿Qué ocurre?
@@ -105,8 +135,11 @@ B) Falla: sin lista de columnas, hay que dar un valor para todas.
 C) Se añaden dos filas.
 D) Se crea la tabla de nuevo.
 ANS: B
-EXP: Si se omite la lista, deben darse todos los valores en el orden de definición (B).
-Tomar el valor por defecto o NULL (A) exige nombrar las columnas que sí se informan; es una sola fila (C) y no cambia la estructura (D).
+EXP: <b>Teoría.</b> En INSERT INTO t VALUES (…) <i>sin lista de columnas</i> hay que dar un valor para <i>todas</i> las columnas, en el orden en que se definieron. Solo cuando se indica la lista de columnas toman las omitidas su DEFAULT o NULL.
+
+<b>Por qué la B.</b> Faltan dos valores, así que la sentencia falla.
+
+<ul><li><b>A:</b> exigiría indicar la lista de columnas.</li><li><b>C:</b> es una sola fila.</li><li><b>D:</b> INSERT no cambia la estructura.</li></ul>
 
 ### 187
 Q: Los valores de (a, b) son (1, 2). ¿Qué contiene la fila después de <code>UPDATE t SET a = b, b = a</code> en SQL estándar?
@@ -115,8 +148,11 @@ B) (1, 1).
 C) (1, 2).
 D) (2, 1).
 ANS: D
-EXP: Las expresiones usan los valores anteriores a la modificación, de modo que las columnas se intercambian (D).
-(2, 2) (A) es lo que daría MySQL, que evalúa de izquierda a derecha; las opciones (B) y (C) no corresponden a ninguna de las dos formas.
+EXP: <b>Teoría.</b> En UPDATE, las expresiones de la derecha del SET usan los <i>valores anteriores</i> a la modificación. Por eso SET a = b, b = a <i>intercambia</i> las columnas en el SQL estándar. MySQL es una excepción: evalúa de izquierda a derecha.
+
+<b>Resolución (→ D).</b> a toma el b antiguo, 2. b toma el a antiguo, 1. Queda (2, 1).
+
+<ul><li><b>A:</b> es el resultado en MySQL.</li><li><b>B:</b> no corresponde a ninguna forma de evaluar.</li><li><b>C:</b> supone que no cambia nada.</li></ul>
 
 ### 188
 Q: ¿Por qué es errónea <code>DELETE nota FROM matricula WHERE nia = 1001</code>?
@@ -125,8 +161,11 @@ B) Porque DELETE solo admite claves ajenas.
 C) Porque DELETE elimina filas completas, no valores de una columna.
 D) Porque debería usarse TRUNCATE.
 ANS: C
-EXP: Para vaciar un campo se usa UPDATE … SET nota = NULL (C).
-DELETE no lleva GROUP BY (A) ni depende de las claves ajenas (B); TRUNCATE (D) vaciaría toda la tabla.
+EXP: <b>Teoría.</b> <i>DELETE elimina filas completas</i>, por lo que no admite nombres de columna. Para vaciar un valor sin borrar la fila hay que modificarla: UPDATE … SET nota = NULL WHERE …
+
+<b>Por qué la C.</b> DELETE no trabaja con columnas.
+
+<ul><li><b>A:</b> DELETE no lleva GROUP BY.</li><li><b>B:</b> no tiene relación con las claves ajenas.</li><li><b>D:</b> TRUNCATE vaciaría la tabla entera.</li></ul>
 
 ### 189
 Q: ¿Qué diferencia hay entre DELETE sin WHERE y TRUNCATE respecto a los disparadores de borrado por filas?
@@ -135,8 +174,11 @@ B) TRUNCATE los activa y DELETE no.
 C) Los activan los dos.
 D) No los activa ninguno.
 ANS: A
-EXP: DELETE elimina fila a fila y dispara los triggers; TRUNCATE no (A).
-La (B) invierte el comportamiento; las opciones (C) y (D) los igualan.
+EXP: <b>Teoría.</b> Diferencias entre DELETE y TRUNCATE. <i>DELETE</i> es DML: borra fila a fila, <i>activa los disparadores de borrado</i>, se puede deshacer y es más lento con muchas filas. <i>TRUNCATE</i> es DDL: vacía la tabla de golpe, <i>no activa los disparadores</i> y en Oracle y MySQL no se puede deshacer.
+
+<b>Por qué la A.</b> DELETE los activa y TRUNCATE no.
+
+<ul><li><b>B:</b> invierte el comportamiento.</li><li><b>C:</b> TRUNCATE no los activa.</li><li><b>D:</b> DELETE sí los activa.</li></ul>
 
 ### 190
 Q: ¿Con qué sentencia se ejecuta un procedimiento almacenado en el estándar?
@@ -145,8 +187,11 @@ B) CALL.
 C) FETCH.
 D) TRIGGER.
 ANS: B
-EXP: Los procedimientos se invocan con CALL (B).
-SELECT (A) sirve para usar una función dentro de una expresión; FETCH (C) lee filas de un cursor; un disparador (D) se ejecuta solo, al producirse el evento.
+EXP: <b>Teoría.</b> Cada tipo de rutina se ejecuta de una forma. Un <i>procedimiento almacenado</i> se invoca con <i>CALL</i>. Una <i>función</i> se usa dentro de una expresión, como SELECT f(x). Un <i>disparador</i> se ejecuta solo, al producirse el evento.
+
+<b>Por qué la B.</b> CALL.
+
+<ul><li><b>A:</b> SELECT es la forma de usar una función.</li><li><b>C:</b> FETCH lee filas de un cursor.</li><li><b>D:</b> el disparador no se llama, se activa solo.</li></ul>
 
 ### 191
 Q: ¿Qué sentencia deshace solo lo realizado después de un punto de guardado, sin cerrar la transacción?
@@ -155,8 +200,11 @@ B) COMMIT.
 C) DROP SAVEPOINT.
 D) ROLLBACK TO SAVEPOINT.
 ANS: D
-EXP: La transacción sigue abierta y conserva lo anterior al punto (D).
-ROLLBACK (A) deshace toda la transacción; COMMIT (B) la confirma; DROP SAVEPOINT (C) no es la sentencia estándar.
+EXP: <b>Teoría.</b> <i>ROLLBACK TO SAVEPOINT nombre</i> deshace solo lo posterior al punto de guardado, y la <i>transacción sigue abierta</i>. ROLLBACK sin más deshace toda la transacción. COMMIT la confirma.
+
+<b>Por qué la D.</b> ROLLBACK TO SAVEPOINT.
+
+<ul><li><b>A:</b> deshace todo.</li><li><b>B:</b> confirma.</li><li><b>C:</b> DROP SAVEPOINT no es la sentencia estándar.</li></ul>
 
 ### 192
 Q: En Oracle se borra una fila, después se crea una tabla y por último se ejecuta ROLLBACK. ¿Qué ocurre con la fila?
@@ -165,8 +213,11 @@ B) Se recupera solo si tenía clave primaria.
 C) Sigue borrada: la sentencia DDL provocó un COMMIT implícito.
 D) Se duplica.
 ANS: C
-EXP: En Oracle y MySQL, una sentencia DDL confirma lo pendiente (C).
-Por eso ROLLBACK ya no la recupera (A), tenga o no clave (B); un ROLLBACK no duplica filas (D).
+EXP: <b>Teoría.</b> En <i>Oracle y MySQL</i>, una sentencia <i>DDL provoca un COMMIT implícito</i>, que confirma también lo que estuviera pendiente. Además, en modo autocommit cada sentencia se confirma por separado. Después de un COMMIT, el ROLLBACK ya no deshace nada.
+
+<b>Resolución (→ C).</b> El CREATE TABLE confirma el DELETE. El ROLLBACK posterior no tiene nada que deshacer y la fila sigue borrada.
+
+<ul><li><b>A:</b> ya estaba confirmada.</li><li><b>B:</b> la clave primaria no influye.</li><li><b>D:</b> ROLLBACK no duplica filas.</li></ul>
 
 ### 193
 Q: ¿Qué nivel de aislamiento permite como única anomalía la lectura fantasma, según el estándar?
@@ -175,8 +226,15 @@ B) READ UNCOMMITTED.
 C) READ COMMITTED.
 D) SERIALIZABLE.
 ANS: A
-EXP: REPEATABLE READ evita la lectura sucia y la no repetible, pero no la fantasma (A).
-READ UNCOMMITTED (B) permite las tres; READ COMMITTED (C), la no repetible y la fantasma; SERIALIZABLE (D), ninguna.
+EXP: <b>Teoría.</b> Anomalías que permite cada nivel de aislamiento:
+READ UNCOMMITTED: lectura sucia, no repetible y fantasma.
+READ COMMITTED: no repetible y fantasma.
+<i>REPEATABLE READ</i>: <i>solo la fantasma</i>.
+SERIALIZABLE: ninguna.
+
+<b>Por qué la A.</b> REPEATABLE READ.
+
+<ul><li><b>B:</b> permite las tres.</li><li><b>C:</b> permite dos.</li><li><b>D:</b> no permite ninguna.</li></ul>
 
 ### 194
 Q: ¿Qué privilegio se necesita para crear claves ajenas que apunten a una tabla de otro propietario?
@@ -185,8 +243,16 @@ B) EXECUTE.
 C) INSERT.
 D) REFERENCES.
 ANS: D
-EXP: REFERENCES autoriza a referenciar la tabla desde una clave ajena (D).
-USAGE (A) es para dominios y secuencias; EXECUTE (B), para procedimientos y funciones; INSERT (C), para añadir filas.
+EXP: <b>Teoría.</b> Privilegios de SQL:
+SELECT, INSERT, UPDATE y DELETE: operan sobre filas.
+<i>REFERENCES</i>: permite <i>crear claves ajenas que apunten a la tabla</i>.
+EXECUTE: permite ejecutar procedimientos y funciones.
+USAGE: permite usar dominios y secuencias.
+ALL PRIVILEGES: todos.
+
+<b>Por qué la D.</b> REFERENCES.
+
+<ul><li><b>A:</b> USAGE es para dominios y secuencias.</li><li><b>B:</b> EXECUTE es para rutinas.</li><li><b>C:</b> INSERT es para añadir filas.</li></ul>
 
 ### 195
 Q: ¿Qué efecto tiene <code>REVOKE SELECT ON encuesta FROM ana CASCADE</code>?
@@ -195,8 +261,11 @@ B) Retira el permiso a ana y también a quienes ana se lo había concedido.
 C) Retira todos los permisos de ana sobre la base.
 D) Se rechaza si ana había concedido el permiso.
 ANS: B
-EXP: CASCADE propaga la retirada a las concesiones derivadas (B).
-REVOKE no borra tablas (A) y afecta solo al privilegio indicado (C); el rechazo (D) es propio de RESTRICT.
+EXP: <b>Teoría.</b> REVOKE … <i>CASCADE</i> retira el privilegio y también los que esa persona hubiera <i>concedido a otros</i>, gracias a WITH GRANT OPTION. Con <i>RESTRICT</i>, el REVOKE se rechaza si existen esas concesiones derivadas.
+
+<b>Por qué la B.</b> La retirada se propaga.
+
+<ul><li><b>A:</b> REVOKE no borra tablas.</li><li><b>C:</b> solo afecta al privilegio indicado.</li><li><b>D:</b> el rechazo es propio de RESTRICT.</li></ul>
 
 ### 196
 Q: ¿Qué sentencia permite modificar solo la columna «estado» de la tabla encuesta al rol analista?
@@ -205,8 +274,11 @@ B) GRANT estado ON encuesta TO analista
 C) GRANT UPDATE ON encuesta.estado FROM analista
 D) REVOKE UPDATE (estado) ON encuesta TO analista
 ANS: A
-EXP: El privilegio UPDATE puede limitarse a columnas concretas (A).
-En la (B) falta el privilegio; en la (C), la columna está mal situada y GRANT lleva TO; REVOKE (D) retira permisos y lleva FROM.
+EXP: <b>Teoría.</b> Los privilegios <i>INSERT y UPDATE pueden limitarse a ciertas columnas</i>, que se escriben entre paréntesis después del privilegio: GRANT UPDATE (estado) ON encuesta TO analista. El orden es siempre GRANT … ON … TO y REVOKE … ON … FROM.
+
+<b>Por qué la A.</b> UPDATE (estado), con ON y TO.
+
+<ul><li><b>B:</b> falta el privilegio.</li><li><b>C:</b> la columna está mal situada y usa FROM.</li><li><b>D:</b> REVOKE retira permisos y va con FROM.</li></ul>
 
 ### 197
 Q: ¿A qué gestor corresponde la sintaxis <code>SELECT TOP 5 …</code>?
@@ -215,8 +287,16 @@ B) A PostgreSQL.
 C) A Access y SQL Server.
 D) Al estándar ISO.
 ANS: C
-EXP: TOP es propio de Access y SQL Server (C).
-MySQL (A) y PostgreSQL (B) usan LIMIT; el estándar (D), FETCH FIRST n ROWS ONLY.
+EXP: <b>Teoría.</b> Limitar filas es la cláusula con más variantes entre dialectos:
+estándar: FETCH FIRST n ROWS ONLY;
+<i>Access: TOP n</i>;
+<i>SQL Server: TOP (n)</i>;
+MySQL y PostgreSQL: LIMIT n;
+Oracle: FETCH FIRST (desde 12c) y, antes, ROWNUM.
+
+<b>Por qué la C.</b> Access y SQL Server.
+
+<ul><li><b>A:</b> MySQL usa LIMIT.</li><li><b>B:</b> PostgreSQL usa LIMIT.</li><li><b>D:</b> el estándar usa FETCH FIRST.</li></ul>
 
 ### 198
 Q: ¿Cómo debe escribirse en Access una consulta que combina tres tablas?
@@ -225,8 +305,11 @@ B) Con FULL JOIN.
 C) No es posible.
 D) Anidando los INNER JOIN entre paréntesis.
 ANS: D
-EXP: Access exige paréntesis: FROM (a INNER JOIN b ON …) INNER JOIN c ON … (D).
-Access no admite FULL JOIN (B), y NATURAL JOIN (A) no es la solución descrita; combinar más de dos tablas es posible (C).
+EXP: <b>Teoría.</b> En el SQL de Access, con tres o más tablas los JOIN deben <i>anidarse con paréntesis</i>: FROM (a INNER JOIN b ON …) INNER JOIN c ON … Además, hay que escribir INNER JOIN, no solo JOIN. Access no tiene FULL JOIN, CTE ni funciones de ventana.
+
+<b>Por qué la D.</b> Paréntesis e INNER JOIN.
+
+<ul><li><b>A:</b> no es la solución de Access.</li><li><b>B:</b> Access no tiene FULL JOIN.</li><li><b>C:</b> sí es posible combinar tres tablas.</li></ul>
 
 ### 199
 Q: ¿Qué condición NO puede aprovechar un índice ordinario sobre apellido?
@@ -235,8 +318,11 @@ B) apellido LIKE '%soler'
 C) apellido LIKE 'Soler%'
 D) apellido BETWEEN 'S' AND 'T'
 ANS: B
-EXP: Si el patrón empieza por comodín, no se sabe por dónde entrar en el índice ordenado (B).
-La igualdad (A), el prefijo conocido (C) y el rango (D) sí permiten localizar el tramo del índice.
+EXP: <b>Teoría.</b> Un índice ordinario está ordenado, como el índice alfabético de un libro. Puede localizar un valor, un rango o un <i>prefijo conocido</i>, como 'Soler%'. Un patrón que <i>empieza por comodín</i>, como '%soler', no indica por dónde entrar en el índice, y hay que recorrer toda la tabla.
+
+<b>Por qué la B.</b> Empieza por %.
+
+<ul><li><b>A:</b> la igualdad usa el índice.</li><li><b>C:</b> el prefijo conocido también.</li><li><b>D:</b> el rango también.</li></ul>
 
 ### 200
 Q: ¿Qué muestra EXPLAIN?
@@ -245,5 +331,8 @@ B) La documentación de una tabla.
 C) Los permisos de un usuario.
 D) El significado de un error.
 ANS: A
-EXP: Permite ver, por ejemplo, si se recorre la tabla entera o se usa un índice (A).
-No documenta tablas (B), no informa de permisos (C) ni explica mensajes de error (D).
+EXP: <b>Teoría.</b> <i>EXPLAIN</i> muestra el <i>plan de ejecución</i> que ha elegido el optimizador, por ejemplo si recorre toda la tabla o usa un índice. Es la herramienta básica para revisar el rendimiento, junto con la indexación de claves ajenas y las condiciones sargables.
+
+<b>Por qué la A.</b> Muestra el plan de ejecución.
+
+<ul><li><b>B:</b> no documenta tablas.</li><li><b>C:</b> no informa de permisos.</li><li><b>D:</b> no explica mensajes de error.</li></ul>

@@ -5,8 +5,11 @@ B) Con frecuencias, normalmente organizadas en tablas de contingencia.
 C) Con autovalores de la matriz de covarianzas.
 D) Con las puntuaciones tipificadas de cada categoría.
 ANS: B
-EXP: El apartado de datos categóricos lo indica: cuando las variables son categorías no se pueden calcular medias ni correlaciones de Pearson, y se trabaja con frecuencias (B), como las de la tabla de contingencia de la prueba ji cuadrado.
-(A) Las categorías no tienen varianza: no son valores numéricos con los que se pueda operar. (C) Los autovalores de S pertenecen al ACP, que requiere variables cuantitativas. (D) Tipificar exige restar una media y dividir por una desviación típica, que no existen para una variable nominal.
+EXP: <b>Teoría.</b> Con variables <i>categóricas</i> no se pueden calcular medias ni correlaciones de Pearson. Se trabaja con <i>frecuencias</i>, organizadas en <i>tablas de contingencia</i>. Sobre ellas se aplican la χ², las medidas de asociación, los modelos log-lineales y las correspondencias.
+
+<b>Por qué la B.</b> Frecuencias.
+
+<ul><li><b>A:</b> las categorías no tienen varianza.</li><li><b>C:</b> los autovalores de S requieren variables cuantitativas.</li><li><b>D:</b> tipificar requiere media y desviación típica.</li></ul>
 
 ### 377
 Q: Una tabla de contingencia de 3 filas y 3 columnas da \(\chi^2 = 8\). El valor crítico de la ji cuadrado al 5 % es 9,49 con 4 grados de libertad. ¿Qué se concluye?
@@ -15,8 +18,11 @@ B) Se rechaza la independencia, porque la ji cuadrado es positiva.
 C) No se rechaza la independencia: con \((3-1)(3-1) = 4\) grados de libertad, \(8 < 9{,}49\).
 D) No puede decidirse sin calcular la V de Cramer.
 ANS: C
-EXP: Los grados de libertad son \((f-1)(c-1) = 2\cdot2 = 4\), y el valor crítico al 5 %, 9,49. Como \(8 < 9{,}49\), el estadístico no cae en la región de rechazo (cola derecha) y no se rechaza la independencia (C).
-(A) Se compara el estadístico con el valor crítico, no con los grados de libertad. (B) La ji cuadrado es siempre positiva; lo que importa es si supera el valor crítico. (D) La V de Cramer mide la intensidad de la asociación, pero la decisión del contraste se toma con la χ² y su valor crítico (o su p-valor).
+EXP: <b>Teoría.</b> La χ² de independencia tiene <i>(f − 1)(c − 1) grados de libertad</i>. Se rechaza la independencia si <i>χ² supera el valor crítico</i>, situado en la cola derecha, o si p ≤ α.
+
+<b>Resolución (→ C).</b> Los gl son 2 · 2 = 4, y el valor crítico, 9,49. Como 8 &lt; 9,49, no se rechaza la independencia.
+
+<ul><li><b>A:</b> compara con los gl en vez de con el valor crítico.</li><li><b>B:</b> la χ² siempre es positiva.</li><li><b>D:</b> la V mide la intensidad, no decide el contraste.</li></ul>
 
 ### 378
 Q: En la tabla de grado y satisfacción del tema, la celda «Grado 1 – no satisfecho» tiene un residuo tipificado de \(-10/\sqrt{40} = -1{,}58\). ¿Qué indica el signo negativo?
@@ -25,8 +31,14 @@ B) Que hay más insatisfechos de los esperados.
 C) Que la celda es significativa con seguridad.
 D) Que la celda tiene una frecuencia esperada menor que 5.
 ANS: A
-EXP: El residuo tipificado es \((o - e)/\sqrt{e}\). Es negativo cuando la frecuencia observada (30) es menor que la esperada (40): hay menos insatisfechos de lo esperado (A).
-(B) Más observados que esperados darían un residuo positivo. (C) Las celdas significativas se señalan con los residuos tipificados corregidos (ajustados) mayores que 1,96 en valor absoluto; un 1,58 no basta. (D) La frecuencia esperada de esa celda es 40, muy por encima de 5.
+EXP: <b>Teoría.</b> El residuo tipificado es <i>\((o - e)/\sqrt{e}\)</i>:
+<i>negativo</i>: hay <i>menos</i> casos de los esperados bajo independencia;
+positivo: hay más.
+Para decidir si una celda es significativa se usan los residuos corregidos, con el umbral |1,96|.
+
+<b>Por qué la A.</b> Hay menos insatisfechos de lo esperado (30 frente a 40).
+
+<ul><li><b>B:</b> eso daría un residuo positivo.</li><li><b>C:</b> 1,58 no llega a 1,96, y además ese umbral se aplica a los corregidos.</li><li><b>D:</b> la esperada es 40.</li></ul>
 
 ### 379
 Q: ¿En qué se basa la lambda de Goodman–Kruskal y para qué variables se usa?
@@ -35,8 +47,15 @@ B) En el cociente \(ad/bc\); para tablas 2×2.
 C) En la reducción del error de predicción de una variable al conocer la otra; para variables nominales.
 D) En la raíz de \(\chi^2/n\); solo para tablas 2×2.
 ANS: C
-EXP: La tabla de medidas de asociación describe la lambda (Goodman–Kruskal) como la reducción del error de predicción, adecuada para variables nominales (C).
-(A) Los pares concordantes y discordantes son la base de gamma, tau-b, tau-c y d de Somers, para variables ordinales. (B) \(ad/bc\) es la odds ratio. (D) \(\sqrt{\chi^2/n}\) es el coeficiente phi.
+EXP: <b>Teoría.</b> Medidas de asociación:
+<i>lambda de Goodman–Kruskal</i>: mide la <i>reducción del error de predicción</i> de una variable al conocer la otra; es para variables <i>nominales</i>;
+gamma, tau y d de Somers: se basan en pares concordantes y discordantes; son para ordinales;
+φ: \(\sqrt{\chi^2/n}\), para tablas 2×2;
+odds ratio: ad/bc.
+
+<b>Por qué la C.</b> Reducción del error, en variables nominales.
+
+<ul><li><b>A:</b> describe gamma y las demás medidas ordinales.</li><li><b>B:</b> es la odds ratio.</li><li><b>D:</b> es φ.</li></ul>
 
 ### 380
 Q: ¿Qué limitación del coeficiente de contingencia C señala el tema?
@@ -45,8 +64,11 @@ B) Que solo se aplica a tablas 2×2.
 C) Que no depende de la ji cuadrado.
 D) Que su máximo es menor que 1, mientras que la V de Cramer va de 0 a 1.
 ANS: D
-EXP: Según la tabla de medidas de asociación, el coeficiente de contingencia \(C = \sqrt{\chi^2/(\chi^2+n)}\) tiene un máximo menor que 1 (D); por eso es más fácil interpretar la V de Cramer, que va de 0 a 1 en cualquier tabla.
-(A) Al ser una raíz cuadrada de un cociente positivo, no puede ser negativo. (B) Se aplica a cualquier tabla; la medida propia de las tablas 2×2 es phi. (C) Su fórmula parte precisamente de la χ².
+EXP: <b>Teoría.</b> El <i>coeficiente de contingencia</i> \(C = \sqrt{\chi^2/(\chi^2+n)}\) tiene un <i>máximo menor que 1</i>, que depende del tamaño de la tabla. Eso dificulta su interpretación. La <i>V de Cramer</i> va de 0 a 1 en cualquier tabla.
+
+<b>Por qué la D.</b> Su máximo es menor que 1.
+
+<ul><li><b>A:</b> una raíz no es negativa.</li><li><b>B:</b> se aplica a cualquier tabla.</li><li><b>C:</b> parte de la χ².</li></ul>
 
 ### 381
 Q: ¿Qué expresan los modelos log-lineales?
@@ -55,8 +77,11 @@ B) La probabilidad de un suceso binario en función de predictores cuantitativos
 C) Las distancias entre los perfiles de las filas de una tabla.
 D) La media de una variable cuantitativa en función de dos factores.
 ANS: A
-EXP: Con tres o más variables categóricas, los modelos log-lineales expresan el logaritmo de las frecuencias esperadas como suma de efectos principales e interacciones, a la manera de un ANOVA: \(\ln e_{ij} = \mu + \lambda_i^A + \lambda_j^B + \lambda_{ij}^{AB}\). No distinguen entre variable dependiente e independientes, y un término de interacción nulo equivale a la independencia (A).
-(B) Modelizar la probabilidad de un suceso binario es lo que hace la regresión logística. (C) Las distancias entre perfiles son propias del análisis de correspondencias. (D) La media de una cuantitativa según dos factores es el ANOVA factorial.
+EXP: <b>Teoría.</b> Con <i>tres o más variables categóricas</i>, los <i>modelos log-lineales</i> expresan el <i>logaritmo de las frecuencias esperadas</i> como suma de <i>efectos principales e interacciones</i>, a la manera de un ANOVA: \(\ln e_{ij} = \mu + \lambda_i^A + \lambda_j^B + \lambda_{ij}^{AB}\). No distinguen entre dependiente e independientes. Una interacción nula equivale a la independencia.
+
+<b>Por qué la A.</b> Es su definición.
+
+<ul><li><b>B:</b> eso es la logística.</li><li><b>C:</b> eso son las correspondencias.</li><li><b>D:</b> eso es el ANOVA factorial.</li></ul>
 
 ### 382
 Q: El análisis de correspondencias (Benzécri) puede ser simple o múltiple. ¿De qué depende?
@@ -65,8 +90,13 @@ B) De si cruza dos variables (simple) o más de dos (múltiple).
 C) De si las variables son cuantitativas o categóricas.
 D) Del número de dimensiones que se retengan.
 ANS: B
-EXP: El análisis de correspondencias es el «ACP de las tablas de contingencia». Si cruza dos variables es simple; con más, múltiple (B).
-(A) El número de casos no determina el tipo de análisis. (C) Las variables del análisis de correspondencias son siempre categóricas. (D) El número de dimensiones (como máximo \(\min(f-1, c-1)\) en el simple) es un resultado, no lo que define el tipo.
+EXP: <b>Teoría.</b> El <i>análisis de correspondencias</i> (Benzécri) es el «ACP de las tablas de contingencia»: representa en un mismo plano las categorías de las filas y de las columnas. Tiene dos versiones:
+<i>simple</i>: cruza <i>dos variables</i>;
+<i>múltiple</i>: cruza <i>más de dos</i>.
+
+<b>Por qué la B.</b> Depende del número de variables.
+
+<ul><li><b>A:</b> no depende del número de casos.</li><li><b>C:</b> las variables siempre son categóricas.</li><li><b>D:</b> las dimensiones son un resultado.</li></ul>
 
 ### 383
 Q: En el análisis de correspondencias, ¿qué característica tiene la distancia ji cuadrado entre perfiles?
@@ -75,8 +105,11 @@ B) Es la distancia euclídea entre las frecuencias absolutas.
 C) Ignora las categorías poco frecuentes.
 D) Da más peso a las diferencias en categorías poco frecuentes.
 ANS: D
-EXP: Los perfiles se comparan con la distancia ji cuadrado, que da más peso a las diferencias en categorías poco frecuentes (D).
-(A) Precisamente no da el mismo peso: pondera según la frecuencia de cada categoría. (B) Se aplica a los perfiles (distribuciones condicionadas), no a las frecuencias absolutas, y no es la euclídea simple. (C) Es lo contrario: las categorías poco frecuentes reciben más peso.
+EXP: <b>Teoría.</b> Los perfiles (las distribuciones condicionadas) se comparan con la <i>distancia ji cuadrado</i>. Esta distancia pondera cada categoría según su frecuencia y <i>da más peso a las diferencias en categorías poco frecuentes</i>.
+
+<b>Por qué la D.</b> Más peso a lo poco frecuente.
+
+<ul><li><b>A:</b> no da el mismo peso a todas.</li><li><b>B:</b> se aplica a perfiles, no a frecuencias absolutas.</li><li><b>C:</b> es al revés.</li></ul>
 
 ### 384
 Q: En un mapa de correspondencias, ¿cómo se interpreta la posición de un punto fila respecto de un punto columna?
@@ -85,8 +118,14 @@ B) Lo que importa es la dirección: las categorías situadas en la misma direcci
 C) Un punto fila y uno columna nunca pueden asociarse.
 D) Solo se interpretan los puntos situados exactamente en el origen.
 ANS: B
-EXP: Según el tema, la distancia entre un punto fila y uno columna no se interpreta literalmente: lo que importa es la dirección. Las categorías situadas en la misma dirección desde el origen se asocian (B). Así, Física y Medicina aparecen del lado de la satisfacción alta.
-(A) Es justo lo que advierte el tema que no debe hacerse. (C) El mapa sirve precisamente para ver qué filas se asocian con qué columnas. (D) Las categorías cerca del origen se parecen al perfil medio; las demás también se interpretan.
+EXP: <b>Teoría.</b> Lectura del mapa de correspondencias:
+puntos de la misma variable cercanos: perfiles parecidos;
+puntos cerca del origen: se parecen al perfil medio;
+entre un punto fila y uno columna, <i>la distancia no se interpreta literalmente</i>; lo que importa es la <i>dirección</i>. Las categorías situadas en la misma dirección desde el origen se asocian.
+
+<b>Por qué la B.</b> La dirección.
+
+<ul><li><b>A:</b> es justo lo que no debe hacerse.</li><li><b>C:</b> el mapa sirve precisamente para ver asociaciones entre filas y columnas.</li><li><b>D:</b> todos los puntos se interpretan.</li></ul>
 
 ### 385
 Q: En R, ¿qué ajusta la instrucción <code>aov(y ~ A * B)</code>?
@@ -95,8 +134,13 @@ B) Un ANOVA de dos factores con los dos efectos principales y su interacción.
 C) Un análisis discriminante con dos grupos.
 D) Una regresión logística con dos predictores.
 ANS: B
-EXP: La tabla de SPSS y R asigna <code>aov(y ~ A * B)</code> al ANOVA factorial. El operador <code>*</code> incluye los efectos principales de A y de B y su interacción, como el modelo \(y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\) (B).
-(A) El ANOVA de un factor se escribe <code>aov(y ~ grupo)</code>. (C) El discriminante lineal se ajusta con <code>MASS::lda()</code>. (D) La logística se ajusta con <code>glm(y ~ x, family = binomial)</code>.
+EXP: <b>Teoría.</b> En R, <i>aov()</i> ajusta el ANOVA:
+<i>aov(y ~ grupo)</i>: un factor;
+<i>aov(y ~ A * B)</i>: el operador * incluye los <i>efectos principales de A y de B y su interacción</i>; es el ANOVA factorial.
+
+<b>Por qué la B.</b> Dos factores con interacción.
+
+<ul><li><b>A:</b> el ANOVA de un factor se escribe aov(y ~ grupo).</li><li><b>C:</b> el discriminante se ajusta con lda().</li><li><b>D:</b> la logística se ajusta con glm().</li></ul>
 
 ### 386
 Q: En R, el ACP se ejecuta con <code>prcomp(x, scale. = TRUE)</code>. ¿Qué efecto tiene la opción <code>scale. = TRUE</code>?
@@ -105,8 +149,11 @@ B) Fija el número de componentes en dos.
 C) Aplica una rotación varimax.
 D) Elimina los casos atípicos.
 ANS: A
-EXP: Tipificar las variables (escalarlas) equivale a analizar la matriz de correlaciones, porque R es la matriz de covarianzas de las variables tipificadas. Es el ACP normado, adecuado cuando las variables tienen unidades distintas (A).
-(B) La opción no fija el número de componentes: se calculan todas. (C) La rotación varimax es propia del análisis factorial y no la hace esa opción. (D) No elimina atípicos; para detectarlos se usa la distancia de Mahalanobis.
+EXP: <b>Teoría.</b> R es la matriz de covarianzas de las variables tipificadas. Por eso, en <i>prcomp(x, scale. = TRUE)</i>, la opción <i>scale. = TRUE tipifica</i> las variables, y el análisis <i>equivale a usar R</i>: es el ACP normado, adecuado con unidades distintas.
+
+<b>Por qué la A.</b> Tipifica.
+
+<ul><li><b>B:</b> no fija el número de componentes.</li><li><b>C:</b> no rota.</li><li><b>D:</b> no elimina casos.</li></ul>
 
 ### 387
 Q: Además de unas frecuencias esperadas suficientes, ¿qué otra condición exige la prueba ji cuadrado de independencia?
@@ -115,8 +162,14 @@ B) Que la tabla sea siempre de 2×2.
 C) Que las observaciones sean independientes.
 D) Que las frecuencias observadas sean iguales en todas las celdas.
 ANS: C
-EXP: Las condiciones que recoge el tema son observaciones independientes y frecuencias esperadas suficientes (no más del 20 % de celdas con esperada menor que 5 y ninguna menor que 1) (C). Por eso, con las mismas personas medidas antes y después se usa McNemar.
-(A) La prueba se aplica a variables categóricas. (B) Se aplica a tablas de cualquier tamaño; los grados de libertad son \((f-1)(c-1)\). (D) Unas frecuencias iguales no son una condición: el contraste compara lo observado con lo esperado.
+EXP: <b>Teoría.</b> Condiciones de la χ² de independencia:
+<i>observaciones independientes</i>: cada persona aparece una sola vez en la tabla;
+frecuencias esperadas suficientes: no más del 20 % menores que 5 y ninguna menor que 1.
+Se aplica a tablas de cualquier tamaño, con (f − 1)(c − 1) gl.
+
+<b>Por qué la C.</b> Independencia de las observaciones.
+
+<ul><li><b>A:</b> las variables son categóricas.</li><li><b>B:</b> la tabla puede tener cualquier tamaño.</li><li><b>D:</b> no se exige que las observadas sean iguales.</li></ul>
 
 ### 388
 Q: En una tabla de contingencia de 5×4, muchas celdas tienen frecuencias esperadas menores que 5. ¿Qué recomienda el tema?
@@ -125,8 +178,14 @@ B) Duplicar artificialmente todos los casos.
 C) Interpretar la χ² sin más, porque la tabla es grande.
 D) Agrupar categorías (o, en tablas 2×2 pequeñas, usar la prueba exacta de Fisher).
 ANS: D
-EXP: Si no se cumple la condición de las frecuencias esperadas, el tema indica que se agrupan categorías o se usa la prueba exacta de Fisher, esta última en tablas 2×2 pequeñas (D). En una tabla 5×4, la solución es agrupar categorías.
-(A) La corrección de Yates es para tablas 2×2. (B) Duplicar los casos falsea los datos y la χ² se duplicaría. (C) Con muchas esperadas pequeñas la χ² no es fiable, sea cual sea el tamaño de la tabla.
+EXP: <b>Teoría.</b> Si muchas esperadas son pequeñas, la χ² no es fiable. Remedios:
+<i>agrupar categorías</i>, para que haya más casos por celda;
+en <i>tablas 2×2 pequeñas</i>, usar la <i>prueba exacta de Fisher</i>.
+La corrección de Yates solo se aplica a tablas 2×2.
+
+<b>Por qué la D.</b> Agrupar categorías, porque la tabla es de 5×4.
+
+<ul><li><b>A:</b> Yates es para tablas 2×2.</li><li><b>B:</b> duplicar casos falsea los datos.</li><li><b>C:</b> con muchas esperadas pequeñas la χ² no es fiable.</li></ul>
 
 ### 389
 Q: Un ACP sobre la matriz de correlaciones da los autovalores 2,6; 1,1 y 0,9. El análisis paralelo de Horn obtiene, con datos aleatorios del mismo tamaño, 1,25; 1,12 y 1,02. ¿Cuántas componentes se retienen con Kaiser y con el análisis paralelo?
@@ -135,8 +194,16 @@ B) 1 con Kaiser y 2 con el análisis paralelo.
 C) 3 con los dos criterios.
 D) 2 con Kaiser y 1 con el análisis paralelo.
 ANS: D
-EXP: Kaiser retiene los autovalores mayores que 1: 2,6 y 1,1, es decir, 2. El análisis paralelo retiene los que superan a los de datos aleatorios: \(2{,}6 > 1{,}25\), pero \(1{,}1 < 1{,}12\), así que solo 1 (D). Es el criterio más recomendado hoy.
-(A) La segunda componente (1,1) no supera al autovalor aleatorio correspondiente (1,12). (B) Invierte los dos resultados. (C) El tercer autovalor (0,9) no cumple ninguno de los dos criterios.
+EXP: <b>Teoría.</b> Dos criterios para retener componentes:
+<i>Kaiser</i>: λ &gt; 1;
+<i>análisis paralelo de Horn</i>: retiene las componentes cuyo autovalor <i>supera el de datos aleatorios</i> del mismo tamaño; es el más recomendado hoy.
+Se compara cada autovalor con el aleatorio de la misma posición.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Kaiser: 2,6 y 1,1 superan 1, así que retiene 2.</li><li>Horn: 2,6 &gt; 1,25 sí; 1,1 &gt; 1,12 no. Retiene 1.</li></ol>
+
+<ul><li><b>A:</b> 1,1 no supera 1,12.</li><li><b>B:</b> invierte los resultados.</li><li><b>C:</b> 0,9 no cumple ninguno de los dos criterios.</li></ul>
 
 ### 390
 Q: En SPSS, el ANOVA factorial y el ANCOVA se ejecutan en «Modelo lineal general → Univariante». ¿Por qué ese nombre?
@@ -145,8 +212,13 @@ B) Porque no tienen variable dependiente.
 C) Porque tienen una sola variable dependiente; con varias, el MANOVA está en «Modelo lineal general → Multivariante».
 D) Porque solo admiten variables categóricas.
 ANS: C
-EXP: La tabla de SPSS y R sitúa el ANOVA factorial y el ANCOVA en «Modelo lineal general → Univariante», y el MANOVA en «Modelo lineal general → Multivariante». «Univariante» se refiere a que hay una sola variable dependiente, aunque haya varios factores o covariables (C).
-(A) El ANOVA factorial tiene dos o más factores. (B) Las dos técnicas tienen una variable dependiente cuantitativa. (D) El ANCOVA incluye covariables cuantitativas, y la dependiente también es cuantitativa.
+EXP: <b>Teoría.</b> Menús de SPSS:
+<i>Modelo lineal general → Univariante</i>: ANOVA factorial y ANCOVA; «univariante» significa que hay <i>una sola variable dependiente</i>, aunque haya varios factores o covariables;
+<i>Modelo lineal general → Multivariante</i>: MANOVA, con <i>varias dependientes</i>.
+
+<b>Por qué la C.</b> Una sola dependiente.
+
+<ul><li><b>A:</b> el ANOVA factorial tiene varios factores.</li><li><b>B:</b> las dos técnicas tienen variable dependiente.</li><li><b>D:</b> el ANCOVA incluye covariables cuantitativas.</li></ul>
 
 ### 391
 Q: Según la tabla comparativa del tema, ¿qué resultado ofrece la regresión logística frente al análisis discriminante?
@@ -155,8 +227,14 @@ B) Un dendrograma, frente a una matriz de confusión.
 C) Unas comunalidades, frente a unas cargas.
 D) Una tabla ANOVA, frente a una ji cuadrado.
 ANS: A
-EXP: La tabla discriminante/logística indica en la fila «Resultado»: puntuación y grupo para el discriminante; probabilidad y odds ratios para la logística (A).
-(B) El dendrograma es el resultado de los conglomerados jerárquicos. (C) Comunalidades y cargas son resultados del ACP y del análisis factorial. (D) Ninguna de las dos técnicas se resume en una tabla ANOVA frente a una ji cuadrado.
+EXP: <b>Teoría.</b> Discriminante frente a logística:
+resultado: el discriminante da una <i>puntuación y un grupo</i>; la logística, una <i>probabilidad y odds ratios</i>;
+supuestos: el discriminante exige normalidad y covarianzas iguales; la logística no;
+estimación: el discriminante usa autovalores; la logística, máxima verosimilitud.
+
+<b>Por qué la A.</b> Probabilidad y OR frente a puntuación y grupo.
+
+<ul><li><b>B:</b> el dendrograma pertenece a los conglomerados.</li><li><b>C:</b> comunalidades y cargas pertenecen al ACP y al factorial.</li><li><b>D:</b> no corresponde a ninguna de las dos técnicas.</li></ul>
 
 ### 392
 Q: Según la tabla comparativa del tema, ¿qué resultado ofrece el análisis de k-medias?
@@ -165,8 +243,13 @@ B) Los centros finales de los grupos y la pertenencia de cada caso.
 C) Una función discriminante.
 D) Una matriz de cargas factoriales.
 ANS: B
-EXP: En la tabla jerárquicos/k-medias, la fila «Resultado» indica: dendrograma para los jerárquicos; centros finales y pertenencia para k-medias (B).
-(A) El dendrograma es el resultado de los métodos jerárquicos. (C) Las funciones discriminantes son propias del análisis discriminante, con grupos conocidos. (D) Las cargas factoriales son propias del análisis factorial.
+EXP: <b>Teoría.</b> Resultado de cada método de conglomerados:
+jerárquicos: el <i>dendrograma</i>;
+<i>k-medias</i>: los <i>centros finales</i> de los grupos y la <i>pertenencia</i> de cada caso, es decir, a qué grupo va.
+
+<b>Por qué la B.</b> Centros finales y pertenencia.
+
+<ul><li><b>A:</b> el dendrograma es de los jerárquicos.</li><li><b>C:</b> la función discriminante pertenece al discriminante.</li><li><b>D:</b> las cargas pertenecen al factorial.</li></ul>
 
 ### 393
 Q: Para decidir el número de conglomerados se calcula la silueta media de las soluciones con distinto \(k\). ¿Qué solución se prefiere?
@@ -175,8 +258,11 @@ B) La de silueta media más negativa.
 C) Siempre la de mayor \(k\).
 D) La de silueta media máxima, que en el ejemplo del tema coincide con el codo de la inercia en tres grupos.
 ANS: D
-EXP: La silueta de un caso va de −1 a 1: próxima a 1, bien clasificado. Entre varias soluciones se prefiere la de silueta media máxima; en el ejemplo del tema, el codo de la inercia y la silueta media máxima coinciden en tres grupos (D).
-(A) Una silueta cercana a 0 indica casos en la frontera entre grupos. (B) Una silueta negativa indica casos probablemente mal asignados. (C) Aumentar \(k\) siempre reduce la inercia, pero no mejora necesariamente la silueta ni la interpretabilidad.
+EXP: <b>Teoría.</b> Para elegir k se usan el codo de la inercia, la silueta y los saltos del dendrograma. La <i>silueta</i> va de −1 a 1, y próxima a 1 indica casos bien clasificados. Se prefiere la solución con la <i>silueta media máxima</i>. En el ejemplo del tema coincide con el codo: tres grupos.
+
+<b>Por qué la D.</b> Silueta media máxima.
+
+<ul><li><b>A:</b> una silueta cercana a 0 indica casos en la frontera.</li><li><b>B:</b> una silueta negativa indica casos mal asignados.</li><li><b>C:</b> más k no implica mejor solución.</li></ul>
 
 ### 394
 Q: Las distancias entre los casos de {A, B} y los de {C, D} son: A–C 4,24; A–D 6,40; B–C 3,61; B–D 5,83. ¿Cuál es la distancia entre los dos grupos con el enlace medio entre grupos (UPGMA)?
@@ -185,8 +271,14 @@ B) 6,40
 C) 5,02
 D) 4,47
 ANS: C
-EXP: El enlace medio entre grupos usa la media de todas las parejas: \((4{,}24 + 6{,}40 + 3{,}61 + 5{,}83)/4 = 20{,}08/4 = 5{,}02\) (C). Es el compromiso entre el enlace simple y el completo, y el que usa SPSS por defecto.
-(A) 3,61 es la distancia mínima: enlace simple. (B) 6,40 es la máxima: enlace completo. (D) 4,47 es la distancia de E a {C, D} con enlace simple en el ejemplo del tema, no la de estos dos grupos.
+EXP: <b>Teoría.</b> Distancia entre dos grupos según el enlace:
+simple: la mínima entre parejas;
+completo: la máxima;
+<i>medio (UPGMA)</i>: la <i>media de todas las parejas</i>; es el que SPSS usa por defecto.
+
+<b>Resolución (→ C).</b> (4,24 + 6,40 + 3,61 + 5,83)/4 = 20,08/4 = 5,02.
+
+<ul><li><b>A:</b> es la mínima, la del enlace simple.</li><li><b>B:</b> es la máxima, la del enlace completo.</li><li><b>D:</b> es un dato de otro paso del ejemplo.</li></ul>
 
 ### 395
 Q: ¿En cuál de estas pruebas se usa la distribución F de Snedecor?
@@ -195,8 +287,14 @@ B) En la de Kruskal–Wallis.
 C) En la esfericidad de Bartlett.
 D) En la de Levene.
 ANS: D
-EXP: La tabla de distribuciones del tema asigna la F de Snedecor (dos valores de grados de libertad) al ANOVA, Levene, la M de Box y la regresión (D). En la Salida 1, Levene aparece con gl1 = 2 y gl2 = 12.
-(A) La ji cuadrado de las tablas de contingencia usa la distribución χ². (B) El H de Kruskal–Wallis se compara con una χ² de \(k - 1\) grados de libertad. (C) La esfericidad de Bartlett también usa la χ² (en la Salida 2, «Aprox. Chi-cuadrado»).
+EXP: <b>Teoría.</b> Distribución de referencia de cada prueba:
+<i>F de Snedecor</i>, con dos gl: ANOVA, <i>Levene</i>, M de Box y regresión;
+<i>χ²</i>: tablas de contingencia, esfericidad de Bartlett, lambda de Wilks y Kruskal–Wallis.
+En la salida de SPSS, Levene aparece con gl1 y gl2.
+
+<b>Por qué la D.</b> Levene.
+
+<ul><li><b>A:</b> la χ² de una tabla usa la distribución χ².</li><li><b>B:</b> Kruskal–Wallis también.</li><li><b>C:</b> la esfericidad de Bartlett también.</li></ul>
 
 ### 396
 Q: En la matriz de correlaciones del tema, la docencia y la carga de trabajo percibida tienen \(r = -0{,}778\). ¿Cómo se lee?
@@ -205,8 +303,14 @@ B) Quienes valoran bien la docencia perciben más carga de trabajo.
 C) Las dos variables no están relacionadas.
 D) La docencia explica el 77,8 % de la carga de trabajo.
 ANS: A
-EXP: Una correlación negativa y alta indica que cuando una variable sube la otra tiende a bajar. El tema lo lee así: los que valoran bien la docencia perciben menos carga de trabajo (−0,778) (A).
-(B) Esa sería la lectura de una correlación positiva, como la de docencia y recursos (0,965). (C) Un valor de −0,778 está lejos de 0: hay una relación fuerte. (D) La proporción de varianza compartida sería \(r^2 = 0{,}605\), no el valor absoluto de r, y la correlación no establece qué variable explica a cuál.
+EXP: <b>Teoría.</b> El <i>signo</i> de r indica el sentido de la relación:
+negativo: cuando una variable sube, la otra tiende a bajar;
+positivo: suben juntas.
+El <i>valor absoluto</i> indica la fuerza: −0,778 es una relación fuerte. La proporción de varianza compartida es r².
+
+<b>Por qué la A.</b> A mejor valoración de la docencia, menos carga percibida.
+
+<ul><li><b>B:</b> sería una correlación positiva.</li><li><b>C:</b> la relación es fuerte.</li><li><b>D:</b> r² = 0,605, y la correlación no indica qué variable explica a cuál.</li></ul>
 
 ### 397
 Q: En un análisis discriminante lineal con dos grupos y dos variables, ¿qué forma tiene la frontera de clasificación?
@@ -215,8 +319,11 @@ B) Una recta: en el ejemplo del tema, la recta \(z = 17\).
 C) Un círculo centrado en el centroide de cada grupo.
 D) No hay frontera: cada caso se asigna al azar.
 ANS: B
-EXP: En el ejemplo del tema, la regla es: si \(x_1 + 2x_2 > 17\), continúa; si es menor, abandona. La frontera es la recta \(z = 17\) (B), perpendicular al eje discriminante.
-(A) Las fronteras curvas son propias del discriminante cuadrático (QDA), que se usa cuando las matrices de covarianzas difieren. (C) Un círculo no corresponde a la regla lineal. (D) La regla asigna cada caso según su puntuación discriminante, no al azar.
+EXP: <b>Teoría.</b> En el discriminante <i>lineal</i> (LDA), la frontera entre dos grupos es la <i>recta</i> donde la puntuación z vale el punto de corte. En el ejemplo, la regla es \(x_1 + 2x_2 &gt; 17\), y la frontera, la recta z = 17. El cuadrático (QDA) da fronteras curvas.
+
+<b>Por qué la B.</b> Una recta.
+
+<ul><li><b>A:</b> las fronteras curvas son del QDA.</li><li><b>C:</b> un círculo no corresponde a la regla lineal.</li><li><b>D:</b> la asignación no es al azar.</li></ul>
 
 ### 398
 Q: En la matriz de datos X, de orden \(n\times p\), ¿qué representan las filas y las columnas?
@@ -225,8 +332,11 @@ B) Las filas y las columnas son variables: es una matriz de correlaciones.
 C) Cada fila es un individuo y cada columna, una variable.
 D) Las filas son grupos y las columnas, sus medias.
 ANS: C
-EXP: Según el tema, la matriz de datos X tiene una fila por individuo (\(n\) filas) y una columna por variable (\(p\) columnas): es de orden \(n\times p\) (C).
-(A) Invierte filas y columnas. (B) Las matrices con variables en filas y columnas son S y R, de orden \(p\times p\). (D) Una tabla de grupos y medias es un resumen, no la matriz de datos.
+EXP: <b>Teoría.</b> La matriz de datos X es de orden <i>n × p</i>: <i>cada fila es un individuo</i> y <i>cada columna, una variable</i>. A partir de ella se calculan el centroide, S y R, que son p × p.
+
+<b>Por qué la C.</b> Filas: individuos. Columnas: variables.
+
+<ul><li><b>A:</b> invierte filas y columnas.</li><li><b>B:</b> eso son S y R.</li><li><b>D:</b> una tabla de grupos y medias es un resumen.</li></ul>
 
 ### 399
 Q: ¿Qué relación hay entre la V de Cramer y el coeficiente phi en una tabla 2×2?
@@ -235,8 +345,11 @@ B) La V es siempre el doble de phi.
 C) La V no puede calcularse en tablas 2×2.
 D) Phi es el cuadrado de la V.
 ANS: A
-EXP: La V de Cramer es \(\sqrt{\chi^2/(n\cdot\min(f-1, c-1))}\). En una tabla 2×2, \(\min(1, 1) = 1\) y queda \(\sqrt{\chi^2/n}\), que es la fórmula de phi (A).
-(B) No hay ningún factor 2 en la relación. (C) La V se aplica a cualquier tabla, incluidas las 2×2. (D) Las dos tienen la misma fórmula en una 2×2; ninguna es el cuadrado de la otra.
+EXP: <b>Teoría.</b> La V de Cramer es \(\sqrt{\chi^2/(n\cdot\min(f-1,\,c-1))}\). En una tabla 2×2, min(1, 1) = 1, así que queda \(\sqrt{\chi^2/n}\), que es exactamente φ. Por eso <i>en las tablas 2×2, V = φ</i>.
+
+<b>Por qué la A.</b> Coinciden.
+
+<ul><li><b>B:</b> no hay ningún factor 2.</li><li><b>C:</b> la V se aplica a cualquier tabla.</li><li><b>D:</b> las dos tienen la misma fórmula.</li></ul>
 
 ### 400
 Q: En un contraste de hipótesis, ¿qué resume el estadístico de contraste (F, t, χ²…)?
@@ -245,5 +358,12 @@ B) El tamaño de la muestra necesario para rechazar.
 C) El nivel de significación elegido por el investigador.
 D) Cuánto se alejan los datos de lo que cabría esperar si la hipótesis nula fuera cierta.
 ANS: D
-EXP: En el procedimiento del contraste que describe el tema, tras formular \(H_0\) y fijar \(\alpha\) se calcula un estadístico de contraste (F, t, χ²…) que resume cuánto se alejan los datos de lo que cabría esperar si \(H_0\) fuera cierta (D); de él se obtiene después el p-valor.
-(A) El p-valor no es la probabilidad de que \(H_0\) sea cierta, y el estadístico tampoco: se calculan suponiendo que lo es. (B) El tamaño de la muestra es un dato del estudio, no lo que resume el estadístico. (C) El nivel de significación \(\alpha\) se fija antes, habitualmente 0,05, y no depende de los datos.
+EXP: <b>Teoría.</b> Pasos de un contraste:
+1) se formula \(H_0\);
+2) se fija α, habitualmente 0,05;
+3) se calcula un <i>estadístico de contraste</i> (F, t, χ²…) que resume <i>cuánto se alejan los datos de lo esperado si \(H_0\) fuera cierta</i>;
+4) se obtiene el p-valor y se decide.
+
+<b>Por qué la D.</b> El alejamiento respecto de \(H_0\).
+
+<ul><li><b>A:</b> el estadístico se calcula suponiendo que \(H_0\) es cierta; no es su probabilidad.</li><li><b>B:</b> el tamaño de la muestra es un dato del estudio.</li><li><b>C:</b> α se fija antes de ver los datos.</li></ul>

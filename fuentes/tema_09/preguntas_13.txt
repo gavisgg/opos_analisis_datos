@@ -5,8 +5,11 @@ B) Factores.
 C) Elementos.
 D) Estratos.
 ANS: C
-EXP: El vocabulario mínimo del tema define el ítem (o elemento) como cada una de las preguntas o afirmaciones del cuestionario, y precisa que SPSS los llama «elementos» (C); de ahí «Estadísticas de total de elemento» o «Alfa de Cronbach si el elemento se ha suprimido».
-(A) Los casos son las personas que responden (las filas del fichero). (B) Un factor o dimensión es una faceta del constructo, que agrupa varios ítems. (D) Los estratos son grupos de la población en el muestreo estratificado.
+EXP: <b>Teoría.</b> Un <i>ítem</i> es cada pregunta o afirmación del cuestionario. SPSS los llama <i>«elementos»</i>; de ahí tablas como «Estadísticos total-elemento» o «Alfa si se elimina el elemento». Los <i>casos</i> son las personas, es decir, las filas del fichero.
+
+<b>Por qué la C.</b> Elementos.
+
+<ul><li><b>A:</b> los casos son las personas.</li><li><b>B:</b> un factor agrupa varios ítems.</li><li><b>D:</b> los estratos son grupos de la población.</li></ul>
 
 ### 302
 Q: En psicometría, ¿qué se entiende por «test»?
@@ -15,8 +18,11 @@ B) La prueba piloto de una encuesta.
 C) Cualquier instrumento de medida formado por ítems; por eso las fórmulas de fiabilidad hablan de «test» aunque se apliquen a una escala de satisfacción.
 D) El cálculo del tamaño de la muestra.
 ANS: C
-EXP: Según el vocabulario del tema, en psicometría un test es cualquier instrumento de medida formado por ítems; las fórmulas de fiabilidad hablan de «test» aunque se apliquen a una escala de satisfacción (C).
-(A) Los tests de aciertos son solo un caso; una escala de satisfacción también es un test en este sentido. (B) La prueba piloto es el ensayo general de la encuesta, no un sinónimo de test. (D) El tamaño de la muestra es una cuestión de muestreo, ajena a este término.
+EXP: <b>Teoría.</b> En psicometría, <i>test</i> es <i>cualquier instrumento de medida formado por ítems</i>, no solo una prueba de aciertos. Por eso las fórmulas de fiabilidad hablan de «test» aunque se apliquen a una escala de satisfacción.
+
+<b>Por qué la C.</b> Cualquier instrumento con ítems.
+
+<ul><li><b>A:</b> las pruebas de aciertos son solo un caso.</li><li><b>B:</b> la prueba piloto ensaya la encuesta.</li><li><b>D:</b> el tamaño muestral pertenece al muestreo.</li></ul>
 
 ### 303
 Q: Dos estudiantes reciben exactamente el mismo servicio de secretaría. Uno sale satisfecho y el otro, insatisfecho. ¿Qué rasgo de la satisfacción explica la diferencia?
@@ -25,8 +31,14 @@ B) Que es una medida objetiva del servicio.
 C) Que no requiere haber usado el servicio.
 D) Que es relativa a las expectativas: el mismo servicio puede satisfacer a quien esperaba poco e insatisfacer a quien esperaba mucho.
 ANS: D
-EXP: De la definición de satisfacción (UNE-EN ISO 9000) salen tres ideas: es una percepción, es posterior al uso y es relativa a las expectativas. Por esta última, el mismo servicio puede satisfacer a quien esperaba poco e insatisfacer a quien esperaba mucho (D).
-(B) Es una percepción subjetiva, no una medida objetiva. (C) La satisfacción exige haber usado el servicio; es la calidad percibida la que no lo exige. (A) Las especificaciones fijadas por la organización definen la calidad objetiva o técnica.
+EXP: <b>Teoría.</b> De la definición de satisfacción de la UNE-EN ISO 9000 salen tres rasgos. Es:
+una <i>percepción</i>, es decir, subjetiva;
+<i>posterior al uso</i>;
+<i>relativa a las expectativas</i>: el mismo servicio puede satisfacer a quien esperaba poco e insatisfacer a quien esperaba mucho.
+
+<b>Por qué la D.</b> Relativa a las expectativas.
+
+<ul><li><b>A:</b> las especificaciones definen la calidad objetiva.</li><li><b>B:</b> es subjetiva.</li><li><b>C:</b> sí exige haber usado el servicio.</li></ul>
 
 ### 304
 Q: En la escala SERVQUAL de 22 ítems, ¿qué dos dimensiones tienen cinco ítems cada una?
@@ -35,8 +47,17 @@ B) Capacidad de respuesta y seguridad.
 C) Elementos tangibles y capacidad de respuesta.
 D) Fiabilidad y empatía.
 ANS: D
-EXP: Según la tabla de dimensiones del tema, la escala reparte sus 22 ítems así: elementos tangibles 4, fiabilidad 5, capacidad de respuesta 4, seguridad 4 y empatía 5. Las dos de cinco ítems son fiabilidad y empatía (D).
-(A) Elementos tangibles y seguridad tienen 4 ítems cada una. (B) Capacidad de respuesta y seguridad, también 4. (C) Elementos tangibles y capacidad de respuesta, 4 cada una.
+EXP: <b>Teoría.</b> Reparto de los 22 ítems de SERVQUAL:
+tangibles: 4;
+<i>fiabilidad: 5</i>;
+capacidad de respuesta: 4;
+seguridad: 4;
+<i>empatía: 5</i>.
+Regla: las dimensiones «humanas de fondo», cumplir lo prometido y la atención personal, tienen 5 ítems.
+
+<b>Por qué la D.</b> Fiabilidad y empatía.
+
+<ul><li><b>A:</b> tienen 4 ítems cada una.</li><li><b>B:</b> también 4.</li><li><b>C:</b> también 4.</li></ul>
 
 ### 305
 Q: SERVQUAL tiene dos piezas que no deben confundirse. ¿Cuáles son?
@@ -45,8 +66,13 @@ B) La escala de expectativas (1985) y la de percepciones (1992).
 C) SERVPERF y el NPS.
 D) El análisis de importancia-valoración y el CES.
 ANS: A
-EXP: El tema distingue dos piezas de SERVQUAL, de Parasuraman, Zeithaml y Berry: el modelo de las brechas (1985), que explica por qué falla la calidad, y la escala (1988), que la mide (A).
-(B) Expectativas y percepciones son las dos veces que se pregunta cada ítem dentro de la misma escala; 1992 es el año de SERVPERF. (C) SERVPERF es la crítica de Cronin y Taylor, y el NPS, el indicador de Reichheld. (D) El IPA es de Martilla y James, y el CES, de Dixon, Freeman y Toman.
+EXP: <b>Teoría.</b> SERVQUAL (Parasuraman, Zeithaml y Berry) tiene <i>dos piezas</i>:
+el <i>modelo de las brechas (1985)</i>: <i>explica</i> por qué falla la calidad;
+la <i>escala (1988)</i>: la <i>mide</i>, con 22 ítems × 2 y Q = P − E.
+
+<b>Por qué la A.</b> Modelo y escala.
+
+<ul><li><b>B:</b> expectativas y percepciones se preguntan en la misma escala; 1992 es el año de SERVPERF.</li><li><b>C:</b> SERVPERF y el NPS son de otros autores.</li><li><b>D:</b> el IPA y el CES también.</li></ul>
 
 ### 306
 Q: En el modelo de las cinco brechas, ¿qué brechas pertenecen a la organización y cuál se sitúa por completo en el lado del usuario?
@@ -55,8 +81,13 @@ B) Todas las brechas son del usuario.
 C) Las brechas 1 a 4 son internas de la organización; la 5 (servicio esperado frente a percibido) es la del usuario y es función de las otras cuatro.
 D) Solo la brecha 4 es de la organización.
 ANS: C
-EXP: El modelo identifica cuatro brechas internas de la organización (conocimiento, diseño, prestación y comunicación) que provocan la quinta, la que percibe el usuario. La brecha 5 es la única que se sitúa por completo en el lado del usuario y es función de las otras cuatro (C).
-(A) La brecha 1 enfrenta las expectativas de los usuarios con la percepción que de ellas tienen los directivos: es de la organización. (B) Solo la quinta es del usuario. (D) Las brechas 1, 2, 3 y 4 son todas de la organización.
+EXP: <b>Teoría.</b> Modelo de las cinco brechas:
+<i>1 a 4: internas de la organización</i>; son las de conocimiento, diseño, prestación y comunicación;
+<i>5: del usuario</i>; es la diferencia entre el servicio esperado y el percibido, y depende de las otras cuatro.
+
+<b>Por qué la C.</b> 1–4 de la organización, 5 del usuario.
+
+<ul><li><b>A:</b> la brecha 1 es de la organización.</li><li><b>B:</b> solo la quinta es del usuario.</li><li><b>D:</b> las brechas 1 a 4 son todas de la organización.</li></ul>
 
 ### 307
 Q: ¿En qué base teórica se apoya SERVPERF, frente al paradigma de la desconfirmación de SERVQUAL?
@@ -65,8 +96,13 @@ B) En la concepción de la calidad como una actitud basada en el rendimiento: so
 C) En la teoría clásica de los tests.
 D) En el análisis de importancia-valoración.
 ANS: B
-EXP: La tabla comparativa del tema indica que SERVQUAL se basa en el paradigma de la desconfirmación (P − E), mientras que SERVPERF (Cronin y Taylor, 1992) concibe la calidad como una actitud basada en el rendimiento y mide solo las percepciones (B).
-(A) Kano clasifica los atributos en básicos, de rendimiento y de deleite; no es la base de SERVPERF. (C) La teoría clásica de los tests sirve para estudiar la fiabilidad del instrumento, no para definir qué mide. (D) El IPA es una herramienta de priorización de atributos.
+EXP: <b>Teoría.</b> Dos bases teóricas:
+SERVQUAL: <i>paradigma de la desconfirmación</i>, P − E;
+<i>SERVPERF</i> (Cronin y Taylor, 1992): <i>calidad como actitud basada en el rendimiento</i>; mide <i>solo las percepciones</i>, con los mismos 22 ítems.
+
+<b>Por qué la B.</b> Actitud basada en el rendimiento.
+
+<ul><li><b>A:</b> Kano clasifica atributos.</li><li><b>C:</b> la teoría de los tests estudia la fiabilidad.</li><li><b>D:</b> el IPA sirve para priorizar.</li></ul>
 
 ### 308
 Q: Al calcular el NPS, ¿qué error de cálculo típico señala el tema?
@@ -75,8 +111,11 @@ B) Expresar el resultado sin el símbolo %.
 C) Contar el 9 como promotor.
 D) Dividir los detractores solo entre promotores y detractores, olvidando a los pasivos en el denominador.
 ANS: D
-EXP: Entre las trampas del NPS, el tema señala como error de cálculo típico dividir los detractores solo entre promotores + detractores, olvidando a los pasivos en el denominador (D). Los pasivos no suman ni restan, pero sí cuentan en el total.
-(A) El NPS es precisamente una resta: % de promotores − % de detractores. (B) El tema indica que el resultado se expresa sin el símbolo %, como un número entre −100 y +100. (C) El 9 es promotor (9 y 10).
+EXP: <b>Teoría.</b> NPS = % de promotores − % de detractores, <i>sobre el total</i>. Los pasivos no suman ni restan, pero <i>cuentan en el denominador</i>. El error típico es dividir solo entre promotores y detractores. El resultado va de −100 a +100, <i>sin %</i>.
+
+<b>Por qué la D.</b> Olvidar a los pasivos.
+
+<ul><li><b>A:</b> el NPS es precisamente una resta.</li><li><b>B:</b> expresarlo sin % es lo correcto.</li><li><b>C:</b> el 9 sí es promotor.</li></ul>
 
 ### 309
 Q: Con 400 encuestas el error global es aceptable, pero se quieren resultados fiables para cada titulación. ¿Qué indica el tema?
@@ -85,8 +124,11 @@ B) Que hay que ponderar la muestra por titulación.
 C) Que la muestra debe calcularse para cada titulación, porque el error de un subgrupo es mucho mayor que el del total.
 D) Que hay que aplicar la corrección de Spearman-Brown.
 ANS: C
-EXP: El tema advierte que el error del total no vale para los subgrupos: con 400 encuestas el error global es de ±4,9 %, pero en un grupo de 100 de ellas es de ±9,8 %. Cuando se quieren resultados por titulación, la muestra debe calcularse para cada titulación (C).
-(A) Es justo lo que niega el tema. (B) Ponderar corrige la composición de la muestra, pero no reduce el error de cada subgrupo. (D) Spearman-Brown se refiere a la fiabilidad y la longitud del test, no al tamaño de la muestra.
+EXP: <b>Teoría.</b> El error depende de la n <i>del grupo que se analiza</i>. Con 400 encuestas el error global es de ±4,9 %, pero en un subgrupo de 100 es de ±9,8 %. Si se quieren resultados por titulación, <i>la muestra debe calcularse para cada titulación</i>.
+
+<b>Por qué la C.</b> Calcular por subgrupo.
+
+<ul><li><b>A:</b> el error global no vale para los subgrupos.</li><li><b>B:</b> ponderar no reduce el error de cada subgrupo.</li><li><b>D:</b> Spearman-Brown se refiere a la fiabilidad.</li></ul>
 
 ### 310
 Q: En un análisis de importancia-valoración (IPA), ¿dónde se trazan las líneas que dividen el gráfico en cuatro cuadrantes?
@@ -95,8 +137,11 @@ B) Siempre en el valor 0 de cada eje.
 C) En el valor máximo de cada escala.
 D) En el percentil 90 de cada eje.
 ANS: A
-EXP: Las medias de cada atributo se representan en un gráfico de dos ejes, que se divide en cuatro cuadrantes trazando líneas en la media de cada eje; en la figura del tema, las líneas discontinuas son las medias de los ocho atributos (A).
-(B) El 0 no tiene sentido en escalas de 1 a 5 o de 1 a 7. (C) Con líneas en el máximo, casi todos los atributos caerían en un solo cuadrante. (D) El tema no usa percentiles para dividir la matriz.
+EXP: <b>Teoría.</b> En el <i>IPA</i>, cada atributo se sitúa según su importancia media y su valoración media. Los cuadrantes se forman con líneas en la <i>media de cada eje</i>, es decir, la media de todos los atributos. Así, «baja» o «alta» significa por debajo o por encima de lo típico del servicio.
+
+<b>Por qué la A.</b> En las medias.
+
+<ul><li><b>B:</b> el 0 no tiene sentido en escalas de 1 a 5.</li><li><b>C:</b> con el máximo, casi todo caería en un cuadrante.</li><li><b>D:</b> no se usan percentiles.</li></ul>
 
 ### 311
 Q: ¿En qué fase de una encuesta se codifican las respuestas abiertas, se tratan los valores perdidos y, si procede, se pondera?
@@ -105,8 +150,21 @@ B) En el pretest.
 C) En el informe y la difusión.
 D) En la depuración, codificación y grabación.
 ANS: D
-EXP: Entre las fases de la encuesta, la de depuración, codificación y grabación comprende la detección y corrección de errores, la codificación de las respuestas abiertas, el tratamiento de los valores perdidos y, si procede, la ponderación (D). Precede al análisis.
-(A) En la elaboración del cuestionario se redactan los ítems y se eligen las escalas. (B) El pretest ensaya el cuestionario antes del campo. (C) El informe presenta la ficha técnica, los resultados y las conclusiones, una vez analizados los datos.
+EXP: <b>Teoría.</b> Fases de la encuesta:
+objetivos;
+población y marco;
+muestra;
+cuestionario;
+pretest;
+campo;
+<i>depuración, codificación y grabación</i>: corrección de errores, <i>codificación de las respuestas abiertas</i>, <i>tratamiento de los valores perdidos</i> y <i>ponderación</i>;
+análisis;
+informe;
+mejora.
+
+<b>Por qué la D.</b> Depuración.
+
+<ul><li><b>A:</b> en la elaboración del cuestionario se redacta.</li><li><b>B:</b> el pretest es anterior al campo.</li><li><b>C:</b> el informe va después del análisis.</li></ul>
 
 ### 312
 Q: En un sistema de calidad, los resultados de la encuesta alimentan los planes de mejora y los objetivos de la edición siguiente, según el ciclo PDCA. ¿Qué significan sus siglas?
@@ -115,8 +173,11 @@ B) Preguntar, depurar, calcular, archivar.
 C) Población, diseño, cuestionario, análisis.
 D) Pretest, difusión, campo, acción.
 ANS: A
-EXP: El tema cierra las fases de la encuesta con las acciones de mejora: en un sistema de calidad la encuesta no termina en el informe, sino que alimenta los planes de mejora siguiendo el ciclo PDCA: planificar, hacer, verificar, actuar (A).
-(B), (C) y (D) Combinan palabras del proceso de encuesta que no corresponden a las siglas del ciclo PDCA.
+EXP: <b>Teoría.</b> El <i>ciclo PDCA</i> de mejora continua tiene cuatro pasos: <i>planificar, hacer, verificar y actuar</i>. Aplicado a las encuestas, los resultados alimentan los planes de mejora y los objetivos de la edición siguiente.
+
+<b>Por qué la A.</b> Planificar, hacer, verificar, actuar.
+
+<ul><li><b>B:</b> no son las siglas del ciclo.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 313
 Q: En la universidad es habitual invitar por correo electrónico a toda la población (encuesta censal). ¿Cuál es entonces el error principal de los resultados?
@@ -125,8 +186,11 @@ B) El error de no respuesta: los que responden son una parte autoseleccionada.
 C) El error de procesamiento, porque hay más datos que grabar.
 D) Ninguno: invitar a todos equivale a tener un censo.
 ANS: B
-EXP: El tema advierte que invitar a todos no significa tener un censo: los que responden son una parte autoseleccionada, y su error principal no es el de muestreo, sino el de no respuesta (B).
-(A) Al invitar a toda la población no hay selección por azar; el problema es quién decide responder. (C) La grabación en una encuesta web es automática; no es el error principal. (D) Es justo lo que niega el tema: solo hay censo si responde toda la población.
+EXP: <b>Teoría.</b> Invitar a todos no equivale a tener un censo. Solo responde una parte <i>autoseleccionada</i>, así que el error principal <i>no es el de muestreo, sino el de no respuesta</i>. Responden más quienes tienen opiniones extremas.
+
+<b>Por qué la B.</b> No respuesta.
+
+<ul><li><b>A:</b> no hay selección al azar.</li><li><b>C:</b> en la web la grabación es automática.</li><li><b>D:</b> solo habría censo si respondieran todos.</li></ul>
 
 ### 314
 Q: ¿En qué modos de administración es mayor el sesgo de deseabilidad social?
@@ -135,8 +199,13 @@ B) En la encuesta postal.
 C) En los modos con entrevistador, como la entrevista presencial.
 D) En ninguno: no depende del modo.
 ANS: C
-EXP: La tabla de modos señala para la entrevista presencial «mayor deseabilidad social y aquiescencia; menor sensación de anonimato», y la regla general resume: con entrevistador, más tasa de respuesta, pero más deseabilidad social (C). Los modos autoadministrados dan respuestas más sinceras en temas delicados.
-(A) y (B) La web y la postal son autoadministradas: favorecen la sinceridad por el anonimato percibido. (D) El modo sí influye; por eso el anonimato y los modos autoadministrados son formas de reducir este sesgo.
+EXP: <b>Teoría.</b> Regla general de los modos:
+<i>con entrevistador</i>: más respuesta, pero <i>más deseabilidad social</i> y aquiescencia, y menos sensación de anonimato;
+<i>autoadministrados</i>, como la web o el papel: respuestas <i>más sinceras</i> en temas delicados.
+
+<b>Por qué la C.</b> Con entrevistador.
+
+<ul><li><b>A:</b> la web favorece la sinceridad.</li><li><b>B:</b> el correo postal también.</li><li><b>D:</b> sí depende del modo.</li></ul>
 
 ### 315
 Q: ¿Qué limitación propia tiene la encuesta telefónica (CATI)?
@@ -145,8 +214,13 @@ B) Es más cara y lenta que la presencial.
 C) Produce efecto de primacía por ser un modo visual.
 D) Exige un cuestionario breve y preguntas sencillas, porque no hay apoyo visual.
 ANS: D
-EXP: La tabla de modos indica como inconvenientes de la telefónica: cuestionario breve y preguntas sencillas (sin apoyo visual), efecto de recencia, cobertura telefónica decreciente y rechazo creciente (D).
-(A) Entre sus ventajas figuran el control centralizado de los entrevistadores y los filtros automáticos. (B) Es más rápida y barata que la presencial. (C) El teléfono es un modo auditivo y produce recencia; la primacía es propia de los modos visuales.
+EXP: <b>Teoría.</b> La encuesta <i>telefónica (CATI)</i>:
+ventajas: es rápida, más barata que la presencial, tiene control centralizado y filtros automáticos;
+inconvenientes: exige un <i>cuestionario breve y preguntas sencillas, porque no hay apoyo visual</i>; produce <i>recencia</i>, porque es un modo auditivo; su cobertura es decreciente y el rechazo, creciente.
+
+<b>Por qué la D.</b> Brevedad por falta de apoyo visual.
+
+<ul><li><b>A:</b> sí admite filtros automáticos.</li><li><b>B:</b> es más barata y rápida.</li><li><b>C:</b> produce recencia, no primacía.</li></ul>
 
 ### 316
 Q: Según la regla general sobre los modos de administración, ¿qué ventaja tienen los modos con entrevistador respecto a los autoadministrados?
@@ -155,8 +229,13 @@ B) Menos deseabilidad social.
 C) Menor coste.
 D) Más tasa de respuesta y menos valores perdidos.
 ANS: D
-EXP: La regla general del tema dice: con entrevistador, más tasa de respuesta y menos valores perdidos, pero más deseabilidad social y más coste (D). Lo autoadministrado es más barato y más sincero en temas delicados, pero con menos respuesta y más preguntas sin contestar.
-(B) Con entrevistador la deseabilidad social es mayor. (C) Los modos con entrevistador son más caros. (A) La sinceridad en temas delicados es una ventaja de los modos autoadministrados.
+EXP: <b>Teoría.</b> Comparación de modos:
+<i>con entrevistador</i>: <i>más tasa de respuesta y menos valores perdidos</i>, pero más deseabilidad social y más coste;
+autoadministrados: más baratos y más sinceros, pero con menos respuesta y más preguntas en blanco.
+
+<b>Por qué la D.</b> Más respuesta y menos perdidos.
+
+<ul><li><b>A:</b> la sinceridad es una ventaja de los autoadministrados.</li><li><b>B:</b> con entrevistador la deseabilidad es mayor.</li><li><b>C:</b> con entrevistador el coste es mayor.</li></ul>
 
 ### 317
 Q: Diez afirmaciones sobre la docencia, todas valoradas de 1 a 5 y presentadas juntas en forma de tabla, forman:
@@ -165,8 +244,11 @@ B) Una pregunta de alivio.
 C) Una batería.
 D) Una pregunta semicerrada.
 ANS: C
-EXP: Según la tabla de tipos de preguntas por su función, una batería es un conjunto de preguntas sobre un mismo tema con el mismo formato de respuesta, presentadas juntas, normalmente en forma de tabla o matriz; el ejemplo del tema son diez afirmaciones sobre la docencia valoradas de 1 a 5 (C).
-(A) Una pregunta filtro selecciona a quién se aplican las siguientes. (B) Una pregunta de alivio suaviza el paso a un tema delicado o descansa tras un bloque denso. (D) Una semicerrada es una cerrada con la opción final «Otro (especifique)».
+EXP: <b>Teoría.</b> Una <i>batería</i> es un <i>conjunto de preguntas sobre un mismo tema con el mismo formato de respuesta</i>, presentadas juntas en una tabla o matriz. Es eficiente, pero favorece las respuestas en línea recta (straightlining), así que conviene que sean pequeñas.
+
+<b>Por qué la C.</b> Batería.
+
+<ul><li><b>A:</b> el filtro decide quién contesta lo siguiente.</li><li><b>B:</b> la de alivio sirve para descansar.</li><li><b>D:</b> la semicerrada incluye «Otro».</li></ul>
 
 ### 318
 Q: ¿Qué se entiende «por extensión» como formato Likert?
@@ -175,8 +257,11 @@ B) Cualquier ítem con categorías de respuesta ordenadas, como las de frecuenci
 C) Las escalas de adjetivos bipolares.
 D) Las escalas de ordenación de preferencias.
 ANS: B
-EXP: La escala de Likert presenta afirmaciones con grado de acuerdo, pero el tema añade que por extensión se llama «formato Likert» a cualquier ítem con categorías ordenadas, como las de frecuencia (B).
-(A) Ni siquiera la escala original se limita a cinco puntos (lo habitual es entre 5 y 7), y la extensión abarca otros formatos ordenados. (C) Los adjetivos bipolares son el diferencial semántico de Osgood. (D) La ordenación (ranking) es otro formato, que produce datos ipsativos.
+EXP: <b>Teoría.</b> La escala de Likert original presenta afirmaciones y pide el <i>grado de acuerdo</i>; es una escala sumativa. <i>Por extensión</i> se llama «formato Likert» a <i>cualquier ítem con categorías ordenadas</i>, como las de frecuencia, de «nunca» a «siempre».
+
+<b>Por qué la B.</b> Cualquier ítem con categorías ordenadas.
+
+<ul><li><b>A:</b> no se limita a cinco puntos ni al acuerdo.</li><li><b>C:</b> los adjetivos bipolares son el diferencial semántico.</li><li><b>D:</b> la ordenación es otro formato.</li></ul>
 
 ### 319
 Q: Entre las decisiones de diseño de una escala de respuesta, ¿qué se recomienda sobre su sentido?
@@ -185,8 +270,11 @@ B) Usar el valor alto para la insatisfacción en las preguntas importantes.
 C) Que cada bloque tenga un sentido distinto.
 D) Mantener el mismo sentido en todo el cuestionario (por ejemplo, siempre el valor alto = más satisfacción).
 ANS: D
-EXP: La tabla de decisiones de diseño indica: «Sentido: mantener el mismo sentido en todo el cuestionario (por ejemplo, siempre el valor alto = más satisfacción)» (D).
-(A) y (C) Cambiar el sentido de la escala de respuesta confunde a quien responde. No hay que confundirlo con los ítems invertidos, que cambian la redacción de la afirmación, no el sentido de la escala. (B) Cambiar el significado del valor alto en algunas preguntas induce errores.
+EXP: <b>Teoría.</b> Decisiones de diseño de la escala: número de puntos, punto medio, etiquetas y <i>sentido</i>. Hay que <i>mantener el mismo sentido en todo el cuestionario</i>, por ejemplo con el valor alto siempre igual a más satisfacción. No se debe confundir con los ítems invertidos, que cambian la redacción de la afirmación, no la escala.
+
+<b>Por qué la D.</b> Mismo sentido.
+
+<ul><li><b>A:</b> alternar el sentido confunde.</li><li><b>B:</b> cambiar el valor alto induce errores.</li><li><b>C:</b> cambiarlo por bloques también confunde.</li></ul>
 
 ### 320
 Q: ¿Qué ventaja tienen las escalas de 0 a 10 y cómo se suelen etiquetar?
@@ -195,8 +283,11 @@ B) Tienen siempre un número par de categorías y se etiquetan todas.
 C) Obligan a elegir un lado porque no tienen punto medio.
 D) Son las únicas que permiten calcular medias.
 ANS: A
-EXP: El tema indica que las escalas de 0 a 10 (11 puntos) son intuitivas por su parecido con las calificaciones académicas, y que con muchos puntos (0–10) solo se etiquetan los extremos (A).
-(B) De 0 a 10 hay 11 categorías, un número impar, y no se etiquetan todas. (C) Al ser impar, tiene punto medio (el 5). (D) En la práctica también se calculan medias con escalas Likert de 5 o 7 puntos.
+EXP: <b>Teoría.</b> Las escalas <i>de 0 a 10</i> tienen 11 puntos, un número impar, así que tienen punto medio, el 5. Son <i>intuitivas por su parecido con las notas académicas</i>. Al tener tantos puntos, <i>solo se etiquetan los extremos</i>.
+
+<b>Por qué la A.</b> Intuitivas y con etiquetas en los extremos.
+
+<ul><li><b>B:</b> tienen 11 categorías, un número impar.</li><li><b>C:</b> tienen punto medio.</li><li><b>D:</b> las medias también se calculan con escalas Likert.</li></ul>
 
 ### 321
 Q: ¿Qué mide el diferencial semántico de Osgood, Suci y Tannenbaum (1957)?
@@ -205,8 +296,11 @@ B) El significado connotativo que un concepto tiene para la persona, situándola
 C) El esfuerzo que requiere un trámite.
 D) La probabilidad de recomendar un servicio.
 ANS: B
-EXP: En el diferencial semántico la persona valora un concepto situándose entre dos adjetivos opuestos (bipolares), separados habitualmente por 7 posiciones sin etiqueta. Mide el significado connotativo que el concepto tiene para ella (B).
-(A) La frecuencia de uso se pregunta con escalas de frecuencia. (C) El esfuerzo es lo que mide el CES. (D) La probabilidad de recomendar es la pregunta del NPS.
+EXP: <b>Teoría.</b> El <i>diferencial semántico</i> (Osgood, Suci y Tannenbaum, 1957) sitúa a la persona <i>entre dos adjetivos opuestos</i>, con 7 posiciones sin etiqueta. Mide el <i>significado connotativo</i> que el concepto tiene para ella, en tres dimensiones: evaluación, potencia y actividad.
+
+<b>Por qué la B.</b> Significado connotativo.
+
+<ul><li><b>A:</b> la frecuencia se pregunta con escalas de frecuencia.</li><li><b>C:</b> el esfuerzo lo mide el CES.</li><li><b>D:</b> la recomendación es la pregunta del NPS.</li></ul>
 
 ### 322
 Q: Al construir una escala de Thurstone, ¿qué afirmaciones se eligen para la versión definitiva?
@@ -215,8 +309,14 @@ B) Las que obtienen más acuerdo de las personas encuestadas.
 C) Las que tienen menor dispersión entre jueces, repartidas por todo el continuo.
 D) Las que forman una jerarquía acumulativa perfecta.
 ANS: C
-EXP: En la primera etapa, un grupo amplio de jueces clasifica muchas afirmaciones en 11 categorías; el valor escalar de cada una es la mediana de las categorías asignadas, y se eligen las afirmaciones con menor dispersión entre jueces, repartidas por todo el continuo (C).
-(A) Si solo se eligieran las favorables, la escala no cubriría el continuo. (B) Las personas encuestadas intervienen después, indicando con qué afirmaciones están de acuerdo. (D) La jerarquía acumulativa caracteriza a la escala de Guttman.
+EXP: <b>Teoría.</b> La escala de Thurstone se construye así:
+1) los jueces clasifican muchas afirmaciones en 11 categorías;
+2) el valor escalar de cada afirmación es la mediana de esas categorías;
+3) se eligen las afirmaciones con <i>menor dispersión entre jueces</i>, es decir, en las que hay más acuerdo, <i>repartidas por todo el continuo</i>.
+
+<b>Por qué la C.</b> Poca dispersión y todo el continuo.
+
+<ul><li><b>A:</b> elegir solo las favorables no cubriría el continuo.</li><li><b>B:</b> las personas encuestadas intervienen después.</li><li><b>D:</b> la jerarquía acumulativa es propia de Guttman.</li></ul>
 
 ### 323
 Q: En una escala de Guttman, ¿qué permite conocer la puntuación total de una persona?
@@ -225,8 +325,11 @@ B) Su grado de acuerdo medio con afirmaciones independientes.
 C) El valor escalar asignado por los jueces a cada afirmación.
 D) Reconstruir el patrón completo de sus respuestas, porque quien acepta un ítem acepta también todos los anteriores, menos intensos.
 ANS: D
-EXP: La escala de Guttman es acumulativa y unidimensional: los ítems están ordenados por intensidad, de modo que quien acepta un ítem acepta también los anteriores. Así, conocer la puntuación total permite reconstruir el patrón completo de respuestas (D).
-(B) Sumar o promediar el acuerdo con afirmaciones es lo propio de la escala sumativa de Likert. (C) El valor escalar de los jueces es propio de Thurstone. (A) Los adjetivos opuestos corresponden al diferencial semántico.
+EXP: <b>Teoría.</b> La escala de <i>Guttman</i> es <i>acumulativa</i>: los ítems se ordenan por intensidad, y quien acepta uno acepta todos los menos intensos. Por eso, sabiendo la puntuación total, se puede <i>reconstruir el patrón de respuestas</i>; por ejemplo, un 3 significa que acepta los tres primeros ítems.
+
+<b>Por qué la D.</b> Reconstruye el patrón.
+
+<ul><li><b>A:</b> los adjetivos opuestos son el diferencial semántico.</li><li><b>B:</b> el acuerdo medio es propio de Likert.</li><li><b>C:</b> el valor escalar es propio de Thurstone.</li></ul>
 
 ### 324
 Q: ¿Qué defecto tiene el ítem «¿No cree que el excelente servicio de biblioteca merece una buena nota?»?
@@ -235,8 +338,11 @@ B) Es una pregunta sesgada o inductora: empuja hacia una respuesta; debe redacta
 C) Es una pregunta de doble barril.
 D) Exige demasiada memoria.
 ANS: B
-EXP: La tabla de defectos pone este mismo ejemplo de pregunta sesgada, tendenciosa o inductora: empuja hacia una respuesta, y se corrige redactándola en términos neutros: «Valore el servicio de biblioteca» (B). Adjetivos valorativos o «¿no cree que…?» la delatan.
-(A) Contiene un «no», pero no dos negaciones encadenadas como «No estoy en desacuerdo con que no…». (C) No une dos temas con «y» u «o». (D) No pide recordar hechos lejanos ni hacer cálculos.
+EXP: <b>Teoría.</b> Una <i>pregunta sesgada o inductora</i> empuja hacia una respuesta. La delatan los adjetivos valorativos, como «excelente», o la fórmula «¿no cree que…?». Se corrige con una redacción neutra: «Valore el servicio de biblioteca».
+
+<b>Por qué la B.</b> Sesgada.
+
+<ul><li><b>A:</b> tiene un solo «no».</li><li><b>C:</b> no une dos temas.</li><li><b>D:</b> no exige recordar nada.</li></ul>
 
 ### 325
 Q: Dentro de una batería, ¿qué se puede hacer para neutralizar los efectos de orden?
@@ -245,5 +351,8 @@ B) Eliminar la pregunta de satisfacción global.
 C) Aleatorizar (rotar) el orden de los ítems o de las opciones, algo sencillo en las encuestas web.
 D) Cambiar el orden en cada edición anual.
 ANS: C
-EXP: El tema indica que, para neutralizar efectos de orden dentro de una batería, se puede aleatorizar (rotar) el orden de los ítems o de las opciones, cosa sencilla en las encuestas web (C).
-(A) Situar los ítems importantes al final los expone a la fatiga. (B) La pregunta global no se elimina; lo esencial es decidir su posición y mantenerla. (D) Entre ediciones hay que mantener el mismo orden para que los resultados sean comparables.
+EXP: <b>Teoría.</b> Para neutralizar los <i>efectos de orden</i> dentro de una batería se puede <i>aleatorizar o rotar el orden</i> de los ítems o de las opciones; en la web es sencillo. Entre ediciones, en cambio, se mantiene el mismo orden para poder comparar.
+
+<b>Por qué la C.</b> Aleatorizar.
+
+<ul><li><b>A:</b> poner los ítems importantes al final los expone a la fatiga.</li><li><b>B:</b> la pregunta global no se elimina.</li><li><b>D:</b> cambiar el orden entre ediciones impide comparar.</li></ul>

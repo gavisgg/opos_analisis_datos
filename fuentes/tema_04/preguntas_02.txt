@@ -5,9 +5,11 @@ B) Una superclave mínima: no puede perder ningún atributo sin dejar de identif
 C) Un atributo de una tabla que apunta a la clave primaria de otra.
 D) La clave elegida por el diseñador.
 ANS: B
-EXP: Cumple unicidad y minimalidad (B). Puede haber varias en la misma entidad.
+EXP: <b>Teoría.</b> Jerarquía de claves: <i>superclave</i> (identifica, aunque le sobren atributos: {dni, nombre}); <i>clave candidata</i> (superclave <i>mínima</i>: unicidad + minimalidad; puede haber varias); <i>clave primaria</i> (la candidata elegida; una sola, sin nulos); <i>alternativas</i> (candidatas no elegidas); <i>clave ajena</i> (apunta a la primaria de otra tabla).
 
-La A define la superclave, que no exige minimalidad. La C describe la clave ajena. La D es la clave primaria, elegida entre las candidatas; las restantes se llaman alternativas. El orden de inclusión es: superclaves, candidatas y primaria.
+<b>Por qué la B.</b> Es la definición: superclave mínima.
+
+<ul><li><b>A:</b> define la superclave.</li><li><b>C:</b> describe la clave ajena.</li><li><b>D:</b> es la clave primaria.</li></ul>
 
 ### 27
 Q: «Un estudiante puede matricularse en varias asignaturas y en cada asignatura hay varios estudiantes.» ¿Qué cardinalidad tiene la relación?
@@ -16,9 +18,11 @@ B) 1:N.
 C) N:M.
 D) Ternaria.
 ANS: C
-EXP: Cada ocurrencia de un lado puede asociarse con varias del otro, en ambos sentidos: N:M (C).
+EXP: <b>Teoría.</b> La <i>cardinalidad</i> de una relación binaria se obtiene con los dos máximos: <i>1:1</i> (uno en cada lado), <i>1:N</i> (varios en un solo sentido), <i>N:M</i> (varios en ambos sentidos). El <i>grado</i> es otra cosa: cuántas entidades participan (unaria, binaria, ternaria).
 
-La A solo admite una en cada lado. La B, varias en un solo sentido. La D no es una cardinalidad, sino un grado: indica que participan tres entidades. Aquí participan dos, por lo que la relación es binaria.
+<b>Por qué la C.</b> Varias asignaturas por estudiante y varios estudiantes por asignatura: N:M.
+
+<ul><li><b>A:</b> exige uno en cada lado.</li><li><b>B:</b> solo admite varios en un sentido.</li><li><b>D:</b> «ternaria» es un grado, no una cardinalidad.</li></ul>
 
 ### 28
 Q: El grado de una relación en el modelo entidad-relación es:
@@ -27,9 +31,11 @@ B) El número de atributos de la relación.
 C) El número de filas.
 D) El número de entidades que participan en ella.
 ANS: D
-EXP: El grado indica cuántas entidades participan: unaria, binaria, ternaria (D).
+EXP: <b>Teoría.</b> Las palabras cambian de sentido según el modelo. En el <i>E/R</i>: <i>grado</i> = número de entidades que participan en la relación; cardinalidad = tipo de correspondencia (1:1, 1:N, N:M). En el <i>relacional</i>: grado = número de columnas de la tabla; cardinalidad = número de filas.
 
-La A es la cardinalidad en ese mismo modelo. La B es el grado en el modelo relacional, donde «relación» significa tabla. La C es la cardinalidad de una tabla. Las mismas palabras cambian de sentido según el modelo.
+<b>Por qué la D.</b> En E/R, grado = entidades participantes.
+
+<ul><li><b>A:</b> es la cardinalidad en el E/R.</li><li><b>B:</b> se parece al grado relacional (columnas).</li><li><b>C:</b> el número de filas es la cardinalidad relacional.</li></ul>
 
 ### 29
 Q: El grupo «A» de una asignatura solo puede identificarse junto con el código de la asignatura. GRUPO es:
@@ -38,9 +44,11 @@ B) Una entidad fuerte.
 C) Un atributo derivado.
 D) Una clave alternativa.
 ANS: A
-EXP: Su clave necesita la de la entidad fuerte más un discriminante, la letra: dependencia en identificación (A).
+EXP: <b>Teoría.</b> Una <i>entidad débil</i> depende de una fuerte. Con <i>dependencia en existencia</i> tiene clave propia; con <i>dependencia en identificación</i> necesita la clave de la fuerte más un <i>discriminante</i> (clave parcial). En Chen: rectángulo doble y rombo doble.
 
-La B tendría clave propia. La C es un valor que se calcula a partir de otros, como la edad. La D es una clave candidata no elegida. En Chen se dibuja con un rectángulo doble.
+<b>Por qué la A.</b> Clave = cod_asig + letra: dependencia en identificación.
+
+<ul><li><b>B:</b> una entidad fuerte tendría clave propia.</li><li><b>C:</b> un atributo derivado se calcula (la edad).</li><li><b>D:</b> una clave alternativa es una candidata no elegida.</li></ul>
 
 ### 30
 Q: En una universidad, todo el PERSONAL es PDI o PTGAS, y nadie es ambas cosas. La jerarquía es:
@@ -49,9 +57,11 @@ B) Total y solapada.
 C) Parcial y exclusiva.
 D) Total y exclusiva.
 ANS: D
-EXP: Es total, porque todas las ocurrencias pertenecen a algún subtipo, y exclusiva, porque ninguna pertenece a dos (D).
+EXP: <b>Teoría.</b> Una jerarquía «es un» tiene dos restricciones independientes: <i>cobertura</i> (total: toda ocurrencia del supertipo está en algún subtipo; parcial: puede no estar en ninguno) y <i>solapamiento</i> (exclusiva: como máximo en un subtipo; solapada: puede estar en varios).
 
-La A describe lo contrario en ambos aspectos. La B permitiría pertenecer a dos subtipos. La C permitiría personal de ningún subtipo. Se trata de dos preguntas independientes: si están todos y si pueden repetirse.
+<b>Por qué la D.</b> Todos están en algún subtipo (total) y nadie en dos (exclusiva).
+
+<ul><li><b>A:</b> describe lo contrario en ambas restricciones.</li><li><b>B:</b> solapada permitiría ser PDI y PTGAS.</li><li><b>C:</b> parcial permitiría personal de ningún subtipo.</li></ul>
 
 ### 31
 Q: En el modelo relacional, una fila de una tabla se llama formalmente:
@@ -60,9 +70,11 @@ B) Tupla.
 C) Dominio.
 D) Esquema.
 ANS: B
-EXP: La fila o registro es una tupla (B).
+EXP: <b>Teoría.</b> Vocabulario relacional: <i>relación</i> = tabla = fichero; <i>tupla</i> = fila = registro; <i>atributo</i> = columna = campo; <i>dominio</i> = conjunto de valores posibles; <i>esquema</i> = nombre de la relación y sus atributos.
 
-La A es la columna o campo. La C es el conjunto de valores posibles de un atributo. La D es la descripción de la relación: su nombre y sus atributos. Traducir estos términos entre el vocabulario formal, el de tablas y el de ficheros es una pregunta segura.
+<b>Por qué la B.</b> Fila = tupla.
+
+<ul><li><b>A:</b> el atributo es la columna.</li><li><b>C:</b> el dominio es el conjunto de valores.</li><li><b>D:</b> el esquema es la descripción.</li></ul>
 
 ### 32
 Q: Una tabla tiene 6 columnas y 250 filas. Su grado y su cardinalidad son:
@@ -71,9 +83,11 @@ B) Grado 1.500 y cardinalidad 6.
 C) Grado 6 y cardinalidad 250.
 D) Grado 6 y cardinalidad 1.500.
 ANS: C
-EXP: El grado es el número de columnas, 6, y la cardinalidad, el de filas, 250 (C).
+EXP: <b>Teoría.</b> En el modelo relacional, <i>grado</i> = número de <i>columnas</i> (atributos) y <i>cardinalidad</i> = número de <i>filas</i> (tuplas). Truco: «grado ↔ atributos; cardinalidad ↔ cuántas tuplas hay».
 
-La A intercambia los conceptos, que es el error más habitual. La B y la D usan el producto 6 · 250 = 1.500, que es el número de celdas y no tiene nombre propio en el modelo.
+<b>Resolución (→ C).</b> 6 columnas → grado 6; 250 filas → cardinalidad 250.
+
+<ul><li><b>A:</b> intercambia los conceptos.</li><li><b>B:</b> 1.500 es el número de celdas.</li><li><b>D:</b> también usa las celdas.</li></ul>
 
 ### 33
 Q: ¿Cuál de las siguientes NO es una propiedad de las relaciones en el modelo relacional?
@@ -82,9 +96,11 @@ B) No hay tuplas duplicadas.
 C) Los valores de los atributos son atómicos.
 D) El orden de los atributos no es significativo.
 ANS: A
-EXP: Una relación es un conjunto, y en un conjunto no hay orden entre las tuplas (A no es una propiedad).
+EXP: <b>Teoría.</b> Una relación es un <i>conjunto</i> en sentido matemático. De ahí: no hay tuplas duplicadas; las tuplas <i>no están ordenadas</i>; los atributos tampoco (se identifican por nombre); los valores son atómicos (1FN). Mostrar filas ordenadas es cosa de la consulta, no de la relación.
 
-La B, la C y la D sí lo son. Que una consulta muestre los datos ordenados es una decisión de presentación, no una característica de la relación. La atomicidad de los valores coincide con la primera forma normal.
+<b>Por qué la A.</b> No es propiedad: las tuplas no tienen orden.
+
+<ul><li><b>B:</b> sí es propiedad: sin duplicados.</li><li><b>C:</b> sí: valores atómicos.</li><li><b>D:</b> sí: los atributos no tienen orden.</li></ul>
 
 ### 34
 Q: La regla de integridad de entidad establece que:
@@ -93,9 +109,11 @@ B) Todos los campos deben tener valor.
 C) Los valores deben pertenecer a su dominio.
 D) Ningún atributo de la clave primaria puede ser nulo.
 ANS: D
-EXP: La clave identifica la tupla, y no se puede identificar con un valor desconocido (D).
+EXP: <b>Teoría.</b> Dos reglas generales del modelo relacional: <i>integridad de entidad</i> (ningún atributo de la clave primaria puede ser nulo, porque identifica la tupla) e <i>integridad referencial</i> (cada clave ajena coincide con una clave primaria existente o es nula).
 
-La A es la integridad referencial, su pareja inseparable en el examen. La B es excesiva: los demás campos pueden admitir nulos. La C es la integridad de dominio.
+<b>Por qué la D.</b> Es la integridad de entidad.
+
+<ul><li><b>A:</b> es la integridad referencial.</li><li><b>B:</b> los campos no clave pueden ser nulos.</li><li><b>C:</b> es la restricción de dominio.</li></ul>
 
 ### 35
 Q: ¿Puede ser nulo el valor de una clave ajena?
@@ -104,9 +122,11 @@ B) Sí, si el campo no se ha definido como obligatorio.
 C) Solo si la tabla principal está vacía.
 D) Solo si forma parte de la clave primaria.
 ANS: B
-EXP: La integridad referencial admite que coincida con una clave existente o que sea nula (B).
+EXP: <b>Teoría.</b> La <i>integridad referencial</i> exige que la clave ajena coincida con una clave primaria existente <i>o sea nula</i>. Por tanto, una clave ajena puede ser nula (si no se ha declarado obligatoria) y puede repetirse; la clave primaria, nunca.
 
-La A confunde la clave ajena con la primaria. La C introduce una condición sin base. La D dice lo contrario de lo correcto: si forma parte de la clave primaria, la integridad de entidad impide que sea nula.
+<b>Por qué la B.</b> Puede ser nula si el campo no es obligatorio.
+
+<ul><li><b>A:</b> confunde la clave ajena con la primaria.</li><li><b>C:</b> no depende de que la tabla principal esté vacía.</li><li><b>D:</b> si forma parte de la primaria, la integridad de entidad lo impide.</li></ul>
 
 ### 36
 Q: Se intenta borrar un departamento que tiene profesorado adscrito, con la opción restringida (RESTRICT). ¿Qué ocurre?
@@ -115,9 +135,11 @@ B) Se borra el departamento y la clave ajena pasa a nula.
 C) Se rechaza la operación.
 D) Se borra el departamento y queda profesorado huérfano.
 ANS: C
-EXP: Con la opción restringida no se puede borrar la fila principal mientras existan filas relacionadas (C).
+EXP: <b>Teoría.</b> Opciones de integridad referencial al borrar o modificar la fila padre: <i>RESTRICT/NO ACTION</i> (se rechaza mientras haya hijas; es la opción por defecto); <i>CASCADE</i> (se propaga a las hijas); <i>SET NULL</i> (la clave ajena pasa a nula); <i>SET DEFAULT</i> (toma su valor por defecto).
 
-La A es el efecto de CASCADE. La B, el de SET NULL. La D es precisamente la situación que la integridad referencial impide. En Access, la opción restringida es la que queda al exigir integridad sin marcar las cascadas.
+<b>Por qué la C.</b> Con RESTRICT se rechaza el borrado.
+
+<ul><li><b>A:</b> es CASCADE.</li><li><b>B:</b> es SET NULL.</li><li><b>D:</b> dejar huérfanos es justo lo que se impide.</li></ul>
 
 ### 37
 Q: ¿Qué establece la regla 2 de Codd, del acceso garantizado?
@@ -126,9 +148,11 @@ B) Todos los usuarios pueden acceder a todos los datos.
 C) La información se representa solo mediante valores en tablas.
 D) Las vistas deben poder actualizarse.
 ANS: A
-EXP: Esos tres elementos bastan para localizar cualquier valor (A).
+EXP: <b>Teoría.</b> Reglas de Codd (0 a 12) más preguntadas: 1 información (todo en tablas); <i>2 acceso garantizado</i> (todo dato se alcanza con tabla + valor de clave primaria + columna); 3 nulos; 4 catálogo relacional; 6 actualización de vistas; 8 y 9 independencia física y lógica; 12 no subversión.
 
-La B interpreta «acceso» como permiso, lo que sería contrario a la seguridad. La C es la regla 1, de la información. La D es la regla 6, de actualización de vistas. Las reglas van de la 0 a la 12.
+<b>Por qué la A.</b> Tabla, clave primaria y columna.
+
+<ul><li><b>B:</b> confunde acceso con permiso.</li><li><b>C:</b> es la regla 1.</li><li><b>D:</b> es la regla 6.</li></ul>
 
 ### 38
 Q: En álgebra relacional, ¿qué operador elige filas según una condición?
@@ -137,9 +161,11 @@ B) El producto cartesiano (×).
 C) La división (÷).
 D) La selección (σ).
 ANS: D
-EXP: La selección es un corte horizontal que equivale a WHERE en SQL (D).
+EXP: <b>Teoría.</b> <i>Selección</i> (σ): unario, elige <i>filas</i> que cumplen una condición; corte horizontal; equivale a <i>WHERE</i>. <i>Proyección</i> (π): elige <i>columnas</i> y elimina duplicados; equivale a la lista del SELECT. La palabra SELECT no es la selección del álgebra.
 
-La A elige columnas y elimina duplicados; equivale a la lista de campos del SELECT. La B combina todas las filas de dos relaciones. La C obtiene los valores relacionados con todos los de otra relación. No hay que confundir la selección con la palabra SELECT.
+<b>Por qué la D.</b> Elegir filas = selección.
+
+<ul><li><b>A:</b> la proyección elige columnas.</li><li><b>B:</b> el producto combina todas las filas.</li><li><b>C:</b> la división responde a «para todos».</li></ul>
 
 ### 39
 Q: R tiene grado 3 y cardinalidad 20; S tiene grado 4 y cardinalidad 5. El producto cartesiano R × S tiene:
@@ -148,9 +174,13 @@ B) Grado 7 y cardinalidad 100.
 C) Grado 7 y cardinalidad 25.
 D) Grado 12 y cardinalidad 100.
 ANS: B
-EXP: Los grados se suman (3 + 4 = 7) y las cardinalidades se multiplican (20 · 5 = 100): opción B.
+EXP: <b>Teoría.</b> Producto cartesiano \( R \times S \): cada tupla de R con cada tupla de S. <i>Grado = suma</i> de grados (las columnas de ambas); <i>cardinalidad = producto</i> de cardinalidades (todas las parejas).
 
-La A hace lo contrario en ambos casos. La C suma las dos cantidades. La D las multiplica. Se entiende fácilmente: cada fila de R se une a cada una de S, y la fila resultante contiene las columnas de ambas.
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Grado: \( 3+4 = 7 \).</li><li>Cardinalidad: \( 20\cdot5 = 100 \).</li></ol>
+
+<ul><li><b>A:</b> multiplica grados y suma cardinalidades.</li><li><b>C:</b> suma también las cardinalidades.</li><li><b>D:</b> multiplica también los grados.</li></ul>
 
 ### 40
 Q: R(id, nombre) y S(id, curso, nota) se unen con una combinación natural por «id». ¿Qué grado tiene el resultado?
@@ -159,9 +189,11 @@ B) 6.
 C) 4.
 D) 3.
 ANS: C
-EXP: El grado es 2 + 3 − 1 = 4, porque la columna común aparece una sola vez (C): id, nombre, curso y nota.
+EXP: <b>Teoría.</b> <i>Combinación natural</i>: equicombinación sobre los atributos de igual nombre, <i>eliminando una de cada par repetido</i>. Grado = grado(R) + grado(S) − nº de atributos comunes. En la equicombinación las dos columnas comparadas se conservan.
 
-La A sería el resultado de una equicombinación, que conserva las dos columnas «id». La B multiplica los grados. La D cuenta solo los atributos de S.
+<b>Resolución (→ C).</b> \( 2+3-1 = 4 \): id, nombre, curso, nota.
+
+<ul><li><b>A:</b> 5 sería la equicombinación (id repetido).</li><li><b>B:</b> multiplica los grados.</li><li><b>D:</b> cuenta solo S.</li></ul>
 
 ### 41
 Q: ¿Qué operación necesita que las dos relaciones sean compatibles, es decir, con el mismo grado y dominios correspondientes?
@@ -170,9 +202,11 @@ B) El producto cartesiano.
 C) La combinación natural.
 D) La proyección.
 ANS: A
-EXP: La unión, la intersección y la diferencia exigen compatibilidad (A).
+EXP: <b>Teoría.</b> Unión, intersección y diferencia (operadores de conjuntos) exigen relaciones <i>compatibles para la unión</i>: mismo grado y atributos correspondientes sobre los mismos dominios. Sin eso, apilar filas no tendría sentido.
 
-La B admite relaciones de cualquier estructura. La C necesita atributos comunes, pero no el mismo grado. La D es una operación unaria: actúa sobre una sola relación. Sin compatibilidad, apilar filas de dos tablas distintas no tendría sentido.
+<b>Por qué la A.</b> La unión exige compatibilidad.
+
+<ul><li><b>B:</b> el producto admite cualquier estructura.</li><li><b>C:</b> la combinación natural necesita atributos comunes, no igual grado.</li><li><b>D:</b> la proyección es unaria.</li></ul>
 
 ### 42
 Q: X = {1, 2, 3, 5} e Y = {2, 5, 7}. ¿Cuál es el resultado de X − Y?
@@ -181,9 +215,11 @@ B) {2, 5}.
 C) {1, 2, 3, 5, 7}.
 D) {1, 3}.
 ANS: D
-EXP: La diferencia contiene los elementos de X que no están en Y: 1 y 3 (D).
+EXP: <b>Teoría.</b> <i>Diferencia</i> \( R - S \): tuplas de R que no están en S. <i>No es conmutativa</i>: \( R - S \neq S - R \). Unión: de R o de S; intersección: de ambas. En SQL: EXCEPT o MINUS.
 
-La A es Y − X, y demuestra que la diferencia no es conmutativa. La B es la intersección. La C es la unión. En SQL, la diferencia se escribe con EXCEPT o MINUS según el producto.
+<b>Resolución (→ D).</b> De {1, 2, 3, 5} se quitan los que están en {2, 5, 7}: quedan {1, 3}.
+
+<ul><li><b>A:</b> {7} es Y − X.</li><li><b>B:</b> {2, 5} es la intersección.</li><li><b>C:</b> es la unión.</li></ul>
 
 ### 43
 Q: ¿Qué operador del álgebra relacional responde a «estudiantes matriculados en TODAS las asignaturas de primero»?
@@ -192,9 +228,11 @@ B) La proyección.
 C) La división.
 D) El renombrado.
 ANS: C
-EXP: La división devuelve los valores relacionados con todas las tuplas del divisor (C).
+EXP: <b>Teoría.</b> La <i>división</i> \( R \div S \) responde a preguntas «para todos»: devuelve los valores de R combinados con <i>todas</i> las tuplas de S. Su grado es grado(R) − grado(S). En SQL no hay operador directo: doble NOT EXISTS.
 
-La A reuniría a quienes están en alguna asignatura, pero no en todas. La B solo elige columnas. La D cambia nombres. En SQL no hay un operador directo: se resuelve con dos NOT EXISTS o contando asignaturas distintas.
+<b>Por qué la C.</b> «En todas las asignaturas» = división.
+
+<ul><li><b>A:</b> la unión daría «en alguna».</li><li><b>B:</b> la proyección elige columnas.</li><li><b>D:</b> el renombrado cambia nombres.</li></ul>
 
 ### 44
 Q: ¿Cuál es el orden correcto de las fases del diseño de una base de datos?
@@ -203,9 +241,11 @@ B) Conceptual, lógico y físico.
 C) Lógico, conceptual y físico.
 D) Conceptual, físico y lógico.
 ANS: B
-EXP: Se va de lo abstracto a lo concreto: conceptual, lógico y físico (B).
+EXP: <b>Teoría.</b> Fases del diseño, de lo abstracto a lo concreto: <i>conceptual</i> (diagrama E/R, independiente del SGBD) → <i>lógico</i> (tablas, claves, normalización; depende del tipo de SGBD) → <i>físico</i> (tipos concretos, índices, almacenamiento; depende del producto).
 
-La A invierte el orden. La C y la D alteran dos fases. El diagrama entidad-relación pertenece al conceptual; el paso a tablas y la normalización, al lógico; los índices y los tipos concretos, al físico.
+<b>Por qué la B.</b> Conceptual, lógico, físico.
+
+<ul><li><b>A:</b> invierte el orden.</li><li><b>C:</b> altera las dos primeras.</li><li><b>D:</b> altera las dos últimas.</li></ul>
 
 ### 45
 Q: ¿En qué fase del diseño se normalizan las tablas?
@@ -214,9 +254,11 @@ B) En el análisis de requisitos.
 C) En el diseño físico.
 D) En la explotación.
 ANS: A
-EXP: La normalización se aplica al esquema relacional, en el diseño lógico (A).
+EXP: <b>Teoría.</b> La <i>normalización</i> y el paso del E/R a tablas pertenecen al <i>diseño lógico</i>. La <i>desnormalización</i> (redundancia por rendimiento), los índices y los tipos concretos, al diseño <i>físico</i>.
 
-La B recoge las necesidades de los usuarios. La C decide índices y almacenamiento, y en ella se plantea la desnormalización: de ahí la confusión. La D empieza cuando la base ya está creada.
+<b>Por qué la A.</b> Se normaliza en el diseño lógico.
+
+<ul><li><b>B:</b> el análisis recoge requisitos.</li><li><b>C:</b> el físico es donde se desnormaliza.</li><li><b>D:</b> la explotación es posterior al diseño.</li></ul>
 
 ### 46
 Q: Al pasar a tablas un diagrama con dos entidades y una relación N:M entre ellas se obtienen:
@@ -225,9 +267,11 @@ B) Dos tablas.
 C) Tres tablas.
 D) Cuatro tablas.
 ANS: C
-EXP: Una por cada entidad y otra para la relación N:M, con las dos claves (C).
+EXP: <b>Teoría.</b> Reglas de paso a tablas: cada <i>entidad</i> → una tabla; cada relación <i>N:M</i> → una tabla nueva (de unión) con las claves de ambas como clave primaria compuesta y claves ajenas, más los atributos de la relación; <i>1:N</i> → clave ajena en el lado N, sin tabla.
 
-La A mezclaría todo y generaría redundancia. La B sería correcta para una relación 1:N, que se resuelve con una clave ajena. La D añade una tabla sin justificación. Los atributos propios de la relación, como la nota, van en la tabla de unión.
+<b>Resolución (→ C).</b> 2 entidades + 1 tabla de unión = 3 tablas.
+
+<ul><li><b>A:</b> una sola tabla generaría redundancia.</li><li><b>B:</b> dos tablas sería para una 1:N.</li><li><b>D:</b> añade una tabla sin justificación.</li></ul>
 
 ### 47
 Q: Un departamento tiene muchos profesores y cada profesor pertenece a un solo departamento. ¿Dónde se coloca la clave ajena?
@@ -236,9 +280,11 @@ B) En una tabla nueva, con las dos claves.
 C) En ninguna.
 D) En PROFESOR, con el código del departamento.
 ANS: D
-EXP: En una relación 1:N se propaga la clave del lado «uno» a la tabla del lado «muchos» (D).
+EXP: <b>Teoría.</b> Relación <i>1:N</i>: no genera tabla; la clave primaria del lado <i>«uno»</i> se añade como <i>clave ajena</i> en la tabla del lado <i>«muchos»</i>. Así cada fila del lado N guarda un único valor (atómico).
 
-La A obligaría a guardar varios profesores en cada departamento, lo que incumple la atomicidad. La B es la solución de una relación N:M. La C perdería la asociación entre ambas tablas.
+<b>Por qué la D.</b> cod_dep pasa a PROFESOR.
+
+<ul><li><b>A:</b> obligaría a guardar varios profesores por departamento (no atómico).</li><li><b>B:</b> la tabla nueva es para N:M.</li><li><b>C:</b> se perdería la asociación.</li></ul>
 
 ### 48
 Q: En la dependencia funcional dni → nombre, ¿qué afirmación es correcta?
@@ -247,9 +293,11 @@ B) A cada DNI le corresponde un único nombre.
 C) El nombre es clave primaria.
 D) DNI y nombre son siempre iguales.
 ANS: B
-EXP: X → Y significa que cada valor de X tiene asociado un solo valor de Y (B).
+EXP: <b>Teoría.</b> <i>Dependencia funcional</i> \( X \rightarrow Y \): a cada valor de X le corresponde <i>un único</i> valor de Y. X es el <i>determinante</i>; Y, el implicado. Se deduce del significado de los datos, no de los valores que haya casualmente.
 
-La A es la dependencia inversa, que no se cumple: puede haber dos personas con el mismo nombre. La C atribuye al nombre el papel del determinante. La D no tiene que ver con las dependencias. El DNI es el determinante y el nombre, el implicado.
+<b>Por qué la B.</b> Cada DNI determina un único nombre.
+
+<ul><li><b>A:</b> es la dependencia inversa, que no se cumple.</li><li><b>C:</b> el determinante es el DNI, no el nombre.</li><li><b>D:</b> no tiene que ver con las dependencias.</li></ul>
 
 ### 49
 Q: RESPUESTA(id_enc, cod_item, puntuacion, fecha), con clave (id_enc, cod_item) e id_enc → fecha. ¿Qué forma normal incumple en primer lugar?
@@ -258,9 +306,11 @@ B) La tercera.
 C) La segunda.
 D) La de Boyce-Codd, únicamente.
 ANS: C
-EXP: «fecha» depende de una parte de la clave, id_enc: es una dependencia parcial, que incumple la 2FN (C).
+EXP: <b>Teoría.</b> <i>2FN</i>: estar en 1FN y que ningún atributo no primo dependa de <i>una parte</i> de la clave (sin dependencias parciales). Solo puede fallar si la clave es compuesta. Se corrige llevando la parte de la clave y sus dependientes a otra tabla.
 
-La A se cumple si los valores son atómicos. La B y la D también se incumplen, pero porque exigen cumplir la 2FN; la primera que falla es la segunda. Se corrige llevando la fecha a la tabla ENCUESTA.
+<b>Por qué la C.</b> fecha depende solo de id_enc, parte de la clave: dependencia parcial.
+
+<ul><li><b>A:</b> la 1FN se cumple con valores atómicos.</li><li><b>B:</b> la 3FN también falla, pero porque exige la 2FN.</li><li><b>D:</b> la FNBC falla por la misma razón.</li></ul>
 
 ### 50
 Q: ASIGNATURA(cod_asig, nombre, cod_tit, nom_tit), con clave cod_asig y cod_tit → nom_tit. ¿En qué forma normal está, como máximo?
@@ -269,6 +319,8 @@ B) En 1FN.
 C) En 3FN.
 D) En FNBC.
 ANS: A
-EXP: La clave es simple, así que no hay dependencias parciales y está en 2FN; pero cod_asig → cod_tit → nom_tit es transitiva e incumple la 3FN (A).
+EXP: <b>Teoría.</b> Con clave <i>simple</i>, una tabla en 1FN está automáticamente en <i>2FN</i>. La <i>3FN</i> exige además que ningún atributo no clave dependa de otro no clave (<i>sin dependencias transitivas</i>).
 
-La B ignora que con una clave simple la 2FN se cumple automáticamente. La C y la D exigirían eliminar la dependencia transitiva, llevando nom_tit a una tabla TITULACION.
+<b>Resolución (→ A).</b> Clave simple → 2FN. Pero cod_asig → cod_tit → nom_tit es transitiva → no está en 3FN. Máximo: 2FN.
+
+<ul><li><b>B:</b> con clave simple la 2FN se cumple.</li><li><b>C:</b> la transitiva impide la 3FN.</li><li><b>D:</b> la FNBC exige la 3FN.</li></ul>

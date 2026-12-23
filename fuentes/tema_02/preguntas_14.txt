@@ -5,8 +5,11 @@ B) Subcomité II, humanidades y educación.
 C) Subcomité III, salud y deporte.
 D) Subcomité IV, derecho, economía y ciencias sociales.
 ANS: C
-EXP: El subcomité III, de salud y deporte, agrupa Actividad Física, Enfermería, Farmacia, Fisioterapia, Medicina y Psicología (C).
-(A) agrupa Biológicas, Matemáticas, Física, Química y ETSE. (B) agrupa Filología, Filosofía y Ciencias de la Educación, Geografía e Historia y Magisterio. (D) agrupa derecho, economía y ciencias sociales.
+EXP: <b>Teoría.</b> Subcomités de la UV por áreas: <i>I</i> ciencias e ingeniería; <i>II</i> humanidades y educación; <i>III salud y deporte</i> (Actividad Física, Enfermería, <i>Farmacia</i>, Fisioterapia, Medicina, Psicología); <i>IV</i> derecho, economía y ciencias sociales.
+
+<b>Por qué la C.</b> Farmacia está en el III.
+
+<ul><li><b>A:</b> el I es Biológicas, Matemáticas, Física, Química y ETSE.</li><li><b>B:</b> el II es Filología, Filosofía y Educación, Geografía e Historia, Magisterio.</li><li><b>D:</b> el IV es derecho, economía y sociales.</li></ul>
 
 ### 327
 Q: Una profesora (M = 24) imparte 24 créditos, tiene una media de 64 estudiantes por grupo (modelo de 80), 2 asignaturas nuevas, 1 encargo de coordinación durante 2 cursos y ha sido miembro de la CAT durante 2 cursos. ¿Cuántos puntos obtiene en la dimensión de dedicación?
@@ -15,8 +18,13 @@ B) 23.
 C) 22.
 D) 30.
 ANS: A
-EXP: Por criterios: 1.1, 24 créditos = M → 10; 1.2, \( 10\cdot\frac{64-10}{60}=9 \); 1.3, 2 · 0,5 = 1; 1.4, 2 · 1 = 2; 1.5, 2 · 0,5 = 1. La suma es 23, pero la dimensión tiene un máximo de 20, así que obtiene 20 (A).
-(B) olvida el tope de la dimensión. (C) cuenta el encargo de coordinación una sola vez (1 punto) y no aplica el tope. (D) es la suma teórica de los máximos de los criterios, no la puntuación de la profesora.
+EXP: <b>Teoría.</b> Dimensión 1, dedicación (máx. 20): 1.1 cantidad (recta 8→M, máx. 10); 1.2 estudiantes (recta 10→70, máx. 10); 1.3 asignaturas nuevas (0,5 c/u); 1.4 coordinación (1 por encargo y curso); 1.5 otras tareas (0,5 por tarea y curso). Al final se aplica el tope de 20.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>1.1: 24 = M → 10.</li><li>1.2: \( 10\cdot\frac{64-10}{60} = 9 \).</li><li>1.3: \( 2\cdot0{,}5 = 1 \); 1.4: \( 2\cdot1 = 2 \); 1.5: \( 2\cdot0{,}5 = 1 \).</li><li>Suma: 23 → tope de la dimensión: 20.</li></ol>
+
+<ul><li><b>B:</b> olvida el tope.</li><li><b>C:</b> cuenta la coordinación una vez y no aplica el tope.</li><li><b>D:</b> es la suma teórica de máximos.</li></ul>
 
 ### 328
 Q: ¿Cuál es el quórum de la Comisión Permanente del Comité de Evaluación de la Actividad Docente?
@@ -25,8 +33,11 @@ B) Todos sus miembros.
 C) Un tercio de sus miembros, sin la presidencia.
 D) La presidencia y al menos la mitad del resto de miembros.
 ANS: D
-EXP: La Comisión Permanente se constituye con la presidencia y al menos la mitad del resto de miembros (art. 8) (D).
-(A) es el quórum de los subcomités. (B) y (C) no corresponden al Reglamento.
+EXP: <b>Teoría.</b> Quórum: <i>Comisión Permanente</i> (art. 8) = <i>presidencia y al menos la mitad del resto</i>; <i>subcomité</i> (art. 7) = presidencia y al menos dos miembros más.
+
+<b>Por qué la D.</b> Presidencia + mitad del resto.
+
+<ul><li><b>A:</b> es el quórum del subcomité.</li><li><b>B:</b> no se exige la totalidad.</li><li><b>C:</b> sin presidencia no hay quórum.</li></ul>
 
 ### 329
 Q: ¿Quién forma parte de la Comisión Permanente del Comité de Evaluación de la Actividad Docente?
@@ -35,8 +46,11 @@ B) El vicerrectorado de profesorado, que la preside, las presidencias de los sub
 C) El vicerrectorado de calidad, cuatro profesores nombrados por el rector, un estudiante y una persona sindical.
 D) La dirección de la Unitat de Qualitat y los decanos.
 ANS: B
-EXP: La Comisión Permanente (art. 8) la preside el vicerrectorado de profesorado y la integran las presidencias de los subcomités, una persona propuesta por las secciones sindicales y un estudiante elegido por la Assemblea General d'Estudiants (B).
-(A) describe un subcomité. (C) describe la Comisión de Garantías. (D) no corresponde a ningún órgano del Reglamento.
+EXP: <b>Teoría.</b> Comisión Permanente (art. 8): <i>vicerrectorado de profesorado</i> (preside), <i>presidencias de los subcomités</i>, <i>una persona propuesta por las secciones sindicales</i> y <i>un estudiante</i> elegido por la Assemblea General d'Estudiants.
+
+<b>Por qué la B.</b> Es su composición.
+
+<ul><li><b>A:</b> describe un subcomité.</li><li><b>C:</b> describe la Comisión de Garantías.</li><li><b>D:</b> no es ningún órgano del Reglamento.</li></ul>
 
 ### 330
 Q: ¿Qué papel tiene la Unitat de Qualitat en el procedimiento DOCENTIA-UV?
@@ -45,8 +59,11 @@ B) Resuelve los recursos.
 C) Gestiona buena parte del proceso y asesora técnicamente al Comité, pero no evalúa.
 D) Aprueba el Manual.
 ANS: C
-EXP: La Unitat de Qualitat gestiona buena parte del proceso y asesora técnicamente al Comité de Evaluación; no evalúa (C).
-(A) corresponde a los subcomités. (B) corresponde al Rector o Rectora, con informe de la Comisión de Garantías. (D) corresponde al Consell de Govern.
+EXP: <b>Teoría.</b> La <i>Unitat de Qualitat</i> gestiona buena parte del proceso, aporta los registros de la UV y <i>asesora técnicamente al Comité</i>; <i>no evalúa</i>. Evalúan los subcomités y la Permanente; resuelve el Rector o Rectora.
+
+<b>Por qué la C.</b> Gestiona y asesora, sin evaluar.
+
+<ul><li><b>A:</b> los provisionales son de los subcomités.</li><li><b>B:</b> resuelve el Rector o Rectora.</li><li><b>D:</b> el Manual lo aprueba el Consell de Govern.</li></ul>
 
 ### 331
 Q: ¿Qué órgano aprueba el Manual y el Reglamento de evaluación de la actividad docente de la UV?
@@ -55,8 +72,11 @@ B) El Claustre.
 C) La Comisión de Profesorado.
 D) El Rector o Rectora.
 ANS: A
-EXP: El Consell de Govern aprueba el Manual (ACGUV 229/2019) y el Reglamento (ACGUV 230/2019) (A).
-(B) no interviene. (C) revisa el Manual y propone sus modificaciones al Consell de Govern. (D) resuelve cada evaluación, pero no aprueba la normativa.
+EXP: <b>Teoría.</b> El <i>Consell de Govern</i> aprueba el Manual (ACGUV 229/2019) y el Reglamento (ACGUV 230/2019), ambos de 17/12/2019. La Comisión de Profesorado revisa el Manual y propone sus modificaciones.
+
+<b>Por qué la A.</b> Consell de Govern.
+
+<ul><li><b>B:</b> el Claustre no interviene.</li><li><b>C:</b> la Comisión de Profesorado propone, no aprueba.</li><li><b>D:</b> el Rector o Rectora resuelve evaluaciones.</li></ul>
 
 ### 332
 Q: ¿Dónde publican los vicerrectorados de calidad y de profesorado el inicio del proceso anual de evaluación docente?
@@ -65,8 +85,11 @@ B) En el tablón oficial de la Universitat.
 C) Solo por correo electrónico a cada docente.
 D) En el DOGV.
 ANS: B
-EXP: Según el artículo 11, los vicerrectorados de calidad y de profesorado publican en el tablón oficial el inicio del proceso anual; en 2026 el plazo de aportación fue del 13 de octubre al 20 de noviembre (B).
-(A) y (D) son diarios oficiales que no se usan para este trámite. (C) no es el medio previsto.
+EXP: <b>Teoría.</b> Art. 11: los vicerrectorados de calidad y de profesorado publican en el <i>tablón oficial</i> de la Universitat el inicio del proceso anual. En 2026 el plazo de documentación fue del 13 de octubre al 20 de noviembre.
+
+<b>Por qué la B.</b> Tablón oficial.
+
+<ul><li><b>A:</b> el BOE no se usa para este trámite.</li><li><b>C:</b> el correo no es el medio previsto.</li><li><b>D:</b> el DOGV tampoco.</li></ul>
 
 ### 333
 Q: En la convocatoria DOCENTIA-UV de 2026, ¿cuál fue el plazo de aportación de documentación?
@@ -75,8 +98,11 @@ B) Del 15 de enero al 28 de febrero.
 C) Del 13 de octubre al 20 de noviembre.
 D) Del 1 al 15 de diciembre.
 ANS: C
-EXP: En 2026 el plazo de aportación de documentación fue del 13 de octubre al 20 de noviembre (C).
-(B) son las fechas de la consulta pública previa a la guía de 2025. (D) se acerca a la convocatoria del quinquenio, que es en diciembre. (A) no corresponde a ningún trámite del tema.
+EXP: <b>Teoría.</b> Convocatoria DOCENTIA-UV 2026: plazo de aportación de documentación del <i>13 de octubre al 20 de noviembre</i>. El quinquenio tiene su propia convocatoria en diciembre.
+
+<b>Por qué la C.</b> 13 oct. – 20 nov.
+
+<ul><li><b>A:</b> no corresponde a ningún trámite.</li><li><b>B:</b> es la consulta pública previa a la guía 2025.</li><li><b>D:</b> se acerca a la convocatoria del quinquenio.</li></ul>
 
 ### 334
 Q: En la aplicación SysDocentia, ¿cuándo puede la persona evaluada acceder a las evidencias de su evaluación?
@@ -85,8 +111,11 @@ B) Solo durante el plazo de alegaciones.
 C) Nunca: las evidencias son internas del subcomité.
 D) En cualquier fase del procedimiento.
 ANS: D
-EXP: La documentación se tramita por vía telemática con SysDocentia; el profesorado revisa los datos cargados, añade lo que falte, redacta el autoinforme y puede acceder a las evidencias en cualquier fase (D).
-(A), (B) y (C) limitan sin base un acceso que el Reglamento garantiza.
+EXP: <b>Teoría.</b> Art. 12: la documentación se tramita con <i>SysDocentia</i>; el profesorado revisa los datos cargados, añade lo que falte, redacta el autoinforme y <i>puede acceder a las evidencias en cualquier fase</i>.
+
+<b>Por qué la D.</b> En cualquier fase.
+
+<ul><li><b>A:</b> no solo tras la resolución.</li><li><b>B:</b> no solo en alegaciones.</li><li><b>C:</b> sí tiene acceso.</li></ul>
 
 ### 335
 Q: ¿Qué contiene el informe provisional que emite el subcomité?
@@ -95,8 +124,11 @@ B) Solo la calificación final, sin desglose.
 C) La resolución rectoral.
 D) El informe de la Comisión de Garantías.
 ANS: A
-EXP: El informe provisional, emitido en seis meses desde el fin del plazo de documentación, contiene la valoración por dimensiones; los indicadores se consultan en la aplicación (A).
-(B) omite el desglose. (C) es posterior y la dicta el Rector o Rectora. (D) solo existe si hay recurso de reposición.
+EXP: <b>Teoría.</b> Art. 14: el subcomité emite el informe provisional en seis meses desde el fin del plazo de documentación; contiene la <i>valoración por dimensiones</i> y los <i>indicadores se consultan en la aplicación</i>.
+
+<b>Por qué la A.</b> Valoración por dimensiones.
+
+<ul><li><b>B:</b> sí tiene desglose.</li><li><b>C:</b> la resolución es posterior.</li><li><b>D:</b> el informe de Garantías solo existe con recurso.</li></ul>
 
 ### 336
 Q: En DOCENTIA-UV, ¿qué recoge la memoria anual del profesorado?
@@ -105,8 +137,11 @@ B) La valoración global quinquenal con propuestas de mejora.
 C) Las evidencias que no constan en las bases de datos de la UV y una reflexión sobre el curso.
 D) Las incidencias detectadas por el departamento.
 ANS: C
-EXP: La memoria anual recoge las evidencias que no constan en las bases de datos de la UV y una reflexión sobre el curso (C).
-(B) es el autoinforme quinquenal. (D) corresponde al informe del Consejo de Departamento. (A) son registros de actas, no la memoria.
+EXP: <b>Teoría.</b> <i>Memoria anual</i> (profesorado): evidencias que <i>no constan en las bases de datos de la UV</i> y <i>reflexión sobre el curso</i>. <i>Autoinforme quinquenal</i>: valoración global y propuestas de mejora.
+
+<b>Por qué la C.</b> Es el contenido de la memoria.
+
+<ul><li><b>A:</b> las calificaciones están en las actas.</li><li><b>B:</b> es el autoinforme.</li><li><b>D:</b> es el informe del departamento.</li></ul>
 
 ### 337
 Q: ¿Qué registros de la UV aporta la Unitat de Qualitat como fuente de información en DOCENTIA-UV?
@@ -115,8 +150,11 @@ B) Las guías docentes, actas y resultados, el POD, el control de presencia, la 
 C) Los informes de los subcomités de otras universidades.
 D) Las encuestas a empleadores.
 ANS: B
-EXP: Los registros de la UV que aporta la Unitat de Qualitat incluyen guías docentes, actas y resultados, POD, control de presencia, formación e innovación y buzón de quejas y felicitaciones (B). Completan las tres fuentes del programa.
-(A) es ajeno a la evaluación docente. (C) no procede. (D) las gestiona UVempleo en el marco del SAIQ.
+EXP: <b>Teoría.</b> Registros de la UV que aporta la Unitat de Qualitat: <i>guías docentes, actas y resultados, POD, control de presencia, formación e innovación, buzón de quejas y felicitaciones</i>. Completan las tres fuentes del programa con datos objetivos.
+
+<b>Por qué la B.</b> Es la lista de registros.
+
+<ul><li><b>A:</b> ajeno a la evaluación docente.</li><li><b>C:</b> no procede.</li><li><b>D:</b> no figuran entre los registros de DOCENTIA.</li></ul>
 
 ### 338
 Q: ¿Cómo se responden, como regla general, las encuestas docentes de DOCENTIA-UV, y qué alternativas se admiten excepcionalmente?
@@ -125,8 +163,11 @@ B) En la Secretaría Virtual, reservando tiempo en el aula; excepcionalmente med
 C) En SysDocentia; excepcionalmente por correo.
 D) En la web pública de la UV; sin alternativas.
 ANS: B
-EXP: Las encuestas se realizan en línea, en la Secretaría Virtual, y se reserva tiempo en el aula para responderlas; excepcionalmente puede usarse Aula Virtual o LimeSurvey (B).
-(A) no es el medio previsto. (C) confunde la aplicación del profesorado con la de las encuestas. (D) comprometería el control de quién responde.
+EXP: <b>Teoría.</b> Encuestas: se realizan <i>en línea, en la Secretaría Virtual</i>, reservando <i>tiempo en el aula</i> para responderlas; <i>excepcionalmente, Aula Virtual o LimeSurvey</i>. Periodo de una a seis semanas, tras el 70 % de la docencia.
+
+<b>Por qué la B.</b> Secretaría Virtual; excepcionalmente Aula Virtual o LimeSurvey.
+
+<ul><li><b>A:</b> no son en papel.</li><li><b>C:</b> SysDocentia es la aplicación del profesorado.</li><li><b>D:</b> no se hacen en la web pública.</li></ul>
 
 ### 339
 Q: En el nivel básico de DOCENTIA-UV, ¿qué requisito deben cumplir las incidencias para tenerse en cuenta?
@@ -135,8 +176,11 @@ B) Basta con una queja verbal de un estudiante.
 C) Deben haber sido denunciadas ante la Sindicatura.
 D) Deben haber dado lugar a una sanción disciplinaria.
 ANS: A
-EXP: El Manual precisa que las incidencias deben estar recogidas y motivadas en los informes de los responsables, y que las ausencias justificadas no computan como incumplimiento (A).
-(B) no deja constancia documental. (C) y (D) exigen trámites ajenos a la evaluación docente.
+EXP: <b>Teoría.</b> Precisiones del nivel básico: las <i>incidencias deben estar recogidas y motivadas en los informes de los responsables</i>; las ausencias justificadas no computan.
+
+<b>Por qué la A.</b> Recogidas y motivadas en informes.
+
+<ul><li><b>B:</b> no deja constancia documental.</li><li><b>C:</b> la Sindicatura es ajena.</li><li><b>D:</b> no se exige sanción.</li></ul>
 
 ### 340
 Q: ¿Cuánto suman los máximos de los cinco criterios de la dimensión de dedicación docente y cuál es el máximo de la dimensión?
@@ -145,8 +189,11 @@ B) 30 (10 + 10 + 2,5 + 5 + 2,5), con un máximo de dimensión de 20.
 C) 25, con un máximo de dimensión de 25.
 D) 35, con un máximo de dimensión de 30.
 ANS: B
-EXP: Los criterios 1.1 a 1.5 tienen máximos de 10, 10, 2,5, 5 y 2,5, que suman 30; la dimensión se recorta a 20 (B). Es uno de los dos topes sucesivos del baremo, que permiten compensar unos criterios con otros.
-(A) olvida que la suma teórica de los criterios supera el máximo. (C) da el máximo de la planificación. (D) mezcla los valores de la dimensión de resultados.
+EXP: <b>Teoría.</b> Máximos de dedicación: 1.1 (10) + 1.2 (10) + 1.3 (2,5) + 1.4 (5) + 1.5 (2,5) = <i>30</i>; la dimensión se recorta a <i>20</i>. Es el primero de los dos topes sucesivos, que permite compensar.
+
+<b>Por qué la B.</b> 30 y tope de 20.
+
+<ul><li><b>A:</b> la suma de criterios supera el máximo.</li><li><b>C:</b> 25 es planificación.</li><li><b>D:</b> mezcla resultados.</li></ul>
 
 ### 341
 Q: ¿Qué anchura tienen, en puntos, los tramos sucesivos de la escala de calificación de DOCENTIA-UV a partir de 100 (mejorable, satisfactorio, notable)?
@@ -155,8 +202,11 @@ B) 50, 25 y 15.
 C) 10, 15 y 25.
 D) 40, 30 y 20.
 ANS: B
-EXP: Los tramos se estrechan al subir: mejorable de 100 a 150 (50 puntos), satisfactorio de 150 a 175 (25), notable de 175 a 190 (15) y excelente de 190 a 200 (10) (B).
-(A) supone tramos iguales. (C) invierte el orden. (D) no corresponde a la escala.
+EXP: <b>Teoría.</b> Escala: mejorable [100, 150) = 50 puntos; satisfactorio [150, 175) = 25; notable [175, 190) = 15; excelente [190, 200] = 10. Los tramos se estrechan al subir.
+
+<b>Por qué la B.</b> 50, 25 y 15.
+
+<ul><li><b>A:</b> no son iguales.</li><li><b>C:</b> invierte el orden.</li><li><b>D:</b> no corresponde.</li></ul>
 
 ### 342
 Q: ¿Puede valorarse el nivel avanzado de quien no ha superado el nivel básico?
@@ -165,8 +215,11 @@ B) Sí, pero sin los 100 puntos del básico.
 C) Solo si tiene premios institucionales.
 D) No: el nivel avanzado solo se valora si se ha superado el básico.
 ANS: D
-EXP: Según el artículo 24, el nivel avanzado solo se valora si se ha superado el básico; la fórmula de puntuación solo se aplica con el nivel básico favorable (D).
-(A), (B) y (C) inventan excepciones que el Reglamento no prevé.
+EXP: <b>Teoría.</b> Art. 24: el nivel avanzado <i>solo se valora si se ha superado el básico</i>. La fórmula 100 + min(100, Σ) solo se aplica con básico favorable.
+
+<b>Por qué la D.</b> El básico es requisito.
+
+<ul><li><b>A:</b> no cabe solicitarlo.</li><li><b>B:</b> no hay avanzado sin básico.</li><li><b>C:</b> los premios no eximen.</li></ul>
 
 ### 343
 Q: En el criterio 1.4 de la dimensión de dedicación, ¿cuántos puntos aporta cada encargo institucional de coordinación?
@@ -175,8 +228,11 @@ B) 2 por encargo, sin máximo.
 C) 5 por encargo y curso.
 D) 1 por encargo y curso, con un máximo de 5.
 ANS: D
-EXP: El criterio 1.4 da 1 punto por encargo y curso (los encargos que tienen reducción de créditos), con un máximo de 5 (D).
-(A) es el valor del criterio 1.5, otras tareas como ser miembro de una CAT. (B) y (C) no corresponden al baremo.
+EXP: <b>Teoría.</b> Criterio 1.4 (encargos institucionales de coordinación, los que tienen reducción de créditos): <i>1 punto por encargo y curso</i>, <i>máximo 5</i>. El 1.5 (otras tareas) da 0,5 por tarea y curso, máx. 2,5.
+
+<b>Por qué la D.</b> 1 por encargo y curso, máx. 5.
+
+<ul><li><b>A:</b> es el 1.5.</li><li><b>B:</b> no corresponde.</li><li><b>C:</b> no corresponde.</li></ul>
 
 ### 344
 Q: Un profesor ha sido miembro de la Comisión Académica de Título durante 3 cursos y de una comisión de calidad durante 4 cursos. ¿Cuántos puntos obtiene en el criterio 1.5, otras tareas?
@@ -185,8 +241,13 @@ B) 2,5.
 C) 7.
 D) 1,5.
 ANS: B
-EXP: El criterio 1.5 da 0,5 puntos por tarea y curso: (3 + 4) × 0,5 = 3,5 puntos, pero su máximo es 2,5, así que obtiene 2,5 (B).
-(A) olvida el tope del criterio. (C) cuenta 1 punto por tarea-curso. (D) cuenta solo los tres cursos de la CAT.
+EXP: <b>Teoría.</b> Criterio 1.5 (otras tareas: CAT, CCA…): <i>0,5 por tarea y curso</i>, <i>máximo 2,5</i>.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Tareas-curso: \( 3+4 = 7 \).</li><li>Puntos: \( 7\cdot0{,}5 = 3{,}5 \).</li><li>Tope: \( \min(2{,}5;\ 3{,}5) = 2{,}5 \).</li></ol>
+
+<ul><li><b>A:</b> olvida el tope.</li><li><b>C:</b> cuenta 1 por tarea-curso.</li><li><b>D:</b> cuenta solo la CAT.</li></ul>
 
 ### 345
 Q: Una profesora tiene una media de 28 estudiantes por grupo, ponderada por créditos, con modelo de grupo de 80. ¿Cuántos puntos obtiene en el criterio 1.2?
@@ -195,9 +256,13 @@ B) 4,0.
 C) 3,0.
 D) 6,0.
 ANS: C
-EXP: El criterio 1.2 va de 0 puntos con 10 estudiantes a 10 puntos con 70 (modelo de 80):
-\[ 10\cdot\frac{28-10}{70-10}=10\cdot\frac{18}{60}=3 \]
-(C). (A) divide 28 entre 10. (B) usa como máximo 55 estudiantes. (D) no resta el umbral de 10 en el numerador.
+EXP: <b>Teoría.</b> Criterio 1.2: recta entre \((10, 0)\) y \((70, 10)\) en el modelo de grupo de 80: \( 10\cdot\frac{x-10}{60} \).
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Avance: \( 28-10 = 18 \).</li><li>Proporción: \( 18/60 = 0{,}3 \).</li><li>Puntos: \( 10\cdot0{,}3 = 3 \).</li></ol>
+
+<ul><li><b>A:</b> divide 28 entre 10.</li><li><b>B:</b> usa 55 como máximo.</li><li><b>D:</b> no resta el umbral de 10.</li></ul>
 
 ### 346
 Q: Un profesor asociado tiene una dedicación teórica de 16 créditos e imparte 12. ¿Cuántos puntos obtiene en el criterio 1.1, cantidad de docencia?
@@ -206,9 +271,13 @@ B) 2,5.
 C) 7,5.
 D) 10.
 ANS: A
-EXP: El máximo se alcanza con 24 créditos o con la dedicación teórica de la persona, si es menor; aquí M = 16:
-\[ 10\cdot\frac{12-8}{16-8}=10\cdot\frac{4}{8}=5 \]
-(A). (B) usa M = 24 e ignora la dedicación teórica: 10 · 4/16 = 2,5. (C) y (D) sobrestiman el resultado.
+EXP: <b>Teoría.</b> Criterio 1.1: el máximo se alcanza con <i>24 créditos o con la dedicación teórica de la persona, si es menor</i>. Así no se penaliza a quien tiene menos dedicación (p. ej., asociados).
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>\( M = \min(24, 16) = 16 \).</li><li>Avance: \( 12-8 = 4 \); recorrido: \( 16-8 = 8 \).</li><li>Puntos: \( 10\cdot4/8 = 5 \).</li></ol>
+
+<ul><li><b>B:</b> usa \(M = 24\) e ignora la dedicación teórica.</li><li><b>C:</b> sobrestima el resultado.</li><li><b>D:</b> sobrestima el resultado.</li></ul>
 
 ### 347
 Q: Un docente ha participado en 2 proyectos-curso de innovación, ha asistido a 6 jornadas y ha participado en otro programa de mejora durante 1 curso. ¿Cuántos puntos obtiene en el criterio 2.2?
@@ -217,9 +286,13 @@ B) 3,5.
 C) 4,1.
 D) 8,0.
 ANS: B
-EXP: El criterio 2.2 da 1,2 por proyecto y curso, 0,1 por asistencia a jornada, 0,5 por comunicación y 0,5 por otro programa y curso:
-\[ 2\cdot1{,}2+6\cdot0{,}1+1\cdot0{,}5=2{,}4+0{,}6+0{,}5=3{,}5 \]
-(B). (A) cuenta solo los proyectos. (C) valora las jornadas a 0,2. (D) es el máximo del criterio.
+EXP: <b>Teoría.</b> Criterio 2.2 (máx. 8): 1,2 por proyecto y curso; <i>0,1 por asistencia a jornada</i>; 0,5 por comunicación; <i>0,5 por otro programa y curso</i>.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Proyectos: \( 2\cdot1{,}2 = 2{,}4 \).</li><li>Jornadas: \( 6\cdot0{,}1 = 0{,}6 \).</li><li>Otro programa: \( 1\cdot0{,}5 = 0{,}5 \).</li><li>Suma: \( 3{,}5 \le 8 \).</li></ol>
+
+<ul><li><b>A:</b> solo proyectos.</li><li><b>C:</b> valora las jornadas a 0,2.</li><li><b>D:</b> es el máximo.</li></ul>
 
 ### 348
 Q: En la dimensión de desarrollo, un profesor obtiene 7 sobre 14 en la rúbrica del autoinforme, una media de 3,5 en cada uno de los cuatro bloques de encuesta, no tiene incidencias ni reclamaciones, ha impartido 15 créditos en valenciano (fuera de las filologías) y ha participado en tribunales en 2 cursos. ¿Cuántos puntos obtiene en la dimensión?
@@ -228,9 +301,13 @@ B) 35.
 C) 17,5.
 D) 20.
 ANS: A
-EXP: Autoinforme \( 7\cdot5/14=2{,}5 \); encuesta \( 4\cdot5\cdot\frac{3{,}5-2{,}5}{2}=10 \); ausencia de incidencias, 5; lengua \( 15\cdot0{,}2=3 \); tribunales, 2 (uno por curso). Total:
-\[ 2{,}5+10+5+3+2=22{,}5 \]
-(A), por debajo del máximo de 35. (B) es el máximo de la dimensión. (C) olvida los 5 puntos de ausencia de incidencias. (D) olvida el autoinforme.
+EXP: <b>Teoría.</b> Dimensión 3, desarrollo (máx. 35): autoinforme (\( \text{rúbrica}\cdot5/14 \), máx. 5); cuatro bloques de encuesta (\( 5\cdot\frac{\bar x-2{,}5}{2} \) cada uno); ausencia de incidencias (5); lengua (0,2 por crédito); tribunales (1 por curso).
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Autoinforme: \( 7\cdot5/14 = 2{,}5 \).</li><li>Encuesta: \( 4\cdot5\cdot\frac{1}{2} = 10 \).</li><li>Sin incidencias: 5; lengua: \( 15\cdot0{,}2 = 3 \); tribunales: 2.</li><li>Total: \( 22{,}5 \le 35 \).</li></ol>
+
+<ul><li><b>B:</b> es el máximo de la dimensión.</li><li><b>C:</b> olvida los 5 de incidencias.</li><li><b>D:</b> olvida el autoinforme.</li></ul>
 
 ### 349
 Q: ¿Cuántos puntos obtiene en el criterio 4.2 un profesor con 1 premio institucional y 3 cursos con felicitaciones por canales oficiales?
@@ -239,9 +316,11 @@ B) 5,5.
 C) 10.
 D) 6,5.
 ANS: D
-EXP: El criterio 4.2 da 5 puntos por premio institucional y 0,5 por curso con felicitaciones:
-\[ 5+3\cdot0{,}5=6{,}5 \]
-(D), dentro del máximo de 10. (A) da 1 punto por curso con felicitaciones. (B) cuenta un solo curso. (C) es el máximo del criterio.
+EXP: <b>Teoría.</b> Criterio 4.2 (máx. 10): <i>5 por premio institucional</i> y <i>0,5 por curso con felicitaciones</i> por canales oficiales.
+
+<b>Resolución (→ D).</b> \( 5 + 3\cdot0{,}5 = 6{,}5 \le 10 \).
+
+<ul><li><b>A:</b> da 1 por curso con felicitaciones.</li><li><b>B:</b> cuenta un solo curso.</li><li><b>C:</b> es el máximo.</li></ul>
 
 ### 350
 Q: En la fase de documentación de DOCENTIA-UV, ¿qué tareas realiza el profesorado en la aplicación SysDocentia?
@@ -250,5 +329,8 @@ B) Introduce a mano todos sus datos, porque la aplicación no carga ninguno.
 C) Revisa los datos cargados desde las bases de la UV, añade lo que falte y redacta el autoinforme.
 D) Puntúa los indicadores de su propio baremo.
 ANS: C
-EXP: La documentación se tramita por vía telemática con SysDocentia (art. 12): el profesorado revisa los datos cargados desde las bases de la UV, añade lo que falte y redacta el autoinforme (C).
-(A) es falsa: la resolución la dicta el Rector o Rectora. (B) olvida que la aplicación carga los datos institucionales. (D) atribuye al profesorado la valoración, que corresponde al subcomité.
+EXP: <b>Teoría.</b> Art. 12, fase de documentación: tramitación telemática con <i>SysDocentia</i>; el profesorado <i>revisa los datos cargados desde las bases de la UV</i>, <i>añade lo que falte</i> y <i>redacta el autoinforme</i>. La valoración es del subcomité.
+
+<b>Por qué la C.</b> Son sus tres tareas.
+
+<ul><li><b>A:</b> la resolución la dicta el Rector o Rectora.</li><li><b>B:</b> la aplicación sí carga datos institucionales.</li><li><b>D:</b> puntuar es del subcomité.</li></ul>

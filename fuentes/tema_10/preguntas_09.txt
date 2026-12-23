@@ -5,8 +5,13 @@ B) La 6.x es la línea anterior, con fin de soporte el 31 de agosto de 2026, y l
 C) Las dos tienen soporte indefinido.
 D) La 7.x solo existe en LimeSurvey Cloud.
 ANS: B
-EXP: La línea 6.x es la anterior, con fin de soporte de la edición Community el 31 de agosto de 2026; la 7.x (7.0, publicada en abril de 2026) es la actual (B).
-Por eso la 6.x ya no es la actual (A), su soporte no es indefinido (C), y la 7.x está disponible en la edición Community, no solo en Cloud (D).
+EXP: <b>Teoría.</b> Líneas de versiones recientes:
+<i>6.x</i>: línea <i>anterior</i>; el soporte de la edición Community terminó el <i>31 de agosto de 2026</i>; tema por defecto Fruity TwentyThree; su interfaz es el «editor clásico»;
+<i>7.x</i>: línea <i>actual</i>; la 7.0 se publicó en abril de 2026 e incorpora el nuevo editor.
+
+<b>Por qué la B.</b> La 6.x es la anterior y la 7.x, la actual.
+
+<ul><li><b>A:</b> la 7.x ya es la actual.</li><li><b>C:</b> el soporte de la 6.x tiene fecha de fin.</li><li><b>D:</b> la 7.x existe también en la edición Community.</li></ul>
 
 ### 202
 Q: ¿Qué novedad incorpora LimeSurvey 7 en la edición Community respecto del editor de encuestas?
@@ -15,8 +20,11 @@ B) Obliga a usar el nuevo editor solo en encuestas anónimas.
 C) Sustituye ExpressionScript por JavaScript.
 D) Incorpora el «nuevo editor», antes solo en Cloud, que se abre por defecto; el clásico sigue disponible.
 ANS: D
-EXP: La versión 7 incorpora en la edición Community el «nuevo editor», antes exclusivo de Cloud, que se abre por defecto; el editor clásico sigue disponible y ambos trabajan sobre las mismas encuestas (D).
-Por eso no se elimina el clásico (A). El nuevo editor no depende del anonimato (B), y ExpressionScript sigue siendo el lenguaje de expresiones (C).
+EXP: <b>Teoría.</b> La versión 7 incorpora en la edición Community el <i>«nuevo editor»</i>, que antes solo existía en Cloud y ahora <i>se abre por defecto</i>. El <i>editor clásico sigue disponible</i>, y los dos trabajan sobre las mismas encuestas. Los conceptos no cambian; cambia dónde está cada botón.
+
+<b>Por qué la D.</b> Nuevo editor por defecto, sin eliminar el clásico.
+
+<ul><li><b>A:</b> el editor clásico se mantiene.</li><li><b>B:</b> el editor no depende del anonimato.</li><li><b>C:</b> ExpressionScript sigue siendo el lenguaje de expresiones.</li></ul>
 
 ### 203
 Q: En la línea 2.x de LimeSurvey, ¿cómo se llamaba lo que hoy se denomina «tema» de una encuesta?
@@ -25,8 +33,11 @@ B) Complemento (plugin).
 C) Conjunto de etiquetas.
 D) Grupo de encuestas.
 ANS: A
-EXP: En la versión 2.x la apariencia se definía con «plantillas» (templates); desde la versión 3 se habla de temas, basados en Twig y Bootstrap, con herencia (A).
-Los complementos amplían funciones del programa (B); los conjuntos de etiquetas son listas de códigos y textos (C), y los grupos de encuestas, carpetas que organizan encuestas (D).
+EXP: <b>Teoría.</b> El <i>tema</i> define la apariencia de la encuesta. En la versión 2.x se llamaba <i>«plantilla» (template)</i>. Desde la versión 3, los temas se basan en Twig y Bootstrap y admiten herencia.
+
+<b>Por qué la A.</b> Plantilla.
+
+<ul><li><b>B:</b> un complemento amplía las funciones del programa.</li><li><b>C:</b> un conjunto de etiquetas es una lista de códigos y textos.</li><li><b>D:</b> un grupo de encuestas es una carpeta que las organiza.</li></ul>
 
 ### 204
 Q: ¿En qué líneas de versiones los «tokens» pasaron a llamarse «participantes de la encuesta» y «código de acceso», y el Expression Manager, ExpressionScript?
@@ -35,8 +46,14 @@ B) En la 3.x.
 C) En las 4.x y 5.x.
 D) En la 7.x.
 ANS: C
-EXP: En las líneas 4.x y 5.x llegan el cifrado de datos personales, los roles y el nuevo gestor de usuarios; el motor pasa a llamarse ExpressionScript y los «tokens», participantes y código de acceso (C).
-La 2.x hablaba de tokens y Expression Manager (A); la 3.x trajo los temas con Twig (B), y la 7.x, el nuevo editor en Community (D).
+EXP: <b>Teoría.</b> Cambios de nombre según la versión:
+2.x: tokens y Expression Manager;
+<i>4.x y 5.x</i>: <i>«participantes de la encuesta» y «código de acceso»</i>, y el motor pasa a llamarse <i>ExpressionScript</i>; llegan también el cifrado y los roles.
+Las funciones son las mismas; lo que cambia es el nombre.
+
+<b>Por qué la C.</b> 4.x y 5.x.
+
+<ul><li><b>A:</b> en la 2.x se usaban todavía los nombres antiguos.</li><li><b>B:</b> la 3.x trajo los temas con Twig.</li><li><b>D:</b> la 7.x trajo el nuevo editor a Community.</li></ul>
 
 ### 205
 Q: En el nuevo editor de LimeSurvey 7, ¿qué caracteriza a la barra superior y al guardado de los cambios?
@@ -45,8 +62,11 @@ B) Una barra lateral con «Configuración» y «Estructura» y un botón «Guard
 C) Solo permite editar textos, no añadir preguntas.
 D) Los cambios se guardan únicamente al activar la encuesta.
 ANS: A
-EXP: El nuevo editor tiene una barra superior con tres pasos (Editor, Compartir y Resultados), un botón «+» para añadir preguntas, el ojo de la vista previa y el botón Activar; los cambios se guardan automáticamente (A).
-La barra lateral con «Configuración» y «Estructura» es la del editor clásico (B). El nuevo editor sí añade preguntas (C) y guarda al instante, no al activar (D).
+EXP: <b>Teoría.</b> La barra superior del <i>nuevo editor</i> tiene <i>tres pasos: Editor, Compartir y Resultados</i>. Incluye también el botón «+» para añadir preguntas, el ojo de la vista previa y el botón Activar. Los cambios <i>se guardan automáticamente</i>; no hay botón «Guardar».
+
+<b>Por qué la A.</b> Tres pasos y guardado automático.
+
+<ul><li><b>B:</b> así es el editor clásico.</li><li><b>C:</b> el nuevo editor también añade preguntas.</li><li><b>D:</b> los cambios se guardan al instante.</li></ul>
 
 ### 206
 Q: En LimeSurvey 7, ¿con qué encuestas funciona el nuevo editor?
@@ -55,8 +75,11 @@ B) Solo con encuestas anónimas.
 C) Solo con encuestas en modo cerrado.
 D) Con las que usan el tema Fruity TwentyThree o uno derivado de él; las demás se abren en el editor clásico.
 ANS: D
-EXP: El nuevo editor solo funciona con encuestas cuyo tema sea Fruity TwentyThree o derive de él; las demás se abren en el editor clásico (D).
-Por eso no funciona con cualquier tema (A). El anonimato (B) y el modo de acceso (C) no determinan qué editor se usa.
+EXP: <b>Teoría.</b> En la versión 7, el nuevo editor <i>solo funciona con encuestas cuyo tema sea Fruity TwentyThree</i>, el tema predeterminado actual, <i>o derive de él</i>. Las encuestas con otro tema se abren en el editor clásico.
+
+<b>Por qué la D.</b> Depende del tema.
+
+<ul><li><b>A:</b> no funciona con cualquier tema.</li><li><b>B:</b> el anonimato no decide qué editor se usa.</li><li><b>C:</b> el modo de acceso tampoco.</li></ul>
 
 ### 207
 Q: ¿Qué diferencia hay entre las expresiones «software libre» y «código abierto»?
@@ -65,8 +88,14 @@ B) «Software libre» es la definición de la Free Software Foundation (Stallman
 C) Solo el código abierto permite modificar el programa.
 D) Son marcas registradas de LimeSurvey GmbH.
 ANS: B
-EXP: «Software libre» es la definición de la FSF, fundada por Richard Stallman, que pone el acento en la libertad; «código abierto», la de la OSI, que lo pone en las ventajas prácticas. En la práctica designan casi los mismos programas (B).
-«Libre» no se refiere al precio (A); ambos permiten modificar el programa (C), y no son marcas de LimeSurvey (D).
+EXP: <b>Teoría.</b> Dos definiciones:
+<i>software libre</i>: la de la <i>Free Software Foundation</i> (FSF), fundada por Richard Stallman; pone el acento en la <i>libertad</i> del usuario;
+<i>código abierto</i>: la de la <i>Open Source Initiative</i> (OSI); lo pone en las <i>ventajas prácticas</i>.
+En la práctica designan casi los mismos programas.
+
+<b>Por qué la B.</b> FSF y libertad frente a OSI y ventajas prácticas.
+
+<ul><li><b>A:</b> «libre» no se refiere al precio.</li><li><b>C:</b> ambos permiten modificar el programa.</li><li><b>D:</b> no son marcas.</li></ul>
 
 ### 208
 Q: ¿Qué significa la sigla FLOSS?
@@ -75,8 +104,11 @@ B) Una licencia permisiva de la OSI.
 C) Free/Libre and Open Source Software: engloba el software libre y el de código abierto.
 D) El formato de exportación de LimeSurvey a SPSS.
 ANS: C
-EXP: FOSS o FLOSS (Free/Libre and Open Source Software) engloba las dos denominaciones, software libre y código abierto (C).
-No es una licencia de encuestas (A) ni una licencia permisiva concreta, como MIT o BSD (B), y no es ningún formato de exportación (D).
+EXP: <b>Teoría.</b> <i>FOSS o FLOSS</i> significa <i>Free/Libre and Open Source Software</i>. Es un término neutro que engloba las dos denominaciones: software libre y código abierto.
+
+<b>Por qué la C.</b> Engloba ambas.
+
+<ul><li><b>A:</b> no es una licencia de encuestas.</li><li><b>B:</b> las licencias permisivas son, por ejemplo, MIT o BSD.</li><li><b>D:</b> no es un formato de exportación.</li></ul>
 
 ### 209
 Q: ¿Qué relación hay entre software libre y software gratuito?
@@ -85,8 +117,13 @@ B) Todo programa gratuito es libre.
 C) Un programa libre no puede venderse.
 D) Son exactamente lo mismo.
 ANS: A
-EXP: «Libre» alude a la libertad del usuario, no al precio: un programa libre puede venderse, y un programa gratuito (freeware) puede no dar acceso al código ni permitir modificarlo (A).
-Por eso no todo programa gratuito es libre (B), un programa libre sí puede venderse (C) y los dos conceptos no coinciden (D).
+EXP: <b>Teoría.</b> <i>«Libre» se refiere a libertad, no a precio</i>. Por eso:
+un programa libre <i>puede venderse</i>;
+un programa <i>gratuito (freeware)</i> puede no ser libre si no da el código ni deja modificarlo.
+
+<b>Por qué la A.</b> Libertad no es precio.
+
+<ul><li><b>B:</b> no todo programa gratuito es libre.</li><li><b>C:</b> un programa libre sí puede venderse.</li><li><b>D:</b> no son lo mismo.</li></ul>
 
 ### 210
 Q: ¿Qué permite la «libertad 3» del software libre?
@@ -95,8 +132,15 @@ B) Estudiar cómo funciona el programa.
 C) Redistribuir copias sin modificar.
 D) Distribuir copias de las versiones modificadas, lo que requiere acceso al código fuente.
 ANS: D
-EXP: La libertad 3 permite distribuir copias de las versiones modificadas; como la 1, exige acceso al código fuente (D).
-Ejecutar el programa es la libertad 0 (A); estudiarlo y modificarlo, la 1 (B), y redistribuir copias, la 2 (C).
+EXP: <b>Teoría.</b> Las cuatro libertades se numeran de 0 a 3:
+0: ejecutar el programa con cualquier propósito;
+1: estudiarlo y modificarlo (requiere el código fuente);
+2: redistribuir copias;
+<i>3: distribuir copias de las versiones modificadas</i> (requiere el código fuente).
+
+<b>Por qué la D.</b> Distribuir versiones modificadas.
+
+<ul><li><b>A:</b> ejecutar es la libertad 0.</li><li><b>B:</b> estudiar es la libertad 1.</li><li><b>C:</b> redistribuir copias es la libertad 2.</li></ul>
 
 ### 211
 Q: ¿Qué licencias son de copyleft débil, cuya obligación afecta solo a la biblioteca o el fichero modificado y no al programa que la usa?
@@ -105,8 +149,14 @@ B) LGPL y MPL.
 C) MIT y BSD.
 D) Apache 2.0 y Creative Commons BY-SA.
 ANS: B
-EXP: El copyleft débil (LGPL, MPL) obliga a mantener la licencia solo en la biblioteca o el fichero modificado, no en el programa que la usa (B).
-GPL y AGPL son de copyleft fuerte (A); MIT y BSD, permisivas (C). Apache 2.0 también es permisiva, y Creative Commons BY-SA es una licencia de contenidos, no de software (D).
+EXP: <b>Teoría.</b> Familias de licencias:
+copyleft fuerte (GPL, AGPL): toda obra derivada debe llevar la misma licencia;
+<i>copyleft débil (LGPL, MPL)</i>: la obligación afecta <i>solo a la biblioteca o al fichero modificado</i>;
+permisivas (MIT, BSD, Apache 2.0): permiten reutilizar el código incluso en programas propietarios.
+
+<b>Por qué la B.</b> LGPL y MPL.
+
+<ul><li><b>A:</b> GPL y AGPL son de copyleft fuerte.</li><li><b>C:</b> MIT y BSD son permisivas.</li><li><b>D:</b> Apache 2.0 es permisiva, y CC BY-SA es la licencia del manual.</li></ul>
 
 ### 212
 Q: ¿Con qué licencia se publica la documentación (el manual) de LimeSurvey y a quién pertenece la marca «LimeSurvey»?
@@ -115,8 +165,14 @@ B) MIT; a Jason Cleeland.
 C) Creative Commons BY-SA; la marca y el logotipo son de LimeSurvey GmbH.
 D) Licencia propietaria; a la Open Source Initiative.
 ANS: C
-EXP: El programa se distribuye con GPL v2 o posterior, pero el manual se publica con licencia Creative Commons BY-SA, y el nombre y el logotipo «LimeSurvey» son marca de LimeSurvey GmbH (C).
-La GPL v2+ es la licencia del programa, no del manual (A); MIT no es la licencia de ninguno (B), y la documentación no es propietaria (D).
+EXP: <b>Teoría.</b> Hay que distinguir tres cosas:
+<i>programa</i>: GPL v2 o posterior;
+<i>documentación</i> (el manual): <i>Creative Commons BY-SA</i>;
+<i>marca</i>: el nombre y el logotipo «LimeSurvey» pertenecen a <i>LimeSurvey GmbH</i>.
+
+<b>Por qué la C.</b> CC BY-SA y LimeSurvey GmbH.
+
+<ul><li><b>A:</b> la GPL v2+ es la licencia del programa.</li><li><b>B:</b> MIT no es la licencia de ninguno de los dos.</li><li><b>D:</b> la documentación no es propietaria.</li></ul>
 
 ### 213
 Q: ¿Cuál es la principal contrapartida de usar LimeSurvey autoalojado frente a un servicio propietario en la nube?
@@ -125,8 +181,11 @@ B) Tiene límites artificiales de encuestas y respuestas.
 C) Los datos se transfieren obligatoriamente a terceros países.
 D) No permite exportar a formatos abiertos.
 ANS: A
-EXP: La contrapartida del alojamiento propio es que la organización asume la administración (instalación, parches, copias y soporte), que en un servicio en la nube hace el proveedor (A).
-La edición CE no tiene límites artificiales (B); los datos permanecen en la organización (C), y exporta a formatos abiertos, lo que evita la cautividad (D).
+EXP: <b>Teoría.</b> El alojamiento propio tiene ventajas: soberanía sobre los datos, sin límites artificiales y con formatos abiertos. Su <i>contrapartida</i> es que <i>la organización asume la administración</i>: instalación, actualizaciones de seguridad, copias de seguridad y soporte.
+
+<b>Por qué la A.</b> Hay que administrarlo.
+
+<ul><li><b>B:</b> la edición CE no tiene límites artificiales.</li><li><b>C:</b> los datos se quedan en la organización.</li><li><b>D:</b> sí exporta a formatos abiertos.</li></ul>
 
 ### 214
 Q: Entre las ventajas del código abierto se cita evitar el «vendor lock-in». ¿Qué significa?
@@ -135,8 +194,11 @@ B) El bloqueo de la encuesta al activarla.
 C) La lista de bloqueo de la base de datos central.
 D) La cautividad respecto del proveedor, que se evita con independencia y formatos abiertos de exportación.
 ANS: D
-EXP: El vendor lock-in es la cautividad o dependencia de un proveedor; el código abierto la evita con independencia del proveedor y formatos abiertos de exportación (D).
-No tiene relación con el cifrado (A), con el bloqueo de la estructura al activar (B) ni con la lista de bloqueo de quienes no desean recibir encuestas (C).
+EXP: <b>Teoría.</b> El <i>vendor lock-in</i> es la <i>cautividad respecto del proveedor</i>: la dependencia que impide cambiar de herramienta sin perder datos o trabajo. El código abierto la evita gracias a la independencia del proveedor y a los <i>formatos abiertos de exportación</i>.
+
+<b>Por qué la D.</b> Cautividad.
+
+<ul><li><b>A:</b> no tiene que ver con el cifrado.</li><li><b>B:</b> tampoco con el bloqueo al activar la encuesta.</li><li><b>C:</b> la lista de bloqueo recoge a quienes no quieren recibir encuestas.</li></ul>
 
 ### 215
 Q: ¿Qué es SurveyJS?
@@ -145,8 +207,11 @@ B) Una biblioteca JavaScript de componentes para integrar formularios en otra ap
 C) Una herramienta libre para recoger datos en campo sin conexión.
 D) El motor de expresiones de LimeSurvey.
 ANS: B
-EXP: SurveyJS no es una aplicación lista para usar, sino una biblioteca JavaScript para que un desarrollador integre formularios en su aplicación; la biblioteca de formularios es libre (MIT) y el diseñador visual tiene licencia comercial (B).
-Las aplicaciones propietarias en la nube son Qualtrics o SurveyMonkey (A); la recogida en campo sin conexión es la de KoboToolbox y ODK (C), y el motor de LimeSurvey es ExpressionScript (D).
+EXP: <b>Teoría.</b> <i>SurveyJS</i> es una <i>biblioteca JavaScript</i>, no una aplicación lista para usar. Ofrece componentes para que un desarrollador integre formularios en su propia aplicación. La biblioteca de formularios es libre (MIT); el diseñador visual tiene licencia comercial.
+
+<b>Por qué la B.</b> Biblioteca para integrar.
+
+<ul><li><b>A:</b> esas son Qualtrics y SurveyMonkey.</li><li><b>C:</b> esas son KoboToolbox y ODK.</li><li><b>D:</b> el motor de expresiones es ExpressionScript.</li></ul>
 
 ### 216
 Q: ¿Qué limitación tienen Google Forms y Microsoft Forms frente a LimeSurvey?
@@ -155,8 +220,15 @@ B) Solo pueden instalarse en servidores propios.
 C) Su lógica es limitada (saltos por sección), tienen pocos tipos de pregunta, no gestionan muestras ni cuotas y los datos residen en la nube del proveedor.
 D) No permiten preguntas cerradas.
 ANS: C
-EXP: Google Forms y Microsoft Forms son propietarias y muy sencillas: lógica limitada (saltos por sección), pocos tipos de pregunta, sin gestión de muestras ni cuotas, y con los datos en la nube del proveedor (C).
-No son de código abierto (A); funcionan en la nube del proveedor, no en servidores propios (B), y sí admiten preguntas cerradas (D).
+EXP: <b>Teoría.</b> <i>Google Forms y Microsoft Forms</i> son propietarias y <i>muy sencillas</i>:
+lógica limitada (saltos por sección);
+pocos tipos de pregunta;
+sin gestión de muestras ni cuotas;
+datos en la nube del proveedor.
+
+<b>Por qué la C.</b> Sus limitaciones.
+
+<ul><li><b>A:</b> son propietarias.</li><li><b>B:</b> funcionan en la nube del proveedor.</li><li><b>D:</b> sí admiten preguntas cerradas.</li></ul>
 
 ### 217
 Q: ¿Quién lidera el proyecto LimeSurvey desde 2007 y cuándo se constituyó la empresa LimeSurvey GmbH?
@@ -165,8 +237,14 @@ B) Richard Stallman; en 2003, en Boston.
 C) Jason Cleeland; en 2007, en Australia.
 D) Linus Torvalds; en 2012, en Helsinki.
 ANS: A
-EXP: El líder del proyecto desde 2007 es Carsten Schmitz, que creó además el servicio de alojamiento; LimeSurvey GmbH se constituyó en Hamburgo en 2015 (A).
-Stallman fundó la Free Software Foundation (B). Jason Cleeland fue el autor original de PHPSurveyor en 2003 (C), y Torvalds no tiene relación con el proyecto (D).
+EXP: <b>Teoría.</b> Historia del proyecto:
+2003: nace como PHPSurveyor (Jason Cleeland);
+2007: pasa a llamarse LimeSurvey; desde entonces lo lidera <i>Carsten Schmitz</i>, que creó el servicio de alojamiento LimeService, hoy Cloud;
+<i>2015</i>: se constituye <i>LimeSurvey GmbH en Hamburgo</i>.
+
+<b>Por qué la A.</b> Schmitz; Hamburgo, 2015.
+
+<ul><li><b>B:</b> Stallman fundó la FSF.</li><li><b>C:</b> Cleeland fue el autor original.</li><li><b>D:</b> Torvalds no tiene relación con el proyecto.</li></ul>
 
 ### 218
 Q: En LimeSurvey Cloud, ¿qué puede decidir el cliente sobre el almacenamiento de los datos?
@@ -175,8 +253,11 @@ B) El servidor de su propia universidad.
 C) La licencia del programa.
 D) La región donde se guardan los datos (Alemania, entre otras).
 ANS: D
-EXP: En LimeSurvey Cloud los servidores son de LimeSurvey GmbH, pero el cliente elige la región donde se guardan los datos, por ejemplo Alemania (D).
-Por eso no se guardan siempre en un mismo país (A). Usar el servidor propio corresponde a la edición Community (B), y la licencia no la elige el cliente (C).
+EXP: <b>Teoría.</b> En <i>LimeSurvey Cloud</i> los servidores son de LimeSurvey GmbH, pero <i>el cliente elige la región</i> donde se guardan los datos (Alemania, entre otras). En la edición Community, los datos están en el servidor de la propia organización.
+
+<b>Por qué la D.</b> La región.
+
+<ul><li><b>A:</b> el cliente sí elige la región.</li><li><b>B:</b> el servidor propio corresponde a la edición Community.</li><li><b>C:</b> la licencia no la elige el cliente.</li></ul>
 
 ### 219
 Q: ¿Qué diferencia hay entre la edición Community y Cloud en cuanto a los complementos (plugins) de terceros?
@@ -185,8 +266,13 @@ B) En Community se instalan libremente; en Cloud, solo los que instale el provee
 C) En Cloud se instalan libremente; en Community, no.
 D) Los complementos solo funcionan en la versión 2.x.
 ANS: B
-EXP: En la edición Community la organización puede instalar libremente complementos de terceros; en Cloud, solo los que el proveedor instale a petición del cliente (B).
-Por eso ambas admiten complementos, con distinto grado de libertad (A, C), y existen en todas las versiones actuales (D).
+EXP: <b>Teoría.</b> Complementos de terceros:
+<i>Community</i>: <i>se instalan libremente</i>, porque el servidor es de la organización;
+<i>Cloud</i>: <i>solo los que instale el proveedor</i>, a petición del cliente.
+
+<b>Por qué la B.</b> Libremente frente a a petición.
+
+<ul><li><b>A:</b> las dos ediciones admiten complementos.</li><li><b>C:</b> es al revés.</li><li><b>D:</b> existen en las versiones actuales.</li></ul>
 
 ### 220
 Q: ¿Cuál de los siguientes NO es un servidor web con el que puede funcionar LimeSurvey?
@@ -195,8 +281,14 @@ B) nginx.
 C) MariaDB.
 D) IIS.
 ANS: C
-EXP: MariaDB es una base de datos relacional, no un servidor web. LimeSurvey se sirve con Apache, nginx o IIS en Windows (C).
-Apache (A), nginx (B) e IIS (D) sí son servidores web admitidos; MariaDB es una de las bases de datos admitidas, junto con MySQL, PostgreSQL y Microsoft SQL Server.
+EXP: <b>Teoría.</b> En el servidor, LimeSurvey necesita una pila de tres piezas, normalmente LAMP:
+<i>servidor web</i>: <i>Apache, nginx o IIS</i> (en Windows);
+<i>PHP</i>: el lenguaje del programa;
+<i>base de datos</i>: MySQL, <i>MariaDB</i>, PostgreSQL o Microsoft SQL Server.
+
+<b>Por qué la C.</b> MariaDB es una base de datos.
+
+<ul><li><b>A:</b> Apache es un servidor web.</li><li><b>B:</b> nginx también.</li><li><b>D:</b> IIS también, en Windows.</li></ul>
 
 ### 221
 Q: ¿Qué versión mínima de PHP exige LimeSurvey 7.x?
@@ -205,8 +297,14 @@ B) 5.6.
 C) 7.0.
 D) 7.4.
 ANS: A
-EXP: LimeSurvey 7.x exige PHP 8.1 o superior; la línea 6.x admitía desde PHP 7.4 hasta 8.3 (A).
-5.6 (B) y 7.0 (C) son versiones antiguas que no admite ninguna de las dos líneas, y 7.4 es el mínimo de la 6.x, no de la 7.x (D).
+EXP: <b>Teoría.</b> Versión de PHP exigida:
+6.x: <i>7.4 o superior</i>, hasta 8.3;
+<i>7.x</i>: <i>8.1 o superior</i>.
+La línea actual exige un PHP más moderno.
+
+<b>Por qué la A.</b> 8.1.
+
+<ul><li><b>B:</b> 5.6 es demasiado antigua.</li><li><b>C:</b> 7.0 también.</li><li><b>D:</b> 7.4 es el mínimo de la 6.x.</li></ul>
 
 ### 222
 Q: ¿Para qué función de LimeSurvey es útil la extensión opcional Sodium de PHP?
@@ -215,8 +313,15 @@ B) Para leer los correos rebotados.
 C) Para la ordenación alfabética según el idioma.
 D) Para el cifrado de datos personales; sin ella se usa una implementación mucho más lenta.
 ANS: D
-EXP: Sodium se usa en el cifrado de datos personales; sin ella, LimeSurvey recurre a una implementación mucho más lenta (D).
-Las imágenes CAPTCHA requieren GD con FreeType (A); la lectura de rebotes, IMAP (B), y la ordenación alfabética correcta, Intl (C).
+EXP: <b>Teoría.</b> Extensiones de PHP y su uso:
+GD con FreeType: imágenes CAPTCHA y gráficos;
+IMAP: correos rebotados;
+<i>Sodium</i>: <i>cifrado de datos personales</i>; sin ella se usa una implementación mucho más lenta;
+Intl: ordenación alfabética según el idioma.
+
+<b>Por qué la D.</b> Cifrado.
+
+<ul><li><b>A:</b> el CAPTCHA usa GD.</li><li><b>B:</b> los rebotes usan IMAP.</li><li><b>C:</b> la ordenación usa Intl.</li></ul>
 
 ### 223
 Q: Al crear la base de datos de LimeSurvey en MySQL o MariaDB, ¿qué juego de caracteres se indica?
@@ -225,8 +330,11 @@ B) utf8mb4.
 C) ASCII.
 D) ISO-8859-15.
 ANS: B
-EXP: La base de datos se crea en MySQL/MariaDB con el juego de caracteres utf8mb4, y se crea un usuario con privilegios sobre ella (B).
-latin1 (A), ASCII (C) e ISO-8859-15 (D) no son los indicados: no cubren todos los caracteres que pueden aparecer en encuestas multilingües.
+EXP: <b>Teoría.</b> Uno de los pasos de la instalación es <i>crear la base de datos</i> en MySQL o MariaDB <i>con el juego de caracteres utf8mb4</i>, junto con un usuario que tenga privilegios sobre ella.
+
+<b>Por qué la B.</b> utf8mb4.
+
+<ul><li><b>A:</b> latin1 no es el que se indica.</li><li><b>C:</b> ASCII tampoco.</li><li><b>D:</b> ISO-8859-15 tampoco.</li></ul>
 
 ### 224
 Q: Tras instalar LimeSurvey sin cambiar las credenciales en el instalador, ¿cómo se entra en la administración?
@@ -235,8 +343,11 @@ B) Solo con LDAP.
 C) Con la URL de instalación seguida de /admin, usuario admin y contraseña password, que deben cambiarse de inmediato.
 D) Con el código de acceso de un participante.
 ANS: C
-EXP: La administración está en la URL de instalación seguida de /admin; si no se cambian en el instalador, las credenciales iniciales son admin y password, que deben cambiarse de inmediato (C).
-No existe una ruta /config de acceso (A). La autenticación con LDAP es opcional (B), y los códigos de acceso sirven a los encuestados, no a los administradores (D).
+EXP: <b>Teoría.</b> La administración está en la <i>URL de instalación seguida de /admin</i>. Si no se cambian en el instalador, las credenciales iniciales son <i>admin / password</i>, y hay que <i>cambiarlas de inmediato</i>.
+
+<b>Por qué la C.</b> /admin con admin/password.
+
+<ul><li><b>A:</b> la configuración está en config.php, no en una ruta /config.</li><li><b>B:</b> LDAP es opcional.</li><li><b>D:</b> los códigos de acceso son para los encuestados.</li></ul>
 
 ### 225
 Q: ¿Qué prefijo llevan por defecto los nombres de las tablas de LimeSurvey en la base de datos?
@@ -245,5 +356,8 @@ B) ls_
 C) survey_
 D) tbl_
 ANS: A
-EXP: Los nombres de las tablas llevan un prefijo configurable, por defecto lime_; por ejemplo, la tabla de respuestas lime_survey_&lt;SID&gt; hasta la versión 6 (A).
-ls_ (B), survey_ (C) y tbl_ (D) no son el prefijo por defecto, aunque podrían configurarse durante la instalación.
+EXP: <b>Teoría.</b> Los nombres de las tablas llevan un <i>prefijo configurable, por defecto lime_</i>. Por ejemplo, la tabla de respuestas se llama lime_survey_&lt;SID&gt; hasta la versión 6 y lime_responses_&lt;SID&gt; en la 7.
+
+<b>Por qué la A.</b> lime_.
+
+<ul><li><b>B:</b> ls_ no es el prefijo por defecto.</li><li><b>C:</b> survey_ tampoco.</li><li><b>D:</b> tbl_ tampoco.</li></ul>

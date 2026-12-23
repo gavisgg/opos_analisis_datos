@@ -5,8 +5,11 @@ B) La protección de datos desde el diseño y por defecto.
 C) La portabilidad.
 D) La certificación.
 ANS: B
-EXP: Se integran garantías al determinar los medios del tratamiento, para aplicar la minimización: artículo 25 del RGPD (B).
-La consulta previa (A) se hace a la autoridad cuando subsiste un alto riesgo; la portabilidad (C) es un derecho del interesado; la certificación (D) es voluntaria.
+EXP: <b>Teoría.</b> <i>Protección de datos desde el diseño y por defecto</i> (art. 25 RGPD): al determinar los medios y durante el tratamiento, el responsable integra medidas técnicas y organizativas (minimización, seudonimización) y configura los sistemas para que, por defecto, solo se traten los datos necesarios para cada fin.
+
+<b>Por qué la B.</b> Prescindir de la IP y la hora al diseñar la encuesta es minimizar desde el diseño.
+
+<ul><li><b>A:</b> la consulta previa se hace a la autoridad ante un alto riesgo no mitigable.</li><li><b>C:</b> la portabilidad es un derecho del interesado.</li><li><b>D:</b> la certificación es un mecanismo voluntario.</li></ul>
 
 ### 152
 Q: ¿A quién se exime, en principio, de llevar el registro de actividades de tratamiento, según el artículo 30.5 del RGPD?
@@ -15,8 +18,11 @@ B) A todas las administraciones públicas.
 C) A las organizaciones con delegado de protección de datos.
 D) A las entidades que solo tratan datos en papel.
 ANS: A
-EXP: La excepción exige menos de 250 empleados y que no concurra ninguna de las circunstancias citadas (A); en la práctica casi nadie queda exento.
-Las administraciones (B) tienen incluso una obligación reforzada, el inventario público; tener delegado (C) no exime, y además hay que comunicarle los cambios del registro; el soporte en papel (D) no es causa de exención.
+EXP: <b>Teoría.</b> Artículo 30.5 RGPD: no llevan registro de actividades las organizaciones de <i>menos de 250 empleados</i>, salvo que el tratamiento pueda entrañar riesgo, no sea ocasional o incluya categorías especiales o datos penales. En la práctica casi nadie queda exento. Las Administraciones deben además publicar un inventario.
+
+<b>Por qué la A.</b> Menos de 250 y ninguna de las circunstancias.
+
+<ul><li><b>B:</b> las Administraciones tienen una obligación reforzada (inventario público).</li><li><b>C:</b> tener DPD no exime.</li><li><b>D:</b> el soporte en papel no exime.</li></ul>
 
 ### 153
 Q: ¿A quién debe comunicarse cualquier adición, modificación o exclusión en el contenido del registro de actividades?
@@ -25,8 +31,11 @@ B) Al Defensor del Pueblo.
 C) A la Agencia, en diez días.
 D) Al delegado de protección de datos, si se ha designado.
 ANS: D
-EXP: Lo dispone el artículo 31.1 de la LO 3/2018 (D).
-No hay que avisar a los afectados (A) ni al Defensor del Pueblo, que recibe las actuaciones sobre entidades del artículo 77 (B); los diez días a la Agencia (C) son para comunicar la designación o el cese del delegado.
+EXP: <b>Teoría.</b> Artículo 31.1 LOPDGDD: responsables y encargados comunican al <i>DPD</i>, si lo hay, cualquier <i>adición, modificación o exclusión</i> en el registro de actividades. Así el delegado puede supervisar el cumplimiento.
+
+<b>Por qué la D.</b> Al delegado de protección de datos.
+
+<ul><li><b>A:</b> no hay que avisar a los afectados.</li><li><b>B:</b> el Defensor del Pueblo recibe las resoluciones del artículo 77.</li><li><b>C:</b> los diez días a la Agencia son para la designación o el cese del DPD.</li></ul>
 
 ### 154
 Q: Durante el bloqueo, ¿para qué pueden usarse los datos?
@@ -35,8 +44,11 @@ B) Para atender nuevas solicitudes comerciales.
 C) Solo para ponerlos a disposición de jueces, Ministerio Fiscal o administraciones competentes, para exigir posibles responsabilidades.
 D) Para cualquier fin compatible.
 ANS: C
-EXP: El artículo 32.2 limita el uso a esa puesta a disposición y solo durante el plazo de prescripción (C).
-No pueden tratarse para ninguna finalidad distinta (art. 32.3), lo que excluye las estadísticas (A), los fines comerciales (B) y otros fines, aunque fueran compatibles (D).
+EXP: <b>Teoría.</b> Bloqueo (art. 32 LOPDGDD): durante el bloqueo, los datos solo pueden ponerse a disposición de <i>jueces, Ministerio Fiscal y Administraciones competentes</i> para exigir posibles responsabilidades derivadas del tratamiento, y solo durante su plazo de prescripción. El 32.3 prohíbe tratarlos para <i>cualquier otra finalidad</i>.
+
+<b>Por qué la C.</b> Es el único uso permitido.
+
+<ul><li><b>A:</b> las estadísticas son otra finalidad.</li><li><b>B:</b> los fines comerciales también.</li><li><b>D:</b> ni siquiera los fines compatibles.</li></ul>
 
 ### 155
 Q: ¿Qué debe hacerse si el sistema informático no permite el bloqueo de los datos o este exige un esfuerzo desproporcionado?
@@ -45,8 +57,11 @@ B) Destruirlos de inmediato.
 C) Mantenerlos en uso normal.
 D) Publicarlos de forma anonimizada.
 ANS: A
-EXP: El artículo 32.4 prevé ese copiado seguro con evidencia digital (A).
-Destruirlos (B) impediría exigir responsabilidades; mantenerlos en uso (C) incumple la obligación; la publicación (D) no guarda relación con el bloqueo.
+EXP: <b>Teoría.</b> Artículo 32.4 LOPDGDD: si el sistema no permite bloquear o exige un esfuerzo desproporcionado, se hace un <i>copiado seguro</i> de la información, de modo que conste evidencia digital o de otra naturaleza que acredite su <i>autenticidad</i>, la <i>fecha del bloqueo</i> y la <i>no manipulación</i> durante el bloqueo.
+
+<b>Por qué la A.</b> Copiado seguro con evidencia.
+
+<ul><li><b>B:</b> destruirlos impediría exigir responsabilidades.</li><li><b>C:</b> mantenerlos en uso incumple el bloqueo.</li><li><b>D:</b> publicarlos no tiene relación con el bloqueo.</li></ul>
 
 ### 156
 Q: ¿Cuál es la norma que regula actualmente el Esquema Nacional de Seguridad?
@@ -55,8 +70,11 @@ B) El Real Decreto 311/2022.
 C) El Real Decreto 389/2021.
 D) La Ley 11/2023.
 ANS: B
-EXP: El ENS vigente se regula en el Real Decreto 311/2022, de 3 de mayo (B).
-El Real Decreto 3/2010 (A) es el anterior, sustituido por aquel; el 389/2021 (C) aprueba el Estatuto de la Agencia; la Ley 11/2023 (D) modificó la LO 3/2018.
+EXP: <b>Teoría.</b> El <i>Esquema Nacional de Seguridad</i> vigente se regula en el <i>RD 311/2022</i>, de 3 de mayo, que sustituyó al RD 3/2010. La DA 1.ª LOPDGDD obliga a los sujetos del artículo 77.1, como las universidades públicas, a aplicar sus medidas.
+
+<b>Por qué la B.</b> RD 311/2022.
+
+<ul><li><b>A:</b> el RD 3/2010 es el anterior.</li><li><b>C:</b> el RD 389/2021 aprueba el Estatuto de la Agencia.</li><li><b>D:</b> la Ley 11/2023 modificó la LO 3/2018.</li></ul>
 
 ### 157
 Q: Un ataque informático cifra durante dos días la base de datos de matrícula, sin que conste extracción de datos. ¿De qué tipo de brecha se trata principalmente?
@@ -65,8 +83,11 @@ B) De confidencialidad.
 C) De exactitud.
 D) De disponibilidad.
 ANS: D
-EXP: La pérdida de acceso, aunque sea temporal, es una brecha de disponibilidad (D).
-Sí es brecha (A), porque no hace falta acceso de terceros; la confidencialidad (B) exigiría acceso o comunicación no autorizados; «de exactitud» (C) no es una de las clases, que son confidencialidad, integridad y disponibilidad.
+EXP: <b>Teoría.</b> Las brechas se clasifican por la dimensión de seguridad afectada: <i>confidencialidad</i> (acceso o comunicación no autorizados), <i>integridad</i> (alteración) y <i>disponibilidad</i> (pérdida de acceso, aunque sea temporal). Un ransomware que impide usar los datos es brecha aunque nadie los extraiga.
+
+<b>Por qué la D.</b> Dos días sin acceso: disponibilidad.
+
+<ul><li><b>A:</b> no hace falta acceso de terceros para que haya brecha.</li><li><b>B:</b> no consta acceso ni extracción.</li><li><b>C:</b> «exactitud» no es una de las tres clases.</li></ul>
 
 ### 158
 Q: ¿Qué debe hacer el encargado del tratamiento que tiene conocimiento de una brecha?
@@ -75,8 +96,11 @@ B) Resolverla y guardar silencio si no es grave.
 C) Notificarla sin dilación indebida al responsable.
 D) Esperar a la auditoría anual.
 ANS: C
-EXP: El artículo 33.2 del RGPD obliga al encargado a avisar sin dilación indebida al responsable (C); no hacerlo es infracción grave.
-La comunicación a los afectados (A) corresponde al responsable; no puede callarla (B) ni aplazarla (D).
+EXP: <b>Teoría.</b> Artículo 33.2 RGPD: el <i>encargado</i> notifica <i>sin dilación indebida al responsable</i> las brechas de que tenga conocimiento. Es el responsable quien valora y notifica a la autoridad y, si hay alto riesgo, a los afectados. Que el encargado no avise es infracción grave.
+
+<b>Por qué la C.</b> Aviso inmediato al responsable.
+
+<ul><li><b>A:</b> comunicar a los afectados corresponde al responsable.</li><li><b>B:</b> no puede callarla.</li><li><b>D:</b> no puede aplazarla.</li></ul>
 
 ### 159
 Q: Una brecha en la que es improbable cualquier riesgo para las personas:
@@ -85,8 +109,11 @@ B) no exige ninguna actuación.
 C) debe comunicarse a los afectados.
 D) debe notificarse a la autoridad en 72 horas en todo caso.
 ANS: A
-EXP: El responsable documentará cualquier brecha, se notifique o no (art. 33.5 RGPD) (A).
-Por ello no es cierto que no exija nada (B); la comunicación a los afectados (C) requiere alto riesgo; la notificación (D) se excluye precisamente cuando el riesgo es improbable.
+EXP: <b>Teoría.</b> Toda brecha se <i>documenta</i> (art. 33.5 RGPD): hechos, efectos y medidas, para que la autoridad pueda verificar el cumplimiento. Luego se gradúa: riesgo improbable → no se notifica; riesgo → autoridad en 72 h; alto riesgo → también afectados.
+
+<b>Por qué la A.</b> Se documenta aunque no se notifique.
+
+<ul><li><b>B:</b> sí exige actuación: documentarla.</li><li><b>C:</b> la comunicación a afectados requiere alto riesgo.</li><li><b>D:</b> precisamente se excluye la notificación si el riesgo es improbable.</li></ul>
 
 ### 160
 Q: ¿Cuál de los siguientes contenidos es obligatorio en una evaluación de impacto?
@@ -95,8 +122,11 @@ B) La evaluación de la necesidad y proporcionalidad de las operaciones respecto
 C) La aprobación del Consejo de Gobierno.
 D) El consentimiento de los representantes sindicales.
 ANS: B
-EXP: El artículo 35.7 del RGPD exige descripción de las operaciones y fines, evaluación de necesidad y proporcionalidad, evaluación de riesgos y medidas previstas (B).
-El presupuesto (A), la aprobación del órgano de gobierno (C) y el consentimiento sindical (D) no forman parte del contenido mínimo.
+EXP: <b>Teoría.</b> Contenido mínimo de la EIPD (art. 35.7 RGPD): descripción de las operaciones y sus fines; <i>evaluación de la necesidad y proporcionalidad</i>; evaluación de los riesgos para los derechos y libertades; y medidas previstas para afrontarlos.
+
+<b>Por qué la B.</b> Necesidad y proporcionalidad es uno de los cuatro contenidos.
+
+<ul><li><b>A:</b> el presupuesto no forma parte.</li><li><b>C:</b> la aprobación del órgano de gobierno tampoco.</li><li><b>D:</b> el consentimiento sindical tampoco.</li></ul>
 
 ### 161
 Q: ¿Qué plazo máximo, incluida la prórroga, tiene la autoridad de control para asesorar por escrito en una consulta previa?
@@ -105,8 +135,11 @@ B) Seis semanas.
 C) Seis meses.
 D) Catorce semanas.
 ANS: D
-EXP: El plazo es de ocho semanas, prorrogable seis más: 14 en total (D).
-Ocho (A) es el plazo sin prórroga; seis (B), solo la prórroga; seis meses (C) es el plazo de otros procedimientos de la Agencia.
+EXP: <b>Teoría.</b> Consulta previa (art. 36 RGPD): la autoridad asesora por escrito en <i>ocho semanas</i>, prorrogables <i>seis</i> por complejidad.
+
+<b>Resolución (→ D).</b> \( 8 + 6 = 14 \) semanas como máximo.
+
+<ul><li><b>A:</b> ocho es el plazo sin prórroga.</li><li><b>B:</b> seis es solo la prórroga.</li><li><b>C:</b> seis meses es de otros procedimientos.</li></ul>
 
 ### 162
 Q: ¿Puede un departamento de la universidad ordenar al delegado de protección de datos el sentido de sus informes?
@@ -115,8 +148,11 @@ B) Sí, cuando el delegado es personal laboral.
 C) No: no recibe instrucciones en el desempeño de sus funciones y rinde cuentas al más alto nivel jerárquico.
 D) No, porque el delegado debe ser siempre externo.
 ANS: C
-EXP: El artículo 38.3 del RGPD garantiza su independencia (C).
-La jerarquía (A) o el tipo de vínculo (B) no permiten darle instrucciones; puede pertenecer a la plantilla o prestar servicios por contrato (D).
+EXP: <b>Teoría.</b> Independencia del DPD (art. 38 RGPD): <i>no recibe instrucciones</i> sobre el desempeño de sus funciones, no puede ser destituido ni sancionado por desempeñarlas y <i>rinde cuentas al más alto nivel jerárquico</i>. Puede ser de plantilla o externo.
+
+<b>Por qué la C.</b> Nadie puede dictarle el sentido de sus informes.
+
+<ul><li><b>A:</b> la jerarquía no permite darle instrucciones.</li><li><b>B:</b> el tipo de vínculo tampoco.</li><li><b>D:</b> puede pertenecer a la plantilla.</li></ul>
 
 ### 163
 Q: Un afectado acude al delegado de protección de datos antes de reclamar ante la Agencia. ¿En qué plazo máximo debe comunicarle el delegado la decisión adoptada?
@@ -125,8 +161,11 @@ B) Un mes.
 C) Diez días.
 D) Seis meses.
 ANS: A
-EXP: El artículo 37.1 fija un máximo de dos meses desde la recepción de la reclamación (A).
-Un mes (B) es el plazo cuando es la Agencia quien remite la reclamación al delegado; diez días (C), el de comunicar su designación; seis meses (D), el del procedimiento por falta de atención de derechos.
+EXP: <b>Teoría.</b> Artículo 37 LOPDGDD: si el afectado acude voluntariamente al DPD, este le comunica la decisión en <i>dos meses</i> como máximo. Si es la AEPD quien le remite la reclamación, el DPD responde en <i>un mes</i>.
+
+<b>Por qué la A.</b> Dos meses.
+
+<ul><li><b>B:</b> un mes es cuando remite la Agencia.</li><li><b>C:</b> diez días es para comunicar su designación.</li><li><b>D:</b> seis meses es el procedimiento de derechos de la Agencia.</li></ul>
 
 ### 164
 Q: ¿Cuándo puede ser removido o sancionado el delegado de protección de datos integrado en la organización por el desempeño de sus funciones?
@@ -135,8 +174,11 @@ B) Solo si incurre en dolo o negligencia grave.
 C) Libremente, al ser un puesto de confianza.
 D) Cada dos años.
 ANS: B
-EXP: El artículo 36.2 garantiza su indemnidad salvo dolo o negligencia grave (B).
-Discrepar de la dirección (A) forma parte de su función; no es un cargo de libre remoción (C) ni hay un plazo de cese bienal (D).
+EXP: <b>Teoría.</b> Artículo 36.2 LOPDGDD: el DPD de plantilla no puede ser removido ni sancionado por el desempeño de sus funciones <i>salvo dolo o negligencia grave</i>. Esa indemnidad protege su independencia, también cuando discrepa de la dirección.
+
+<b>Por qué la B.</b> Solo por dolo o negligencia grave.
+
+<ul><li><b>A:</b> discrepar forma parte de su función.</li><li><b>C:</b> no es un cargo de libre remoción.</li><li><b>D:</b> no hay cese bienal.</li></ul>
 
 ### 165
 Q: ¿Es obligatorio que el delegado de protección de datos tenga una certificación?
@@ -145,8 +187,11 @@ B) Sí, expedida por ENAC.
 C) Sí, en las universidades públicas.
 D) No: es un medio voluntario de demostrar la cualificación.
 ANS: D
-EXP: El artículo 35 prevé mecanismos voluntarios de certificación, que tendrán en cuenta la titulación universitaria (D).
-La Agencia no expide un título obligatorio (A); ENAC acredita a las entidades de certificación (B); no hay regla especial para las universidades (C).
+EXP: <b>Teoría.</b> Artículo 35 LOPDGDD: el DPD debe tener <i>conocimientos especializados</i> del Derecho y la práctica en protección de datos. Puede demostrarlos, entre otros medios, mediante <i>mecanismos voluntarios de certificación</i>, que tendrán en cuenta la titulación universitaria. La certificación no es obligatoria.
+
+<b>Por qué la D.</b> Es voluntaria.
+
+<ul><li><b>A:</b> la Agencia no expide un título obligatorio.</li><li><b>B:</b> ENAC acredita a las entidades certificadoras.</li><li><b>C:</b> no hay regla especial para universidades.</li></ul>
 
 ### 166
 Q: ¿Qué característica tienen los códigos de conducta en la LO 3/2018?
@@ -155,8 +200,11 @@ B) Son obligatorios para todo el sector.
 C) Solo pueden promoverlos empresas privadas.
 D) Los aprueba el Ministerio de Justicia.
 ANS: A
-EXP: Son instrumentos de autorregulación vinculantes para los adheridos (A).
-No obligan a quien no se adhiere (B); también pueden promoverlos los responsables del artículo 77.1, como las universidades públicas (C); los aprueba la Agencia o la autoridad autonómica competente (D).
+EXP: <b>Teoría.</b> <i>Códigos de conducta</i> (art. 38 LOPDGDD; art. 40 RGPD): instrumentos de <i>autorregulación</i> vinculantes para quienes se adhieren. Pueden promoverlos asociaciones y organismos de un sector y también los sujetos del artículo 77.1. Los aprueba la AEPD o la autoridad autonómica competente.
+
+<b>Por qué la A.</b> Vinculan a los adheridos.
+
+<ul><li><b>B:</b> no obligan a quien no se adhiere.</li><li><b>C:</b> también pueden promoverlos entes públicos.</li><li><b>D:</b> los aprueba la autoridad de control.</li></ul>
 
 ### 167
 Q: En la escala de instrumentos de las transferencias internacionales, ¿qué se utiliza si no existe decisión de adecuación para el país de destino?
@@ -165,8 +213,11 @@ B) La mera buena fe del destinatario.
 C) Garantías adecuadas, como las cláusulas contractuales tipo o las normas corporativas vinculantes.
 D) La autorización del delegado de protección de datos.
 ANS: C
-EXP: El segundo peldaño del Capítulo V del RGPD son las garantías adecuadas, y solo en su defecto se acude a las excepciones (C).
-No hay prohibición absoluta (A); la buena fe (B) no es una garantía; el delegado (D) no autoriza transferencias.
+EXP: <b>Teoría.</b> Escala del Capítulo V RGPD: 1) <i>decisión de adecuación</i>; 2) en su defecto, <i>garantías adecuadas</i> (cláusulas contractuales tipo, normas corporativas vinculantes, códigos o certificaciones…); 3) solo en último término, las <i>excepciones</i> del artículo 49.
+
+<b>Por qué la C.</b> Sin adecuación, se acude a garantías adecuadas.
+
+<ul><li><b>A:</b> no hay prohibición absoluta.</li><li><b>B:</b> la buena fe no es una garantía.</li><li><b>D:</b> el DPD no autoriza transferencias.</li></ul>
 
 ### 168
 Q: Una universidad pública quiere fundar una transferencia a un país sin decisión de adecuación en un memorando de entendimiento con una universidad pública de ese país. ¿Qué exige la LO 3/2018?
@@ -175,8 +226,11 @@ B) La autorización previa de la autoridad de protección de datos.
 C) Un acuerdo del Consejo de Ministros.
 D) Nada, por ser ambas entidades públicas.
 ANS: B
-EXP: El artículo 42.1.b) exige autorización previa para las transferencias de los sujetos del artículo 77.1 fundadas en acuerdos no normativos, incluidos los memorandos (B).
-Informar a los afectados (A) no basta; el Consejo de Ministros (C) no interviene; la naturaleza pública de las partes (D) no exime.
+EXP: <b>Teoría.</b> Artículo 42 LOPDGDD: requieren <i>autorización previa</i> de la autoridad de protección de datos, entre otras, las transferencias basadas en cláusulas contractuales no tipo y, para los sujetos del artículo 77.1, las fundadas en <i>acuerdos no normativos</i>, incluidos los <i>memorandos de entendimiento</i>. El procedimiento puede durar hasta nueve meses.
+
+<b>Por qué la B.</b> Autorización previa de la autoridad.
+
+<ul><li><b>A:</b> informar no basta.</li><li><b>C:</b> el Consejo de Ministros no interviene.</li><li><b>D:</b> el carácter público de las partes no exime.</li></ul>
 
 ### 169
 Q: ¿A través de qué ministerio se relaciona la Agencia Española de Protección de Datos con el Gobierno?
@@ -185,8 +239,11 @@ B) El del Interior.
 C) El de Hacienda.
 D) El de Justicia.
 ANS: D
-EXP: El artículo 44 establece la relación a través del Ministerio de Justicia (D).
-Las opciones (A), (B) y (C) citan ministerios que no tienen atribuida esa relación, que en todo caso no resta independencia a la Agencia.
+EXP: <b>Teoría.</b> Artículo 44 LOPDGDD: la AEPD es autoridad administrativa independiente que se relaciona con el Gobierno a través del <i>Ministerio de Justicia</i>. Esa relación no supone dependencia jerárquica.
+
+<b>Por qué la D.</b> Ministerio de Justicia.
+
+<ul><li><b>A:</b> Universidades no tiene esa relación.</li><li><b>B:</b> Interior tampoco.</li><li><b>C:</b> Hacienda tampoco.</li></ul>
 
 ### 170
 Q: ¿Qué mayoría exige, en primera votación, la ratificación parlamentaria de la persona propuesta para la Presidencia de la Agencia?
@@ -195,8 +252,11 @@ B) Mayoría simple del Pleno del Congreso.
 C) Dos tercios del Senado.
 D) Unanimidad de la Comisión de Justicia.
 ANS: A
-EXP: Tres quintos en primera votación o mayoría absoluta en segunda, con votos de al menos dos grupos parlamentarios (A).
-No decide el Pleno por mayoría simple (B), ni interviene el Senado (C), ni se exige unanimidad (D).
+EXP: <b>Teoría.</b> Presidencia de la AEPD (art. 48): la propone el Gobierno y la ratifica la <i>Comisión de Justicia del Congreso</i>: por <i>tres quintos</i> en primera votación o, si no, por mayoría absoluta en segunda con votos de al menos dos grupos parlamentarios. Mandato de cinco años renovable.
+
+<b>Por qué la A.</b> Tres quintos de la Comisión de Justicia.
+
+<ul><li><b>B:</b> no decide el Pleno por mayoría simple.</li><li><b>C:</b> el Senado no interviene.</li><li><b>D:</b> no se exige unanimidad.</li></ul>
 
 ### 171
 Q: ¿Ante qué órgano judicial se recurren las resoluciones de la Presidencia de la Agencia Española de Protección de Datos?
@@ -205,8 +265,11 @@ B) Los Juzgados Centrales de lo Contencioso-administrativo.
 C) La Sala de lo Contencioso-administrativo de la Audiencia Nacional.
 D) El Tribunal Constitucional.
 ANS: C
-EXP: Ponen fin a la vía administrativa y son recurribles directamente ante la Audiencia Nacional (C).
-Ni el Tribunal Superior de Justicia (A) ni los Juzgados Centrales (B) son los designados por el artículo 48; el Tribunal Constitucional (D) no conoce de recursos contencioso-administrativos.
+EXP: <b>Teoría.</b> Las resoluciones de la Presidencia de la AEPD <i>ponen fin a la vía administrativa</i> y son recurribles directamente ante la <i>Sala de lo Contencioso-administrativo de la Audiencia Nacional</i> (art. 48).
+
+<b>Por qué la C.</b> Audiencia Nacional.
+
+<ul><li><b>A:</b> el TSJ de Madrid no es el órgano designado.</li><li><b>B:</b> los Juzgados Centrales tampoco.</li><li><b>D:</b> el Tribunal Constitucional no conoce recursos contencioso-administrativos.</li></ul>
 
 ### 172
 Q: ¿Qué representante relacionado con las universidades forma parte del Consejo Consultivo de la Agencia?
@@ -215,8 +278,11 @@ B) Un experto propuesto por la Conferencia de Rectores de las Universidades Espa
 C) Un representante de cada universidad pública.
 D) Ninguno.
 ANS: B
-EXP: El artículo 49 incluye un experto propuesto por la CRUE (B).
-No hay un rector elegido por el Congreso (A), que designa a un diputado; tampoco una representación por universidad (C); la (D) contradice el artículo.
+EXP: <b>Teoría.</b> El <i>Consejo Consultivo</i> de la AEPD (art. 49) asesora a la Presidencia; se reúne al menos semestralmente y sus informes no son vinculantes. Lo integran, entre otros, un diputado, un senador y un <i>experto propuesto por la CRUE</i> (Conferencia de Rectores de las Universidades Españolas).
+
+<b>Por qué la B.</b> Experto propuesto por la CRUE.
+
+<ul><li><b>A:</b> el Congreso designa a un diputado, no a un rector.</li><li><b>C:</b> no hay un representante por universidad.</li><li><b>D:</b> contradice el artículo 49.</li></ul>
 
 ### 173
 Q: ¿Desde cuándo son obligatorias las circulares de la Agencia?
@@ -225,8 +291,11 @@ B) Desde que las ratifica el Congreso.
 C) A los seis meses de su aprobación.
 D) Una vez publicadas en el BOE.
 ANS: D
-EXP: El artículo 55 las declara obligatorias una vez publicadas en el BOE (D).
-No basta la firma (A), no necesitan ratificación parlamentaria (B) ni hay un plazo diferido de seis meses (C).
+EXP: <b>Teoría.</b> Artículo 55 LOPDGDD: la Presidencia de la AEPD puede dictar <i>circulares</i> que fijan criterios de actuación; son <i>obligatorias una vez publicadas en el BOE</i>.
+
+<b>Por qué la D.</b> Desde su publicación en el BOE.
+
+<ul><li><b>A:</b> la firma no basta.</li><li><b>B:</b> no necesitan ratificación parlamentaria.</li><li><b>C:</b> no hay plazo diferido de seis meses.</li></ul>
 
 ### 174
 Q: ¿Cuánto pueden durar, como máximo, las actuaciones previas de investigación de la Agencia?
@@ -235,8 +304,11 @@ B) Doce meses.
 C) Seis meses.
 D) Tres meses.
 ANS: A
-EXP: El artículo 67.2, tras la Ley 11/2023, fija dieciocho meses (A).
-Doce (B) era el plazo anterior a la reforma y es hoy la duración máxima del procedimiento sancionador; seis (C) corresponde a los procedimientos de derechos y de apercibimiento; tres (D), a la decisión de admisión a trámite.
+EXP: <b>Teoría.</b> Plazos de la AEPD tras la Ley 11/2023: admisión a trámite, <i>3 meses</i>; derechos y apercibimiento, <i>6</i>; sancionador, <i>12</i>; actuaciones previas de investigación, <i>18 meses</i> (art. 67.2).
+
+<b>Por qué la A.</b> Dieciocho meses.
+
+<ul><li><b>B:</b> doce era el plazo anterior y hoy es el del sancionador.</li><li><b>C:</b> seis es el de derechos y apercibimiento.</li><li><b>D:</b> tres es el de admisión a trámite.</li></ul>
 
 ### 175
 Q: ¿Qué sucede si la Agencia no notifica en tres meses su decisión sobre la admisión a trámite de una reclamación?
@@ -245,5 +317,8 @@ B) Se entiende estimada.
 C) Se entiende que prosigue la tramitación.
 D) Debe presentarse de nuevo.
 ANS: C
-EXP: El artículo 65 prevé que, sin notificación en ese plazo, prosigue la tramitación (C).
-No equivale a archivo (A) ni a estimación (B), efecto que se reserva a los seis meses del procedimiento de derechos; no hay que repetir la reclamación (D).
+EXP: <b>Teoría.</b> Artículo 65 LOPDGDD: la Agencia decide sobre la <i>admisión a trámite</i> de una reclamación en <i>tres meses</i>. Si no notifica en ese plazo, se entiende que <i>prosigue la tramitación</i>. Distinto del procedimiento de derechos, donde el silencio a los seis meses es estimatorio.
+
+<b>Por qué la C.</b> El silencio equivale a admisión: la tramitación sigue.
+
+<ul><li><b>A:</b> no equivale a archivo.</li><li><b>B:</b> la estimación es efecto del procedimiento de derechos.</li><li><b>D:</b> no hay que repetir la reclamación.</li></ul>

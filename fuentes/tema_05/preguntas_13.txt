@@ -5,8 +5,14 @@ B) SQL/DS en 1981 y DB2 en 1983.
 C) SEQUEL en 1974 y SEQUEL/2 en 1976.
 D) IMS en 1968 y DB2 en 1979.
 ANS: B
-EXP: La cronología del tema indica que, entre 1981 y 1983, IBM comercializó SQL/DS (1981) y DB2 (1983), después de que Oracle se le adelantara en 1979 (B).
-(A) Oracle V2 (1979) fue de Relational Software, Inc. (después Oracle), no de IBM. (C) SEQUEL y SEQUEL/2 son versiones del lenguaje probadas en el prototipo System R, no productos comerciales. (D) Las fechas no corresponden a las que da el tema, y el producto de 1979 fue el de Oracle.
+EXP: <b>Teoría.</b> Cronología de SQL:
+1974–1979: IBM desarrolla el prototipo System R, donde prueba SEQUEL.
+1979: Relational Software (después Oracle) lanza Oracle V2, el primer producto comercial.
+1981 y 1983: IBM comercializa <i>SQL/DS (1981)</i> y <i>DB2 (1983)</i>.
+
+<b>Por qué la B.</b> SQL/DS en 1981 y DB2 en 1983.
+
+<ul><li><b>A:</b> Oracle V2 no es de IBM.</li><li><b>C:</b> SEQUEL y SEQUEL/2 son versiones del lenguaje, no productos.</li><li><b>D:</b> no son las fechas del tema.</li></ul>
 
 ### 302
 Q: ¿Por qué el lenguaje SEQUEL pasó a llamarse SQL?
@@ -15,8 +21,11 @@ B) Porque Codd prefirió un nombre que no aludiera al inglés.
 C) Porque Oracle registró el nombre SEQUEL en 1979.
 D) Por un conflicto de marca registrada.
 ANS: D
-EXP: Según el tema, durante el desarrollo de System R (1974-1979), donde se probó SEQUEL (versión SEQUEL/2 en 1976), el nombre se acortó a SQL por un conflicto de marca registrada (D).
-(A) El tema no atribuye el cambio a ANSI, cuyo primer estándar es de 1986, posterior al cambio de nombre. (B) Codd creó el modelo relacional, no el lenguaje, y no intervino en el nombre. (C) El tema no dice que Oracle registrara ese nombre; Oracle lanzó en 1979 el primer producto comercial.
+EXP: <b>Teoría.</b> Chamberlin y Boyce diseñaron <i>SEQUEL</i> (Structured English QUEry Language) en IBM en 1974, y se probó en System R (SEQUEL/2, 1976). El nombre se acortó a <i>SQL</i> por un <i>conflicto de marca registrada</i>. Por eso todavía se pronuncia «sequel» en inglés.
+
+<b>Por qué la D.</b> Por un conflicto de marca.
+
+<ul><li><b>A:</b> el estándar de ANSI es de 1986, posterior al cambio de nombre.</li><li><b>B:</b> Codd no intervino en el nombre del lenguaje.</li><li><b>C:</b> el tema no dice eso.</li></ul>
 
 ### 303
 Q: ¿Quién publicó el primer estándar de SQL y cuándo lo adoptó la organización internacional ISO?
@@ -25,8 +34,11 @@ B) ISO lo publicó en 1986 y ANSI lo adoptó en 1989.
 C) IBM lo publicó en 1974 y la ISO lo adoptó en 1979.
 D) ANSI e ISO lo publicaron a la vez en 1992.
 ANS: A
-EXP: El tema lo resume así: en 1986 el instituto norteamericano de normalización ANSI publica el primer estándar (SQL-86), y en 1987 lo adopta la organización internacional ISO (A).
-(B) El primer estándar es de ANSI, no de ISO, y 1989 es el año de la revisión SQL-89. (C) 1974 es el año de SEQUEL y 1979 el del primer producto comercial, de Oracle. (D) 1992 es el año de SQL-92, una revisión mayor, no del primer estándar.
+EXP: <b>Teoría.</b> El primer estándar lo publicó <i>ANSI en 1986</i> (SQL-86), y la <i>ISO lo adoptó en 1987</i>. El nombre oficial del estándar es ISO/IEC 9075. Pares que suelen confundirse: Codd, el modelo (1970); Chamberlin y Boyce, el lenguaje (1974); Oracle, el primer producto (1979); ANSI, el primer estándar (1986).
+
+<b>Por qué la A.</b> ANSI en 1986 e ISO en 1987.
+
+<ul><li><b>B:</b> invierte los organismos.</li><li><b>C:</b> son las fechas de SEQUEL y de Oracle.</li><li><b>D:</b> 1992 es SQL-92.</li></ul>
 
 ### 304
 Q: ¿Cuál de estas sentencias formaba ya parte del núcleo básico del primer estándar, SQL-86?
@@ -35,8 +47,11 @@ B) TRUNCATE TABLE.
 C) GRANT.
 D) WITH RECURSIVE.
 ANS: C
-EXP: Según la tabla de versiones, el núcleo básico de SQL-86 incluía SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, CREATE VIEW y GRANT (C).
-(A) MERGE llegó con SQL:2003. (B) TRUNCATE TABLE es de SQL:2008. (D) Las consultas recursivas con WITH RECURSIVE son de SQL:1999.
+EXP: <b>Teoría.</b> El núcleo básico de <i>SQL-86</i> era SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, CREATE VIEW y <i>GRANT</i>. Las demás sentencias llegaron después: integridad en 1989, JOIN en 1992, recursión en 1999, MERGE en 2003 y TRUNCATE en 2008.
+
+<b>Por qué la C.</b> GRANT estaba desde el principio.
+
+<ul><li><b>A:</b> MERGE es de 2003.</li><li><b>B:</b> TRUNCATE es de 2008.</li><li><b>D:</b> WITH RECURSIVE es de 1999.</li></ul>
 
 ### 305
 Q: ¿En qué versión del estándar se incorporaron el catálogo INFORMATION_SCHEMA, los dominios y aserciones y los niveles de aislamiento?
@@ -45,8 +60,11 @@ B) SQL-92.
 C) SQL:2003.
 D) SQL:2011.
 ANS: B
-EXP: La revisión mayor SQL-92 (SQL2) aportó, entre otras cosas, dominios y aserciones, tablas temporales, SQL dinámico, niveles de aislamiento, acciones referenciales y el catálogo INFORMATION_SCHEMA (B).
-(A) SQL-89 añadió la mejora de integridad: PRIMARY KEY, FOREIGN KEY, CHECK y DEFAULT. (C) SQL:2003 trajo las funciones de ventana, MERGE, las secuencias y el soporte de XML. (D) SQL:2011 incorporó los datos temporales.
+EXP: <b>Teoría.</b> <i>SQL-92</i> (SQL2) fue la gran revisión del estándar. Trajo JOIN explícito, INTERSECT y EXCEPT, CASE, CAST, COALESCE, tipos de fecha, ALTER y DROP, <i>dominios y aserciones</i>, tablas temporales, SQL dinámico, <i>niveles de aislamiento</i>, acciones referenciales e <i>INFORMATION_SCHEMA</i>.
+
+<b>Por qué la B.</b> SQL-92.
+
+<ul><li><b>A:</b> SQL-89 trajo la integridad.</li><li><b>C:</b> SQL:2003 trajo ventanas y MERGE.</li><li><b>D:</b> SQL:2011 trajo los datos temporales.</li></ul>
 
 ### 306
 Q: ¿Qué versión del estándar añadió el tipo BOOLEAN, los objetos grandes (BLOB y CLOB) y las expresiones regulares con SIMILAR TO?
@@ -55,8 +73,11 @@ B) SQL-92.
 C) SQL:2016.
 D) SQL:1999.
 ANS: D
-EXP: Entre las aportaciones de SQL:1999 (SQL3), la tabla del tema cita el tipo BOOLEAN y los objetos grandes (BLOB, CLOB), además de las expresiones regulares (SIMILAR TO), los disparadores, los roles y las consultas recursivas (D).
-(A) SQL-86 era el núcleo básico de sentencias. (B) SQL-92 aportó, entre otros, los tipos DATE, TIME, TIMESTAMP, INTERVAL y VARCHAR, pero no BOOLEAN ni los objetos grandes. (C) SQL:2016 añadió las funciones para JSON, MATCH_RECOGNIZE y LISTAGG.
+EXP: <b>Teoría.</b> <i>SQL:1999</i> (SQL3) aportó CTE y recursión, disparadores, roles, SAVEPOINT, el <i>tipo BOOLEAN</i>, los <i>objetos grandes BLOB y CLOB</i>, los tipos definidos por el usuario, ROLLUP y CUBE, las <i>expresiones regulares (SIMILAR TO)</i> y SQL/PSM.
+
+<b>Por qué la D.</b> SQL:1999.
+
+<ul><li><b>A:</b> SQL-86 es el núcleo básico.</li><li><b>B:</b> SQL-92 trajo DATE y VARCHAR, pero no BOOLEAN.</li><li><b>C:</b> SQL:2016 trajo JSON.</li></ul>
 
 ### 307
 Q: ¿Qué versión del estándar incorporó el tipo BIGINT, la sentencia CREATE TABLE … AS y el soporte de XML (SQL/XML)?
@@ -65,8 +86,11 @@ B) SQL:2008.
 C) SQL-92.
 D) SQL:2023.
 ANS: A
-EXP: La tabla de versiones atribuye a SQL:2003 las funciones de ventana, MERGE, los generadores de secuencias y columnas de identidad, el soporte de XML (SQL/XML), el tipo BIGINT y CREATE TABLE … AS (A).
-(B) SQL:2008 trajo TRUNCATE TABLE, FETCH FIRST y los disparadores INSTEAD OF. (C) SQL-92 aportó la sintaxis explícita de JOIN, CASE y los tipos de fecha. (D) SQL:2023 añadió SQL/PGQ y el tipo JSON nativo.
+EXP: <b>Teoría.</b> <i>SQL:2003</i> aportó las funciones de ventana, MERGE, las secuencias y columnas de identidad, <i>SQL/XML</i>, el tipo <i>BIGINT</i> y <i>CREATE TABLE … AS</i>.
+
+<b>Por qué la A.</b> SQL:2003.
+
+<ul><li><b>B:</b> SQL:2008 trajo TRUNCATE y FETCH.</li><li><b>C:</b> SQL-92 trajo JOIN y CASE.</li><li><b>D:</b> SQL:2023 trajo PGQ y JSON.</li></ul>
 
 ### 308
 Q: ¿Qué es SQL/PSM y cuándo se integró en el estándar?
@@ -75,8 +99,11 @@ B) La parte de consultas sobre grafos, integrada en SQL:2023.
 C) El lenguaje procedimental del estándar (procedimientos y funciones almacenados), publicado como anexo en 1996 e integrado en SQL:1999.
 D) La extensión procedimental de Oracle, integrada en SQL:2003.
 ANS: C
-EXP: Según el tema, SQL:1999 integra el lenguaje procedimental SQL/PSM (procedimientos y funciones almacenados), que se había publicado como anexo en 1996; es la extensión procedimental del estándar (C).
-(A) El catálogo del estándar es INFORMATION_SCHEMA. (B) La parte de grafos de SQL:2023 es SQL/PGQ. (D) La extensión procedimental de Oracle es PL/SQL, no SQL/PSM.
+EXP: <b>Teoría.</b> <i>SQL/PSM</i> (Persistent Stored Modules) es el <i>lenguaje procedimental del estándar</i>: procedimientos y funciones almacenados, con bucles y variables. Se publicó como <i>anexo en 1996</i> y se <i>integró en SQL:1999</i>. Sus equivalentes comerciales son PL/SQL (Oracle), Transact-SQL (SQL Server) y PL/pgSQL (PostgreSQL).
+
+<b>Por qué la C.</b> Es el lenguaje procedimental estándar: anexo en 1996, integrado en 1999.
+
+<ul><li><b>A:</b> el catálogo es INFORMATION_SCHEMA.</li><li><b>B:</b> la parte de grafos es SQL/PGQ.</li><li><b>D:</b> la extensión de Oracle es PL/SQL.</li></ul>
 
 ### 309
 Q: ¿Qué extensión procedimental de SQL corresponde a Microsoft SQL Server?
@@ -85,8 +112,16 @@ B) Transact-SQL.
 C) SQL/PSM.
 D) PL/SQL.
 ANS: B
-EXP: El tema enumera las extensiones procedimentales: SQL/PSM en el estándar, PL/SQL en Oracle, Transact-SQL en SQL Server y PL/pgSQL en PostgreSQL. A SQL Server le corresponde Transact-SQL (B).
-(A) PL/pgSQL es la de PostgreSQL. (C) SQL/PSM es la del estándar. (D) PL/SQL es la de Oracle.
+EXP: <b>Teoría.</b> Extensiones procedimentales de SQL:
+estándar: SQL/PSM;
+Oracle: PL/SQL;
+<i>SQL Server: Transact-SQL</i>;
+PostgreSQL: PL/pgSQL;
+Access: VBA.
+
+<b>Por qué la B.</b> Transact-SQL.
+
+<ul><li><b>A:</b> es la de PostgreSQL.</li><li><b>C:</b> es la del estándar.</li><li><b>D:</b> es la de Oracle.</li></ul>
 
 ### 310
 Q: El tema describe SQL como un «lenguaje completo de datos». ¿Qué significa?
@@ -95,8 +130,11 @@ B) Que todos los gestores implementan el estándar completo.
 C) Que sirve tanto para bases relacionales como jerárquicas.
 D) Que un único lenguaje cubre definición, manipulación y control, que en los sistemas prerrelacionales eran lenguajes separados.
 ANS: D
-EXP: Entre las características de SQL, el tema explica que es un lenguaje completo de datos: un único lenguaje cubre definición (DDL), manipulación (DML) y control (DCL), que en los sistemas prerrelacionales eran lenguajes separados (D).
-(A) En su núcleo SQL no tiene bucles ni variables: es un sublenguaje de datos; esas estructuras las añaden las extensiones procedimentales. (B) Ningún SGBD implementa el estándar completo. (C) SQL es el lenguaje de las bases de datos relacionales.
+EXP: <b>Teoría.</b> Que SQL sea un <i>lenguaje completo de datos</i> significa que <i>un solo lenguaje</i> cubre la definición (DDL), la manipulación (DML) y el control (DCL). En los sistemas anteriores al modelo relacional eran lenguajes separados. Aun así, SQL no es de propósito general: no tiene bucles ni variables en su núcleo.
+
+<b>Por qué la D.</b> Un lenguaje para todo lo que se hace con los datos.
+
+<ul><li><b>A:</b> SQL no tiene bucles en su núcleo.</li><li><b>B:</b> ningún gestor implementa todo el estándar.</li><li><b>C:</b> SQL es el lenguaje de las bases relacionales.</li></ul>
 
 ### 311
 Q: Una sentencia SELECT se escribe en una sola línea y otra persona la reparte en seis líneas con sangrías. ¿Qué diferencia hay para el gestor?
@@ -105,8 +143,11 @@ B) La segunda da error, porque cada cláusula debe ir en una línea.
 C) La primera da error, porque las cláusulas deben separarse con saltos de línea.
 D) Solo funcionan igual si se escriben todas las palabras reservadas en mayúsculas.
 ANS: A
-EXP: El tema cita entre las características de SQL una sintaxis cercana al inglés, con pocas palabras reservadas y formato libre: los saltos de línea y los espacios no importan (A).
-(B) y (C) Ninguna disposición de las líneas es obligatoria. (D) SQL no distingue mayúsculas y minúsculas en las palabras reservadas: select equivale a SELECT.
+EXP: <b>Teoría.</b> SQL tiene <i>formato libre</i>: los saltos de línea, las sangrías y los espacios no importan. Las sangrías solo sirven para leerlo mejor. Tampoco distingue mayúsculas en las palabras reservadas.
+
+<b>Por qué la A.</b> No hay ninguna diferencia.
+
+<ul><li><b>B:</b> ninguna disposición es obligatoria.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> las mayúsculas no importan en las palabras reservadas.</li></ul>
 
 ### 312
 Q: ¿Qué afirmación sobre el operador «distinto de» es correcta según el tema?
@@ -115,8 +156,11 @@ B) El estándar usa NOT=.
 C) El estándar es <>, aunque muchos gestores aceptan también !=.
 D) El estándar es ><.
 ANS: C
-EXP: En las reglas léxicas del tema, «distinto de» se escribe <>, y muchos gestores aceptan también != (C).
-(A) El operador estándar es <>; != es una alternativa que aceptan muchos gestores, no la norma. (B) y (D) NOT= y >< no son las formas que recoge el tema.
+EXP: <b>Teoría.</b> Reglas léxicas: «<i>distinto de</i>» se escribe <i>&lt;&gt;</i> en el estándar, y muchos gestores aceptan también !=. Las sentencias terminan en «;», las cadenas van entre comillas simples y los comentarios se escriben con -- o /* */.
+
+<b>Por qué la C.</b> &lt;&gt;, y muchos aceptan también !=.
+
+<ul><li><b>A:</b> != no es la forma estándar.</li><li><b>B:</b> NOT= no es una forma del tema.</li><li><b>D:</b> &gt;&lt; tampoco.</li></ul>
 
 ### 313
 Q: ¿Cómo se escribe en SQL estándar un nombre cualificado que indica la columna nota de la tabla matricula del esquema calidad?
@@ -125,8 +169,11 @@ B) calidad.matricula.nota.
 C) nota@matricula.calidad.
 D) [calidad]/[matricula]/[nota].
 ANS: B
-EXP: Según las reglas léxicas, los nombres cualificados se escriben esquema.tabla.columna, separados con punto: calidad.matricula.nota (B).
-(A) El separador no son los dos puntos, que en SQL embebido preceden a las variables anfitrionas. (C) Invierte el orden y usa un símbolo que no aparece en el tema. (D) Los corchetes delimitan identificadores en Access y SQL Server, pero el separador sigue siendo el punto.
+EXP: <b>Teoría.</b> Los <i>nombres cualificados</i> se escriben de lo general a lo particular, <i>separados con punto</i>: esquema.tabla.columna. Así se distinguen objetos con el mismo nombre en esquemas distintos, como calidad.encuesta y pruebas.encuesta.
+
+<b>Por qué la B.</b> calidad.matricula.nota.
+
+<ul><li><b>A:</b> los dos puntos son para las variables anfitrionas.</li><li><b>C:</b> invierte el orden.</li><li><b>D:</b> el separador es el punto, no la barra.</li></ul>
 
 ### 314
 Q: Además de las comillas dobles del estándar, ¿con qué delimitan los identificadores Access y SQL Server, y con qué MySQL?
@@ -135,8 +182,14 @@ B) Access y SQL Server, con llaves; MySQL, con corchetes.
 C) Los tres solo admiten las comillas dobles.
 D) Access y SQL Server, con corchetes; MySQL, con acentos graves.
 ANS: D
-EXP: Las reglas léxicas del tema dicen que los identificadores delimitados van entre comillas dobles en el estándar, y que Access y SQL Server usan además corchetes ([Fecha alta]) y MySQL, acentos graves (D).
-(A) Las comillas simples delimitan cadenas de texto, y las almohadillas son las fechas de Access. (B) Las llaves no aparecen en el tema. (C) Los tres ofrecen además su propia forma de delimitar.
+EXP: <b>Teoría.</b> Los identificadores delimitados admiten espacios o palabras reservadas.
+Estándar: <i>comillas dobles</i>, "Fecha alta".
+<i>Access y SQL Server</i>: también <i>corchetes</i>, [Fecha alta].
+<i>MySQL</i>: <i>acentos graves</i>.
+
+<b>Por qué la D.</b> Corchetes, y acentos graves en MySQL.
+
+<ul><li><b>A:</b> las comillas simples son para cadenas.</li><li><b>B:</b> las llaves no se usan.</li><li><b>C:</b> los tres tienen además su propia forma.</li></ul>
 
 ### 315
 Q: ¿Cómo se concatenan cadenas en SQL Server, en Access y en MySQL, según el tema?
@@ -145,8 +198,15 @@ B) Con || en los tres.
 C) Con & en SQL Server, con + en Access y con || en MySQL.
 D) Con CONCAT en SQL Server, con || en Access y con + en MySQL.
 ANS: A
-EXP: El operador estándar de concatenación es ||, pero los dialectos cambian: + en SQL Server, & en Access y la función CONCAT en MySQL (A).
-(B) || es el operador del estándar, no el de esos tres gestores. (C) y (D) Intercambian los operadores de cada gestor.
+EXP: <b>Teoría.</b> Concatenación de cadenas:
+estándar: ||;
+<i>SQL Server: +</i>;
+<i>Access: &amp;</i>;
+<i>MySQL: la función CONCAT</i>.
+
+<b>Por qué la A.</b> +, &amp; y CONCAT.
+
+<ul><li><b>B:</b> || es solo el operador estándar.</li><li><b>C:</b> intercambia los operadores.</li><li><b>D:</b> también los intercambia.</li></ul>
 
 ### 316
 Q: ¿Cuál de estos es un ejemplo de SQL interactivo (directo)?
@@ -155,8 +215,11 @@ B) Un formulario web que construye la sentencia con PREPARE y EXECUTE según los
 C) Escribir una sentencia en la vista SQL de una consulta de Access, en psql o en DBeaver y ver el resultado inmediatamente.
 D) Un disparador que se ejecuta al insertar una fila.
 ANS: C
-EXP: En el SQL interactivo el usuario escribe la sentencia en una consola o herramienta cliente y ve el resultado inmediatamente; el tema pone como ejemplos la vista SQL de Access, psql, SQL*Plus y DBeaver (C).
-(A) Es SQL embebido, con sentencias fijas dentro del código fuente de un lenguaje anfitrión. (B) Es SQL dinámico: la sentencia se construye como texto durante la ejecución. (D) Un disparador se ejecuta solo al producirse el evento; no es una forma de uso interactiva.
+EXP: <b>Teoría.</b> Formas de uso de SQL. En el <i>interactivo</i>, el usuario escribe la sentencia en una herramienta cliente y ve el resultado al momento: vista SQL de Access, psql, SQL*Plus, DBeaver. El <i>embebido</i> va dentro de un programa con EXEC SQL. El <i>dinámico</i> construye la sentencia en tiempo de ejecución.
+
+<b>Por qué la C.</b> Se escribe y se ve el resultado al momento.
+
+<ul><li><b>A:</b> es SQL embebido.</li><li><b>B:</b> es SQL dinámico.</li><li><b>D:</b> un disparador no es una forma de uso.</li></ul>
 
 ### 317
 Q: ¿Sobre qué trabaja el DDL, según el tema?
@@ -165,8 +228,11 @@ B) Sobre los objetos del esquema y sus metadatos, que se anotan en el catálogo.
 C) Sobre los privilegios de usuarios y roles.
 D) Sobre los límites de las transacciones.
 ANS: B
-EXP: El DDL crea, modifica y elimina objetos del esquema (tablas, vistas, índices, esquemas, secuencias, dominios) y trabaja sobre los metadatos, el catálogo; sus sentencias son CREATE, ALTER, DROP y TRUNCATE (y RENAME o COMMENT en algunos gestores) (B).
-(A) Insertar y modificar filas es tarea del DML. (C) Los privilegios son cosa del DCL (GRANT, REVOKE). (D) Las transacciones las delimita el TCL (COMMIT, ROLLBACK, SAVEPOINT).
+EXP: <b>Teoría.</b> El <i>DDL</i> crea, modifica y elimina <i>objetos del esquema</i> (tablas, vistas, índices, secuencias, dominios) y trabaja sobre los <i>metadatos</i> que se guardan en el catálogo. Sus sentencias son CREATE, ALTER, DROP y TRUNCATE. El DML trabaja con filas, el DCL con permisos y el TCL con transacciones.
+
+<b>Por qué la B.</b> Objetos y metadatos.
+
+<ul><li><b>A:</b> las filas son cosa del DML.</li><li><b>C:</b> los privilegios, del DCL.</li><li><b>D:</b> las transacciones, del TCL.</li></ul>
 
 ### 318
 Q: Según el estándar, ¿qué tipos de fecha y hora admiten la opción WITH TIME ZONE?
@@ -175,8 +241,11 @@ B) DATE e INTERVAL.
 C) Solo INTERVAL.
 D) TIME y TIMESTAMP.
 ANS: D
-EXP: En la tabla de tipos estándar, después de describir TIME (hora) y TIMESTAMP (fecha y hora), el tema indica que TIME y TIMESTAMP admiten WITH TIME ZONE (D).
-(A) DATE guarda solo año, mes y día, y el tema no le atribuye esa opción. (B) y (C) INTERVAL representa una duración, y tampoco figura con WITH TIME ZONE.
+EXP: <b>Teoría.</b> Tipos temporales: DATE (fecha), TIME (hora), TIMESTAMP (fecha y hora) e INTERVAL (duración). <i>TIME y TIMESTAMP admiten WITH TIME ZONE</i> para guardar también la zona horaria.
+
+<b>Por qué la D.</b> TIME y TIMESTAMP.
+
+<ul><li><b>A:</b> DATE no tiene esa opción.</li><li><b>B:</b> INTERVAL no figura con ella.</li><li><b>C:</b> tampoco.</li></ul>
 
 ### 319
 Q: ¿Qué característica de SQL hace que las sentencias se refieran a tablas y columnas lógicas, y no a ficheros ni a posiciones físicas?
@@ -185,8 +254,17 @@ B) La lógica de tres valores.
 C) El desajuste de impedancia.
 D) La propiedad de cierre.
 ANS: A
-EXP: Entre las características generales de SQL, el tema cita la independencia de los datos: las sentencias se refieren a tablas y columnas lógicas, no a ficheros ni a posiciones físicas (A).
-(B) La lógica de tres valores se debe al nulo: una condición puede ser verdadera, falsa o desconocida. (C) El desajuste de impedancia es el problema de SQL embebido entre conjuntos de filas y procesamiento fila a fila. (D) El cierre es que el resultado de operar con tablas es otra tabla.
+EXP: <b>Teoría.</b> Características generales de SQL:
+declarativo;
+orientado a conjuntos, con <i>cierre</i>: el resultado de operar con tablas es otra tabla;
+lenguaje completo de datos;
+<i>independencia de los datos</i>: se trabaja con tablas y columnas lógicas, no con ficheros ni posiciones físicas;
+lógica de tres valores;
+acceso al catálogo con el propio lenguaje.
+
+<b>Por qué la A.</b> Independencia de los datos.
+
+<ul><li><b>B:</b> la lógica de tres valores se debe al nulo.</li><li><b>C:</b> el desajuste de impedancia es un problema del SQL embebido.</li><li><b>D:</b> el cierre es otra propiedad.</li></ul>
 
 ### 320
 Q: ¿Qué valores puede tomar una columna BOOLEAN del estándar que admite nulos?
@@ -195,8 +273,11 @@ B) 0, 1 y −1.
 C) TRUE, FALSE y UNKNOWN.
 D) 'S' y 'N'.
 ANS: C
-EXP: Según la tabla de tipos, BOOLEAN admite los valores TRUE, FALSE y, si admite nulos, UNKNOWN; es un tipo del estándar desde SQL:1999 (C).
-(A) Le falta UNKNOWN, que aparece cuando la columna admite nulos. (B) Son códigos numéricos, no los valores lógicos que define el estándar para BOOLEAN. (D) Es una codificación con cadenas, no el tipo lógico.
+EXP: <b>Teoría.</b> <i>BOOLEAN</i> es un tipo del estándar desde SQL:1999. Toma los valores <i>TRUE, FALSE</i> y, si la columna admite nulos, <i>UNKNOWN</i>, en coherencia con la lógica de tres valores.
+
+<b>Por qué la C.</b> TRUE, FALSE y UNKNOWN.
+
+<ul><li><b>A:</b> falta UNKNOWN.</li><li><b>B:</b> son códigos numéricos.</li><li><b>D:</b> son cadenas.</li></ul>
 
 ### 321
 Q: En SQLite se borra una fila padre con filas hijas y el gestor no protesta, aunque la clave ajena está declarada. ¿Qué explica el tema?
@@ -205,8 +286,11 @@ B) Que, por compatibilidad histórica, SQLite no comprueba las claves ajenas sal
 C) Que SQLite no admite la sintaxis REFERENCES.
 D) Que las claves ajenas solo se comprueban al hacer COMMIT en todos los gestores.
 ANS: B
-EXP: El tema incluye una nota sobre SQLite: por compatibilidad histórica, no comprueba las claves ajenas salvo que se active con PRAGMA foreign_keys = ON en cada conexión; en los demás gestores la comprobación está siempre activa (B).
-(A) No propaga nada: simplemente no comprueba. (C) SQLite sí admite REFERENCES; el problema es que no lo comprueba por defecto. (D) La comprobación diferida al final de la transacción es una opción de las restricciones diferibles, no la regla general.
+EXP: <b>Teoría.</b> Por compatibilidad histórica, <i>SQLite no comprueba las claves ajenas</i> salvo que se active <i>PRAGMA foreign_keys = ON</i> en cada conexión. En los demás gestores la comprobación está siempre activa. Si no se activa, se puede borrar un padre y dejar hijas huérfanas.
+
+<b>Por qué la B.</b> Hace falta el PRAGMA.
+
+<ul><li><b>A:</b> no aplica CASCADE: simplemente no comprueba.</li><li><b>C:</b> SQLite sí admite REFERENCES.</li><li><b>D:</b> la comprobación diferida es una opción, no la regla general.</li></ul>
 
 ### 322
 Q: ¿Es válido declarar en una misma clave ajena ON DELETE SET NULL ON UPDATE CASCADE?
@@ -215,8 +299,11 @@ B) No: ON UPDATE solo admite NO ACTION.
 C) Sí, pero solo si la clave ajena es NOT NULL.
 D) Sí: ON DELETE y ON UPDATE se declaran por separado y pueden tener acciones distintas.
 ANS: D
-EXP: El tema advierte que ON DELETE y ON UPDATE se declaran por separado y pueden tener acciones distintas, y pone justo este ejemplo: ON DELETE SET NULL ON UPDATE CASCADE (D).
-(A) Cada evento tiene su propia acción. (B) ON UPDATE admite también CASCADE, SET NULL o SET DEFAULT. (C) Al contrario: SET NULL exige que la clave ajena admita nulos, y es incompatible con NOT NULL.
+EXP: <b>Teoría.</b> <i>ON DELETE y ON UPDATE se declaran por separado</i> y pueden tener <i>acciones distintas</i>, por ejemplo ON DELETE SET NULL ON UPDATE CASCADE. Si no se indica ninguna, la acción es NO ACTION. SET NULL exige que la columna admita nulos.
+
+<b>Por qué la D.</b> Es válido.
+
+<ul><li><b>A:</b> cada evento tiene su propia acción.</li><li><b>B:</b> ON UPDATE admite todas las acciones.</li><li><b>C:</b> SET NULL exige que la columna admita nulos.</li></ul>
 
 ### 323
 Q: ¿Qué sentencia cambia a 'abierta' el valor por defecto de la columna estado de la tabla encuesta, en SQL estándar?
@@ -225,8 +312,11 @@ B) UPDATE encuesta SET estado = 'abierta';
 C) ALTER TABLE encuesta ADD DEFAULT 'abierta';
 D) UPDATE encuesta SET DEFAULT estado = 'abierta';
 ANS: A
-EXP: Entre los ejemplos de ALTER TABLE, el tema da exactamente esta forma para cambiar el valor por defecto: ALTER TABLE encuesta ALTER COLUMN estado SET DEFAULT 'abierta' (A).
-(B) UPDATE cambia los valores almacenados en las filas, no la definición de la columna: pondría 'abierta' en todas las encuestas. (C) No indica la columna ni sigue la sintaxis del tema. (D) Mezcla DML y DDL: UPDATE no modifica valores por defecto.
+EXP: <b>Teoría.</b> Cambiar la <i>definición</i> de una columna es DDL: ALTER TABLE … <i>ALTER COLUMN</i> … SET DEFAULT, o SET DATA TYPE para el tipo. Cambiar los <i>valores</i> de las filas es DML: UPDATE.
+
+<b>Por qué la A.</b> ALTER COLUMN estado SET DEFAULT 'abierta'.
+
+<ul><li><b>B:</b> cambia los datos de todas las filas, no el valor por defecto.</li><li><b>C:</b> no indica la columna.</li><li><b>D:</b> mezcla DML y DDL.</li></ul>
 
 ### 324
 Q: Sobre el renombrado de tablas o columnas (RENAME), ¿qué afirmación recoge el tema?
@@ -235,8 +325,11 @@ B) Solo existe en Access.
 C) No forma parte del estándar, aunque casi todos los gestores lo ofrecen.
 D) Pertenece al DML, porque cambia el nombre de los datos.
 ANS: C
-EXP: Al tratar ALTER TABLE, el tema señala que el renombrado (RENAME) no forma parte del estándar, aunque casi todos lo ofrecen (C).
-(A) Para cambiar el tipo, el estándar usa ALTER COLUMN … SET DATA TYPE (y Oracle y MySQL, MODIFY). (B) Lo ofrecen casi todos los gestores. (D) Cambiar nombres de objetos afecta a la estructura, no a los datos: el tema cita RENAME entre las sentencias DDL de algunos gestores.
+EXP: <b>Teoría.</b> ALTER TABLE permite añadir y quitar columnas y restricciones, y cambiar tipos y valores por defecto. El cambio de tipo se escribe ALTER COLUMN … SET DATA TYPE en el estándar y MODIFY en Oracle y MySQL. <i>RENAME no es estándar</i>, aunque casi todos los gestores lo ofrecen.
+
+<b>Por qué la C.</b> No es estándar, pero está muy extendido.
+
+<ul><li><b>A:</b> para cambiar el tipo se usa SET DATA TYPE.</li><li><b>B:</b> lo ofrecen casi todos los gestores.</li><li><b>D:</b> cambiar nombres de objetos es DDL.</li></ul>
 
 ### 325
 Q: ¿Qué efecto tiene CREATE UNIQUE INDEX idx_prof_nombre ON profesor (nombre)?
@@ -245,5 +338,8 @@ B) Crea un índice que, además de acelerar las búsquedas, impide nombres dupli
 C) Convierte nombre en la clave primaria de la tabla.
 D) Impide que el nombre quede nulo, pero admite duplicados.
 ANS: B
-EXP: En los ejemplos de índices del tema, CREATE UNIQUE INDEX crea un índice único que impide duplicados; un índice UNIQUE garantiza, además de acelerar las consultas, la unicidad (B).
-(A) Ordenar físicamente las filas es lo propio del índice agrupado (clustered), del que solo puede haber uno por tabla. (C) La clave primaria se declara con PRIMARY KEY; un índice único no la sustituye. (D) Un índice único no se ocupa de los nulos, sino de los duplicados.
+EXP: <b>Teoría.</b> Un <i>índice UNIQUE</i> acelera las búsquedas y además <i>garantiza la unicidad</i>: impide valores duplicados. El <i>índice agrupado</i> (clustered) es otra cosa: fija el orden físico de las filas, y por eso solo puede haber uno por tabla.
+
+<b>Por qué la B.</b> Acelera las búsquedas e impide duplicados.
+
+<ul><li><b>A:</b> describe el índice agrupado.</li><li><b>C:</b> la clave primaria se declara con PRIMARY KEY.</li><li><b>D:</b> el índice único impide duplicados, no nulos.</li></ul>

@@ -5,8 +5,11 @@ B) En rigor no es una restricción, sino una cláusula de columna: fija el valor
 C) Sin DEFAULT, la columna omitida toma el valor 0.
 D) Solo puede usarse en columnas NOT NULL.
 ANS: B
-EXP: DEFAULT no rechaza nada: es una cláusula de columna que da valor a la columna omitida en el INSERT; sin ella, el valor por omisión es NULL (B).
-La (A) le atribuye un rechazo; la (C) confunde NULL con cero; la (D) no es una limitación.
+EXP: <b>Teoría.</b> <i>DEFAULT valor</i> fija el valor que toma una columna cuando el INSERT no la menciona. En rigor <i>no es una restricción</i>, porque no rechaza nada: es una <i>cláusula de columna</i>. Si no se define, el valor por omisión es <i>NULL</i>.
+
+<b>Por qué la B.</b> Es una cláusula de columna, no una restricción.
+
+<ul><li><b>A:</b> DEFAULT no rechaza valores.</li><li><b>C:</b> sin DEFAULT el valor es NULL, no 0.</li><li><b>D:</b> sirve para cualquier columna.</li></ul>
 
 ### 227
 Q: Una columna tiene la restricción UNIQUE y admite nulos. Según el estándar, ¿cuántas filas pueden tener NULL en ella?
@@ -15,8 +18,11 @@ B) Ninguna
 C) Una como máximo, en todos los gestores
 D) Ninguna, porque UNIQUE implica NOT NULL
 ANS: A
-EXP: Como dos nulos no se consideran iguales, el estándar permite varios nulos en una columna UNIQUE; SQL Server solo admite uno (A).
-Las opciones (B) y (D) confunden UNIQUE con PRIMARY KEY; la (C) generaliza el comportamiento de SQL Server.
+EXP: <b>Teoría.</b> <i>UNIQUE</i> define una clave alternativa y admite nulos. Como en UNIQUE <i>dos nulos no se consideran iguales</i>, el estándar permite <i>varios</i>. SQL Server se aparta del estándar y solo admite uno. PRIMARY KEY, en cambio, no admite ninguno.
+
+<b>Por qué la A.</b> Varios, salvo en SQL Server.
+
+<ul><li><b>B:</b> describe una PRIMARY KEY.</li><li><b>C:</b> generaliza el comportamiento de SQL Server.</li><li><b>D:</b> UNIQUE no implica NOT NULL.</li></ul>
 
 ### 228
 Q: ¿A qué puede apuntar una clave ajena (FOREIGN KEY … REFERENCES)?
@@ -25,8 +31,11 @@ B) Solo a una columna de tipo INTEGER
 C) A una PRIMARY KEY o a un UNIQUE de la tabla referenciada
 D) Solo a la clave primaria de otra tabla distinta
 ANS: C
-EXP: Una clave ajena debe referenciar una PRIMARY KEY o un UNIQUE, y puede apuntar a la misma tabla (reflexiva) (C).
-La (A) omite la exigencia de unicidad; la (B) inventa una limitación de tipo; la (D) olvida el UNIQUE y las claves reflexivas.
+EXP: <b>Teoría.</b> Una clave ajena debe referenciar una <i>PRIMARY KEY o un UNIQUE</i>, porque el valor apuntado tiene que identificar una sola fila. Puede apuntar a la <i>misma tabla</i>, como profesor.id_jefe (clave reflexiva). También admite nulos, y una tabla puede tener varias.
+
+<b>Por qué la C.</b> PRIMARY KEY o UNIQUE.
+
+<ul><li><b>A:</b> la columna apuntada debe ser única.</li><li><b>B:</b> no hay ninguna limitación de tipo.</li><li><b>D:</b> olvida UNIQUE y las claves reflexivas.</li></ul>
 
 ### 229
 Q: En la base de ejemplo, ¿qué inserción tiene éxito?
@@ -35,8 +44,11 @@ B) INSERT INTO estudiante VALUES (1008, 'Sara Tomàs', '2005-06-01', NULL, 9)
 C) UPDATE matricula SET nota = 11 WHERE nia = 1001 AND cod = 'MAT101'
 D) INSERT INTO estudiante VALUES (1008, 'Sara Tomàs', '2005-06-01', NULL, NULL)
 ANS: D
-EXP: Un correo nulo no viola el UNIQUE aunque ya haya otros nulos, y una clave ajena nula no viola la integridad referencial (D).
-La (A) duplica la clave primaria 3; la (B) apunta a una titulación 9 inexistente; la (C) incumple el CHECK de 0 a 10.
+EXP: <b>Teoría.</b> Cada restricción tiene su caso límite. Un <i>nulo en UNIQUE</i> no viola la unicidad. Una <i>clave ajena nula</i> no viola la integridad referencial. Un CHECK solo rechaza cuando la condición es <i>falsa</i>, no cuando es desconocida. Una clave primaria repetida, una clave ajena inexistente o una nota de 11 sí se rechazan.
+
+<b>Por qué la D.</b> El correo nulo y la titulación nula están permitidos.
+
+<ul><li><b>A:</b> la clave primaria 3 ya existe.</li><li><b>B:</b> la titulación 9 no existe.</li><li><b>C:</b> 11 incumple el CHECK de 0 a 10.</li></ul>
 
 ### 230
 Q: Se intenta insertar en una tabla hija una fila cuya clave ajena no existe en la tabla padre. ¿Qué hace el gestor?
@@ -45,8 +57,11 @@ B) Aplica la acción ON DELETE declarada.
 C) Inserta la fila y pone a NULL la clave ajena.
 D) Crea automáticamente la fila padre.
 ANS: A
-EXP: Desde la tabla hija la integridad solo puede romperse con un valor inexistente, y el gestor siempre lo rechaza; las acciones referenciales solo operan sobre el padre (A).
-ON DELETE (B) se aplica al borrar el padre; las opciones (C) y (D) no ocurren.
+EXP: <b>Teoría.</b> La integridad referencial puede romperse por dos lados. <i>Desde la hija</i>, al insertar o modificar una fila con una clave ajena inexistente: el gestor <i>siempre lo rechaza</i>. <i>Desde el padre</i>, al borrar o modificar una fila con hijas: ahí actúan las acciones referenciales (NO ACTION, CASCADE, SET NULL…).
+
+<b>Por qué la A.</b> Desde la hija, siempre se rechaza.
+
+<ul><li><b>B:</b> ON DELETE actúa al borrar el padre.</li><li><b>C:</b> no se cambia el valor por NULL.</li><li><b>D:</b> el gestor no crea filas padre.</li></ul>
 
 ### 231
 Q: asignatura.id_prof tiene ON DELETE SET NULL. ¿Qué ocurre con PSI102 al ejecutar DELETE FROM profesor WHERE id_prof = 5?
@@ -55,8 +70,11 @@ B) Se rechaza el borrado del profesor.
 C) PSI102 sigue existiendo, pero con id_prof nulo.
 D) PSI102 pasa al profesor 1.
 ANS: C
-EXP: Con SET NULL la asignatura no se borra: se queda sin profesor, con id_prof a NULL (C).
-Borrarla (A) sería CASCADE; rechazar (B), NO ACTION o RESTRICT; la (D) no es ninguna acción referencial.
+EXP: <b>Teoría.</b> Con <i>ON DELETE SET NULL</i>, al borrar el padre las filas hijas <i>no se borran</i>: su clave ajena pasa a NULL. En la base de ejemplo, al dar de baja a la profesora 5, su asignatura se queda sin profesor.
+
+<b>Por qué la C.</b> PSI102 sigue existiendo, con id_prof nulo.
+
+<ul><li><b>A:</b> sería CASCADE.</li><li><b>B:</b> sería NO ACTION o RESTRICT.</li><li><b>D:</b> no existe una acción así.</li></ul>
 
 ### 232
 Q: matricula.nia tiene ON DELETE CASCADE y la tabla tiene 12 filas. La estudiante 1001 tiene tres matrículas. ¿Cuántas quedan tras DELETE FROM estudiante WHERE nia = 1001?
@@ -65,8 +83,11 @@ B) 9
 C) 3
 D) 0
 ANS: B
-EXP: CASCADE borra también las filas hijas: desaparecen las tres matrículas de 1001 y quedan 12 − 3 = 9 (B).
-12 (A) supondría que no se propaga; 3 (C) y 0 (D) no corresponden al efecto de la cascada.
+EXP: <b>Teoría.</b> Con <i>ON DELETE CASCADE</i>, al borrar el padre se borran también todas sus filas hijas. La operación se propaga.
+
+<b>Resolución (→ B).</b> Se borran las 3 matrículas de la estudiante 1001: 12 − 3 = 9.
+
+<ul><li><b>A:</b> supone que no se propaga.</li><li><b>C:</b> son las filas borradas, no las que quedan.</li><li><b>D:</b> supone que se borra toda la tabla.</li></ul>
 
 ### 233
 Q: ¿Qué hace la acción referencial SET DEFAULT?
@@ -75,8 +96,11 @@ B) Borra las filas hijas.
 C) Pone a nulo la clave ajena.
 D) Asigna a la clave ajena de las filas hijas su valor por defecto, que debe existir en la tabla padre.
 ANS: D
-EXP: SET DEFAULT da a la clave ajena de las hijas su valor por defecto, que debe existir en la tabla padre (D).
-Rechazar (A) es NO ACTION o RESTRICT; borrar las hijas (B), CASCADE; ponerla a nulo (C), SET NULL.
+EXP: <b>Teoría.</b> Acciones referenciales: NO ACTION y RESTRICT <i>rechazan</i>, CASCADE <i>propaga</i>, SET NULL <i>anula</i> y <i>SET DEFAULT</i> asigna a la clave ajena su <i>valor por defecto</i>, que <i>debe existir en el padre</i>.
+
+<b>Por qué la D.</b> SET DEFAULT.
+
+<ul><li><b>A:</b> rechazar es NO ACTION o RESTRICT.</li><li><b>B:</b> borrar las hijas es CASCADE.</li><li><b>C:</b> poner nulo es SET NULL.</li></ul>
 
 ### 234
 Q: ¿Qué sintaxis usan Oracle y MySQL para cambiar el tipo de una columna, frente a ALTER COLUMN del estándar?
@@ -85,8 +109,11 @@ B) CHANGE TYPE
 C) UPDATE COLUMN
 D) RENAME
 ANS: A
-EXP: El estándar, SQL Server, PostgreSQL y Access usan ALTER COLUMN; Oracle y MySQL usan MODIFY (A).
-CHANGE TYPE (B) y UPDATE COLUMN (C) no son esas sintaxis; RENAME (D) cambia el nombre y no forma parte del estándar.
+EXP: <b>Teoría.</b> Para cambiar el tipo de una columna, los dialectos difieren. El estándar, SQL Server, PostgreSQL y Access usan <i>ALTER COLUMN</i>. <i>Oracle y MySQL</i> usan <i>MODIFY</i>. RENAME no es estándar, aunque casi todos lo ofrecen.
+
+<b>Por qué la A.</b> MODIFY.
+
+<ul><li><b>B:</b> CHANGE TYPE no es esa sintaxis.</li><li><b>C:</b> UPDATE COLUMN tampoco.</li><li><b>D:</b> RENAME cambia el nombre, no el tipo.</li></ul>
 
 ### 235
 Q: ¿Qué elimina DROP TABLE?
@@ -95,8 +122,11 @@ B) Solo la definición, conservando las filas.
 C) La tabla completa: definición, filas, índices, restricciones y disparadores.
 D) Solo los índices de la tabla.
 ANS: C
-EXP: DROP TABLE elimina la tabla entera: su definición, sus filas, sus índices, sus restricciones y sus disparadores (C).
-Vaciar conservando la estructura (A) es TRUNCATE; las opciones (B) y (D) no describen DROP TABLE.
+EXP: <b>Teoría.</b> <i>DROP TABLE</i> elimina la tabla completa: su <i>definición, filas, índices, restricciones y disparadores</i>. <i>TRUNCATE</i> vacía las filas y conserva la estructura. DELETE borra filas, todas o algunas.
+
+<b>Por qué la C.</b> Elimina la tabla entera.
+
+<ul><li><b>A:</b> describe TRUNCATE.</li><li><b>B:</b> DROP no conserva las filas.</li><li><b>D:</b> eso sería DROP INDEX.</li></ul>
 
 ### 236
 Q: ¿Qué guarda un índice y qué estructura usa normalmente?
@@ -105,8 +135,11 @@ B) Los valores de una o varias columnas, ordenados, junto con la posición de la
 C) El resultado de una consulta, que se recalcula cada vez que se consulta, como una vista.
 D) Solo los valores nulos de la columna, en una tabla hash.
 ANS: B
-EXP: Un índice es una estructura auxiliar, normalmente un árbol B, que guarda ordenados los valores de una o varias columnas junto con la posición de las filas. Funciona como el índice alfabético de un libro (B).
-(A) describe una copia de la tabla, no un índice. (C) describe una vista. (D) es falso: el índice recoge los valores de la columna, no solo los nulos.
+EXP: <b>Teoría.</b> Un <i>índice</i> es una estructura auxiliar, normalmente un <i>árbol B</i>. Guarda <i>ordenados</i> los valores de una o varias columnas junto con la <i>posición de las filas</i>, como el índice alfabético de un libro, y permite localizar filas sin recorrer la tabla entera.
+
+<b>Por qué la B.</b> Valores ordenados más la posición de cada fila, en un árbol B.
+
+<ul><li><b>A:</b> describe una copia de la tabla.</li><li><b>C:</b> describe una vista.</li><li><b>D:</b> el índice no guarda solo los nulos.</li></ul>
 
 ### 237
 Q: ¿Qué significa que un índice sea «transparente»?
@@ -115,8 +148,11 @@ B) Que lo ve cualquier usuario.
 C) Que se crea solo.
 D) Que las consultas se escriben igual haya o no índice, y es el optimizador quien decide usarlo.
 ANS: D
-EXP: El índice es transparente: las consultas no cambian, y el optimizador decide si lo usa (D).
-Un índice ocupa espacio adicional (A); la transparencia no se refiere a la visibilidad (B) ni a la creación automática (C).
+EXP: <b>Teoría.</b> El índice es <i>transparente</i>: las consultas se escriben igual haya o no índice, y es el <i>optimizador</i> quien decide si lo usa. Ventaja: acelera las búsquedas, combinaciones y ordenaciones. Inconvenientes: ralentiza las modificaciones y ocupa espacio.
+
+<b>Por qué la D.</b> La consulta no cambia.
+
+<ul><li><b>A:</b> el índice ocupa espacio.</li><li><b>B:</b> no se refiere a quién puede verlo.</li><li><b>C:</b> salvo para PK y UNIQUE, no se crea solo.</li></ul>
 
 ### 238
 Q: Se cambia la estructura de las tablas y basta con redefinir una vista para que las aplicaciones sigan funcionando. ¿Qué utilidad de las vistas ilustra?
@@ -125,8 +161,15 @@ B) La seguridad
 C) La integridad referencial
 D) El rendimiento
 ANS: A
-EXP: Si cambia la estructura de las tablas, redefinir la vista mantiene funcionando las aplicaciones: es la independencia lógica (A).
-La seguridad (B) consiste en ocultar columnas o filas; la integridad referencial (C) no es una utilidad de las vistas; una vista ordinaria no mejora el rendimiento (D).
+EXP: <b>Teoría.</b> Utilidades de las vistas:
+<i>seguridad</i>: muestran solo ciertas columnas o filas;
+<i>simplicidad</i>: ocultan consultas complejas;
+<i>independencia lógica</i>: si cambian las tablas, basta redefinir la vista;
+<i>coherencia</i>: un indicador se define una sola vez.
+
+<b>Por qué la A.</b> Es la independencia lógica.
+
+<ul><li><b>B:</b> la seguridad consiste en ocultar datos.</li><li><b>C:</b> la integridad referencial no es una utilidad de las vistas.</li><li><b>D:</b> una vista ordinaria se recalcula en cada uso.</li></ul>
 
 ### 239
 Q: Una vista se basa en una sola tabla, sin agregados ni DISTINCT, pero no incluye una columna NOT NULL sin valor por defecto. ¿Qué operación no podrá hacerse a través de ella?
@@ -135,8 +178,11 @@ B) UPDATE de sus columnas
 C) INSERT
 D) DELETE
 ANS: C
-EXP: Para insertar a través de una vista, esta debe incluir todas las columnas obligatorias (NOT NULL sin valor por defecto); si falta una, el INSERT falla (C).
-SELECT (A) siempre es posible; UPDATE (B) y DELETE (D) pueden trasladarse a la fila base sin esa columna.
+EXP: <b>Teoría.</b> Una vista es <i>actualizable</i> si el gestor puede trasladar el cambio a una única fila base. Para eso debe basarse en una sola tabla, sin DISTINCT, GROUP BY ni agregados, y con columnas directas. Para <i>insertar</i>, además, debe <i>incluir todas las columnas obligatorias</i>, es decir, las NOT NULL sin DEFAULT.
+
+<b>Por qué la C.</b> El INSERT dejaría nula una columna obligatoria.
+
+<ul><li><b>A:</b> la consulta siempre es posible.</li><li><b>B:</b> el UPDATE se traslada sin problema.</li><li><b>D:</b> el DELETE también.</li></ul>
 
 ### 240
 Q: ¿Qué sentencia ofrece SQL Server para cambiar la definición de una vista, frente a CREATE OR REPLACE VIEW de Oracle, PostgreSQL y MySQL?
@@ -145,8 +191,11 @@ B) ALTER VIEW
 C) UPDATE VIEW
 D) REFRESH VIEW
 ANS: B
-EXP: Para cambiar la definición de una vista, Oracle, PostgreSQL y MySQL ofrecen CREATE OR REPLACE VIEW, y SQL Server, ALTER VIEW (B).
-MODIFY VIEW (A) y UPDATE VIEW (C) no existen así; REFRESH (D) se asocia a las vistas materializadas.
+EXP: <b>Teoría.</b> Para cambiar la definición de una vista, Oracle, PostgreSQL y MySQL ofrecen <i>CREATE OR REPLACE VIEW</i>, y SQL Server <i>ALTER VIEW</i>. Para eliminarla se usa DROP VIEW, sin pérdida de datos. En Access, las vistas son las consultas guardadas.
+
+<b>Por qué la B.</b> ALTER VIEW.
+
+<ul><li><b>A:</b> MODIFY VIEW no existe.</li><li><b>C:</b> UPDATE VIEW no existe.</li><li><b>D:</b> refresh se asocia a las vistas materializadas.</li></ul>
 
 ### 241
 Q: ¿Qué permite un esquema (CREATE SCHEMA)?
@@ -155,8 +204,11 @@ B) Cifrar los datos de las tablas.
 C) Almacenar el resultado de una consulta.
 D) Generar números correlativos.
 ANS: A
-EXP: Un esquema es un contenedor con nombre: organiza la base por áreas y admite calidad.encuesta y pruebas.encuesta a la vez; la jerarquía es catálogo → esquema → objeto (A).
-No cifra (B); almacenar resultados (C) es de la vista materializada; los números correlativos (D), de la secuencia.
+EXP: <b>Teoría.</b> Un <i>esquema</i> es un contenedor con nombre que agrupa objetos de un propietario. Sirve para organizar la base por áreas y permite <i>tablas con el mismo nombre en esquemas distintos</i>, como calidad.encuesta y pruebas.encuesta. La jerarquía del estándar es catálogo → esquema → objeto.
+
+<b>Por qué la A.</b> Agrupa objetos y separa espacios de nombres.
+
+<ul><li><b>B:</b> no cifra datos.</li><li><b>C:</b> almacenar resultados es propio de la vista materializada.</li><li><b>D:</b> los números correlativos los genera la secuencia.</li></ul>
 
 ### 242
 Q: ¿Qué es una aserción (CREATE ASSERTION)?
@@ -165,8 +217,11 @@ B) Un tipo de dato con nombre
 C) Una vista materializada
 D) Una restricción general que puede afectar a varias tablas, que casi ningún gestor implementa
 ANS: D
-EXP: La aserción es una restricción general sobre varias tablas; casi ningún gestor comercial la implementa, y esas reglas se programan con disparadores (D).
-El índice único (A) es otra cosa; el tipo con nombre (B) es el dominio; la vista materializada (C) almacena resultados.
+EXP: <b>Teoría.</b> Una <i>aserción</i> (CREATE ASSERTION, SQL-92) es una <i>restricción general</i> que puede afectar a <i>varias tablas</i>. Casi ningún gestor comercial la implementa, y esas reglas se programan con <i>disparadores</i>. No hay que confundirla con el dominio, que es un tipo de dato con nombre.
+
+<b>Por qué la D.</b> Una restricción entre tablas, poco implementada.
+
+<ul><li><b>A:</b> un índice único es otra cosa.</li><li><b>B:</b> eso es un dominio.</li><li><b>C:</b> la vista materializada almacena resultados.</li></ul>
 
 ### 243
 Q: ¿Qué hace una columna definida como GENERATED BY DEFAULT AS IDENTITY?
@@ -175,8 +230,11 @@ B) Genera el valor solo si el usuario no lo indica.
 C) Copia el valor de la clave ajena.
 D) Pone siempre el valor 0.
 ANS: B
-EXP: Con BY DEFAULT el gestor genera el valor solo cuando el usuario no lo indica; con ALWAYS lo genera siempre y rechaza el del usuario (B).
-La (A) describe ALWAYS; las opciones (C) y (D) no describen ninguna columna de identidad.
+EXP: <b>Teoría.</b> Columnas de identidad (SQL:2003). Con <i>GENERATED ALWAYS</i>, el gestor genera siempre el valor y rechaza el del usuario. Con <i>GENERATED BY DEFAULT</i>, lo genera <i>solo si el usuario no lo indica</i>.
+
+<b>Por qué la B.</b> Solo genera el valor si falta.
+
+<ul><li><b>A:</b> describe ALWAYS.</li><li><b>C:</b> no copia el valor de la clave ajena.</li><li><b>D:</b> no pone siempre 0.</li></ul>
 
 ### 244
 Q: ¿Cómo autonumera MySQL una clave primaria?
@@ -185,8 +243,16 @@ B) Con SERIAL
 C) Con AUTO_INCREMENT
 D) Con el tipo COUNTER
 ANS: C
-EXP: MySQL y MariaDB usan AUTO_INCREMENT (C).
-IDENTITY(1,1) (A) es de SQL Server; SERIAL (B), de PostgreSQL; COUNTER (D) es el nombre de la Autonumeración en el DDL de Access.
+EXP: <b>Teoría.</b> Cada gestor autonumera a su manera:
+estándar: secuencias y GENERATED … AS IDENTITY;
+PostgreSQL: SERIAL;
+SQL Server: IDENTITY(1,1);
+<i>MySQL/MariaDB: AUTO_INCREMENT</i>;
+Access: Autonumeración (COUNTER en su DDL).
+
+<b>Por qué la C.</b> AUTO_INCREMENT.
+
+<ul><li><b>A:</b> IDENTITY(1,1) es de SQL Server.</li><li><b>B:</b> SERIAL es de PostgreSQL.</li><li><b>D:</b> COUNTER es de Access.</li></ul>
 
 ### 245
 Q: En el orden lógico de evaluación, ¿qué cláusula se evalúa justo después de HAVING?
@@ -195,8 +261,11 @@ B) GROUP BY
 C) ORDER BY
 D) WHERE
 ANS: A
-EXP: El orden lógico es FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY y FETCH; tras HAVING viene el SELECT (A).
-GROUP BY (B) y WHERE (D) van antes de HAVING; ORDER BY (C) va después del SELECT y de DISTINCT.
+EXP: <b>Teoría.</b> El orden lógico de evaluación es FROM → WHERE → GROUP BY → <i>HAVING → SELECT</i> → DISTINCT → ORDER BY → FETCH. El SELECT llega tarde, y por eso sus alias no valen en WHERE ni en HAVING, pero sí en ORDER BY.
+
+<b>Por qué la A.</b> Después de HAVING va el SELECT.
+
+<ul><li><b>B:</b> GROUP BY va antes de HAVING.</li><li><b>C:</b> ORDER BY va después de SELECT y DISTINCT.</li><li><b>D:</b> WHERE va mucho antes.</li></ul>
 
 ### 246
 Q: ¿Qué afirmación sobre el orden lógico de evaluación es correcta?
@@ -205,8 +274,11 @@ B) Coincide con el orden de escritura.
 C) Solo se aplica en Access.
 D) Describe el resultado, pero el optimizador puede reordenar internamente los pasos si el resultado es el mismo.
 ANS: D
-EXP: El orden lógico describe el resultado, no la ejecución real: el optimizador puede reordenar los pasos internamente (D).
-La (A) lo confunde con la ejecución; el orden de escritura (B) es distinto; la (C) es falsa, porque es general.
+EXP: <b>Teoría.</b> El orden lógico de evaluación es una <i>descripción del resultado</i>, no de la ejecución real. El <i>optimizador puede reordenar los pasos</i> internamente siempre que el resultado sea el mismo; por ejemplo, puede filtrar antes de combinar. Sirve para razonar qué es válido, como dónde se pueden usar los alias.
+
+<b>Por qué la D.</b> Describe el resultado; el optimizador puede reordenar.
+
+<ul><li><b>A:</b> confunde el orden lógico con la ejecución.</li><li><b>B:</b> el orden de escritura es distinto.</li><li><b>C:</b> es general, no propio de Access.</li></ul>
 
 ### 247
 Q: ¿Qué devuelve SELECT nombre, creditos * 25 AS horas FROM asignatura WHERE cod = 'DER101' (DER101 tiene 9 créditos)?
@@ -215,8 +287,11 @@ B) 34
 C) 150
 D) 225
 ANS: D
-EXP: 9 créditos × 25 = 225 horas, en la columna con alias horas (D).
-9 (A) son los créditos; 34 (B) suma en lugar de multiplicar; 150 (C) es el resultado de una asignatura de 6 créditos.
+EXP: <b>Teoría.</b> La lista del SELECT admite <i>expresiones</i>: operaciones aritméticas, concatenaciones, funciones, constantes, CASE o subconsultas escalares. Con AS se les pone un alias, que es el nombre de la columna en el resultado.
+
+<b>Resolución (→ D).</b> \( 9 \cdot 25 = 225 \), en la columna horas.
+
+<ul><li><b>A:</b> son los créditos.</li><li><b>B:</b> suma en vez de multiplicar.</li><li><b>C:</b> correspondería a 6 créditos.</li></ul>
 
 ### 248
 Q: Siete estudiantes tienen id_tit 1, 1, 2, 2, 3, 3 y NULL. ¿Cuántas filas devuelve SELECT DISTINCT id_tit FROM estudiante?
@@ -225,8 +300,11 @@ B) 4
 C) 7
 D) 6
 ANS: B
-EXP: Para DISTINCT dos nulos se consideran iguales y el nulo aparece una vez: salen 1, 2, 3 y NULL, cuatro filas (B).
-3 (A) olvida el nulo; 7 (C) no elimina duplicados; 6 (D) no corresponde.
+EXP: <b>Teoría.</b> <i>DISTINCT</i> elimina las filas repetidas, y a estos efectos <i>los nulos se consideran iguales</i>: todos los NULL quedan en una sola fila. Lo mismo ocurre en GROUP BY y en UNION.
+
+<b>Resolución (→ B).</b> Valores distintos: 1, 2, 3 y NULL. Son 4 filas.
+
+<ul><li><b>A:</b> olvida el nulo.</li><li><b>C:</b> no elimina duplicados.</li><li><b>D:</b> no corresponde a ningún criterio.</li></ul>
 
 ### 249
 Q: ¿A qué equivale escribir SELECT sin DISTINCT?
@@ -235,8 +313,11 @@ B) A SELECT DISTINCT.
 C) A SELECT UNIQUE.
 D) A SELECT con ORDER BY.
 ANS: A
-EXP: Por defecto SELECT devuelve todas las filas, incluidas las repetidas: equivale a SELECT ALL (A).
-DISTINCT (B) elimina duplicados; SELECT UNIQUE (C) no es estándar; el orden (D) solo lo da ORDER BY.
+EXP: <b>Teoría.</b> Por defecto, SELECT devuelve todas las filas, incluidas las repetidas: equivale a <i>SELECT ALL</i>. SELECT DISTINCT elimina los duplicados. Ninguno de los dos garantiza un orden: eso solo lo hace ORDER BY.
+
+<b>Por qué la A.</b> SELECT ALL.
+
+<ul><li><b>B:</b> DISTINCT elimina duplicados.</li><li><b>C:</b> SELECT UNIQUE no es estándar.</li><li><b>D:</b> el orden lo da ORDER BY.</li></ul>
 
 ### 250
 Q: ¿Cuántas filas devuelve WHERE cod IN ('MAT101', 'DER102', 'XXX999'), si XXX999 no existe?
@@ -245,5 +326,8 @@ B) 3, una con nulos.
 C) 2, y el valor inexistente no produce filas ni error.
 D) 1
 ANS: C
-EXP: Los valores de la lista que no existen simplemente no producen filas: salen MAT101 y DER102 (C).
-No hay error (A) ni fila con nulos (B); 1 (D) olvida una coincidencia.
+EXP: <b>Teoría.</b> <i>x IN (v1, v2, v3)</i> equivale a x = v1 OR x = v2 OR x = v3. Un valor de la lista que no existe en la tabla simplemente <i>no coincide con ninguna fila</i>, sin error ni filas vacías.
+
+<b>Resolución (→ C).</b> Coinciden MAT101 y DER102. XXX999 no aporta ninguna fila. Total: 2.
+
+<ul><li><b>A:</b> no hay error.</li><li><b>B:</b> no se crean filas con nulos.</li><li><b>D:</b> olvida una coincidencia.</li></ul>

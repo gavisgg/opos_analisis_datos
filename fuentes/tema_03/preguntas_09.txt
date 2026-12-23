@@ -5,8 +5,11 @@ B) 173 considerandos y 99 artículos, en 11 capítulos
 C) 97 considerandos y 23 artículos
 D) 50 considerandos y 99 artículos, en 10 capítulos
 ANS: B
-EXP: El RGPD tiene 173 considerandos y 99 artículos distribuidos en 11 capítulos, y su artículo 99 fija la fecha de aplicación (B).
-La (A) invierte las cifras; 97 artículos (C) es la cifra de la LOPDGDD; la (D) no corresponde a ninguna de las dos normas.
+EXP: <b>Teoría.</b> Cifras de las dos normas: el <i>RGPD</i> tiene <i>173 considerandos y 99 artículos</i> en <i>11 capítulos</i> (el art. 99 fija su aplicación); la <i>LOPDGDD</i> tiene 10 títulos y 97 artículos (más el 53 bis). Los considerandos explican el sentido de los artículos.
+
+<b>Por qué la B.</b> 173 considerandos, 99 artículos, 11 capítulos.
+
+<ul><li><b>A:</b> invierte las cifras.</li><li><b>C:</b> 97 es el número de artículos de la LOPDGDD.</li><li><b>D:</b> no corresponde a ninguna de las dos normas.</li></ul>
 
 ### 202
 Q: ¿Cuándo entró en vigor el RGPD, a diferencia de la fecha desde la que es aplicable?
@@ -15,8 +18,11 @@ B) El 7 de diciembre de 2018.
 C) A los veinte días de su publicación en el Diario Oficial de la Unión Europea de 4 de mayo de 2016.
 D) El 27 de abril de 2016, día de su adopción.
 ANS: C
-EXP: El RGPD, de 27 de abril de 2016, se publicó en el DOUE el 4 de mayo de 2016 y entró en vigor a los veinte días, pero solo es aplicable desde el 25 de mayo de 2018 (C).
-El 25 de mayo de 2018 (A) es la fecha de aplicación; el 7 de diciembre de 2018 (B), la entrada en vigor de la LOPDGDD; el 27 de abril (D), la fecha de adopción.
+EXP: <b>Teoría.</b> Hay que distinguir <i>entrada en vigor</i> y <i>aplicación</i>. El RGPD (adoptado el 27-4-2016) se publicó en el DOUE el 4-5-2016 y <i>entró en vigor a los veinte días</i>, pero no fue <i>aplicable</i> hasta el 25-5-2018, para dar dos años de adaptación.
+
+<b>Por qué la C.</b> Vigor a los veinte días de su publicación.
+
+<ul><li><b>A:</b> el 25-5-2018 es la fecha de aplicación.</li><li><b>B:</b> el 7-12-2018 es la entrada en vigor de la LOPDGDD.</li><li><b>D:</b> el 27-4-2016 es la adopción.</li></ul>
 
 ### 203
 Q: ¿Qué característica tenía la LO 5/1992 (LORTAD), primera ley española de protección de datos?
@@ -25,8 +31,11 @@ B) Transpuso la Directiva 95/46/CE.
 C) Adaptó el ordenamiento al RGPD.
 D) Regulaba los derechos digitales.
 ANS: A
-EXP: La LORTAD fue la primera ley y solo se aplicaba al tratamiento automatizado; la derogó la LO 15/1999 (A).
-La Directiva 95/46/CE (B) la transpuso la LO 15/1999; la adaptación al RGPD (C) y los derechos digitales (D) son de la LO 3/2018.
+EXP: <b>Teoría.</b> Evolución española: <i>LORTAD (LO 5/1992)</i>, primera ley, aplicable <i>solo al tratamiento automatizado</i>; <i>LOPD (LO 15/1999)</i>, que transpuso la Directiva 95/46/CE, basada en el consentimiento y la inscripción de ficheros; RDL 5/2018, medidas urgentes; <i>LOPDGDD (LO 3/2018)</i>, adaptación al RGPD y derechos digitales.
+
+<b>Por qué la A.</b> La LORTAD solo regulaba el tratamiento automatizado.
+
+<ul><li><b>B:</b> la Directiva la transpuso la LO 15/1999.</li><li><b>C:</b> la adaptación al RGPD es de la LO 3/2018.</li><li><b>D:</b> los derechos digitales también.</li></ul>
 
 ### 204
 Q: ¿Qué norma transpuso la Directiva 95/46/CE y giraba en torno al consentimiento y a la inscripción de ficheros?
@@ -35,8 +44,11 @@ B) La LO 3/2018 (LOPDGDD)
 C) El Real Decreto-ley 5/2018
 D) La LO 15/1999 (LOPD)
 ANS: D
-EXP: La LO 15/1999 transpuso la Directiva 95/46/CE y se basaba en el consentimiento y en la inscripción de ficheros; la derogó la LOPDGDD (D).
-La LORTAD (A) es anterior a la Directiva; la LOPDGDD (B) adapta el RGPD; el RDL 5/2018 (C) fue una medida urgente de adaptación al RGPD.
+EXP: <b>Teoría.</b> La <i>LO 15/1999 (LOPD)</i> transpuso la Directiva 95/46/CE. Giraba en torno al <i>consentimiento</i> y a la <i>inscripción de ficheros</i> en la Agencia. La derogó la LOPDGDD, que adapta un modelo distinto: responsabilidad proactiva.
+
+<b>Por qué la D.</b> La LOPD de 1999.
+
+<ul><li><b>A:</b> la LORTAD es anterior a la Directiva.</li><li><b>B:</b> la LOPDGDD adapta el RGPD.</li><li><b>C:</b> el RDL 5/2018 fue una medida urgente de adaptación al RGPD.</li></ul>
 
 ### 205
 Q: ¿Qué sustituyó, con el RGPD, a la obligación de inscribir los ficheros en la Agencia?
@@ -45,8 +57,11 @@ B) El registro interno de actividades de tratamiento, junto con el análisis de 
 C) La comunicación anual de ficheros al Ministerio.
 D) Nada: la obligación se mantiene.
 ANS: B
-EXP: La responsabilidad proactiva elimina la inscripción de ficheros, que se sustituye por el registro interno de actividades, el análisis de riesgos, la evaluación de impacto y el delegado (B).
-No hay autorización previa general (A) ni comunicación anual (C), y la obligación de inscribir desapareció (D).
+EXP: <b>Teoría.</b> Con la <i>responsabilidad proactiva</i> del RGPD desaparece la inscripción de ficheros. El cumplimiento se gestiona y documenta internamente: <i>registro de actividades</i>, <i>análisis de riesgos</i>, <i>evaluación de impacto</i> y <i>delegado de protección de datos</i>.
+
+<b>Por qué la B.</b> Registro interno y demás herramientas de responsabilidad proactiva.
+
+<ul><li><b>A:</b> no hay autorización previa general.</li><li><b>C:</b> no hay comunicación anual.</li><li><b>D:</b> la inscripción desapareció.</li></ul>
 
 ### 206
 Q: ¿Cuántas disposiciones adicionales tiene el texto consolidado vigente de la LOPDGDD?
@@ -55,8 +70,11 @@ B) 16
 C) 23
 D) 6
 ANS: C
-EXP: El texto consolidado tiene 23 disposiciones adicionales (eran 22 en el original; la 23.ª se añadió en 2023), además de 6 transitorias, 1 derogatoria y 16 finales (C).
-22 (A) era la cifra original; 16 (B) es el número de disposiciones finales; 6 (D), el de transitorias.
+EXP: <b>Teoría.</b> Parte final de la LOPDGDD (texto consolidado): <i>23 disposiciones adicionales</i> (22 en el original; la 23.ª se añadió en 2023), <i>6 transitorias</i>, <i>1 derogatoria</i> y <i>16 finales</i>.
+
+<b>Por qué la C.</b> 23 adicionales.
+
+<ul><li><b>A:</b> 22 era la cifra original.</li><li><b>B:</b> 16 son las finales.</li><li><b>D:</b> 6 son las transitorias.</li></ul>
 
 ### 207
 Q: ¿Qué artículos comprende el Título VIII de la LOPDGDD, sobre los procedimientos en caso de posible vulneración de la normativa?
@@ -65,8 +83,11 @@ B) Los artículos 63 a 69
 C) Los artículos 70 a 78
 D) Los artículos 28 a 39
 ANS: B
-EXP: El Título VIII (arts. 63 a 69) regula la iniciación, la admisión a trámite, las actuaciones previas y las medidas provisionales (B).
-Los arts. 44 a 62 (A) son el Título VII, de las autoridades; los 70 a 78 (C), el IX, sancionador; los 28 a 39 (D), el V, sobre el responsable y el encargado.
+EXP: <b>Teoría.</b> Artículos por título: V, responsable y encargado (28–39); VI, transferencias (40–43); VII, autoridades (44–62); <i>VIII, procedimientos (63–69)</i>: iniciación, admisión a trámite, actuaciones previas, medidas provisionales; IX, sancionador (70–78); X, derechos digitales (79–97).
+
+<b>Por qué la B.</b> Arts. 63 a 69.
+
+<ul><li><b>A:</b> 44–62 es el Título VII.</li><li><b>C:</b> 70–78 es el IX.</li><li><b>D:</b> 28–39 es el V.</li></ul>
 
 ### 208
 Q: ¿Al amparo de qué precepto constitucional se dicta la LOPDGDD, según su disposición final segunda?
@@ -75,8 +96,11 @@ B) El artículo 27 de la Constitución
 C) El artículo 103 de la Constitución
 D) El artículo 149.1.30.ª de la Constitución
 ANS: A
-EXP: La disposición final segunda establece que la ley se dicta al amparo del artículo 149.1.1.ª de la Constitución (A).
-Los demás preceptos (B, C y D) no son el título competencial que invoca la ley.
+EXP: <b>Teoría.</b> La disposición final segunda de la LOPDGDD indica su <i>título competencial</i>: se dicta al amparo del <i>artículo 149.1.1.ª de la Constitución</i>. Es un dato de memoria que se pregunta tal cual.
+
+<b>Por qué la A.</b> Artículo 149.1.1.ª.
+
+<ul><li><b>B:</b> el artículo 27 no es el título que invoca la ley.</li><li><b>C:</b> el 103 tampoco.</li><li><b>D:</b> el 149.1.30.ª tampoco.</li></ul>
 
 ### 209
 Q: ¿Qué Título de la LOPDGDD tiene, en su conjunto, carácter de ley ordinaria según la disposición final primera?
@@ -85,8 +109,11 @@ B) El Título II
 C) El Título III
 D) El Título IV
 ANS: D
-EXP: La disposición final primera da carácter de ley ordinaria, entre otros, al Título IV, sobre tratamientos concretos, y a los Títulos VIII y IX (D).
-Los Títulos I, II y III (A, B y C), sobre disposiciones generales, principios y derechos, tienen carácter orgánico.
+EXP: <b>Teoría.</b> La disposición final primera fija qué partes de la LOPDGDD son <i>ley ordinaria</i>: entre otras, el <i>Título IV</i> (tratamientos concretos), el VII salvo arts. 52 y 53, los Títulos VIII y IX, y parte del X. Los Títulos I, II y III (disposiciones generales, principios, derechos) son <i>orgánicos</i>, porque desarrollan el derecho fundamental.
+
+<b>Por qué la D.</b> El Título IV es ordinario en su conjunto.
+
+<ul><li><b>A:</b> el Título I es orgánico.</li><li><b>B:</b> el II también.</li><li><b>C:</b> el III también.</li></ul>
 
 ### 210
 Q: ¿Qué declaró la STC 76/2019, de 22 de mayo, en relación con la LOPDGDD?
@@ -95,8 +122,11 @@ B) La inconstitucionalidad de la edad de 14 años.
 C) La inconstitucionalidad y nulidad del apartado 1 del artículo 58 bis de la LOREG, introducido por su disposición final tercera.
 D) La nulidad del Título X.
 ANS: C
-EXP: La STC 76/2019 anuló el art. 58 bis.1 de la LOREG, que permitía a los partidos recopilar opiniones políticas y que había introducido la disposición final tercera (C).
-El art. 77.2 (A) lo modificó la Ley 11/2023; la edad de 14 años (B) y el Título X (D) no fueron anulados.
+EXP: <b>Teoría.</b> La <i>STC 76/2019</i>, de 22 de mayo, declaró inconstitucional y nulo el apartado 1 del <i>art. 58 bis de la LOREG</i>, introducido por la disposición final tercera de la LOPDGDD, que permitía a los partidos recopilar datos sobre opiniones políticas.
+
+<b>Por qué la C.</b> Anuló el 58 bis.1 de la LOREG.
+
+<ul><li><b>A:</b> el 77.2 lo modificó la Ley 11/2023, no una sentencia.</li><li><b>B:</b> la edad de 14 años no fue anulada.</li><li><b>D:</b> el Título X tampoco.</li></ul>
 
 ### 211
 Q: ¿Qué ley dio nueva redacción al artículo 83.1 de la LOPDGDD, sobre educación digital?
@@ -105,8 +135,11 @@ B) La LO 3/2020 (LOMLOE)
 C) La LO 7/2021
 D) La Ley 2/2023
 ANS: B
-EXP: La LOMLOE (LO 3/2020, de 29 de diciembre) dio nueva redacción al artículo 83.1, sobre la educación digital (B).
-La Ley 11/2023 (A) cambió los procedimientos y el art. 77.2; la LO 7/2021 (C), el art. 2.5; la Ley 2/2023 (D), el art. 24.
+EXP: <b>Teoría.</b> Modificaciones de la LOPDGDD: <i>LO 3/2020 (LOMLOE)</i>, art. 83.1 (educación digital); LO 7/2021, art. 2.5 y otros; Ley 2/2023, art. 24; Ley 11/2023, procedimientos y art. 77.2; Ley 10/2025, art. 23.1.
+
+<b>Por qué la B.</b> La LOMLOE modificó el 83.1.
+
+<ul><li><b>A:</b> la Ley 11/2023 cambió procedimientos y el 77.2.</li><li><b>C:</b> la LO 7/2021 añadió el 2.5.</li><li><b>D:</b> la Ley 2/2023 modificó el 24.</li></ul>
 
 ### 212
 Q: ¿Qué precepto de la LOPDGDD modificó la Ley 10/2025, de 26 de diciembre, última actualización de su texto consolidado?
@@ -115,8 +148,11 @@ B) El artículo 24
 C) El artículo 64
 D) El artículo 23.1, sobre los sistemas de exclusión publicitaria
 ANS: D
-EXP: La Ley 10/2025 modificó el artículo 23.1, relativo a los sistemas de exclusión publicitaria (D).
-El 77.2 (A) y el 64 (C) los modificó la Ley 11/2023; el 24 (B), la Ley 2/2023.
+EXP: <b>Teoría.</b> La <i>Ley 10/2025</i>, de 26 de diciembre, es la última actualización del texto consolidado: modificó el <i>art. 23.1</i>, sobre los sistemas de exclusión publicitaria. Las anteriores: Ley 11/2023 (procedimientos, art. 64, art. 77.2) y Ley 2/2023 (art. 24).
+
+<b>Por qué la D.</b> El artículo 23.1.
+
+<ul><li><b>A:</b> el 77.2 lo modificó la Ley 11/2023.</li><li><b>B:</b> el 24, la Ley 2/2023.</li><li><b>C:</b> el 64, la Ley 11/2023.</li></ul>
 
 ### 213
 Q: ¿Qué apartado añadió la LO 7/2021 al artículo 2 de la LOPDGDD?
@@ -125,8 +161,11 @@ B) El 2.3, sobre el Registro Civil.
 C) El 2.1, sobre los ficheros en papel.
 D) El 2.2, sobre materias clasificadas.
 ANS: A
-EXP: La LO 7/2021 añadió el artículo 2.5, relativo al Ministerio Fiscal, y modificó el art. 44.3 y la disposición adicional 15.ª (A).
-Los apartados de las opciones (B), (C) y (D) ya figuraban en el texto original.
+EXP: <b>Teoría.</b> La <i>LO 7/2021</i> (datos con fines penales, transpone la Directiva 2016/680) añadió a la LOPDGDD el <i>art. 2.5</i>, sobre los tratamientos del <i>Ministerio Fiscal</i>, y modificó el art. 44.3 y la DA 15.ª.
+
+<b>Por qué la A.</b> El 2.5, sobre el Ministerio Fiscal.
+
+<ul><li><b>B:</b> el 2.3 ya estaba en el texto original.</li><li><b>C:</b> el 2.1 también.</li><li><b>D:</b> el 2.2 también.</li></ul>
 
 ### 214
 Q: ¿Qué régimen se aplica a los tratamientos del régimen electoral general, las instituciones penitenciarias y el Registro Civil?
@@ -135,8 +174,11 @@ B) Su legislación específica y, supletoriamente, el RGPD y la LOPDGDD.
 C) Ninguna norma de protección de datos.
 D) Exclusivamente la LO 7/2021.
 ANS: B
-EXP: Según el art. 2.3 LOPDGDD, esos tratamientos se rigen por su legislación específica y, supletoriamente, por el RGPD y la LOPDGDD (B).
-No se aplica solo el RGPD (A), sí hay normas aplicables (C) y la LO 7/2021 (D) es para fines penales.
+EXP: <b>Teoría.</b> Artículo 2.3 LOPDGDD: los tratamientos del <i>régimen electoral general</i>, <i>instituciones penitenciarias</i> y <i>Registro Civil</i> (entre otros) se rigen por su <i>legislación específica</i> y, <i>supletoriamente</i>, por el RGPD y la LOPDGDD.
+
+<b>Por qué la B.</b> Norma específica y supletoriamente las generales.
+
+<ul><li><b>A:</b> no se aplica solo el RGPD.</li><li><b>C:</b> sí hay normas de protección de datos aplicables.</li><li><b>D:</b> la LO 7/2021 es para fines penales.</li></ul>
 
 ### 215
 Q: ¿Qué debe designar un responsable no establecido en la Unión que ofrece servicios a interesados que se encuentran en ella?
@@ -145,8 +187,11 @@ B) Un encargado del tratamiento en España.
 C) Un representante en la Unión.
 D) Un notario.
 ANS: C
-EXP: En el segundo supuesto del ámbito territorial del art. 3 RGPD hay que designar un representante en la Unión (art. 27 RGPD y art. 30 LOPDGDD) (C).
-El delegado (A) y el encargado (B) son figuras distintas que no cumplen esa función; un notario (D) no interviene.
+EXP: <b>Teoría.</b> Cuando el RGPD se aplica a un responsable <i>no establecido</i> en la Unión (art. 3.2: oferta de bienes o servicios o control del comportamiento), este debe designar por escrito un <i>representante en la Unión</i> (art. 27 RGPD; art. 30 LOPDGDD), que actúa como interlocutor ante autoridades e interesados.
+
+<b>Por qué la C.</b> Un representante en la Unión.
+
+<ul><li><b>A:</b> el DPD cumple otra función.</li><li><b>B:</b> el encargado trata datos por cuenta ajena; no representa.</li><li><b>D:</b> no interviene un notario.</li></ul>
 
 ### 216
 Q: Si la persona fallecida era menor de edad, ¿quién puede actuar además de familiares y herederos para pedir el acceso a sus datos?
@@ -155,8 +200,11 @@ B) La universidad en la que estudiaba.
 C) Ninguna otra persona.
 D) Sus representantes legales o el Ministerio Fiscal, de oficio o a instancia de cualquier interesado.
 ANS: D
-EXP: El artículo 3 permite que, si el fallecido era menor, actúen también sus representantes legales o el Ministerio Fiscal (D).
-La Agencia (A) y la universidad (B) no están legitimadas, y sí hay más legitimados (C).
+EXP: <b>Teoría.</b> Artículo 3 LOPDGDD: si el fallecido era <i>menor de edad</i>, además de familiares y herederos pueden actuar sus <i>representantes legales</i> o el <i>Ministerio Fiscal</i>, de oficio o a instancia de cualquier interesado. Con personas con discapacidad con apoyos, pueden actuar quienes prestaban esos apoyos.
+
+<b>Por qué la D.</b> Representantes legales o Ministerio Fiscal.
+
+<ul><li><b>A:</b> la Agencia no está legitimada.</li><li><b>B:</b> la universidad tampoco.</li><li><b>C:</b> sí hay más legitimados.</li></ul>
 
 ### 217
 Q: ¿Cómo se califica no suprimir los datos de una persona fallecida cuando es exigible conforme al artículo 3 de la LOPDGDD?
@@ -165,8 +213,11 @@ B) Infracción grave
 C) Infracción leve (art. 74.g)
 D) No es infracción
 ANS: C
-EXP: El artículo 74.g califica como leve no suprimir los datos de una persona fallecida cuando sea exigible conforme al artículo 3 (C).
-No es muy grave (A) ni grave (B), y sí es infracción (D).
+EXP: <b>Teoría.</b> Incumplimientos relativos a fallecidos: <i>no suprimir</i> los datos de una persona fallecida cuando sea exigible conforme al artículo 3 es infracción <i>leve</i> (art. 74.g LOPDGDD), que prescribe al año.
+
+<b>Por qué la C.</b> Leve, artículo 74.g).
+
+<ul><li><b>A:</b> no es muy grave.</li><li><b>B:</b> no es grave.</li><li><b>D:</b> sí es infracción.</li></ul>
 
 ### 218
 Q: Según el artículo 3 de la LOPDGDD, ¿qué ocurre con los datos de carácter patrimonial del causante si el fallecido prohibió el acceso a sus datos?
@@ -175,8 +226,11 @@ B) Nadie puede acceder a ellos.
 C) Solo puede acceder el Ministerio Fiscal.
 D) Se destruyen de inmediato.
 ANS: A
-EXP: La prohibición del fallecido no impide a los herederos acceder a los datos de carácter patrimonial del causante (A).
-Las opciones (B), (C) y (D) contradicen esa salvedad expresa de la ley.
+EXP: <b>Teoría.</b> Artículo 3 LOPDGDD: el fallecido puede prohibir expresamente el acceso a sus datos, y se respeta; pero esa prohibición <i>no afecta al derecho de los herederos</i> a acceder a los <i>datos de carácter patrimonial</i> del causante.
+
+<b>Por qué la A.</b> Los herederos conservan el acceso a los datos patrimoniales.
+
+<ul><li><b>B:</b> contradice la salvedad patrimonial.</li><li><b>C:</b> no se limita al Ministerio Fiscal.</li><li><b>D:</b> no se destruyen.</li></ul>
 
 ### 219
 Q: ¿Qué expresión de la LO 15/1999 aparece como distractor del principio de exactitud del artículo 5 del RGPD?
@@ -185,8 +239,11 @@ B) Principio de calidad
 C) Minimización de datos
 D) Limitación de la finalidad
 ANS: B
-EXP: «Principio de calidad» era terminología de la LO 15/1999 y aparece como distractor; el RGPD habla de exactitud y minimización (B).
-Las demás opciones (A, C y D) son nombres de principios del artículo 5 del RGPD.
+EXP: <b>Teoría.</b> Los principios del artículo 5 RGPD se preguntan por su nombre exacto: licitud, lealtad y transparencia; limitación de la finalidad; <i>minimización</i>; <i>exactitud</i>; limitación del plazo de conservación; integridad y confidencialidad; responsabilidad proactiva. Distractores frecuentes: «<i>principio de calidad</i>» (terminología de la LO 15/1999), «principio de consentimiento» (es base del art. 6) y «proporcionalidad» (el RGPD dice minimización).
+
+<b>Por qué la B.</b> «Principio de calidad» era terminología de la LOPD.
+
+<ul><li><b>A:</b> la responsabilidad proactiva es principio del RGPD (5.2).</li><li><b>C:</b> la minimización es del 5.1.c).</li><li><b>D:</b> la limitación de la finalidad es del 5.1.b).</li></ul>
 
 ### 220
 Q: Según el artículo 4.2 de la LOPDGDD, ¿en cuál de estos casos NO es imputable al responsable la inexactitud de los datos, si ha adoptado medidas razonables para rectificarlos?
@@ -195,8 +252,11 @@ B) Cuando los datos se copiaron mal por un error del propio responsable.
 C) Cuando los datos se obtuvieron de un registro público.
 D) Cuando el responsable no los revisó durante diez años.
 ANS: C
-EXP: El artículo 4.2 enumera cuatro supuestos, entre ellos los datos obtenidos de un registro público, de un mediador, del propio afectado o por portabilidad (C).
-Las opciones (A), (B) y (D) describen inexactitudes causadas por el propio responsable.
+EXP: <b>Teoría.</b> Artículo 4.2 LOPDGDD: la inexactitud <i>no es imputable</i> al responsable que adopta medidas razonables para rectificar si los datos se obtuvieron: a) del <i>propio afectado</i>; b) de un mediador o intermediario previsto por la normativa; c) de otro responsable por <i>portabilidad</i>; d) de un <i>registro público</i>.
+
+<b>Por qué la C.</b> El registro público está en la lista.
+
+<ul><li><b>A:</b> inventar datos es culpa del responsable.</li><li><b>B:</b> el error de copia también.</li><li><b>D:</b> diez años sin revisar también.</li></ul>
 
 ### 221
 Q: Según la disposición adicional octava de la LOPDGDD, ¿qué puede hacer la Administración con los datos que declara el interesado y que ya obran en poder de las Administraciones Públicas?
@@ -205,8 +265,11 @@ B) Publicarlos.
 C) Cederlos a empresas privadas.
 D) Verificar su exactitud.
 ANS: D
-EXP: La disposición adicional octava permite a la Administración comprobar la exactitud de los datos declarados que ya obran en poder de las Administraciones (D).
-No hace falta consentimiento (A) y la norma no autoriza a publicarlos (B) ni a cederlos a empresas (C).
+EXP: <b>Teoría.</b> Disposición adicional octava LOPDGDD: la Administración puede <i>verificar la exactitud</i> de los datos que declara el interesado cuando ya obran en poder de las Administraciones Públicas. Es coherente con el principio de exactitud y con no pedir de nuevo lo que ya tiene la Administración.
+
+<b>Por qué la D.</b> Verificar su exactitud.
+
+<ul><li><b>A:</b> no hace falta consentimiento expreso.</li><li><b>B:</b> la norma no autoriza a publicarlos.</li><li><b>C:</b> tampoco a cederlos a empresas.</li></ul>
 
 ### 222
 Q: ¿Qué relación tiene el deber de confidencialidad del artículo 5 de la LOPDGDD con el secreto profesional?
@@ -215,8 +278,11 @@ B) Es complementario de los deberes de secreto profesional.
 C) Solo se aplica a quien no tiene secreto profesional.
 D) Lo deroga para el personal público.
 ANS: B
-EXP: El deber de confidencialidad es complementario de los deberes de secreto profesional y, en el empleo público, del deber de secreto y discreción del EBEP (B).
-No lo sustituye (A), no se limita a quien carece de secreto profesional (C) ni lo deroga (D).
+EXP: <b>Teoría.</b> Artículo 5 LOPDGDD: el deber de confidencialidad es <i>complementario</i> de los deberes de secreto profesional y, en el empleo público, del deber de secreto y discreción del EBEP. Se suma a ellos, no los sustituye.
+
+<b>Por qué la B.</b> Es complementario.
+
+<ul><li><b>A:</b> no sustituye al secreto profesional.</li><li><b>C:</b> se aplica también a quien tiene secreto profesional.</li><li><b>D:</b> no deroga nada.</li></ul>
 
 ### 223
 Q: ¿Qué valor tienen las casillas ya marcadas para obtener el consentimiento del interesado?
@@ -225,8 +291,11 @@ B) Valen solo para menores.
 C) No valen: no existe consentimiento tácito ni por omisión (considerando 32 del RGPD).
 D) Valen si así lo prevén los estatutos.
 ANS: C
-EXP: El consentimiento exige una declaración o una clara acción afirmativa; el silencio, las casillas premarcadas o la inacción no valen (C).
-Las opciones (A), (B) y (D) admiten formas de consentimiento tácito que el RGPD excluye.
+EXP: <b>Teoría.</b> El consentimiento exige una <i>declaración o una clara acción afirmativa</i>. Según el considerando 32 RGPD, el <i>silencio</i>, las <i>casillas ya marcadas</i> o la <i>inacción</i> no constituyen consentimiento. No existe el consentimiento tácito ni por omisión.
+
+<b>Por qué la C.</b> Las casillas premarcadas no valen.
+
+<ul><li><b>A:</b> no desmarcar es inacción, no consentimiento.</li><li><b>B:</b> no hay excepción para menores.</li><li><b>D:</b> los estatutos no pueden admitir consentimiento tácito.</li></ul>
 
 ### 224
 Q: Un formulario recoge datos para varias finalidades. Según el artículo 6.2 de la LOPDGDD, el consentimiento:
@@ -235,8 +304,11 @@ B) debe constar de manera específica e inequívoca para todas ellas.
 C) no es necesario para la segunda finalidad.
 D) solo puede darse para una finalidad.
 ANS: B
-EXP: Si el consentimiento se pide para una pluralidad de finalidades, debe constar de manera específica e inequívoca que se otorga para todas ellas (B).
-Las opciones (A) y (C) suponen extensiones tácitas; la (D) es falsa, porque puede darse para varias.
+EXP: <b>Teoría.</b> Artículo 6.2 LOPDGDD: si se pide el consentimiento para una <i>pluralidad de finalidades</i>, debe constar de manera <i>específica e inequívoca</i> que se otorga para <i>todas</i> ellas. Se traduce en casillas o declaraciones separadas por finalidad.
+
+<b>Por qué la B.</b> Debe constar para cada finalidad.
+
+<ul><li><b>A:</b> no se extiende tácitamente a las demás.</li><li><b>C:</b> la segunda finalidad también necesita base.</li><li><b>D:</b> sí puede darse para varias.</li></ul>
 
 ### 225
 Q: Según el artículo 6.3 de la LOPDGDD, ¿puede supeditarse la ejecución de un contrato a que el afectado consienta tratamientos ajenos a la relación contractual?
@@ -245,5 +317,8 @@ B) Sí, si el contrato es gratuito.
 C) Solo si el afectado es mayor de 18 años.
 D) No, cuando esos tratamientos no guardan relación con el mantenimiento, desarrollo o control de la relación contractual.
 ANS: D
-EXP: No puede condicionarse la ejecución del contrato a consentir finalidades que no guardan relación con el mantenimiento, el desarrollo o el control de la relación contractual (D).
-Las opciones (A), (B) y (C) admiten condicionamientos que la ley prohíbe.
+EXP: <b>Teoría.</b> Artículo 6.3 LOPDGDD: <i>no puede supeditarse la ejecución de un contrato</i> a que el afectado consienta tratamientos para finalidades que <i>no guarden relación</i> con el mantenimiento, desarrollo o control de la relación contractual. Un consentimiento condicionado así no sería libre.
+
+<b>Por qué la D.</b> Está prohibido condicionar el contrato a fines ajenos a él.
+
+<ul><li><b>A:</b> informar no basta.</li><li><b>B:</b> la gratuidad no cambia la regla.</li><li><b>C:</b> la edad no es el criterio.</li></ul>

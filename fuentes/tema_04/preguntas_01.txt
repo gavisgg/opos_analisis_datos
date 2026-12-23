@@ -5,9 +5,11 @@ B) Metadato.
 C) Información.
 D) Sistema de información.
 ANS: C
-EXP: Es un dato procesado y en contexto, con significado para quien lo recibe: información (C).
+EXP: <b>Teoría.</b> Escalera <i>dato → información → conocimiento</i>. El <i>dato</i> es un valor sin interpretar («3,9»); la <i>información</i> es el dato procesado y puesto en contexto, con significado para quien lo recibe; el <i>conocimiento</i> es información asimilada con experiencia y útil para decidir («ha bajado tres cursos: conviene una acción de mejora»).
 
-La A sería el valor aislado «3,9». La B describiría el dato, como el tipo o el tamaño del campo. La D es el conjunto de personas, datos, procedimientos y medios que la produce. El paso siguiente, el conocimiento, consistiría en interpretar esa media con experiencia y decidir qué hacer.
+<b>Por qué la C.</b> La frase da al 3,9 un contexto (grupo, curso, escala): es información.
+
+<ul><li><b>A:</b> el dato sería solo «3,9».</li><li><b>B:</b> un metadato describe el dato (tipo, tamaño del campo).</li><li><b>D:</b> el sistema de información es quien produce esa frase, no la frase.</li></ul>
 
 ### 2
 Q: ¿Cuál de las siguientes afirmaciones es correcta?
@@ -16,9 +18,11 @@ B) Sistema de información y sistema informático son sinónimos.
 C) No puede existir un sistema de información sin ordenadores.
 D) El sistema de información es una parte del sistema informático.
 ANS: A
-EXP: El sistema de información incluye personas, datos, procedimientos, hardware y software; el informático es solo su parte automatizada (A).
+EXP: <b>Teoría.</b> Un <i>sistema de información</i> = personas + datos + procedimientos + hardware + software. El <i>sistema informático</i> (hardware, software, redes) es solo su <i>parte automatizada</i>: un subconjunto. Puede haber sistema de información sin ordenadores (un archivo en papel con sus normas).
 
-La B elimina esa diferencia. La C es falsa: un archivo en papel con normas de uso también es un sistema de información. La D invierte la relación de inclusión, que es la trampa más habitual sobre este concepto.
+<b>Por qué la A.</b> El informático está dentro del de información.
+
+<ul><li><b>B:</b> no son sinónimos.</li><li><b>C:</b> un archivo en papel también es un sistema de información.</li><li><b>D:</b> invierte la relación de inclusión.</li></ul>
 
 ### 3
 Q: ¿Qué tipo de sistema de información registra las operaciones rutinarias del nivel operativo, como la matrícula?
@@ -27,9 +31,11 @@ B) DSS.
 C) MIS.
 D) TPS.
 ANS: D
-EXP: Los sistemas de procesamiento de transacciones (TPS) registran el día a día en la base de la pirámide (D).
+EXP: <b>Teoría.</b> Pirámide de sistemas de información: <i>TPS</i> (base, nivel operativo: registra transacciones rutinarias); <i>MIS</i> (mandos intermedios: informes periódicos predefinidos); <i>DSS</i> (decisiones semiestructuradas con modelos, «¿qué pasaría si…?»); <i>EIS</i> (alta dirección: información muy agregada y gráfica).
 
-La A ofrece información muy agregada a la alta dirección. La B apoya decisiones semiestructuradas con modelos y simulaciones. La C genera informes periódicos para los mandos intermedios a partir de los datos de los TPS.
+<b>Por qué la D.</b> La matrícula es una transacción rutinaria: TPS.
+
+<ul><li><b>A:</b> EIS sirve a la alta dirección.</li><li><b>B:</b> DSS apoya decisiones con modelos.</li><li><b>C:</b> MIS genera informes periódicos a partir de los TPS.</li></ul>
 
 ### 4
 Q: Respecto a un sistema OLTP, un sistema OLAP se caracteriza por:
@@ -38,9 +44,11 @@ B) Pocas consultas complejas sobre datos históricos y agregados.
 C) Datos actuales y muy detallados.
 D) Un diseño muy normalizado.
 ANS: B
-EXP: OLAP se orienta al análisis: consultas complejas, casi solo de lectura, sobre datos históricos (B).
+EXP: <b>Teoría.</b> <i>OLTP</i> (operacional): muchas transacciones cortas de lectura y escritura, datos actuales y detallados, diseño normalizado. <i>OLAP</i> (analítico): pocas consultas complejas casi solo de lectura, sobre datos <i>históricos y agregados</i>, diseño multidimensional (estrella: hechos y dimensiones).
 
-La A, la C y la D son rasgos de OLTP, que gestiona las operaciones diarias con datos actuales y tablas normalizadas. En OLAP es habitual el diseño multidimensional, con tablas de hechos y dimensiones en estrella.
+<b>Por qué la B.</b> Es el perfil de OLAP.
+
+<ul><li><b>A:</b> es rasgo de OLTP.</li><li><b>C:</b> también de OLTP.</li><li><b>D:</b> también de OLTP; OLAP se desnormaliza.</li></ul>
 
 ### 5
 Q: ¿Qué problema aparece cuando el mismo dato se guarda en varios ficheros y se actualiza solo en uno de ellos?
@@ -49,9 +57,11 @@ B) Interbloqueo.
 C) Inconsistencia.
 D) Atomicidad.
 ANS: C
-EXP: La redundancia sin control produce valores contradictorios, es decir, inconsistencia (C).
+EXP: <b>Teoría.</b> Problemas del enfoque de ficheros: <i>redundancia</i> (el mismo dato en varios ficheros) → <i>inconsistencia</i> (se actualiza en uno y no en otro: valores contradictorios); dependencia datos-programas; problemas de integridad, concurrencia y seguridad. La redundancia es la causa; la inconsistencia, la consecuencia.
 
-La A es una ventaja del enfoque de bases de datos. La B aparece cuando dos transacciones se esperan mutuamente. La D es una propiedad de las transacciones. La redundancia es la causa y la inconsistencia, la consecuencia: conviene no confundirlas.
+<b>Por qué la C.</b> Dato contradictorio entre ficheros = inconsistencia.
+
+<ul><li><b>A:</b> la independencia es una ventaja de las bases de datos.</li><li><b>B:</b> el interbloqueo es de transacciones que se esperan.</li><li><b>D:</b> la atomicidad es una propiedad ACID.</li></ul>
 
 ### 6
 Q: ¿Cuál de estas afirmaciones sobre las bases de datos es FALSA?
@@ -60,9 +70,11 @@ B) Incluyen la descripción de su propia estructura.
 C) Permiten que varios usuarios compartan los datos.
 D) Separan los datos de los programas que los usan.
 ANS: A
-EXP: La redundancia se reduce y se controla, pero no desaparece: las claves ajenas repiten valores (A es falsa).
+EXP: <b>Teoría.</b> Una base de datos guarda datos relacionados, con <i>redundancia mínima y controlada</i>, independientes de los programas, compartidos y con su propia descripción (metadatos). No elimina toda la redundancia: las claves ajenas repiten valores y a veces se desnormaliza por rendimiento.
 
-La B es cierta: los metadatos están en el diccionario. La C y la D también lo son, y explican dos ventajas frente a los ficheros: el uso compartido y la independencia entre datos y programas.
+<b>Por qué la A.</b> Es falsa: la redundancia se controla, no desaparece.
+
+<ul><li><b>B:</b> es cierta: los metadatos están en el diccionario.</li><li><b>C:</b> es cierta: datos compartidos.</li><li><b>D:</b> es cierta: independencia datos-programas.</li></ul>
 
 ### 7
 Q: ¿Cuál de los siguientes es un sistema gestor de bases de datos?
@@ -71,9 +83,11 @@ B) El diccionario de datos.
 C) La tabla ESTUDIANTE.
 D) Microsoft Access.
 ANS: D
-EXP: Access es el software que define, manipula y controla la base de datos: un SGBD (D).
+EXP: <b>Teoría.</b> Hay que distinguir: la <i>base de datos</i> (los datos y su descripción, p. ej. encuestas.accdb), el <i>SGBD</i> (el software que define, manipula y controla la base) y el <i>sistema de bases de datos</i> (ambos más aplicaciones, hardware y usuarios).
 
-La A es una base de datos creada con ese software. La B es la parte que almacena los metadatos. La C es una relación de la base de datos. La pregunta explota la confusión entre el programa y el archivo que gestiona.
+<b>Por qué la D.</b> Access es el software gestor.
+
+<ul><li><b>A:</b> el archivo es la base de datos.</li><li><b>B:</b> el diccionario guarda los metadatos.</li><li><b>C:</b> una tabla es parte de la base de datos.</li></ul>
 
 ### 8
 Q: ¿A qué sublenguaje de SQL pertenece la sentencia GRANT?
@@ -82,9 +96,11 @@ B) DCL.
 C) DML.
 D) TCL.
 ANS: B
-EXP: GRANT concede privilegios y REVOKE los retira: son sentencias de control de datos, DCL (B).
+EXP: <b>Teoría.</b> Sublenguajes de SQL: <i>DDL</i> (estructura: CREATE, ALTER, DROP, TRUNCATE); <i>DML</i> (datos: SELECT, INSERT, UPDATE, DELETE); <i>DCL</i> (permisos: GRANT, REVOKE); <i>TCL</i> (transacciones: COMMIT, ROLLBACK, SAVEPOINT).
 
-La A define estructuras, con CREATE, ALTER y DROP. La C manipula los datos, con SELECT, INSERT, UPDATE y DELETE. La D controla las transacciones, con COMMIT, ROLLBACK y SAVEPOINT.
+<b>Por qué la B.</b> GRANT concede privilegios: DCL.
+
+<ul><li><b>A:</b> DDL define estructuras.</li><li><b>C:</b> DML manipula filas.</li><li><b>D:</b> TCL controla transacciones.</li></ul>
 
 ### 9
 Q: La sentencia DROP TABLE se clasifica como:
@@ -93,9 +109,11 @@ B) DML, porque borra datos.
 C) DCL, porque requiere permisos.
 D) TCL, porque no se puede deshacer.
 ANS: A
-EXP: DROP elimina un objeto del esquema y pertenece al lenguaje de definición de datos (A).
+EXP: <b>Teoría.</b> <i>DELETE</i> borra filas y es DML; <i>DROP</i> elimina el objeto entero (la tabla con su estructura) y es <i>DDL</i>; <i>TRUNCATE</i> vacía la tabla conservando la estructura y también es DDL. Error típico: clasificar DROP como DML «porque borra».
 
-La B es el error clásico: borrar filas sin eliminar la tabla es DELETE, que sí es DML. La C confunde la necesidad de permisos con las sentencias que los gestionan. La D mezcla el efecto con la clasificación.
+<b>Por qué la A.</b> DROP actúa sobre el esquema: DDL.
+
+<ul><li><b>B:</b> borrar filas es DELETE (DML).</li><li><b>C:</b> necesitar permisos no lo convierte en DCL.</li><li><b>D:</b> TCL son COMMIT, ROLLBACK, SAVEPOINT.</li></ul>
 
 ### 10
 Q: ¿Cuáles son los tres niveles de la arquitectura ANSI/SPARC?
@@ -104,9 +122,11 @@ B) Conceptual, lógico y físico.
 C) Externo, conceptual e interno.
 D) Jerárquico, en red y relacional.
 ANS: C
-EXP: ANSI/SPARC distingue el nivel externo, el conceptual y el interno (C).
+EXP: <b>Teoría.</b> Arquitectura <i>ANSI/SPARC</i> (1975): tres niveles de abstracción. <i>Externo</i> (vistas de cada usuario), <i>conceptual</i> (visión global: qué datos y relaciones hay) e <i>interno</i> (cómo se almacenan físicamente). Su fin es separar los programas de la base física.
 
-La A enumera las tres capas de una aplicación cliente-servidor. La B, las fases del diseño de una base de datos, muy parecidas en el nombre. La D, los tres modelos lógicos clásicos. Las cuatro opciones son ternas reales, así que hay que asociar cada una a su concepto.
+<b>Por qué la C.</b> Externo, conceptual e interno.
+
+<ul><li><b>A:</b> son las capas de una aplicación de tres capas.</li><li><b>B:</b> son las fases del diseño.</li><li><b>D:</b> son los modelos lógicos clásicos.</li></ul>
 
 ### 11
 Q: En la arquitectura ANSI/SPARC, ¿cuántos esquemas hay de cada nivel?
@@ -115,9 +135,11 @@ B) Varios externos, uno conceptual y uno interno.
 C) Uno de cada.
 D) Varios de cada.
 ANS: B
-EXP: Cada grupo de usuarios puede tener su vista, pero solo hay una descripción global y una física (B).
+EXP: <b>Teoría.</b> En ANSI/SPARC: <i>muchos esquemas externos</i> (uno por tipo de usuario), <i>un único esquema conceptual</i> (visión global de la organización) y <i>un único esquema interno</i>. Los datos existen físicamente una sola vez, en el nivel interno.
 
-La A intercambia el externo y el conceptual. La C olvida que hay diferentes usuarios con necesidades distintas. La D multiplicaría las definiciones globales, y perdería el sentido de tener un esquema único de la organización.
+<b>Por qué la B.</b> Varios externos, uno conceptual, uno interno.
+
+<ul><li><b>A:</b> intercambia externo y conceptual.</li><li><b>C:</b> olvida que cada grupo de usuarios tiene su vista.</li><li><b>D:</b> habría varias visiones globales, sin sentido.</li></ul>
 
 ### 12
 Q: Se crea un índice sobre un campo y ninguna consulta ni programa necesita cambios. Es un ejemplo de:
@@ -126,9 +148,11 @@ B) Integridad referencial.
 C) Durabilidad.
 D) Independencia física.
 ANS: D
-EXP: Cambia el esquema interno sin afectar al conceptual: independencia física (D).
+EXP: <b>Teoría.</b> <i>Independencia física</i>: cambiar el esquema <i>interno</i> (crear un índice, mover ficheros, cambiar la organización) sin tocar el conceptual ni los programas. <i>Independencia lógica</i>: cambiar el esquema <i>conceptual</i> (añadir tabla o campo) sin tocar las vistas ni los programas que no lo usan.
 
-La A se daría al modificar el esquema conceptual, por ejemplo con un campo nuevo, sin cambiar las vistas ni los programas. La B se refiere a las claves ajenas. La C es una propiedad de las transacciones.
+<b>Por qué la D.</b> Un índice es del nivel interno: independencia física.
+
+<ul><li><b>A:</b> la lógica afecta al nivel conceptual.</li><li><b>B:</b> la integridad referencial trata de claves ajenas.</li><li><b>C:</b> la durabilidad es una propiedad ACID.</li></ul>
 
 ### 13
 Q: Añadir el campo «orcid» a la tabla PROFESOR sin modificar los informes que no lo usan ilustra:
@@ -137,9 +161,11 @@ B) La atomicidad.
 C) La independencia lógica.
 D) La normalización.
 ANS: C
-EXP: Se modifica el esquema conceptual y las vistas externas no cambian: independencia lógica (C).
+EXP: <b>Teoría.</b> <i>Independencia lógica</i>: modificar el esquema conceptual (añadir un campo o una tabla) sin cambiar los esquemas externos ni los programas que no usan lo modificado. Se apoya en la correspondencia externo-conceptual y es más difícil de lograr que la física.
 
-La A exigiría un cambio de almacenamiento, como un índice o la ubicación de los archivos. La B es el «todo o nada» de una transacción. La D descompone tablas para reducir la redundancia. La independencia lógica es más difícil de lograr que la física.
+<b>Por qué la C.</b> Añadir un campo es un cambio conceptual que no afecta a los informes.
+
+<ul><li><b>A:</b> la física exigiría un cambio de almacenamiento.</li><li><b>B:</b> la atomicidad es el «todo o nada».</li><li><b>D:</b> normalizar es descomponer tablas.</li></ul>
 
 ### 14
 Q: El diccionario de datos contiene:
@@ -148,9 +174,11 @@ B) Los registros de todas las tablas.
 C) Las copias de seguridad.
 D) Las definiciones de las palabras usadas en los informes.
 ANS: A
-EXP: Es el catálogo del sistema, con los «datos sobre los datos» (A). Lo mantiene el propio SGBD cuando se ejecutan sentencias DDL.
+EXP: <b>Teoría.</b> El <i>diccionario de datos</i> (catálogo) guarda los <i>metadatos</i>: nombres de tablas y campos, tipos, claves, restricciones, vistas, índices, usuarios y permisos, estadísticas. No contiene los datos de los usuarios. Lo mantiene el SGBD al ejecutar DDL y, en un SGBD relacional, se consulta como tablas (regla 4 de Codd).
 
-La B son los datos de los usuarios. La C se guarda aparte, para la recuperación. La D toma «diccionario» en su sentido común. En un SGBD relacional, el catálogo se consulta también como tablas.
+<b>Por qué la A.</b> Metadatos.
+
+<ul><li><b>B:</b> los registros son los datos, no metadatos.</li><li><b>C:</b> las copias de seguridad se guardan aparte.</li><li><b>D:</b> no es un glosario de palabras.</li></ul>
 
 ### 15
 Q: En una transferencia, se carga el importe en una cuenta y el sistema falla antes de abonarlo en la otra. ¿Qué propiedad obliga a deshacer el cargo?
@@ -159,9 +187,11 @@ B) Atomicidad.
 C) Aislamiento.
 D) Consistencia eventual.
 ANS: B
-EXP: La atomicidad exige que se ejecuten todas las operaciones o ninguna (B).
+EXP: <b>Teoría.</b> Propiedades <i>ACID</i>: <i>Atomicidad</i> (todo o nada: si falla a mitad, se deshace todo); <i>Consistencia</i> (de un estado válido a otro); <i>Aislamiento</i> (sin interferencias entre transacciones concurrentes); <i>Durabilidad</i> (lo confirmado persiste).
 
-La A garantiza que lo confirmado no se pierde. La C evita que transacciones simultáneas se interfieran. La D no es una propiedad ACID, sino de los sistemas BASE, frecuentes en NoSQL.
+<b>Por qué la B.</b> Deshacer el cargo sin abono es el «todo o nada».
+
+<ul><li><b>A:</b> la durabilidad protege lo confirmado.</li><li><b>C:</b> el aislamiento evita interferencias.</li><li><b>D:</b> la consistencia eventual es de BASE (NoSQL), no de ACID.</li></ul>
 
 ### 16
 Q: ¿Qué significa la «D» de ACID?
@@ -170,9 +200,11 @@ B) Que los datos no se duplican.
 C) Que las transacciones se deshacen.
 D) Que los cambios confirmados persisten aunque después falle el sistema.
 ANS: D
-EXP: Es la durabilidad: después del COMMIT, los cambios permanecen (D), gracias al diario y a las copias de seguridad.
+EXP: <b>Teoría.</b> <i>Durabilidad</i>: una vez confirmada (COMMIT), los cambios de una transacción persisten aunque después falle el sistema. La garantiza el gestor de recuperación con el diario y las copias de seguridad.
 
-La A alude a las bases de datos distribuidas. La B, a la redundancia. La C describe el ROLLBACK, relacionado con la atomicidad. Las otras tres letras son atomicidad, consistencia y aislamiento.
+<b>Por qué la D.</b> «D» = durabilidad.
+
+<ul><li><b>A:</b> la distribución no es una propiedad ACID.</li><li><b>B:</b> la no duplicación es redundancia.</li><li><b>C:</b> deshacer (ROLLBACK) se relaciona con la atomicidad.</li></ul>
 
 ### 17
 Q: Una transacción lee un valor modificado por otra que todavía no se ha confirmado. ¿Cómo se llama esa anomalía?
@@ -181,9 +213,11 @@ B) Lectura fantasma.
 C) Actualización perdida.
 D) Lectura no repetible.
 ANS: A
-EXP: Leer datos no confirmados es una lectura sucia (A): si la otra transacción se deshace, el valor leído nunca existió.
+EXP: <b>Teoría.</b> Anomalías de concurrencia: <i>lectura sucia</i> (leer un dato modificado por otra transacción no confirmada); <i>no repetible</i> (al releer, el valor cambió porque otra lo confirmó); <i>fantasma</i> (al repetir una consulta aparecen o desaparecen filas); <i>actualización perdida</i> (un cambio pisa a otro).
 
-En la B aparecen filas nuevas al repetir la consulta. En la C, un cambio se sobrescribe con otro. En la D, se repite la lectura de una fila y su valor ya confirmado ha cambiado.
+<b>Por qué la A.</b> Leer lo no confirmado es lectura sucia.
+
+<ul><li><b>B:</b> la fantasma trata de filas nuevas.</li><li><b>C:</b> la actualización perdida es una sobrescritura.</li><li><b>D:</b> la no repetible lee un cambio ya confirmado.</li></ul>
 
 ### 18
 Q: Dos transacciones se esperan mutuamente porque cada una tiene bloqueado lo que necesita la otra. Es:
@@ -192,9 +226,11 @@ B) Una lectura fantasma.
 C) Un interbloqueo.
 D) Un bloqueo compartido.
 ANS: C
-EXP: Es un interbloqueo o abrazo mortal; el SGBD suele resolverlo abortando una de las transacciones (C).
+EXP: <b>Teoría.</b> <i>Interbloqueo</i> (deadlock, abrazo mortal): T1 bloquea A y espera B, mientras T2 bloquea B y espera A; ninguna avanza. El SGBD lo detecta (ciclo en el grafo de esperas) y aborta una transacción «víctima», o lo previene, o usa tiempos de espera.
 
-La A es un momento en el que se vuelcan los cambios a disco. La B es una anomalía de lectura. La D es un tipo de bloqueo que varias transacciones pueden tener a la vez para leer, por lo que no causa por sí solo ese problema.
+<b>Por qué la C.</b> Es la definición de interbloqueo.
+
+<ul><li><b>A:</b> un punto de control vuelca cambios a disco.</li><li><b>B:</b> la lectura fantasma es una anomalía de lectura.</li><li><b>D:</b> el bloqueo compartido es compatible con otros de lectura.</li></ul>
 
 ### 19
 Q: ¿Qué nivel de aislamiento evita la lectura sucia, la no repetible y la fantasma?
@@ -203,9 +239,11 @@ B) SERIALIZABLE.
 C) READ COMMITTED.
 D) REPEATABLE READ.
 ANS: B
-EXP: SERIALIZABLE es el nivel más estricto y evita las tres anomalías (B).
+EXP: <b>Teoría.</b> Niveles de aislamiento SQL: <i>READ UNCOMMITTED</i> (permite las tres anomalías); <i>READ COMMITTED</i> (evita la sucia); <i>REPEATABLE READ</i> (evita sucia y no repetible); <i>SERIALIZABLE</i> (evita las tres). Más aislamiento, menos concurrencia.
 
-La A las permite todas. La C evita solo la lectura sucia. La D evita la sucia y la no repetible, pero admite la lectura fantasma según el estándar. Más aislamiento supone, a cambio, menos concurrencia.
+<b>Por qué la B.</b> SERIALIZABLE evita las tres.
+
+<ul><li><b>A:</b> las permite todas.</li><li><b>C:</b> solo evita la sucia.</li><li><b>D:</b> admite la fantasma.</li></ul>
 
 ### 20
 Q: Garantizar que la nota introducida por un usuario autorizado esté entre 0 y 10 es una cuestión de:
@@ -214,9 +252,11 @@ B) Concurrencia.
 C) Recuperación.
 D) Integridad.
 ANS: D
-EXP: La integridad protege la corrección de los datos frente a los errores de los usuarios autorizados (D).
+EXP: <b>Teoría.</b> <i>Seguridad</i>: proteger frente a accesos <i>no autorizados</i>. <i>Integridad</i>: que los datos sean correctos y coherentes, protegiéndolos de los <i>errores de los usuarios autorizados</i>, mediante restricciones (dominio, CHECK, NOT NULL, claves) y disparadores.
 
-La A protege frente a accesos no autorizados. La B ordena el trabajo simultáneo. La C devuelve la base a un estado correcto después de un fallo. La pareja seguridad-integridad es una de las más preguntadas.
+<b>Por qué la D.</b> Limitar la nota a 0–10 es una restricción de integridad.
+
+<ul><li><b>A:</b> la seguridad mira a los no autorizados.</li><li><b>B:</b> la concurrencia ordena el trabajo simultáneo.</li><li><b>C:</b> la recuperación actúa tras un fallo.</li></ul>
 
 ### 21
 Q: Microsoft Access, respecto a su arquitectura, es:
@@ -225,9 +265,11 @@ B) Un SGBD cliente-servidor en el que un servidor ejecuta las consultas.
 C) Un SGBD en red según CODASYL.
 D) Un sistema NoSQL documental.
 ANS: A
-EXP: Cada puesto abre el archivo compartido y ejecuta su propio motor, sin un proceso servidor (A).
+EXP: <b>Teoría.</b> Access es un <i>SGBD de escritorio basado en ficheros compartidos</i>: no hay proceso servidor; cada puesto abre el .accdb de una carpeta compartida y ejecuta el motor localmente. No es cliente-servidor, aunque puede actuar como cliente (front-end) de SQL Server vinculando tablas por ODBC.
 
-La B describe a SQL Server u Oracle; Access puede actuar como cliente de ellos mediante ODBC. La C es un modelo antiguo basado en punteros. La D no se corresponde con un SGBD relacional con tablas y SQL.
+<b>Por qué la A.</b> Escritorio, archivo compartido, motor en cada puesto.
+
+<ul><li><b>B:</b> describe SQL Server u Oracle.</li><li><b>C:</b> CODASYL es el modelo en red.</li><li><b>D:</b> Access es relacional.</li></ul>
 
 ### 22
 Q: ¿Qué modelo de datos organiza los registros en forma de árbol, con un solo padre para cada hijo?
@@ -236,9 +278,11 @@ B) Relacional.
 C) Jerárquico.
 D) Entidad-relación.
 ANS: C
-EXP: El modelo jerárquico usa árboles con relaciones 1:N y un único padre (C).
+EXP: <b>Teoría.</b> Modelos lógicos clásicos: <i>jerárquico</i> (árbol, relaciones padre-hijo 1:N, un solo padre; IMS de IBM); <i>en red</i> (grafo, un hijo con varios padres; CODASYL); <i>relacional</i> (tablas enlazadas por valores comunes; Codd 1970). El E/R es un modelo conceptual.
 
-La A generaliza el árbol a un grafo en el que un hijo puede tener varios padres. La B emplea tablas enlazadas por valores comunes. La D es un modelo conceptual para el diseño, no un modelo de SGBD.
+<b>Por qué la C.</b> Árbol con un único padre = jerárquico.
+
+<ul><li><b>A:</b> el modelo en red admite varios padres.</li><li><b>B:</b> el relacional usa tablas.</li><li><b>D:</b> el E/R es conceptual, no un modelo de SGBD.</li></ul>
 
 ### 23
 Q: ¿Quién propuso el modelo relacional y en qué año?
@@ -247,9 +291,11 @@ B) Edgar F. Codd, en 1970.
 C) El grupo CODASYL, en 1971.
 D) W. H. Inmon, en 1990.
 ANS: B
-EXP: Codd lo publicó en 1970, mientras trabajaba en IBM (B).
+EXP: <b>Teoría.</b> Parejas autor-aportación: <i>Codd (IBM), 1970</i>, modelo relacional; <i>Chen, 1976</i>, modelo entidad-relación; <i>CODASYL (DBTG), 1971</i>, modelo en red; <i>Inmon</i>, definición clásica de almacén de datos.
 
-La A corresponde al modelo entidad-relación. La C, al modelo en red. La D se asocia a los almacenes de datos. Son cuatro parejas autor-aportación que conviene fijar, porque suelen aparecer mezcladas.
+<b>Por qué la B.</b> Codd, 1970.
+
+<ul><li><b>A:</b> Chen propuso el E/R.</li><li><b>C:</b> CODASYL normalizó el modelo en red.</li><li><b>D:</b> Inmon se asocia al data warehouse.</li></ul>
 
 ### 24
 Q: ¿A qué familia de bases de datos NoSQL pertenece un sistema que guarda nodos y aristas con propiedades?
@@ -258,9 +304,11 @@ B) Documental.
 C) De columnas.
 D) De grafos.
 ANS: D
-EXP: Las bases de datos de grafos almacenan nodos y relaciones, y son adecuadas para datos muy conectados (D).
+EXP: <b>Teoría.</b> Familias NoSQL: <i>clave-valor</i> (Redis), <i>documentales</i> (JSON/XML; MongoDB), <i>de columnas</i> (Cassandra, HBase) y <i>de grafos</i> (nodos y aristas con propiedades; Neo4j), útiles para datos muy interconectados.
 
-La A guarda pares en los que el valor es opaco. La B, documentos JSON o similares. La C organiza los datos por familias de columnas. Neo4j es el ejemplo habitual de la familia de grafos.
+<b>Por qué la D.</b> Nodos y aristas = grafos.
+
+<ul><li><b>A:</b> clave-valor guarda pares con valor opaco.</li><li><b>B:</b> documental guarda documentos JSON o XML.</li><li><b>C:</b> de columnas organiza familias de columnas.</li></ul>
 
 ### 25
 Q: En un diagrama entidad-relación de Chen, ¿cómo se representa una relación?
@@ -269,6 +317,8 @@ B) Con un rectángulo.
 C) Con una elipse.
 D) Con un triángulo.
 ANS: A
-EXP: Las relaciones se dibujan con un rombo unido a las entidades participantes (A).
+EXP: <b>Teoría.</b> Notación de Chen: <i>rectángulo</i> = entidad (doble = débil); <i>rombo</i> = relación (doble = identificadora); <i>elipse</i> = atributo (doble = multivaluado; discontinua = derivado); subrayado = clave; <i>triángulo</i> = jerarquía «es un». En pata de gallo no hay rombos.
 
-La B representa entidades; con doble línea, entidades débiles. La C representa atributos. La D, la jerarquía «es un». En la notación de pata de gallo no se usan rombos, sino líneas con símbolos en los extremos.
+<b>Por qué la A.</b> La relación es un rombo.
+
+<ul><li><b>B:</b> el rectángulo es la entidad.</li><li><b>C:</b> la elipse es el atributo.</li><li><b>D:</b> el triángulo es la jerarquía.</li></ul>

@@ -5,8 +5,11 @@ B) Un programa compilado, no interpretado.
 C) Un programa con un solo punto de entrada y uno de salida, sin instrucciones inalcanzables ni bucles infinitos.
 D) Un programa que usa la instrucción GOTO en lugar de bucles.
 ANS: C
-EXP: El teorema de la programación estructurada (Böhm y Jacopini, 1966) dice que todo programa propio —con un solo punto de entrada y uno de salida, sin instrucciones inalcanzables ni bucles infinitos— puede escribirse usando únicamente secuencia, selección e iteración (C).
-(A) La definición no tiene que ver con la autoría ni con las bibliotecas. (B) No depende de la forma de traducción. (D) Al contrario: la consecuencia del teorema es que GOTO no es necesario.
+EXP: <b>Teoría.</b> El <i>teorema de Böhm y Jacopini</i> (1966) dice que todo programa propio puede escribirse con solo tres estructuras: secuencia, selección e iteración. Un <i>programa propio</i> tiene <i>un solo punto de entrada y uno de salida</i>, <i>sin instrucciones inalcanzables ni bucles infinitos</i>. La consecuencia es que el GOTO no es necesario.
+
+<b>Por qué la C.</b> Una entrada, una salida, sin código inalcanzable ni bucles infinitos.
+
+<ul><li><b>A:</b> no tiene que ver con quién lo escribe ni con las bibliotecas.</li><li><b>B:</b> no depende de si se compila o se interpreta.</li><li><b>D:</b> al contrario, el teorema demuestra que el GOTO sobra.</li></ul>
 
 ### 302
 Q: Un programa tiene un error de sintaxis en la línea 50. ¿Qué diferencia hay entre traducirlo con un compilador y ejecutarlo con un intérprete?
@@ -15,8 +18,13 @@ B) Ninguna: los dos se detienen antes de ejecutar la primera línea.
 C) El compilador ejecuta las 49 primeras líneas y el intérprete no ejecuta ninguna.
 D) Los dos generan el ejecutable y el error aparece al usarlo.
 ANS: A
-EXP: El tema indica que, si hay errores de sintaxis, el compilador no genera nada y los lista todos, antes de ejecutar nada; el intérprete los detecta al llegar a la instrucción errónea, cuando la parte anterior ya se ha ejecutado (A).
-(B) El intérprete sí ejecuta lo anterior a la línea errónea. (C) Invierte los comportamientos. (D) Con errores de sintaxis el compilador no genera código objeto, y el intérprete nunca genera un ejecutable.
+EXP: <b>Teoría.</b> Compilador e intérprete tratan los errores de sintaxis de forma distinta:
+el <i>compilador</i> traduce todo el programa antes de ejecutarlo; si hay errores, <i>no genera nada y los lista todos</i>;
+el <i>intérprete</i> traduce y ejecuta instrucción a instrucción, así que <i>ejecuta lo anterior</i> y se detiene al llegar al error.
+
+<b>Por qué la A.</b> El compilador no genera nada y lista los errores; el intérprete ejecuta hasta la línea 50.
+
+<ul><li><b>B:</b> el intérprete sí ejecuta las líneas anteriores.</li><li><b>C:</b> describe los comportamientos al revés.</li><li><b>D:</b> con errores de sintaxis no se genera nada.</li></ul>
 
 ### 303
 Q: Sobre la afirmación «un lenguaje es compilado o interpretado», ¿qué precisa el tema?
@@ -25,8 +33,14 @@ B) Que todos los lenguajes modernos son interpretados.
 C) Que solo los lenguajes de bajo nivel pueden compilarse.
 D) Que compilar o interpretar es, en rigor, una propiedad de la implementación, no del lenguaje, aunque en el examen se use la clasificación tradicional.
 ANS: D
-EXP: El tema advierte que, en rigor, compilar o interpretar es una propiedad de la implementación, no del lenguaje: existen intérpretes de C y compiladores de Python. En el examen, no obstante, se usa la clasificación tradicional (C, C++, Fortran y Pascal, compilados; Python, R, JavaScript y PHP, interpretados; Java y C#, de modelo mixto) (D).
-(A) Existen intérpretes de C y compiladores de Python. (B) La clasificación tradicional considera compilados a C, Go o Rust. (C) Los lenguajes de alto nivel también se compilan, como C o Fortran.
+EXP: <b>Teoría.</b> En rigor, compilar o interpretar es una propiedad de la <i>implementación</i>, no del lenguaje: existen intérpretes de C y compiladores de Python. En el examen se usa la <i>clasificación tradicional</i>:
+compilados: C, C++, Fortran y Pascal;
+interpretados: Python, R, JavaScript y PHP;
+de modelo mixto: Java y C#.
+
+<b>Por qué la D.</b> Depende de la implementación, aunque en el examen se use la clasificación tradicional.
+
+<ul><li><b>A:</b> existen implementaciones de los dos tipos para un mismo lenguaje.</li><li><b>B:</b> C, Go o Rust se compilan.</li><li><b>C:</b> los lenguajes de alto nivel también se compilan.</li></ul>
 
 ### 304
 Q: Durante todas las fases de la compilación actúa, junto con la tabla de símbolos, un gestor de errores. ¿Qué hace?
@@ -35,8 +49,14 @@ B) Informa de los problemas e intenta continuar para detectar más.
 C) Detiene la compilación en el primer error, sin revisar el resto.
 D) Elimina del programa las instrucciones erróneas.
 ANS: B
-EXP: El tema explica que durante todas las fases se usan dos elementos comunes: la tabla de símbolos y el gestor de errores, que informa de los problemas e intenta continuar para detectar más (B).
-(A) No corrige el programa: informa. (C) Intenta continuar precisamente para encontrar más errores. (D) No modifica el programa eliminando instrucciones.
+EXP: <b>Teoría.</b> Dos elementos acompañan a todas las fases de la compilación:
+la <i>tabla de símbolos</i>: guarda cada identificador con su tipo, su ámbito y su dirección;
+el <i>gestor de errores</i>: <i>informa de los problemas e intenta continuar</i> para detectar más.
+Por eso un compilador lista varios errores a la vez.
+
+<b>Por qué la B.</b> Informa e intenta continuar.
+
+<ul><li><b>A:</b> no corrige nada.</li><li><b>C:</b> sigue después del primer error.</li><li><b>D:</b> no modifica el programa.</li></ul>
 
 ### 305
 Q: ¿Qué afirmación sobre los bucles que comprueban la condición al final es correcta?
@@ -45,8 +65,15 @@ B) El do … while de C y Java repite mientras la condición sea falsa, igual qu
 C) El do … while de C y Java comprueba al final, pero continúa mientras la condición sea verdadera; Python no tiene bucle con la condición al final.
 D) Los bucles con la condición al final pueden no ejecutar el cuerpo ninguna vez.
 ANS: C
-EXP: El tema explica que «mientras c» repite si c es verdadera y «repetir… hasta que c» repite si c es falsa. El do … while de C y Java se parece al «repetir» en que comprueba al final, pero continúa mientras la condición sea verdadera. Python no tiene bucle con la condición al final (C).
-(A) Python no tiene ese bucle. (B) El do … while continúa mientras la condición es verdadera; es «hasta que» el que repite mientras es falsa. (D) Al comprobar después del cuerpo, este se ejecuta como mínimo una vez.
+EXP: <b>Teoría.</b> Bucles según cuándo comprueban la condición:
+<i>mientras c</i>: comprueba antes y repite si c es verdadera;
+<i>repetir … hasta que c</i>: comprueba después y repite si c es <i>falsa</i>;
+<i>do … while</i> (C y Java): comprueba al final, pero <i>repite mientras c sea verdadera</i>.
+Python no tiene bucle con la condición al final.
+
+<b>Por qué la C.</b> El do … while repite mientras la condición sea verdadera, y Python no tiene este bucle.
+
+<ul><li><b>A:</b> Python no tiene do … while.</li><li><b>B:</b> el que repite mientras la condición es falsa es «hasta que».</li><li><b>D:</b> estos bucles dan al menos una vuelta.</li></ul>
 
 ### 306
 Q: ¿Qué significa que un lenguaje sea «de bajo nivel»?
@@ -55,8 +82,11 @@ B) Que es de peor calidad que uno de alto nivel.
 C) Que solo sirve para principiantes.
 D) Que no necesita ninguna traducción, sea cual sea.
 ANS: A
-EXP: Los lenguajes se ordenan por su distancia a la máquina, y el tema lo señala como trampa habitual: «bajo nivel» no significa «peor», sino «más cerca del hardware» (A).
-(B) Es la confusión que el tema desmiente. (C) Al contrario, máquina y ensamblador son los más difíciles de escribir. (D) El ensamblador, que es de bajo nivel, necesita un programa ensamblador; solo el lenguaje máquina se ejecuta directamente.
+EXP: <b>Teoría.</b> Los lenguajes se ordenan por su <i>nivel de abstracción</i>, es decir, por su distancia a la máquina. <i>Bajo nivel</i> significa <i>más cerca del hardware</i>, como el lenguaje máquina y el ensamblador. Alto nivel significa más cerca del lenguaje humano. «Bajo» no quiere decir «peor»: es una trampa habitual.
+
+<b>Por qué la A.</b> Está más cerca del hardware.
+
+<ul><li><b>B:</b> «bajo» no significa «peor».</li><li><b>C:</b> son justamente los más difíciles de escribir.</li><li><b>D:</b> el ensamblador también necesita traducirse.</li></ul>
 
 ### 307
 Q: ¿Qué organismo creó los prefijos binarios (kibi, mebi, gibi…) y en qué año?
@@ -65,8 +95,14 @@ B) El Sistema Internacional, en 1960.
 C) ANSI, en 1963, con el código ASCII.
 D) La norma internacional IEC, en 1998.
 ANS: D
-EXP: El tema explica que conviven dos sistemas de múltiplos: el Sistema Internacional usa prefijos decimales (potencias de 10), y la norma internacional IEC creó en 1998 prefijos binarios (potencias de 2) para evitar la ambigüedad (D).
-(A) 1985 es el año de la norma IEEE 754 de coma flotante. (B) El Sistema Internacional usa los prefijos decimales, no los binarios. (C) 1963 es el inicio del código ASCII.
+EXP: <b>Teoría.</b> Hay dos sistemas de múltiplos:
+el <i>Sistema Internacional</i>: prefijos decimales, potencias de 10 (kilo = 1.000);
+la norma <i>IEC (1998)</i>: prefijos binarios, potencias de 2 (kibi = 1.024).
+La IEC los creó para evitar la ambigüedad de «1 KB».
+
+<b>Por qué la D.</b> La IEC, en 1998.
+
+<ul><li><b>A:</b> 1985 es el año de IEEE 754.</li><li><b>B:</b> el Sistema Internacional usa los prefijos decimales.</li><li><b>C:</b> 1963 es el año de ASCII.</li></ul>
 
 ### 308
 Q: En el orden de los prefijos de los múltiplos, ¿cuál sigue inmediatamente a «peta»?
@@ -75,8 +111,11 @@ B) Exa.
 C) Zetta.
 D) Yotta.
 ANS: B
-EXP: El tema da el orden de los prefijos: kilo, mega, giga, tera, peta, exa, zetta, yotta. Después de peta viene exa (B).
-(A) Tera va antes de peta. (C) Zetta sigue a exa. (D) Yotta es el último de la lista.
+EXP: <b>Teoría.</b> Orden de los prefijos, cada uno mil veces (o 1.024 veces) el anterior: <i>kilo, mega, giga, tera, peta, exa, zetta, yotta</i>. En binario: kibi, mebi, gibi, tebi, pebi…
+
+<b>Por qué la B.</b> Exa.
+
+<ul><li><b>A:</b> tera va antes de peta.</li><li><b>C:</b> zetta va después de exa.</li><li><b>D:</b> yotta es el último.</li></ul>
 
 ### 309
 Q: En muchos lenguajes de programación, ¿qué indica el prefijo de un literal como 0x1F?
@@ -85,8 +124,15 @@ B) Que está en octal.
 C) Que está en hexadecimal.
 D) Que es un número negativo en complemento a dos.
 ANS: C
-EXP: En la tabla de sistemas de numeración, los prefijos habituales en programación son 0b para binario (0b1010), 0o para octal (0o17) y 0x para hexadecimal (0xFF); el hexadecimal se usa para direcciones de memoria, colores y direcciones MAC (C).
-(A) El binario usa 0b. (B) El octal usa 0o; es la forma compacta que se usa, por ejemplo, en los permisos de Unix. (D) El prefijo indica la base, no el signo.
+EXP: <b>Teoría.</b> Prefijos de base en los literales de programación:
+<i>0b</i>: binario (0b1010);
+<i>0o</i>: octal (0o17, como en los permisos de Unix);
+<i>0x</i>: <i>hexadecimal</i> (0xFF), usado en direcciones de memoria, colores y direcciones MAC.
+El decimal no lleva prefijo.
+
+<b>Por qué la C.</b> Hexadecimal.
+
+<ul><li><b>A:</b> el binario usa 0b.</li><li><b>B:</b> el octal usa 0o.</li><li><b>D:</b> el prefijo indica la base, no el signo.</li></ul>
 
 ### 310
 Q: \(1011_2\) vale 11. Sin hacer más cálculos, ¿cuánto vale \(10110_2\), que añade un 0 a la derecha?
@@ -95,8 +141,11 @@ B) 12.
 C) 110.
 D) 11.
 ANS: A
-EXP: Entre los atajos para el test, el tema indica que añadir un 0 a la derecha de un binario multiplica su valor por 2, igual que en decimal añadir un 0 multiplica por 10. Así, \(10110_2 = 2 \cdot 11 = 22\) (comprobación: 16 + 4 + 2 = 22) (A).
-(B) Sumar 1 no es el efecto de desplazar las cifras. (C) Multiplicar por 10 es lo que ocurre en decimal, no en binario. (D) El valor sí cambia: cada cifra pasa a una posición de peso doble.
+EXP: <b>Teoría.</b> En base b, añadir un 0 a la derecha desplaza cada cifra a una posición de peso b veces mayor. Por tanto, <i>multiplica el número por b</i>. En decimal multiplica por 10; <i>en binario, por 2</i>.
+
+<b>Resolución (→ A).</b> \( 2 \cdot 11 = 22 \). Comprobación: \( 16 + 4 + 2 = 22 \).
+
+<ul><li><b>B:</b> suma 1 en lugar de multiplicar.</li><li><b>C:</b> multiplica por 10, que es lo que pasa en decimal.</li><li><b>D:</b> el valor sí cambia.</li></ul>
 
 ### 311
 Q: ¿Cuál de estos números binarios es impar?
@@ -105,8 +154,11 @@ B) \(11100_2\).
 C) \(1000_2\).
 D) \(10101_2\).
 ANS: D
-EXP: Un atajo del tema: un binario que acaba en 0 es par y el que acaba en 1, impar, porque la última cifra es la única con peso 1. Solo \(10101_2\) (21) termina en 1 (D).
-(A) \(10110_2\) es 22, par. (B) \(11100_2\) es 28, par. (C) \(1000_2\) es 8, par.
+EXP: <b>Teoría.</b> En binario, la última cifra es la única con peso 1. Todas las demás tienen pesos pares (2, 4, 8…). Por eso un binario <i>acabado en 0 es par</i> y uno <i>acabado en 1 es impar</i>.
+
+<b>Por qué la D.</b> Acaba en 1. En decimal es 21.
+
+<ul><li><b>A:</b> acaba en 0, así que es par (22).</li><li><b>B:</b> también acaba en 0 (28).</li><li><b>C:</b> también acaba en 0 (8).</li></ul>
 
 ### 312
 Q: ¿Cómo se escribe en binario el número decimal 0,375?
@@ -115,8 +167,13 @@ B) \(0{,}011_2\).
 C) \(0{,}111_2\).
 D) \(0{,}11_2\).
 ANS: B
-EXP: Para la parte fraccionaria se multiplica sucesivamente por 2 y se toman las partes enteras: 0,375 × 2 = 0,75 (0); 0,75 × 2 = 1,5 (1); 0,5 × 2 = 1,0 (1). Resultado: \(0{,}011_2\). Comprobación: 0,25 + 0,125 = 0,375 (B).
-(A) \(0{,}101_2\) vale 0,5 + 0,125 = 0,625, el ejemplo del tema. (C) \(0{,}111_2\) vale 0,875. (D) \(0{,}11_2\) vale 0,75.
+EXP: <b>Teoría.</b> Para pasar la <i>parte fraccionaria</i> de decimal a binario, se <i>multiplica sucesivamente por 2</i> y se toma la parte entera de cada resultado: esas son las cifras, en orden. Para comprobarlo, se suman los pesos 0,5, 0,25, 0,125…
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>0,375 · 2 = 0,75 → 0.</li><li>0,75 · 2 = 1,5 → 1.</li><li>0,5 · 2 = 1,0 → 1. Resultado: \( 0{,}011_2 \).</li><li>Comprobación: 0,25 + 0,125 = 0,375.</li></ol>
+
+<ul><li><b>A:</b> vale 0,625.</li><li><b>C:</b> vale 0,875.</li><li><b>D:</b> vale 0,75.</li></ul>
 
 ### 313
 Q: Para calcular 50 − 37 en 8 bits se suma 50 + (−37): 00110010 + 11011011 = 1 00001101. ¿Qué se hace con el 1 que sale por la izquierda?
@@ -125,8 +182,11 @@ B) Indica un desbordamiento, y la operación debe repetirse con 16 bits.
 C) Se descarta, y quedan 00001101, que es 13.
 D) Se suma al bit de la derecha.
 ANS: C
-EXP: En el ejemplo del tema, la resta se convierte en suma con el complemento a dos; el acarreo que sale por la izquierda (el noveno bit) se descarta y queda 00001101 = 13 (C).
-(A) El noveno bit no cabe en los 8 disponibles y no forma parte del resultado. (B) No es un desbordamiento: el resultado, 13, cabe en el rango de 8 bits. (D) El acarreo no se recicla; simplemente se descarta.
+EXP: <b>Teoría.</b> En complemento a dos, la <i>resta se convierte en suma</i>: a − b = a + (−b). Si sale un acarreo por la izquierda (el bit n + 1), <i>se descarta</i>. Solo hay desbordamiento si el resultado no cabe en el rango, que con 8 bits va de −128 a 127.
+
+<b>Resolución (→ C).</b> Se descarta el noveno bit y queda 00001101 = 8 + 4 + 1 = 13, que coincide con 50 − 37.
+
+<ul><li><b>A:</b> el noveno bit no forma parte del resultado.</li><li><b>B:</b> 13 cabe en 8 bits, así que no hay desbordamiento.</li><li><b>D:</b> el acarreo no se vuelve a sumar.</li></ul>
 
 ### 314
 Q: En complemento a dos con 8 bits, ¿qué peso tiene el bit de la izquierda?
@@ -135,8 +195,11 @@ B) +128.
 C) Ninguno: solo indica el signo.
 D) −1.
 ANS: A
-EXP: Para la lectura inversa, el tema explica que en complemento a dos el bit de la izquierda tiene peso negativo (−128 en 8 bits) y los demás, sus pesos normales: 11011011 = −128 + 64 + 16 + 8 + 2 + 1 = −37 (A).
-(B) Con peso positivo se leería el número sin signo. (C) Indicar solo el signo es lo propio de la representación en signo y magnitud. (D) El peso negativo es el de la posición, 2⁷ con signo menos.
+EXP: <b>Teoría.</b> En complemento a dos con n bits, el bit de la izquierda tiene <i>peso negativo</i>: \(-2^{n-1}\), es decir, <i>−128 con 8 bits</i>. Los demás bits tienen sus pesos normales. Ejemplo: 11011011 = −128 + 64 + 16 + 8 + 2 + 1 = −37.
+
+<b>Por qué la A.</b> −128.
+
+<ul><li><b>B:</b> +128 sería la lectura sin signo.</li><li><b>C:</b> que solo indique el signo es propio de signo y magnitud.</li><li><b>D:</b> el peso es −2⁷, no −1.</li></ul>
 
 ### 315
 Q: En VBA, un Integer de 16 bits se desborda con 40 000. ¿Qué ocurre en Python con un entero muy grande, como 2 elevado a 100?
@@ -145,8 +208,11 @@ B) El resultado se lee como un número negativo.
 C) Se convierte automáticamente en NaN.
 D) Se calcula sin problema: los enteros de Python crecen sin límite.
 ANS: D
-EXP: El tema explica que lenguajes como C o VBA tienen enteros de tamaño fijo y pueden desbordarse, mientras que los enteros de Python crecen sin límite; en la tabla de tipos, el int de Python figura «sin límite de tamaño» (D).
-(A) El desbordamiento es propio de los enteros de tamaño fijo. (B) Leerse como negativo es el efecto del desbordamiento en complemento a dos, que no se produce aquí. (C) NaN es un valor especial de la coma flotante, no de los enteros.
+EXP: <b>Teoría.</b> En C o VBA, los enteros tienen <i>tamaño fijo</i> y pueden desbordarse: un Integer de VBA tiene 16 bits. En <i>Python</i>, el int <i>no tiene límite de tamaño</i>: crece lo que haga falta. NaN, en cambio, es un valor especial de la coma flotante.
+
+<b>Por qué la D.</b> Se calcula sin problema.
+
+<ul><li><b>A:</b> el desbordamiento solo ocurre con enteros de tamaño fijo.</li><li><b>B:</b> leerse como negativo es un efecto del desbordamiento.</li><li><b>C:</b> NaN es un valor de la coma flotante, no de los enteros.</li></ul>
 
 ### 316
 Q: Según la tabla de formatos de la norma IEEE 754, ¿cuántas cifras decimales fiables ofrece la doble precisión?
@@ -155,8 +221,14 @@ B) Entre 15 y 16, aproximadamente.
 C) Unas 7.
 D) Unas 52.
 ANS: B
-EXP: La tabla de IEEE 754 indica unas 7 cifras decimales fiables para la simple precisión (32 bits) y entre 15 y 16 para la doble (64 bits), la del float de Python y el numeric de R (B).
-(A) Es muy inferior a la de cualquiera de los dos formatos. (C) Unas 7 cifras es la simple precisión. (D) 52 es el número de bits de la mantisa en doble precisión, no de cifras decimales.
+EXP: <b>Teoría.</b> Formatos de IEEE 754:
+<i>simple precisión</i> (32 bits, Single en VBA): unas <i>7 cifras</i> decimales fiables;
+<i>doble precisión</i> (64 bits, el float de Python y el numeric de R): unas <i>15 o 16 cifras</i>.
+La mantisa doble tiene 52 bits.
+
+<b>Por qué la B.</b> Entre 15 y 16 cifras.
+
+<ul><li><b>A:</b> es muy inferior a cualquiera de los dos formatos.</li><li><b>C:</b> 7 cifras es la simple precisión.</li><li><b>D:</b> 52 son los bits de la mantisa, no cifras decimales.</li></ul>
 
 ### 317
 Q: Además de +∞, −∞ y NaN, ¿qué otros valores especiales reserva IEEE 754?
@@ -165,8 +237,15 @@ B) El valor ausente NA.
 C) Dos ceros, +0 y −0.
 D) El valor NULL de SQL.
 ANS: C
-EXP: El tema indica que IEEE 754 reserva algunas combinaciones para valores especiales: +∞ y −∞, NaN y dos ceros (+0 y −0) (C).
-(A) La norma distingue dos ceros. (B) y (D) El tema advierte que el valor ausente (NA en R, NULL en SQL) es un concepto estadístico o de base de datos, no de la norma.
+EXP: <b>Teoría.</b> Valores especiales de IEEE 754:
++∞ y −∞, por ejemplo al dividir un real entre cero;
+NaN, para operaciones indefinidas como 0/0;
+<i>dos ceros, +0 y −0</i>.
+El valor ausente (NA en R, NULL en SQL) es un concepto estadístico o de bases de datos, no de la norma.
+
+<b>Por qué la C.</b> +0 y −0.
+
+<ul><li><b>A:</b> la norma distingue dos ceros.</li><li><b>B:</b> NA no forma parte de la norma.</li><li><b>D:</b> NULL tampoco.</li></ul>
 
 ### 318
 Q: Un subprograma se define con los parámetros formales (nota, peso) y se llama con los argumentos (n1, 0.4). ¿Qué deben cumplir los parámetros y los argumentos?
@@ -175,8 +254,14 @@ B) Tener exactamente los mismos nombres.
 C) Coincidir solo en número; el orden y el tipo son indiferentes.
 D) Ser todos variables: no se pueden enviar literales como 0.4.
 ANS: A
-EXP: El tema indica que los parámetros formales (en la definición) y los actuales o argumentos (en la llamada) deben coincidir en número, orden y tipo, salvo que el lenguaje admita valores por defecto o argumentos con nombre. Los nombres pueden ser distintos (A).
-(B) Los nombres pueden ser distintos: nota y n1 no tienen por qué coincidir. (C) El orden y el tipo también deben coincidir. (D) Los argumentos son los valores que se envían en la llamada, y un literal es un valor.
+EXP: <b>Teoría.</b> Hay dos tipos de parámetros:
+<i>formales</i>: los nombres que aparecen en la definición del subprograma;
+<i>actuales</i> o argumentos: los valores que se envían en la llamada, que pueden ser variables, literales o expresiones.
+Deben <i>coincidir en número, orden y tipo</i>, salvo que haya valores por defecto o argumentos con nombre. <i>Los nombres pueden ser distintos</i>.
+
+<b>Por qué la A.</b> Número, orden y tipo; el nombre da igual.
+
+<ul><li><b>B:</b> los nombres pueden ser distintos.</li><li><b>C:</b> el orden y el tipo también deben coincidir.</li><li><b>D:</b> un literal también es un argumento válido.</li></ul>
 
 ### 319
 Q: ¿Qué es Windows-1252?
@@ -185,8 +270,15 @@ B) El código de 7 bits de los mainframes de IBM.
 C) La versión de 2023 de la norma ISO/IEC 25010.
 D) La variante de Microsoft del código de 8 bits tipo ISO 8859 (Latin-1).
 ANS: D
-EXP: En la tabla de códigos de caracteres, dentro del ASCII extendido / ISO 8859 (8 bits, 256 caracteres), el tema indica que Windows-1252 es la variante de Microsoft (D).
-(A) La codificación fija de Unicode es UTF-32. (B) El código de los mainframes de IBM es EBCDIC, de 8 bits. (C) No tiene relación con la norma de calidad del software.
+EXP: <b>Teoría.</b> Códigos de 8 bits (256 caracteres), basados en ASCII:
+ISO 8859-1 (Latin-1): Europa occidental;
+ISO 8859-15: añade el €;
+<i>Windows-1252</i>: la <i>variante de Microsoft</i>.
+EBCDIC es el código de 8 bits de los mainframes de IBM.
+
+<b>Por qué la D.</b> Es la variante de Microsoft de Latin-1.
+
+<ul><li><b>A:</b> la codificación fija de Unicode es UTF-32.</li><li><b>B:</b> el código de IBM es EBCDIC, que tiene 8 bits.</li><li><b>C:</b> no tiene nada que ver con la calidad del software.</li></ul>
 
 ### 320
 Q: Sobre Unicode (1991), ¿qué afirmación recoge el tema?
@@ -195,8 +287,11 @@ B) Sus 128 primeros puntos de código coinciden con ASCII y los 256 primeros, co
 C) No incluye emojis ni escrituras históricas.
 D) Es una codificación, no un catálogo de caracteres.
 ANS: B
-EXP: Según la tabla de códigos, Unicode (1991) es el estándar universal que asigna un número a cada carácter de todas las escrituras, símbolos y emojis, y sus 128 primeros coinciden con ASCII y los 256 primeros con Latin-1 (B).
-(A) Cuántos bytes ocupa depende de la codificación elegida (UTF-8, UTF-16 o UTF-32). (C) Incluye emojis y escrituras históricas, que en UTF-8 ocupan 4 bytes. (D) Al revés: Unicode es el catálogo; UTF-8, UTF-16 y UTF-32 son sus codificaciones.
+EXP: <b>Teoría.</b> <i>Unicode</i> (1991) es un <i>catálogo</i> que asigna un número a cada carácter de todas las escrituras, símbolos y emojis. Sus <i>128 primeros caracteres coinciden con ASCII</i> y los <i>256 primeros, con Latin-1</i>. Los bytes que ocupa cada carácter dependen de la codificación: UTF-8, UTF-16 o UTF-32.
+
+<b>Por qué la B.</b> Es compatible con ASCII y con Latin-1.
+
+<ul><li><b>A:</b> los bytes dependen de la codificación.</li><li><b>C:</b> sí incluye emojis.</li><li><b>D:</b> es un catálogo, no una codificación.</li></ul>
 
 ### 321
 Q: ¿Qué codificación de Unicode usa siempre 4 bytes por carácter?
@@ -205,8 +300,14 @@ B) UTF-16.
 C) UTF-32.
 D) ISO 8859-15.
 ANS: C
-EXP: La tabla de codificaciones indica que UTF-32 es de tamaño fijo, 4 bytes por carácter: sencilla pero derrochadora de espacio (C).
-(A) UTF-8 es variable, de 1 a 4 bytes. (B) UTF-16 es variable, de 2 o 4 bytes. (D) ISO 8859-15 es un código de 8 bits, no una codificación de Unicode.
+EXP: <b>Teoría.</b> Codificaciones de Unicode:
+<i>UTF-8</i>: de 1 a 4 bytes;
+<i>UTF-16</i>: 2 o 4 bytes;
+<i>UTF-32</i>: <i>siempre 4 bytes</i>. Es sencilla, pero desperdicia espacio.
+
+<b>Por qué la C.</b> UTF-32.
+
+<ul><li><b>A:</b> UTF-8 es de longitud variable.</li><li><b>B:</b> UTF-16 también.</li><li><b>D:</b> ISO 8859-15 no es una codificación de Unicode.</li></ul>
 
 ### 322
 Q: ¿Qué es un tipo enumerado?
@@ -215,8 +316,11 @@ B) Un array de números enteros.
 C) Un tipo real con decimales exactos.
 D) La variable que cuenta las vueltas de un bucle.
 ANS: A
-EXP: Entre los tipos compuestos o estructurados, el tema cita el enumerado: un tipo definido por el usuario listando sus valores ({lunes, martes, …}). Además, figura entre los tipos ordinales (A).
-(B) Un array es una colección de elementos del mismo tipo, accesibles por índice. (C) El enumerado no es un tipo numérico real. (D) La variable que aumenta en una cantidad fija es un contador.
+EXP: <b>Teoría.</b> Un <i>enumerado</i> es un tipo <i>definido por el usuario listando sus valores</i>, como {lunes, martes, …}. Es ordinal: cada valor tiene un anterior y un siguiente. Otros tipos compuestos son el array, el registro, el conjunto, el fichero y el puntero.
+
+<b>Por qué la A.</b> Se define listando sus valores.
+
+<ul><li><b>B:</b> eso es un array.</li><li><b>C:</b> el enumerado no es un tipo numérico.</li><li><b>D:</b> eso es un contador.</li></ul>
 
 ### 323
 Q: Según la tabla de sistemas de tipos del tema, ¿cómo se clasifica C?
@@ -225,8 +329,15 @@ B) Dinámico y débil, como JavaScript.
 C) Estático y fuerte, como Java.
 D) Estático y débil, porque permite conversiones implícitas y reinterpretar la memoria.
 ANS: D
-EXP: En la tabla de sistemas de tipos, C y C++ figuran como de tipado estático y débil, porque permiten conversiones implícitas y reinterpretar la memoria (D).
-(A) Python es dinámico y fuerte. (B) JavaScript, PHP y Perl son dinámicos y débiles. (C) Java, C#, Pascal, Ada y Haskell son estáticos y fuertes.
+EXP: <b>Teoría.</b> Clasificación de los lenguajes por su sistema de tipos:
+estático y fuerte: Java, C#, Pascal, Haskell;
+<i>estático y débil</i>: <i>C y C++</i>, porque permiten conversiones implícitas y reinterpretar la memoria;
+dinámico y fuerte: Python;
+dinámico y débil: JavaScript, PHP.
+
+<b>Por qué la D.</b> Estático y débil.
+
+<ul><li><b>A:</b> dinámico y fuerte es Python.</li><li><b>B:</b> dinámico y débil es JavaScript.</li><li><b>C:</b> estático y fuerte es Java.</li></ul>
 
 ### 324
 Q: ¿Qué ventajas atribuye el tema al tipado estático?
@@ -235,8 +346,13 @@ B) Detecta errores antes de ejecutar, documenta el código y permite generar pro
 C) Permite que una variable cambie de tipo durante la ejecución.
 D) Evita tener que declarar las variables.
 ANS: B
-EXP: Según el tema, las ventajas del tipado estático son que detecta errores antes de ejecutar, documenta el código y permite generar programas más rápidos (B).
-(A) El código más breve y flexible, ideal para prototipos y análisis exploratorio, es la ventaja del tipado dinámico. (C) Que la variable cambie de tipo es propio del tipado dinámico. (D) En el tipado estático las variables se declaran con un tipo.
+EXP: <b>Teoría.</b> Ventajas de cada tipo de tipado:
+<i>estático</i>: <i>detecta errores antes de ejecutar</i>, <i>documenta</i> el código y permite <i>programas más rápidos</i>;
+<i>dinámico</i>: el código es más breve y flexible, ideal para prototipos y análisis exploratorio.
+
+<b>Por qué la B.</b> Detecta errores, documenta y genera programas más rápidos.
+
+<ul><li><b>A:</b> esa es la ventaja del tipado dinámico.</li><li><b>C:</b> que una variable cambie de tipo es propio del tipado dinámico.</li><li><b>D:</b> en el tipado estático hay que declarar las variables.</li></ul>
 
 ### 325
 Q: ¿Para cuál de estas tareas es adecuada una pila (LIFO)?
@@ -245,5 +361,10 @@ B) Repartir turnos de atención en una ventanilla.
 C) Comprobar que los paréntesis de una expresión están equilibrados y guardar las acciones para poder deshacerlas.
 D) Recorrer un grafo en anchura.
 ANS: C
-EXP: En la tabla de pilas y colas, los usos de la pila son las llamadas a subprogramas, deshacer, los paréntesis equilibrados y el recorrido en profundidad; el último que entra es el primero que sale (C).
-(A) La cola de impresión es un uso de la cola (FIFO). (B) Los turnos también son FIFO. (D) El recorrido en anchura usa una cola.
+EXP: <b>Teoría.</b> Usos típicos de cada estructura:
+<i>pila</i> (LIFO): <i>llamadas a subprogramas</i>, <i>deshacer</i>, <i>paréntesis equilibrados</i> y recorrido en profundidad;
+<i>cola</i> (FIFO): cola de impresión, turnos y recorrido en anchura.
+
+<b>Por qué la C.</b> Paréntesis equilibrados y deshacer: el último que entra es el primero que sale.
+
+<ul><li><b>A:</b> atender por orden de llegada es una cola.</li><li><b>B:</b> repartir turnos también.</li><li><b>D:</b> el recorrido en anchura usa una cola.</li></ul>

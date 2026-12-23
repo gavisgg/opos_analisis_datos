@@ -5,9 +5,11 @@ B) Para «notable» y «excelente».
 C) Para «no favorable» y «mejorable».
 D) Para todas, sin distinción.
 ANS: C
-EXP: Los artículos 23 y 28 lo prevén para quien obtiene «no favorable» y «mejorable» (C).
+EXP: <b>Teoría.</b> Consecuencias en la UV: <i>no favorable</i> → plan de formación personalizado (art. 23) y sin quinquenio; <i>mejorable</i> → plan de formación personalizado (art. 28); satisfactorio, notable o excelente → puede recomendarse alguna actividad concreta. Encaja con la guía 2025: planes individualizados al menos para las categorías inferiores. Nunca es sanción: la respuesta es formación.
 
-La A olvida el artículo 28. La B señala a quienes menos lo necesitan. La D exagera: a quienes tienen mejores resultados se les puede recomendar alguna actividad formativa concreta, pero no hay un plan personalizado obligado. Coincide con la guía de 2025, que pide planes individualizados al menos para las categorías inferiores.
+<b>Por qué la C.</b> Arts. 23 y 28: no favorable y mejorable.
+
+<ul><li><b>A:</b> olvida el art. 28 (mejorable).</li><li><b>B:</b> señala a quienes menos lo necesitan.</li><li><b>D:</b> a las categorías altas solo se les recomienda alguna actividad.</li></ul>
 
 ### 77
 Q: En una encuesta docente de la UV, un grupo de 40 matriculados devuelve 7 respuestas. ¿Es válida?
@@ -16,9 +18,13 @@ B) Sí, porque supera las 5 respuestas.
 C) Sí, porque la participación supera el 15 %.
 D) No, porque se necesitan al menos 10 respuestas en todo caso.
 ANS: A
-EXP: 7/40 = 17,5 %, menos del 20 % exigido; harían falta 8 respuestas (A).
+EXP: <b>Teoría.</b> Una encuesta de la UV es válida si cumple <i>a la vez</i> dos condiciones: respuesta de al menos el <i>20 % de los matriculados</i> y un mínimo de <i>5 encuestas</i>.
 
-La B aplica solo una de las dos condiciones. La C utiliza un umbral inexistente. La D llega a la conclusión correcta por un motivo falso: el mínimo absoluto es 5, y 10 respuestas solo son el mínimo cuando hay 50 matriculados. Ambas condiciones, porcentaje y mínimo, deben cumplirse a la vez.
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Mínimo absoluto: 7 ≥ 5, se cumple.</li><li>Porcentaje: \( 7/40 = 17{,}5\,\% &lt; 20\,\% \), no se cumple.</li><li>Falla una condición → no válida (harían falta \( 0{,}2\cdot40 = 8 \)).</li></ol>
+
+<ul><li><b>B:</b> aplica solo el mínimo de 5.</li><li><b>C:</b> el umbral del 15 % no existe.</li><li><b>D:</b> acierta la conclusión por un motivo falso: el mínimo es 5.</li></ul>
 
 ### 78
 Q: ¿Cuándo puede realizarse, como pronto, la encuesta de un profesor en un módulo?
@@ -27,9 +33,11 @@ B) Cuando haya impartido al menos el 70 % de la docencia.
 C) Cuando haya impartido el 30 % de la docencia.
 D) Después de publicarse las calificaciones.
 ANS: B
-EXP: El procedimiento exige haber impartido al menos el 70 % de la docencia asignada (B), para que el estudiantado tenga elementos de juicio.
+EXP: <b>Teoría.</b> Procedimiento de encuestas (RE3 del SAIQ, anexo II del Manual): no pueden hacerse <i>antes de haber impartido el 70 % de la docencia</i>; el periodo dura entre una y seis semanas; se hacen en línea (Secretaría Virtual) reservando tiempo en el aula. Así el estudiantado opina sobre docencia ya vivida.
 
-La A pediría opinar sobre lo que no se ha vivido. La C deja sin valorar la mayor parte de la docencia; el 30 % aparece en el programa con otros significados. La D introduciría un sesgo: la nota obtenida condicionaría la opinión, y la encuesta debe hacerse en periodo lectivo.
+<b>Por qué la B.</b> Como pronto, con el 70 % impartido.
+
+<ul><li><b>A:</b> se opinaría sobre lo no vivido.</li><li><b>C:</b> el 30 % tiene otros significados en el programa.</li><li><b>D:</b> la nota condicionaría la opinión.</li></ul>
 
 ### 79
 Q: ¿Cuántos modelos de cuestionario utiliza la UV para la evaluación docente, y cuáles son?
@@ -38,9 +46,11 @@ B) Dos: grado y máster.
 C) Cuatro, uno por cada subcomité.
 D) Tres: teoría y prácticas, prácticas externas y dirección de trabajos finales.
 ANS: D
-EXP: Se usan tres cuestionarios según el tipo de docencia: grupos de teoría o prácticas, tutorización de prácticas externas y dirección de TFG y TFM (D).
+EXP: <b>Teoría.</b> La UV encuesta cada curso al profesorado con 10 horas o más en un grupo, con <i>tres modelos de cuestionario</i>: teoría y prácticas (14 ítems), tutorización de prácticas externas y dirección de trabajos finales (TFG/TFM). Todos usan la escala de 1 a 5.
 
-La A ignora que dirigir un trabajo y dar clase son tareas distintas. La B clasifica por nivel de estudios, criterio que el Manual no usa para los cuestionarios. La C confunde las áreas de los subcomités con los instrumentos. Todos comparten la escala de 1 a 5 y una estructura similar.
+<b>Por qué la D.</b> Tres modelos según el tipo de docencia.
+
+<ul><li><b>A:</b> dirigir un trabajo y dar clase son tareas distintas.</li><li><b>B:</b> el Manual no distingue los cuestionarios por grado y máster.</li><li><b>C:</b> confunde las áreas de los subcomités con los instrumentos.</li></ul>
 
 ### 80
 Q: ¿Cuál de las siguientes afirmaciones sobre el autoinforme y la memoria anual es correcta?
@@ -49,9 +59,11 @@ B) Ambos los redacta el Consejo de Departamento.
 C) La memoria recoge evidencias de cada curso; el autoinforme valora globalmente el quinquenio.
 D) Son dos nombres del mismo documento.
 ANS: C
-EXP: La memoria anual recopila evidencias del curso que no están en las bases de datos; el autoinforme quinquenal valora todas las dimensiones y propone mejoras (C).
+EXP: <b>Teoría.</b> Instrumentos del profesorado: la <i>memoria anual</i> recoge cada curso evidencias que no constan en las bases de datos de la UV y una reflexión; el <i>autoinforme quinquenal</i> valora globalmente todas las dimensiones y propone mejoras (obligatorio para el nivel avanzado).
 
-La A invierte la periodicidad. La B confunde al autor: ambos los elabora el profesorado; el departamento emite su propio informe. La D es falsa, aunque estén relacionados: la memoria de cada año facilita redactar el autoinforme.
+<b>Por qué la C.</b> Memoria = evidencias anuales; autoinforme = valoración del quinquenio.
+
+<ul><li><b>A:</b> invierte la periodicidad.</li><li><b>B:</b> ambos los redacta el profesorado.</li><li><b>D:</b> son documentos distintos, aunque relacionados.</li></ul>
 
 ### 81
 Q: ¿Sobre qué informan el Consejo de Departamento y la CAT o la CCA en la evaluación docente?
@@ -60,9 +72,11 @@ B) Sobre la producción científica de la persona evaluada.
 C) Sobre la calificación final, con carácter vinculante.
 D) Sobre el salario y la antigüedad.
 ANS: A
-EXP: Estos órganos informan de incidencias, quejas, felicitaciones y encargos no incluidos en el plan de ordenación docente (A).
+EXP: <b>Teoría.</b> Los responsables académicos son una fuente: el <i>informe del Consejo de Departamento</i> (delegable en la Junta Permanente) y el <i>de la CAT o la CCA</i> por cada título informan de <i>incidencias, quejas, felicitaciones y encargos no recogidos en el POD</i>. Quien valora es el Comité de Evaluación.
 
-La B es ajena a la evaluación docente. La C confunde una fuente de información con el órgano que evalúa: sus informes se tienen en cuenta, pero la valoración es del Comité. La D son datos administrativos que no forman parte del baremo.
+<b>Por qué la A.</b> Es el contenido de esos informes.
+
+<ul><li><b>B:</b> la producción científica es ajena a la evaluación docente.</li><li><b>C:</b> informan, no califican.</li><li><b>D:</b> salario y antigüedad no forman parte del baremo.</li></ul>
 
 ### 82
 Q: ¿Qué resultados de la evaluación docente se hacen públicos?
@@ -71,9 +85,11 @@ B) Los informes globales y los resultados agregados por titulación, centro y de
 C) Solo los de las personas excelentes, obligatoriamente.
 D) Ninguno.
 ANS: B
-EXP: Se publican el informe global anual y los resultados agregados; los individuales se comunican a la persona evaluada (B).
+EXP: <b>Teoría.</b> Publicidad en la UV: el <i>informe individual</i> solo se entrega a la persona evaluada; los <i>resultados agregados</i> por titulación, centro y departamento se publican en la web; el <i>informe global anual</i> del Comité va a la Comisión de Profesorado, al Consell de Govern y después se hace público (art. 29).
 
-La A vulneraría la confidencialidad del resultado individual. La C puede contemplarse en algunos modelos como reconocimiento, pero no es la regla del Reglamento de la UV. La D contradice el principio de transparencia y el artículo 29, que exige hacer público el informe anual.
+<b>Por qué la B.</b> Agregados y global, públicos; individual, confidencial.
+
+<ul><li><b>A:</b> vulneraría la confidencialidad individual.</li><li><b>C:</b> no es una regla del Reglamento UV.</li><li><b>D:</b> contradice el art. 29.</li></ul>
 
 ### 83
 Q: ¿Cada cuánto revisa la Comisión de Profesorado el sistema de evaluación docente de la UV?
@@ -82,9 +98,11 @@ B) Cada dos años.
 C) Cada tres años.
 D) Cada cinco años.
 ANS: D
-EXP: El artículo 30 fija una revisión cada cinco años, a propuesta del Comité y con un informe de la Unitat de Qualitat (D).
+EXP: <b>Teoría.</b> Art. 30: <i>cada cinco años</i> la Comisión de Profesorado revisa el sistema, a propuesta del Comité, con un informe de la Unitat de Qualitat y la opinión de profesorado, estudiantado y órganos informantes. Es una metaevaluación. No confundir con el informe global, que es anual (art. 29).
 
-La A es la periodicidad del informe global de resultados (art. 29), con el que suele confundirse. La B coincide con la implantación mínima de un modelo antes de certificarse. La C es la periodicidad de revisión de los procedimientos del SAIQ.
+<b>Por qué la D.</b> Cinco años.
+
+<ul><li><b>A:</b> anual es el informe global de resultados.</li><li><b>B:</b> dos años es la implantación mínima antes de certificar.</li><li><b>C:</b> tres años no es la periodicidad de esta revisión.</li></ul>
 
 ### 84
 Q: La revisión periódica del propio sistema de evaluación, para comprobar si sigue siendo adecuado, se denomina:
@@ -93,9 +111,11 @@ B) Acreditación.
 C) Metaevaluación.
 D) Baremación.
 ANS: C
-EXP: La metaevaluación es la evaluación de la evaluación: analiza si los criterios, instrumentos y efectos del sistema son adecuados (C).
+EXP: <b>Teoría.</b> <i>Metaevaluación</i> = evaluación de la propia evaluación: revisar si criterios, instrumentos y efectos del sistema siguen siendo adecuados. Es la condición 17 de la guía 2025 (revisión y mejora continua) y en la UV la hace la Comisión de Profesorado cada cinco años.
 
-La A es la valoración que hace el profesorado sobre su propia docencia. La B es el reconocimiento externo de un título, un centro o una persona. La D es la asignación de puntos según una escala. La metaevaluación es una de las condiciones del programa y también uno de los aspectos que el informe externo de 2026 pide reforzar.
+<b>Por qué la C.</b> Es el nombre técnico.
+
+<ul><li><b>A:</b> la autoevaluación la hace el profesor sobre su docencia.</li><li><b>B:</b> la acreditación es un reconocimiento externo.</li><li><b>D:</b> la baremación es asignar puntos.</li></ul>
 
 ### 85
 Q: En 2024-25, 625 personas superaron el nivel básico en la UV; 90 de ellas no presentaron autoinforme y 393 fueron excelentes. ¿Qué porcentaje de las evaluadas en el nivel avanzado fue excelente?
@@ -104,9 +124,13 @@ B) Aproximadamente, el 62,9 %.
 C) Aproximadamente, el 60,6 %.
 D) Aproximadamente, el 85,6 %.
 ANS: A
-EXP: En el nivel avanzado se evaluó a 625 − 90 = 535 personas; 393/535 = 73,5 % (A).
+EXP: <b>Teoría.</b> Un porcentaje depende de su <i>base</i> (denominador). En 2024-25: 649 convocadas, 625 con básico favorable, 90 sin autoinforme, 393 excelentes. Un informe debe decir siempre sobre qué base calcula.
 
-La B usa como base las 625 con nivel básico favorable, incluidas las que no llegaron a evaluarse en el avanzado. La C usa las 649 convocadas. La D es el porcentaje de quienes sí fueron evaluados en el nivel avanzado (535/625). Los tres primeros porcentajes son reales, pero responden a preguntas distintas.
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Evaluadas en el avanzado: \( 625 - 90 = 535 \).</li><li>Excelentes sobre esa base: \( 393/535 \approx 0{,}735 \).</li><li>Resultado: 73,5 %.</li></ol>
+
+<ul><li><b>B:</b> base 625, incluye a quien no se evaluó en el avanzado.</li><li><b>C:</b> base 649 convocadas.</li><li><b>D:</b> es 535/625, la proporción de evaluados en el avanzado.</li></ul>
 
 ### 86
 Q: ¿Cuál de las siguientes fue una debilidad señalada a la UV por el informe externo del segundo seguimiento (2026)?
@@ -115,9 +139,11 @@ B) La falta de análisis de la capacidad de discriminación del modelo.
 C) El carácter voluntario de la evaluación.
 D) La ausencia de encuestas al estudiantado.
 ANS: B
-EXP: El informe reclama analizar la capacidad de discriminación y la uniformidad entre subcomités, además de la tasa de respuesta, la cobertura y el impacto en la enseñanza (B).
+EXP: <b>Teoría.</b> El informe del segundo seguimiento (2026) valora positivamente la obligatoriedad, SysDocentia y la vinculación a contratación y financiación. Debilidades para certificar: indicador impreciso de la tasa de respuesta; cobertura insuficiente (74 %) y personas sin autoinforme; falta de evidencia sobre la mejora; y <i>falta de análisis de la capacidad de discriminación</i> y de la uniformidad entre subcomités.
 
-La A es falsa: SysDocentia se señala como fortaleza. La C también: la obligatoriedad es uno de los puntos que valora positivamente. La D es falsa, porque las encuestas existen y tienen gran peso; lo que se critica es la imprecisión del indicador de participación.
+<b>Por qué la B.</b> Es una de las debilidades señaladas.
+
+<ul><li><b>A:</b> SysDocentia es una fortaleza.</li><li><b>C:</b> la evaluación es obligatoria y se valora bien.</li><li><b>D:</b> las encuestas existen; se critica el indicador de respuesta.</li></ul>
 
 ### 87
 Q: Un informe señala que el 99,8 % del profesorado obtiene la puntuación máxima en «ausencia de incidencias». Desde el punto de vista del análisis de datos, ese indicador:
@@ -126,9 +152,11 @@ B) Demuestra que el 99,8 % de la docencia es excelente.
 C) Apenas aporta información para distinguir, porque casi no tiene variabilidad.
 D) Está mal calculado, porque ningún porcentaje puede superar el 95 %.
 ANS: C
-EXP: Un indicador casi constante no permite diferenciar niveles: sin variabilidad no hay discriminación (C).
+EXP: <b>Teoría.</b> Para discriminar hace falta <i>variabilidad</i>: un indicador que casi todos alcanzan al máximo no aporta información para comparar. En la UV, la ausencia de incidencias da 10 puntos a más del 99 %; con los topes que permiten compensar, explica el efecto techo de la categoría «excelente».
 
-La A dice lo contrario: para ordenar hacen falta diferencias. La B sobreinterpreta, porque no tener incidencias registradas es cumplir un mínimo, no ser excelente. La D inventa un límite. Que no discrimine no significa que sobre: puede mantenerse como comprobación de un requisito, pero no para valorar la excelencia.
+<b>Por qué la C.</b> Indicador casi constante = no discrimina.
+
+<ul><li><b>A:</b> para ordenar hacen falta diferencias.</li><li><b>B:</b> no tener incidencias es cumplir un mínimo, no ser excelente.</li><li><b>D:</b> ese límite no existe.</li></ul>
 
 ### 88
 Q: ¿Qué regula el artículo 2.3.c) del RD 1086/1989?
@@ -137,9 +165,11 @@ B) El componente por méritos docentes, evaluable cada cinco años ante la propi
 C) Los sexenios de investigación.
 D) La elección del Rector o Rectora.
 ANS: B
-EXP: El precepto regula el componente del complemento específico por méritos docentes: cada cinco años, ante la universidad de servicio y con calificación favorable o no favorable (B).
+EXP: <b>Teoría.</b> RD 1086/1989, art. 2.3.c): el profesorado puede someter su actividad docente de cada <i>cinco años</i> a evaluación <i>ante la propia universidad</i>, con dos calificaciones, <i>favorable o no favorable</i>: es el componente por méritos docentes (quinquenio). DOCENTIA-UV hereda el periodo de cinco años y el carácter binario del nivel básico.
 
-La A corresponde al RD 822/2021. La C se refiere a la evaluación de la investigación, que realiza un órgano estatal cada seis años. La D se regula en la LOSU y en los Estatutos. Del quinquenio hereda DOCENTIA-UV el periodo de cinco años y el carácter binario del nivel básico.
+<b>Por qué la B.</b> Es el quinquenio docente.
+
+<ul><li><b>A:</b> los títulos los regula el RD 822/2021.</li><li><b>C:</b> los sexenios de investigación los evalúa un órgano estatal.</li><li><b>D:</b> la elección rectoral está en la LOSU y los Estatutos.</li></ul>
 
 ### 89
 Q: ¿Qué relación existe entre DOCENTIA y la acreditación estatal del profesorado (RD 678/2023)?
@@ -148,9 +178,11 @@ B) Superar el nivel básico acredita directamente para catedrático o catedráti
 C) Son incompatibles.
 D) Los resultados en programas de evaluación docente acreditados se valoran como mérito.
 ANS: D
-EXP: El anexo del RD 678/2023 valora la calidad de la docencia según los resultados en programas de evaluación acreditados (D).
+EXP: <b>Teoría.</b> RD 678/2023 (acreditación estatal, programa ACADEMIA), anexo 2.2: la calidad docente se valora «en función de los resultados obtenidos en <i>programas de evaluación acreditados</i>» del desempeño docente, y se consideran los quinquenios. En la práctica son los modelos DOCENTIA certificados; la guía 2025 incluye un certificado individual (anexo A.I) para aportarlo a ACADEMIA.
 
-La A es falsa: son procesos distintos, uno interno de la universidad y otro estatal. La B exagera el efecto del nivel básico, que no acredita para ningún cuerpo. La C contradice la norma, que los conecta. La certificación del modelo refuerza el valor de esas evaluaciones fuera de la propia universidad.
+<b>Por qué la D.</b> Los resultados se valoran como mérito.
+
+<ul><li><b>A:</b> son procesos distintos (interno / estatal).</li><li><b>B:</b> el nivel básico no acredita para ningún cuerpo.</li><li><b>C:</b> la norma los conecta.</li></ul>
 
 ### 90
 Q: ¿Es DOCENTIA un requisito legal para la acreditación institucional de un centro?
@@ -159,9 +191,11 @@ B) Sí: es el único requisito.
 C) Sí, pero solo en los centros con doctorado.
 D) No, y además está prohibido tenerlo en cuenta.
 ANS: A
-EXP: El artículo 14 del RD 640/2021 exige la acreditación renovada de la mitad de los títulos de cada nivel y la certificación de la implantación del sistema interno (A).
+EXP: <b>Teoría.</b> Acreditación institucional de centros (RD 640/2021, art. 14.3): requisitos = acreditación renovada de <i>la mitad</i> de los títulos de grado, máster y doctorado + <i>certificación de la implantación del sistema interno</i> de garantía de calidad. DOCENTIA no es requisito, pero un modelo certificado ayuda a acreditar los procesos sobre el personal académico.
 
-La B y la C convierten en requisito lo que es una evidencia favorable. La D es el extremo opuesto, igualmente falso: un modelo DOCENTIA certificado ayuda a acreditar los procesos sobre el personal académico del sistema interno.
+<b>Por qué la A.</b> Son los dos requisitos del art. 14.3.
+
+<ul><li><b>B:</b> DOCENTIA no es requisito, y menos el único.</li><li><b>C:</b> no hay requisito especial para centros con doctorado.</li><li><b>D:</b> sí puede tenerse en cuenta como evidencia.</li></ul>
 
 ### 91
 Q: La definición de actividad docente de la guía de 2025 comprende:
@@ -170,9 +204,11 @@ B) Las actuaciones dentro y fuera del aula destinadas a favorecer el aprendizaje
 C) La docencia y la investigación.
 D) Exclusivamente la preparación de materiales.
 ANS: B
-EXP: La guía la define como el conjunto de actuaciones, dentro y fuera del aula, destinadas a favorecer el aprendizaje con relación a los objetivos del plan de estudios (B).
+EXP: <b>Teoría.</b> Guía 2025: actividad docente es «el conjunto de actuaciones, que se realizan <i>dentro y fuera del aula</i>, destinadas a favorecer el aprendizaje del estudiantado» respecto a los objetivos del plan de estudios. Incluye la gestión «a clase vacía» (planificar, coordinar), la docencia «a clase llena» y la revisión posterior.
 
-La A reduce la docencia a lo visible; también lo son planificar, coordinar, tutorizar y evaluar. La C incluye una función distinta. La D toma una parte por el todo. Esta definición amplia justifica que se valoren la planificación y la coordinación, y no solo las encuestas.
+<b>Por qué la B.</b> Es la definición literal.
+
+<ul><li><b>A:</b> reduce la docencia a la clase presencial.</li><li><b>C:</b> la investigación es otra función.</li><li><b>D:</b> toma una parte por el todo.</li></ul>
 
 ### 92
 Q: ¿Cuál de las siguientes combinaciones entre dimensión de DOCENTIA-UV y criterio es correcta?
@@ -181,9 +217,11 @@ B) Resultados: guía docente.
 C) Planificación: participación en tribunales.
 D) Desarrollo: docencia en la lengua propia de la UV o en lenguas extranjeras.
 ANS: D
-EXP: La docencia en la lengua propia o en lenguas extranjeras es el criterio 3.2, de la dimensión de desarrollo (D).
+EXP: <b>Teoría.</b> Los criterios de DOCENTIA-UV se numeran por dimensión: <i>1.x dedicación</i> (cantidad, estudiantes, asignaturas nuevas, coordinación, otras tareas); <i>2.x planificación</i> (formación, innovación, materiales, guía, coordinación); <i>3.x desarrollo</i> (desarrollo, lengua, tribunales); <i>4.x resultados</i> (satisfacción, premios, resultados académicos).
 
-La A es falsa: los premios son el criterio 4.2, de resultados. La B también: la guía docente es el criterio 2.4, de planificación. La C atribuye a la planificación el criterio 3.3, que pertenece al desarrollo. El primer número del criterio indica siempre la dimensión.
+<b>Por qué la D.</b> La lengua es el criterio 3.2, de desarrollo.
+
+<ul><li><b>A:</b> premios es el 4.2, de resultados.</li><li><b>B:</b> la guía docente es el 2.4, de planificación.</li><li><b>C:</b> tribunales es el 3.3, de desarrollo.</li></ul>
 
 ### 93
 Q: ¿Cuántos puntos puede aportar como máximo la satisfacción global del estudiantado (criterio 4.1) en DOCENTIA-UV?
@@ -192,9 +230,11 @@ B) 20.
 C) 25.
 D) 30.
 ANS: C
-EXP: El criterio 4.1 tiene un máximo de 25 puntos y es el de mayor peso individual del baremo (C).
+EXP: <b>Teoría.</b> Dimensión 4, resultados (máx. 30): <i>4.1 satisfacción global, máx. 25</i> (media de los ítems globales); 4.2 premios y reconocimientos, máx. 10; 4.3 resultados académicos, máx. 5. El 4.1 es el criterio de mayor peso individual; las encuestas suman en total hasta 53 puntos.
 
-La A es el máximo de los premios y reconocimientos. La B es lo que suman los cuatro bloques de encuesta de la dimensión de desarrollo. La D es el tope de toda la dimensión de resultados. Si se añaden los indicadores de materiales, guía y coordinación, las encuestas pueden aportar hasta 53 puntos.
+<b>Por qué la C.</b> 25 puntos.
+
+<ul><li><b>A:</b> 10 es el máximo de premios.</li><li><b>B:</b> 20 suman los cuatro bloques de encuesta del desarrollo.</li><li><b>D:</b> 30 es el tope de toda la dimensión.</li></ul>
 
 ### 94
 Q: Una profesora tiene 25 puntos por satisfacción global, 5 por un premio y 5 por resultados académicos. ¿Cuántos puntos obtiene en la dimensión de resultados?
@@ -203,9 +243,11 @@ B) 35.
 C) 25.
 D) 40.
 ANS: A
-EXP: La suma es 35, pero la dimensión tiene un máximo de 30 (A).
+EXP: <b>Teoría.</b> Cada dimensión se recorta a su máximo antes de sumar; resultados tiene <i>máximo 30</i> aunque sus criterios sumen 25 + 10 + 5 = 40. El exceso se pierde, no pasa a otra dimensión.
 
-La B suma sin aplicar el tope. La C considera solo la satisfacción global. La D es la suma teórica de los máximos de los tres criterios (25 + 10 + 5), que nunca se concede. Los 5 puntos que exceden del tope se pierden: no pasan a otra dimensión.
+<b>Resolución (→ A).</b> \( 25+5+5 = 35 \) → \( \min(30, 35) = 30 \).
+
+<ul><li><b>B:</b> suma sin aplicar el tope.</li><li><b>C:</b> cuenta solo la satisfacción global.</li><li><b>D:</b> suma teórica de máximos, que nunca se concede.</li></ul>
 
 ### 95
 Q: ¿Qué vicerrectorados impulsan conjuntamente la convocatoria anual de evaluación docente de la UV?
@@ -214,9 +256,11 @@ B) Calidad y profesorado.
 C) Internacionalización y cultura.
 D) Estudiantes y empleo.
 ANS: B
-EXP: El artículo 11 encomienda la publicación del inicio del proceso a los vicerrectorados competentes en calidad educativa y en profesorado (B).
+EXP: <b>Teoría.</b> Art. 11: los vicerrectorados de <i>calidad</i> y de <i>profesorado</i> publican en el tablón oficial el inicio del proceso anual. La pareja reaparece en el modelo: profesorado preside la Comisión Permanente; calidad, la Comisión de Garantías.
 
-La A, la C y la D corresponden a ámbitos sin competencias en esta materia. La pareja es coherente con el resto del modelo: el vicerrectorado de profesorado preside la Comisión Permanente y el de calidad, la Comisión de Garantías.
+<b>Por qué la B.</b> Calidad y profesorado.
+
+<ul><li><b>A:</b> investigación no tiene competencias en esta materia.</li><li><b>C:</b> internacionalización y cultura, tampoco.</li><li><b>D:</b> estudiantes y empleo, tampoco.</li></ul>
 
 ### 96
 Q: Si las encuestas de un docente tienen baja representatividad, la guía de 2025 exige:
@@ -225,9 +269,11 @@ B) Excluir al estudiantado de la evaluación.
 C) Calificarlo como no favorable.
 D) Mecanismos alternativos para recoger la opinión del estudiantado.
 ANS: D
-EXP: Deben diseñarse mecanismos alternativos que garanticen que la opinión del estudiantado se incluye, con un peso equivalente (D).
+EXP: <b>Teoría.</b> Guía 2025: si para un docente las encuestas tienen baja representatividad, deben diseñarse <i>mecanismos alternativos</i> que garanticen que la evaluación final incluye la opinión del estudiantado, <i>con el mismo peso</i> que las encuestas. Lo exige el art. 6.5 LOSU (participación efectiva del estudiantado).
 
-La A atribuiría a una persona resultados ajenos. La B incumpliría la exigencia legal de participación efectiva del estudiantado (art. 6.5 de la LOSU). La C penalizaría a quien no es responsable de la falta de respuesta. Los grupos focales o las entrevistas son ejemplos de alternativas.
+<b>Por qué la D.</b> Mecanismos alternativos.
+
+<ul><li><b>A:</b> asignaría resultados ajenos.</li><li><b>B:</b> incumpliría la participación efectiva del estudiantado.</li><li><b>C:</b> penalizaría a quien no causa la falta de respuesta.</li></ul>
 
 ### 97
 Q: ¿Qué significa que un informe de seguimiento califique de «sumativo» el enfoque de la UV?
@@ -236,9 +282,11 @@ B) Que se suman las evaluaciones de todas las universidades valencianas.
 C) Que el profesorado consolida niveles de forma permanente.
 D) Que solo se evalúa a quien ha sido evaluado antes.
 ANS: A
-EXP: En el enfoque sumativo, un conjunto fijo de criterios produce una puntuación del periodo, que puede cambiar en la convocatoria siguiente (A).
+EXP: <b>Teoría.</b> <i>Enfoque sumativo</i>: conjunto fijo de criterios que el profesorado alcanza en mayor o menor grado; el resultado es una <i>puntuación</i> (suma de méritos) del periodo que se traduce en categorías (mínimo cuatro) y puede cambiar en convocatorias sucesivas. El <i>progresivo</i> consolida niveles.
 
-La B interpreta la palabra de forma literal y errónea: cada universidad evalúa a su profesorado. La C define el enfoque progresivo. La D no guarda relación con el término. El enfoque sumativo exige un mínimo de cuatro categorías; la UV tiene cinco grados si se cuenta «no favorable».
+<b>Por qué la A.</b> Puntuación de méritos del periodo → categorías.
+
+<ul><li><b>B:</b> cada universidad evalúa solo a su profesorado.</li><li><b>C:</b> consolidar niveles es el enfoque progresivo.</li><li><b>D:</b> no tiene relación con el término.</li></ul>
 
 ### 98
 Q: ¿Cuál es la composición correcta de la Comisión de Garantías de la UV, además de la presidencia?
@@ -247,9 +295,11 @@ B) Cuatro estudiantes y un profesor.
 C) Cuatro profesores o profesoras, un o una estudiante y una persona propuesta por las secciones sindicales.
 D) Dos representantes de ANECA y dos de la AVAP.
 ANS: C
-EXP: El artículo 10 prevé cuatro profesores o profesoras con experiencia en evaluación, un o una estudiante y una persona a propuesta sindical, bajo la presidencia del vicerrectorado de calidad (C).
+EXP: <b>Teoría.</b> Art. 10: la <i>Comisión de Garantías</i> la preside el vicerrectorado de calidad y la forman <i>cuatro profesores</i> con experiencia en evaluación (nombrados por el Rector a propuesta del Consell de Govern), <i>un estudiante</i> y <i>una persona propuesta por las secciones sindicales</i>. Quien revisa no es quien evaluó.
 
-La A haría que quienes evaluaron revisasen su propia decisión: los presidentes de los subcomités integran la Comisión Permanente. La B invierte las proporciones. La D introduce miembros de las agencias, que no intervienen en recursos individuales.
+<b>Por qué la C.</b> Es la composición del art. 10.
+
+<ul><li><b>A:</b> los presidentes de subcomités están en la Permanente: revisarían su propia decisión.</li><li><b>B:</b> invierte las proporciones.</li><li><b>D:</b> las agencias no intervienen en recursos individuales.</li></ul>
 
 ### 99
 Q: Un modelo asigna 1 punto por cada hora de clase y no considera ninguna otra evidencia. ¿Qué condición del programa DOCENTIA incumple de forma más evidente?
@@ -258,9 +308,11 @@ B) La evaluación basada en al menos tres fuentes y centrada en la calidad.
 C) La participación de agentes internacionales.
 D) La obligatoriedad de la evaluación.
 ANS: B
-EXP: Usa un solo dato administrativo: no recoge la información del profesorado, de los responsables ni del estudiantado, y mide cantidad, no calidad (B).
+EXP: <b>Teoría.</b> Todo modelo DOCENTIA debe usar <i>al menos tres fuentes</i> (profesorado, responsables, estudiantado, con encuestas ≥ 30 %) y centrarse en la <i>calidad</i>, no en el mero cumplimiento ni en la suma de méritos. Un único dato de cantidad no cumple ninguna de las dos exigencias.
 
-La A y la C no son condiciones exigidas. La D es una opción de cada modelo, que puede ser voluntario u obligatorio según el perfil del profesorado. El ejemplo muestra el riesgo de los indicadores fáciles de obtener pero poco válidos.
+<b>Por qué la B.</b> Una sola fuente y solo cantidad.
+
+<ul><li><b>A:</b> publicar en varias lenguas no es condición.</li><li><b>C:</b> los agentes internacionales no se exigen.</li><li><b>D:</b> la obligatoriedad la decide cada modelo.</li></ul>
 
 ### 100
 Q: Un profesor obtiene en dos quinquenios consecutivos 160 y 178 puntos. ¿Cuál es la lectura correcta?
@@ -269,6 +321,10 @@ B) Ha mantenido la categoría de satisfactorio.
 C) Ha pasado de satisfactorio a excelente.
 D) Ha pasado de satisfactorio a notable, con una mejora de 18 puntos.
 ANS: D
-EXP: 160 está entre 150 y 175 (satisfactorio) y 178, entre 175 y 190 (notable); la diferencia es de 18 puntos (D).
+EXP: <b>Teoría.</b> Tramos: satisfactorio [150, 175), notable [175, 190), excelente ≥ 190. Para leer una evolución se sitúa cada puntuación en su tramo y se calcula la diferencia.
 
-La A asigna «mejorable» a 160, cuando esa categoría termina antes de 150. La B no advierte que se ha cruzado el umbral de 175. La C exige 190 puntos para «excelente». Un informe útil añadiría qué dimensiones explican la mejora, porque la categoría por sí sola no lo dice.
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>160: \( 150 \le 160 &lt; 175 \) → satisfactorio.</li><li>178: \( 175 \le 178 &lt; 190 \) → notable.</li><li>Mejora: \( 178 - 160 = 18 \) puntos.</li></ol>
+
+<ul><li><b>A:</b> mejorable termina antes de 150.</li><li><b>B:</b> no advierte el cruce del umbral 175.</li><li><b>C:</b> excelente exige 190.</li></ul>

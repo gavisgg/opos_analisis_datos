@@ -5,8 +5,11 @@ B) Los que tienen por finalidad principal identificar su religión.
 C) Los que tienen por finalidad principal identificar su afiliación sindical.
 D) Los que tienen por finalidad principal identificar su ideología.
 ANS: A
-EXP: La lista del artículo 9.1 de la LO 3/2018 no incluye la salud, los datos genéticos ni los biométricos: para ellos basta el consentimiento explícito (A).
-La religión (B), la afiliación sindical (C) y la ideología (D) sí están en la lista, por lo que el solo consentimiento no levanta la prohibición.
+EXP: <b>Teoría.</b> Para las categorías especiales, el consentimiento explícito levanta en general la prohibición (art. 9.2.a RGPD). Pero el artículo 9.1 LOPDGDD lo declara <i>insuficiente</i> cuando la finalidad principal sea identificar <i>ideología, afiliación sindical, religión, orientación sexual, creencias u origen racial o étnico</i>. Salud, datos genéticos y biométricos no están en esa lista.
+
+<b>Por qué la A.</b> Para la salud basta el consentimiento explícito.
+
+<ul><li><b>B:</b> la religión está en la lista del 9.1.</li><li><b>C:</b> la afiliación sindical también.</li><li><b>D:</b> la ideología también.</li></ul>
 
 ### 127
 Q: ¿Cuál de los siguientes NO es un dato de categoría especial del artículo 9 del RGPD?
@@ -15,8 +18,11 @@ B) La calificación académica.
 C) El origen étnico.
 D) Las convicciones filosóficas.
 ANS: B
-EXP: Las calificaciones son datos personales, pero no de categoría especial (B).
-La orientación sexual (A), el origen étnico (C) y las convicciones filosóficas (D) figuran en la lista del artículo 9.1.
+EXP: <b>Teoría.</b> Lista cerrada del artículo 9.1 RGPD: origen étnico o racial, opiniones políticas, convicciones religiosas o filosóficas, afiliación sindical, datos genéticos, biométricos identificativos, salud, vida u orientación sexual. Fuera de ella, los datos son ordinarios aunque sean sensibles en la práctica.
+
+<b>Por qué la B.</b> Las calificaciones no figuran en la lista.
+
+<ul><li><b>A:</b> la orientación sexual es categoría especial.</li><li><b>C:</b> el origen étnico también.</li><li><b>D:</b> las convicciones filosóficas también.</li></ul>
 
 ### 128
 Q: ¿Quién puede tratar datos de infracciones y sanciones administrativas, conforme al artículo 27 de la LO 3/2018, sin necesidad de consentimiento?
@@ -25,8 +31,11 @@ B) Solo los jueces y tribunales.
 C) Las empresas de selección de personal.
 D) Los órganos competentes para instruir, declarar la infracción o imponer la sanción, limitándose a lo estrictamente necesario.
 ANS: D
-EXP: El artículo 27 exige que sean los órganos competentes y que el tratamiento se limite a los datos estrictamente necesarios (D).
-El interés legítimo (A) no basta; no se reserva a los tribunales (B); una empresa de selección (C) necesitaría consentimiento o autorización por norma con rango de ley.
+EXP: <b>Teoría.</b> Artículo 27 LOPDGDD: los datos de <i>infracciones y sanciones administrativas</i> solo pueden tratarlos sin consentimiento los <i>órganos competentes</i> para instruir, declarar la infracción o imponer la sanción, y limitándose a lo <i>estrictamente necesario</i>. Fuera de ellos, se requiere consentimiento o autorización por norma con rango de ley.
+
+<b>Por qué la D.</b> Órganos competentes y solo lo necesario.
+
+<ul><li><b>A:</b> el interés legítimo no basta.</li><li><b>B:</b> no se reserva a jueces y tribunales.</li><li><b>C:</b> una empresa de selección necesitaría consentimiento o ley.</li></ul>
 
 ### 129
 Q: ¿Qué elemento pertenece a la segunda capa informativa y no a la información básica mínima del artículo 11.2?
@@ -35,8 +44,11 @@ B) La finalidad.
 C) La base jurídica del tratamiento.
 D) La posibilidad de ejercer los derechos.
 ANS: C
-EXP: La base jurídica, el plazo de conservación y el contacto del delegado se incluyen en la segunda capa (C).
-Los otros tres (A, B y D) son, precisamente, el contenido mínimo de la información básica.
+EXP: <b>Teoría.</b> Información por capas (art. 11 LOPDGDD): la <i>primera capa</i> contiene identidad del responsable, finalidad y posibilidad de ejercer los derechos (y perfiles, si los hay). La <i>segunda capa</i> recoge el resto del artículo 13 RGPD: <i>base jurídica</i>, contacto del DPD, plazo de conservación, destinatarios, transferencias.
+
+<b>Por qué la C.</b> La base jurídica va en la segunda capa.
+
+<ul><li><b>A:</b> la identidad del responsable es primera capa.</li><li><b>B:</b> la finalidad también.</li><li><b>D:</b> la posibilidad de ejercer derechos también.</li></ul>
 
 ### 130
 Q: Cuando los datos no proceden del interesado, ¿en qué plazo máximo debe informársele, con carácter general?
@@ -45,8 +57,11 @@ B) En 72 horas.
 C) En diez días.
 D) En tres meses.
 ANS: A
-EXP: El artículo 14.3 del RGPD fija un plazo razonable y, a más tardar, un mes, salvo que antes haya una comunicación con el interesado o con otro destinatario (A).
-Las 72 horas (B) son el plazo de notificación de brechas; los diez días (C), el de comunicación del delegado; los tres meses (D), el de la decisión sobre la admisión a trámite de una reclamación.
+EXP: <b>Teoría.</b> Artículo 14.3 RGPD: si los datos no proceden del interesado, se le informa en un plazo razonable y, <i>como máximo, en un mes</i> desde su obtención; antes, si se usan para comunicarse con él (en la primera comunicación) o se comunican a otro destinatario (en ese momento).
+
+<b>Por qué la A.</b> Un mes como máximo.
+
+<ul><li><b>B:</b> 72 horas es el plazo de las brechas.</li><li><b>C:</b> diez días es el de comunicación del DPD.</li><li><b>D:</b> tres meses es el de admisión a trámite de una reclamación.</li></ul>
 
 ### 131
 Q: La información básica de un formulario cuyos datos servirán para elaborar perfiles debe incluir además:
@@ -55,8 +70,11 @@ B) esa circunstancia y el derecho a oponerse a decisiones individuales automatiz
 C) la autorización de la Agencia.
 D) la lista nominal de las personas con acceso.
 ANS: B
-EXP: El artículo 11.2 exige informar de la elaboración de perfiles y del derecho a oponerse a la adopción de decisiones automatizadas (B).
-No se exige publicar el código (A), obtener autorización previa (C) ni relacionar a las personas con acceso (D).
+EXP: <b>Teoría.</b> Artículo 11.2 LOPDGDD: si los datos se usarán para <i>elaborar perfiles</i>, la información básica debe indicarlo y mencionar el <i>derecho a oponerse a decisiones individuales automatizadas</i> (art. 22 RGPD). Así el interesado sabe desde el primer momento que será evaluado de forma automatizada.
+
+<b>Por qué la B.</b> Esa circunstancia y el derecho de oposición.
+
+<ul><li><b>A:</b> no se exige publicar el código fuente.</li><li><b>C:</b> no hace falta autorización de la Agencia.</li><li><b>D:</b> no se exige la lista de personas con acceso.</li></ul>
 
 ### 132
 Q: Una universidad ofrece un formulario electrónico para ejercer derechos y un egresado lo solicita por correo postal. ¿Puede denegarse por ese motivo?
@@ -65,8 +83,11 @@ B) Sí, si el formulario está publicado en la web.
 C) Solo si el egresado tiene certificado digital.
 D) No: el ejercicio no puede denegarse por optar el afectado por otro medio.
 ANS: D
-EXP: El artículo 12.2 lo prohíbe expresamente (D).
-Que exista un formulario, publicado o no (A y B), no permite rechazar otros medios; disponer de certificado (C) es irrelevante.
+EXP: <b>Teoría.</b> Artículo 12.2 LOPDGDD: el responsable debe facilitar medios sencillos para ejercer los derechos, pero el ejercicio <i>no puede denegarse</i> porque el afectado opte por <i>otro medio</i> distinto del ofrecido. El formulario es una facilidad, no un requisito.
+
+<b>Por qué la D.</b> El correo postal es válido.
+
+<ul><li><b>A:</b> el medio electrónico no es obligatorio.</li><li><b>B:</b> publicar el formulario no permite rechazar otros medios.</li><li><b>C:</b> el certificado digital es irrelevante.</li></ul>
 
 ### 133
 Q: La universidad necesita ampliar el plazo para responder a una solicitud compleja de acceso. ¿Qué debe hacer?
@@ -75,8 +96,11 @@ B) Solicitar autorización a la Agencia.
 C) Comunicar la prórroga y sus motivos al interesado dentro del primer mes.
 D) Esperar a que el interesado reclame.
 ANS: C
-EXP: La prórroga, de hasta dos meses más, debe comunicarse en el primer mes, indicando los motivos (C).
-No opera de forma automática (A), no requiere autorización de la Agencia (B) y esperar (D) supondría incumplir el plazo.
+EXP: <b>Teoría.</b> El plazo de respuesta es un mes; puede <i>prorrogarse dos meses más</i> por complejidad o número de solicitudes, pero el responsable debe <i>informar al interesado de la prórroga y sus motivos dentro del primer mes</i> (art. 12.3 RGPD).
+
+<b>Por qué la C.</b> Comunicar la prórroga y los motivos en el primer mes.
+
+<ul><li><b>A:</b> la prórroga no es automática.</li><li><b>B:</b> no requiere autorización de la Agencia.</li><li><b>D:</b> esperar supondría incumplir el plazo.</li></ul>
 
 ### 134
 Q: ¿Quién debe demostrar que una solicitud de derechos es manifiestamente infundada o excesiva?
@@ -85,8 +109,11 @@ B) El interesado.
 C) El delegado de protección de datos.
 D) La Agencia, de oficio.
 ANS: A
-EXP: El artículo 12.5 del RGPD atribuye esa carga al responsable (A), que en tal caso puede cobrar un canon razonable o negarse a actuar.
-No se impone al interesado (B), ni al delegado, que asesora (C), ni a la Agencia (D).
+EXP: <b>Teoría.</b> Artículo 12.5 RGPD: ante solicitudes <i>manifiestamente infundadas o excesivas</i>, el responsable puede cobrar un canon razonable o negarse a actuar, pero <i>la carga de demostrarlo recae sobre él</i>. La regla general sigue siendo la gratuidad.
+
+<b>Por qué la A.</b> La carga de la prueba es del responsable.
+
+<ul><li><b>B:</b> no se impone al interesado.</li><li><b>C:</b> el DPD asesora; no soporta esa carga.</li><li><b>D:</b> la Agencia no actúa de oficio en esto.</li></ul>
 
 ### 135
 Q: ¿Qué debe indicar el afectado en una solicitud de rectificación según el artículo 14 de la LO 3/2018?
@@ -95,8 +122,11 @@ B) Los datos a que se refiere y la corrección que haya de realizarse.
 C) La base jurídica del tratamiento.
 D) El nombre de la persona que introdujo el dato.
 ANS: B
-EXP: Debe concretar el dato y la corrección, y acompañar documentación justificativa cuando sea preciso (B).
-No hay que acreditar un perjuicio (A), ni conocer la base jurídica (C), ni identificar a quien cometió el error (D).
+EXP: <b>Teoría.</b> Derecho de rectificación (art. 16 RGPD; art. 14 LOPDGDD): el afectado debe indicar <i>a qué datos se refiere y la corrección que debe hacerse</i>, acompañando la documentación justificativa cuando sea preciso. No necesita acreditar perjuicio.
+
+<b>Por qué la B.</b> Datos afectados y corrección.
+
+<ul><li><b>A:</b> no hay que probar perjuicio.</li><li><b>C:</b> no se le exige conocer la base jurídica.</li><li><b>D:</b> no tiene que identificar a quien cometió el error.</li></ul>
 
 ### 136
 Q: ¿En cuál de estos casos procede la supresión de los datos conforme al artículo 17 del RGPD?
@@ -105,8 +135,11 @@ B) Datos necesarios para defenderse en un pleito en curso.
 C) Datos archivados en interés público cuya supresión impediría ese fin.
 D) Una dirección de correo usada para un boletín, tras retirar el consentimiento y sin otra base.
 ANS: D
-EXP: Retirado el consentimiento sin que exista otra base, los datos deben suprimirse (D).
-La obligación legal o el interés público (A), la defensa de reclamaciones (B) y el archivo en interés público (C) son excepciones del artículo 17.3.
+EXP: <b>Teoría.</b> Supresión (art. 17 RGPD): procede, entre otros casos, cuando los datos ya no son necesarios, cuando se <i>retira el consentimiento</i> y no hay otra base, tras una oposición estimada o si el tratamiento es ilícito. Excepciones (17.3): obligación legal o interés público, archivo/investigación/estadística, reclamaciones.
+
+<b>Por qué la D.</b> Retirado el consentimiento sin otra base, se suprime.
+
+<ul><li><b>A:</b> el acta se custodia por obligación legal e interés público.</li><li><b>B:</b> la defensa de reclamaciones es excepción.</li><li><b>C:</b> el archivo en interés público también.</li></ul>
 
 ### 137
 Q: Una estudiante impugna la exactitud de un dato de su expediente. Mientras la universidad lo verifica, ¿qué derecho puede solicitar?
@@ -115,8 +148,11 @@ B) El olvido en búsquedas.
 C) La limitación del tratamiento.
 D) El bloqueo definitivo.
 ANS: C
-EXP: Es el primer supuesto del artículo 18 del RGPD: impugnación de la exactitud, durante el tiempo necesario para verificarla (C).
-La portabilidad (A) exige consentimiento o contrato; el olvido en búsquedas (B) se refiere a buscadores; el bloqueo (D) es una obligación del responsable, no un derecho que se solicite.
+EXP: <b>Teoría.</b> Limitación del tratamiento (art. 18 RGPD), cuatro supuestos: 1) <i>impugnación de la exactitud</i>, durante la verificación; 2) tratamiento ilícito si el interesado prefiere limitar; 3) datos necesarios para reclamaciones del interesado; 4) oposición pendiente de verificar. El bloqueo es otra figura: obligación del responsable.
+
+<b>Por qué la C.</b> Es el primer supuesto del artículo 18.
+
+<ul><li><b>A:</b> la portabilidad exige consentimiento o contrato.</li><li><b>B:</b> el olvido en búsquedas se refiere a buscadores.</li><li><b>D:</b> el bloqueo no se solicita y no es definitivo.</li></ul>
 
 ### 138
 Q: ¿Por qué el derecho a la portabilidad apenas tiene aplicación en la gestión académica de una universidad pública?
@@ -125,8 +161,11 @@ B) Porque se excluye cuando el tratamiento se basa en una misión de interés p�
 C) Porque los expedientes se conservan en papel.
 D) Porque lo prohíben los estatutos.
 ANS: B
-EXP: El artículo 20.3 del RGPD lo excluye en los tratamientos necesarios para una misión de interés público (B).
-No es un derecho limitado a un sector (A); la gestión académica es automatizada (C); la exclusión procede del RGPD y no de los estatutos (D).
+EXP: <b>Teoría.</b> La portabilidad exige base de consentimiento o contrato y medios automatizados, y el artículo 20.3 RGPD la <i>excluye</i> expresamente en los tratamientos necesarios para una <i>misión de interés público o poderes públicos</i>. Como la gestión académica pública se basa en la letra e), apenas se aplica.
+
+<b>Por qué la B.</b> Exclusión del 20.3 para el interés público.
+
+<ul><li><b>A:</b> no es un derecho sectorial.</li><li><b>C:</b> la gestión académica es automatizada.</li><li><b>D:</b> la exclusión viene del RGPD, no de los estatutos.</li></ul>
 
 ### 139
 Q: Frente a un tratamiento con fines de mercadotecnia directa, el derecho de oposición:
@@ -135,8 +174,11 @@ B) exige acreditar motivos relacionados con la situación particular.
 C) puede denegarse por motivos legítimos imperiosos.
 D) solo cabe una vez al año.
 ANS: A
-EXP: En la mercadotecnia directa la oposición no requiere motivos ni admite ponderación (A).
-La justificación por la situación particular (B) y los motivos imperiosos del responsable (C) operan en la oposición general a tratamientos basados en las letras e) y f); no hay límite anual (D).
+EXP: <b>Teoría.</b> Oposición (art. 21 RGPD): frente a tratamientos basados en interés público o legítimo, el interesado alega su situación particular y el responsable puede mantener el tratamiento por <i>motivos legítimos imperiosos</i>. Frente a la <i>mercadotecnia directa</i>, en cambio, la oposición es <i>incondicionada</i>: sin motivos ni ponderación.
+
+<b>Por qué la A.</b> En mercadotecnia, oponerse basta.
+
+<ul><li><b>B:</b> la situación particular es de la oposición general.</li><li><b>C:</b> los motivos imperiosos también.</li><li><b>D:</b> no hay límite anual.</li></ul>
 
 ### 140
 Q: Cuando una decisión basada únicamente en tratamiento automatizado está permitida por ser necesaria para un contrato, ¿qué conserva el interesado como mínimo?
@@ -145,8 +187,11 @@ B) El derecho a conocer los datos de los demás afectados.
 C) El derecho a que la decisión sea siempre favorable.
 D) El derecho a obtener intervención humana, expresar su punto de vista e impugnar la decisión.
 ANS: D
-EXP: Son las garantías mínimas del artículo 22.3 del RGPD (D).
-No implica indemnización (A), acceso a datos ajenos (B) ni un resultado favorable garantizado (C).
+EXP: <b>Teoría.</b> Las decisiones únicamente automatizadas (art. 22 RGPD) se permiten si son necesarias para un contrato, autorizadas por ley o con consentimiento explícito. En el caso del contrato o el consentimiento, el responsable garantiza como mínimo el derecho a obtener <i>intervención humana</i>, a <i>expresar su punto de vista</i> y a <i>impugnar</i> la decisión.
+
+<b>Por qué la D.</b> Son las tres garantías mínimas del 22.3.
+
+<ul><li><b>A:</b> no hay indemnización automática.</li><li><b>B:</b> no da acceso a datos ajenos.</li><li><b>C:</b> no garantiza un resultado favorable.</li></ul>
 
 ### 141
 Q: En un sistema de información crediticia, ¿cuál es el tiempo máximo durante el que pueden mantenerse los datos de un impago?
@@ -155,8 +200,11 @@ B) Seis años.
 C) Cinco años desde el vencimiento de la obligación.
 D) Indefinidamente, mientras no se pague.
 ANS: C
-EXP: Solo se mantienen mientras persista el incumplimiento, con un máximo de cinco años desde el vencimiento (C).
-Un mes (A) se aproxima a los treinta días de bloqueo tras notificar la inclusión; seis años (B) no es el plazo legal; no cabe la permanencia indefinida (D).
+EXP: <b>Teoría.</b> Sistemas de información crediticia (art. 20 LOPDGDD): deuda cierta, vencida y exigible; importe mínimo de 50 €; se informa al afectado y no se incluye hasta pasados <i>30 días</i>; los datos se mantienen solo mientras persista el impago, con un máximo de <i>cinco años desde el vencimiento</i>.
+
+<b>Por qué la C.</b> Cinco años desde el vencimiento.
+
+<ul><li><b>A:</b> se acerca a los 30 días previos a la inclusión.</li><li><b>B:</b> seis años no es el plazo legal.</li><li><b>D:</b> no cabe permanencia indefinida.</li></ul>
 
 ### 142
 Q: Las imágenes de una cámara muestran un robo en una facultad. ¿En qué plazo máximo deben ponerse a disposición de la autoridad competente?
@@ -165,8 +213,11 @@ B) Un mes desde la captación.
 C) 24 horas desde el robo.
 D) Diez días hábiles.
 ANS: A
-EXP: El artículo 22.3 fija un máximo de 72 horas desde que se tuvo conocimiento de la existencia de la grabación (A).
-El mes (B) es el plazo máximo ordinario de conservación de las imágenes; las 24 horas (C) y los diez días (D) no figuran en el artículo.
+EXP: <b>Teoría.</b> Artículo 22.3 LOPDGDD: las imágenes se suprimen en <i>un mes</i> desde su captación, salvo que acrediten actos que atenten contra personas, bienes o instalaciones. En ese caso se ponen a disposición de la autoridad competente en <i>72 horas desde que se tuvo conocimiento</i> de la grabación.
+
+<b>Por qué la A.</b> 72 horas desde el conocimiento.
+
+<ul><li><b>B:</b> un mes es la conservación ordinaria.</li><li><b>C:</b> 24 horas no figura en el artículo.</li><li><b>D:</b> diez días hábiles tampoco.</li></ul>
 
 ### 143
 Q: ¿Qué debe hacer quien pretenda realizar comunicaciones de mercadotecnia directa a personas que no han dado su consentimiento?
@@ -175,8 +226,11 @@ B) Consultar previamente los sistemas de exclusión publicitaria.
 C) Inscribir el fichero en un registro público.
 D) Comunicarlo al Consejo de Consumidores y Usuarios.
 ANS: B
-EXP: El artículo 23 impone consultar los sistemas de exclusión publicitaria publicados por la autoridad de control (B), salvo consentimiento del afectado.
-No se exige autorización (A); la inscripción de ficheros desapareció con el RGPD (C); el Consejo de Consumidores (D) no interviene en este trámite.
+EXP: <b>Teoría.</b> Artículo 23 LOPDGDD: quien pretenda hacer mercadotecnia directa debe <i>consultar previamente los sistemas de exclusión publicitaria</i> que publica la autoridad de control (como la Lista Robinson) y excluir a quienes se hayan opuesto, salvo que el afectado haya consentido. La Ley 10/2025 modificó su apartado 1.
+
+<b>Por qué la B.</b> Consultar los sistemas de exclusión.
+
+<ul><li><b>A:</b> no se exige autorización de la Agencia.</li><li><b>C:</b> la inscripción de ficheros desapareció.</li><li><b>D:</b> el Consejo de Consumidores no interviene.</li></ul>
 
 ### 144
 Q: ¿Qué ley regula hoy la protección de las personas que informan sobre infracciones normativas, a la que remite el artículo 24 de la LO 3/2018?
@@ -185,8 +239,11 @@ B) La Ley 39/2015.
 C) La Ley 12/1989.
 D) La Ley 2/2023.
 ANS: D
-EXP: La Ley 2/2023, de 20 de febrero, regula la protección de los informantes y la lucha contra la corrupción (D).
-La Ley 19/2013 (A) es la de transparencia; la 39/2015 (B), la del procedimiento administrativo común; la 12/1989 (C), la de la función estadística pública.
+EXP: <b>Teoría.</b> El artículo 24 LOPDGDD, sobre sistemas de información de denuncias internas, remite hoy a la <i>Ley 2/2023</i>, de protección de las personas que informan sobre infracciones normativas y de lucha contra la corrupción, que lo modificó.
+
+<b>Por qué la D.</b> Ley 2/2023.
+
+<ul><li><b>A:</b> la Ley 19/2013 es la de transparencia.</li><li><b>B:</b> la Ley 39/2015 es la del procedimiento administrativo común.</li><li><b>C:</b> la Ley 12/1989 es la de la función estadística pública.</li></ul>
 
 ### 145
 Q: ¿Cuándo se entiende amparada en el interés público la comunicación de datos a los órganos de la función estadística pública?
@@ -195,8 +252,11 @@ B) Cuando lo autorice el delegado de protección de datos.
 C) Cuando la estadística la exija el Derecho de la Unión o figure en los instrumentos de programación estadística legalmente previstos.
 D) Solo con el consentimiento de todos los afectados.
 ANS: C
-EXP: Es la condición del artículo 25.2 de la LO 3/2018 (C), por ejemplo el Plan Estadístico Nacional.
-No basta la petición de un funcionario (A) ni la autorización del delegado, que no tiene esa función (B); si concurre la condición, no se necesita el consentimiento (D), salvo para categorías especiales y datos penales.
+EXP: <b>Teoría.</b> Artículo 25.2 LOPDGDD: la comunicación de datos a los órganos estadísticos se entiende amparada en el <i>interés público</i> cuando la estadística la exija el <i>Derecho de la Unión</i> o esté incluida en los <i>instrumentos de programación estadística</i> legalmente previstos (como el Plan Estadístico Nacional). Las categorías especiales siguen requiriendo consentimiento expreso.
+
+<b>Por qué la C.</b> Es la condición del 25.2.
+
+<ul><li><b>A:</b> no basta la petición de un funcionario.</li><li><b>B:</b> el DPD no autoriza comunicaciones.</li><li><b>D:</b> concurriendo la condición, no hace falta consentimiento general.</li></ul>
 
 ### 146
 Q: Una unidad de calidad universitaria que elabora medias de satisfacción:
@@ -205,8 +265,11 @@ B) trata datos con fines estadísticos y le alcanzan las garantías del artícul
 C) queda fuera del RGPD por trabajar con agregados.
 D) necesita incluir sus encuestas en el Plan Estadístico Nacional.
 ANS: B
-EXP: El secreto estadístico de la Ley 12/1989 obliga a los servicios oficiales; la unidad de calidad trata datos con fines estadísticos en el sentido del artículo 89 (B).
-No es un servicio estadístico oficial (A); mientras trate respuestas personales, el RGPD se aplica (C); sus encuestas no tienen que figurar en el Plan Estadístico Nacional (D).
+EXP: <b>Teoría.</b> Conviene distinguir: la <i>estadística oficial</i> (Ley 12/1989), hecha por servicios estadísticos oficiales sujetos al secreto estadístico; y el <i>tratamiento con fines estadísticos</i> del artículo 89 RGPD, que puede hacer cualquier responsable con garantías (minimización, seudonimización). Mientras haya respuestas personales, se aplica el RGPD.
+
+<b>Por qué la B.</b> Fines estadísticos del art. 89, sin ser servicio oficial.
+
+<ul><li><b>A:</b> no es un servicio estadístico oficial.</li><li><b>C:</b> trata respuestas personales antes de agregar.</li><li><b>D:</b> sus encuestas no tienen que estar en el Plan Estadístico Nacional.</li></ul>
 
 ### 147
 Q: ¿Qué base permite al archivo de una universidad pública conservar indefinidamente expedientes históricos?
@@ -215,8 +278,11 @@ B) El consentimiento de los egresados.
 C) El bloqueo de los datos.
 D) El derecho a la portabilidad.
 ANS: A
-EXP: El artículo 26 declara lícito ese tratamiento por las Administraciones Públicas, con las especialidades de la legislación de patrimonio y archivos (A).
-No depende del consentimiento (B); el bloqueo (C) es temporal y termina en destrucción; la portabilidad (D) es un derecho del interesado.
+EXP: <b>Teoría.</b> Artículo 26 LOPDGDD: es lícito el tratamiento por las Administraciones Públicas con <i>fines de archivo en interés público</i>, sujeto a la legislación de patrimonio histórico y archivos. Permite conservar más allá del plazo ordinario, a diferencia del bloqueo, que es temporal y termina en destrucción.
+
+<b>Por qué la A.</b> Archivo en interés público, artículo 26.
+
+<ul><li><b>B:</b> no depende del consentimiento.</li><li><b>C:</b> el bloqueo es temporal.</li><li><b>D:</b> la portabilidad es un derecho del interesado.</li></ul>
 
 ### 148
 Q: ¿Cómo se determinan las responsabilidades de los corresponsables del tratamiento según el artículo 29 de la LO 3/2018?
@@ -225,8 +291,11 @@ B) Según el número de empleados.
 C) Según lo que decida la Agencia.
 D) Atendiendo a las actividades que efectivamente desarrolle cada uno.
 ANS: D
-EXP: La ley atiende a las actividades que realmente desarrolla cada corresponsable (D); el RGPD exige además un acuerdo entre ellos.
-No hay reparto automático por igual (A) ni por tamaño (B), ni lo fija la Agencia con carácter previo (C).
+EXP: <b>Teoría.</b> Corresponsables (art. 26 RGPD; art. 29 LOPDGDD): determinan conjuntamente fines y medios y deben fijar en un <i>acuerdo</i> sus respectivas responsabilidades. La ley española precisa que se determinan atendiendo a las <i>actividades que efectivamente desarrolle</i> cada uno.
+
+<b>Por qué la D.</b> Según la actividad real de cada uno.
+
+<ul><li><b>A:</b> no hay reparto automático por igual.</li><li><b>B:</b> el tamaño no es el criterio.</li><li><b>C:</b> la Agencia no lo fija de antemano.</li></ul>
 
 ### 149
 Q: Una universidad contrata una empresa de encuestas sin contrato escrito de encargo. ¿Qué infracción comete?
@@ -235,8 +304,11 @@ B) Leve.
 C) Grave.
 D) Muy grave.
 ANS: C
-EXP: Encargar el tratamiento sin contrato escrito con el contenido del artículo 28.3 del RGPD es infracción grave, artículo 73.k) (C).
-La confianza no suple el contrato (A); no está entre las leves (B), donde sí figura, por ejemplo, la falta de acuerdo entre corresponsables; tampoco es muy grave (D).
+EXP: <b>Teoría.</b> Infracciones sobre encargos: encargar el tratamiento <i>sin contrato escrito</i> con el contenido del artículo 28.3 RGPD es <i>grave</i> (art. 73.k LOPDGDD). Para comparar: la falta de acuerdo entre corresponsables es leve. Las graves prescriben a los dos años.
+
+<b>Por qué la C.</b> Grave, artículo 73.k).
+
+<ul><li><b>A:</b> la confianza no suple el contrato.</li><li><b>B:</b> no está entre las leves.</li><li><b>D:</b> no está entre las muy graves.</li></ul>
 
 ### 150
 Q: Al terminar la prestación, ¿quién decide si el encargado destruye, devuelve o entrega los datos a otro encargado?
@@ -245,5 +317,8 @@ B) El responsable del tratamiento.
 C) La Agencia.
 D) Los interesados, por mayoría.
 ANS: B
-EXP: El artículo 33.3 atribuye la decisión al responsable; no procede la destrucción si una previsión legal obliga a conservar (B).
-El encargado (A) solo puede conservar los datos bloqueados mientras puedan derivarse responsabilidades; ni la Agencia (C) ni los interesados (D) deciden sobre ello.
+EXP: <b>Teoría.</b> Artículo 33.3 LOPDGDD: al terminar el encargo, el <i>responsable</i> decide si el encargado destruye los datos, los devuelve o los entrega a otro encargado designado. No se destruyen si una norma obliga a conservarlos. El encargado puede conservarlos <i>bloqueados</i> mientras puedan derivarse responsabilidades.
+
+<b>Por qué la B.</b> Decide el responsable.
+
+<ul><li><b>A:</b> el encargado solo puede conservarlos bloqueados.</li><li><b>C:</b> la Agencia no decide.</li><li><b>D:</b> los interesados tampoco.</li></ul>

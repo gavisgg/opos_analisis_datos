@@ -226,6 +226,8 @@ input[type=number] { font: inherit; font-size: 1.1rem; font-variant-numeric: tab
 .veredicto.blanco { background: var(--neutro-suave); border-color: var(--tinta-2); }
 .explicacion { margin-top: .8rem; padding: .9rem 1rem .3rem; border-radius: 10px; background: var(--sup-2); border: 1px solid var(--linea); font-size: .97rem; overflow-wrap: anywhere; }
 .explicacion h3 { color: var(--marca); text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+.explicacion ul, .explicacion ol { margin: .2rem 0 .7rem; padding-left: 1.3rem; }
+.explicacion li { margin-bottom: .25rem; }
 .preg table, .explicacion table { border-collapse: collapse; margin: .6rem 0; font-size: .9rem; display: block; overflow-x: auto; max-width: 100%; }
 .preg th, .preg td { border: 1px solid var(--linea); padding: .3rem .6rem; text-align: left; }
 .preg th { background: var(--neutro-suave); }

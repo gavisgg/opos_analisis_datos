@@ -5,8 +5,11 @@ B) 8
 C) 15
 D) 6
 ANS: C
-EXP: La versión recursiva repite cálculos: para F(5) hace 15 llamadas, y para F(20), 21.891 (C).
-5 (A) y 6 (D) serían más propios del factorial; 8 (B) es un valor de la sucesión.
+EXP: <b>Teoría.</b> El Fibonacci recursivo directo hace <i>dos llamadas</i> en cada paso y <i>repite subproblemas</i>. El número de llamadas crece de forma exponencial: 15 para F(5) y 21.891 para F(20). La versión iterativa necesita unas 20 sumas. La memoización evita repetir los cálculos.
+
+<b>Resolución (→ C).</b> Llamadas para F(n) = 1 + llamadas para F(n−1) + llamadas para F(n−2). Para F(0) y F(1) es 1. Así, F(2) → 3, F(3) → 5, F(4) → 9 y F(5) → 1 + 9 + 5 = 15.
+
+<ul><li><b>A:</b> sería una sola llamada por nivel, como en la recursividad lineal.</li><li><b>B:</b> 8 es un valor de la sucesión.</li><li><b>D:</b> no tiene en cuenta las llamadas repetidas.</li></ul>
 
 ### 277
 Q: ¿Qué ocurre si a una función recursiva le falta el caso base o nunca lo alcanza?
@@ -15,8 +18,11 @@ B) Se convierte en iterativa.
 C) El compilador la rechaza siempre.
 D) Las llamadas no terminan y se agota la pila: desbordamiento de pila (stack overflow).
 ANS: D
-EXP: Sin caso base las llamadas se acumulan en la pila hasta agotarla: stack overflow (D).
-No devuelve 0 (A), no se vuelve iterativa (B) y el compilador no siempre lo detecta (C).
+EXP: <b>Teoría.</b> Cada llamada recursiva ocupa espacio en la <i>pila</i>: sus variables locales y su dirección de retorno. Si falta el <i>caso base</i>, o no se llega a él, las llamadas no terminan y la pila se agota. Es un <i>desbordamiento de pila</i> (stack overflow), un error de ejecución.
+
+<b>Por qué la D.</b> Se produce un desbordamiento de pila.
+
+<ul><li><b>A:</b> no devuelve ningún valor.</li><li><b>B:</b> no se convierte en iterativa.</li><li><b>C:</b> es un error que suele aparecer al ejecutar, no al compilar.</li></ul>
 
 ### 278
 Q: ¿Qué estructuras de datos son no lineales?
@@ -25,8 +31,13 @@ B) El árbol y el grafo
 C) La pila y la cola
 D) El registro y el fichero
 ANS: B
-EXP: En las estructuras no lineales un elemento puede tener varios siguientes: árbol y grafo (B).
-Las de (A) y (C) son lineales, con un anterior y un siguiente; el registro y el fichero (D) no se clasifican así en el tema.
+EXP: <b>Teoría.</b> Las estructuras de datos se clasifican según la relación entre sus elementos:
+<i>lineales</i>: cada elemento tiene un anterior y un siguiente, como el array, la lista, la pila y la cola;
+<i>no lineales</i>: un elemento puede tener <i>varios</i> siguientes, como el <i>árbol</i> y el <i>grafo</i>.
+
+<b>Por qué la B.</b> El árbol y el grafo.
+
+<ul><li><b>A:</b> el array y la lista son lineales.</li><li><b>C:</b> la pila y la cola también.</li><li><b>D:</b> el registro y el fichero no se clasifican por este criterio.</li></ul>
 
 ### 279
 Q: En VBA, ¿cuántos elementos reserva Dim v(10)?
@@ -35,8 +46,15 @@ B) 10, del 1 al 10
 C) 10, del 0 al 9
 D) 9
 ANS: A
-EXP: En VBA el primer índice es 0 por defecto, así que Dim v(10) reserva 11 elementos, del 0 al 10 (A).
-La (B) correspondería a Dim v(1 To 10); la (C) es la convención de Python para 10 elementos; la (D) no corresponde.
+EXP: <b>Teoría.</b> Los índices empiezan en lenguajes distintos según el lenguaje:
+en 0: C, Java, Python y JavaScript;
+en 1: R, MATLAB y Fortran;
+en VBA: <i>por defecto en 0</i>, aunque se puede indicar otro, como Dim v(1 To 10).
+En VBA, el número entre paréntesis es el <i>último índice</i>, no el tamaño.
+
+<b>Resolución (→ A).</b> Del 0 al 10 hay 11 elementos.
+
+<ul><li><b>B:</b> sería Dim v(1 To 10).</li><li><b>C:</b> es la convención de Python para 10 elementos.</li><li><b>D:</b> no corresponde a nada.</li></ul>
 
 ### 280
 Q: Una matriz cuadrada tiene 5 filas. ¿Cuántos elementos forman su diagonal principal?
@@ -45,8 +63,11 @@ B) 10
 C) 5
 D) 1
 ANS: C
-EXP: La diagonal principal la forman los elementos con fila = columna: en una matriz 5 × 5, 5 elementos (C).
-25 (A) es el total de elementos; 10 (B) y 1 (D) no corresponden.
+EXP: <b>Teoría.</b> Una matriz de f filas y c columnas tiene f · c elementos y se recorre con dos bucles anidados. En una matriz cuadrada (n × n), la <i>diagonal principal</i> son los elementos con <i>fila = columna</i>: hay n.
+
+<b>Resolución (→ C).</b> Son las posiciones (1,1), (2,2), …, (5,5): 5 elementos.
+
+<ul><li><b>A:</b> 25 es el total de elementos.</li><li><b>B:</b> sería contar las dos diagonales sin descontar el centro.</li><li><b>D:</b> solo cuenta un elemento.</li></ul>
 
 ### 281
 Q: En un fichero de acceso secuencial, ¿qué hay que hacer para leer el registro 100?
@@ -55,8 +76,14 @@ B) Consultar un índice.
 C) Ordenar el fichero.
 D) Pasar por los 99 registros anteriores.
 ANS: D
-EXP: En el acceso secuencial, para llegar al registro 100 hay que pasar por los 99 anteriores (D).
-Acceder por posición (A) es el acceso directo; usar un índice (B), el indexado; ordenar (C) no es un tipo de acceso.
+EXP: <b>Teoría.</b> Un fichero guarda datos en memoria secundaria. Según cómo se accede a ellos:
+<i>secuencial</i>: para leer el registro 100 hay que <i>pasar por los 99 anteriores</i>;
+<i>directo</i> o aleatorio: se va a una posición calculada;
+<i>indexado</i>: un índice relaciona cada clave con su posición.
+
+<b>Por qué la D.</b> Hay que pasar por los 99 anteriores.
+
+<ul><li><b>A:</b> leer por posición es el acceso directo.</li><li><b>B:</b> consultar un índice es el acceso indexado.</li><li><b>C:</b> ordenar no es un tipo de acceso.</li></ul>
 
 ### 282
 Q: ¿Qué es en realidad la list de Python?
@@ -65,8 +92,11 @@ B) Un array dinámico
 C) Una tabla hash
 D) Un árbol binario
 ANS: B
-EXP: Pese a su nombre, la list de Python no es una lista enlazada, sino un array dinámico (B).
-La (A) es el error que advierte el tema; las tablas hash (C) son el dict y el set; la (D) no corresponde.
+EXP: <b>Teoría.</b> Hay que tener cuidado con el nombre: la <i>list de Python</i> no es una lista enlazada, sino un <i>array dinámico</i>. Tiene acceso por índice en O(1) y crece cuando hace falta. Una lista enlazada, en cambio, son nodos unidos por punteros.
+
+<b>Por qué la B.</b> Es un array dinámico.
+
+<ul><li><b>A:</b> es justo la confusión que hay que evitar.</li><li><b>C:</b> una tabla hash guarda parejas clave-valor.</li><li><b>D:</b> no es un árbol.</li></ul>
 
 ### 283
 Q: ¿Qué tiene de particular una lista circular?
@@ -75,8 +105,14 @@ B) Cada nodo apunta también al anterior.
 C) No usa punteros.
 D) Sus nodos están en posiciones contiguas.
 ANS: A
-EXP: En una lista circular el último nodo apunta al primero en lugar de a nulo (A).
-Apuntar también al anterior (B) es propio de la doblemente enlazada; las listas usan punteros (C) y sus nodos están repartidos por la memoria (D).
+EXP: <b>Teoría.</b> Variantes de la lista enlazada:
+<i>simple</i>: cada nodo apunta al siguiente y el último apunta a nulo;
+<i>doblemente enlazada</i>: cada nodo apunta también al anterior;
+<i>circular</i>: <i>el último apunta al primero</i>.
+
+<b>Por qué la A.</b> El último apunta al primero.
+
+<ul><li><b>B:</b> apuntar también al anterior es la lista doblemente enlazada.</li><li><b>C:</b> todas las listas enlazadas usan punteros.</li><li><b>D:</b> sus nodos están repartidos por la memoria.</li></ul>
 
 ### 284
 Q: ¿Qué estructura atiende a los elementos según su prioridad y no según su orden de llegada?
@@ -85,8 +121,15 @@ B) La cola doble (deque)
 C) La cola de prioridad
 D) El array
 ANS: C
-EXP: Una cola de prioridad atiende según la prioridad, no según la llegada (C).
-La pila (A) sigue el orden LIFO; la cola doble (B) admite entradas y salidas por los dos extremos; el array (D) no impone un orden de atención.
+EXP: <b>Teoría.</b> Cada estructura atiende en un orden distinto:
+<i>pila</i>: LIFO;
+<i>cola</i>: FIFO, por orden de llegada;
+<i>cola de prioridad</i>: <i>según la prioridad</i>, no según la llegada;
+<i>deque</i>: entradas y salidas por los dos extremos.
+
+<b>Por qué la C.</b> La cola de prioridad.
+
+<ul><li><b>A:</b> la pila sigue el orden LIFO.</li><li><b>B:</b> la deque trabaja por los dos extremos.</li><li><b>D:</b> el array no impone ningún orden de atención.</li></ul>
 
 ### 285
 Q: En un árbol, ¿qué es el grado de un nodo?
@@ -95,8 +138,16 @@ B) El número de nodos del árbol
 C) La altura del árbol
 D) Su número de hijos
 ANS: D
-EXP: El grado de un nodo es su número de hijos; los nodos sin hijos son hojas (D).
-El nivel (A) es la profundidad del nodo; las opciones (B) y (C) describen el árbol entero.
+EXP: <b>Teoría.</b> Vocabulario de los árboles:
+<i>raíz</i>: el nodo sin padre;
+<i>hojas</i>: los nodos sin hijos;
+<i>grado</i> de un nodo: su <i>número de hijos</i>;
+<i>nivel</i>: la profundidad del nodo; en este tema, la raíz tiene nivel 0;
+<i>altura</i>: el nivel máximo.
+
+<b>Por qué la D.</b> Su número de hijos.
+
+<ul><li><b>A:</b> el nivel es la profundidad del nodo.</li><li><b>B:</b> el número de nodos es una propiedad del árbol entero.</li><li><b>C:</b> la altura también es una propiedad del árbol.</li></ul>
 
 ### 286
 Q: ¿Qué es un montículo (heap) como estructura de datos?
@@ -105,8 +156,11 @@ B) Una lista enlazada circular
 C) Un ABB degenerado
 D) Una tabla hash con colisiones
 ANS: A
-EXP: El montículo es un árbol binario en el que cada padre es mayor o igual (o menor o igual) que sus hijos; lo usa la ordenación por montículo (A).
-Las opciones (B), (C) y (D) son otras estructuras.
+EXP: <b>Teoría.</b> Un <i>montículo</i> (heap) es un <i>árbol binario en el que cada padre es mayor o igual (o menor o igual) que sus hijos</i>. Así, el mayor (o el menor) está siempre en la raíz. La ordenación por montículo (heapsort) aprovecha esta propiedad y extrae una y otra vez el mayor. No hay que confundirlo con el montículo de memoria.
+
+<b>Por qué la A.</b> Es un árbol binario ordenado de padres a hijos.
+
+<ul><li><b>B:</b> una lista circular es una estructura lineal.</li><li><b>C:</b> un ABB degenerado es otra cosa.</li><li><b>D:</b> una tabla hash es otra estructura.</li></ul>
 
 ### 287
 Q: ¿Qué estructura auxiliar usa el recorrido en profundidad (DFS) de un grafo?
@@ -115,8 +169,14 @@ B) Una pila o la recursividad
 C) Una tabla hash obligatoriamente
 D) Un montículo
 ANS: B
-EXP: El recorrido en profundidad avanza todo lo posible antes de retroceder y usa una pila o recursividad (B).
-La cola (A) la usa el recorrido en anchura; las opciones (C) y (D) no son la estructura característica.
+EXP: <b>Teoría.</b> Recorridos de un grafo:
+<i>en profundidad (DFS)</i>: <i>avanza todo lo posible antes de retroceder</i> y usa una <i>pila o recursividad</i>;
+<i>en anchura (BFS)</i>: visita primero los vecinos y usa una cola.
+Regla para recordarlo: profundidad con pila, anchura con cola.
+
+<b>Por qué la B.</b> Una pila o la recursividad.
+
+<ul><li><b>A:</b> la cola es para el recorrido en anchura.</li><li><b>C:</b> la tabla hash no es la estructura característica del recorrido.</li><li><b>D:</b> el montículo tampoco.</li></ul>
 
 ### 288
 Q: ¿Qué es un árbol, visto como grafo?
@@ -125,8 +185,11 @@ B) Un grafo ponderado
 C) Un grafo conexo y sin ciclos
 D) Un grafo completo
 ANS: C
-EXP: Un árbol es un caso particular de grafo: conexo y sin ciclos (C).
-No tiene ciclos (A); no tiene por qué tener pesos (B) ni ser completo (D).
+EXP: <b>Teoría.</b> Un grafo es un conjunto de vértices y aristas, sin jerarquía. Puede ser dirigido o no, y ponderado o no. Un <i>árbol</i> es un caso particular de grafo: <i>conexo</i>, porque todos sus nodos están unidos, y <i>sin ciclos</i>. Por eso tiene n − 1 aristas.
+
+<b>Por qué la C.</b> Es un grafo conexo y sin ciclos.
+
+<ul><li><b>A:</b> un árbol no tiene ciclos.</li><li><b>B:</b> no tiene por qué tener pesos.</li><li><b>D:</b> no tiene por qué ser completo.</li></ul>
 
 ### 289
 Q: ¿Cuál es el coste de buscar un elemento en una tabla hash?
@@ -135,8 +198,11 @@ B) O(n) de media
 C) O(n²)
 D) O(1) de media y O(n) en el peor caso
 ANS: D
-EXP: La tabla hash busca en O(1) de media, porque la función hash da la posición, y en O(n) en el peor caso, si hay muchas colisiones (D).
-O(log n) (A) es el coste de un ABB equilibrado; las opciones (B) y (C) no corresponden.
+EXP: <b>Teoría.</b> En una <i>tabla hash</i>, la función hash calcula directamente la posición de la clave. Por eso buscar cuesta <i>O(1) de media</i>, sin depender del número de elementos. Si hay muchas <i>colisiones</i>, puede llegar a <i>O(n) en el peor caso</i>. Un ABB equilibrado cuesta O(log n).
+
+<b>Por qué la D.</b> O(1) de media y O(n) en el peor caso.
+
+<ul><li><b>A:</b> O(log n) es el coste de un ABB equilibrado.</li><li><b>B:</b> O(n) es el peor caso, no la media.</li><li><b>C:</b> no le corresponde.</li></ul>
 
 ### 290
 Q: ¿Cuántas entradas y salidas debe tener, como mínimo, un algoritmo?
@@ -145,8 +211,11 @@ B) Al menos una entrada y una salida
 C) Una entrada y cero salidas
 D) Ninguna de las dos
 ANS: A
-EXP: Un algoritmo puede tener cero entradas, pero debe producir al menos una salida (A).
-La (B) exige entradas que no son obligatorias; las opciones (C) y (D) olvidan la salida obligatoria.
+EXP: <b>Teoría.</b> Propiedades de un algoritmo: finito, preciso y definido; tiene <i>cero o más entradas</i> y <i>al menos una salida</i>; es efectivo e independiente del lenguaje. Un algoritmo que no produce ninguna salida no resuelve nada.
+
+<b>Por qué la A.</b> Cero entradas y al menos una salida.
+
+<ul><li><b>B:</b> la entrada no es obligatoria.</li><li><b>C:</b> la salida sí es obligatoria.</li><li><b>D:</b> también olvida la salida.</li></ul>
 
 ### 291
 Q: ¿Qué forma de representar algoritmos usa cajas contiguas sin flechas, que obligan a estructurar?
@@ -155,8 +224,16 @@ B) El diagrama de Nassi-Shneiderman o de Chapin
 C) La tabla de decisión
 D) El diagrama de flujo de ISO 5807
 ANS: B
-EXP: El diagrama de Nassi-Shneiderman o de Chapin usa cajas contiguas sin flechas (B).
-El pseudocódigo (A) es texto; la tabla de decisión (C) relaciona condiciones y acciones; el diagrama de flujo (D) usa flechas.
+EXP: <b>Teoría.</b> Formas de representar un algoritmo:
+lenguaje natural;
+<i>pseudocódigo</i>: texto;
+<i>diagrama de flujo</i> (ISO 5807): símbolos unidos con flechas;
+<i>diagrama de Nassi-Shneiderman</i> o de Chapin: <i>cajas contiguas sin flechas</i>, que obligan a estructurar;
+<i>tabla de decisión</i>: relaciona condiciones y acciones.
+
+<b>Por qué la B.</b> El diagrama de Nassi-Shneiderman.
+
+<ul><li><b>A:</b> el pseudocódigo es texto.</li><li><b>C:</b> la tabla de decisión relaciona condiciones y acciones.</li><li><b>D:</b> el diagrama de flujo usa flechas.</li></ul>
 
 ### 292
 Q: ¿Qué técnica de diseño guarda las soluciones de los subproblemas que se repiten para no recalcularlas?
@@ -165,8 +242,11 @@ B) La fuerza bruta
 C) La programación dinámica
 D) La vuelta atrás
 ANS: C
-EXP: La programación dinámica guarda las soluciones de los subproblemas repetidos (C).
-La voraz (A) elige lo mejor en cada paso; la fuerza bruta (B) prueba todo; la vuelta atrás (D) retrocede cuando una vía falla.
+EXP: <b>Teoría.</b> La <i>programación dinámica</i> <i>guarda las soluciones de los subproblemas que se repiten</i> para no volver a calcularlas, como hace la memoización en Fibonacci. Otras técnicas: la <i>voraz</i> elige lo mejor en cada paso; la <i>vuelta atrás</i> retrocede cuando una vía falla; <i>divide y vencerás</i> divide el problema y combina los resultados.
+
+<b>Por qué la C.</b> La programación dinámica.
+
+<ul><li><b>A:</b> la técnica voraz no guarda nada.</li><li><b>B:</b> la fuerza bruta prueba todas las opciones.</li><li><b>D:</b> la vuelta atrás retrocede cuando una vía falla.</li></ul>
 
 ### 293
 Q: ¿Cuál de estos algoritmos aplica la técnica de divide y vencerás?
@@ -175,8 +255,11 @@ B) La ordenación por burbuja
 C) La ordenación por selección
 D) La ordenación por mezcla
 ANS: D
-EXP: Divide y vencerás divide en subproblemas del mismo tipo, los resuelve y combina: búsqueda binaria, mezcla y ordenación rápida (D).
-La búsqueda secuencial (A) y los métodos elementales (B, C) no dividen el problema.
+EXP: <b>Teoría.</b> La técnica de <i>divide y vencerás</i> divide el problema en subproblemas del mismo tipo, los resuelve y combina los resultados. Ejemplos: la búsqueda binaria, la <i>ordenación por mezcla</i> y la ordenación rápida (quicksort). Los métodos elementales, en cambio, recorren la lista una y otra vez.
+
+<b>Por qué la D.</b> La mezcla.
+
+<ul><li><b>A:</b> la búsqueda secuencial no divide el problema.</li><li><b>B:</b> la burbuja es un método elemental.</li><li><b>C:</b> la selección también.</li></ul>
 
 ### 294
 Q: ¿Cómo queda [5, 2, 4, 1, 3] después de la primera pasada de la ordenación por inserción, de menor a mayor?
@@ -185,8 +268,11 @@ B) [1, 2, 4, 5, 3]
 C) [2, 4, 1, 3, 5]
 D) [1, 5, 4, 2, 3]
 ANS: A
-EXP: La inserción toma el segundo elemento (2) y lo coloca en su lugar entre los ya ordenados: [2, 5, 4, 1, 3] (A).
-La (B) es el resultado de la tercera pasada; la (C), de la primera pasada de la burbuja; la (D) no corresponde a ningún método.
+EXP: <b>Teoría.</b> La <i>inserción</i> toma el siguiente elemento y lo coloca en su sitio entre los ya ordenados, como quien ordena cartas en la mano. Al principio, el primer elemento se da por ordenado. En la primera pasada se coloca el segundo.
+
+<b>Resolución (→ A).</b> Se toma el 2 y se coloca antes del 5: [2, 5, 4, 1, 3].
+
+<ul><li><b>B:</b> es el resultado tras la tercera pasada, y también el de la primera pasada de la selección.</li><li><b>C:</b> es la primera pasada de la burbuja.</li><li><b>D:</b> no corresponde a ningún método.</li></ul>
 
 ### 295
 Q: ¿Qué complejidad tiene la burbuja con bandera en el mejor caso, con los datos ya ordenados?
@@ -195,8 +281,11 @@ B) O(n)
 C) O(log n)
 D) O(n log n)
 ANS: B
-EXP: La burbuja con bandera se detiene si una pasada no hace intercambios: con datos ordenados basta una pasada, O(n) (B).
-O(n²) (A) es su caso medio y peor; O(log n) (C) y O(n log n) (D) no le corresponden.
+EXP: <b>Teoría.</b> La <i>burbuja con bandera</i> se detiene si una pasada no hace ningún intercambio. Si los datos ya están ordenados, la primera pasada hace n − 1 comparaciones, no intercambia nada y el algoritmo termina: <i>O(n)</i>. En el caso medio y en el peor sigue siendo O(n²).
+
+<b>Por qué la B.</b> O(n).
+
+<ul><li><b>A:</b> es su coste medio y en el peor caso.</li><li><b>C:</b> no le corresponde.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 296
 Q: ¿Qué notación expresa una cota ajustada, a la vez inferior y superior, del coste de un algoritmo?
@@ -205,8 +294,14 @@ B) Ω (omega)
 C) Θ (theta)
 D) log n
 ANS: C
-EXP: Θ es la cota ajustada, inferior y superior a la vez (C).
-O (A) es la cota superior; Ω (B), la inferior; log n (D) es un orden de complejidad, no una notación.
+EXP: <b>Teoría.</b> Hay tres notaciones asintóticas:
+<i>O</i>: cota superior;
+<i>Ω</i>: cota inferior;
+<i>Θ</i> (theta): <i>cota ajustada</i>, que es a la vez inferior y superior. Indica que el coste crece exactamente a ese ritmo.
+
+<b>Por qué la C.</b> Θ.
+
+<ul><li><b>A:</b> O es la cota superior.</li><li><b>B:</b> Ω es la cota inferior.</li><li><b>D:</b> log n es un orden de complejidad, no una notación.</li></ul>
 
 ### 297
 Q: ¿Qué complejidad tiene un bucle en el que la variable se duplica (o se divide entre 2) en cada vuelta?
@@ -215,8 +310,11 @@ B) O(n²)
 C) O(1)
 D) O(log n)
 ANS: D
-EXP: Si la variable se duplica o se divide entre 2, el número de vueltas crece como el logaritmo de n: O(log n) (D).
-O(n) (A) es un bucle de 1 a n; O(n²) (B), dos anidados; O(1) (C), un número fijo de operaciones.
+EXP: <b>Teoría.</b> Para calcular el coste de un bucle hay que contar cuántas vueltas da. Si la variable <i>se duplica</i> o <i>se divide entre 2</i> en cada vuelta, llega a n (o a 1) en unas \(\log_2 n\) vueltas. Por eso cuesta <i>O(log n)</i>. Por ejemplo, con n = 1.024 da unas 10 vueltas.
+
+<b>Por qué la D.</b> O(log n).
+
+<ul><li><b>A:</b> O(n) es un bucle de 1 a n.</li><li><b>B:</b> O(n²) son dos bucles anidados.</li><li><b>C:</b> O(1) es un número fijo de operaciones.</li></ul>
 
 ### 298
 Q: En la programación orientada a objetos, ¿qué es un mensaje?
@@ -225,8 +323,17 @@ B) Un atributo privado
 C) Una clase abstracta
 D) Un comentario del código
 ANS: A
-EXP: Un mensaje es la petición a un objeto para que ejecute uno de sus métodos (A).
-El atributo (B) describe el estado; la clase abstracta (C) no se instancia; el comentario (D) no es un concepto de la POO.
+EXP: <b>Teoría.</b> Vocabulario básico de la POO:
+<i>clase</i>: el molde;
+<i>objeto</i>: una instancia de la clase;
+<i>atributo</i>: un dato del objeto;
+<i>método</i>: una operación del objeto;
+<i>mensaje</i>: la <i>petición a un objeto para que ejecute un método</i>, como enc.abrir().
+Con el polimorfismo, un mismo mensaje produce comportamientos distintos.
+
+<b>Por qué la A.</b> Es una petición para ejecutar un método.
+
+<ul><li><b>B:</b> un atributo es un dato.</li><li><b>C:</b> una clase abstracta no se puede instanciar.</li><li><b>D:</b> un comentario no es un concepto de la POO.</li></ul>
 
 ### 299
 Q: ¿Qué es la sobrecarga (overloading) de métodos?
@@ -235,8 +342,13 @@ B) Que haya varios métodos con el mismo nombre y distintos parámetros.
 C) Que un método se llame a sí mismo.
 D) Que un objeto tenga demasiados atributos.
 ANS: B
-EXP: La sobrecarga es tener varios métodos con el mismo nombre y distintos parámetros (B).
-Redefinir lo heredado con los mismos parámetros (A) es la sobrescritura; la (C) es la recursividad; la (D) no es un concepto del tema.
+EXP: <b>Teoría.</b> Dos conceptos de la POO que se confunden:
+<i>sobrecarga</i> (overloading): <i>varios métodos con el mismo nombre y distintos parámetros</i>;
+<i>sobrescritura</i> (overriding): la clase hija redefine un método heredado <i>con los mismos parámetros</i>.
+
+<b>Por qué la B.</b> Mismo nombre y distintos parámetros.
+
+<ul><li><b>A:</b> eso es la sobrescritura.</li><li><b>C:</b> eso es la recursividad.</li><li><b>D:</b> no es un concepto del tema.</li></ul>
 
 ### 300
 Q: ¿Qué lenguajes admiten herencia múltiple, según el tema?
@@ -245,5 +357,10 @@ B) Solo Java
 C) C++ y Python
 D) Ninguno
 ANS: C
-EXP: La herencia múltiple (varias clases padre) la admiten C++ y Python; Java y C# solo la simple (C).
-Las opciones (A) y (B) citan lenguajes de herencia simple; la (D) es falsa.
+EXP: <b>Teoría.</b> Hay dos tipos de herencia:
+<i>simple</i>: una sola clase padre, como en <i>Java y C#</i>;
+<i>múltiple</i>: varias clases padre, como en <i>C++ y Python</i>.
+
+<b>Por qué la C.</b> C++ y Python.
+
+<ul><li><b>A:</b> Java y C# solo admiten herencia simple.</li><li><b>B:</b> Java también solo admite herencia simple.</li><li><b>D:</b> sí hay lenguajes que la admiten.</li></ul>

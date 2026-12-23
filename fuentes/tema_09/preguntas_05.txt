@@ -5,8 +5,11 @@ B) El listado del que se extrae la muestra.
 C) Una característica no observable que se infiere de las respuestas a varios ítems.
 D) Un error de grabación.
 ANS: C
-EXP: La satisfacción o la motivación son constructos: no se ven, se infieren (C).
-El filtro (A) es un tipo de pregunta; el listado (B) es el marco muestral; el error (D) pertenece al procesamiento.
+EXP: <b>Teoría.</b> Un <i>constructo</i> es una característica <i>no observable</i> directamente, como la satisfacción, la calidad percibida o la motivación, que se <i>infiere de las respuestas a varios ítems</i>. También se llama variable latente o rasgo. Se operacionaliza así: constructo → dimensiones → indicadores → ítems.
+
+<b>Por qué la C.</b> Es la definición.
+
+<ul><li><b>A:</b> un filtro es un tipo de pregunta.</li><li><b>B:</b> el listado es el marco muestral.</li><li><b>D:</b> un error de grabación pertenece al procesamiento.</li></ul>
 
 ### 102
 Q: Según la definición de la norma UNE-EN ISO 9000, la satisfacción del cliente es:
@@ -15,8 +18,11 @@ B) el cumplimiento de las especificaciones técnicas.
 C) el número de quejas recibidas.
 D) la diferencia entre coste y beneficio.
 ANS: A
-EXP: Es una percepción relativa a las expectativas (A).
-Las especificaciones (B) definen la calidad objetiva; las quejas (C) son un indicador indirecto: no tener quejas no garantiza la satisfacción; la (D) es un criterio económico.
+EXP: <b>Teoría.</b> La norma <i>UNE-EN ISO 9000</i> define la satisfacción como la <i>percepción del cliente sobre el grado en que se han cumplido sus expectativas</i>. Es subjetiva y relativa a lo esperado. La calidad objetiva, en cambio, es el cumplimiento de especificaciones medibles.
+
+<b>Por qué la A.</b> Percepción frente a expectativas.
+
+<ul><li><b>B:</b> las especificaciones definen la calidad objetiva.</li><li><b>C:</b> las quejas son un indicador indirecto.</li><li><b>D:</b> es un criterio económico.</li></ul>
 
 ### 103
 Q: ¿Qué rasgo distingue la satisfacción de la calidad percibida, según la distinción teórica?
@@ -25,8 +31,13 @@ B) La calidad percibida se mide con plazos y ratios.
 C) La satisfacción es siempre más alta.
 D) La satisfacción está ligada a una experiencia concreta; la calidad percibida es una actitud global y más estable.
 ANS: D
-EXP: La satisfacción es un juicio transaccional, posterior al uso (D).
-La (A) es falsa: exige experiencia; los plazos y ratios (B) miden la calidad objetiva; no hay una regla sobre cuál es más alta (C).
+EXP: <b>Teoría.</b> Distinción teórica:
+<i>satisfacción</i>: juicio <i>transaccional</i>, ligado a una <i>experiencia concreta</i>; exige haber usado el servicio;
+<i>calidad percibida</i>: <i>actitud global y relativamente estable</i>; no exige haberlo usado.
+
+<b>Por qué la D.</b> Es esa diferencia.
+
+<ul><li><b>A:</b> la satisfacción sí exige uso.</li><li><b>B:</b> los plazos y las ratios miden la calidad objetiva.</li><li><b>C:</b> no hay una regla sobre cuál es mayor.</li></ul>
 
 ### 104
 Q: En el modelo de Kano, un atributo cuya presencia no satisface pero cuya ausencia causa gran insatisfacción es:
@@ -35,8 +46,14 @@ B) básico.
 C) de rendimiento.
 D) neutro.
 ANS: B
-EXP: Se da por supuesto: solo se nota cuando falta (B).
-El de deleite (A) entusiasma si está y no molesta si falta; en el de rendimiento (C) la satisfacción crece con su nivel; un atributo neutro (D) no causaría insatisfacción.
+EXP: <b>Teoría.</b> El <i>modelo de Kano</i> (1984) clasifica los atributos:
+<i>básicos</i>: su presencia <i>no satisface</i>, pero su <i>ausencia insatisface mucho</i>;
+de rendimiento: a más nivel, más satisfacción;
+de deleite: no se esperan; su presencia entusiasma y su ausencia no molesta.
+
+<b>Por qué la B.</b> Básico.
+
+<ul><li><b>A:</b> la ausencia de un atributo de deleite no molesta.</li><li><b>C:</b> el de rendimiento satisface en proporción a su nivel.</li><li><b>D:</b> uno neutro no causaría insatisfacción.</li></ul>
 
 ### 105
 Q: Grönroos distingue la calidad técnica de la calidad funcional. La funcional se refiere a:
@@ -45,8 +62,14 @@ B) cuánto cuesta el servicio.
 C) cómo recibe el usuario el servicio.
 D) cuántos ítems tiene la escala.
 ANS: C
-EXP: La calidad funcional es el cómo: trato, forma y proceso de prestación (C).
-El qué (A) es la calidad técnica; ni el coste (B) ni la longitud de la escala (D) forman parte de la distinción.
+EXP: <b>Teoría.</b> El modelo nórdico de <i>Grönroos</i> (1984) distingue:
+<i>calidad técnica</i>: <i>qué</i> se recibe;
+<i>calidad funcional</i>: <i>cómo</i> se recibe, es decir, el trato y el proceso.
+Las dos se filtran por la imagen de la organización.
+
+<b>Por qué la C.</b> El cómo.
+
+<ul><li><b>A:</b> el qué es la calidad técnica.</li><li><b>B:</b> el coste no forma parte de la distinción.</li><li><b>D:</b> la longitud de la escala tampoco.</li></ul>
 
 ### 106
 Q: En SERVQUAL, un ítem obtiene 6,2 en expectativas y 5,0 en percepciones. Su puntuación de calidad es:
@@ -55,8 +78,14 @@ B) 1,2
 C) 11,2
 D) 5,6
 ANS: A
-EXP: \(Q = P - E = 5{,}0 - 6{,}2 = -1{,}2\): no se alcanza lo esperado (A).
-1,2 (B) invierte la resta; 11,2 (C) suma; 5,6 (D) calcula la media.
+EXP: <b>Teoría.</b> En SERVQUAL, la puntuación de calidad de cada ítem es <i>Q = P − E</i>, la percepción menos la expectativa:
+Q &lt; 0: déficit, no se alcanza lo esperado;
+Q = 0: se iguala;
+Q &gt; 0: se supera.
+
+<b>Resolución (→ A).</b> 5,0 − 6,2 = −1,2.
+
+<ul><li><b>B:</b> invierte la resta.</li><li><b>C:</b> suma.</li><li><b>D:</b> calcula la media.</li></ul>
 
 ### 107
 Q: ¿Cuántas respuestas da en total una persona que contesta la escala SERVQUAL completa?
@@ -65,8 +94,11 @@ B) 5
 C) 110
 D) 44
 ANS: D
-EXP: Responde a 22 ítems dos veces: expectativas y percepciones (D).
-22 (A) son las respuestas de SERVPERF; 5 (B), las dimensiones; 110 (C) multiplica los ítems por las dimensiones.
+EXP: <b>Teoría.</b> SERVQUAL tiene 22 ítems que se responden <i>dos veces</i>: una por las expectativas y otra por las percepciones. Son <i>44 respuestas</i>. SERVPERF elimina las expectativas y se queda en 22.
+
+<b>Resolución (→ D).</b> 22 · 2 = 44.
+
+<ul><li><b>A:</b> son las respuestas de SERVPERF.</li><li><b>B:</b> son las dimensiones.</li><li><b>C:</b> multiplica ítems por dimensiones.</li></ul>
 
 ### 108
 Q: La dirección de un centro cree que al estudiantado le preocupan las instalaciones, pero lo que espera es rapidez en las respuestas. ¿Qué brecha es?
@@ -75,8 +107,11 @@ B) La brecha 1, de conocimiento.
 C) La brecha 3, de prestación.
 D) La brecha 2, de diseño.
 ANS: B
-EXP: Los directivos desconocen lo que esperan los usuarios (B).
-La 4 (A) compara lo prestado con lo comunicado; la 3 (C), las normas con lo prestado; la 2 (D), la percepción directiva con las normas.
+EXP: <b>Teoría.</b> La <i>brecha 1</i>, de conocimiento, se da entre <i>lo que esperan los usuarios</i> y <i>lo que la dirección cree que esperan</i>. Sus causas típicas son no preguntar a los usuarios o tener demasiados niveles jerárquicos. Las encuestas sirven precisamente para cerrarla.
+
+<b>Por qué la B.</b> La dirección no sabe qué espera el estudiantado.
+
+<ul><li><b>A:</b> la 4 compara lo prestado con lo comunicado.</li><li><b>C:</b> la 3 compara las normas con lo prestado.</li><li><b>D:</b> la 2 compara lo que cree la dirección con las normas.</li></ul>
 
 ### 109
 Q: El reglamento fija contestar en dos días, pero por falta de personal se tarda diez. ¿Qué brecha se manifiesta?
@@ -85,8 +120,11 @@ B) La 1, de conocimiento.
 C) La 2, de diseño.
 D) La 4, de comunicación.
 ANS: A
-EXP: El servicio prestado no cumple las especificaciones fijadas (A).
-La norma existe, por lo que no es de diseño (C); no se trata de desconocer expectativas (B) ni de prometer de más al público (D).
+EXP: <b>Teoría.</b> La <i>brecha 3</i>, de prestación, se da entre las <i>especificaciones</i> de calidad y el <i>servicio realmente prestado</i>. Su causa típica es la falta de formación, de recursos o de motivación del personal.
+
+<b>Por qué la A.</b> La norma dice 2 días y, por falta de personal, se tarda 10.
+
+<ul><li><b>B:</b> no se trata de desconocer expectativas.</li><li><b>C:</b> la norma existe.</li><li><b>D:</b> no se promete nada de más al público.</li></ul>
 
 ### 110
 Q: «Atención individualizada y cuidadosa» define la dimensión de SERVQUAL denominada:
@@ -95,8 +133,16 @@ B) tangibles.
 C) empatía.
 D) capacidad de respuesta.
 ANS: C
-EXP: La empatía recoge el trato personalizado, como los horarios adaptados (C).
-La seguridad (A) son los conocimientos y la confianza que se transmite; los tangibles (B), la apariencia de medios; la capacidad de respuesta (D), la disposición a ayudar con rapidez.
+EXP: <b>Teoría.</b> Dimensiones de SERVQUAL:
+tangibles: apariencia de los medios;
+fiabilidad: hacerlo bien a la primera;
+capacidad de respuesta: rapidez;
+seguridad: competencia y confianza;
+<i>empatía</i>: <i>atención individualizada y cuidadosa</i>, como horarios adaptados o trato personalizado.
+
+<b>Por qué la C.</b> Empatía.
+
+<ul><li><b>A:</b> seguridad son los conocimientos y la confianza.</li><li><b>B:</b> los tangibles son la apariencia de los medios.</li><li><b>D:</b> la capacidad de respuesta es la rapidez.</li></ul>
 
 ### 111
 Q: ¿Cuál es uno de los argumentos de Cronin y Taylor contra SERVQUAL?
@@ -105,8 +151,15 @@ B) Que las puntuaciones de diferencia son menos fiables que las directas.
 C) Que no usa escalas de respuesta.
 D) Que no pregunta por las expectativas.
 ANS: B
-EXP: Además, casi todo el mundo declara expectativas altas y el cuestionario es el doble de largo (B).
-Su crítica no es la brevedad (A); SERVQUAL usa escalas de 7 puntos (C) y sí pregunta por las expectativas (D), que es lo que SERVPERF elimina.
+EXP: <b>Teoría.</b> Argumentos de Cronin y Taylor (SERVPERF) contra SERVQUAL:
+las expectativas son difíciles de medir y casi todos las declaran altas;
+<i>las puntuaciones de diferencia son menos fiables que las directas</i>;
+el cuestionario es el doble de largo;
+las percepciones solas predicen mejor.
+
+<b>Por qué la B.</b> Es uno de los argumentos.
+
+<ul><li><b>A:</b> la crítica no es la brevedad.</li><li><b>C:</b> SERVQUAL usa escalas de 7 puntos.</li><li><b>D:</b> SERVQUAL sí pregunta por las expectativas.</li></ul>
 
 ### 112
 Q: LibQUAL+ es una adaptación de SERVQUAL para:
@@ -115,8 +168,14 @@ B) hospitales.
 C) servicios electrónicos.
 D) comedores universitarios.
 ANS: A
-EXP: LibQUAL+ se usa en bibliotecas universitarias (A).
-Para servicios electrónicos (C) existe E-S-QUAL; para la educación superior, HEdPERF; no es una escala para hospitales (B) ni comedores (D).
+EXP: <b>Teoría.</b> Adaptaciones sectoriales de SERVQUAL y SERVPERF:
+<i>LibQUAL+</i>: <i>bibliotecas universitarias</i>;
+HEdPERF: educación superior;
+E-S-QUAL: servicios electrónicos.
+
+<b>Por qué la A.</b> Bibliotecas.
+
+<ul><li><b>B:</b> no es una escala hospitalaria.</li><li><b>C:</b> para servicios electrónicos está E-S-QUAL.</li><li><b>D:</b> no es para comedores.</li></ul>
 
 ### 113
 Q: En una encuesta de recomendación con 80 respuestas, 20 personas marcan 9 o 10 y 36 marcan de 0 a 6. El NPS es:
@@ -125,8 +184,11 @@ B) −28,6
 C) −16
 D) −20
 ANS: D
-EXP: \((20-36)/80\cdot100 = -20\): hay más detractores que promotores (D).
-20 (A) pierde el signo; −28,6 (B) olvida a los pasivos en el denominador; −16 (C) es la diferencia de personas, no de porcentajes.
+EXP: <b>Teoría.</b> <i>NPS = % promotores − % detractores</i>, calculados sobre el total, incluidos los pasivos. Un atajo equivalente es (promotores − detractores)/total · 100. Puede ser negativo.
+
+<b>Resolución (→ D).</b> (20 − 36)/80 · 100 = −16/80 · 100 = −20.
+
+<ul><li><b>A:</b> pierde el signo.</li><li><b>B:</b> excluye a los pasivos del denominador.</li><li><b>C:</b> resta personas sin dividir.</li></ul>
 
 ### 114
 Q: Quien puntúa con un 6 la pregunta de recomendación del NPS se clasifica como:
@@ -135,8 +197,15 @@ B) promotor.
 C) detractor.
 D) caso no válido.
 ANS: C
-EXP: Los detractores van de 0 a 6 (C).
-Los pasivos (A) marcan 7 u 8; los promotores (B), 9 o 10; un 6 es una respuesta válida (D).
+EXP: <b>Teoría.</b> Cortes del NPS:
+<i>detractores: 0–6</i>;
+pasivos: 7–8;
+promotores: 9–10.
+El 6 es detractor. Un distractor típico lo cuenta como pasivo.
+
+<b>Por qué la C.</b> Detractor.
+
+<ul><li><b>A:</b> los pasivos marcan 7 u 8.</li><li><b>B:</b> los promotores marcan 9 o 10.</li><li><b>D:</b> un 6 es una respuesta válida.</li></ul>
 
 ### 115
 Q: En la matriz de importancia-valoración, un atributo poco importante y muy bien valorado sugiere:
@@ -145,8 +214,15 @@ B) un posible exceso de recursos.
 C) una fortaleza que hay que mantener a toda costa.
 D) que el atributo está mal redactado.
 ANS: B
-EXP: Es el cuadrante de importancia baja y valoración alta (B).
-La prioridad máxima (A) es importancia alta con valoración baja; la fortaleza (C), alta en ambas; no informa de la redacción (D).
+EXP: <b>Teoría.</b> Cuadrantes del IPA:
+importancia alta y valoración baja: concentrarse aquí;
+alta y alta: mantener;
+baja y baja: baja prioridad;
+<i>importancia baja y valoración alta</i>: <i>posible exceso de recursos</i>.
+
+<b>Por qué la B.</b> Exceso de recursos.
+
+<ul><li><b>A:</b> la prioridad máxima es importancia alta con valoración baja.</li><li><b>C:</b> una fortaleza tiene ambas altas.</li><li><b>D:</b> el IPA no informa de la redacción.</li></ul>
 
 ### 116
 Q: ¿Qué es la importancia derivada en un análisis de importancia-valoración?
@@ -155,8 +231,13 @@ B) La que declara directamente la persona encuestada.
 C) La que fija la dirección del servicio.
 D) La media de todas las valoraciones.
 ANS: A
-EXP: Se deduce mediante correlación o regresión (A).
-Preguntarla directamente (B) da la importancia declarada; no la fija la dirección (C) ni es una media de valoraciones (D).
+EXP: <b>Teoría.</b> En el IPA, la importancia puede obtenerse de dos maneras:
+<i>declarada</i>: se pregunta directamente;
+<i>derivada</i>: se <i>deduce estadísticamente</i> de la relación de cada atributo con la <i>satisfacción global</i>, por correlación o regresión.
+
+<b>Por qué la A.</b> Relación con la satisfacción global.
+
+<ul><li><b>B:</b> preguntarla directamente da la importancia declarada.</li><li><b>C:</b> no la fija la dirección.</li><li><b>D:</b> no es una media de valoraciones.</li></ul>
 
 ### 117
 Q: Una encuesta anual pregunta cada curso a muestras distintas del estudiantado. El diseño es:
@@ -165,8 +246,14 @@ B) transversal único.
 C) experimental.
 D) longitudinal de tendencias.
 ANS: D
-EXP: La misma encuesta se repite a muestras distintas de la misma población (D).
-El panel (A) mide a las mismas personas; el transversal (B) tiene una sola medición; no hay asignación de tratamientos (C).
+EXP: <b>Teoría.</b> Diseños temporales:
+transversal: una medición;
+<i>de tendencias</i>: la misma encuesta se repite con <i>muestras distintas</i> de la misma población; por ejemplo, la encuesta anual de satisfacción;
+de panel: las mismas personas.
+
+<b>Por qué la D.</b> Tendencias.
+
+<ul><li><b>A:</b> el panel mide a las mismas personas.</li><li><b>B:</b> hay varias mediciones.</li><li><b>C:</b> no se asignan tratamientos.</li></ul>
 
 ### 118
 Q: Una entrevistadora acude al centro y graba las respuestas en una tableta. El modo es:
@@ -175,8 +262,15 @@ B) CATI.
 C) CAPI.
 D) CAWI.
 ANS: C
-EXP: Es una entrevista personal asistida por ordenador (C).
-PAPI (A) usa papel; CATI (B), teléfono; CAWI (D) es un cuestionario web sin entrevistadora.
+EXP: <b>Teoría.</b> Siglas de los modos de administración:
+PAPI: personal en papel;
+<i>CAPI</i>: <i>personal asistida por ordenador</i>; la entrevistadora graba en un ordenador o una tableta;
+CATI: telefónica;
+CAWI: web.
+
+<b>Por qué la C.</b> CAPI.
+
+<ul><li><b>A:</b> PAPI usa papel.</li><li><b>B:</b> CATI es telefónica.</li><li><b>D:</b> CAWI se hace sin entrevistadora.</li></ul>
 
 ### 119
 Q: ¿Qué es el desgaste (attrition) en un estudio de panel?
@@ -185,8 +279,11 @@ B) La pérdida de participantes entre una medición y la siguiente.
 C) El aumento de la muestra.
 D) La repetición de preguntas.
 ANS: B
-EXP: Es el principal problema de los paneles, porque quienes abandonan pueden ser distintos (B).
-No se refiere al personal (A); la muestra se reduce, no aumenta (C); repetir preguntas (D) es propio del diseño, no un problema.
+EXP: <b>Teoría.</b> El panel mide varias veces a las mismas personas y permite ver el cambio individual. Su problema es el <i>desgaste</i> (attrition): la <i>pérdida de participantes</i> entre mediciones. Si quienes abandonan son distintos de quienes siguen, los resultados se sesgan.
+
+<b>Por qué la B.</b> Pérdida de participantes.
+
+<ul><li><b>A:</b> no se refiere al personal.</li><li><b>C:</b> la muestra disminuye.</li><li><b>D:</b> repetir preguntas es propio del diseño de panel.</li></ul>
 
 ### 120
 Q: ¿Qué riesgo añade combinar encuesta web y telefónica en el mismo estudio?
@@ -195,8 +292,11 @@ B) Que disminuya siempre la tasa de respuesta.
 C) Que no pueda calcularse la media.
 D) Que el cuestionario deje de ser anónimo por ley.
 ANS: A
-EXP: Dificulta comparar las respuestas obtenidas por distintos modos (A).
-Los modos mixtos suelen mejorar la tasa (B); la media puede calcularse (C) y la ley no impone esa consecuencia (D).
+EXP: <b>Teoría.</b> Los <i>modos mixtos</i>, por ejemplo web con recordatorio telefónico, mejoran la cobertura y la tasa de respuesta. Su riesgo es el <i>efecto de modo</i>: la misma persona puede responder distinto según la vía, y eso dificulta comparar.
+
+<b>Por qué la A.</b> Efecto de modo.
+
+<ul><li><b>B:</b> suelen mejorar la tasa.</li><li><b>C:</b> la media se puede calcular.</li><li><b>D:</b> la ley no impone esa consecuencia.</li></ul>
 
 ### 121
 Q: Se pasa el cuestionario en clase a quienes asisten ese día. Su principal defecto es:
@@ -205,8 +305,13 @@ B) el coste muy elevado.
 C) la imposibilidad de resolver dudas.
 D) que deja fuera a quien no asiste.
 ANS: D
-EXP: Es un problema de cobertura: quien no asiste puede opinar de otra manera (D).
-La tasa entre los presentes es muy alta (A), es barata (B) y hay alguien que puede resolver dudas (C).
+EXP: <b>Teoría.</b> La encuesta <i>autoadministrada en el aula</i>:
+ventajas: tasa muy alta, es barata y hay alguien que resuelve dudas;
+inconvenientes: <i>solo responde quien asiste ese día</i>, lo que es un <i>sesgo de cobertura</i>; además hay presión del grupo y menos anonimato.
+
+<b>Por qué la D.</b> Deja fuera a quien no asiste.
+
+<ul><li><b>A:</b> la tasa entre los presentes es muy alta.</li><li><b>B:</b> es barata.</li><li><b>C:</b> sí se pueden resolver dudas.</li></ul>
 
 ### 122
 Q: ¿Cuáles son los cuatro pasos del modelo cognitivo de respuesta de Tourangeau?
@@ -215,8 +320,15 @@ B) Planificar, hacer, verificar y actuar.
 C) Comprensión, recuperación, juicio y comunicación de la respuesta.
 D) Básico, rendimiento, deleite e indiferencia.
 ANS: C
-EXP: En cada paso puede producirse un error (C).
-La (A) enumera fases de una encuesta; la (B) es el ciclo PDCA; la (D) recuerda al modelo de Kano.
+EXP: <b>Teoría.</b> El <i>modelo cognitivo de Tourangeau</i> descompone el acto de responder en cuatro pasos, y en cada uno puede haber error:
+1) <i>comprensión</i> de la pregunta;
+2) <i>recuperación</i> de la información;
+3) <i>juicio</i>;
+4) <i>comunicación</i> de la respuesta.
+
+<b>Por qué la C.</b> Esos cuatro pasos.
+
+<ul><li><b>A:</b> son fases de la encuesta.</li><li><b>B:</b> es el ciclo PDCA.</li><li><b>D:</b> recuerda al modelo de Kano.</li></ul>
 
 ### 123
 Q: ¿Cuál es el principal inconveniente de las preguntas abiertas?
@@ -225,8 +337,11 @@ B) Hay que codificarlas después, con un trabajo costoso y en parte subjetivo.
 C) No admiten matices.
 D) Solo pueden usarse con entrevistador.
 ANS: B
-EXP: También exigen más esfuerzo y tienen más no respuesta (B).
-Sugerir respuestas (A) y perder matices (C) son riesgos de las cerradas; también pueden usarse en cuestionarios autoadministrados (D).
+EXP: <b>Teoría.</b> Las preguntas <i>abiertas</i> tienen ventajas: riqueza de matices, no sugieren respuestas y son útiles para explorar. Su inconveniente es que <i>hay que codificarlas después</i>, un trabajo <i>costoso y en parte subjetivo</i>. Además exigen más esfuerzo y tienen más no respuesta.
+
+<b>Por qué la B.</b> La codificación.
+
+<ul><li><b>A:</b> sugerir la respuesta es un riesgo de las cerradas.</li><li><b>C:</b> perder matices también.</li><li><b>D:</b> también se usan sin entrevistador.</li></ul>
 
 ### 124
 Q: La pregunta «¿Qué servicios ha usado? Marque todos los que procedan», con seis opciones, se codifica en la base de datos como:
@@ -235,8 +350,11 @@ B) una variable de seis categorías.
 C) una variable continua.
 D) una media de seis valores.
 ANS: A
-EXP: Cada opción es una variable: marcada o no marcada (A).
-Una sola variable categórica (B) solo serviría si hubiera una respuesta única; la (C) y la (D) no representan selecciones.
+EXP: <b>Teoría.</b> En una pregunta de <i>respuesta múltiple</i> («marque todas las que procedan»), <i>cada opción se convierte en una variable dicotómica</i>: marcada o no marcada. Una sola variable categórica solo sirve cuando la respuesta es única.
+
+<b>Por qué la A.</b> Seis dicotómicas.
+
+<ul><li><b>B:</b> serviría si la respuesta fuera única.</li><li><b>C:</b> no representa selecciones.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 125
 Q: «¿Ha realizado prácticas externas este curso? (Si responde no, pase a la pregunta 15)». Esta pregunta es:
@@ -245,5 +363,12 @@ B) de control.
 C) de identificación.
 D) de filtro.
 ANS: D
-EXP: Selecciona a quién se aplican las preguntas siguientes (D).
-La de alivio (A) suaviza el paso entre temas; la de control (B) comprueba la coherencia o la atención; la de identificación (C) recoge datos sociodemográficos.
+EXP: <b>Teoría.</b> Tipos de pregunta según su función:
+<i>filtro</i>: <i>selecciona a quién se aplican las siguientes</i>; quien no cumple la condición salta a otra parte;
+de control: comprueba la coherencia o la atención;
+de alivio: suaviza el paso a un tema delicado;
+de identificación: datos sociodemográficos.
+
+<b>Por qué la D.</b> Filtro.
+
+<ul><li><b>A:</b> la de alivio suaviza el paso entre temas.</li><li><b>B:</b> la de control comprueba la coherencia.</li><li><b>C:</b> la de identificación recoge datos sociodemográficos.</li></ul>

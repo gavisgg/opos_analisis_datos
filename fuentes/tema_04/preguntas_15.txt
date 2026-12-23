@@ -5,8 +5,11 @@ B) Dividir los datos en varios archivos y vincular sus tablas, porque cada archi
 C) Guardar la base como .accde, que admite archivos sin límite de tamaño.
 D) Cambiar todos los campos Número a Número grande.
 ANS: B
-EXP: El tema señala la excepción al límite de 2 GB: si se dividen los datos en varios archivos y se vinculan sus tablas, cada archivo tiene su propio límite (B).
-(A) La Compresión Unicode reduce el espacio de los textos, pero no elimina el límite del archivo. (C) El .accde es una base solo de ejecución que protege el diseño y el código; no cambia el límite de tamaño. (D) Número grande ocupa 8 bytes y, si acaso, aumentaría el tamaño.
+EXP: <b>Teoría.</b> Un archivo .accdb puede ocupar como máximo 2 GB, menos los objetos del sistema. La excepción es <i>dividir los datos en varios archivos y vincular sus tablas</i>, porque <i>cada archivo tiene su propio límite</i>. Dividir la base en front-end y back-end también deja los 2 GB enteros para los datos.
+
+<b>Por qué la B.</b> Varios archivos con tablas vinculadas.
+
+<ul><li><b>A:</b> la Compresión Unicode solo reduce los textos.</li><li><b>C:</b> el .accde no cambia el límite.</li><li><b>D:</b> el Número grande ocupa más.</li></ul>
 
 ### 352
 Q: ¿Qué tipo de datos de Access guarda enteros muy grandes y es compatible con el tipo bigint de SQL Server?
@@ -15,8 +18,11 @@ B) Número de tamaño Entero largo, de 4 bytes.
 C) Moneda, de 8 bytes.
 D) Autonumeración, de 4 bytes.
 ANS: A
-EXP: En la tabla de tipos de datos, Número grande sirve para enteros muy grandes, compatibles con bigint de SQL Server, y ocupa 8 bytes (A).
-(B) El Entero largo ocupa 4 bytes y llega a unos 2 147 millones; no es el tipo compatible con bigint. (C) Moneda está pensada para importes, con 4 decimales. (D) Autonumeración asigna un número único a cada registro nuevo, de 4 bytes.
+EXP: <b>Teoría.</b> Tipos numéricos de Access. <i>Número grande</i>: enteros muy grandes, compatibles con <i>bigint</i> de SQL Server, en 8 bytes. Número Entero largo: 4 bytes. Moneda: importes en 8 bytes. Autonumeración: 4 bytes, o 16 si es Id. de réplica.
+
+<b>Por qué la A.</b> Número grande.
+
+<ul><li><b>B:</b> el Entero largo no es el compatible con bigint.</li><li><b>C:</b> Moneda es para importes.</li><li><b>D:</b> Autonumeración asigna identificadores.</li></ul>
 
 ### 353
 Q: ¿Cuántos dígitos enteros y decimales guarda el tipo Moneda de Access?
@@ -25,8 +31,11 @@ B) 28 cifras de precisión, todas decimales.
 C) 7 cifras significativas.
 D) 15 dígitos enteros y 4 decimales.
 ANS: D
-EXP: Según la tabla de tipos, Moneda sirve para importes y evita errores de redondeo: 15 dígitos enteros y 4 decimales, en 8 bytes (D).
-(A) No son las cifras que da el tema para Moneda. (B) Una precisión de hasta 28 cifras es la del tamaño Decimal del tipo Número. (C) 7 cifras significativas son las del tamaño Simple.
+EXP: <b>Teoría.</b> El tipo <i>Moneda</i> está pensado para importes y evita errores de redondeo. Guarda <i>15 dígitos enteros y 4 decimales</i> en 8 bytes. Para comparar: Simple tiene unas 7 cifras, Doble unas 15 y Decimal hasta 28.
+
+<b>Por qué la D.</b> 15 enteros y 4 decimales.
+
+<ul><li><b>A:</b> no son las cifras del tema.</li><li><b>B:</b> 28 cifras es Decimal.</li><li><b>C:</b> 7 cifras es Simple.</li></ul>
 
 ### 354
 Q: ¿Qué intervalo de años admite un campo Fecha/Hora de Access?
@@ -35,8 +44,11 @@ B) De 1 a 9999.
 C) De 1970 a 2038.
 D) De 100 a 9999.
 ANS: D
-EXP: La tabla de tipos de datos indica que Fecha/Hora guarda fechas y horas de los años 100 a 9999, en 8 bytes (D).
-(A), (B) y (C) No coinciden con el intervalo que da el tema, que empieza en el año 100 y termina en el 9999.
+EXP: <b>Teoría.</b> El tipo <i>Fecha/Hora</i> guarda fechas y horas de los <i>años 100 a 9999</i>, en 8 bytes. En los criterios, las fechas van entre almohadillas: #15/01/2026# en la cuadrícula y #1/15/2026# en SQL.
+
+<b>Por qué la D.</b> Del año 100 al 9999.
+
+<ul><li><b>A:</b> no es el intervalo de Access.</li><li><b>B:</b> tampoco.</li><li><b>C:</b> tampoco.</li></ul>
 
 ### 355
 Q: ¿Qué tamaño admite un campo Hipervínculo de Access?
@@ -45,8 +57,11 @@ B) Hasta 2 GB.
 C) Hasta 64 caracteres.
 D) Hasta 8 192 caracteres.
 ANS: D
-EXP: El Hipervínculo, que guarda direcciones web, rutas de archivos o correos, admite hasta 8 192 caracteres según la tabla de tipos (D).
-(A) 255 caracteres es el Texto corto. (C) 64 caracteres es el máximo del nombre de un campo. (B) Hasta 2 GB en total es el tamaño de los Datos adjuntos.
+EXP: <b>Teoría.</b> Tamaños de algunos tipos de Access. Texto corto: 255 caracteres. Texto largo: 65 535 en la interfaz y 1 GB por programa. <i>Hipervínculo</i>: direcciones web, rutas o correos, hasta <i>8 192 caracteres</i>. Datos adjuntos: hasta 2 GB en total.
+
+<b>Por qué la D.</b> 8 192 caracteres.
+
+<ul><li><b>A:</b> 255 es el Texto corto.</li><li><b>B:</b> 2 GB son los Datos adjuntos.</li><li><b>C:</b> 64 es el máximo de un nombre.</li></ul>
 
 ### 356
 Q: Sobre el tipo Datos adjuntos de Access, ¿qué afirmación es correcta?
@@ -55,8 +70,11 @@ B) Guarda un solo archivo por registro y existe también en el formato .mdb.
 C) Puede indexarse para buscar por el contenido de los archivos.
 D) Equivale al tipo Hipervínculo: guarda solo la ruta del archivo.
 ANS: A
-EXP: La tabla de tipos dice que Datos adjuntos guarda uno o varios archivos por registro, solo en .accdb, hasta 2 GB en total (A).
-(B) Admite varios archivos y no existe en .mdb. (C) Datos adjuntos figura entre los campos que no se indexan, junto con Objeto OLE y Calculado. (D) El Hipervínculo guarda direcciones o rutas; Datos adjuntos guarda los propios archivos.
+EXP: <b>Teoría.</b> <i>Datos adjuntos</i> guarda <i>uno o varios archivos</i> por registro, <i>solo en .accdb</i>, hasta 2 GB en total. Junto con Objeto OLE y Calculado, es de los campos que <i>no se pueden indexar</i>. El Hipervínculo, en cambio, guarda solo la dirección.
+
+<b>Por qué la A.</b> Varios archivos, solo .accdb, hasta 2 GB.
+
+<ul><li><b>B:</b> admite varios archivos y no existe en .mdb.</li><li><b>C:</b> no se puede indexar.</li><li><b>D:</b> guarda los archivos, no la ruta.</li></ul>
 
 ### 357
 Q: ¿Qué caracteriza a un campo de tipo Calculado en una tabla de Access?
@@ -65,8 +83,11 @@ B) Es el tipo más adecuado para indexar.
 C) Su tamaño es siempre de 4 bytes.
 D) Guarda el resultado de una expresión con campos de la misma tabla.
 ANS: D
-EXP: Según la tabla de tipos, el Calculado guarda el resultado de una expresión con campos de la misma tabla, y su tamaño depende del resultado (D).
-(A) La expresión solo puede usar campos de la misma tabla. (B) Los campos Calculado están entre los que no pueden indexarse. (C) Su tamaño es «según el resultado», no fijo.
+EXP: <b>Teoría.</b> El campo <i>Calculado</i> guarda el resultado de una expresión con campos <i>de la misma tabla</i>, y su tamaño depende del resultado. No se puede indexar. Para cálculos con varias tablas se usan campos calculados en consultas.
+
+<b>Por qué la D.</b> Expresión con campos de la misma tabla.
+
+<ul><li><b>A:</b> solo puede usar la misma tabla.</li><li><b>B:</b> no se puede indexar.</li><li><b>C:</b> su tamaño depende del resultado.</li></ul>
 
 ### 358
 Q: ¿Qué guarda un campo Número de tamaño Id. de réplica y cuánto ocupa?
@@ -75,8 +96,11 @@ B) Un número con 28 cifras de precisión, en 12 bytes.
 C) Un importe con 4 decimales, en 8 bytes.
 D) Un identificador global único (GUID), en 16 bytes.
 ANS: D
-EXP: El Id. de réplica es un identificador global único (GUID) de 16 bytes; por eso una Autonumeración ocupa 4 bytes, o 16 si es Id. de réplica (D).
-(A) Es el tamaño Byte. (B) Es el tamaño Decimal. (C) Es el tipo Moneda.
+EXP: <b>Teoría.</b> Tamaños del tipo Número: Byte (1 byte), Entero (2), Entero largo (4), Simple (4), Doble (8), Decimal (12) e <i>Id. de réplica</i>, que es un <i>GUID</i> (identificador global único) de <i>16 bytes</i>. Por eso una Autonumeración de tipo Id. de réplica ocupa 16 bytes.
+
+<b>Por qué la D.</b> GUID de 16 bytes.
+
+<ul><li><b>A:</b> es Byte.</li><li><b>B:</b> es Decimal.</li><li><b>C:</b> es Moneda.</li></ul>
 
 ### 359
 Q: ¿Qué tamaño del tipo Número guarda valores exactos con una precisión de hasta 28 cifras?
@@ -85,8 +109,11 @@ B) Decimal, de 12 bytes.
 C) Simple, de 4 bytes.
 D) Entero largo, de 4 bytes.
 ANS: B
-EXP: En la tabla de tamaños del tipo Número, Decimal tiene una precisión de hasta 28 cifras, con decimales exactos, y ocupa 12 bytes (B).
-(A) Doble conserva unas 15 cifras significativas, aproximadas. (C) Simple conserva unas 7 cifras significativas. (D) Entero largo no admite decimales.
+EXP: <b>Teoría.</b> Tamaños del tipo Número con decimales. <i>Simple</i>: 4 bytes y unas 7 cifras aproximadas. <i>Doble</i>: 8 bytes y unas 15 cifras aproximadas. <i>Decimal</i>: 12 bytes y hasta <i>28 cifras exactas</i>.
+
+<b>Por qué la B.</b> Decimal.
+
+<ul><li><b>A:</b> Doble tiene unas 15 cifras, aproximadas.</li><li><b>C:</b> Simple tiene unas 7.</li><li><b>D:</b> Entero largo no admite decimales.</li></ul>
 
 ### 360
 Q: Un campo Número de tamaño Entero ocupa 2 bytes (16 bits). ¿Cuántos valores distintos puede guardar?
@@ -95,8 +122,11 @@ B) 32 767.
 C) 65 536.
 D) 2 147 483 648.
 ANS: C
-EXP: El tema razona los límites: con n bits se pueden escribir \(2^n\) valores. Un Entero tiene 16 bits, \(2^{16} = 65\,536\) valores, repartidos entre negativos y positivos: de \(-32\,768\) a \(32\,767\) (C).
-(A) 256 son los valores de un byte, \(2^8\): de 0 a 255. (B) 32 767 es el valor máximo del Entero, no el número de valores posibles. (D) Corresponde a \(2^{31}\), relacionado con el Entero largo de 32 bits.
+EXP: <b>Teoría.</b> Con n bits caben \( 2^n \) valores distintos. Si tienen signo, se reparten entre negativos y positivos, de \( -2^{n-1} \) a \( 2^{n-1}-1 \). No hay que confundir el <i>número de valores</i> con el <i>valor máximo</i>.
+
+<b>Resolución (→ C).</b> \( 2^{16} = 65\,536 \) valores, de −32 768 a 32 767.
+
+<ul><li><b>A:</b> es \( 2^8 \), el tamaño Byte.</li><li><b>B:</b> es el valor máximo, no el número de valores.</li><li><b>D:</b> es \( 2^{31} \).</li></ul>
 
 ### 361
 Q: ¿Qué propiedad de un campo de Access define la etiqueta que se muestra en lugar del nombre del campo?
@@ -105,8 +135,11 @@ B) Formato.
 C) Descripción.
 D) Máscara de entrada.
 ANS: A
-EXP: En la tabla de propiedades de los campos, Título es la etiqueta que se muestra en lugar del nombre del campo (A).
-(B) Formato decide cómo se muestra el dato, sin cambiar lo almacenado. (C) La descripción se escribe en la vista Diseño junto al tipo, pero no es la etiqueta que sustituye al nombre. (D) La máscara de entrada controla cómo se escribe el dato.
+EXP: <b>Teoría.</b> Propiedades de campo. <i>Título</i>: la etiqueta que se muestra en lugar del nombre del campo. <i>Formato</i>: cómo se muestra el dato. <i>Máscara de entrada</i>: cómo se escribe. <i>Valor predeterminado</i>: el valor que reciben los registros nuevos. <i>Regla de validación</i>: qué valores se aceptan.
+
+<b>Por qué la A.</b> El Título.
+
+<ul><li><b>B:</b> el Formato controla la presentación del dato.</li><li><b>C:</b> la descripción no sustituye al nombre.</li><li><b>D:</b> la máscara guía la escritura.</li></ul>
 
 ### 362
 Q: Se quiere que el campo «fecha_alta» se rellene solo con la fecha del día en cada registro nuevo. ¿Qué se configura?
@@ -115,8 +148,11 @@ B) El formato Fecha corta.
 C) La máscara de entrada 00/00/0000.
 D) El valor predeterminado =Fecha().
 ANS: D
-EXP: El valor predeterminado se asigna automáticamente a los registros nuevos, y el tema pone como ejemplo =Fecha() (D).
-(A) Una regla de validación comprueba el valor escrito; no lo rellena. (B) El formato solo decide cómo se ve la fecha. (C) La máscara de entrada guía la escritura, pero no aporta el valor.
+EXP: <b>Teoría.</b> El <i>Valor predeterminado</i> se asigna automáticamente a los registros nuevos. Por ejemplo, =Fecha() pone la fecha del día. Una regla de validación solo comprueba lo que se escribe, y el formato y la máscara no aportan ningún valor.
+
+<b>Por qué la D.</b> Valor predeterminado =Fecha().
+
+<ul><li><b>A:</b> la regla comprueba, no rellena.</li><li><b>B:</b> el formato solo cambia cómo se ve.</li><li><b>C:</b> la máscara solo guía la escritura.</li></ul>
 
 ### 363
 Q: ¿Para qué sirve la propiedad Compresión Unicode de un campo de Access?
@@ -125,8 +161,11 @@ B) Para reducir el espacio de los textos.
 C) Para admitir caracteres de cualquier idioma, que sin ella no se aceptan.
 D) Para comprimir el archivo entero, como Compactar y reparar.
 ANS: B
-EXP: La tabla de propiedades de los campos dice que Compresión Unicode reduce el espacio de los textos (B).
-(A) El cifrado se aplica al archivo completo con una contraseña, no por campo. (C) El tema no la describe así: su efecto es ahorrar espacio. (D) Compactar y reparar recupera el espacio de todo el archivo; la Compresión Unicode actúa sobre un campo de texto.
+EXP: <b>Teoría.</b> Otras propiedades de campo: <i>Compresión Unicode</i> (reduce el espacio de los textos), <i>Permitir longitud cero</i> (admite la cadena "") e <i>Indexado</i> (No, Sí con duplicados, Sí sin duplicados). El cifrado se aplica al archivo entero y Compactar y reparar recupera espacio de todo el archivo.
+
+<b>Por qué la B.</b> Reduce el espacio de los textos.
+
+<ul><li><b>A:</b> el cifrado es del archivo.</li><li><b>C:</b> no es su función.</li><li><b>D:</b> eso hace Compactar y reparar.</li></ul>
 
 ### 364
 Q: En una máscara de entrada de Access, ¿qué diferencia hay entre los símbolos & y C?
@@ -135,8 +174,11 @@ B) & convierte en mayúsculas y C en minúsculas.
 C) & muestra el carácter siguiente tal cual y C rellena de derecha a izquierda.
 D) Los dos admiten cualquier carácter o espacio, pero & es obligatorio y C opcional.
 ANS: D
-EXP: En la tabla de símbolos, & y C admiten cualquier carácter o espacio; & es obligatorio y C opcional. El truco del tema: 0, L, A y & son obligatorios; 9, #, ?, a y C, opcionales (D).
-(A) Letras solo las admiten L y ?, y solo dígitos, 0 y 9. (B) Las conversiones a mayúsculas y minúsculas son > y <. (C) Son \ (muestra el carácter siguiente tal cual) y ! (rellena de derecha a izquierda).
+EXP: <b>Teoría.</b> Símbolos de máscara por parejas, el primero obligatorio y el segundo opcional. Dígito: 0/9. Letra: L/?. Letra o dígito: A/a. <i>Cualquier carácter o espacio: &amp;/C</i>. Otros símbolos: &gt; y &lt; (mayúsculas y minúsculas), ! (relleno de derecha a izquierda) y \ (literal).
+
+<b>Por qué la D.</b> Cualquier carácter; &amp; obligatorio y C opcional.
+
+<ul><li><b>A:</b> las letras son L/? y los dígitos 0/9.</li><li><b>B:</b> las conversiones son &gt; y &lt;.</li><li><b>C:</b> esos son \ y !.</li></ul>
 
 ### 365
 Q: ¿Qué efecto tiene el símbolo ! en una máscara de entrada de Access?
@@ -145,8 +187,11 @@ B) Muestra asteriscos en lugar de lo escrito.
 C) Marca el final de la primera sección.
 D) Admite un dígito, un espacio o un signo.
 ANS: A
-EXP: Según la tabla de símbolos de la máscara de entrada, ! rellena la máscara de derecha a izquierda (A).
-(B) Mostrar asteriscos es el efecto de la máscara Contraseña. (C) Las secciones de la máscara se separan con punto y coma. (D) Un dígito, espacio, signo más o menos es el símbolo #.
+EXP: <b>Teoría.</b> Símbolos especiales de una máscara de entrada. <i>!</i> rellena la máscara de <i>derecha a izquierda</i>. \ muestra tal cual el carácter siguiente. &gt; y &lt; convierten en mayúsculas y minúsculas. «Contraseña» muestra asteriscos. # es un dígito, espacio o signo. El punto y coma separa las secciones.
+
+<b>Por qué la A.</b> Relleno de derecha a izquierda.
+
+<ul><li><b>B:</b> eso es Contraseña.</li><li><b>C:</b> las secciones se separan con punto y coma.</li><li><b>D:</b> eso es #.</li></ul>
 
 ### 366
 Q: Se quiere que, al escribir un código de acceso en un formulario, aparezcan asteriscos en lugar de los caracteres tecleados. ¿Qué máscara de entrada se usa?
@@ -155,8 +200,11 @@ B) La máscara &&&&.
 C) La máscara Contraseña.
 D) La máscara \*\*\*\*.
 ANS: C
-EXP: En la tabla de máscaras, Contraseña muestra asteriscos en lugar de lo que se escribe (C).
-(A) > convierte lo que sigue en mayúsculas, y L exige letras: se ve lo escrito. (B) & admite cualquier carácter, pero lo muestra. (D) \ muestra tal cual el carácter siguiente: aparecerían asteriscos fijos como literales, no ocultaría lo que se escribe.
+EXP: <b>Teoría.</b> La máscara <i>Contraseña</i> muestra asteriscos en lugar de lo que se escribe. Los demás símbolos muestran lo escrito: &gt;L lo convierte en mayúsculas, &amp; admite cualquier carácter y \ inserta un literal fijo.
+
+<b>Por qué la C.</b> Contraseña.
+
+<ul><li><b>A:</b> se ve lo escrito.</li><li><b>B:</b> también se ve.</li><li><b>D:</b> serían asteriscos fijos, no lo escrito oculto.</li></ul>
 
 ### 367
 Q: ¿Qué valores acepta la máscara de entrada 99999?
@@ -165,8 +213,11 @@ B) 8034 y 08034, pero no 80A34.
 C) 80A34, porque el 9 admite letras.
 D) Ninguno con menos de cinco caracteres.
 ANS: B
-EXP: El 9 representa un dígito o espacio opcional. Por eso la máscara 99999 acepta 8034 y 08034, y rechaza 80A34 porque no admite letras (B).
-(A) Exigir cinco dígitos es propio de la máscara 00000, con el 0 obligatorio. (C) El 9 no admite letras. (D) Como los dígitos son opcionales, acepta valores más cortos, como 8034.
+EXP: <b>Teoría.</b> El <i>9</i> admite un dígito o un espacio y es <i>opcional</i>. El <i>0</i> admite solo dígitos y es obligatorio. Así, 99999 admite códigos de hasta cinco dígitos, y 00000 exige exactamente cinco. Ninguno de los dos admite letras.
+
+<b>Resolución (→ B).</b> 8034 tiene cuatro dígitos, válido porque son opcionales. 08034 tiene cinco, válido. 80A34 tiene una letra, rechazado.
+
+<ul><li><b>A:</b> eso sería 00000.</li><li><b>C:</b> el 9 no admite letras.</li><li><b>D:</b> acepta valores más cortos.</li></ul>
 
 ### 368
 Q: En el panel Agrupar, ordenar y total de un informe, ¿qué opción impide que un grupo se parta entre dos páginas, y cuántos niveles de agrupación admite el panel?
@@ -175,8 +226,11 @@ B) Encabezados de columna; un solo nivel.
 C) Vista preliminar; hasta 255 niveles.
 D) Mantener junto; hasta 10 niveles.
 ANS: D
-EXP: El tema describe el panel Agrupar, ordenar y total: permite definir hasta 10 niveles de agrupación, con su encabezado y su pie, y elegir Mantener junto para que un grupo no se parta entre páginas (D).
-(A) La Suma continua acumula valores, y 32 es el límite de índices por tabla. (B) Encabezados de columna es una propiedad de las consultas de referencias cruzadas. (C) La Vista preliminar es una vista del informe, y 255 no es el límite de niveles.
+EXP: <b>Teoría.</b> El panel <i>Agrupar, ordenar y total</i> permite definir hasta <i>10 niveles</i> de agrupación, cada uno con su encabezado y su pie. La opción <i>Mantener junto</i> evita que un grupo se parta entre páginas. La Suma continua acumula valores, por grupo o en total.
+
+<b>Por qué la D.</b> Mantener junto y 10 niveles.
+
+<ul><li><b>A:</b> la Suma continua acumula valores; 32 son los índices.</li><li><b>B:</b> Encabezados de columna es de las consultas de referencias cruzadas.</li><li><b>C:</b> la Vista preliminar es una vista.</li></ul>
 
 ### 369
 Q: La tabla RESPUESTA tiene la clave principal compuesta (id_enc, cod_item). ¿Qué afirmación es correcta?
@@ -185,8 +239,11 @@ B) Cada campo puede repetirse por separado; lo que no puede repetirse es la comb
 C) Basta con que uno de los dos campos tenga valor; el otro puede quedar nulo.
 D) Una clave compuesta solo puede tener dos campos.
 ANS: B
-EXP: El tema explica que en una clave compuesta cada campo puede repetirse por separado; lo que no se repite es la combinación. Así, un mismo cuestionario tiene varios ítems y un ítem aparece en varios cuestionarios, pero nadie responde dos veces al mismo ítem en un cuestionario (B).
-(A) Si id_enc no pudiera repetirse, cada cuestionario tendría un solo ítem. (C) La clave principal no admite nulos en ninguno de sus campos. (D) Una clave principal de Access puede tener hasta 10 campos.
+EXP: <b>Teoría.</b> En una <i>clave compuesta</i>, cada campo puede <i>repetirse por separado</i>; lo que no se repite es la <i>combinación</i>. Ningún campo de la clave admite nulos, y la clave puede tener hasta 10 campos.
+
+<b>Por qué la B.</b> Lo único que no se repite es la combinación.
+
+<ul><li><b>A:</b> cada cuestionario tendría un solo ítem.</li><li><b>C:</b> la clave no admite nulos.</li><li><b>D:</b> admite hasta 10 campos.</li></ul>
 
 ### 370
 Q: En Access, ¿dónde se crea un índice formado por varios campos?
@@ -195,8 +252,11 @@ B) En la propiedad Indexado de cada campo.
 C) En la ventana Relaciones.
 D) Con la propiedad Requerido.
 ANS: A
-EXP: El tema distingue: la propiedad Indexado crea índices de un campo; los índices de varios campos se crean en la ventana Índices (A).
-(B) La propiedad Indexado solo afecta a un campo. (C) En la ventana Relaciones se crean relaciones y se exige la integridad, no índices compuestos. (D) Requerido obliga a que el campo no quede nulo.
+EXP: <b>Teoría.</b> En Access hay dos formas de crear índices. La propiedad <i>Indexado</i> crea índices de <i>un campo</i>. Los índices de <i>varios campos</i> se crean en la ventana <i>Índices</i>. La clave principal crea automáticamente el índice PrimaryKey.
+
+<b>Por qué la A.</b> En la ventana Índices.
+
+<ul><li><b>B:</b> Indexado afecta a un solo campo.</li><li><b>C:</b> en Relaciones se crean relaciones.</li><li><b>D:</b> Requerido impide los nulos.</li></ul>
 
 ### 371
 Q: Al relacionar dos campos en Access, ambos son clave principal de su tabla. ¿Qué tipo de relación deduce Access?
@@ -205,8 +265,11 @@ B) Varios a varios.
 C) Uno a uno.
 D) Indeterminada.
 ANS: C
-EXP: Access deduce el tipo de relación a partir de los índices: si uno de los campos es clave principal o tiene índice único, la relación es uno a varios; si los dos lo son, uno a uno (C).
-(A) Uno a varios requiere que solo uno de los campos sea clave principal o tenga índice único. (B) Varios a varios no existe en Access como relación directa: son dos relaciones de uno a varios con una tabla de unión. (D) Es indeterminada cuando ninguno de los dos tiene índice único, y entonces no se puede exigir la integridad.
+EXP: <b>Teoría.</b> Access deduce el tipo de relación de los índices. Si un campo es clave principal o tiene índice único, es <i>uno a varios</i>. Si lo son <i>los dos</i>, es <i>uno a uno</i>. Si no lo es ninguno, es <i>indeterminada</i>.
+
+<b>Por qué la C.</b> Los dos son clave: uno a uno.
+
+<ul><li><b>A:</b> exige que solo uno sea único.</li><li><b>B:</b> no existe como relación directa.</li><li><b>D:</b> es cuando ninguno es único.</li></ul>
 
 ### 372
 Q: En la ventana Relaciones de Access se cambia el tipo de combinación de una relación de la opción 1 a la 2. ¿Qué efecto tiene?
@@ -215,8 +278,11 @@ B) Activa la eliminación en cascada.
 C) Convierte la relación en uno a uno.
 D) Cambia las filas que muestran por defecto las consultas, pero no la integridad.
 ANS: D
-EXP: El tema explica que en la ventana Relaciones se elige el tipo de combinación que usarán las consultas por defecto, y que cambia los resultados que se ven, pero no la integridad. La opción 2 incluye todas las filas de la primera tabla y las coincidentes de la segunda (LEFT JOIN) (D).
-(A) La integridad referencial es independiente del tipo de combinación. (B) La eliminación en cascada es otra casilla distinta. (C) El tipo de relación lo deducen los índices, no el tipo de combinación.
+EXP: <b>Teoría.</b> En la ventana Relaciones se elige el <i>tipo de combinación</i> que usarán las consultas por defecto: 1 INNER, 2 LEFT, 3 RIGHT. Cambia las <i>filas que se ven</i>, pero <i>no la integridad</i>. La integridad y las cascadas son casillas aparte.
+
+<b>Por qué la D.</b> Afecta a las consultas, no a la integridad.
+
+<ul><li><b>A:</b> la integridad es independiente del tipo de combinación.</li><li><b>B:</b> la cascada es otra casilla.</li><li><b>C:</b> el tipo de relación lo deciden los índices.</li></ul>
 
 ### 373
 Q: ¿Qué tipo de consulta de Access envía instrucciones directamente a un servidor ODBC, escritas en el lenguaje de ese servidor?
@@ -225,8 +291,11 @@ B) De paso a través.
 C) De datos anexados.
 D) De referencias cruzadas.
 ANS: B
-EXP: En la tabla de tipos de consultas, la de paso a través envía instrucciones a un servidor ODBC y su SQL es «el del servidor» (B).
-(A) La de definición de datos crea o modifica tablas e índices con CREATE, ALTER y DROP. (C) La de datos anexados añade registros a una tabla existente (INSERT INTO). (D) La de referencias cruzadas presenta una tabla de doble entrada (TRANSFORM … PIVOT).
+EXP: <b>Teoría.</b> Hay tres consultas específicas de SQL. La <i>de unión</i> (UNION) apila resultados. La <i>de paso a través</i> envía instrucciones a un servidor ODBC <i>en el lenguaje del servidor</i>. La <i>de definición de datos</i> usa CREATE, ALTER y DROP.
+
+<b>Por qué la B.</b> De paso a través.
+
+<ul><li><b>A:</b> la de definición crea y modifica tablas.</li><li><b>C:</b> la de datos anexados añade registros.</li><li><b>D:</b> la de referencias cruzadas hace una tabla de doble entrada.</li></ul>
 
 ### 374
 Q: ¿Qué grupo de consultas de Access solo puede escribirse en la vista SQL, sin la cuadrícula de diseño?
@@ -235,8 +304,11 @@ B) Totales, referencias cruzadas y parámetros.
 C) Creación de tabla, actualización y eliminación.
 D) Selección, datos anexados y totales.
 ANS: A
-EXP: El tema agrupa como «específicas de SQL (solo se escriben en vista SQL)» las consultas de unión (UNION), de paso a través (al servidor ODBC) y de definición de datos (CREATE, ALTER, DROP) (A).
-(B) Son consultas de selección que se diseñan en la cuadrícula. (C) Son consultas de acción, que también se diseñan en la cuadrícula. (D) Mezcla consultas de selección y de acción, todas disponibles en la vista Diseño.
+EXP: <b>Teoría.</b> Las consultas de Access se agrupan en tres tipos. <i>Selección</i>: selección, parámetros, totales y referencias cruzadas. <i>Acción</i>: creación de tabla, datos anexados, actualización y eliminación. <i>Específicas de SQL</i>, que solo se escriben en la vista SQL: <i>unión, paso a través y definición de datos</i>.
+
+<b>Por qué la A.</b> Son las específicas de SQL.
+
+<ul><li><b>B:</b> son de selección y se diseñan en la cuadrícula.</li><li><b>C:</b> son de acción y también se diseñan en la cuadrícula.</li><li><b>D:</b> todas tienen vista Diseño.</li></ul>
 
 ### 375
 Q: Se abre en vista Hoja de datos una consulta de eliminación y se comprueba que muestra 40 registros. ¿Qué ha ocurrido?
@@ -245,5 +317,8 @@ B) Se han borrado los 40 registros y no puede deshacerse.
 C) La consulta ha fallado, porque las de eliminación no tienen vista Hoja de datos.
 D) Solo se ven los registros afectados; para borrarlos hay que pulsar Ejecutar, y entonces el cambio no se podrá deshacer.
 ANS: D
-EXP: Según el tema, en las consultas de acción la vista Hoja de datos solo muestra los registros afectados; para aplicar los cambios hay que pulsar Ejecutar, y los cambios no se pueden deshacer (D).
-(A) Aún no se ha borrado nada y, además, los cambios de una consulta de acción no se pueden deshacer. (B) La vista Hoja de datos no ejecuta la consulta. (C) Las consultas de acción sí tienen vista Hoja de datos, que sirve justamente para revisar los registros afectados.
+EXP: <b>Teoría.</b> En una consulta de acción, la vista Hoja de datos <i>solo muestra los registros afectados</i>, sin cambiar nada. Para aplicar los cambios hay que pulsar <i>Ejecutar</i>, y entonces <i>no se pueden deshacer</i>. Por eso conviene revisar antes la Hoja de datos y hacer una copia.
+
+<b>Por qué la D.</b> Muestra los afectados, pero no los borra hasta pulsar Ejecutar.
+
+<ul><li><b>A:</b> no se ha borrado nada y no se puede deshacer.</li><li><b>B:</b> la vista no ejecuta la consulta.</li><li><b>C:</b> la vista Hoja de datos sí existe.</li></ul>

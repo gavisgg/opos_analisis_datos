@@ -5,8 +5,16 @@ B) Oracle V2.
 C) System R.
 D) SQL/DS.
 ANS: C
-EXP: System R fue el prototipo desarrollado por IBM entre 1974 y 1979 (C).
-DB2 (A) y SQL/DS (D) son productos comerciales posteriores de IBM; Oracle V2 (B) es el primer producto relacional comercial con SQL, de otra empresa.
+EXP: <b>Teoría.</b> Historia de SQL:
+1970: Codd define el modelo relacional.
+1974: Chamberlin y Boyce diseñan SEQUEL en IBM.
+1974–1979: IBM desarrolla <i>System R</i>, el prototipo de SGBD relacional donde se implementa y prueba SEQUEL. El nombre se acorta a SQL por un conflicto de marca.
+1979: Relational Software (después Oracle) lanza Oracle V2.
+1981 y 1983: IBM comercializa SQL/DS y DB2.
+
+<b>Por qué la C.</b> System R era el prototipo.
+
+<ul><li><b>A:</b> DB2 es un producto comercial de 1983.</li><li><b>B:</b> Oracle V2 es de otra empresa.</li><li><b>D:</b> SQL/DS es un producto comercial de 1981.</li></ul>
 
 ### 102
 Q: ¿Qué empresa lanzó en 1979 el primer SGBD relacional comercial basado en SQL?
@@ -15,8 +23,11 @@ B) IBM.
 C) Microsoft.
 D) Sybase.
 ANS: A
-EXP: Relational Software, hoy Oracle, se adelantó a IBM con Oracle V2 (A).
-IBM (B) creó el lenguaje, pero comercializó SQL/DS en 1981; Microsoft (C) y Sybase (D) llegaron al mercado más tarde.
+EXP: <b>Teoría.</b> En 1979, <i>Relational Software, Inc.</i> (después Oracle) lanzó <i>Oracle V2</i>, el primer SGBD relacional comercial basado en SQL. Se adelantó a la propia IBM, que había creado el lenguaje pero no comercializó SQL/DS hasta 1981.
+
+<b>Por qué la A.</b> Relational Software, después Oracle.
+
+<ul><li><b>B:</b> IBM llegó en 1981.</li><li><b>C:</b> no fue el primero.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 103
 Q: ¿En qué versión del estándar se incorporaron la sintaxis explícita de JOIN y la expresión CASE?
@@ -25,8 +36,16 @@ B) SQL-89.
 C) SQL:2003.
 D) SQL-92.
 ANS: D
-EXP: SQL-92, o SQL2, fue una revisión mayor: JOIN explícito, CASE, CAST, COALESCE y tipos de fecha (D).
-SQL-86 (A) es el núcleo inicial; SQL-89 (B) añade la mejora de integridad; SQL:2003 (C), las funciones de ventana y MERGE.
+EXP: <b>Teoría.</b> Versiones del estándar:
+SQL-86: el núcleo inicial.
+SQL-89: añade la integridad.
+<i>SQL-92 (SQL2)</i>: revisión mayor con <i>JOIN explícito</i>, INTERSECT y EXCEPT, <i>CASE</i>, CAST, COALESCE, NULLIF, tipos de fecha y niveles de aislamiento.
+SQL:2003: funciones de ventana y MERGE.
+Regla mnemotécnica: «92, JOIN y fechas».
+
+<b>Por qué la D.</b> SQL-92.
+
+<ul><li><b>A:</b> es el núcleo inicial.</li><li><b>B:</b> es la de integridad.</li><li><b>C:</b> es la de ventanas y MERGE.</li></ul>
 
 ### 104
 Q: ¿Qué versión del estándar incorporó las consultas recursivas, los disparadores y los roles?
@@ -35,8 +54,11 @@ B) SQL:1999.
 C) SQL:2008.
 D) SQL:2016.
 ANS: B
-EXP: SQL:1999, llamado SQL3, introdujo WITH RECURSIVE, los disparadores y los roles (B).
-SQL-92 (A) aportó los JOIN explícitos; SQL:2008 (C), TRUNCATE y FETCH FIRST; SQL:2016 (D), las funciones para JSON.
+EXP: <b>Teoría.</b> <i>SQL:1999 (SQL3)</i> incorporó las CTE y <i>WITH RECURSIVE</i>, los <i>disparadores</i>, los <i>roles</i>, SAVEPOINT, BOOLEAN, BLOB y CLOB, ROLLUP y CUBE, y SQL/PSM. Regla mnemotécnica: «1999, recursión, triggers y roles».
+
+<b>Por qué la B.</b> SQL:1999.
+
+<ul><li><b>A:</b> SQL-92 trajo JOIN y fechas.</li><li><b>C:</b> SQL:2008 trajo TRUNCATE y FETCH FIRST.</li><li><b>D:</b> SQL:2016 trajo JSON.</li></ul>
 
 ### 105
 Q: ¿Qué novedad destaca en SQL:2023, la versión vigente del estándar?
@@ -45,8 +67,16 @@ B) La integridad referencial.
 C) Las consultas sobre grafos (SQL/PGQ).
 D) Las tablas temporales versionadas por el sistema.
 ANS: C
-EXP: SQL:2023 añadió la parte SQL/PGQ, de consultas sobre grafos de propiedades, y el tipo JSON nativo (C).
-MERGE (A) es de SQL:2003; la integridad referencial (B), de SQL-89; las tablas versionadas (D), de SQL:2011.
+EXP: <b>Teoría.</b> Hitos recientes del estándar:
+2003: ventanas y MERGE.
+2008: TRUNCATE y FETCH FIRST.
+2011: datos temporales y tablas versionadas por el sistema.
+2016: JSON.
+<i>2023: grafos</i>, con la parte <i>SQL/PGQ</i> (Property Graph Queries) y el tipo JSON nativo. SQL:2023 es la versión vigente.
+
+<b>Por qué la C.</b> SQL/PGQ.
+
+<ul><li><b>A:</b> MERGE es de 2003.</li><li><b>B:</b> la integridad referencial es de 1989.</li><li><b>D:</b> las tablas versionadas son de 2011.</li></ul>
 
 ### 106
 Q: ¿Cuál de las siguientes afirmaciones sobre SQL es correcta?
@@ -55,8 +85,11 @@ B) Es un lenguaje de programación de propósito general.
 C) Solo permite consultar datos.
 D) Es un sublenguaje de datos que necesita extensiones procedimentales para tener bucles y variables.
 ANS: D
-EXP: En su núcleo no tiene estructuras de control; las aportan SQL/PSM, PL/SQL o Transact-SQL (D).
-Los SGBD (A) son productos que entienden SQL; no es de propósito general (B); también define, manipula y controla (C).
+EXP: <b>Teoría.</b> Tres precisiones sobre SQL. Es el lenguaje que entienden los SGBD relacionales, no un SGBD. Es un <i>sublenguaje de datos</i> sin bucles ni variables en su núcleo; las <i>extensiones procedimentales</i> se las añaden: SQL/PSM, PL/SQL, Transact-SQL, PL/pgSQL. No es solo de consulta: también define, manipula y controla.
+
+<b>Por qué la D.</b> Es un sublenguaje de datos con extensiones procedimentales.
+
+<ul><li><b>A:</b> SQL no es un SGBD.</li><li><b>B:</b> no es de propósito general.</li><li><b>C:</b> hace más que consultar.</li></ul>
 
 ### 107
 Q: ¿Qué significan las siglas PL/SQL y con qué gestor se asocian?
@@ -65,8 +98,16 @@ B) El lenguaje de macros de Access.
 C) La norma ISO de SQL embebido.
 D) El dialecto de SQL Server.
 ANS: A
-EXP: PL/SQL es el lenguaje procedimental de Oracle (A).
-Access (B) usa macros y VBA; SQL/PSM es la parte procedimental del estándar, no PL/SQL (C); el de SQL Server (D) es Transact-SQL.
+EXP: <b>Teoría.</b> Cada gestor tiene su extensión procedimental:
+estándar: SQL/PSM;
+Oracle: <i>PL/SQL</i>;
+SQL Server: Transact-SQL;
+PostgreSQL: PL/pgSQL;
+Access: VBA.
+
+<b>Por qué la A.</b> PL/SQL es la extensión de Oracle.
+
+<ul><li><b>B:</b> Access usa VBA.</li><li><b>C:</b> la del estándar es SQL/PSM.</li><li><b>D:</b> SQL Server usa Transact-SQL.</li></ul>
 
 ### 108
 Q: ¿A qué operación del álgebra relacional corresponde la lista de columnas de <code>SELECT DISTINCT</code>?
@@ -75,8 +116,16 @@ B) A la proyección.
 C) Al producto cartesiano.
 D) Al renombrado.
 ANS: B
-EXP: Elegir columnas es la proyección; DISTINCT elimina los duplicados, como en el álgebra (B).
-La selección (A) corresponde al WHERE; el producto cartesiano (C), al CROSS JOIN; el renombrado (D), a AS.
+EXP: <b>Teoría.</b> Correspondencia entre álgebra relacional y SQL:
+selección σ: WHERE;
+<i>proyección π</i>: <i>lista de columnas del SELECT</i>, con DISTINCT para quitar duplicados como hace el álgebra;
+producto ×: CROSS JOIN;
+renombrado ρ: AS.
+Es una trampa clásica: la palabra SELECT hace la proyección, no la selección.
+
+<b>Por qué la B.</b> Proyección.
+
+<ul><li><b>A:</b> la selección es el WHERE.</li><li><b>C:</b> el producto cartesiano es CROSS JOIN.</li><li><b>D:</b> el renombrado es AS.</li></ul>
 
 ### 109
 Q: ¿Por qué se dice que las tablas SQL son multiconjuntos y no conjuntos?
@@ -85,8 +134,11 @@ B) Porque sus filas están ordenadas.
 C) Porque pueden contener filas duplicadas.
 D) Porque pueden relacionarse con otras tablas.
 ANS: C
-EXP: Salvo que una clave o DISTINCT lo impidan, SQL admite filas repetidas, lo que un conjunto matemático no permite (C).
-El número de columnas (A) y las relaciones (D) no tienen que ver; las filas no están ordenadas (B).
+EXP: <b>Teoría.</b> Las tablas SQL son <i>multiconjuntos</i> (bags): <i>admiten filas duplicadas</i> salvo que una clave lo impida o se eliminen con DISTINCT. Un conjunto matemático no las admite. Como en todo conjunto, las filas no tienen orden.
+
+<b>Por qué la C.</b> Admiten duplicados.
+
+<ul><li><b>A:</b> el número de columnas no tiene que ver.</li><li><b>B:</b> las filas no están ordenadas.</li><li><b>D:</b> las relaciones tampoco tienen que ver.</li></ul>
 
 ### 110
 Q: ¿Cómo se escribe en SQL estándar la cadena O'Brien?
@@ -95,8 +147,11 @@ B) 'O\'Brien'
 C) [O'Brien]
 D) 'O''Brien'
 ANS: D
-EXP: Las cadenas van entre comillas simples y la comilla interior se duplica (D).
-Las comillas dobles (A) delimitan identificadores; la barra invertida (B) no es la forma estándar; los corchetes (C) delimitan identificadores en Access y SQL Server.
+EXP: <b>Teoría.</b> Reglas léxicas del estándar. Las <i>cadenas</i> van entre <i>comillas simples</i>, y una comilla interior <i>se duplica</i>: 'O''Brien'. Las comillas dobles delimitan <i>identificadores</i>, como "Fecha alta". Access y SQL Server usan además corchetes para los identificadores.
+
+<b>Por qué la D.</b> 'O''Brien'.
+
+<ul><li><b>A:</b> las comillas dobles son para identificadores.</li><li><b>B:</b> la barra invertida no es la forma estándar.</li><li><b>C:</b> los corchetes delimitan identificadores.</li></ul>
 
 ### 111
 Q: ¿Cuál es el operador estándar de concatenación de cadenas?
@@ -105,8 +160,16 @@ B) &
 C) +
 D) %
 ANS: A
-EXP: El estándar usa la doble barra vertical (A).
-& (B) es propio de Access; + (C), de SQL Server; % (D) es un comodín de LIKE.
+EXP: <b>Teoría.</b> Operador de concatenación en cada dialecto:
+estándar: <i>||</i>;
+SQL Server: +;
+Access: &amp;;
+MySQL: la función CONCAT.
+Es una tabla de dialectos que se pregunta mucho.
+
+<b>Por qué la A.</b> ||.
+
+<ul><li><b>B:</b> es el de Access.</li><li><b>C:</b> es el de SQL Server.</li><li><b>D:</b> es un comodín de LIKE.</li></ul>
 
 ### 112
 Q: ¿Cómo se inicia un comentario de una línea en SQL estándar?
@@ -115,8 +178,11 @@ B) Con --
 C) Con REM
 D) Con ;
 ANS: B
-EXP: Dos guiones inician un comentario hasta el final de la línea (B); los de bloque se escriben entre /* y */.
-Las dos barras (A) son de otros lenguajes; REM (C) no pertenece al estándar SQL; el punto y coma (D) termina la sentencia.
+EXP: <b>Teoría.</b> En SQL estándar, un comentario de línea empieza por <i>--</i> y llega hasta el final de la línea. Un comentario de bloque va entre <i>/* … */</i>. Las sentencias terminan con punto y coma.
+
+<b>Por qué la B.</b> Dos guiones.
+
+<ul><li><b>A:</b> // no es el comentario de SQL.</li><li><b>C:</b> REM no es estándar.</li><li><b>D:</b> el punto y coma termina la sentencia.</li></ul>
 
 ### 113
 Q: ¿Qué caracteriza al SQL dinámico?
@@ -125,8 +191,14 @@ B) Solo se usa desde una consola.
 C) El programa construye la sentencia como texto durante la ejecución.
 D) No permite consultas con parámetros.
 ANS: C
-EXP: La sentencia se construye y se envía en tiempo de ejecución, con PREPARE/EXECUTE, ODBC o JDBC (C).
-El texto fijo (A) es propio del SQL embebido; la consola (B), del interactivo; sí admite parámetros (D), y conviene usarlos para evitar la inyección.
+EXP: <b>Teoría.</b> SQL se usa de tres formas.
+<i>Interactivo</i>: se escribe en una consola.
+<i>Embebido</i> (estático): sentencias fijas dentro de un programa, con EXEC SQL y un precompilador.
+<i>Dinámico</i>: el programa <i>construye la sentencia como texto durante la ejecución</i> (PREPARE/EXECUTE, ODBC, JDBC). Es flexible, pero hay que vigilar la inyección.
+
+<b>Por qué la C.</b> La sentencia se construye en tiempo de ejecución.
+
+<ul><li><b>A:</b> describe el SQL embebido.</li><li><b>B:</b> describe el interactivo.</li><li><b>D:</b> admite parámetros, y conviene usarlos.</li></ul>
 
 ### 114
 Q: ¿Qué es una variable anfitriona en SQL embebido?
@@ -135,8 +207,11 @@ B) Un alias del SELECT.
 C) Un índice temporal.
 D) Una variable del programa que se usa en la sentencia SQL, precedida de dos puntos.
 ANS: D
-EXP: Es la vía para pasar valores entre el lenguaje anfitrión y SQL, como <code>:nom</code> (D).
-No es una columna (A) ni un alias (B), que pertenecen a la propia consulta, ni una estructura física como un índice (C).
+EXP: <b>Teoría.</b> En SQL embebido, los valores pasan entre el lenguaje anfitrión (C, COBOL, Java) y SQL mediante <i>variables anfitrionas</i>, escritas con <i>dos puntos delante</i>: EXEC SQL SELECT nombre INTO :nom FROM … Los cursores resuelven el desajuste de impedancia: SQL trabaja con conjuntos y el programa procesa filas de una en una.
+
+<b>Por qué la D.</b> Es una variable del programa con «:» delante.
+
+<ul><li><b>A:</b> una columna pertenece a la tabla.</li><li><b>B:</b> un alias pertenece a la consulta.</li><li><b>C:</b> un índice es una estructura física.</li></ul>
 
 ### 115
 Q: En la clasificación clásica de tres sublenguajes (DDL, DML y DCL), ¿dónde se incluye SELECT?
@@ -145,8 +220,11 @@ B) En el DDL.
 C) En el DCL.
 D) Queda fuera de la clasificación.
 ANS: A
-EXP: Sin la categoría DQL, la consulta se considera manipulación de datos (A).
-El DDL (B) define estructuras; el DCL (C) controla permisos; SELECT no queda sin clasificar (D).
+EXP: <b>Teoría.</b> Hay dos clasificaciones de los sublenguajes. La de cinco (DDL, DQL, DML, DCL, TCL) pone SELECT en el <i>DQL</i>. La clásica de tres (DDL, DML, DCL) lo pone en el <i>DML</i>. Regla práctica: si en las opciones aparece DQL, es DQL; si no, es DML.
+
+<b>Por qué la A.</b> En la clasificación de tres, SELECT es DML.
+
+<ul><li><b>B:</b> el DDL define estructuras.</li><li><b>C:</b> el DCL gestiona permisos.</li><li><b>D:</b> SELECT sí está clasificado.</li></ul>
 
 ### 116
 Q: ¿Cuál de estas listas contiene solo sentencias del TCL?
@@ -155,8 +233,14 @@ B) COMMIT, ROLLBACK, SAVEPOINT.
 C) INSERT, COMMIT, MERGE.
 D) CREATE, ALTER, SAVEPOINT.
 ANS: B
-EXP: Las tres controlan transacciones (B).
-GRANT y REVOKE (A) son DCL; INSERT y MERGE (C) son DML; CREATE y ALTER (D) son DDL.
+EXP: <b>Teoría.</b> El <i>TCL</i> (control de transacciones) está formado por <i>COMMIT, ROLLBACK, SAVEPOINT</i> y SET TRANSACTION. Los demás sublenguajes:
+DDL: CREATE, ALTER, DROP, TRUNCATE.
+DML: INSERT, UPDATE, DELETE, MERGE.
+DCL: GRANT, REVOKE.
+
+<b>Por qué la B.</b> Todas son de TCL.
+
+<ul><li><b>A:</b> son DCL.</li><li><b>C:</b> mezcla DML y TCL.</li><li><b>D:</b> mezcla DDL y TCL.</li></ul>
 
 ### 117
 Q: ¿Qué diferencia hay entre DATE y TIMESTAMP en el estándar?
@@ -165,8 +249,16 @@ B) DATE incluye la hora y TIMESTAMP no.
 C) TIMESTAMP guarda fecha y hora; DATE, solo la fecha.
 D) TIMESTAMP guarda solo la hora.
 ANS: C
-EXP: DATE es año, mes y día; TIMESTAMP añade horas, minutos y segundos (C).
-No son equivalentes (A); la (B) invierte los tipos; solo la hora (D) es el tipo TIME.
+EXP: <b>Teoría.</b> Tipos temporales del estándar:
+<i>DATE</i>: año, mes y día, sin hora.
+TIME: solo la hora.
+<i>TIMESTAMP</i>: fecha y hora.
+INTERVAL: una duración.
+El literal estándar es DATE '2026-01-15', en formato ISO año-mes-día.
+
+<b>Por qué la C.</b> TIMESTAMP guarda fecha y hora; DATE, solo la fecha.
+
+<ul><li><b>A:</b> son tipos distintos.</li><li><b>B:</b> invierte los tipos.</li><li><b>D:</b> eso es TIME.</li></ul>
 
 ### 118
 Q: ¿Qué tipo estándar es adecuado para guardar una imagen?
@@ -175,8 +267,11 @@ B) VARCHAR.
 C) INTERVAL.
 D) BLOB.
 ANS: D
-EXP: BLOB es un objeto binario grande, apto para imágenes y documentos (D).
-CLOB (A) guarda textos muy largos; VARCHAR (B), cadenas cortas; INTERVAL (C), duraciones.
+EXP: <b>Teoría.</b> Objetos grandes (SQL:1999): <i>BLOB</i> es binario, para <i>imágenes y documentos</i>; <i>CLOB</i> es de caracteres, para textos muy largos. VARCHAR(n) es para textos cortos de longitud variable. INTERVAL guarda duraciones.
+
+<b>Por qué la D.</b> BLOB.
+
+<ul><li><b>A:</b> CLOB es para texto.</li><li><b>B:</b> VARCHAR es para texto corto.</li><li><b>C:</b> INTERVAL es una duración.</li></ul>
 
 ### 119
 Q: ¿Por qué no conviene guardar importes en una columna FLOAT?
@@ -185,8 +280,11 @@ B) Porque no admite decimales.
 C) Porque no admite valores negativos.
 D) Porque no puede sumarse.
 ANS: A
-EXP: Los tipos aproximados no representan exactamente muchos decimales: 0,1 + 0,2 puede no dar 0,3 (A).
-FLOAT sí admite decimales (B), negativos (C) y operaciones aritméticas (D).
+EXP: <b>Teoría.</b> Los tipos <i>numéricos aproximados</i> (REAL, DOUBLE PRECISION, FLOAT) usan coma flotante: tienen más rango, pero cometen <i>errores de redondeo</i>, y 0,1 + 0,2 puede no dar exactamente 0,3. Para importes se usan los <i>exactos</i>: DECIMAL o NUMERIC.
+
+<b>Por qué la A.</b> Es coma flotante, con redondeo.
+
+<ul><li><b>B:</b> FLOAT admite decimales.</li><li><b>C:</b> admite negativos.</li><li><b>D:</b> se puede sumar.</li></ul>
 
 ### 120
 Q: ¿Qué restricción solo puede escribirse a nivel de tabla?
@@ -195,8 +293,11 @@ B) Una clave primaria compuesta por dos columnas.
 C) Un CHECK sobre una columna.
 D) Un UNIQUE de una sola columna.
 ANS: B
-EXP: Al afectar a varias columnas, no puede colgar de una sola: se escribe como elemento de la tabla (B).
-NOT NULL (A) se declara en la columna; el CHECK (C) y el UNIQUE de una columna (D) admiten las dos formas.
+EXP: <b>Teoría.</b> Una restricción puede escribirse a <i>nivel de columna</i> (detrás del tipo, afecta solo a esa columna) o a <i>nivel de tabla</i> (como un elemento más de la lista). Las que afectan a <i>varias columnas</i> solo pueden ir a nivel de tabla, como la clave primaria compuesta (nia, cod) o UNIQUE (cod, curso_acad).
+
+<b>Por qué la B.</b> Afecta a dos columnas.
+
+<ul><li><b>A:</b> NOT NULL va a nivel de columna.</li><li><b>C:</b> un CHECK de una columna admite los dos niveles.</li><li><b>D:</b> un UNIQUE de una columna también.</li></ul>
 
 ### 121
 Q: ¿Qué ventaja tiene dar nombre a una restricción con CONSTRAINT?
@@ -205,8 +306,11 @@ B) Permite que la incumplan algunas filas.
 C) Permite eliminarla después con DROP CONSTRAINT y aclara los mensajes de error.
 D) Crea una vista con ese nombre.
 ANS: C
-EXP: El nombre permite referirse a ella en ALTER TABLE y en los errores (C).
-No influye en la velocidad (A) ni relaja la regla (B), y no crea ningún otro objeto (D).
+EXP: <b>Teoría.</b> Con <i>CONSTRAINT nombre</i> se da nombre a una restricción. Así puede eliminarse después con ALTER TABLE … <i>DROP CONSTRAINT</i> nombre, y los mensajes de error son más legibles. Si se omite, el gestor le asigna un nombre interno.
+
+<b>Por qué la C.</b> Permite gestionarla y entender los errores.
+
+<ul><li><b>A:</b> el nombre no cambia la velocidad.</li><li><b>B:</b> no relaja la regla.</li><li><b>D:</b> no crea ningún otro objeto.</li></ul>
 
 ### 122
 Q: ¿En qué orden deben crearse las tablas si asignatura tiene una clave ajena hacia titulacion?
@@ -215,8 +319,11 @@ B) En cualquier orden.
 C) Las dos en una misma sentencia CREATE TABLE.
 D) Primero titulacion y después asignatura.
 ANS: D
-EXP: La tabla referenciada debe existir antes de crear la que la referencia (D).
-En el orden inverso (A) la referencia apuntaría a una tabla inexistente, por lo que el orden importa (B); cada CREATE TABLE crea una sola tabla (C).
+EXP: <b>Teoría.</b> <i>El orden de creación importa</i>. Una tabla con clave ajena se crea <i>después</i> de la tabla a la que referencia: primero titulacion y profesor, luego asignatura. Al borrar, el orden es el inverso.
+
+<b>Por qué la D.</b> Primero la tabla padre, titulacion.
+
+<ul><li><b>A:</b> la referencia apuntaría a una tabla que no existe.</li><li><b>B:</b> el orden sí importa.</li><li><b>C:</b> cada CREATE TABLE crea una sola tabla.</li></ul>
 
 ### 123
 Q: Se define una clave ajena NOT NULL con ON DELETE SET NULL. ¿Qué problema tiene?
@@ -225,8 +332,11 @@ B) Ninguno.
 C) Borra la tabla padre.
 D) Impide insertar filas en la tabla padre.
 ANS: A
-EXP: SET NULL pretende poner un nulo en una columna que lo prohíbe (A).
-No es correcta (B); la acción afecta a las filas hijas, no a la tabla padre (C), ni impide las altas en ella (D).
+EXP: <b>Teoría.</b> La acción <i>SET NULL</i> pone a NULL la clave ajena de las filas hijas cuando se borra el padre. Por eso <i>exige que la columna admita nulos</i> y es incompatible con NOT NULL. SET DEFAULT exige que el valor por defecto exista en el padre.
+
+<b>Por qué la A.</b> Las dos definiciones se contradicen.
+
+<ul><li><b>B:</b> sí hay un problema.</li><li><b>C:</b> la acción afecta a las hijas, no al padre.</li><li><b>D:</b> las inserciones en el padre no se ven afectadas.</li></ul>
 
 ### 124
 Q: ¿Qué diferencia teórica hay entre NO ACTION y RESTRICT?
@@ -235,8 +345,11 @@ B) RESTRICT comprueba de inmediato; NO ACTION, al final de la sentencia o de la 
 C) RESTRICT solo se aplica a ON UPDATE.
 D) NO ACTION borra también las filas hijas.
 ANS: B
-EXP: Las dos rechazan la operación, pero cambia el momento de la comprobación (B).
-NO ACTION tampoco permite dejar filas huérfanas (A); RESTRICT vale para ON DELETE y ON UPDATE (C); borrar las hijas (D) es CASCADE.
+EXP: <b>Teoría.</b> NO ACTION y RESTRICT rechazan la operación sobre un padre con hijas. Se diferencian en <i>cuándo comprueban</i>. <i>RESTRICT</i> comprueba <i>de inmediato</i> y no se puede diferir. <i>NO ACTION</i>, que es la acción por defecto, comprueba al <i>final de la sentencia</i>, o de la transacción si la restricción es diferible. En la práctica dan el mismo resultado.
+
+<b>Por qué la B.</b> Cambia el momento de la comprobación.
+
+<ul><li><b>A:</b> las dos rechazan.</li><li><b>C:</b> RESTRICT vale para DELETE y para UPDATE.</li><li><b>D:</b> borrar las hijas es CASCADE.</li></ul>
 
 ### 125
 Q: ¿En qué tabla se declaran las acciones ON DELETE y ON UPDATE?
@@ -245,5 +358,8 @@ B) En las dos.
 C) En la tabla hija, dentro de la clave ajena.
 D) En un disparador.
 ANS: C
-EXP: Son parte de la cláusula FOREIGN KEY … REFERENCES, que pertenece a la tabla hija (C).
-La tabla padre (A) no contiene la clave ajena, por lo que tampoco se declaran en las dos (B); un disparador (D) es un objeto distinto.
+EXP: <b>Teoría.</b> Las acciones referenciales forman parte de la <i>cláusula FOREIGN KEY … REFERENCES</i>, y la clave ajena está en la <i>tabla hija</i>. ON DELETE y ON UPDATE se declaran por separado y pueden tener acciones distintas.
+
+<b>Por qué la C.</b> Se declaran en la tabla hija, junto a la clave ajena.
+
+<ul><li><b>A:</b> el padre no contiene la clave ajena.</li><li><b>B:</b> no se declaran en las dos tablas.</li><li><b>D:</b> un disparador es otro objeto.</li></ul>

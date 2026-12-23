@@ -5,9 +5,11 @@ B) La nota media del expediente.
 C) El salario.
 D) Las convicciones religiosas.
 ANS: D
-EXP: Las convicciones religiosas o filosóficas son una categoría especial, junto con el origen étnico o racial, las opiniones políticas, la afiliación sindical, los datos genéticos, los biométricos identificativos, la salud y la vida u orientación sexual (D).
+EXP: <b>Teoría.</b> El artículo 9 RGPD fija una <i>lista cerrada</i> de categorías especiales, cuyo tratamiento está prohibido salvo excepción: origen étnico o racial, opiniones políticas, <i>convicciones religiosas o filosóficas</i>, afiliación sindical, datos genéticos, biométricos dirigidos a identificar, salud, y vida u orientación sexual.
 
-La A, la B y la C son datos personales que merecen protección, e incluso pueden ser delicados, pero no están en la lista cerrada del artículo 9.
+<b>Por qué la D.</b> Las convicciones religiosas figuran en esa lista.
+
+<ul><li><b>A:</b> el DNI es dato personal, pero no categoría especial.</li><li><b>B:</b> la nota media tampoco está en la lista.</li><li><b>C:</b> el salario es delicado, pero no es categoría especial.</li></ul>
 
 ### 27
 Q: ¿Cuál es el contenido mínimo de la información básica (primera capa) del artículo 11.2 de la LO 3/2018?
@@ -16,9 +18,11 @@ B) Base jurídica, plazo de conservación y destinatarios.
 C) Identidad del delegado, base jurídica y finalidad.
 D) Finalidad, transferencias internacionales y plazo de conservación.
 ANS: A
-EXP: La primera capa exige la identidad del responsable (y de su representante, en su caso), la finalidad y la posibilidad de ejercer los derechos (A). Si se elaboran perfiles, también hay que indicarlo.
+EXP: <b>Teoría.</b> El artículo 11 LOPDGDD permite informar <i>por capas</i>. La <i>primera capa</i> (información básica) contiene: identidad del responsable (y representante), <i>finalidad</i> y <i>posibilidad de ejercer los derechos</i>; si se elaboran perfiles, también debe indicarse. El resto (base jurídica, DPD, plazos, destinatarios, transferencias) va en la segunda capa, accesible por un medio sencillo.
 
-La B, la C y la D mezclan elementos que pertenecen a la segunda capa: base jurídica, delegado, plazo, destinatarios y transferencias.
+<b>Por qué la A.</b> Responsable, finalidad y derechos.
+
+<ul><li><b>B:</b> base jurídica, plazo y destinatarios son de la segunda capa.</li><li><b>C:</b> el delegado y la base jurídica también.</li><li><b>D:</b> transferencias y plazo también.</li></ul>
 
 ### 28
 Q: Si los datos NO se han obtenido del propio afectado, la información básica debe incluir además:
@@ -27,9 +31,11 @@ B) El nombre del encargado del tratamiento.
 C) Las categorías de datos tratados y las fuentes de las que proceden.
 D) Una copia de los datos.
 ANS: C
-EXP: El artículo 11.3 añade las categorías de datos y las fuentes (C): quien no ha facilitado los datos necesita saber cuáles se tienen y de dónde han salido.
+EXP: <b>Teoría.</b> Cuando los datos <i>no se obtienen del afectado</i> (art. 11.3 LOPDGDD; art. 14 RGPD), la información básica añade las <i>categorías de datos</i> tratados y las <i>fuentes</i> de las que proceden: quien no ha facilitado los datos necesita saber cuáles se tienen y de dónde salieron.
 
-La A forma parte de la información restante. La B no se exige en la información básica. La D corresponde al derecho de acceso, que se ejerce a solicitud del interesado.
+<b>Por qué la C.</b> Categorías y fuentes son el añadido del 11.3.
+
+<ul><li><b>A:</b> plazo y base jurídica pertenecen a la segunda capa.</li><li><b>B:</b> el encargado no se exige en la información básica.</li><li><b>D:</b> la copia de los datos es objeto del derecho de acceso, a solicitud.</li></ul>
 
 ### 29
 Q: ¿En qué plazo debe responder el responsable a una solicitud de ejercicio de derechos?
@@ -38,9 +44,11 @@ B) Un mes, prorrogable otros dos meses en caso necesario.
 C) Dos meses, prorrogables otro mes.
 D) Tres meses.
 ANS: B
-EXP: El artículo 12.3 del RGPD fija un mes, con prórroga de dos meses según la complejidad y el número de solicitudes; la prórroga debe comunicarse dentro del primer mes (B).
+EXP: <b>Teoría.</b> Artículo 12.3 RGPD: el responsable responde a una solicitud de derechos en <i>un mes</i>, prorrogable <i>otros dos meses</i> según la complejidad y el número de solicitudes; la prórroga debe comunicarse dentro del primer mes, con sus motivos. Máximo total: tres meses.
 
-La A es el plazo para comunicar el delegado a la Agencia. La C invierte los términos. La D es el total máximo posible, no el plazo ordinario.
+<b>Por qué la B.</b> Un mes + dos de prórroga.
+
+<ul><li><b>A:</b> 10 días es el plazo para comunicar el nombramiento del DPD.</li><li><b>C:</b> invierte los términos.</li><li><b>D:</b> tres meses es el máximo con prórroga, no el plazo ordinario.</li></ul>
 
 ### 30
 Q: El ejercicio de los derechos del interesado es, como regla general:
@@ -49,9 +57,11 @@ B) Gratuito solo para los empleados públicos.
 C) Gratuito una vez al año.
 D) Gratuito, salvo solicitudes manifiestamente infundadas o excesivas.
 ANS: D
-EXP: Las actuaciones son gratuitas; si la solicitud es manifiestamente infundada o excesiva, el responsable puede cobrar un canon razonable o negarse, y le corresponde demostrarlo (D).
+EXP: <b>Teoría.</b> El ejercicio de los derechos es <i>gratuito</i>. Si la solicitud es <i>manifiestamente infundada o excesiva</i> (en especial, repetitiva), el responsable puede cobrar un canon razonable o negarse a actuar, y le corresponde demostrar ese carácter. El acceso se considera repetitivo si se ejerce más de una vez en seis meses sin causa legítima.
 
-La A y la B inventan condiciones. La C confunde la gratuidad con la regla del acceso repetitivo, que considera tal el ejercicio más de una vez en seis meses sin causa legítima.
+<b>Por qué la D.</b> Gratuito, salvo abuso demostrado.
+
+<ul><li><b>A:</b> no existe tarifa de la Agencia.</li><li><b>B:</b> la gratuidad no se limita a empleados públicos.</li><li><b>C:</b> confunde la gratuidad con la regla del acceso repetitivo.</li></ul>
 
 ### 31
 Q: ¿Cuándo puede considerarse repetitivo el ejercicio del derecho de acceso?
@@ -60,9 +70,11 @@ B) Cuando se ejerce más de una vez al año, en todo caso.
 C) Cuando se ejerce más de tres veces en la vida.
 D) Nunca.
 ANS: A
-EXP: El artículo 13.3 de la LO 3/2018 toma como referencia seis meses, salvo que exista causa legítima (A).
+EXP: <b>Teoría.</b> Artículo 13.3 LOPDGDD: el ejercicio del derecho de acceso <i>más de una vez en seis meses</i> puede considerarse repetitivo, <i>salvo causa legítima</i>. Entonces puede tratarse como excesivo (canon o negativa), pero es el responsable quien debe justificarlo.
 
-La B amplía el periodo y elimina la salvedad. La C no tiene base. La D desconoce esa regla. Consecuencia práctica: la segunda solicitud dentro del semestre puede tratarse como excesiva, aunque es el responsable quien debe justificarlo.
+<b>Por qué la A.</b> Seis meses, sin causa legítima.
+
+<ul><li><b>B:</b> amplía el periodo y elimina la salvedad.</li><li><b>C:</b> no tiene base normativa.</li><li><b>D:</b> desconoce el artículo 13.3.</li></ul>
 
 ### 32
 Q: Una universidad permite a cada estudiante consultar de forma permanente todos sus datos en un portal seguro. Respecto al derecho de acceso:
@@ -71,9 +83,11 @@ B) No influye: el derecho solo se satisface con una resolución.
 C) Se entiende otorgado si el sistema garantiza, de modo permanente, el acceso a la totalidad de los datos.
 D) Vulnera la minimización de datos.
 ANS: C
-EXP: El artículo 13.2 entiende otorgado el derecho mediante un acceso remoto, directo y seguro a la totalidad de los datos, de modo permanente; basta informar de cómo acceder (C).
+EXP: <b>Teoría.</b> Artículo 13.2 LOPDGDD: el derecho de acceso se <i>entiende otorgado</i> si el responsable facilita un sistema de <i>acceso remoto, directo y seguro</i> que garantice, de modo permanente, el acceso a la totalidad de los datos. Basta comunicar al interesado cómo acceder.
 
-La A impone una carga que la ley no prevé. La B ignora ese precepto. La D confunde los conceptos: facilitar a la persona sus propios datos no implica recoger más datos de los necesarios.
+<b>Por qué la C.</b> El portal permanente y completo satisface el derecho.
+
+<ul><li><b>A:</b> la ley no exige copia en papel adicional.</li><li><b>B:</b> ignora el artículo 13.2.</li><li><b>D:</b> dar a la persona sus propios datos no supone recoger más datos.</li></ul>
 
 ### 33
 Q: Un egresado pide que se suprima su expediente académico. La respuesta correcta es:
@@ -82,9 +96,11 @@ B) No procede, porque su conservación responde a obligaciones legales y al inte
 C) Procede, pero previo pago de un canon.
 D) No hay que contestar, porque la petición carece de fundamento.
 ANS: B
-EXP: El artículo 17.3 del RGPD exceptúa los tratamientos necesarios para una obligación legal o una misión de interés público, además de los fines de archivo (B).
+EXP: <b>Teoría.</b> El derecho de supresión (art. 17 RGPD) tiene <i>excepciones</i> (17.3): no procede cuando el tratamiento es necesario para cumplir una <i>obligación legal</i>, para una <i>misión de interés público</i>, para fines de archivo, investigación o estadística, o para reclamaciones. Una denegación debe ser motivada, en un mes, e informar de la posibilidad de reclamar.
 
-La A olvida esas excepciones. La C inventa un pago. La D vulnera el deber de responder: la denegación debe ser motivada, en un mes, e informar de la posibilidad de reclamar.
+<b>Por qué la B.</b> El expediente se conserva por obligación legal e interés público.
+
+<ul><li><b>A:</b> olvida las excepciones del 17.3.</li><li><b>C:</b> inventa un pago.</li><li><b>D:</b> siempre hay que responder, aunque sea denegando.</li></ul>
 
 ### 34
 Q: ¿En cuál de los siguientes supuestos procede la limitación del tratamiento?
@@ -93,9 +109,11 @@ B) Cuando el interesado quiere llevarse los datos a otro responsable.
 C) Cuando han transcurrido cinco años desde la recogida.
 D) Mientras el responsable verifica la exactitud de unos datos que el interesado impugna.
 ANS: D
-EXP: Es el primero de los cuatro supuestos del artículo 18 del RGPD (D). Los otros son la ilicitud con oposición a la supresión, la necesidad de los datos para reclamaciones y la verificación tras una oposición.
+EXP: <b>Teoría.</b> La <i>limitación</i> (art. 18 RGPD) congela el tratamiento en cuatro supuestos: mientras se verifica la <i>exactitud impugnada</i>; tratamiento ilícito si el interesado prefiere limitar a suprimir; datos que el responsable ya no necesita pero el interesado sí para reclamaciones; y mientras se verifica una oposición.
 
-La A no es un derecho ni una causa. La B describe la portabilidad. La C no figura en la norma.
+<b>Por qué la D.</b> La verificación de exactitud es el primer supuesto.
+
+<ul><li><b>A:</b> ahorrar espacio no es causa de limitación.</li><li><b>B:</b> llevarse los datos a otro responsable es la portabilidad.</li><li><b>C:</b> el transcurso de cinco años no figura en la norma.</li></ul>
 
 ### 35
 Q: ¿Qué dos condiciones acumulativas exige el derecho a la portabilidad?
@@ -104,9 +122,11 @@ B) Que se base en el interés público y que sea automatizado.
 C) Que los datos sean inexactos y se conserven en papel.
 D) Que haya un perjuicio y una resolución de la Agencia.
 ANS: A
-EXP: El artículo 20 del RGPD exige base de consentimiento o contrato y medios automatizados (A).
+EXP: <b>Teoría.</b> La <i>portabilidad</i> (art. 20 RGPD) permite recibir los propios datos en un formato estructurado, de uso común y lectura mecánica, y transmitirlos a otro responsable. Exige dos condiciones acumulativas: base de <i>consentimiento o contrato</i> y tratamiento por <i>medios automatizados</i>. No se aplica al interés público, por lo que tiene poco uso en una universidad pública.
 
-La B es la trampa principal: el interés público está expresamente excluido, por lo que la portabilidad tiene poco uso en una universidad pública. La C mezcla la rectificación con un soporte no automatizado. La D exige requisitos inexistentes.
+<b>Por qué la A.</b> Consentimiento o contrato + automatización.
+
+<ul><li><b>B:</b> el interés público está expresamente excluido.</li><li><b>C:</b> mezcla la rectificación con un soporte no automatizado.</li><li><b>D:</b> exige requisitos inexistentes.</li></ul>
 
 ### 36
 Q: El derecho de oposición del artículo 21 del RGPD puede ejercerse, por motivos relacionados con la situación particular del interesado, frente a tratamientos basados en:
@@ -115,9 +135,11 @@ B) Una obligación legal.
 C) El interés público o el interés legítimo.
 D) Cualquier base, sin excepción.
 ANS: C
-EXP: La oposición se refiere a las letras e) y f) del artículo 6.1 (C).
+EXP: <b>Teoría.</b> El derecho de <i>oposición</i> (art. 21 RGPD) se ejerce, por motivos de la situación particular, frente a tratamientos basados en las letras <i>e) interés público</i> y <i>f) interés legítimo</i>. El responsable debe dejar de tratar salvo motivos imperiosos. Frente a la mercadotecnia directa la oposición es <i>incondicionada</i>.
 
-En la A, lo que procede es retirar el consentimiento o resolver el contrato. En la B, la persona no puede oponerse a lo que impone la ley. La D generaliza sin base. Cuando se trata de mercadotecnia directa, la oposición no necesita motivos: es incondicionada.
+<b>Por qué la C.</b> Interés público o legítimo.
+
+<ul><li><b>A:</b> con consentimiento se retira; con contrato se resuelve.</li><li><b>B:</b> no cabe oponerse a lo que impone la ley.</li><li><b>D:</b> no procede frente a cualquier base.</li></ul>
 
 ### 37
 Q: Una beca se deniega de forma automática, sin intervención humana, a partir de un perfil elaborado por un programa. ¿Qué derecho resulta especialmente afectado?
@@ -126,9 +148,11 @@ B) El derecho a no ser objeto de una decisión basada únicamente en el tratamie
 C) El derecho de rectificación en Internet.
 D) El derecho a la neutralidad de Internet.
 ANS: B
-EXP: El artículo 22 del RGPD protege frente a decisiones únicamente automatizadas con efectos jurídicos o similares, salvo contrato, autorización legal o consentimiento explícito (B).
+EXP: <b>Teoría.</b> Artículo 22 RGPD: derecho a no ser objeto de una decisión basada <i>únicamente</i> en el tratamiento automatizado, incluida la elaboración de perfiles, que produzca efectos jurídicos o afecte significativamente. Excepciones: contrato, autorización legal o consentimiento explícito, con garantías como la intervención humana.
 
-La A consiste en recibir los propios datos en un formato utilizable. La C y la D son derechos del Título X, relativos a las publicaciones y a los proveedores de acceso.
+<b>Por qué la B.</b> Denegar una beca sin intervención humana es una decisión automatizada con efectos jurídicos.
+
+<ul><li><b>A:</b> la portabilidad es recibir y transmitir los propios datos.</li><li><b>C:</b> la rectificación en Internet es un derecho digital sobre publicaciones.</li><li><b>D:</b> la neutralidad de Internet se refiere a los proveedores de acceso.</li></ul>
 
 ### 38
 Q: ¿Puede pedirse información adicional al solicitante de un derecho?
@@ -137,9 +161,11 @@ B) Sí, siempre hay que exigir una copia del DNI compulsada.
 C) Sí, pero solo si la solicitud se presenta por medios electrónicos.
 D) Sí, cuando existan dudas razonables sobre su identidad.
 ANS: D
-EXP: El artículo 12.6 del RGPD permite pedir la información necesaria para confirmar la identidad si hay dudas razonables (D).
+EXP: <b>Teoría.</b> Artículo 12.6 RGPD: si hay <i>dudas razonables</i> sobre la identidad de quien ejerce un derecho, el responsable puede pedir la información adicional necesaria para confirmarla. Es una posibilidad, no una obligación, y debe respetar la minimización: si la persona ya está identificada (p. ej., con su usuario), no hay que pedir más.
 
-La A impediría evitar suplantaciones. La B convierte en obligación general lo que es una posibilidad, y además pediría más datos de los necesarios cuando la persona ya está identificada, por ejemplo con su usuario. La C añade un requisito inexistente.
+<b>Por qué la D.</b> Solo ante dudas razonables sobre la identidad.
+
+<ul><li><b>A:</b> impediría evitar suplantaciones.</li><li><b>B:</b> convierte una posibilidad en exigencia general y pide datos de más.</li><li><b>C:</b> el canal de presentación no es la condición.</li></ul>
 
 ### 39
 Q: ¿Durante cuánto tiempo pueden conservarse, como máximo, las imágenes de videovigilancia, salvo que acrediten un acto ilícito?
@@ -148,9 +174,11 @@ B) Un mes.
 C) Seis meses.
 D) Un año.
 ANS: B
-EXP: El artículo 22.3 ordena suprimirlas en el plazo máximo de un mes desde su captación (B).
+EXP: <b>Teoría.</b> Videovigilancia (art. 22 LOPDGDD): las imágenes se <i>suprimen en un mes</i> como máximo desde su captación, salvo que acrediten un acto ilícito; en ese caso se ponen a disposición de la autoridad en <i>72 horas</i>. Tras el mes no hay bloqueo: se borran.
 
-La A es el plazo para poner a disposición de la autoridad las imágenes que acreditan un ilícito: es el distractor clásico. La C y la D no figuran en el precepto. Transcurrido el mes, se suprimen sin bloqueo, porque la obligación del artículo 32 no se aplica.
+<b>Por qué la B.</b> Un mes.
+
+<ul><li><b>A:</b> 72 horas es el plazo para entregar las imágenes de un ilícito.</li><li><b>C:</b> seis meses no figura en el precepto.</li><li><b>D:</b> un año tampoco.</li></ul>
 
 ### 40
 Q: En la videovigilancia, el deber de información se cumple:
@@ -159,9 +187,11 @@ B) Solo con una comunicación individual a cada visitante.
 C) Con la publicación en el boletín oficial.
 D) No hay deber de informar por razones de seguridad.
 ANS: A
-EXP: El artículo 22.4 lo considera cumplido con un dispositivo informativo suficientemente visible, que puede incluir un código o una dirección de Internet (A).
+EXP: <b>Teoría.</b> Artículo 22.4 LOPDGDD: el deber de informar en videovigilancia se cumple con un <i>dispositivo informativo visible</i> que identifique, al menos, el tratamiento, el responsable y la posibilidad de ejercer los derechos; puede incluir un código o una dirección de Internet con el resto. La finalidad de seguridad legitima el tratamiento pero no exime de informar.
 
-La B sería impracticable. La C no está prevista. La D es falsa: la finalidad de seguridad legitima el tratamiento, pero no exime de informar. Si las cámaras controlan al personal, se aplica además el artículo 89.
+<b>Por qué la A.</b> Basta un cartel visible con esos mínimos.
+
+<ul><li><b>B:</b> la comunicación individual sería impracticable y no se exige.</li><li><b>C:</b> no está prevista la publicación en boletín.</li><li><b>D:</b> la seguridad no exime del deber de informar.</li></ul>
 
 ### 41
 Q: Según el artículo 19 de la LO 3/2018, el tratamiento de los datos de contacto profesional de quien trabaja en una empresa:
@@ -170,9 +200,11 @@ B) Se considera una categoría especial de datos.
 C) Queda fuera de la ley, porque son datos de una persona jurídica.
 D) Se presume amparado en el interés legítimo, si se limita a la localización profesional y a mantener relaciones con la entidad.
 ANS: D
-EXP: Es una presunción que admite prueba en contrario y exige ambas condiciones: datos necesarios para la localización profesional y finalidad de relación con la entidad (D).
+EXP: <b>Teoría.</b> Artículo 19 LOPDGDD: se <i>presume</i> amparado en el interés legítimo el tratamiento de los datos de contacto profesional (y de empresarios individuales) si se limita a los necesarios para la <i>localización profesional</i> y la finalidad es mantener relaciones con la entidad. Es presunción que admite prueba en contrario.
 
-La A ignora la presunción. La B no responde al artículo 9 del RGPD. La C es errónea: el teléfono o el correo nominativo de una persona son datos personales, aunque los use en su trabajo.
+<b>Por qué la D.</b> Presunción de interés legítimo con esas dos condiciones.
+
+<ul><li><b>A:</b> ignora la presunción legal.</li><li><b>B:</b> no son categoría especial del artículo 9.</li><li><b>C:</b> el correo o el teléfono nominativo de una persona son datos personales.</li></ul>
 
 ### 42
 Q: En la función estadística pública, los datos de las categorías especiales:
@@ -181,9 +213,11 @@ B) No pueden recogerse nunca.
 C) Son de aportación estrictamente voluntaria y requieren consentimiento expreso.
 D) Pueden recogerse si lo autoriza el Rector o Rectora.
 ANS: C
-EXP: El artículo 25 de la LO 3/2018, conforme a la Ley 12/1989, los declara de aportación voluntaria y previo consentimiento expreso (C).
+EXP: <b>Teoría.</b> Artículo 25 LOPDGDD (función estadística pública): se rige por la Ley 12/1989. Los datos de <i>categorías especiales</i> son de aportación <i>estrictamente voluntaria</i> y solo se recogen con <i>consentimiento expreso</i> de los afectados.
 
-La A es la regla general de muchas estadísticas oficiales, pero no para estos datos. La B exagera. La D introduce una autoridad ajena a la función estadística pública.
+<b>Por qué la C.</b> Voluntaria y con consentimiento expreso.
+
+<ul><li><b>A:</b> la obligatoriedad es la regla de otros datos estadísticos, no de estos.</li><li><b>B:</b> sí pueden recogerse, con consentimiento.</li><li><b>D:</b> el Rector o Rectora no es autoridad estadística.</li></ul>
 
 ### 43
 Q: El bloqueo de los datos consiste en:
@@ -192,9 +226,11 @@ B) Su destrucción inmediata e irreversible.
 C) Su cifrado para que solo los consulte la dirección.
 D) Su publicación con acceso restringido.
 ANS: A
-EXP: Lo define el artículo 32.2. Los datos no pueden ni visualizarse, salvo para exigir responsabilidades y durante el plazo de prescripción (A).
+EXP: <b>Teoría.</b> El <i>bloqueo</i> (art. 32 LOPDGDD) es una figura española: al rectificar o suprimir, los datos se <i>identifican y reservan</i>, con medidas que impidan su tratamiento, incluida la visualización, salvo su puesta a disposición de jueces, Ministerio Fiscal y Administraciones competentes para exigir responsabilidades, durante su plazo de prescripción. Después se destruyen.
 
-La B es lo que sucede al terminar el bloqueo. La C permitiría a la dirección usar los datos, lo que está prohibido. La D es incompatible con la reserva. Es una figura propia del Derecho español.
+<b>Por qué la A.</b> Reproduce la definición del artículo 32.2.
+
+<ul><li><b>B:</b> la destrucción ocurre al terminar el bloqueo.</li><li><b>C:</b> la dirección tampoco puede usarlos.</li><li><b>D:</b> publicarlos es incompatible con la reserva.</li></ul>
 
 ### 44
 Q: ¿Cuál es la diferencia esencial entre limitación y bloqueo?
@@ -203,9 +239,11 @@ B) La limitación es un derecho que solicita el interesado; el bloqueo, una obli
 C) La limitación es definitiva y el bloqueo, temporal, sin plazo.
 D) La limitación solo la decide un juez.
 ANS: B
-EXP: La limitación (art. 18 RGPD) la pide el interesado en cuatro supuestos; el bloqueo (art. 32 LOPDGDD) opera por obligación legal (B).
+EXP: <b>Teoría.</b> <i>Limitación</i> (art. 18 RGPD): derecho que solicita el interesado en cuatro supuestos. <i>Bloqueo</i> (art. 32 LOPDGDD): obligación del responsable cuando rectifica o suprime, que dura lo que la prescripción de las responsabilidades. Ambos son temporales.
 
-La A ignora que tienen régimen y finalidad distintos. La C es errónea: ambos son temporales, y el bloqueo dura lo que la prescripción de las responsabilidades. La D es falsa, porque la limitación se solicita al responsable.
+<b>Por qué la B.</b> Derecho a instancia del interesado frente a obligación legal del responsable.
+
+<ul><li><b>A:</b> tienen régimen y finalidad distintos.</li><li><b>C:</b> ambos son temporales; el bloqueo dura hasta la prescripción.</li><li><b>D:</b> la limitación se pide al responsable, no a un juez.</li></ul>
 
 ### 45
 Q: ¿En cuál de los siguientes tratamientos NO se aplica la obligación de bloqueo?
@@ -214,9 +252,11 @@ B) En la videovigilancia.
 C) En las nóminas.
 D) En las encuestas identificadas.
 ANS: B
-EXP: El artículo 22.3 excluye del bloqueo las imágenes de videovigilancia (B). La otra excepción expresa es la del artículo 21.2, cuando no se concluye una operación mercantil.
+EXP: <b>Teoría.</b> Regla general: al rectificar o suprimir, los datos se <i>bloquean</i> hasta que prescriban las responsabilidades (suprimir no es borrar en el acto). Excepciones expresas: <i>videovigilancia</i> (art. 22.3), cuyas imágenes se borran sin bloqueo, y el artículo 21.2, si no se concluye una operación mercantil.
 
-La A, la C y la D se rigen por la regla general: al rectificar o suprimir, los datos se bloquean hasta que prescriban las responsabilidades. Suprimir no equivale a borrar en el acto.
+<b>Por qué la B.</b> La videovigilancia está excluida del bloqueo.
+
+<ul><li><b>A:</b> los expedientes siguen la regla general.</li><li><b>C:</b> las nóminas también.</li><li><b>D:</b> las encuestas identificadas también.</li></ul>
 
 ### 46
 Q: El contrato entre el responsable y el encargado del tratamiento:
@@ -225,9 +265,11 @@ B) Solo es necesario si hay transferencia internacional.
 C) Lo redacta la Agencia Española de Protección de Datos.
 D) Debe constar por escrito, incluso en formato electrónico, con el contenido del artículo 28.3 del RGPD.
 ANS: D
-EXP: Debe constar por escrito, también electrónico, y fijar objeto, duración, naturaleza, finalidad, datos, interesados y obligaciones del encargado (D).
+EXP: <b>Teoría.</b> El encargo de tratamiento (art. 28.3 RGPD) se formaliza en un <i>contrato u otro acto jurídico por escrito</i>, también electrónico, que fija objeto, duración, naturaleza, finalidad, tipo de datos, categorías de interesados y obligaciones del encargado (instrucciones, confidencialidad, seguridad, subencargos, devolución o destrucción). Encargar sin contrato escrito es infracción grave.
 
-La A es insuficiente: encargar sin contrato escrito es infracción grave. La B lo restringe sin base. La C es falsa, aunque la Agencia ofrece orientaciones y puede adoptar cláusulas tipo.
+<b>Por qué la D.</b> Por escrito, con el contenido del 28.3.
+
+<ul><li><b>A:</b> el contrato verbal no basta.</li><li><b>B:</b> se exige siempre, haya o no transferencia.</li><li><b>C:</b> lo firman las partes; la AEPD solo ofrece orientaciones y cláusulas tipo.</li></ul>
 
 ### 47
 Q: ¿Puede un encargado recurrir a otro encargado?
@@ -236,9 +278,11 @@ B) Sí, libremente.
 C) No, nunca.
 D) Sí, si informa a los interesados.
 ANS: A
-EXP: El artículo 28.2 del RGPD exige autorización previa por escrito, específica o general (A).
+EXP: <b>Teoría.</b> Subencargo (art. 28.2 RGPD): el encargado solo puede recurrir a otro encargado con <i>autorización previa por escrito del responsable</i>, específica o general; si es general, debe informar de los cambios para que el responsable pueda oponerse. Subcontratar sin autorización es infracción grave (art. 73 LOPDGDD).
 
-La B es infracción grave según el artículo 73. La C exagera: la subcontratación es posible. La D cambia el destinatario del aviso: quien debe autorizar es el responsable, que es quien decide en manos de quién quedan los datos.
+<b>Por qué la A.</b> Autorización previa escrita del responsable.
+
+<ul><li><b>B:</b> no es libre: sin autorización es infracción grave.</li><li><b>C:</b> la subcontratación sí es posible.</li><li><b>D:</b> quien autoriza es el responsable, no los interesados.</li></ul>
 
 ### 48
 Q: Una empresa contratada como encargada utiliza los datos de los estudiantes para su propia publicidad. Según la normativa:
@@ -247,9 +291,11 @@ B) Pasa a ser delegada de protección de datos.
 C) Pasa a ser considerada responsable de ese tratamiento.
 D) No incurre en infracción si los datos son públicos.
 ANS: C
-EXP: Quien usa los datos para sus propias finalidades determina los fines y, por tanto, es responsable (art. 33.2 LOPDGDD y art. 28.10 RGPD). La correcta es la C.
+EXP: <b>Teoría.</b> La calificación depende de los hechos, no del nombre del contrato: si un encargado usa los datos para <i>sus propias finalidades</i>, determina fines y medios y pasa a ser <i>responsable</i> de ese tratamiento (art. 28.10 RGPD y art. 33.2 LOPDGDD), con todas sus obligaciones y responsabilidades.
 
-La A da más valor al nombre del contrato que a los hechos. La B confunde una figura de supervisión con una infracción. La D es falsa: la accesibilidad de un dato no autoriza cualquier uso.
+<b>Por qué la C.</b> Al usar los datos para su publicidad, actúa como responsable.
+
+<ul><li><b>A:</b> prima el nombre del contrato sobre la conducta real.</li><li><b>B:</b> el DPD es una figura de supervisión, no una consecuencia del incumplimiento.</li><li><b>D:</b> que un dato sea accesible no autoriza cualquier uso.</li></ul>
 
 ### 49
 Q: El registro de actividades de tratamiento:
@@ -258,9 +304,11 @@ B) Solo lo llevan las empresas de más de 1.000 personas.
 C) Lo custodia el Ministerio de Justicia.
 D) Es un documento interno que se pone a disposición de la autoridad de control cuando lo solicita.
 ANS: D
-EXP: El artículo 30 del RGPD lo configura como un registro interno, por escrito, a disposición de la autoridad (D).
+EXP: <b>Teoría.</b> El <i>registro de actividades de tratamiento</i> (art. 30 RGPD) es un documento <i>interno</i>, por escrito, que se pone a disposición de la autoridad de control cuando lo solicita. Sustituye a la antigua inscripción de ficheros. Excepción, con matices, para organizaciones de menos de 250 empleados. En el sector público se publica además un inventario (art. 31 LOPDGDD).
 
-La A corresponde a la antigua inscripción de ficheros, ya desaparecida. La B cambia el umbral: la excepción se refiere a organizaciones de menos de 250 personas, con matices. La C no tiene base. En el sector público se publica, además, un inventario.
+<b>Por qué la D.</b> Interno y a disposición de la autoridad.
+
+<ul><li><b>A:</b> la inscripción en la Agencia desapareció.</li><li><b>B:</b> el umbral de la excepción es 250, no 1.000.</li><li><b>C:</b> el Ministerio de Justicia no custodia nada aquí.</li></ul>
 
 ### 50
 Q: ¿Qué elemento debe constar en el inventario público de una universidad pública y no exige el artículo 30 del RGPD?
@@ -269,6 +317,8 @@ B) La base legal.
 C) Las categorías de datos.
 D) Los destinatarios.
 ANS: B
-EXP: El artículo 31.2 de la LO 3/2018 obliga a los sujetos del artículo 77.1 a publicar un inventario con la información del artículo 30 del RGPD y su base legal (B).
+EXP: <b>Teoría.</b> Artículo 31.2 LOPDGDD: los sujetos del artículo 77.1 (entre ellos, las universidades públicas) publican por medios electrónicos un <i>inventario</i> de actividades con la información del artículo 30 RGPD <i>y su base legal</i>. El artículo 30 ya exige fines, categorías de interesados y de datos, destinatarios, transferencias, plazos y medidas de seguridad.
 
-La A, la C y la D ya forman parte del contenido del registro según el RGPD. La publicación del inventario es una exigencia de transparencia propia de la ley española.
+<b>Por qué la B.</b> La base legal es el añadido español.
+
+<ul><li><b>A:</b> los fines ya figuran en el artículo 30.</li><li><b>C:</b> las categorías de datos también.</li><li><b>D:</b> los destinatarios también.</li></ul>

@@ -5,8 +5,13 @@ B) Hasta 2025-26
 C) Hasta 2027-28
 D) Hasta 2024-25
 ANS: A
-EXP: Graduación incluye a quien termina en el tiempo previsto o con un curso más: X + n = 2022 + 4, es decir, hasta 2026-27 (A).
-2025-26 (B) es el límite de la tasa de idoneidad (X + n − 1); 2027-28 (C) añade dos cursos; 2024-25 (D) es anterior al final teórico.
+EXP: <b>Teoría.</b> Con un plan de n cursos y la cohorte X: el límite de la idoneidad es X + n − 1 y el de la <i>graduación</i> es <i>X + n</i> (en tiempo o con un curso más).
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>n = 4; cursos: 2022-23, 2023-24, 2024-25 y 2025-26 (fin teórico).</li><li>Graduación: un curso más, hasta 2026-27.</li></ol>
+
+<ul><li><b>B:</b> 2025-26 es el límite de la idoneidad.</li><li><b>C:</b> 2027-28 añade dos cursos.</li><li><b>D:</b> 2024-25 es anterior al final teórico.</li></ul>
 
 ### 277
 Q: Una persona graduada se matriculó en total de 264 créditos para superar los 240 del plan. ¿Cuál es su tasa de eficiencia?
@@ -15,8 +20,13 @@ B) 90,9 %
 C) 100,0 %
 D) 9,1 %
 ANS: B
-EXP: Eficiencia = créditos del plan / créditos matriculados × 100 = 240 / 264 = 90,9 % (B).
-110 % (A) invierte el cociente; 100 % (C) exigiría no repetir ningún crédito; 9,1 % (D) es la parte de créditos repetidos.
+EXP: <b>Teoría.</b> Eficiencia = créditos que exige el plan / créditos realmente matriculados × 100. Vale el 100 % si no se repite nada y baja con cada crédito matriculado de más.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Eficiencia = 240 / 264 = 0,909, es decir, el 90,9 %.</li><li>Lectura: matriculó 24 créditos de más (264 − 240).</li></ol>
+
+<ul><li><b>A:</b> invierte el cociente (264 / 240).</li><li><b>C:</b> 100 % exigiría no repetir ningún crédito.</li><li><b>D:</b> 9,1 % es la parte de créditos repetidos, el complementario.</li></ul>
 
 ### 278
 Q: ¿Dónde responde el estudiantado las encuestas de evaluación docente de la UV?
@@ -25,8 +35,11 @@ B) En la sede electrónica ENTREU.
 C) En línea, en la Secretaría Virtual, tras el anuncio en Aula Virtual.
 D) Por correo electrónico al profesorado.
 ANS: C
-EXP: Las encuestas docentes se responden en línea en la Secretaría Virtual, y el anuncio se hace por Aula Virtual (C).
-No se responden en papel (A), ENTREU (B) es la sede de los escritos formales y el correo al profesorado (D) rompería el anonimato.
+EXP: <b>Teoría.</b> Canales de RE3: la encuesta se <i>anuncia por Aula Virtual</i> y se <i>responde en línea en la Secretaría Virtual</i>. Las encuestas de satisfacción del profesorado y del PTGAS (RE2) se pasan por Aula Virtual; ENTREU es la sede electrónica para escritos formales (SG4).
+
+<b>Por qué la C.</b> Se responde en la Secretaría Virtual, tras el anuncio en Aula Virtual.
+
+<ul><li><b>A:</b> no se responde en papel.</li><li><b>B:</b> ENTREU es la sede de los escritos formales.</li><li><b>D:</b> el correo al profesorado rompería el anonimato.</li></ul>
 
 ### 279
 Q: ¿Qué afirmación sobre la tasa de matriculación (ocupación) es correcta?
@@ -35,8 +48,11 @@ B) Mide los créditos superados sobre los matriculados.
 C) Se calcula sobre los titulados de la cohorte.
 D) Responde a la pregunta «¿se llenan las plazas?» y puede pasar del 100 %.
 ANS: D
-EXP: Divide los matriculados de nuevo ingreso entre las plazas ofertadas; si se matricula más gente que plazas, supera el 100 % (D).
-No tiene un techo del 50 % (A); la (B) es la tasa de rendimiento; la (C) confunde con las tasas de cohorte.
+EXP: <b>Teoría.</b> Tasa de matriculación u ocupación = matriculados de nuevo ingreso / plazas ofertadas × 100. Responde a «¿se llenan las plazas?» y <i>puede pasar del 100 %</i> si se matricula más gente que plazas. Es un indicador de acceso, no de rendimiento ni de cohorte.
+
+<b>Por qué la D.</b> Recoge su significado y que puede superar el 100 %.
+
+<ul><li><b>A:</b> no tiene un techo del 50 %.</li><li><b>B:</b> superados entre matriculados es la tasa de rendimiento.</li><li><b>C:</b> los titulados de la cohorte se usan en idoneidad y graduación.</li></ul>
 
 ### 280
 Q: Según el temario, ¿con qué tres referencias se compara un indicador para interpretarlo?
@@ -45,8 +61,11 @@ B) Con el presupuesto, el personal y la plantilla.
 C) Solo con la media de la universidad.
 D) Con otras universidades de un ranking.
 ANS: A
-EXP: Un número aislado dice poco: se compara con su serie, con un referente externo y con el objetivo de la memoria o de calidad (A).
-Las opciones (B), (C) y (D) son incompletas o ajenas a lo que propone el temario.
+EXP: <b>Teoría.</b> Un número aislado dice poco. Para interpretarlo, cada indicador se compara con (1) <i>su propia evolución</i> (cursos anteriores del título), (2) <i>un referente externo</i> (media del centro, de la UV o de la rama) y (3) <i>el objetivo</i> (memoria de verificación u objetivos de calidad). Ejemplo: un 76 % puede ser una mejora frente a la serie y a la vez quedar por debajo de la media y del objetivo.
+
+<b>Por qué la A.</b> Son las tres comparaciones.
+
+<ul><li><b>B:</b> presupuesto y plantilla no son referencias de comparación.</li><li><b>C:</b> la media de la UV es solo una de las tres.</li><li><b>D:</b> los rankings no se usan.</li></ul>
 
 ### 281
 Q: ¿Por qué debe interpretarse con cautela la tasa de graduación calculada sobre las cohortes más recientes?
@@ -55,8 +74,11 @@ B) Porque esas cohortes aún no han agotado el plazo de n + 1 años y la tasa es
 C) Porque el SIIU no la publica.
 D) Porque cambia la fórmula cada año.
 ANS: B
-EXP: Para una cohorte que aún no ha cumplido n + 1 años, la tasa todavía no es definitiva (B).
-Los datos son propios (A), el sistema sí la publica (C) y la fórmula es estable (D).
+EXP: <b>Teoría.</b> La graduación de la cohorte X solo es definitiva cuando han pasado n + 1 cursos. Para cohortes más recientes, la tasa está <i>incompleta</i>: aún hay personas que pueden titularse dentro del plazo. Por eso no se puede calcular todavía la graduación de quien entró el año pasado.
+
+<b>Por qué la B.</b> Esas cohortes aún no han agotado el plazo de n + 1 años.
+
+<ul><li><b>A:</b> los datos son de la propia universidad.</li><li><b>C:</b> el SIIU sí define y publica la tasa.</li><li><b>D:</b> la fórmula es estable.</li></ul>
 
 ### 282
 Q: ¿Cuál de los siguientes es un indicador de personal que se cita en el SAIQ para describir al profesorado de un título?
@@ -65,8 +87,11 @@ B) Tasa de abandono
 C) Porcentaje de profesorado doctor y número de sexenios
 D) Nota de corte
 ANS: C
-EXP: Entre los indicadores de RH figuran el porcentaje de doctores y los sexenios, quinquenios o trienios (C).
-Éxito (A) y abandono (B) son de resultado académico; la nota de corte (D) es de entrada.
+EXP: <b>Teoría.</b> El SAIQ recoge indicadores de la plantilla: <i>porcentaje de PDI doctor</i>, porcentaje de PDI a tiempo completo, <i>sexenios</i> (evaluación positiva de la investigación), quinquenios (méritos docentes) y trienios (antigüedad). Se distinguen de los indicadores académicos (éxito, abandono…) y de los de acceso (nota de corte).
+
+<b>Por qué la C.</b> Porcentaje de doctores y sexenios son indicadores de personal.
+
+<ul><li><b>A:</b> la tasa de éxito es de rendimiento académico.</li><li><b>B:</b> la tasa de abandono es de resultado académico.</li><li><b>D:</b> la nota de corte es de acceso, es decir, de entrada.</li></ul>
 
 ### 283
 Q: Entre los indicadores de personal del SAIQ, ¿qué reconoce, respectivamente, un sexenio y un quinquenio?
@@ -75,8 +100,11 @@ B) Los méritos docentes y la antigüedad.
 C) La docencia y la investigación.
 D) La evaluación positiva de la investigación y los méritos docentes.
 ANS: D
-EXP: El temario identifica los sexenios con la evaluación positiva de la investigación, los quinquenios con los méritos docentes y los trienios con la antigüedad (D).
-La (A) confunde con los trienios; la (B) y la (C) invierten o mezclan los conceptos.
+EXP: <b>Teoría.</b> Indicadores de personal y su significado: <i>sexenio</i>, evaluación positiva de la investigación; <i>quinquenio</i>, méritos docentes; <i>trienio</i>, antigüedad. Regla para recordarlo: sexenio va con investigación, quinquenio con docencia y trienio con tiempo.
+
+<b>Por qué la D.</b> Sexenio = investigación; quinquenio = docencia.
+
+<ul><li><b>A:</b> la antigüedad es el trienio.</li><li><b>B:</b> mezcla los conceptos.</li><li><b>C:</b> invierte los conceptos.</li></ul>
 
 ### 284
 Q: ¿Cuál de las siguientes NO figura entre las funciones de las encuestas de satisfacción en el SAIQ?
@@ -85,8 +113,11 @@ B) Dar voz a los grupos de interés.
 C) Detectar problemas y puntos fuertes.
 D) Aportar evidencias para los informes de evaluación.
 ANS: A
-EXP: Las encuestas complementan los indicadores objetivos, no los sustituyen (A).
-Dar voz a los grupos (B), detectar problemas (C) y aportar evidencias (D) sí son funciones de las encuestas.
+EXP: <b>Teoría.</b> Las encuestas <i>completan</i> los indicadores de gestión: estos dicen qué ocurre y las encuestas cómo se vive. Sus funciones son diagnóstico, participación (dar voz), evidencia, seguimiento, rendición de cuentas y evaluación del profesorado. Juntas permiten la triangulación; ninguna sustituye a la otra.
+
+<b>Por qué la A.</b> Sustituir a los indicadores no es una función: los complementan.
+
+<ul><li><b>B:</b> dar voz a los grupos de interés sí es una función.</li><li><b>C:</b> detectar problemas y puntos fuertes sí es una función.</li><li><b>D:</b> aportar evidencias sí es una función.</li></ul>
 
 ### 285
 Q: En el procedimiento RE3, ¿en qué plazo reciben los departamentos los resultados de la encuesta de evaluación docente?
@@ -95,8 +126,11 @@ B) 15 días
 C) 6 meses
 D) Un año
 ANS: C
-EXP: Los departamentos reciben sus resultados en un plazo de 6 meses, mientras que el profesorado recibe los suyos en 2 meses desde el cierre de las actas (C).
-2 meses (A) es el plazo de entrega al profesorado; 15 días (B), el plazo para formular alegaciones; un año (D) no figura en el procedimiento.
+EXP: <b>Teoría.</b> Plazos de resultados de RE3: profesorado, <i>2 meses</i> desde el cierre de actas; alegaciones, <i>15 días</i>; departamentos, <i>6 meses</i>. Los agregados por titulación se publican en la web del título.
+
+<b>Por qué la C.</b> Los departamentos los reciben en 6 meses.
+
+<ul><li><b>A:</b> 2 meses es el plazo del profesorado.</li><li><b>B:</b> 15 días es el plazo de alegaciones.</li><li><b>D:</b> un año no figura en el procedimiento.</li></ul>
 
 ### 286
 Q: En una pregunta de escala 1–5, el 45 % responde 1 y el 45 % responde 5. ¿Qué fenómeno muestra?
@@ -105,8 +139,11 @@ B) Efecto techo
 C) Polarización de las respuestas
 D) Ausencia de respuesta
 ANS: C
-EXP: La media (≈3) esconde dos bloques opuestos: es una distribución polarizada (C).
-No hay consenso (A), no se concentra en el máximo (B) y sí hay respuestas (D).
+EXP: <b>Teoría.</b> La media sola puede engañar. Si las respuestas se concentran en los extremos (1 y 5) y casi no hay valores centrales, la distribución está <i>polarizada</i>: la media sale en torno a 3 y aparenta neutralidad, pero hay dos bloques opuestos (quizá dos grupos o dos equipos docentes). Por eso el informe debe acompañar la media con la distribución o la desviación típica.
+
+<b>Por qué la C.</b> El 45 % en 1 y el 45 % en 5 es polarización.
+
+<ul><li><b>A:</b> con dos bloques opuestos no hay consenso.</li><li><b>B:</b> efecto techo sería concentrarse en el máximo.</li><li><b>D:</b> sí hay respuestas.</li></ul>
 
 ### 287
 Q: Según el procedimiento RE3, ¿cuándo NO se considera válida la encuesta de evaluación docente de un profesor en un grupo?
@@ -115,8 +152,11 @@ B) Cuando la imparte en el segundo cuatrimestre.
 C) Cuando el grupo tiene más de 100 estudiantes.
 D) Cuando el profesor tiene asignadas menos de 10 horas en el grupo al cerrar el POD.
 ANS: D
-EXP: Se exige un mínimo de 10 horas asignadas en el grupo al cierre del POD; con menos, la encuesta no es válida (D).
-La nota del grupo (A), el cuatrimestre (B) y el tamaño (C) no invalidan la encuesta.
+EXP: <b>Teoría.</b> RE3 evalúa al PDI que imparte <i>10 horas o más en el grupo</i>. Si al cerrar el plan de ordenación docente (POD) resulta que tenía <i>menos de 10 horas</i> asignadas, su encuesta <i>no es válida</i>. También se exige un 20 % de participación y al menos 5 encuestas.
+
+<b>Por qué la D.</b> Menos de 10 horas al cierre del POD invalida la encuesta.
+
+<ul><li><b>A:</b> la nota del grupo no invalida la encuesta.</li><li><b>B:</b> el cuatrimestre no invalida la encuesta.</li><li><b>C:</b> el tamaño del grupo no invalida la encuesta.</li></ul>
 
 ### 288
 Q: ¿Cuántos modelos de cuestionario de evaluación docente distingue el procedimiento RE3?
@@ -125,8 +165,11 @@ B) Dos: grado y máster
 C) Tres: teoría y prácticas, prácticas externas, y TFG o TFM
 D) Cuatro: uno por curso
 ANS: C
-EXP: RE3 tiene modelos distintos para la docencia de teoría y prácticas, las prácticas externas y los trabajos fin de estudios (C).
-No hay un modelo único (A), ni se distinguen por nivel (B) o por curso (D).
+EXP: <b>Teoría.</b> RE3 distingue <i>tres modelos de cuestionario</i>, porque cada tipo de docencia se valora con ítems distintos: (1) docencia de teoría y prácticas; (2) tutorización de prácticas externas; (3) dirección de TFG y TFM.
+
+<b>Por qué la C.</b> Son los tres modelos.
+
+<ul><li><b>A:</b> no hay un modelo único.</li><li><b>B:</b> no se distinguen por grado y máster.</li><li><b>D:</b> no hay uno por curso.</li></ul>
 
 ### 289
 Q: Cuando el profesorado cambia las fechas propuestas para la encuesta docente, ¿durante cuánto tiempo debe estar abierta la encuesta?
@@ -135,8 +178,11 @@ B) Exactamente dos semanas
 C) Un mínimo de dos meses
 D) Hasta el cierre de las actas, sin límite
 ANS: A
-EXP: El nuevo periodo debe ser lectivo, con al menos el 70 % de la docencia impartida, y la encuesta debe estar abierta entre una y seis semanas (A).
-Las opciones (B), (C) y (D) no coinciden con los límites del procedimiento RE3.
+EXP: <b>Teoría.</b> Condiciones para cambiar las fechas de la encuesta docente: periodo lectivo, al menos el 70 % de la docencia impartida y encuesta abierta <i>entre una y seis semanas</i>. El mínimo da tiempo a responder; el máximo evita que se alargue hasta el final del curso.
+
+<b>Por qué la A.</b> Entre una y seis semanas.
+
+<ul><li><b>B:</b> no se exige una duración exacta.</li><li><b>C:</b> dos meses excede el máximo.</li><li><b>D:</b> sí hay un límite de seis semanas.</li></ul>
 
 ### 290
 Q: En el grupo A de una asignatura hay 60 matriculados y responden 18; en el grupo B hay 25 y responden 15. ¿Qué afirmación es correcta?
@@ -145,8 +191,13 @@ B) El grupo A tiene una tasa de respuesta del 30 % y el B del 60 %.
 C) El grupo A tiene más representatividad porque tiene más respuestas.
 D) La tasa conjunta es del 45 %.
 ANS: B
-EXP: 18 / 60 = 30 % y 15 / 25 = 60 % (B).
-Las tasas no son iguales (A); más respuestas absolutas no implica más representatividad (C); la tasa conjunta es 33 / 85 = 38,8 %, no 45 % (D).
+EXP: <b>Teoría.</b> Tasa de respuesta de un grupo = respuestas / matriculados. Más respuestas en número absoluto no significa mayor representatividad: importa la proporción. La tasa conjunta se calcula con los totales, no con la media de porcentajes.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Grupo A: 18 / 60 = 30 %.</li><li>Grupo B: 15 / 25 = 60 %.</li><li>Tasa conjunta (para descartar la D): (18 + 15) / (60 + 25) = 33 / 85 = 38,8 %.</li></ol>
+
+<ul><li><b>A:</b> las tasas no son iguales.</li><li><b>C:</b> más respuestas absolutas no implica más representatividad.</li><li><b>D:</b> 45 % es la media simple de los porcentajes; la conjunta es 38,8 %.</li></ul>
 
 ### 291
 Q: Una encuesta a 8.000 estudiantes se envía a 6.400 con dirección válida y responden 1.600. ¿Cuál es la tasa de respuesta sobre la población objetivo?
@@ -155,8 +206,13 @@ B) 80 %
 C) 20 %
 D) 400 %
 ANS: C
-EXP: Sobre la población objetivo: 1.600 / 8.000 = 20 % (C).
-25 % (A) es la tasa sobre los encuestados efectivos (1.600 / 6.400); 80 % (B), la cobertura del envío; 400 % (D) invierte el cociente.
+EXP: <b>Teoría.</b> Una tasa depende de su denominador. Sobre la <i>población objetivo</i> (todos a quienes se quería encuestar), la tasa es respuestas / población. Sobre los <i>contactados</i> (envíos válidos), es respuestas / envíos. La <i>cobertura</i> es envíos / población.
+
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Población objetivo: 8 000.</li><li>Tasa = 1 600 / 8 000 = 0,20, es decir, el 20 %.</li></ol>
+
+<ul><li><b>A:</b> 1 600 / 6 400 = 25 % es la tasa sobre los contactados.</li><li><b>B:</b> 6 400 / 8 000 = 80 % es la cobertura del envío.</li><li><b>D:</b> invierte el cociente.</li></ul>
 
 ### 292
 Q: ¿Qué debe indicar cada acción del plan de mejoras que resulta de las encuestas?
@@ -165,8 +221,11 @@ B) El nombre de quien la propuso y su firma.
 C) La nota media del título.
 D) El punto débil, la causa probable, la acción concreta, la persona responsable, el plazo, el indicador de medida y la prioridad.
 ANS: D
-EXP: El temario enumera esos siete elementos; en la evaluación siguiente se revisa primero si las acciones se cumplieron (D).
-La descripción sola (A) no permite el seguimiento; las opciones (B) y (C) no son elementos del plan.
+EXP: <b>Teoría.</b> El producto final de una encuesta es el plan de mejoras. Cada acción debe indicar <i>siete elementos</i>: punto débil, causa probable, acción concreta, persona responsable, plazo, indicador con que se medirá y prioridad. Así, en la evaluación siguiente se puede comprobar primero si se cumplió.
+
+<b>Por qué la D.</b> Enumera los siete elementos.
+
+<ul><li><b>A:</b> con la descripción sola no se puede hacer el seguimiento.</li><li><b>B:</b> el nombre y la firma de quien propone no son elementos del plan.</li><li><b>C:</b> la nota media del título no es un elemento del plan.</li></ul>
 
 ### 293
 Q: En los años en que el título tiene evaluación externa, ¿qué hace la Comisión de Título respecto de las encuestas?
@@ -175,8 +234,11 @@ B) Suspende las encuestas para no interferir.
 C) Las sustituye por entrevistas.
 D) Las envía directamente a la ANECA.
 ANS: A
-EXP: En los años de evaluación externa, la Comisión de Título elabora un informe global con los resultados de las encuestas (A).
-No las suspende (B), no las sustituye (C) ni las remite a ANECA (D).
+EXP: <b>Teoría.</b> Análisis de las encuestas en RE2. En los <i>años de evaluación externa</i>, la Comisión de Título <i>elabora un informe global de satisfacción</i>, que la UQ revisa técnicamente y la Comisión aprueba. Los demás años, cada resultado se analiza dentro del procedimiento al que afecta (por ejemplo, la atención tutorial alimenta DE1).
+
+<b>Por qué la A.</b> Elabora un informe global.
+
+<ul><li><b>B:</b> las encuestas no se suspenden.</li><li><b>C:</b> no se sustituyen por entrevistas.</li><li><b>D:</b> no se envían a ANECA.</li></ul>
 
 ### 294
 Q: Además de las encuestas de las titulaciones oficiales, ¿qué otras encuestas gestiona la Unitat de Qualitat?
@@ -185,8 +247,11 @@ B) Solo las de los programas de doctorado.
 C) Las de los títulos propios de posgrado (al finalizar, y a mitad si duran más de un curso).
 D) Las de los cursos de idiomas.
 ANS: C
-EXP: La UQ gestiona además encuestas para los títulos propios de posgrado y apoya a los servicios que las solicitan (C).
-La (A) es falsa; el doctorado (B) y los idiomas (D) no son los que cita el temario.
+EXP: <b>Teoría.</b> Además de las encuestas de las titulaciones oficiales (RE2 y RE3), la Unitat de Qualitat gestiona encuestas para los <i>títulos propios de posgrado</i> (al finalizar, y a mitad si duran más de un curso) y apoya a los servicios que las solicitan. Las de empleadores las gestiona UVempleo.
+
+<b>Por qué la C.</b> Los títulos propios de posgrado.
+
+<ul><li><b>A:</b> sí gestiona otras encuestas.</li><li><b>B:</b> el temario no cita el doctorado.</li><li><b>D:</b> el temario no cita los cursos de idiomas.</li></ul>
 
 ### 295
 Q: ¿Qué ventaja tiene publicar los indicadores y los informes del SAIQ en la web del título?
@@ -195,8 +260,11 @@ B) Evita la evaluación externa.
 C) Permite prescindir de las encuestas.
 D) Sustituye al informe de seguimiento.
 ANS: A
-EXP: La información pública (SG3) materializa la transparencia y la rendición de cuentas (A).
-No evita la evaluación externa (B), no sustituye las encuestas (C) ni el seguimiento (D).
+EXP: <b>Teoría.</b> SG3 (información pública) desarrolla el criterio 1.8 de los ESG: cada título publica en su web, apartado Calidad, la documentación del SAIQ, los indicadores y los resultados de las encuestas. Materializa la <i>transparencia y la rendición de cuentas</i> ante la sociedad y los grupos de interés.
+
+<b>Por qué la A.</b> Rinde cuentas e informa a los grupos de interés.
+
+<ul><li><b>B:</b> no evita la evaluación externa.</li><li><b>C:</b> no permite prescindir de las encuestas.</li><li><b>D:</b> no sustituye al informe de seguimiento.</li></ul>
 
 ### 296
 Q: ¿Qué principio de los ESG explica que la garantía de calidad tenga «propósitos gemelos»?
@@ -205,8 +273,11 @@ B) Que la garantía de calidad sirve a la vez a la rendición de cuentas y a la 
 C) Que se evalúa dos veces cada curso.
 D) Que hay dos agencias por comunidad autónoma.
 ANS: B
-EXP: Los ESG señalan que la rendición de cuentas y la mejora son los propósitos gemelos de la garantía de calidad (B).
-Las opciones (A), (C) y (D) no tienen relación con el concepto.
+EXP: <b>Teoría.</b> Los ESG atribuyen al aseguramiento de la calidad dos <i>propósitos gemelos</i>: la <i>rendición de cuentas</i> (accountability), que demuestra hacia fuera que se cumple, y la <i>mejora</i> (enhancement), que corrige lo que falla. Juntos generan confianza.
+
+<b>Por qué la B.</b> Rendición de cuentas y mejora.
+
+<ul><li><b>A:</b> no tiene relación con el concepto.</li><li><b>C:</b> no tiene relación con el concepto.</li><li><b>D:</b> no tiene relación con el concepto.</li></ul>
 
 ### 297
 Q: ¿Cuándo planifica la Unitat de Qualitat el proceso de encuestas de evaluación docente (RE3)?
@@ -215,8 +286,11 @@ B) En enero, con tres periodos.
 C) En octubre, con dos periodos: uno para el primer cuatrimestre y otro para el segundo y las anuales.
 D) Al cierre de las actas.
 ANS: C
-EXP: La UQ planifica RE3 en octubre, con un periodo para las asignaturas del primer cuatrimestre y otro para las del segundo y las anuales (C).
-Las opciones (A), (B) y (D) no corresponden al calendario de planificación del procedimiento.
+EXP: <b>Teoría.</b> Planificación de RE3: la Unitat de Qualitat la hace <i>en octubre</i>, con <i>dos periodos</i>: uno para las asignaturas del primer cuatrimestre y otro para las del segundo y las anuales. Luego la Comisión de Título elige la modalidad (opción A u opción B).
+
+<b>Por qué la C.</b> Octubre, con dos periodos.
+
+<ul><li><b>A:</b> junio y un periodo único no son el calendario previsto.</li><li><b>B:</b> enero y tres periodos no son el calendario previsto.</li><li><b>D:</b> el cierre de actas marca la entrega de resultados, no la planificación.</li></ul>
 
 ### 298
 Q: ¿Cuál es la situación del Real Decreto 905/2025, que modificó el RD 640/2021, a noviembre de 2026?
@@ -225,8 +299,11 @@ B) Fue derogado por la LOSU.
 C) Solo se aplica a las universidades privadas.
 D) El Tribunal Supremo declaró su nulidad (BOE de 23 de octubre de 2026), y rige la redacción original de 2021.
 ANS: D
-EXP: La sentencia del Supremo de 6 de octubre de 2026, publicada en el BOE el 23 de octubre de 2026, anuló el RD 905/2025, de modo que el texto consolidado remite a la redacción de 2021 (D).
-No está vigente (A); la LOSU es de 2023 y no lo derogó (B); no se aplica parcialmente (C).
+EXP: <b>Teoría.</b> El RD 905/2025, de 7 de octubre, modificaba el RD 640/2021 (entre otros, su art. 14). La <i>STS de 6 de octubre de 2026, publicada en el BOE de 23 de octubre de 2026</i>, lo declaró nulo. A la fecha de referencia del temario rige la redacción original de 2021 del art. 14.
+
+<b>Por qué la D.</b> Fue anulado y rige la redacción de 2021.
+
+<ul><li><b>A:</b> no está vigente.</li><li><b>B:</b> la LOSU es de 2023, anterior a él, así que no pudo derogarlo.</li><li><b>C:</b> no se aplica de forma parcial a nadie.</li></ul>
 
 ### 299
 Q: En el procedimiento SG1, ¿cuándo se comprueba el grado de consecución de los objetivos de calidad del curso anterior?
@@ -235,8 +312,11 @@ B) En octubre y noviembre
 C) En enero
 D) En junio
 ANS: A
-EXP: La comprobación se hace en septiembre y octubre, antes de redactar en octubre y noviembre la propuesta de nuevos objetivos (A).
-La (B) es el periodo de redacción; las (C) y (D) no son los periodos de SG1.
+EXP: <b>Teoría.</b> Ciclo anual de SG1: en <i>septiembre y octubre</i> se comprueba el grado de consecución de los objetivos del curso anterior; en <i>octubre y noviembre</i> el Comité de Calidad redacta la nueva propuesta; después la UQ la revisa, la Junta de Centro la aprueba y se publica (SG3). Primero se evalúa lo anterior y después se planifica lo nuevo.
+
+<b>Por qué la A.</b> La comprobación es en septiembre y octubre.
+
+<ul><li><b>B:</b> octubre y noviembre es la redacción.</li><li><b>C:</b> enero no es un periodo de SG1.</li><li><b>D:</b> junio no es un periodo de SG1.</li></ul>
 
 ### 300
 Q: En SG2, ¿qué es una «acción de mejora»?
@@ -245,5 +325,8 @@ B) Un suceso reseñable detectado en la auditoría.
 C) La solución propuesta para corregir una no conformidad o atender una observación.
 D) El calendario de la auditoría.
 ANS: C
-EXP: La acción de mejora es la respuesta que corrige lo detectado en la auditoría interna (C).
-La no conformidad (A) es el incumplimiento; el suceso reseñable (B) es la observación; el calendario (D) es parte del programa de auditorías.
+EXP: <b>Teoría.</b> Hallazgos y respuestas en SG2: la <i>no conformidad</i> (mayor o menor) es el incumplimiento; la <i>observación</i> es un suceso reseñable; la <i>acción de mejora</i> es la <i>solución propuesta para corregir</i> lo detectado. El centro recoge sus acciones en un plan de mejoras (20 días hábiles), que aprueba la Junta de Centro.
+
+<b>Por qué la C.</b> La acción de mejora es la solución.
+
+<ul><li><b>A:</b> la no conformidad leve es un incumplimiento, no la solución.</li><li><b>B:</b> el suceso reseñable es la observación.</li><li><b>D:</b> el calendario forma parte del programa de auditorías.</li></ul>

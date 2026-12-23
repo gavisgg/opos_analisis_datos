@@ -5,8 +5,11 @@ B) 5.
 C) 6.
 D) 8.
 ANS: C
-EXP: La fórmula es (mínimo + máximo) − x = (1 + 7) − 2 = 6 (C).
-La A es solo el punto central de la escala. La B resulta de restar 2 de 7, olvidando el mínimo. La D es la constante de la fórmula, y además está fuera de la escala.
+EXP: <b>Teoría.</b> Un <i>ítem invertido</i> está redactado en sentido contrario al resto. Antes de sumar o de calcular la fiabilidad hay que <i>recodificarlo</i> para que apunte en el mismo sentido: <i>x′ = (mín + máx) − x</i>. Si se olvida, ese ítem correlaciona negativamente con el total y hunde el alfa.
+
+<b>Resolución (→ C).</b> (1 + 7) − 2 = 6.
+
+<ul><li><b>A:</b> es el punto central de la escala.</li><li><b>B:</b> olvida el mínimo: 7 − 2.</li><li><b>D:</b> es la constante, y está fuera de la escala.</li></ul>
 
 ### 27
 Q: ¿Para qué se intercalan ítems invertidos en una escala?
@@ -15,8 +18,11 @@ B) Para controlar la aquiescencia.
 C) Para reducir el error de muestreo.
 D) Para facilitar la lectura del cuestionario.
 ANS: B
-EXP: Quien dice que sí a todo se contradice ante ítems de sentido contrario, de modo que la aquiescencia queda al descubierto y se compensa (B).
-La A depende de la longitud, los recordatorios o el interés. La C depende del tamaño y del diseño de la muestra. La D es falsa: los ítems invertidos son más difíciles de entender.
+EXP: <b>Teoría.</b> La <i>aquiescencia</i> es la tendencia a estar de acuerdo con cualquier afirmación. Los <i>ítems invertidos</i> la ponen al descubierto: quien dice que sí a todo se contradice. Otros remedios son las escalas equilibradas y las preguntas con formato específico del contenido.
+
+<b>Por qué la B.</b> Controlar la aquiescencia.
+
+<ul><li><b>A:</b> la tasa de respuesta depende de otros factores.</li><li><b>C:</b> el error de muestreo depende de n y del diseño.</li><li><b>D:</b> los invertidos son más difíciles de leer.</li></ul>
 
 ### 28
 Q: La tendencia a contestar lo que da buena imagen, en lugar de lo que realmente se piensa, se denomina:
@@ -25,8 +31,15 @@ B) tendencia central.
 C) efecto halo.
 D) deseabilidad social.
 ANS: D
-EXP: La deseabilidad social lleva a dar la respuesta bien vista (D); se reduce con anonimato y modos autoadministrados.
-La A es asentir a todo, con independencia del contenido. La B es evitar los extremos de la escala. La C es extender una impresión general a todos los aspectos.
+EXP: <b>Teoría.</b> Sesgos de respuesta:
+<i>deseabilidad social</i>: dar la respuesta <i>bien vista</i>, no la verdadera; se reduce con anonimato y modos autoadministrados;
+aquiescencia: decir que sí a todo;
+tendencia central: evitar los extremos;
+efecto halo: una impresión global contamina lo concreto.
+
+<b>Por qué la D.</b> Deseabilidad social.
+
+<ul><li><b>A:</b> la aquiescencia es asentir a todo.</li><li><b>B:</b> la tendencia central es evitar los extremos.</li><li><b>C:</b> el halo es extender una impresión global.</li></ul>
 
 ### 29
 Q: Un estudiante que aprecia mucho a una profesora la valora con la máxima puntuación en todos los ítems, incluida la puntualidad, aunque suele llegar tarde. Es un ejemplo de:
@@ -35,8 +48,11 @@ B) efecto de recencia.
 C) tendencia central.
 D) sesgo de memoria.
 ANS: A
-EXP: La impresión global favorable contamina la valoración de aspectos concretos: efecto halo (A).
-La B consiste en elegir las últimas opciones oídas. La C llevaría a puntuaciones intermedias, no a la máxima. La D es un error al recordar o situar hechos en el tiempo.
+EXP: <b>Teoría.</b> En el <i>efecto halo</i>, la <i>impresión global</i> sobre el objeto, o un rasgo sobresaliente, <i>contamina la valoración de todos los aspectos concretos</i>. Por ejemplo, la profesora que cae bien recibe buena nota hasta en puntualidad. Se reduce con ítems sobre conductas concretas y aleatorizando el orden.
+
+<b>Por qué la A.</b> Efecto halo.
+
+<ul><li><b>B:</b> la recencia consiste en elegir la última opción oída.</li><li><b>C:</b> la tendencia central daría valores intermedios.</li><li><b>D:</b> el sesgo de memoria es un error al recordar.</li></ul>
 
 ### 30
 Q: Marcar la misma categoría en todas las filas de una batería, sin leer los ítems, es una manifestación de:
@@ -45,8 +61,14 @@ B) satisficing.
 C) atenuación.
 D) sobrecobertura.
 ANS: B
-EXP: El satisficing (Krosnick) es contestar con el mínimo esfuerzo aceptable; las respuestas en línea recta son una de sus señales (B).
-La A es la diferencia entre percepciones y expectativas. La C es la reducción de las correlaciones a causa del error de medida. La D es un defecto del marco muestral.
+EXP: <b>Teoría.</b> El <i>satisficing</i> (Krosnick, 1991) es dar una respuesta simplemente aceptable con el <i>mínimo esfuerzo</i>. Señales:
+<i>respuestas en línea recta</i> (straightlining), es decir, la misma categoría en toda la batería;
+abuso del «no sabe»;
+respuestas muy rápidas.
+
+<b>Por qué la B.</b> Satisficing.
+
+<ul><li><b>A:</b> la desconfirmación es la diferencia P − E.</li><li><b>C:</b> la atenuación reduce las correlaciones por el error de medida.</li><li><b>D:</b> la sobrecobertura es un defecto del marco.</li></ul>
 
 ### 31
 Q: Una encuesta web utiliza enlaces personalizados para enviar recordatorios solo a quienes no han respondido. ¿Qué se puede garantizar a los participantes?
@@ -55,8 +77,14 @@ B) Nada, porque ese sistema está prohibido.
 C) Que no se tratan datos personales.
 D) Confidencialidad, pero no anonimato.
 ANS: D
-EXP: El equipo puede vincular la respuesta con la persona, por lo que debe comprometerse a no revelar su identidad: confidencialidad (D).
-La A es falsa, pues existe un vínculo. La B también: es una práctica habitual si se informa adecuadamente. La C es incorrecta: mientras se pueda identificar a la persona, son datos personales.
+EXP: <b>Teoría.</b> Dos garantías distintas:
+<i>anonimato</i>: nadie, ni siquiera el equipo, puede vincular las respuestas con la persona;
+<i>confidencialidad</i>: el equipo puede conocer la identidad, por ejemplo con enlaces personalizados, pero se compromete a no revelarla. Son datos personales.
+Con enlaces personalizados no se debe prometer anonimato.
+
+<b>Por qué la D.</b> Confidencialidad.
+
+<ul><li><b>A:</b> existe un vínculo con la persona.</li><li><b>B:</b> es una práctica admitida si se informa.</li><li><b>C:</b> mientras haya vínculo, son datos personales.</li></ul>
 
 ### 32
 Q: ¿Qué se hace en una entrevista cognitiva?
@@ -65,8 +93,11 @@ B) Se aplica el cuestionario definitivo a toda la muestra.
 C) Se averigua cómo comprende la persona las preguntas y cómo elabora la respuesta.
 D) Se calcula la fiabilidad con una muestra grande.
 ANS: C
-EXP: Con técnicas como pensar en voz alta y los sondeos se detectan problemas de comprensión, recuerdo y juicio en pocas personas (C).
-La A confunde el adjetivo «cognitiva» con una prueba de aptitud. La B es el trabajo de campo. La D exige datos cuantitativos de muchas personas.
+EXP: <b>Teoría.</b> La <i>entrevista cognitiva</i> es individual y se hace con pocas personas (de 5 a 15). Averigua <i>cómo entienden las preguntas y cómo elaboran la respuesta</i>. Usa técnicas como pensar en voz alta (think aloud) y los sondeos («¿qué entiende por…?»). Forma parte del pretest.
+
+<b>Por qué la C.</b> Comprensión y elaboración de la respuesta.
+
+<ul><li><b>A:</b> no mide la inteligencia.</li><li><b>B:</b> aplicar el cuestionario a toda la muestra es el trabajo de campo.</li><li><b>D:</b> la fiabilidad exige muchos datos.</li></ul>
 
 ### 33
 Q: Las preguntas sociodemográficas que no actúan como filtro suelen situarse:
@@ -75,8 +106,11 @@ B) al principio, antes de la presentación.
 C) intercaladas al azar.
 D) en un cuestionario distinto y obligatorio.
 ANS: A
-EXP: Son poco interesantes y al principio pueden hacer dudar del anonimato, por lo que se dejan para el final (A).
-La B desanima y además precede a la propia presentación. La C rompe la organización por bloques temáticos. La D complica el proceso y no es práctica recomendada.
+EXP: <b>Teoría.</b> Orden del cuestionario: en embudo, de lo general a lo particular. Las <i>preguntas sociodemográficas</i> van <i>al final</i>, porque son aburridas y al principio pueden hacer dudar del anonimato. La excepción son las que actúan como filtro.
+
+<b>Por qué la A.</b> Al final.
+
+<ul><li><b>B:</b> al principio desaniman y despiertan dudas.</li><li><b>C:</b> intercalarlas rompe la organización por bloques.</li><li><b>D:</b> no es una práctica recomendada.</li></ul>
 
 ### 34
 Q: En una encuesta al estudiantado, el listado utilizado no incluye a quienes se matricularon después de octubre. Se trata de un problema de:
@@ -85,8 +119,13 @@ B) infracobertura.
 C) no respuesta parcial.
 D) error de procesamiento.
 ANS: B
-EXP: Hay personas de la población que no figuran en el marco y no pueden ser elegidas: infracobertura (B).
-La A sería incluir a personas ajenas a la población o duplicadas. La C es dejar preguntas en blanco. La D se produce al grabar o codificar los datos.
+EXP: <b>Teoría.</b> Defectos del marco muestral:
+<i>infracobertura</i>: unidades de la población que <i>no están en el marco</i>; no pueden ser elegidas; es el defecto más grave porque no se detecta desde la muestra;
+sobrecobertura: el marco incluye unidades ajenas a la población, como bajas, o duplicadas.
+
+<b>Por qué la B.</b> Faltan los matriculados después de octubre.
+
+<ul><li><b>A:</b> sobrecobertura sería que sobraran unidades.</li><li><b>C:</b> la no respuesta parcial son preguntas en blanco.</li><li><b>D:</b> el error de procesamiento se produce al grabar o codificar.</li></ul>
 
 ### 35
 Q: ¿Qué caracteriza al muestreo probabilístico?
@@ -95,8 +134,11 @@ B) Que el entrevistador decide a quién preguntar.
 C) Que se encuesta a voluntarios.
 D) Que cada unidad tiene una probabilidad conocida y no nula de ser seleccionada.
 ANS: D
-EXP: La selección aleatoria con probabilidad conocida es la que permite calcular el error de muestreo (D).
-La A no es el criterio: hay muestras enormes no probabilísticas. La B describe lo que ocurre al final del muestreo por cuotas. La C es autoselección, no probabilística.
+EXP: <b>Teoría.</b> En el <i>muestreo probabilístico</i> cada unidad tiene una <i>probabilidad conocida y distinta de cero</i> de ser elegida, y la selección se hace al azar. Es el único que permite <i>calcular el error de muestreo</i> y generalizar a la población.
+
+<b>Por qué la D.</b> Probabilidad conocida y no nula.
+
+<ul><li><b>A:</b> el tamaño no es el criterio.</li><li><b>B:</b> eso son cuotas, sin azar.</li><li><b>C:</b> los voluntarios se autoseleccionan.</li></ul>
 
 ### 36
 Q: De un listado de 1.500 estudiantes se quiere una muestra sistemática de 250. El coeficiente de elevación es:
@@ -105,8 +147,15 @@ B) 5.
 C) 6.
 D) 25.
 ANS: C
-EXP: k = N/n = 1.500/250 = 6: se elige al azar un arranque entre 1 y 6 y se toma uno de cada seis (C).
-La A daría 375 personas y la B, 300, por encima de lo previsto. La D solo proporcionaría 60.
+EXP: <b>Teoría.</b> En el <i>muestreo sistemático</i>:
+1) se calcula el <i>coeficiente de elevación k = N/n</i>;
+2) se elige al azar un arranque entre 1 y k;
+3) se toma una unidad de cada k.
+Es peligroso si la lista tiene una periodicidad que coincide con k.
+
+<b>Resolución (→ C).</b> 1.500/250 = 6.
+
+<ul><li><b>A:</b> daría 375 personas.</li><li><b>B:</b> daría 300.</li><li><b>D:</b> daría 60.</li></ul>
 
 ### 37
 Q: Se divide la población por facultades y se extrae al azar una muestra en cada una de ellas. El muestreo es:
@@ -115,8 +164,11 @@ B) por conglomerados.
 C) por cuotas.
 D) de bola de nieve.
 ANS: A
-EXP: Hay selección aleatoria en todos los grupos: las facultades actúan como estratos (A).
-La B seleccionaría solo algunas facultades. La C fija cupos, pero sin azar en la elección de las personas. La D recurre a que unos participantes propongan a otros.
+EXP: <b>Teoría.</b> En el muestreo <i>estratificado</i>, la población se divide en estratos, como los centros, y se extrae una muestra <i>en todos ellos</i>. En el de <i>conglomerados</i> solo se eligen <i>algunos</i> grupos y se encuesta a todos sus miembros.
+
+<b>Por qué la A.</b> Hay azar en todas las facultades.
+
+<ul><li><b>B:</b> los conglomerados eligen solo algunos grupos.</li><li><b>C:</b> las cuotas no tienen azar.</li><li><b>D:</b> en la bola de nieve, unos participantes proponen a otros.</li></ul>
 
 ### 38
 Q: Se eligen al azar 15 grupos de clase y se encuesta a todos los estudiantes de esos grupos. El muestreo es:
@@ -125,8 +177,11 @@ B) sistemático.
 C) aleatorio simple.
 D) por conglomerados.
 ANS: D
-EXP: Se seleccionan al azar algunos grupos naturales y se toma a todos sus miembros: conglomerados (D).
-La A exigiría tomar una parte de todos los grupos. La B, elegir uno de cada k en un listado. La C, sortear estudiantes individualmente y no grupos completos.
+EXP: <b>Teoría.</b> En el muestreo por <i>conglomerados</i>, la población se divide en <i>grupos naturales</i>, como los grupos de clase, se <i>eligen al azar algunos</i> y se encuesta a <i>todos sus miembros</i>. Es barato y no exige el listado completo, pero es menos preciso.
+
+<b>Por qué la D.</b> Conglomerados.
+
+<ul><li><b>A:</b> exigiría muestrear todos los grupos.</li><li><b>B:</b> el sistemático toma una unidad de cada k de una lista.</li><li><b>C:</b> el aleatorio simple sortea individuos.</li></ul>
 
 ### 39
 Q: Para que el muestreo estratificado sea eficiente conviene que los estratos sean:
@@ -135,8 +190,13 @@ B) homogéneos por dentro y distintos entre sí.
 C) todos del mismo tamaño.
 D) elegidos al azar entre los disponibles.
 ANS: B
-EXP: Si en cada estrato las personas se parecen, pocas entrevistas bastan para representarlo con precisión (B).
-La A es lo deseable en los conglomerados. La C no es necesaria: la afijación tiene en cuenta los tamaños. La D también alude a los conglomerados, porque en el estratificado se muestrean todos los estratos.
+EXP: <b>Teoría.</b> Requisitos opuestos:
+<i>estratos</i>: <i>homogéneos por dentro</i> y <i>distintos entre sí</i>; así pocas entrevistas representan bien cada estrato y aumenta la precisión;
+<i>conglomerados</i>: heterogéneos por dentro y parecidos entre sí; así cada uno es una pequeña población.
+
+<b>Por qué la B.</b> Homogéneos por dentro y distintos entre sí.
+
+<ul><li><b>A:</b> es lo deseable en los conglomerados.</li><li><b>C:</b> la afijación ya tiene en cuenta los tamaños.</li><li><b>D:</b> en el estratificado se muestrean todos los estratos.</li></ul>
 
 ### 40
 Q: Dos centros tienen 800 y 200 estudiantes. Con una muestra de 150 y afijación proporcional, al centro pequeño le corresponden:
@@ -145,8 +205,14 @@ B) 40.
 C) 30.
 D) 20.
 ANS: C
-EXP: 150 · 200/1.000 = 30 (C).
-La A es la afijación simple, a partes iguales. La B y la D no guardan la proporción del 20 %: con 40 sería el 26,7 % de la muestra y con 20, el 13,3 %.
+EXP: <b>Teoría.</b> Afijación, es decir, reparto de la muestra entre estratos:
+simple: n/L, igual en todos;
+<i>proporcional</i>: <i>\(n_h = n\,N_h/N\)</i>; da una muestra autoponderada;
+óptima (Neyman): según el tamaño y la dispersión.
+
+<b>Resolución (→ C).</b> 150 · 200/1.000 = 30.
+
+<ul><li><b>A:</b> es la afijación simple.</li><li><b>B:</b> no es proporcional.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 41
 Q: ¿Qué tiene en cuenta la afijación óptima de Neyman, además del tamaño de cada estrato?
@@ -155,8 +221,11 @@ B) La media de cada estrato.
 C) El orden alfabético.
 D) La tasa de respuesta del curso anterior.
 ANS: A
-EXP: El reparto es proporcional a \(N_hS_h\): se hacen más entrevistas donde las respuestas son más dispersas (A).
-La B no interviene: la precisión depende de la dispersión, no del nivel. La C carece de relación. La D sirve para decidir a cuántos invitar, pero no forma parte de la fórmula de Neyman.
+EXP: <b>Teoría.</b> La <i>afijación óptima de Neyman</i> reparte en proporción a <i>\(N_hS_h\)</i>: el tamaño del estrato por su <i>dispersión</i>. Se hacen más entrevistas donde las opiniones son más variables, porque ahí hacen falta más para la misma precisión.
+
+<b>Por qué la A.</b> La variabilidad.
+
+<ul><li><b>B:</b> la media no interviene.</li><li><b>C:</b> el orden alfabético no tiene relación.</li><li><b>D:</b> la tasa de respuesta no forma parte de la fórmula.</li></ul>
 
 ### 42
 Q: La diferencia esencial entre el muestreo por cuotas y el estratificado es que en el de cuotas:
@@ -165,8 +234,11 @@ B) se encuesta a toda la población.
 C) siempre se obtiene mayor precisión.
 D) la selección final de las personas no es aleatoria.
 ANS: D
-EXP: Ambos fijan cuántas personas de cada perfil habrá, pero en las cuotas quien entrevista elige a las personas, sin azar (D).
-La A es falsa: las cuotas se definen por grupos. La B sería un censo. La C no puede afirmarse, porque en las cuotas no se puede calcular el error.
+EXP: <b>Teoría.</b> Cuotas frente a estratificado: los dos fijan cuántas personas de cada perfil habrá. Pero en las <i>cuotas</i>, <i>el entrevistador elige a quién</i> preguntar hasta completarlas, <i>sin azar</i>. Por eso no es probabilístico y no permite calcular el error.
+
+<b>Por qué la D.</b> La selección final no es aleatoria.
+
+<ul><li><b>A:</b> las cuotas sí se definen por grupos.</li><li><b>B:</b> encuestar a toda la población es un censo.</li><li><b>C:</b> su precisión no se puede calcular.</li></ul>
 
 ### 43
 Q: Con 25 entrevistas por conglomerado y una correlación intraclase de 0,05, el efecto de diseño es:
@@ -175,8 +247,11 @@ B) 2,2.
 C) 1,25.
 D) 2,5.
 ANS: B
-EXP: deff = 1 + (m − 1)ρ = 1 + 24 · 0,05 = 2,2 (B): la varianza es 2,2 veces la de un muestreo aleatorio simple.
-La A olvida multiplicar por m − 1. La C es 25 · 0,05, sin restar 1 a m ni sumar la unidad. La D no resulta de aplicar la fórmula.
+EXP: <b>Teoría.</b> En los conglomerados, quienes pertenecen a un mismo grupo se parecen entre sí. El <i>efecto de diseño</i> mide cuántas veces aumenta la varianza respecto del aleatorio simple: <i>deff = 1 + (m − 1)ρ</i>, con m las entrevistas por conglomerado y ρ la correlación intraclase.
+
+<b>Resolución (→ B).</b> 1 + 24 · 0,05 = 1 + 1,2 = 2,2.
+
+<ul><li><b>A:</b> no multiplica por m − 1.</li><li><b>C:</b> hace 25 · 0,05.</li><li><b>D:</b> no corresponde a la fórmula.</li></ul>
 
 ### 44
 Q: Para poblaciones grandes, con un 95 % de confianza y en el caso más desfavorable, el tamaño de muestra necesario para un error de ±5 % es:
@@ -185,8 +260,13 @@ B) 385.
 C) 1.068.
 D) 2.401.
 ANS: B
-EXP: \(1{,}96^2\cdot0{,}25/0{,}05^2 = 384{,}16\), que se redondea a 385 (B).
-La A da un error de casi ±10 %. La C corresponde a ±3 %. La D, a ±2 %.
+EXP: <b>Teoría.</b> Tamaño de muestra para una proporción en una población grande: <i>\(n_0 = z^2pq/e^2\)</i>. Se redondea siempre hacia arriba. Con un 95 % (z = 1,96) y p = q = 0,5:
+±5 %: 385;
+±3 %: 1.068.
+
+<b>Resolución (→ B).</b> 1,96² · 0,25/0,05² = 0,9604/0,0025 = 384,16, que se redondea a 385.
+
+<ul><li><b>A:</b> daría un error mucho mayor.</li><li><b>C:</b> corresponde a ±3 %.</li><li><b>D:</b> corresponde a un error aún menor que ±3 %.</li></ul>
 
 ### 45
 Q: ¿Por qué se utiliza p = q = 0,5 al calcular el tamaño de la muestra si no se dispone de información previa?
@@ -195,8 +275,11 @@ B) Porque reduce al mínimo la muestra necesaria.
 C) Porque es el valor que maximiza el producto pq y garantiza no superar el error previsto.
 D) Porque lo exige el nivel de confianza del 95 %.
 ANS: C
-EXP: pq alcanza el máximo, 0,25, con p = 0,5: es el caso más desfavorable (C).
-La A toma un supuesto de cálculo por un hecho. La B es lo contrario: da la muestra mayor. La D confunde dos elementos independientes; el nivel de confianza solo determina z.
+EXP: <b>Teoría.</b> El producto pq es <i>máximo con p = q = 0,5</i>: vale 0,25, frente a 0,16 con p = 0,8 o 0,09 con p = 0,9. Usar 0,5 es ponerse en el <i>caso más desfavorable</i>: da la muestra mayor y garantiza no superar el error previsto, sea cual sea la p real.
+
+<b>Por qué la C.</b> Maximiza pq.
+
+<ul><li><b>A:</b> es un supuesto de cálculo, no un hecho.</li><li><b>B:</b> da la muestra mayor, no la menor.</li><li><b>D:</b> el nivel de confianza solo determina z.</li></ul>
 
 ### 46
 Q: Se ha calculado un tamaño de 385 para una población infinita. Si la población es de 800 personas, el tamaño corregido (95 %, ±5 %) es aproximadamente:
@@ -205,8 +288,11 @@ B) 350.
 C) 80.
 D) 260.
 ANS: D
-EXP: n = 384,16/(1 + 383,16/800) = 384,16/1,479 = 259,8, es decir, 260 (D).
-La A no aplica la corrección por población finita. La B resulta de una corrección insuficiente. La C aplica la falsa regla del 10 % de la población.
+EXP: <b>Teoría.</b> Si la muestra es una parte apreciable de la población, se aplica la <i>corrección por población finita</i>: <i>\(n = n_0/(1 + (n_0 - 1)/N)\)</i>. El tamaño de la muestra no es un porcentaje fijo de la población.
+
+<b>Resolución (→ D).</b> 383,16/800 = 0,479. 384,16/1,479 = 259,8, que se redondea a 260.
+
+<ul><li><b>A:</b> no corrige.</li><li><b>B:</b> corrige de forma insuficiente.</li><li><b>C:</b> aplica una falsa regla del 10 %.</li></ul>
 
 ### 47
 Q: Con las demás condiciones iguales, para reducir el margen de error de ±4 % a ±2 % hay que multiplicar la muestra por:
@@ -215,8 +301,11 @@ B) 2.
 C) 8.
 D) 1,5.
 ANS: A
-EXP: El error es inversamente proporcional a la raíz de n: para dividirlo entre 2 hay que multiplicar n por \(2^2 = 4\) (A).
-La B supone una relación inversa simple. La C usa el cubo en vez del cuadrado. La D no responde a ninguna relación de la fórmula.
+EXP: <b>Teoría.</b> El error es \(e = z\sqrt{pq/n}\), así que <i>disminuye con la raíz cuadrada de n</i>. Para <i>reducirlo a la mitad</i> hay que <i>cuadruplicar</i> la muestra.
+
+<b>Resolución (→ A).</b> El error se divide entre 2, así que n se multiplica por 2² = 4.
+
+<ul><li><b>B:</b> supone una relación inversa simple.</li><li><b>C:</b> usa el cubo.</li><li><b>D:</b> no responde a la fórmula.</li></ul>
 
 ### 48
 Q: Si se mantiene el error y se eleva el nivel de confianza del 95 % al 99 %, el tamaño de muestra necesario:
@@ -225,8 +314,15 @@ B) no varía.
 C) aumenta.
 D) se reduce a la mitad.
 ANS: C
-EXP: z pasa de 1,96 a 2,576 y n crece con z²: de 385 a 664 para un error de ±5 % (C).
-Las opciones A y D van en sentido contrario. La B ignora que z forma parte de la fórmula.
+EXP: <b>Teoría.</b> n crece con z². Valores de z:
+90 %: 1,645;
+95 %: 1,96;
+99 %: 2,576.
+Con un error de ±5 %, pasar del 95 % al 99 % eleva n de 385 a 664.
+
+<b>Por qué la C.</b> Aumenta.
+
+<ul><li><b>A:</b> va en sentido contrario.</li><li><b>B:</b> z forma parte de la fórmula.</li><li><b>D:</b> también va en sentido contrario.</li></ul>
 
 ### 49
 Q: Contestan 100 personas de una población muy grande y el 50 % se declara satisfecho. Con el 95 % de confianza, el margen de error es de unos:
@@ -235,8 +331,11 @@ B) ±9,8 puntos.
 C) ±1 punto.
 D) ±19,6 puntos.
 ANS: B
-EXP: \(1{,}96\sqrt{0{,}25/100} = 1{,}96\cdot0{,}05 = 0{,}098\) (B).
-La A es solo el error típico, sin multiplicar por z. La C no corresponde a ese tamaño. La D duplica el margen: es la amplitud total del intervalo.
+EXP: <b>Teoría.</b> El margen de error de una proporción es <i>\(e = z\sqrt{pq/n}\)</i>. La amplitud total del intervalo es 2e. El error típico es \(\sqrt{pq/n}\), sin multiplicar por z.
+
+<b>Resolución (→ B).</b> \(\sqrt{0{,}25/100} = 0{,}05\). 1,96 · 0,05 = 0,098, es decir, ±9,8 puntos.
+
+<ul><li><b>A:</b> es el error típico, sin z.</li><li><b>C:</b> no corresponde a este n.</li><li><b>D:</b> es la amplitud total del intervalo.</li></ul>
 
 ### 50
 Q: Una media de 4,0 con desviación típica 0,9 se ha obtenido con 900 respuestas. El intervalo de confianza del 95 % para la media es aproximadamente:
@@ -245,5 +344,10 @@ B) de 3,10 a 4,90.
 C) de 2,24 a 5,76.
 D) de 3,97 a 4,03.
 ANS: A
-EXP: Error típico: 0,9/√900 = 0,03; margen: 1,96 · 0,03 = 0,059; de 3,94 a 4,06 (A).
-La B suma y resta una desviación típica. La C, 1,96 desviaciones típicas: describe a las personas, no a la media. La D usa un solo error típico, lo que equivale a un 68 % de confianza.
+EXP: <b>Teoría.</b> Para una media, el intervalo de confianza es <i>\(\bar{x} \pm z\,s/\sqrt{n}\)</i>. El error típico, \(s/\sqrt{n}\), describe la precisión de la media, no la dispersión de las personas, que es s.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Error típico: 0,9/30 = 0,03.</li><li>Margen: 1,96 · 0,03 = 0,059.</li><li>Intervalo: 4,0 ± 0,059, de 3,94 a 4,06.</li></ol>
+
+<ul><li><b>B:</b> usa la desviación típica s.</li><li><b>C:</b> usa 1,96 · s, que describe a las personas.</li><li><b>D:</b> usa un solo error típico, que equivale a un 68 %.</li></ul>

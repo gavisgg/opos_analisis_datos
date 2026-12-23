@@ -5,8 +5,17 @@ B) Para repartir códigos de acceso sin introducir datos personales, por ejemplo
 C) Para crear usuarios administradores.
 D) Para probar la base de datos central.
 ANS: B
-EXP: Se generan códigos sin nombres ni correos reales, que se entregan por otros medios (B).
-La A sería una falsificación: solo se crean participantes, no respuestas. La C corresponde a la gestión de usuarios. La D no es su finalidad.
+EXP: <b>Teoría.</b> Formas de añadir participantes:
+uno a uno;
+CSV;
+LDAP;
+desde la base central;
+registro público;
+<i>participantes ficticios (dummy)</i>: <i>códigos sin datos personales</i>, para repartirlos <i>en papel</i>, por ejemplo en un aula.
+
+<b>Por qué la B.</b> Códigos sin datos personales.
+
+<ul><li><b>A:</b> solo crean participantes, no respuestas.</li><li><b>C:</b> los usuarios se gestionan aparte.</li><li><b>D:</b> no es su finalidad.</li></ul>
 
 ### 77
 Q: El sistema de seguimiento de rebotes sirve para:
@@ -15,8 +24,11 @@ B) impedir que se responda dos veces.
 C) volver a la pregunta anterior.
 D) medir el tiempo de respuesta.
 ANS: A
-EXP: Lee el buzón donde llegan los avisos de fallo y cambia el estado del correo de los afectados (A).
-La B se controla con el código de acceso o, débilmente, con una cookie. La C es la navegación hacia atrás. La D se obtiene con «guardar tiempos».
+EXP: <b>Teoría.</b> El <i>sistema de rebotes</i> lee por IMAP o POP3 el buzón al que vuelven los correos que no se han podido entregar. Después <i>marca a esos participantes</i>, cambiando su estado de correo, para no insistir. Los envíos se hacen por lotes, para no saturar el servidor.
+
+<b>Por qué la A.</b> Detecta los correos no entregados.
+
+<ul><li><b>B:</b> la repetición se controla con el código o la cookie.</li><li><b>C:</b> volver atrás es la navegación hacia atrás.</li><li><b>D:</b> los tiempos se guardan con «guardar tiempos».</li></ul>
 
 ### 78
 Q: ¿Qué caracteriza a una respuesta completa en LimeSurvey?
@@ -25,8 +37,11 @@ B) Que se ha contestado desde un ordenador.
 C) Que supera los cinco minutos.
 D) Que la persona llegó al final y pulsó «Enviar», por lo que tiene fecha de envío.
 ANS: D
-EXP: El criterio es el envío: hay un valor en submitdate (D).
-La A no es necesaria, pues puede haber preguntas optativas sin contestar. La B y la C no intervienen en la definición.
+EXP: <b>Teoría.</b> Una respuesta es <i>completa</i> si la persona <i>pulsó «Enviar» en la última página</i>; entonces tiene <i>fecha de envío (submitdate)</i>. Si no, es incompleta. Una respuesta completa puede tener preguntas optativas en blanco.
+
+<b>Por qué la D.</b> Enviada, con submitdate.
+
+<ul><li><b>A:</b> puede haber preguntas optativas en blanco.</li><li><b>B:</b> el dispositivo no influye.</li><li><b>C:</b> el tiempo empleado tampoco.</li></ul>
 
 ### 79
 Q: ¿En qué formatos se pueden obtener las estadísticas del modo experto?
@@ -35,8 +50,14 @@ B) Solo CSV.
 C) .sav y .dta.
 D) .lss y .lsa.
 ANS: A
-EXP: El informe puede verse en pantalla (HTML) o descargarse en PDF o en Excel (A).
-La B es un formato de exportación de respuestas. La C son ficheros de datos de SPSS y de Stata. La D, la estructura y el archivo de la encuesta.
+EXP: <b>Teoría.</b> Estadísticas de LimeSurvey:
+simples: un gráfico de barras por pregunta;
+<i>experto</i>: filtros por respuestas, fechas e identificadores; salida en <i>HTML, PDF o Excel</i>; varios tipos de gráfico;
+públicas: las ve quien termina la encuesta.
+
+<b>Por qué la A.</b> HTML, PDF y Excel.
+
+<ul><li><b>B:</b> CSV es un formato de exportación de respuestas.</li><li><b>C:</b> son ficheros de datos.</li><li><b>D:</b> son ficheros de la encuesta.</li></ul>
 
 ### 80
 Q: Se necesita calcular el alfa de Cronbach de una matriz de satisfacción. Con LimeSurvey:
@@ -45,8 +66,11 @@ B) aparece en las estadísticas públicas.
 C) hay que exportar los datos a un programa como SPSS o R.
 D) se obtiene con el modo de evaluación.
 ANS: C
-EXP: El módulo de estadísticas ofrece descriptivos y gráficos, pero no coeficientes de fiabilidad (C).
-Las opciones A y B muestran recuentos y gráficos. La D suma puntos por persona, sin analizar la consistencia interna.
+EXP: <b>Teoría.</b> Las estadísticas de LimeSurvey dan <i>descriptivos y gráficos</i>: recuento, media, desviación típica, mínimo, máximo y cuartiles. <i>No ofrecen contrastes, regresiones ni alfa de Cronbach</i>. Para eso se <i>exportan los datos a SPSS o R</i>.
+
+<b>Por qué la C.</b> Exportar.
+
+<ul><li><b>A:</b> las simples solo dan recuentos y gráficos.</li><li><b>B:</b> las públicas, también.</li><li><b>D:</b> la evaluación suma puntos.</li></ul>
 
 ### 81
 Q: ¿Qué opción de exportación conviene para el análisis estadístico de una escala?
@@ -55,8 +79,14 @@ B) Códigos de respuesta en lugar de textos completos.
 C) PDF con gráficos.
 D) Encuesta imprimible.
 ANS: B
-EXP: Los códigos numéricos pueden promediarse y recodificarse directamente (B).
-La A y la C son formatos de lectura. La D exporta el cuestionario vacío, no los datos.
+EXP: <b>Teoría.</b> Al exportar, las respuestas pueden salir de dos formas:
+<i>códigos</i> (A2, 4, Y): <i>preferibles para el análisis estadístico</i>;
+<i>texto completo</i> («Bastante satisfecho»): más legible.
+Con códigos numéricos se puede promediar y recodificar directamente.
+
+<b>Por qué la B.</b> Códigos.
+
+<ul><li><b>A:</b> Word es un formato de lectura.</li><li><b>C:</b> el PDF también.</li><li><b>D:</b> la encuesta imprimible sale vacía.</li></ul>
 
 ### 82
 Q: La exportación clásica a SPSS genera:
@@ -65,8 +95,14 @@ B) una imagen por pregunta.
 C) un fichero de sintaxis y otro de datos.
 D) una base de datos de Access.
 ANS: C
-EXP: Se descargan un .sps con las órdenes y un .dat con los datos; después se ejecuta la sintaxis (C). Las versiones recientes ofrecen también un .sav directo.
-La A es la estructura de la encuesta. La B y la D no son formatos de exportación de LimeSurvey.
+EXP: <b>Teoría.</b> Hay dos formas de exportar a SPSS:
+<i>sintaxis + datos</i>: el método clásico, con <i>dos ficheros</i>, .sps con las órdenes y .dat con los datos; después se ejecuta la sintaxis;
+.sav: un fichero nativo con las etiquetas.
+Para R se usa también sintaxis + datos.
+
+<b>Por qué la C.</b> Sintaxis y datos.
+
+<ul><li><b>A:</b> el .lss es la estructura de la encuesta.</li><li><b>B:</b> no existe ese formato.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 83
 Q: ¿Qué contiene un fichero .lss?
@@ -75,8 +111,17 @@ B) Solo los conjuntos de etiquetas.
 C) Las copias de seguridad del servidor.
 D) La estructura de la encuesta, sin respuestas ni participantes.
 ANS: D
-EXP: Es un XML con grupos, preguntas, condiciones y ajustes, útil para copiar o trasladar el cuestionario (D).
-La A describe parte de lo que incluye un .lsa. La B se guarda en un .lsl. La C se hace con otras herramientas.
+EXP: <b>Teoría.</b> Ficheros de LimeSurvey: la letra indica el contenido.
+<i>.lss</i> (structure): <i>estructura en XML</i>, sin respuestas;
+.lsa (archive): todo;
+.lsg: un grupo;
+.lsq: una pregunta;
+.lsl: conjuntos de etiquetas.
+Para llevar el cuestionario a otro servidor se usa el .lss.
+
+<b>Por qué la D.</b> Solo estructura.
+
+<ul><li><b>A:</b> eso es parte del .lsa.</li><li><b>B:</b> las etiquetas van en el .lsl.</li><li><b>C:</b> las copias del servidor se hacen con otras herramientas.</li></ul>
 
 ### 84
 Q: ¿Qué fichero permite guardar una encuesta activa con su estructura, sus respuestas y sus participantes?
@@ -85,8 +130,11 @@ B) .lsg.
 C) .lsq.
 D) .lss.
 ANS: A
-EXP: El archivo de encuesta (archive) reúne todo en un ZIP y solo se ofrece con la encuesta activa (A).
-La B contiene un grupo de preguntas. La C, una sola pregunta. La D, la estructura sin datos.
+EXP: <b>Teoría.</b> El <i>.lsa</i> (archive) es un ZIP con la <i>estructura, las respuestas, los participantes y los tiempos</i>. <i>Solo está disponible con la encuesta activa</i> y no incluye los ficheros subidos. Conviene exportarlo nada más activar y repetirlo periódicamente.
+
+<b>Por qué la A.</b> .lsa.
+
+<ul><li><b>B:</b> el .lsg contiene un grupo.</li><li><b>C:</b> el .lsq contiene una pregunta.</li><li><b>D:</b> el .lss contiene la estructura sin datos.</li></ul>
 
 ### 85
 Q: Para corregir en bloque cientos de respuestas en una hoja de cálculo y volver a cargarlas en LimeSurvey se usa:
@@ -95,8 +143,11 @@ B) la exportación e importación VV.
 C) el fichero queXML.
 D) la exportación de la lista de participantes.
 ANS: B
-EXP: VVExport genera un fichero tabulado que, tras editarlo sin tocar las dos primeras filas, se reimporta con VVImport (B).
-La A no es editable como datos. La C describe el cuestionario para imprimirlo en papel. La D no contiene las respuestas.
+EXP: <b>Teoría.</b> El par <i>VVExport / VVImport</i> exporta las respuestas a un CSV tabulado, que se <i>edita en bloque</i> y se <i>vuelve a importar</i>. No hay que tocar las dos primeras filas. También sirve para pasar respuestas a una copia modificada de la encuesta.
+
+<b>Por qué la B.</b> VV.
+
+<ul><li><b>A:</b> el PDF no es editable como datos.</li><li><b>C:</b> queXML sirve para el papel.</li><li><b>D:</b> la lista de participantes no contiene respuestas.</li></ul>
 
 ### 86
 Q: La API RemoteControl 2 utiliza los protocolos:
@@ -105,8 +156,11 @@ B) SOAP y GraphQL.
 C) JSON-RPC y XML-RPC.
 D) IMAP y POP3.
 ANS: C
-EXP: Se elige uno de los dos en la configuración global; el manual recomienda JSON-RPC (C).
-La A son protocolos de transferencia de ficheros y de correo saliente. La B, otras tecnologías de servicios web que LimeSurvey no ofrece. La D sirve para leer buzones, como en el seguimiento de rebotes.
+EXP: <b>Teoría.</b> La <i>API RemoteControl 2</i> permite que otra aplicación maneje LimeSurvey. Funciona con <i>JSON-RPC</i>, que es el recomendado, <i>o XML-RPC</i>. No es una API REST.
+
+<b>Por qué la C.</b> JSON-RPC y XML-RPC.
+
+<ul><li><b>A:</b> son protocolos de ficheros y de correo.</li><li><b>B:</b> LimeSurvey no los ofrece.</li><li><b>D:</b> sirven para leer buzones, como en los rebotes.</li></ul>
 
 ### 87
 Q: ¿Qué llamada debe hacerse en primer lugar al usar la API RemoteControl 2?
@@ -115,8 +169,15 @@ B) <code>get_session_key</code>.
 C) <code>release_session_key</code>.
 D) <code>list_surveys</code>.
 ANS: B
-EXP: Con el usuario y la contraseña se obtiene una clave de sesión, necesaria para las demás funciones (B).
-La A y la D requieren esa clave. La C cierra la sesión al terminar.
+EXP: <b>Teoría.</b> Secuencia de la API:
+1) <i>get_session_key</i>: con usuario y contraseña se obtiene una clave;
+2) llamadas con esa clave, como list_surveys, add_participants o export_responses;
+3) release_session_key, para cerrar.
+Se aplican los permisos del usuario.
+
+<b>Por qué la B.</b> get_session_key.
+
+<ul><li><b>A:</b> necesita la clave.</li><li><b>C:</b> cierra la sesión.</li><li><b>D:</b> también necesita la clave.</li></ul>
 
 ### 88
 Q: Tras instalar LimeSurvey, la API RemoteControl 2:
@@ -125,8 +186,11 @@ B) está abierta a cualquier persona sin contraseña.
 C) solo funciona con encuestas anónimas.
 D) exige comprar una licencia.
 ANS: A
-EXP: Por seguridad está apagada y se activa en la pestaña Interfaces, eligiendo el protocolo (A).
-La B es falsa: se autentica con un usuario y respeta sus permisos. La C no es una restricción de la API. La D tampoco, porque forma parte de la edición Community.
+EXP: <b>Teoría.</b> La API RemoteControl viene <i>desactivada por defecto</i>. Se activa en Configuración global → Interfaces, eligiendo JSON-RPC o XML-RPC. Exige autenticarse y respeta los permisos del usuario. Forma parte de la edición CE, sin coste.
+
+<b>Por qué la A.</b> Desactivada hasta habilitarla.
+
+<ul><li><b>B:</b> exige autenticarse.</li><li><b>C:</b> no depende del anonimato.</li><li><b>D:</b> es gratuita.</li></ul>
 
 ### 89
 Q: En las estadísticas, la categoría «no completada o no mostrada» agrupa los casos en que:
@@ -135,8 +199,14 @@ B) la respuesta no es un número.
 C) se eligió la opción «Otro».
 D) la pregunta no llegó a mostrarse, por una condición o por abandono.
 ANS: D
-EXP: En la base de datos esos casos tienen el valor NULL (D).
-La A es la categoría «sin respuesta», que se guarda como cadena vacía. La B y la C corresponden a respuestas efectivamente dadas.
+EXP: <b>Teoría.</b> Tres categorías de las tablas de estadísticas:
+<i>sin respuesta</i>: se mostró y quedó en blanco; se guarda como cadena vacía;
+<i>no completada o no mostrada</i>: no llegó a esa página o una condición la ocultó; se guarda como NULL;
+respuestas incompletas.
+
+<b>Por qué la D.</b> No mostrada.
+
+<ul><li><b>A:</b> es «sin respuesta».</li><li><b>B:</b> son respuestas dadas.</li><li><b>C:</b> también.</li></ul>
 
 ### 90
 Q: Para que una persona que acaba la encuesta vea gráficos de resultados hay que activar las estadísticas públicas:
@@ -145,8 +215,13 @@ B) en el navegador del participante.
 C) en la encuesta y en las preguntas que se quieran mostrar.
 D) en la lista de participantes.
 ANS: C
-EXP: Son dos niveles: el ajuste de la encuesta y el atributo de cada pregunta (C).
-La A no basta para elegir qué se enseña. La B no tiene ningún ajuste de este tipo. La D gestiona personas, no resultados.
+EXP: <b>Teoría.</b> Las <i>estadísticas públicas</i> las ve quien termina la encuesta. Hay que activarlas en <i>dos niveles</i>:
+en la <i>encuesta</i>, en la página Presentación;
+en el <i>atributo de cada pregunta</i> que se quiere mostrar.
+
+<b>Por qué la C.</b> Encuesta y preguntas.
+
+<ul><li><b>A:</b> no permite elegir las preguntas.</li><li><b>B:</b> no hay ningún ajuste en el navegador.</li><li><b>D:</b> la lista gestiona personas.</li></ul>
 
 ### 91
 Q: Una encuesta anónima necesita analizar los resultados por centro. ¿Cuál es la solución adecuada?
@@ -155,8 +230,14 @@ B) Exportar el atributo «centro» de la lista junto a las respuestas.
 C) Usar la condición <code>TOKEN:ATTRIBUTE_1</code>.
 D) Cruzar las fechas de envío con la lista de participantes.
 ANS: A
-EXP: Como los atributos no se vinculan a las respuestas, el dato debe preguntarse (A), o bien hacerse una encuesta por centro.
-La B y la C no están disponibles con respuestas anonimizadas. La D intentaría romper el anonimato prometido; además, la fecha se guarda como 1/1/1980.
+EXP: <b>Teoría.</b> Con respuestas anonimizadas, los <i>atributos de los participantes no llegan a las respuestas</i>. Para analizar por centro hay dos soluciones:
+<i>preguntar el centro</i> en el cuestionario;
+crear una encuesta por centro.
+Con muchas preguntas de clasificación, la combinación puede llegar a identificar a alguien.
+
+<b>Por qué la A.</b> Preguntarlo.
+
+<ul><li><b>B:</b> no está disponible si las respuestas son anónimas.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> rompería el anonimato, y además la fecha es fija.</li></ul>
 
 ### 92
 Q: ¿Qué fecha de envío se guarda en las respuestas de una encuesta anonimizada?
@@ -165,8 +246,11 @@ B) 1 de enero de 1980.
 C) La fecha real con la hora oculta.
 D) La fecha de caducidad.
 ANS: B
-EXP: Se registra un valor fijo para impedir que la fecha permita deducir quién respondió (B).
-La A y la D son ajustes de la encuesta, no de cada respuesta. La C seguiría facilitando la identificación en días con pocas respuestas.
+EXP: <b>Teoría.</b> En una encuesta anonimizada, o sin marca de fecha, la fecha de envío se guarda siempre como <i>1 de enero de 1980</i>. Así la fecha no permite deducir quién respondió. Por eso el ajuste de marca de fecha se bloquea al activar.
+
+<b>Por qué la B.</b> 1/1/1980.
+
+<ul><li><b>A:</b> la fecha de activación es un dato de la encuesta.</li><li><b>C:</b> la fecha real permitiría identificar a la persona.</li><li><b>D:</b> la fecha de caducidad es un ajuste.</li></ul>
 
 ### 93
 Q: En la Universitat de València, la aplicación de encuestas basada en LimeSurvey:
@@ -175,8 +259,11 @@ B) solo puede usarla el estudiantado.
 C) sustituye a la Secretaria Virtual en toda la evaluación docente.
 D) está instalada en los servidores del Servei d'Informàtica de la propia universidad.
 ANS: D
-EXP: El SIUV mantiene la instalación en sus servidores, de modo que los datos permanecen en la institución (D).
-La A contradice ese alojamiento propio. La B es falsa: la cuenta la solicita el personal, y el estudiantado accede a través del profesorado. La C también, porque en la evaluación docente LimeSurvey es una vía excepcional.
+EXP: <b>Teoría.</b> El <i>Servei d'Informàtica (SIUV)</i> ofrece una aplicación de encuestas basada en LimeSurvey e <i>instalada en los servidores de la propia universidad</i>. Pueden pedir cuenta el PDI y el PTGAS; el estudiantado accede a través del profesorado. La evaluación docente ordinaria se hace por la Secretaria Virtual.
+
+<b>Por qué la D.</b> Servidores propios.
+
+<ul><li><b>A:</b> el alojamiento es propio.</li><li><b>B:</b> la usa el personal.</li><li><b>C:</b> en la evaluación docente es una vía excepcional.</li></ul>
 
 ### 94
 Q: Según el procedimiento RE3 de la Universitat de València, LimeSurvey puede utilizarse en la evaluación docente:
@@ -185,8 +272,13 @@ B) solo para los resultados del profesorado emérito.
 C) excepcionalmente, cuando no sea posible hacerlo por la Secretaria Virtual, contactando con la Unitat de Qualitat.
 D) en ningún caso.
 ANS: C
-EXP: Se prevé como procedimiento alternativo, por ejemplo en títulos interuniversitarios o con profesorado externo (C).
-La A corresponde a la Secretaria Virtual. La B no figura en el procedimiento. La D contradice la excepción expresa.
+EXP: <b>Teoría.</b> El <i>procedimiento RE3</i> establece:
+vía ordinaria de la evaluación docente: Secretaria Virtual;
+<i>excepcionalmente</i>, en títulos interuniversitarios o con profesorado externo: procedimientos alternativos, como el <i>Aula Virtual o LimeSurvey</i>, contactando con la <i>Unitat de Qualitat</i>.
+
+<b>Por qué la C.</b> Vía excepcional.
+
+<ul><li><b>A:</b> la vía ordinaria es la Secretaria Virtual.</li><li><b>B:</b> no figura en el procedimiento.</li><li><b>D:</b> la excepción existe.</li></ul>
 
 ### 95
 Q: Desde el punto de vista de la protección de datos, la ventaja de alojar LimeSurvey en servidores propios es que:
@@ -195,8 +287,11 @@ B) los datos no salen de la organización y no hace falta un encargado externo p
 C) ya no es necesario informar a las personas encuestadas.
 D) todas las respuestas pasan a ser anónimas.
 ANS: B
-EXP: La institución conserva el control como responsable del tratamiento (B).
-La A es falsa: si hay datos personales, el Reglamento se aplica igualmente. La C incumpliría el deber de información. La D depende del ajuste de respuestas anonimizadas y de las preguntas formuladas.
+EXP: <b>Teoría.</b> Con <i>alojamiento propio</i>, la organización es <i>responsable del tratamiento</i> y no necesita un encargado externo. Con un servicio en la nube, el proveedor es encargado y hace falta el contrato del artículo 28 del RGPD. Aun así, alojar en casa <i>no exime del RGPD</i>: siguen haciendo falta base jurídica, información y medidas de seguridad.
+
+<b>Por qué la B.</b> Los datos no salen de la organización.
+
+<ul><li><b>A:</b> el RGPD se sigue aplicando.</li><li><b>C:</b> hay que informar igualmente.</li><li><b>D:</b> el anonimato depende de un ajuste.</li></ul>
 
 ### 96
 Q: Una encuesta tiene 2 listas radio sin «Otro», 1 opción múltiple de 6 casillas sin «Otro», 1 matriz de 10 filas con 5 opciones y 1 texto largo. ¿Cuántas columnas de respuesta genera?
@@ -205,8 +300,15 @@ B) 5.
 C) 59.
 D) 24.
 ANS: A
-EXP: 2 + 6 + 10 + 1 = 19 (A).
-La B cuenta preguntas en lugar de columnas. La C multiplica las 10 filas por las 5 opciones (2 + 6 + 50 + 1). La D suma además las 5 opciones de la matriz, que son valores.
+EXP: <b>Teoría.</b> Columnas por tipo de pregunta:
+lista: 1;
+opción múltiple: 1 por casilla;
+<i>matriz: 1 por fila</i>; las opciones son valores;
+texto: 1.
+
+<b>Resolución (→ A).</b> 2 · 1 + 6 + 10 + 1 = 19.
+
+<ul><li><b>B:</b> cuenta preguntas.</li><li><b>C:</b> multiplica filas por opciones.</li><li><b>D:</b> suma las opciones.</li></ul>
 
 ### 97
 Q: Se quiere comparar dos redacciones de una misma pregunta asignándolas al azar. Una forma de hacerlo en LimeSurvey es:
@@ -215,8 +317,11 @@ B) activar las estadísticas públicas.
 C) exportar la encuesta en formato .lsa.
 D) guardar <code>{rand(1, 2)}</code> en una ecuación oculta y condicionar cada versión a su valor.
 ANS: D
-EXP: La ecuación asigna 1 o 2 al azar, y cada redacción se muestra según ese número (D): es un experimento de formulación.
-La A expulsaría a los participantes. La B y la C no intervienen en la asignación.
+EXP: <b>Teoría.</b> Un <i>experimento de formulación (split-ballot)</i> asigna al azar versiones de una pregunta. En LimeSurvey se hace con una <i>ecuación oculta con {rand(1, 2)}</i>, que guarda 1 o 2. Después se pone en cada versión la condición de ese valor.
+
+<b>Por qué la D.</b> rand en una ecuación.
+
+<ul><li><b>A:</b> las cuotas de límite 0 expulsan.</li><li><b>B:</b> las estadísticas públicas no asignan.</li><li><b>C:</b> el .lsa es una copia.</li></ul>
 
 ### 98
 Q: ¿Qué herramienta permite revisar en una sola pantalla todas las condiciones y detectar variables mal escritas antes de activar?
@@ -225,8 +330,11 @@ B) La vista de la lógica de la encuesta.
 C) La base de datos central de participantes.
 D) ComfortUpdate.
 ANS: B
-EXP: Muestra cada pregunta con sus expresiones coloreadas y señala errores de sintaxis o de variables (B).
-La A sirve para grabar respuestas. La C, para gestionar personas. La D, para actualizar el programa.
+EXP: <b>Teoría.</b> La <i>vista de la lógica de la encuesta</i> (en Herramientas) muestra en una tabla cada grupo, pregunta y opción con su relevancia y sus validaciones, coloreadas. Señala en rojo los <i>errores</i>: variables inexistentes, variables usadas antes de declararse o paréntesis sin cerrar.
+
+<b>Por qué la B.</b> Vista de la lógica.
+
+<ul><li><b>A:</b> la entrada de datos sirve para grabar respuestas.</li><li><b>C:</b> la base central gestiona personas.</li><li><b>D:</b> ComfortUpdate actualiza el programa.</li></ul>
 
 ### 99
 Q: Se invitó a 240 personas y hay 96 respuestas completas y 24 incompletas. La tasa de respuestas completas es:
@@ -235,8 +343,14 @@ B) 10 %.
 C) 40 %.
 D) 80 %.
 ANS: C
-EXP: 96/240 = 40 % (C).
-La A incluye las incompletas: 120/240. La B es la proporción de incompletas: 24/240. La D divide las completas entre las iniciadas, 96/120: es una tasa de finalización.
+EXP: <b>Teoría.</b> Dos tasas distintas:
+<i>tasa de respuestas completas</i> = completas/invitados;
+tasa de finalización = completas/iniciadas.
+Las incompletas no se cuentan como respuestas completas.
+
+<b>Resolución (→ C).</b> 96/240 = 40 %.
+
+<ul><li><b>A:</b> incluye las incompletas.</li><li><b>B:</b> es la proporción de incompletas.</li><li><b>D:</b> es la tasa de finalización.</li></ul>
 
 ### 100
 Q: Una encuesta está activa, dentro de plazo y en modo cerrado. Una persona sin código de acceso abre el enlace general. ¿Qué ocurre si no se permite el registro público?
@@ -245,5 +359,11 @@ B) Puede responder una sola vez.
 C) Responde de forma anónima.
 D) La encuesta se desactiva.
 ANS: A
-EXP: En modo cerrado solo entra quien tiene un código válido de la lista de participantes (A).
-La B y la C son propias de una encuesta abierta. La D no puede provocarla un visitante: es una acción de administración.
+EXP: <b>Teoría.</b> Modos de acceso:
+<i>abierto</i>: cualquiera con el enlace;
+<i>cerrado</i>: hay lista de participantes y <i>solo entra quien tiene un código válido</i>.
+El registro público permitiría a quien no tiene código apuntarse y recibirlo por correo.
+
+<b>Por qué la A.</b> Se le pide código.
+
+<ul><li><b>B:</b> es propio de una encuesta abierta.</li><li><b>C:</b> el anonimato es otra decisión.</li><li><b>D:</b> desactivar es una acción de administración.</li></ul>

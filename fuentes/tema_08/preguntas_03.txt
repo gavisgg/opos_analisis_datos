@@ -5,8 +5,11 @@ B) Dependiente categórica e independientes cuantitativas.
 C) Todas categóricas.
 D) No hay variable dependiente.
 ANS: B
-EXP: Se predice la pertenencia a un grupo (categórica) a partir de variables cuantitativas (B).
-La A describe el ANOVA, la técnica «espejo». La C correspondería a la ji cuadrado o a los modelos log-lineales. La D, a las técnicas de interdependencia, como los conglomerados.
+EXP: <b>Teoría.</b> El <i>análisis discriminante</i> (Fisher, 1936) parte de grupos conocidos. Tiene dos fines: averiguar qué variables separan mejor los grupos y clasificar casos nuevos. La <i>variable dependiente es categórica</i> (el grupo) y las <i>independientes, cuantitativas</i>. Es justo al revés que en el ANOVA.
+
+<b>Por qué la B.</b> La Y es categórica y las X, cuantitativas.
+
+<ul><li><b>A:</b> describe el ANOVA.</li><li><b>C:</b> con todas las variables categóricas se usaría el ji cuadrado.</li><li><b>D:</b> sin variable dependiente sería una técnica de interdependencia.</li></ul>
 
 ### 52
 Q: Con 4 grupos y 6 variables cuantitativas, ¿cuántas funciones discriminantes se pueden obtener como máximo?
@@ -15,8 +18,11 @@ B) 4
 C) 10
 D) 3
 ANS: D
-EXP: El máximo es \(\min(g-1,\ p) = \min(3, 6) = 3\) (D).
-La A toma el número de variables sin compararlo con los grupos. La B olvida restar uno al número de grupos. La C suma ambos números.
+EXP: <b>Teoría.</b> Con g grupos y p variables se obtienen como máximo <i>\(\min(g-1,\ p)\)</i> funciones discriminantes. Son incorrelacionadas y están ordenadas por su capacidad de separar. Con 2 grupos siempre hay una sola función.
+
+<b>Resolución (→ D).</b> min(4 − 1, 6) = min(3, 6) = 3.
+
+<ul><li><b>A:</b> no compara con g − 1.</li><li><b>B:</b> olvida restar 1.</li><li><b>C:</b> suma los dos números.</li></ul>
 
 ### 53
 Q: Una lambda de Wilks próxima a 0 indica que:
@@ -25,8 +31,14 @@ B) Los grupos tienen medias casi iguales.
 C) Las matrices de covarianzas son iguales.
 D) La función clasifica peor que el azar.
 ANS: A
-EXP: Es la proporción de variabilidad no explicada por los grupos (dentro sobre total): cuanto menor, mejor separación (A).
-La B ocurre cuando lambda se acerca a 1. La C se contrasta con la M de Box. La D es lo contrario: una buena separación se traduce en más aciertos.
+EXP: <b>Teoría.</b> La <i>lambda de Wilks</i> es \(\Lambda = |W|/|T|\): la <i>proporción de variabilidad no explicada</i> por los grupos. Va de 0 a 1:
+<i>próxima a 0</i>: grupos <i>muy separados</i>;
+próxima a 1: medias casi iguales.
+Su contraste, \(H_0\): centroides iguales, se hace con una χ².
+
+<b>Por qué la A.</b> Buena separación.
+
+<ul><li><b>B:</b> ocurre cuando Λ se acerca a 1.</li><li><b>C:</b> la igualdad de covarianzas se contrasta con la M de Box.</li><li><b>D:</b> es lo contrario: una buena separación da más aciertos.</li></ul>
 
 ### 54
 Q: En una función discriminante única, el autovalor es 1,5. La lambda de Wilks vale:
@@ -35,8 +47,13 @@ B) 1,50
 C) 0,40
 D) 0,67
 ANS: C
-EXP: \(\Lambda = \frac{1}{1+\lambda} = \frac{1}{2{,}5} = 0{,}40\) (C).
-La A es el cuadrado de la correlación canónica, \(1{,}5/2{,}5\), la proporción explicada. La B es el propio autovalor: lambda no puede superar 1. La D es el inverso de 1,5, sin sumar 1.
+EXP: <b>Teoría.</b> Estadísticos de una función discriminante, con autovalor λ = \(SC_E/SC_D\) de las puntuaciones:
+<i>correlación canónica</i>: \(\eta = \sqrt{\lambda/(1+\lambda)}\);
+<i>lambda de Wilks</i>: <i>\(\Lambda = 1/(1+\lambda)\)</i>, que equivale a \(1 - \eta^2\).
+
+<b>Resolución (→ C).</b> 1/(1 + 1,5) = 1/2,5 = 0,40.
+
+<ul><li><b>A:</b> es η², la parte explicada.</li><li><b>B:</b> es λ; Λ no puede pasar de 1.</li><li><b>D:</b> es 1/λ, sin sumar 1.</li></ul>
 
 ### 55
 Q: La prueba M de Box se utiliza en el análisis discriminante para contrastar:
@@ -45,8 +62,15 @@ B) La igualdad de las matrices de covarianzas de los grupos.
 C) La igualdad de los centroides.
 D) El número de funciones significativas.
 ANS: B
-EXP: Su hipótesis nula es la homogeneidad de las matrices de covarianzas, supuesto del discriminante lineal; interesa no rechazarla (B).
-La A requiere pruebas de normalidad. La C y la D se contrastan con la lambda de Wilks y su ji cuadrado asociada.
+EXP: <b>Teoría.</b> Supuestos del discriminante lineal:
+normalidad multivariante en cada grupo;
+<i>igualdad de las matrices de covarianzas</i>, que se contrasta con la <i>M de Box</i> (\(H_0\): son iguales; interesa p &gt; 0,05);
+ausencia de multicolinealidad y de atípicos.
+Si falla la igualdad de covarianzas, se usa el discriminante cuadrático.
+
+<b>Por qué la B.</b> Igualdad de covarianzas.
+
+<ul><li><b>A:</b> la normalidad se contrasta con otras pruebas.</li><li><b>C:</b> la igualdad de centroides se contrasta con Wilks.</li><li><b>D:</b> el número de funciones significativas, también con Wilks.</li></ul>
 
 ### 56
 Q: En una matriz de confusión con 200 casos, la diagonal contiene 70, 50 y 30. El porcentaje de casos bien clasificados es:
@@ -55,8 +79,13 @@ B) 50 %
 C) 25 %
 D) 35 %
 ANS: A
-EXP: Aciertos: \(70+50+30 = 150\); \(150/200 = 75\,\%\) (A).
-La B calcula la media de los tres valores diagonales. La C es el porcentaje de errores, \(50/200\). La D cuenta solo el primer grupo (70/200).
+EXP: <b>Teoría.</b> La <i>matriz de confusión</i> cruza el grupo real con el predicho. Los aciertos están en la <i>diagonal</i>:
+<i>% global de aciertos = suma de la diagonal / total</i>.
+Se compara con el azar, que con 3 grupos iguales es el 33 %.
+
+<b>Resolución (→ A).</b> (70 + 50 + 30)/200 = 150/200 = 75 %.
+
+<ul><li><b>B:</b> es la media de los tres valores.</li><li><b>C:</b> es el porcentaje de errores.</li><li><b>D:</b> cuenta solo el primer grupo.</li></ul>
 
 ### 57
 Q: La función \(z = x_1 + 2x_2\) separa dos grupos con centroides \(\bar{z}_1 = 22\) y \(\bar{z}_2 = 12\). Con igual probabilidad previa, un caso con \(x_1 = 6\) y \(x_2 = 4\) se asigna:
@@ -65,8 +94,13 @@ B) Al grupo 1, porque su z es 16.
 C) No se puede clasificar.
 D) Al grupo 2, porque 14 es menor que el punto de corte, 17.
 ANS: D
-EXP: Corte: \((22+12)/2 = 17\). \(z = 6 + 2\cdot4 = 14 < 17\): está más cerca del centroide 12 (D).
-La A compara con el centroide del grupo 2 en vez de con el punto de corte. La B calcula mal la función (intercambia los coeficientes: \(2\cdot6+4\)). La C es falsa: la regla clasifica cualquier caso.
+EXP: <b>Teoría.</b> Con dos grupos, la regla de Fisher calcula z para el caso y lo compara con el <i>punto de corte</i>, <i>\(c = (\bar{z}_1 + \bar{z}_2)/2\)</i>. El caso se asigna al grupo cuyo centroide queda a su lado del corte. Es como asignarlo al centroide más próximo.
+
+<b>Resolución paso a paso (→ D).</b>
+
+<ol><li>Corte: (22 + 12)/2 = 17.</li><li>z = 6 + 2 · 4 = 14.</li><li>14 &lt; 17, así que el caso va al grupo 2, el de centroide 12.</li></ol>
+
+<ul><li><b>A:</b> compara con un centroide, no con el corte.</li><li><b>B:</b> intercambia los coeficientes.</li><li><b>C:</b> la regla clasifica cualquier caso.</li></ul>
 
 ### 58
 Q: Si las matrices de covarianzas de los grupos son claramente distintas, es preferible:
@@ -75,8 +109,13 @@ B) El ANOVA de un factor.
 C) El análisis discriminante cuadrático.
 D) El análisis de componentes principales.
 ANS: C
-EXP: El cuadrático estima una matriz por grupo y admite fronteras curvas (C), a costa de más parámetros.
-La A supone una matriz común a todos los grupos. La B compara medias de una sola variable. La D no utiliza información de grupos.
+EXP: <b>Teoría.</b> Hay dos versiones del discriminante:
+<i>lineal</i> (LDA): supone una matriz de covarianzas común a todos los grupos y da fronteras rectas;
+<i>cuadrático</i> (QDA): estima <i>una matriz por grupo</i> y da fronteras curvas. Se usa cuando la M de Box rechaza la igualdad, y necesita muestras mayores.
+
+<b>Por qué la C.</b> Cuadrático.
+
+<ul><li><b>A:</b> el lineal supone matrices iguales.</li><li><b>B:</b> el ANOVA compara medias de una sola variable.</li><li><b>D:</b> el ACP no usa grupos.</li></ul>
 
 ### 59
 Q: ¿Por qué se recomienda la validación cruzada en el análisis discriminante?
@@ -85,8 +124,11 @@ B) Porque clasificar los mismos casos usados para construir la función sobresti
 C) Porque garantiza la normalidad.
 D) Porque elimina la necesidad de conocer los grupos.
 ANS: B
-EXP: El porcentaje obtenido con los propios datos es optimista; dejando un caso fuera cada vez se estima mejor el rendimiento con casos nuevos (B).
-La A depende de los grupos y las variables. La C es un supuesto de los datos, no un efecto de la validación. La D es imposible: sin grupos conocidos no hay discriminante.
+EXP: <b>Teoría.</b> El porcentaje de aciertos calculado con los mismos casos que construyeron la regla es <i>optimista</i>. Para corregirlo se usa la <i>validación cruzada dejando uno fuera</i> (leave-one-out): cada caso se clasifica con una regla calculada sin él. También se puede reservar una muestra de prueba.
+
+<b>Por qué la B.</b> Evita la sobrestimación.
+
+<ul><li><b>A:</b> el número de funciones depende de g y p.</li><li><b>C:</b> la normalidad es un supuesto de los datos.</li><li><b>D:</b> sin grupos conocidos no hay discriminante.</li></ul>
 
 ### 60
 Q: Los coeficientes de la matriz de estructura de un análisis discriminante son:
@@ -95,8 +137,13 @@ B) Los pesos sin estandarizar.
 C) Las probabilidades previas.
 D) Las correlaciones entre cada variable y la función discriminante.
 ANS: D
-EXP: Son correlaciones variable-función y se suelen preferir para interpretar la función, porque son más estables ante la correlación entre predictores (D).
-La A son los centroides. La B son los coeficientes no estandarizados de la función. La C se fijan antes de clasificar, según el tamaño esperado de los grupos.
+EXP: <b>Teoría.</b> Para interpretar una función discriminante hay dos tipos de coeficientes:
+<i>estandarizados</i>: el peso de cada variable en presencia de las demás; les afecta la correlación entre predictores;
+<i>matriz de estructura</i>: la <i>correlación de cada variable con la función</i>; es más estable y se prefiere para ponerle nombre.
+
+<b>Por qué la D.</b> Son correlaciones variable-función.
+
+<ul><li><b>A:</b> las medias de cada grupo son los centroides.</li><li><b>B:</b> son los coeficientes no estandarizados.</li><li><b>C:</b> las probabilidades previas se fijan antes de clasificar.</li></ul>
 
 ### 61
 Q: ¿Qué ventaja tiene la regresión logística sobre el análisis discriminante?
@@ -105,8 +152,14 @@ B) Permite una variable dependiente cuantitativa.
 C) No necesita muestra.
 D) Produce conglomerados automáticamente.
 ANS: A
-EXP: La logística es más flexible en supuestos y en tipos de predictores, y devuelve probabilidades (A).
-La B es propia de la regresión lineal: en la logística la dependiente es categórica. La C es absurda: se estima por máxima verosimilitud a partir de datos. La D corresponde al análisis de conglomerados.
+EXP: <b>Teoría.</b> Comparación entre discriminante y <i>regresión logística</i>:
+predictores: el discriminante exige cuantitativos; la logística <i>admite cualquier tipo</i>;
+supuestos: el discriminante exige normalidad e igualdad de covarianzas; la logística <i>no los exige</i>;
+resultado: la logística da probabilidades y odds ratios, y se estima por máxima verosimilitud.
+
+<b>Por qué la A.</b> Menos supuestos y predictores categóricos.
+
+<ul><li><b>B:</b> en la logística la variable dependiente es categórica.</li><li><b>C:</b> se estima con datos.</li><li><b>D:</b> los conglomerados son otra técnica.</li></ul>
 
 ### 62
 Q: En un modelo logístico, el coeficiente de una variable es 0,69 (\(e^{0{,}69} \approx 2\)). Por cada unidad que aumenta esa variable:
@@ -115,8 +168,14 @@ B) La probabilidad se multiplica por 2.
 C) La odds (ventaja) se multiplica por 2.
 D) La odds aumenta en 0,69 unidades.
 ANS: C
-EXP: \(e^b\) es la odds ratio: factor por el que se multiplica la odds al aumentar la variable una unidad (C).
-La A y la D interpretan el coeficiente como un aumento directo, cuando lo que aumenta 0,69 es el logaritmo de la odds. La B confunde odds con probabilidad: duplicar una probabilidad de 0,6 daría más de 1.
+EXP: <b>Teoría.</b> En la logística, \(\ln\frac{p}{1-p} = b_0 + b_1x\):
+\(p/(1-p)\) es la <i>odds</i> o ventaja, y su logaritmo, el <i>logit</i>;
+<i>\(e^{b}\)</i> es la <i>odds ratio</i>: subir x una unidad <i>multiplica la odds</i> por \(e^b\), no la probabilidad.
+OR &gt; 1 aumenta la probabilidad; OR &lt; 1 la reduce.
+
+<b>Por qué la C.</b> La odds se multiplica por \(e^{0{,}69} \approx 2\).
+
+<ul><li><b>A:</b> lo que sube 0,69 es el logit.</li><li><b>B:</b> confunde odds con probabilidad.</li><li><b>D:</b> también confunde el logit con la odds.</li></ul>
 
 ### 63
 Q: Si la probabilidad de un suceso es 0,75, su odds es:
@@ -125,8 +184,11 @@ B) 3
 C) 0,75
 D) 1,33
 ANS: B
-EXP: \(\frac{p}{1-p} = \frac{0{,}75}{0{,}25} = 3\): ocurre tres veces por cada una que no ocurre (B).
-La A es la probabilidad contraria. La C repite la probabilidad. La D es su inverso, \(1/0{,}75\).
+EXP: <b>Teoría.</b> La <i>odds</i> (ventaja) es <i>\(p/(1-p)\)</i>: cuántas veces ocurre el suceso por cada vez que no ocurre. Por ejemplo, p = 0,8 da una odds de 4. Va de 0 a ∞, y p = 0,5 da odds 1.
+
+<b>Resolución (→ B).</b> 0,75/0,25 = 3: ocurre tres veces por cada una que no.
+
+<ul><li><b>A:</b> es 1 − p.</li><li><b>C:</b> es p.</li><li><b>D:</b> es 1/p.</li></ul>
 
 ### 64
 Q: ¿Qué representa un dendrograma?
@@ -135,8 +197,11 @@ B) La correlación entre variables y factores.
 C) La distribución de las puntuaciones discriminantes.
 D) El orden y la distancia a la que se fusionan los conglomerados.
 ANS: D
-EXP: Es un árbol que resume el proceso jerárquico: cada unión se dibuja a la altura de la distancia de fusión (D).
-La A es el gráfico de sedimentación. La B, el gráfico de cargas. La C se muestra con histogramas o con el mapa de las funciones canónicas.
+EXP: <b>Teoría.</b> Los métodos jerárquicos aglomerativos fusionan en cada paso los dos grupos más próximos. El <i>dendrograma</i> es el árbol que muestra <i>qué se une y a qué distancia</i>: la altura de cada unión es la distancia de fusión. Se corta donde hay un gran salto entre fusiones.
+
+<b>Por qué la D.</b> Orden y distancia de las fusiones.
+
+<ul><li><b>A:</b> los autovalores se representan en el gráfico de sedimentación.</li><li><b>B:</b> las cargas, en el gráfico de cargas.</li><li><b>C:</b> las puntuaciones discriminantes, en el mapa de las funciones.</li></ul>
 
 ### 65
 Q: En un conglomerado jerárquico con enlace simple, la distancia entre dos grupos es:
@@ -145,8 +210,16 @@ B) La mayor distancia entre sus casos.
 C) La media de todas las distancias entre pares.
 D) La distancia entre sus centroides.
 ANS: A
-EXP: El enlace simple o «vecino más próximo» usa la distancia mínima, lo que favorece el encadenamiento (A).
-La B es el enlace completo, o vecino más lejano. La C, el enlace medio entre grupos. La D, el método del centroide.
+EXP: <b>Teoría.</b> Métodos de enlace, que fijan la distancia entre dos grupos:
+<i>simple</i> (vecino más próximo): la <i>menor</i>; tiende a encadenar;
+completo (vecino más lejano): la mayor;
+medio (UPGMA): la media de todas las parejas; es el de SPSS por defecto;
+centroide: la distancia entre los centros;
+Ward: el menor aumento de la suma de cuadrados.
+
+<b>Por qué la A.</b> La distancia mínima.
+
+<ul><li><b>B:</b> es el enlace completo.</li><li><b>C:</b> es el enlace medio.</li><li><b>D:</b> es el método del centroide.</li></ul>
 
 ### 66
 Q: El método de Ward une en cada paso los dos conglomerados:
@@ -155,8 +228,11 @@ B) Que tienen más casos.
 C) Cuya fusión produce el menor aumento de la suma de cuadrados intragrupos.
 D) Que contienen los casos con distancia mínima.
 ANS: C
-EXP: Ward minimiza la pérdida de homogeneidad interna; suele dar grupos compactos y de tamaño parecido (C).
-La A uniría precisamente lo más diferente. La B no es un criterio de ningún método habitual. La D es el enlace simple.
+EXP: <b>Teoría.</b> El <i>método de Ward</i> une los dos grupos cuya fusión produce el <i>menor aumento de la suma de cuadrados intragrupos</i>, es decir, pierde la mínima homogeneidad interna. Da grupos compactos y de tamaño parecido, y usa la distancia euclídea al cuadrado.
+
+<b>Por qué la C.</b> El menor aumento de la SC intragrupos.
+
+<ul><li><b>A:</b> uniría lo más diferente.</li><li><b>B:</b> ningún método usa ese criterio.</li><li><b>D:</b> es el enlace simple.</li></ul>
 
 ### 67
 Q: ¿Cuál es la distancia euclídea entre los puntos (1, 2) y (4, 6)?
@@ -165,8 +241,15 @@ B) 5
 C) 25
 D) 4
 ANS: B
-EXP: \(\sqrt{(4-1)^2 + (6-2)^2} = \sqrt{9+16} = 5\) (B).
-La A es la de Manhattan, \(3+4\). La C es la euclídea al cuadrado, sin extraer la raíz. La D es la de Chebyshev, la mayor de las diferencias.
+EXP: <b>Teoría.</b> Distancias entre dos puntos:
+<i>euclídea</i>: \(\sqrt{\sum (x_i - y_i)^2}\);
+euclídea al cuadrado: sin la raíz;
+Manhattan: \(\sum |x_i - y_i|\);
+Chebyshev: la mayor diferencia.
+
+<b>Resolución (→ B).</b> Diferencias: 3 y 4. \( \sqrt{9 + 16} = \sqrt{25} = 5 \).
+
+<ul><li><b>A:</b> es la de Manhattan.</li><li><b>C:</b> es la euclídea al cuadrado.</li><li><b>D:</b> es la de Chebyshev.</li></ul>
 
 ### 68
 Q: Las distancias entre el caso E y los casos C y D son 4,47 y 5,00. Al fusionarse C y D, la distancia de E al grupo {C, D} con enlace completo es:
@@ -175,8 +258,15 @@ B) 4,74
 C) 9,47
 D) 5,00
 ANS: D
-EXP: El enlace completo toma la mayor de las dos (D).
-La A es el resultado con enlace simple, la menor. La B es la media, propia del enlace medio. La C suma las distancias, algo que no hace ningún método.
+EXP: <b>Teoría.</b> Al fusionarse dos casos, la distancia del nuevo grupo a otro caso depende del enlace:
+simple: la mínima de las distancias;
+<i>completo</i>: la <i>máxima</i>;
+medio: su media.
+Con los mismos datos, cada enlace puede dar un árbol distinto.
+
+<b>Resolución (→ D).</b> max(4,47; 5,00) = 5,00.
+
+<ul><li><b>A:</b> es el enlace simple.</li><li><b>B:</b> es el enlace medio.</li><li><b>C:</b> ningún método suma las distancias.</li></ul>
 
 ### 69
 Q: El algoritmo de k-medias se caracteriza por:
@@ -185,8 +275,16 @@ B) Generar un dendrograma.
 C) No permitir que un caso cambie de grupo.
 D) Utilizar solo variables categóricas.
 ANS: A
-EXP: Hay que indicar \(k\) antes de empezar (A); después asigna y recalcula centros hasta la estabilidad.
-La B y la C son rasgos de los métodos jerárquicos: árbol y fusiones irreversibles. La D es falsa: se basa en medias, que exigen variables cuantitativas; para las categóricas existe k-modas.
+EXP: <b>Teoría.</b> El algoritmo de <i>k-medias</i> (MacQueen, 1967) funciona así:
+<i>se fija k de antemano</i>;
+se eligen semillas y se asigna cada caso al centro más próximo;
+se recalculan los centros como medias;
+se repite hasta que nadie cambia de grupo.
+Los casos <i>pueden cambiar de grupo</i>, sirve para muestras grandes y usa medias, así que exige variables cuantitativas.
+
+<b>Por qué la A.</b> k previo.
+
+<ul><li><b>B:</b> el dendrograma es propio de los jerárquicos.</li><li><b>C:</b> en k-medias los casos sí pueden cambiar de grupo.</li><li><b>D:</b> para variables categóricas existe k-modas.</li></ul>
 
 ### 70
 Q: En k-medias, la solución final puede depender de:
@@ -195,8 +293,11 @@ B) La lambda de Wilks.
 C) Los centros iniciales (semillas).
 D) El número de funciones discriminantes.
 ANS: C
-EXP: El algoritmo solo garantiza un óptimo local, por lo que se aconseja repetirlo con distintas semillas y elegir la menor inercia interna (C).
-La A no interviene, porque no es un contraste de hipótesis. La B y la D pertenecen al análisis discriminante.
+EXP: <b>Teoría.</b> k-medias minimiza la inercia intragrupos W, pero solo garantiza un <i>óptimo local</i>, que <i>depende de las semillas</i> iniciales. Por eso se ejecuta varias veces con semillas distintas y se conserva la solución de menor W.
+
+<b>Por qué la C.</b> Las semillas.
+
+<ul><li><b>A:</b> k-medias no es un contraste de hipótesis.</li><li><b>B:</b> Wilks pertenece al discriminante.</li><li><b>D:</b> las funciones discriminantes también.</li></ul>
 
 ### 71
 Q: Para un caso, la distancia media a los miembros de su conglomerado es 2, y al conglomerado ajeno más próximo, 8. Su coeficiente de silueta es:
@@ -205,8 +306,14 @@ B) 0,75
 C) 6
 D) 4
 ANS: B
-EXP: \(s = \frac{b-a}{\max(a,b)} = \frac{8-2}{8} = 0{,}75\) (B): bien clasificado.
-La A es el cociente \(a/b\). La C deja la diferencia sin dividir: la silueta va de −1 a 1. La D es \(b/a\).
+EXP: <b>Teoría.</b> El <i>coeficiente de silueta</i> de un caso es <i>\(s = \frac{b - a}{\max(a, b)}\)</i>, donde a es su distancia media a su propio grupo y b, al grupo ajeno más cercano. Va de −1 a 1:
+≈ 1: bien clasificado;
+0: en la frontera;
+&lt; 0: probablemente mal asignado.
+
+<b>Resolución (→ B).</b> (8 − 2)/8 = 0,75.
+
+<ul><li><b>A:</b> es a/b.</li><li><b>C:</b> no divide la diferencia.</li><li><b>D:</b> es b/a.</li></ul>
 
 ### 72
 Q: ¿Por qué suelen tipificarse las variables antes de un análisis de conglomerados?
@@ -215,8 +322,11 @@ B) Para reducir el número de variables.
 C) Porque el dendrograma solo admite valores entre 0 y 1.
 D) Para que las variables con mayor escala o varianza no dominen las distancias.
 ANS: D
-EXP: Sin tipificar, una variable medida en euros pesaría mucho más que otra medida de 1 a 5 (D).
-La A es falsa: tipificar no cambia la forma de la distribución. La B es función del ACP o del factorial. La C no es cierta: el eje representa distancias de cualquier magnitud.
+EXP: <b>Teoría.</b> Las distancias suman las diferencias de todas las variables. Una variable en una escala grande, como 0–3.000, <i>domina por completo</i> sobre otra de 0–10. Por eso, con unidades distintas, se <i>tipifica</i> antes de agrupar.
+
+<b>Por qué la D.</b> Para que ninguna variable domine por su escala.
+
+<ul><li><b>A:</b> tipificar no cambia la forma de la distribución.</li><li><b>B:</b> reducir variables es tarea del ACP o del factorial.</li><li><b>C:</b> el eje del dendrograma admite cualquier magnitud.</li></ul>
 
 ### 73
 Q: Se dispone de 50.000 registros con variables continuas y categóricas y se desea que el programa sugiera el número de grupos. En SPSS conviene usar:
@@ -225,8 +335,14 @@ B) Conglomerados jerárquicos con enlace simple.
 C) K medias.
 D) Análisis discriminante.
 ANS: A
-EXP: El bietápico maneja ficheros grandes, variables mixtas y elige el número de grupos con BIC o AIC (A).
-La B exige calcular todas las distancias entre casos, inviable con 50.000. La C requiere fijar \(k\) y solo admite variables cuantitativas. La D necesita grupos ya conocidos.
+EXP: <b>Teoría.</b> Métodos de conglomerados para cada situación:
+<i>bietápico</i> (TwoStep, SPSS): <i>ficheros grandes</i>, <i>variables continuas y categóricas</i>, y <i>elige k</i> con BIC o AIC;
+jerárquicos: pocos casos, porque calculan todas las distancias;
+k-medias: k fijado de antemano y variables cuantitativas.
+
+<b>Por qué la A.</b> Bietápico.
+
+<ul><li><b>B:</b> calcular todas las distancias con 50.000 casos es inviable.</li><li><b>C:</b> exige fijar k y solo admite variables cuantitativas.</li><li><b>D:</b> necesita grupos conocidos.</li></ul>
 
 ### 74
 Q: En el método del codo, ¿qué magnitud se representa frente al número de conglomerados?
@@ -235,8 +351,15 @@ B) La suma de cuadrados intragrupos.
 C) La comunalidad media.
 D) El índice KMO.
 ANS: B
-EXP: La variabilidad interna siempre disminuye al aumentar \(k\); se elige el punto en que deja de reducirse de forma apreciable (B).
-La A carece de valor inferencial en conglomerados, porque los grupos se construyen para maximizar las diferencias. La C y la D pertenecen al análisis factorial.
+EXP: <b>Teoría.</b> Para elegir k:
+<i>método del codo</i>: se representa la <i>inercia intragrupos W</i> frente a k; siempre baja, y se elige el punto a partir del cual la mejora es pequeña;
+silueta media máxima;
+saltos del dendrograma;
+interpretabilidad.
+
+<b>Por qué la B.</b> La SC intragrupos.
+
+<ul><li><b>A:</b> las F de k-medias no tienen valor inferencial.</li><li><b>C:</b> la comunalidad es del análisis factorial.</li><li><b>D:</b> el KMO también.</li></ul>
 
 ### 75
 Q: Dos estudiantes comparten 3 servicios utilizados; 2 los usa solo el primero, 1 solo el segundo y 4 no los usa ninguno. El coeficiente de Jaccard es:
@@ -245,5 +368,10 @@ B) 0,30
 C) 0,50
 D) 0,60
 ANS: C
-EXP: \(\frac{a}{a+b+c} = \frac{3}{3+2+1} = 0{,}50\) (C): no cuenta las ausencias comunes.
-La A es el coeficiente de concordancia simple, \((3+4)/10\), que sí las incluye. La B divide por los 10 servicios. La D divide por 5, olvidando uno de los desacuerdos.
+EXP: <b>Teoría.</b> Con variables binarias se usan coeficientes de similitud. Notación: a = presencias comunes, b y c = presencias de solo uno, d = ausencias comunes.
+<i>Concordancia simple</i>: (a + d)/total; cuenta las ausencias comunes.
+<i>Jaccard</i>: <i>\(a/(a+b+c)\)</i>; <i>ignora las ausencias comunes</i>, porque no usar ambos un servicio no los hace parecidos.
+
+<b>Resolución (→ C).</b> 3/(3 + 2 + 1) = 3/6 = 0,50.
+
+<ul><li><b>A:</b> es la concordancia simple, 7/10.</li><li><b>B:</b> divide entre los 10 servicios.</li><li><b>D:</b> olvida uno de los desacuerdos.</li></ul>

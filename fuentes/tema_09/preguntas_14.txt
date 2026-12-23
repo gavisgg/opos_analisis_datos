@@ -5,8 +5,13 @@ B) Aquiescencia; con ítems invertidos.
 C) Primacía; aleatorizando las opciones.
 D) Respuesta extrema; con más categorías y etiquetas claras.
 ANS: D
-EXP: La tabla de sesgos de respuesta define la respuesta extrema como usar sobre todo las categorías de los extremos, y propone reducirla con más categorías y etiquetas claras (D).
-(A) La tendencia central es lo contrario: evitar los extremos y refugiarse en las categorías centrales. (B) La aquiescencia es estar de acuerdo con cualquier afirmación. (C) La primacía es elegir las primeras opciones de una lista, típica de modos visuales.
+EXP: <b>Teoría.</b> Dos estilos de respuesta opuestos:
+tendencia central: evitar los extremos; se reduce con escalas pares, buenas etiquetas y la opción NS/NC;
+<i>respuesta extrema</i>: usar <i>sobre todo los extremos</i>; se reduce con <i>más categorías y etiquetas claras</i>.
+
+<b>Por qué la D.</b> Respuesta extrema.
+
+<ul><li><b>A:</b> la tendencia central es lo contrario.</li><li><b>B:</b> la aquiescencia es estar de acuerdo con todo.</li><li><b>C:</b> la primacía es elegir las primeras opciones.</li></ul>
 
 ### 327
 Q: Además de intercalar ítems invertidos y usar escalas equilibradas, ¿qué otra medida propone el tema para reducir la aquiescencia?
@@ -15,8 +20,15 @@ B) Eliminar las preguntas abiertas.
 C) Usar siempre escalas de 0 a 10.
 D) Colocar las preguntas sociodemográficas al principio.
 ANS: A
-EXP: Para la aquiescencia (tendencia a decir que sí a todo), la tabla de sesgos propone ítems invertidos, escalas equilibradas y formular preguntas con formato específico del contenido en lugar de acuerdo/desacuerdo (A): si no se pide «estar de acuerdo», no hay nada a lo que asentir.
-(B) Las preguntas abiertas no tienen relación con este sesgo. (C) El número de puntos no elimina la tendencia a asentir. (D) Las sociodemográficas se recomiendan al final, salvo las que actúan como filtro, y su posición no afecta a la aquiescencia.
+EXP: <b>Teoría.</b> La <i>aquiescencia</i> es la tendencia a estar de acuerdo con cualquier afirmación. Se reduce con:
+ítems invertidos;
+escalas equilibradas;
+<i>formato de respuesta específico del contenido</i>, en lugar de acuerdo o desacuerdo; por ejemplo, «¿Con qué claridad explica…?», con respuestas de «nada clara» a «muy clara».
+Si no se pide acuerdo, no hay nada a lo que asentir.
+
+<b>Por qué la A.</b> Formato específico.
+
+<ul><li><b>B:</b> las preguntas abiertas no influyen en este sesgo.</li><li><b>C:</b> el número de puntos no lo elimina.</li><li><b>D:</b> las sociodemográficas van al final.</li></ul>
 
 ### 328
 Q: Además de detectar problemas de procedimiento, ¿qué primeras estimaciones aporta la prueba piloto?
@@ -25,8 +37,11 @@ B) La tasa de respuesta, la variabilidad (útil para calcular el tamaño de la m
 C) El número de dimensiones definitivo del cuestionario.
 D) El error de cobertura del marco.
 ANS: B
-EXP: La tabla de métodos de evaluación del cuestionario indica que la prueba piloto da una primera estimación de la tasa de respuesta, de la variabilidad (útil para calcular el tamaño de la muestra) y de la fiabilidad (B).
-(A) Con un ensayo a pequeña escala no se obtiene el valor de la población. (C) La estructura dimensional se confirma después, con el análisis factorial de los datos definitivos. (D) El error de cobertura depende de si el marco coincide con la población; la prueba piloto no lo mide.
+EXP: <b>Teoría.</b> La <i>prueba piloto</i> ensaya toda la encuesta a pequeña escala: muestreo, envío, recordatorios, grabación y análisis. Detecta problemas de procedimiento y da una <i>primera estimación de la tasa de respuesta, de la variabilidad</i> (útil para calcular n) <i>y de la fiabilidad</i>.
+
+<b>Por qué la B.</b> Tasa de respuesta, variabilidad y fiabilidad.
+
+<ul><li><b>A:</b> a pequeña escala no se obtiene el valor de la población.</li><li><b>C:</b> la estructura se confirma con los datos definitivos.</li><li><b>D:</b> la cobertura depende del marco.</li></ul>
 
 ### 329
 Q: ¿Qué método de evaluación del cuestionario se aplica con los datos ya recogidos y no antes del trabajo de campo?
@@ -35,8 +50,13 @@ B) La entrevista cognitiva.
 C) El grupo de discusión.
 D) El análisis psicométrico: análisis de ítems, fiabilidad y análisis factorial.
 ANS: D
-EXP: El tema divide los métodos entre los que se aplican antes del campo y los que usan los datos ya recogidos. El análisis psicométrico es posterior: con los datos se hacen el análisis de ítems, la fiabilidad y el análisis factorial, y se detectan los ítems que no funcionan (D).
-(A) El juicio de expertos se hace antes de aplicar el cuestionario. (B) La entrevista cognitiva se hace con pocas personas antes del lanzamiento. (C) El grupo de discusión se suele hacer incluso antes de redactar.
+EXP: <b>Teoría.</b> Métodos para evaluar el cuestionario:
+<i>antes del campo</i>: grupo de discusión, juicio de expertos, entrevista cognitiva, pretest y piloto;
+<i>después</i>, con los datos recogidos: <i>análisis psicométrico</i>, es decir, análisis de ítems, fiabilidad y análisis factorial; detecta los ítems que no funcionan.
+
+<b>Por qué la D.</b> El análisis psicométrico.
+
+<ul><li><b>A:</b> el juicio de expertos se hace antes.</li><li><b>B:</b> la entrevista cognitiva también.</li><li><b>C:</b> el grupo de discusión, incluso antes de redactar.</li></ul>
 
 ### 330
 Q: En el juicio de expertos sobre un cuestionario, ¿qué valoran los especialistas en cada ítem?
@@ -45,8 +65,11 @@ B) Su tasa de respuesta.
 C) Su correlación elemento-total.
 D) Su media y su desviación típica.
 ANS: A
-EXP: Según la tabla de métodos de evaluación, en el juicio de expertos los especialistas revisan cada ítem y valoran su relevancia, claridad y suficiencia; sus valoraciones pueden cuantificarse (CVR, IVC, V de Aiken) y constituyen evidencia de validez de contenido (A).
-(B) La tasa de respuesta se conoce después del campo, no por juicio de expertos. (C) La correlación elemento-total se calcula con los datos recogidos (análisis de ítems). (D) La media y la desviación típica son estadísticos de las respuestas, no del juicio de expertos.
+EXP: <b>Teoría.</b> En el <i>juicio de expertos</i>, especialistas en el tema y en metodología valoran de cada ítem su <i>relevancia, claridad y suficiencia</i>. Las valoraciones se cuantifican con la CVR, el IVC o la V de Aiken, y son evidencia de validez de contenido.
+
+<b>Por qué la A.</b> Relevancia, claridad y suficiencia.
+
+<ul><li><b>B:</b> la tasa de respuesta se conoce después del campo.</li><li><b>C:</b> la correlación elemento-total se calcula con los datos.</li><li><b>D:</b> la media y la desviación típica también.</li></ul>
 
 ### 331
 Q: ¿Qué inconvenientes tiene el muestreo aleatorio simple, según la tabla de tipos de muestreo?
@@ -55,8 +78,11 @@ B) Que da a unas unidades más probabilidad que a otras.
 C) Que exige un listado completo y no aprovecha la información previa.
 D) Que es peligroso si la lista tiene periodicidad.
 ANS: C
-EXP: En el aleatorio simple se numeran las N unidades y se eligen n al azar: todas tienen la misma probabilidad, n/N. Es sencillo en teoría, pero exige un listado completo y no aprovecha la información previa (C), por ejemplo la que permitiría estratificar.
-(A) Como todo muestreo probabilístico, permite calcular el error. (B) Todas las unidades tienen la misma probabilidad, y también todas las muestras posibles. (D) El peligro de la periodicidad es propio del muestreo sistemático.
+EXP: <b>Teoría.</b> En el <i>muestreo aleatorio simple</i> todas las unidades, y todas las muestras posibles, tienen la misma probabilidad, n/N. Es sencillo en teoría, pero <i>exige un listado completo</i> y <i>no aprovecha la información previa</i>, como la que permitiría estratificar.
+
+<b>Por qué la C.</b> Listado completo y no aprovecha información.
+
+<ul><li><b>A:</b> sí permite calcular el error.</li><li><b>B:</b> todas las unidades tienen la misma probabilidad.</li><li><b>D:</b> la periodicidad es un problema del sistemático.</li></ul>
 
 ### 332
 Q: ¿Qué requisito práctico tiene el muestreo estratificado?
@@ -65,8 +91,11 @@ B) Conocer el estrato al que pertenece cada unidad de la población.
 C) Que se muestreen solo algunos estratos.
 D) Que no exista un listado de la población.
 ANS: B
-EXP: La tabla de tipos de muestreo indica que el estratificado da mayor precisión con la misma n y garantiza la presencia de todos los grupos, pero exige conocer el estrato de cada unidad (B).
-(A) Los estratos deben ser homogéneos por dentro y distintos entre sí; heterogéneos por dentro deben ser los conglomerados. (C) En el estratificado se muestrean todos los estratos; solo algunos se eligen en el muestreo por conglomerados. (D) La falta de listado es un motivo para usar conglomerados, no estratos.
+EXP: <b>Teoría.</b> En el <i>muestreo estratificado</i> la población se divide en estratos <i>homogéneos por dentro</i> y distintos entre sí, y se extrae muestra de <i>todos</i>. Da más precisión con la misma n y garantiza que estén todos los grupos. Su requisito es <i>conocer el estrato de cada unidad</i>.
+
+<b>Por qué la B.</b> Conocer el estrato.
+
+<ul><li><b>A:</b> los heterogéneos por dentro son los conglomerados.</li><li><b>C:</b> elegir solo algunos grupos es propio de los conglomerados.</li><li><b>D:</b> la falta de listado justifica los conglomerados.</li></ul>
 
 ### 333
 Q: Según la comparación entre estratos y conglomerados, ¿cuál es el motivo para usar el muestreo estratificado?
@@ -75,8 +104,13 @@ B) El coste y la falta de listado.
 C) Evitar el azar en la selección.
 D) Poder encuestar solo a algunos grupos.
 ANS: A
-EXP: La tabla «Estratos y conglomerados: justo al revés» da como motivo para estratificar la precisión y los resultados por subgrupo; para usar conglomerados, el coste y la falta de listado (A).
-(B) El coste y la falta de listado justifican el muestreo por conglomerados. (C) El estratificado es probabilístico: la selección dentro de cada estrato es al azar; sin azar sería un muestreo por cuotas. (D) Encuestar solo algunos grupos es propio de los conglomerados.
+EXP: <b>Teoría.</b> Estratos y conglomerados son «justo al revés»:
+<i>estratos</i>: homogéneos por dentro; se muestrean todos; el motivo es la <i>precisión y los resultados por subgrupo</i>;
+conglomerados: heterogéneos por dentro; se eligen algunos; el motivo es el <i>coste y la falta de listado</i>.
+
+<b>Por qué la A.</b> Precisión y subgrupos.
+
+<ul><li><b>B:</b> el coste es el motivo de los conglomerados.</li><li><b>C:</b> el estratificado sí usa el azar.</li><li><b>D:</b> encuestar solo algunos grupos es propio de los conglomerados.</li></ul>
 
 ### 334
 Q: ¿Qué es el error típico (o estándar) de un estimador?
@@ -85,8 +119,14 @@ B) La diferencia entre la muestra seleccionada y la efectiva.
 C) La magnitud media del error de muestreo, la variación debida al azar entre las distintas muestras posibles.
 D) El sesgo producido por la no respuesta.
 ANS: C
-EXP: Si se extraen dos muestras de la misma población se obtienen resultados distintos: esa variación debida al azar es el error de muestreo, y su magnitud media es el error típico del estimador: \(\sqrt{pq/n}\) para una proporción y \(s/\sqrt{n}\) para una media (C).
-(A) El error de grabación es un error de procesamiento. (B) La diferencia entre seleccionados y respondientes tiene que ver con la no respuesta. (D) El sesgo de no respuesta es un error sistemático que el error típico no recoge.
+EXP: <b>Teoría.</b> Dos muestras de la misma población dan resultados distintos por azar: es el <i>error de muestreo</i>. El <i>error típico</i> es su <i>magnitud media</i>:
+para una proporción, <i>√(pq/n)</i>;
+para una media, <i>s/√n</i>.
+Multiplicado por z, da el margen de error.
+
+<b>Por qué la C.</b> Variación media entre muestras.
+
+<ul><li><b>A:</b> el de grabación es un error de procesamiento.</li><li><b>B:</b> esa diferencia es la no respuesta.</li><li><b>D:</b> el sesgo es sistemático y el error típico no lo recoge.</li></ul>
 
 ### 335
 Q: ¿Qué asegura el teorema central del límite al construir un intervalo de confianza?
@@ -95,8 +135,11 @@ B) Que, con muestras suficientemente grandes, los resultados de las distintas mu
 C) Que el sesgo de no respuesta desaparece.
 D) Que la población sigue una distribución normal.
 ANS: B
-EXP: Con muestras suficientemente grandes, el teorema central del límite asegura que los resultados de las distintas muestras posibles se distribuyen en forma de campana (normal) alrededor del valor verdadero; de ahí salen el margen de error y el intervalo de confianza (B).
-(A) Las muestras varían por azar: eso es el error de muestreo. (C) El sesgo de no respuesta es sistemático y no se corrige con ningún teorema sobre el azar. (D) Lo que se aproxima a la normal es la distribución de los resultados muestrales, no la población.
+EXP: <b>Teoría.</b> El <i>teorema central del límite</i>: con muestras suficientemente grandes, los resultados de las distintas muestras posibles se distribuyen <i>en forma de campana (normal) alrededor del valor verdadero</i>. De ahí salen el margen de error y el intervalo de confianza.
+
+<b>Por qué la B.</b> Distribución normal de los resultados muestrales.
+
+<ul><li><b>A:</b> las muestras varían por azar.</li><li><b>C:</b> el sesgo es sistemático.</li><li><b>D:</b> la que se aproxima a la normal es la distribución de las muestras, no la población.</li></ul>
 
 ### 336
 Q: En el intervalo de confianza del 95 %, ¿qué indica el valor z = 1,96?
@@ -105,8 +148,11 @@ B) Que el 1,96 % de las respuestas son erróneas.
 C) Que deja un 5 % en cada cola.
 D) Que en una normal deja un 2,5 % en cada cola y encierra el 95 % central.
 ANS: D
-EXP: En una normal, el 95 % de los casos está a menos de 1,96 desviaciones típicas del centro: el valor z = 1,96 deja un 2,5 % en cada cola y encierra el 95 % central (D).
-(B) z no es un porcentaje de respuestas erróneas: es un número de desviaciones típicas. (C) Dejar un 5 % en cada cola encerraría el 90 %, y corresponde a z = 1,645. (A) Para el 99 % el valor es 2,576.
+EXP: <b>Teoría.</b> En una normal, el 95 % de los casos está a menos de <i>1,96 desviaciones típicas</i> del centro. z = 1,96 <i>deja un 2,5 % en cada cola</i> y encierra el 95 % central. Con un 5 % en cada cola, z = 1,645, que corresponde al 90 %.
+
+<b>Por qué la D.</b> 2,5 % por cola.
+
+<ul><li><b>A:</b> al 99 % le corresponde 2,576.</li><li><b>B:</b> z no es un porcentaje.</li><li><b>C:</b> un 5 % por cola corresponde al 90 %.</li></ul>
 
 ### 337
 Q: Según el enfoque del error total de encuesta, ¿qué tienen en común los errores de cobertura, de no respuesta, de medida y de procesamiento?
@@ -115,8 +161,11 @@ B) Que solo afectan a las encuestas telefónicas.
 C) Que se incluyen en el margen de error de la ficha técnica.
 D) Que son ajenos al muestreo: existirían aunque se preguntara a toda la población.
 ANS: D
-EXP: El tema distingue el error de muestreo de las demás fuentes de error, que son ajenas al muestreo y existirían aunque se preguntara a toda la población (D). El margen de error de las fichas técnicas solo recoge una de las fuentes: la de muestreo.
-(A) Aumentar n reduce solo el error de muestreo. (B) Afectan a cualquier modo de administración. (C) El margen de error de la ficha técnica recoge solo el error de muestreo.
+EXP: <b>Teoría.</b> En el error total de encuesta, los errores de <i>cobertura, no respuesta, medida y procesamiento</i> son <i>ajenos al muestreo</i>: existirían aunque se preguntara a toda la población. El margen de error de la ficha técnica solo recoge el error de muestreo.
+
+<b>Por qué la D.</b> Ajenos al muestreo.
+
+<ul><li><b>A:</b> aumentar n solo reduce el error de muestreo.</li><li><b>B:</b> afectan a cualquier modo.</li><li><b>C:</b> el margen de error solo recoge el error de muestreo.</li></ul>
 
 ### 338
 Q: Según la tabla del error total de encuesta, ¿qué origen tiene el error de medida?
@@ -125,8 +174,15 @@ B) Que el marco no coincide con la población.
 C) Que la respuesta no refleja el valor verdadero, por la redacción, el entrevistador, el informante o el modo.
 D) Que se cometen errores al grabar o codificar.
 ANS: C
-EXP: La tabla de fuentes de error define el error de medida como el que se produce cuando la respuesta no refleja el valor verdadero, por la redacción, el entrevistador, el informante o el modo; se reduce con pretest, buena redacción y formación (C).
-(A) Observar una parte y no el todo es el origen del error de muestreo. (B) Que el marco no coincida con la población es el error de cobertura. (D) La grabación, la codificación y la programación originan el error de procesamiento.
+EXP: <b>Teoría.</b> Cada error tiene su origen:
+muestreo: se observa solo una parte;
+cobertura: el marco no coincide con la población;
+<i>medida</i>: la respuesta <i>no refleja el valor verdadero</i> por la redacción, el entrevistador, el informante o el modo;
+procesamiento: grabación y codificación.
+
+<b>Por qué la C.</b> Error de medida.
+
+<ul><li><b>A:</b> es el origen del error de muestreo.</li><li><b>B:</b> es el origen del de cobertura.</li><li><b>D:</b> es el origen del de procesamiento.</li></ul>
 
 ### 339
 Q: ¿Cómo se reduce el error de cobertura?
@@ -135,8 +191,11 @@ B) Aumentando el tamaño de la muestra.
 C) Aplicando la corrección de Spearman-Brown.
 D) Añadiendo ítems invertidos.
 ANS: A
-EXP: El error de cobertura surge cuando el marco no coincide con la población, y la tabla del error total de encuesta indica que se reduce actualizando y depurando el listado o usando varios marcos (A).
-(B) Más muestra solo reduce el error de muestreo: quien no está en el marco sigue sin poder ser elegido. (C) Spearman-Brown corrige la fiabilidad de las dos mitades. (D) Los ítems invertidos controlan la aquiescencia.
+EXP: <b>Teoría.</b> El <i>error de cobertura</i> aparece cuando el marco no coincide con la población. Se reduce <i>actualizando y depurando el listado</i> o <i>usando varios marcos</i>. Aumentar n no sirve: quien no está en el marco sigue sin poder salir.
+
+<b>Por qué la A.</b> Depurar el marco.
+
+<ul><li><b>B:</b> aumentar n solo reduce el error de muestreo.</li><li><b>C:</b> Spearman-Brown se refiere a la fiabilidad.</li><li><b>D:</b> los ítems invertidos controlan la aquiescencia.</li></ul>
 
 ### 340
 Q: ¿Cuál de las siguientes NO es una de las medidas que propone el tema para mejorar la tasa de respuesta?
@@ -145,8 +204,17 @@ B) Explicar la utilidad de la encuesta y mostrar los cambios logrados con edicio
 C) Alargar el cuestionario para que parezca más riguroso y lanzarlo en época de exámenes.
 D) Un cuestionario breve y adaptado al móvil, con garantía de confidencialidad.
 ANS: C
-EXP: Las medidas que recoge el tema incluyen aviso previo, invitación personalizada, explicar la utilidad y mostrar los cambios logrados, cuestionario breve y adaptado al móvil, dos o tres recordatorios solo a quienes no han respondido, plazo adecuado fuera de exámenes, confidencialidad e incentivos moderados. Alargar el cuestionario y lanzarlo en exámenes va en contra de dos de ellas (C).
-(A), (B) y (D) Son medidas que el tema recomienda expresamente.
+EXP: <b>Teoría.</b> Medidas para mejorar la tasa de respuesta:
+aviso previo e invitación personalizada;
+explicar la utilidad y mostrar los cambios logrados;
+<i>cuestionario breve</i> y adaptado al móvil;
+dos o tres recordatorios a quienes no han respondido;
+plazo <i>fuera de exámenes</i>;
+confidencialidad e incentivos moderados.
+
+<b>Por qué la C.</b> Va contra dos de las medidas.
+
+<ul><li><b>A:</b> es una medida recomendada.</li><li><b>B:</b> también.</li><li><b>D:</b> también.</li></ul>
 
 ### 341
 Q: ¿Quién clasificó los mecanismos por los que falta un dato en MCAR, MAR y MNAR?
@@ -155,8 +223,15 @@ B) Gulliksen.
 C) Cronbach.
 D) Lawshe.
 ANS: A
-EXP: El apartado de valores perdidos empieza así: «Rubin clasificó los mecanismos por los que falta un dato»: completamente al azar (MCAR), al azar (MAR) y no al azar (MNAR) (A).
-(B) Gulliksen formalizó, junto con Lord y Novick, la teoría clásica de los tests. (C) Cronbach propuso el coeficiente alfa (1951). (D) Lawshe propuso la razón de validez de contenido (1975).
+EXP: <b>Teoría.</b> <i>Rubin</i> clasificó los mecanismos por los que falta un dato:
+MCAR: completamente al azar;
+MAR: depende de variables observadas;
+MNAR: depende del propio valor.
+El mecanismo decide qué tratamiento es válido.
+
+<b>Por qué la A.</b> Rubin.
+
+<ul><li><b>B:</b> Gulliksen formalizó la teoría clásica de los tests.</li><li><b>C:</b> Cronbach propuso alfa.</li><li><b>D:</b> Lawshe propuso la CVR.</li></ul>
 
 ### 342
 Q: ¿Qué caracteriza a la eliminación por pareja (<i>pairwise</i>) de los valores perdidos?
@@ -165,8 +240,14 @@ B) Sustituye cada valor perdido por la media de la variable.
 C) En cada cálculo usa los casos disponibles, de modo que cada resultado se basa en una n distinta.
 D) Copia el valor de una persona parecida.
 ANS: C
-EXP: La tabla de tratamientos indica que en la eliminación por pareja se usan en cada cálculo los casos disponibles, por lo que cada resultado se basa en una n distinta (C).
-(A) Excluir a quien le falte algún dato es la eliminación por lista (listwise). (B) Sustituir por la media es la imputación por la media, desaconsejada. (D) Copiar el valor de una persona parecida es la imputación por donante (hot-deck).
+EXP: <b>Teoría.</b> Tratamientos de los datos perdidos:
+por lista (listwise): excluye a quien le falte algún dato;
+<i>por pareja (pairwise)</i>: <i>en cada cálculo usa los casos disponibles</i>, así que <i>cada resultado tiene una n distinta</i>;
+imputación por la media, hot-deck o múltiple.
+
+<b>Por qué la C.</b> Pairwise.
+
+<ul><li><b>A:</b> es la eliminación por lista.</li><li><b>B:</b> es la imputación por la media.</li><li><b>D:</b> es el hot-deck.</li></ul>
 
 ### 343
 Q: En escalas de varios ítems con respuestas en blanco, ¿qué práctica es habitual para calcular la puntuación media de cada persona?
@@ -175,8 +256,11 @@ B) Asignar un 0 a los ítems no contestados.
 C) Calcularla solo si la persona ha contestado a una proporción mínima de los ítems (por ejemplo, la mitad o el 80 %).
 D) Excluir a la persona de toda la encuesta.
 ANS: C
-EXP: El tema indica que en escalas de varios ítems es habitual calcular la puntuación media de la persona solo si ha contestado a una proporción mínima de ellos, por ejemplo la mitad o el 80 % (C).
-(A) Una media basada en un solo ítem no representa la escala. (B) Un 0 falsea la puntuación: la ausencia de respuesta no es una valoración mínima. (D) Excluir a la persona de toda la encuesta desperdicia el resto de sus respuestas.
+EXP: <b>Teoría.</b> En las escalas de varios ítems, la puntuación media de la persona solo se calcula si ha contestado una <i>proporción mínima de ítems</i>, por ejemplo la mitad o el 80 %. Así se evita que una media basada en uno o dos ítems represente toda la escala.
+
+<b>Por qué la C.</b> Proporción mínima.
+
+<ul><li><b>A:</b> un solo ítem no representa la escala.</li><li><b>B:</b> un 0 falsea la puntuación.</li><li><b>D:</b> excluir a la persona desperdicia sus otras respuestas.</li></ul>
 
 ### 344
 Q: ¿A quiénes atribuye el tema la teoría clásica de los tests?
@@ -185,8 +269,11 @@ B) A Campbell y Fiske.
 C) A Martilla y James.
 D) A Spearman, y su formalización a Gulliksen y a Lord y Novick.
 ANS: D
-EXP: El tema presenta la teoría clásica de los tests como debida a Spearman y formalizada por Gulliksen y por Lord y Novick, con el modelo \(X = V + E\) (D).
-(A) Parasuraman, Zeithaml y Berry son los autores de SERVQUAL. (B) Campbell y Fiske propusieron la matriz multirrasgo-multimétodo (1959). (C) Martilla y James propusieron el análisis de importancia-valoración (1977).
+EXP: <b>Teoría.</b> La <i>teoría clásica de los tests</i> se debe a <i>Spearman</i>, y la formalizaron <i>Gulliksen</i> y <i>Lord y Novick</i>. Su modelo es X = V + E.
+
+<b>Por qué la D.</b> Spearman, Gulliksen, Lord y Novick.
+
+<ul><li><b>A:</b> son los autores de SERVQUAL.</li><li><b>B:</b> son los autores de la MTMM.</li><li><b>C:</b> son los autores del IPA.</li></ul>
 
 ### 345
 Q: ¿Por qué el coeficiente de fiabilidad se denota \(r_{xx'}\)?
@@ -195,8 +282,11 @@ B) Porque teóricamente equivale a la correlación entre dos formas paralelas de
 C) Porque es la raíz cuadrada del índice de fiabilidad.
 D) Porque se calcula con dos muestras distintas de personas.
 ANS: B
-EXP: El tema explica que la fiabilidad se denota \(r_{xx'}\) porque teóricamente equivale a la correlación entre dos formas paralelas del mismo test (B).
-(A) La correlación con un criterio externo es el coeficiente de validez, \(r_{xy}\). (C) Es al revés: el índice de fiabilidad es la raíz cuadrada del coeficiente, \(r_{xv} = \sqrt{r_{xx'}}\). (D) Se refiere a dos medidas de las mismas personas, no a dos muestras distintas.
+EXP: <b>Teoría.</b> El coeficiente de fiabilidad se escribe <i>r<sub>xx′</sub></i> porque teóricamente es la <i>correlación entre dos formas paralelas</i> del mismo test. El <i>índice</i> de fiabilidad es su raíz, r<sub>xv</sub> = √r<sub>xx′</sub>: la correlación entre la puntuación observada y la verdadera. Con 0,81, el índice es 0,90.
+
+<b>Por qué la B.</b> Dos formas paralelas.
+
+<ul><li><b>A:</b> la correlación con un criterio es la validez, r<sub>xy</sub>.</li><li><b>C:</b> es al revés: el índice es la raíz del coeficiente.</li><li><b>D:</b> se refiere a las mismas personas.</li></ul>
 
 ### 346
 Q: Según la valoración orientativa del coeficiente de fiabilidad que recoge el tema, ¿cómo se califica un valor de 0,65?
@@ -205,8 +295,16 @@ B) Aceptable.
 C) Cuestionable.
 D) Buena.
 ANS: C
-EXP: La escala orientativa del tema es: menos de 0,60, insuficiente; 0,60–0,70, cuestionable; 0,70–0,80, aceptable; 0,80–0,90, buena; 0,90 o más, excelente. Un 0,65 es cuestionable (C).
-(A) «Insuficiente» corresponde a valores menores que 0,60. (B) «Aceptable» empieza en 0,70. (D) «Buena» corresponde al tramo 0,80–0,90.
+EXP: <b>Teoría.</b> Escala orientativa del coeficiente de fiabilidad:
+&lt; 0,60: insuficiente;
+<i>0,60–0,70: cuestionable</i>;
+0,70–0,80: aceptable;
+0,80–0,90: buena;
+≥ 0,90: excelente.
+
+<b>Por qué la C.</b> 0,65: cuestionable.
+
+<ul><li><b>A:</b> «insuficiente» es por debajo de 0,60.</li><li><b>B:</b> «aceptable» empieza en 0,70.</li><li><b>D:</b> «buena» es de 0,80 a 0,90.</li></ul>
 
 ### 347
 Q: En la teoría clásica de los tests, ¿por qué la varianza observada es la suma de la varianza verdadera y la de error, \(s_X^2 = s_V^2 + s_E^2\)?
@@ -215,8 +313,11 @@ B) Porque el error es siempre positivo.
 C) Porque la puntuación verdadera es siempre mayor que la observada.
 D) Porque los errores de dos aplicaciones están perfectamente correlacionados.
 ANS: A
-EXP: Entre los supuestos del modelo \(X = V + E\) está que los errores no están correlacionados con las puntuaciones verdaderas. Como V y E no están correlacionadas, sus varianzas se suman (A).
-(B) Se supone que la media de los errores es 0: unos son positivos y otros negativos. (C) La observada puede ser mayor o menor que la verdadera, según el signo del error. (D) Otro supuesto dice justo lo contrario: los errores de dos aplicaciones distintas no están correlacionados entre sí.
+EXP: <b>Teoría.</b> La varianza de una suma es la suma de las varianzas más el doble de la covarianza. En el modelo X = V + E se supone que <i>V y E no están correlacionadas</i>. Por eso la covarianza es 0 y <i>s²X = s²V + s²E</i>.
+
+<b>Por qué la A.</b> No están correlacionadas.
+
+<ul><li><b>B:</b> los errores tienen media 0.</li><li><b>C:</b> la observada puede ser mayor o menor.</li><li><b>D:</b> se supone justo lo contrario.</li></ul>
 
 ### 348
 Q: ¿Cuánto vale el error típico de medida \(s_E = s_X\sqrt{1 - r_{xx'}}\) en los dos casos extremos de fiabilidad?
@@ -225,8 +326,13 @@ B) En los dos casos, \(s_E = 1\).
 C) Con fiabilidad 1, \(s_E = 0\); con fiabilidad 0, \(s_E = s_X\): todo es error.
 D) No puede calcularse en ninguno de los dos casos.
 ANS: C
-EXP: Si la fiabilidad es 1, \(\sqrt{1-1} = 0\) y \(s_E = 0\): no hay error. Si es 0, \(\sqrt{1-0} = 1\) y \(s_E = s_X\): toda la variabilidad es error (C).
-(A) Invierte los dos casos. (B) \(s_E\) se expresa en los puntos de la escala y depende de \(s_X\); no vale 1 en ambos casos. (D) La fórmula se aplica sin problema en los dos extremos.
+EXP: <b>Teoría.</b> El error típico de medida es <i>s_E = s_X√(1 − r)</i>:
+con r = 1: √0 = 0, así que s_E = 0; no hay error;
+con r = 0: √1 = 1, así que s_E = s_X; todo es error.
+
+<b>Por qué la C.</b> 0 y s_X.
+
+<ul><li><b>A:</b> invierte los casos.</li><li><b>B:</b> s_E depende de s_X.</li><li><b>D:</b> se puede calcular en los dos.</li></ul>
 
 ### 349
 Q: Entre los factores de los que depende la fiabilidad, ¿qué efecto tienen las condiciones de aplicación?
@@ -235,8 +341,16 @@ B) La falta de normalización de las condiciones de aplicación la reduce.
 C) Unas condiciones distintas para cada persona la aumentan.
 D) Solo afectan a la validez, nunca a la fiabilidad.
 ANS: B
-EXP: La tabla «De qué depende la fiabilidad» incluye la longitud, la variabilidad del grupo, la calidad de los ítems, el número de categorías y las condiciones de aplicación: la falta de normalización la reduce (B), porque introduce error aleatorio.
-(A) La longitud es solo uno de los factores. (C) Condiciones distintas añaden variabilidad ajena al constructo: reducen la fiabilidad. (D) Las condiciones de aplicación aparecen expresamente entre los factores de la fiabilidad.
+EXP: <b>Teoría.</b> La fiabilidad depende de:
+la longitud;
+la variabilidad del grupo;
+la calidad de los ítems;
+el número de categorías;
+las <i>condiciones de aplicación</i>: su <i>falta de normalización la reduce</i>, porque añade error aleatorio.
+
+<b>Por qué la B.</b> La falta de normalización la reduce.
+
+<ul><li><b>A:</b> la longitud es solo uno de los factores.</li><li><b>C:</b> condiciones distintas reducen la fiabilidad.</li><li><b>D:</b> sí afectan a la fiabilidad.</li></ul>
 
 ### 350
 Q: La fiabilidad es la consistencia o precisión de las puntuaciones. ¿De qué tipo de error están libres unas puntuaciones fiables?
@@ -245,5 +359,8 @@ B) Del error de cobertura.
 C) Del sesgo de no respuesta.
 D) Del error aleatorio de medida.
 ANS: D
-EXP: El tema define la fiabilidad como la consistencia o precisión de las puntuaciones: el grado en que están libres de error aleatorio (D). La pregunta que responde es «si repito la medición, ¿obtengo lo mismo?».
-(A) Un error sistemático no impide la fiabilidad: la báscula que marca siempre 2 kg de más es muy fiable y poco válida. (B) y (C) Los errores de cobertura y de no respuesta son errores de la encuesta, no del instrumento de medida.
+EXP: <b>Teoría.</b> La <i>fiabilidad</i> es la consistencia de las puntuaciones: el grado en que están <i>libres de error aleatorio</i>. Responde a la pregunta «si repito la medición, ¿obtengo lo mismo?». Un error sistemático no la impide: una báscula que siempre marca 2 kg de más es fiable, pero no válida.
+
+<b>Por qué la D.</b> Error aleatorio.
+
+<ul><li><b>A:</b> el error sistemático afecta a la validez.</li><li><b>B:</b> la cobertura es un error de la encuesta.</li><li><b>C:</b> la no respuesta también.</li></ul>

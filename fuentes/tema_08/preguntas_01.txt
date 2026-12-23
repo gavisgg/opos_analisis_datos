@@ -5,8 +5,13 @@ B) Los de interdependencia requieren muestras más pequeñas.
 C) En los de dependencia hay al menos una variable que se explica o predice a partir de las demás.
 D) Los de interdependencia solo estudian dos variables a la vez.
 ANS: C
-EXP: En los métodos de dependencia las variables se separan en dependientes e independientes (C); en los de interdependencia, todas tienen el mismo papel y se busca la estructura del conjunto.
-La A es falsa: pueden ser cuantitativas, como en la regresión. La B no tiene relación con la clasificación. La D describe el análisis bivariante, no el multivariante.
+EXP: <b>Teoría.</b> Las técnicas multivariantes se dividen en dos familias:
+<i>dependencia</i>: las variables se separan en <i>dependientes</i> (Y) e <i>independientes</i> (X), y se explica o predice Y; por ejemplo, ANOVA, MANOVA, regresión, discriminante o logística;
+<i>interdependencia</i>: no hay Y, todas las variables tienen el mismo papel y se busca la estructura del conjunto; por ejemplo, ACP, factorial, conglomerados o correspondencias.
+
+<b>Por qué la C.</b> En la dependencia hay una Y que se explica.
+
+<ul><li><b>A:</b> las variables pueden ser cuantitativas, como en la regresión.</li><li><b>B:</b> el tamaño de la muestra no es el criterio.</li><li><b>D:</b> dos variables es el análisis bivariante.</li></ul>
 
 ### 2
 Q: ¿Cuál de las siguientes técnicas es de interdependencia?
@@ -15,8 +20,11 @@ B) Análisis discriminante.
 C) Regresión logística.
 D) ANOVA de dos factores.
 ANS: A
-EXP: En los conglomerados no hay variable dependiente: los grupos se descubren a partir de todas las variables (A).
-La B predice la pertenencia a un grupo conocido, que actúa como variable dependiente. La C predice la probabilidad de un suceso. La D explica una variable cuantitativa a partir de dos factores. Las tres son técnicas de dependencia.
+EXP: <b>Teoría.</b> Las técnicas de <i>interdependencia</i> no tienen variable dependiente. Pueden agrupar <i>variables</i>: componentes principales, análisis factorial, correspondencias. O pueden agrupar <i>casos</i>: <i>conglomerados</i>, que descubren perfiles sin definirlos de antemano.
+
+<b>Por qué la A.</b> Conglomerados.
+
+<ul><li><b>B:</b> el discriminante predice un grupo conocido, que actúa como variable dependiente.</li><li><b>C:</b> la logística predice la probabilidad de un suceso.</li><li><b>D:</b> el ANOVA explica una variable cuantitativa con dos factores.</li></ul>
 
 ### 3
 Q: Se quiere saber si la satisfacción media (0–10) difiere entre cuatro facultades. La técnica adecuada es:
@@ -25,8 +33,11 @@ B) ANOVA de un factor.
 C) Análisis discriminante.
 D) Ji cuadrado de independencia.
 ANS: B
-EXP: Hay una variable dependiente cuantitativa y un factor categórico con cuatro niveles: ANOVA de un factor (B).
-La A agrupa variables en factores latentes. La C invierte los papeles: predeciría la facultad a partir de variables cuantitativas. La D relaciona dos variables categóricas, y aquí la satisfacción es cuantitativa.
+EXP: <b>Teoría.</b> La técnica se elige según el tipo de variables. Con <i>una variable dependiente cuantitativa</i> y <i>un factor categórico</i> (los grupos), se usa el <i>ANOVA de un factor</i>. Sus categorías se llaman niveles. Si las dos variables fueran categóricas, se usaría el ji cuadrado.
+
+<b>Por qué la B.</b> Satisfacción cuantitativa y facultad categórica, con 4 niveles.
+
+<ul><li><b>A:</b> el factorial agrupa variables.</li><li><b>C:</b> el discriminante predeciría la facultad.</li><li><b>D:</b> el ji cuadrado exige dos variables categóricas.</li></ul>
 
 ### 4
 Q: ¿Cuál es la principal diferencia entre el análisis discriminante y el de conglomerados?
@@ -35,8 +46,13 @@ B) El discriminante no permite clasificar casos nuevos.
 C) Los conglomerados necesitan una variable dependiente cuantitativa.
 D) En el discriminante los grupos se conocen de antemano; en los conglomerados, no.
 ANS: D
-EXP: El discriminante parte de grupos definidos (clasificación supervisada) y los conglomerados los descubren (no supervisada) (D).
-La A es falsa: los dos trabajan con casos. La B niega uno de los fines del discriminante, la clasificación de nuevos individuos. La C también es falsa, pues en los conglomerados no existe variable dependiente.
+EXP: <b>Teoría.</b> Las dos técnicas clasifican casos, pero de forma distinta:
+<i>discriminante</i>: los <i>grupos se conocen de antemano</i>; es clasificación supervisada y técnica de dependencia; también clasifica casos nuevos;
+<i>conglomerados</i>: los grupos <i>se descubren</i>; es clasificación no supervisada y técnica de interdependencia.
+
+<b>Por qué la D.</b> Grupos conocidos frente a grupos por descubrir.
+
+<ul><li><b>A:</b> las dos trabajan con casos.</li><li><b>B:</b> clasificar casos nuevos es uno de los fines del discriminante.</li><li><b>C:</b> los conglomerados no tienen variable dependiente.</li></ul>
 
 ### 5
 Q: La versión del análisis de la varianza con varias variables dependientes cuantitativas se denomina:
@@ -45,8 +61,15 @@ B) ANOVA factorial.
 C) MANOVA.
 D) ANOVA de medidas repetidas.
 ANS: C
-EXP: La M de MANOVA procede de «multivariante»: varias variables dependientes a la vez (C).
-La A añade covariables cuantitativas, pero mantiene una única variable dependiente. La B tiene dos o más factores, es decir, varias variables independientes. La D analiza la misma variable dependiente en los mismos sujetos en distintos momentos.
+EXP: <b>Teoría.</b> Variantes del ANOVA:
+<i>ANCOVA</i>: añade covariables cuantitativas; sigue habiendo 1 variable dependiente;
+<i>factorial</i>: 2 o más factores;
+<i>medidas repetidas</i>: los mismos sujetos en varios momentos;
+<i>MANOVA</i>: <i>2 o más variables dependientes</i> a la vez; la M es de «multivariante».
+
+<b>Por qué la C.</b> MANOVA.
+
+<ul><li><b>A:</b> el ANCOVA tiene una sola variable dependiente.</li><li><b>B:</b> el factorial tiene varias variables independientes, no dependientes.</li><li><b>D:</b> las medidas repetidas analizan una variable en varios momentos.</li></ul>
 
 ### 6
 Q: En una matriz de correlaciones, los elementos de la diagonal principal:
@@ -55,8 +78,13 @@ B) Son las varianzas de las variables.
 C) Son todos iguales a 0.
 D) Suman siempre 1.
 ANS: A
-EXP: Cada elemento diagonal es la correlación de una variable consigo misma, que es 1 (A).
-La B describe la matriz de covarianzas. La C contradice lo anterior: los ceros pueden aparecer fuera de la diagonal si no hay correlación. La D confunde la suma, o traza, que es igual al número de variables \(p\).
+EXP: <b>Teoría.</b> Hay que distinguir dos matrices:
+<i>covarianzas S</i>: varianzas en la diagonal y covarianzas fuera; su traza es la varianza total;
+<i>correlaciones R</i>: <i>unos en la diagonal</i>, porque cada variable correlaciona 1 consigo misma; su traza es p, el número de variables. R es la S de las variables tipificadas.
+
+<b>Por qué la A.</b> La diagonal de R está formada por unos.
+
+<ul><li><b>B:</b> eso describe la matriz S.</li><li><b>C:</b> los ceros solo pueden aparecer fuera de la diagonal.</li><li><b>D:</b> la diagonal suma p, no 1.</li></ul>
 
 ### 7
 Q: ¿Cuáles son los autovalores de la matriz \(\begin{pmatrix}2&1\\1&2\end{pmatrix}\)?
@@ -65,8 +93,13 @@ B) 3 y 1
 C) 4 y 3
 D) 4 y 0
 ANS: B
-EXP: \((2-\lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = 0\), con soluciones 3 y 1 (B). Comprobación: suman 4, la traza, y su producto es 3, el determinante.
-La A toma los elementos de la diagonal, válido solo si los demás fueran cero. La C da la traza y el determinante, no los autovalores. La D suma 4, pero su producto es 0 y no 3.
+EXP: <b>Teoría.</b> Los <i>autovalores</i> λ cumplen \(Av = \lambda v\). Se obtienen resolviendo la <i>ecuación característica</i>, \(|A - \lambda I| = 0\). Hay dos comprobaciones: su <i>suma es la traza</i> y su <i>producto es el determinante</i>.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>\( (2-\lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = 0 \).</li><li>\( \lambda = \frac{4 \pm \sqrt{16 - 12}}{2} = \frac{4 \pm 2}{2} \): 3 y 1.</li><li>Comprobación: 3 + 1 = 4, la traza; 3 · 1 = 3, el determinante.</li></ol>
+
+<ul><li><b>A:</b> toma la diagonal, lo que solo vale si la matriz es diagonal.</li><li><b>C:</b> da la traza y el determinante.</li><li><b>D:</b> su producto es 0, no 3.</li></ul>
 
 ### 8
 Q: El p-valor de un contraste es:
@@ -75,8 +108,11 @@ B) La probabilidad de cometer un error de tipo II.
 C) El tamaño del efecto estudiado.
 D) La probabilidad de obtener un resultado tan extremo o más si la hipótesis nula fuera cierta.
 ANS: D
-EXP: El p-valor se calcula suponiendo cierta \(H_0\) y mide lo raro que sería entonces lo observado (D).
-La A es la interpretación errónea más extendida. La B se refiere a β, no rechazar una nula falsa. La C requiere medidas propias, como eta cuadrado: con muestras muy grandes, efectos mínimos pueden tener p-valores diminutos.
+EXP: <b>Teoría.</b> El <i>p-valor</i> («Sig.» en SPSS) es la <i>probabilidad de obtener un resultado tan extremo o más si \(H_0\) fuera cierta</i>. Si p ≤ α, se rechaza \(H_0\). No es la probabilidad de que \(H_0\) sea cierta, y no mide el tamaño del efecto: depende de n.
+
+<b>Por qué la D.</b> Es su definición.
+
+<ul><li><b>A:</b> es la interpretación errónea más común.</li><li><b>B:</b> la probabilidad del error de tipo II es β.</li><li><b>C:</b> el tamaño del efecto se mide, por ejemplo, con η².</li></ul>
 
 ### 9
 Q: Rechazar una hipótesis nula que en realidad es verdadera constituye:
@@ -85,8 +121,15 @@ B) La potencia del contraste.
 C) Un error de tipo I, cuya probabilidad es α.
 D) El nivel de confianza.
 ANS: C
-EXP: Es un falso positivo, error de tipo I, y su probabilidad es el nivel de significación α (C).
-La A es el contrario: no rechazar una nula falsa, con probabilidad β. La B es la probabilidad de rechazar una nula falsa, \(1-\beta\), es decir, un acierto. La D es \(1-\alpha\).
+EXP: <b>Teoría.</b> Posibles resultados de un contraste:
+<i>error de tipo I</i>: <i>rechazar una \(H_0\) verdadera</i>, un falso positivo; probabilidad <i>α</i>;
+<i>error de tipo II</i>: no rechazar una \(H_0\) falsa, un falso negativo; probabilidad β;
+<i>potencia</i>: \(1 - \beta\), rechazar una \(H_0\) falsa;
+<i>nivel de confianza</i>: \(1 - \alpha\).
+
+<b>Por qué la C.</b> Error de tipo I.
+
+<ul><li><b>A:</b> el tipo II es el error contrario.</li><li><b>B:</b> la potencia es un acierto.</li><li><b>D:</b> el nivel de confianza es \(1 - \alpha\).</li></ul>
 
 ### 10
 Q: La distancia de Mahalanobis se diferencia de la euclídea en que:
@@ -95,8 +138,11 @@ B) Solo se puede calcular con dos variables.
 C) Utiliza valores absolutos en vez de cuadrados.
 D) Depende de las unidades de medida.
 ANS: A
-EXP: Incorpora la inversa de la matriz de covarianzas, con lo que corrige por dispersión y por correlación (A).
-La B es falsa: sirve para cualquier número de variables. La C describe la distancia de Manhattan. La D es un defecto de la euclídea que la de Mahalanobis precisamente elimina.
+EXP: <b>Teoría.</b> La <i>distancia euclídea</i> tiene dos defectos: depende de las unidades e ignora las correlaciones. La de <i>Mahalanobis</i> corrige ambos <i>usando la inversa de la matriz de covarianzas</i>. Dos puntos a la misma distancia euclídea del centro pueden estar a distancias de Mahalanobis muy distintas si uno «va contra» la tendencia de la nube.
+
+<b>Por qué la A.</b> Tiene en cuenta las varianzas y las correlaciones.
+
+<ul><li><b>B:</b> sirve para cualquier número de variables.</li><li><b>C:</b> la que usa valores absolutos es la de Manhattan.</li><li><b>D:</b> ese es el defecto de la euclídea.</li></ul>
 
 ### 11
 Q: La hipótesis alternativa en un ANOVA de un factor con cuatro grupos es:
@@ -105,8 +151,14 @@ B) Al menos una media es distinta de las demás.
 C) Las cuatro varianzas son distintas.
 D) Las cuatro medias son iguales.
 ANS: B
-EXP: Basta con que una media se aparte para que no sean todas iguales (B). Para saber cuáles difieren se hacen comparaciones posteriores.
-La A exige demasiado: es un caso particular. La C alude a la homocedasticidad, un supuesto que se comprueba con Levene. La D es la hipótesis nula.
+EXP: <b>Teoría.</b> Hipótesis del ANOVA:
+\(H_0\): \(\mu_1 = \dots = \mu_k\);
+\(H_1\): <i>al menos una media es distinta</i>.
+Rechazar \(H_0\) solo dice que no todas son iguales: puede que solo una se aparte. Para saber cuáles difieren se hacen <i>comparaciones posteriores</i> (post hoc).
+
+<b>Por qué la B.</b> Al menos una media es distinta.
+
+<ul><li><b>A:</b> «todas distintas» es solo un caso particular.</li><li><b>C:</b> las varianzas son un supuesto, que se comprueba con Levene.</li><li><b>D:</b> es la hipótesis nula.</li></ul>
 
 ### 12
 Q: ¿Por qué no es aconsejable hacer una prueba t para cada par de grupos en lugar de un ANOVA?
@@ -115,8 +167,11 @@ B) Porque la t exige más de tres grupos.
 C) Porque disminuye la probabilidad de error de tipo I.
 D) Porque aumenta la probabilidad global de cometer algún error de tipo I.
 ANS: D
-EXP: Con \(c\) contrastes al 5 %, la probabilidad de algún falso positivo es \(1-0{,}95^c\): con 3 grupos ya es 0,143 (D).
-La A es falsa: la t compara medias de una variable cuantitativa. La B también, porque compara exactamente dos grupos. La C dice lo contrario de lo que ocurre.
+EXP: <b>Teoría.</b> Hacer muchos contrastes infla el error de tipo I. Con c contrastes al nivel α, la probabilidad de algún falso positivo es <i>\(1 - (1-\alpha)^c\)</i>. El ANOVA hace <i>un solo contraste global</i> y mantiene el riesgo en α.
+
+<b>Resolución (→ D).</b> 3 grupos dan 3 parejas: \( 1 - 0{,}95^3 = 0{,}143 \), casi el triple del 5 %.
+
+<ul><li><b>A:</b> la t sí compara medias cuantitativas.</li><li><b>B:</b> la t compara exactamente dos grupos.</li><li><b>C:</b> la probabilidad de error aumenta, no disminuye.</li></ul>
 
 ### 13
 Q: En un ANOVA con 4 grupos y 24 observaciones, los grados de libertad entre grupos y dentro de los grupos son:
@@ -125,8 +180,14 @@ B) 3 y 23
 C) 3 y 20
 D) 4 y 20
 ANS: C
-EXP: Entre: \(k-1 = 3\). Dentro: \(n-k = 24-4 = 20\). Suman 23, los totales (C).
-La A usa los números sin restar. La B da como segundo valor los grados totales, \(n-1\). La D olvida restar uno en el numerador: 4 + 20 serían 24, en lugar de los 23 que corresponden.
+EXP: <b>Teoría.</b> Grados de libertad en el ANOVA de un factor:
+<i>entre grupos</i>: <i>k − 1</i>;
+<i>dentro de los grupos</i>: <i>n − k</i>;
+<i>total</i>: n − 1, la suma de los dos anteriores.
+
+<b>Resolución (→ C).</b> Entre: 4 − 1 = 3. Dentro: 24 − 4 = 20. Total: 23.
+
+<ul><li><b>A:</b> no resta.</li><li><b>B:</b> el 23 es el total, no el dentro.</li><li><b>D:</b> el numerador debe ser k − 1.</li></ul>
 
 ### 14
 Q: En una tabla ANOVA, la suma de cuadrados entre grupos es 90 (3 gl) y la total es 250 (23 gl). ¿Cuánto vale F?
@@ -135,8 +196,17 @@ B) 0,56
 C) 2,76
 D) 30
 ANS: A
-EXP: Dentro: \(250-90 = 160\), con \(23-3 = 20\) gl. Medias cuadráticas: \(90/3 = 30\) y \(160/20 = 8\). \(F = 30/8 = 3{,}75\) (A).
-La B divide las sumas de cuadrados sin usar los grados de libertad (90/160). La C usa como denominador la media cuadrática total (250/23 = 10,87). La D es solo la media cuadrática entre grupos.
+EXP: <b>Teoría.</b> Tabla ANOVA:
+\(SC_T = SC_E + SC_D\);
+<i>MC = SC / gl</i> en cada fila;
+<i>\(F = MC_{entre}/MC_{dentro}\)</i>, que compara la variabilidad entre medias con la variabilidad natural.
+Una F grande indica medias distintas.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>\( SC_D = 250 - 90 = 160 \), con gl = 23 − 3 = 20.</li><li>\( MC_E = 90/3 = 30 \); \( MC_D = 160/20 = 8 \).</li><li>\( F = 30/8 = 3{,}75 \).</li></ol>
+
+<ul><li><b>B:</b> divide las SC sin usar los gl.</li><li><b>C:</b> usa como denominador la media cuadrática total.</li><li><b>D:</b> es solo \(MC_E\).</li></ul>
 
 ### 15
 Q: En un ANOVA, \(SC_{entre} = 40\) y \(SC_{total} = 60\). El valor de eta cuadrado es:
@@ -145,8 +215,11 @@ B) 0,667
 C) 0,333
 D) 1,5
 ANS: B
-EXP: \(\eta^2 = 40/60 = 0{,}667\): el factor explica el 66,7 % de la variabilidad (B).
-La A divide entre grupos por dentro (40/20). La C es la proporción no explicada (20/60). La D invierte el cociente y, además, supera 1, imposible en una proporción.
+EXP: <b>Teoría.</b> El p-valor depende de n; el <i>tamaño del efecto</i>, no. El más usado es <i>eta cuadrado</i>: <i>\(\eta^2 = SC_{entre}/SC_{total}\)</i>, la proporción de la variabilidad total que explica el factor. Está entre 0 y 1.
+
+<b>Resolución (→ B).</b> 40/60 = 0,667. El factor explica el 66,7 % de la variabilidad.
+
+<ul><li><b>A:</b> divide la SC entre por la SC dentro.</li><li><b>C:</b> es la proporción no explicada.</li><li><b>D:</b> invierte el cociente y supera 1.</li></ul>
 
 ### 16
 Q: La prueba de Levene previa a un ANOVA da un p-valor de 0,62. Esto indica que:
@@ -155,8 +228,11 @@ B) Hay que usar la corrección de Welch.
 C) Los datos no son normales.
 D) No hay evidencia contra la igualdad de varianzas.
 ANS: D
-EXP: La hipótesis nula de Levene es la homogeneidad de varianzas; con 0,62 no se rechaza y se puede aplicar el ANOVA habitual (D).
-La A confunde varianzas con medias. La B sería necesaria si el p-valor fuera pequeño. La C es objeto de otras pruebas, como Shapiro–Wilk.
+EXP: <b>Teoría.</b> En las <i>pruebas de supuestos</i>, \(H_0\) es que <i>el supuesto se cumple</i>, así que interesa un p-valor grande. La prueba de <i>Levene</i> contrasta la homocedasticidad, es decir, que las varianzas sean iguales. Si se rechaza, se usa Welch o Brown–Forsythe, con comparaciones de Games–Howell.
+
+<b>Por qué la D.</b> Con p = 0,62 no se rechaza la igualdad de varianzas.
+
+<ul><li><b>A:</b> Levene no contrasta las medias.</li><li><b>B:</b> Welch se usaría si p fuera pequeño.</li><li><b>C:</b> la normalidad se contrasta con Shapiro–Wilk.</li></ul>
 
 ### 17
 Q: Tras un ANOVA significativo, ¿qué prueba se emplea para comparar todos los pares de medias controlando el error global, con varianzas iguales?
@@ -165,8 +241,15 @@ B) Kolmogorov–Smirnov.
 C) Tukey.
 D) M de Box.
 ANS: C
-EXP: La prueba HSD de Tukey compara todas las parejas con la distribución del rango estudentizado y mantiene el error global en α (C).
-La A comprueba la igualdad de varianzas. La B, la normalidad. La D contrasta la igualdad de matrices de covarianzas en el MANOVA y en el discriminante.
+EXP: <b>Teoría.</b> Comparaciones post hoc:
+<i>Tukey HSD</i>: compara <i>todas las parejas</i> con la distribución del <i>rango estudentizado</i>; es la más habitual con grupos iguales;
+Bonferroni: usa α/c;
+Games–Howell: no supone varianzas iguales.
+Las demás pruebas de la pregunta son de supuestos: Levene (varianzas), Kolmogorov–Smirnov (normalidad) y M de Box (matrices de covarianzas).
+
+<b>Por qué la C.</b> Tukey.
+
+<ul><li><b>A:</b> Levene contrasta varianzas.</li><li><b>B:</b> Kolmogorov–Smirnov contrasta la normalidad.</li><li><b>D:</b> la M de Box contrasta matrices de covarianzas.</li></ul>
 
 ### 18
 Q: Con la corrección de Bonferroni, si se realizan 6 comparaciones y se quiere un error global de 0,05, cada comparación se contrasta al nivel:
@@ -175,8 +258,11 @@ B) 0,05
 C) 0,30
 D) 0,0125
 ANS: A
-EXP: Se divide: \(0{,}05/6 = 0{,}0083\) (A).
-La B no aplica corrección alguna. La C multiplica en lugar de dividir: lo que se multiplica por el número de contrastes es el p-valor, no el nivel. La D divide por 4, el número de grupos que generan 6 comparaciones, y no por las comparaciones.
+EXP: <b>Teoría.</b> La <i>corrección de Bonferroni</i> contrasta cada una de las c comparaciones al nivel <i>α/c</i>. De forma equivalente, multiplica cada p-valor por c. Es sencilla y conservadora, y adecuada cuando hay pocas comparaciones.
+
+<b>Resolución (→ A).</b> 0,05/6 ≈ 0,0083.
+
+<ul><li><b>B:</b> no aplica ninguna corrección.</li><li><b>C:</b> multiplica el nivel; lo que se multiplica es el p-valor.</li><li><b>D:</b> divide entre 4, el número de grupos, no de comparaciones.</li></ul>
 
 ### 19
 Q: Con 5 grupos, ¿cuántas comparaciones por pares distintas se pueden hacer?
@@ -185,8 +271,11 @@ B) 10
 C) 20
 D) 25
 ANS: B
-EXP: \(\frac{k(k-1)}{2} = \frac{5\cdot4}{2} = 10\) (B).
-La A confunde el número de grupos con el de parejas. La C cuenta cada pareja dos veces (A con B y B con A). La D cuenta además cada grupo consigo mismo.
+EXP: <b>Teoría.</b> Con k grupos, el número de parejas distintas es <i>\(\frac{k(k-1)}{2}\)</i>: cada grupo con cada uno de los otros, sin repetir y sin comparar un grupo consigo mismo. Ese número c es el que se usa en Bonferroni y en el cálculo de la inflación del error.
+
+<b>Resolución (→ B).</b> 5 · 4/2 = 10.
+
+<ul><li><b>A:</b> es el número de grupos.</li><li><b>C:</b> cuenta cada pareja dos veces.</li><li><b>D:</b> cuenta también cada grupo consigo mismo.</li></ul>
 
 ### 20
 Q: La alternativa no paramétrica al ANOVA de un factor con grupos independientes es:
@@ -195,8 +284,15 @@ B) Wilcoxon.
 C) Mann–Whitney.
 D) Kruskal–Wallis.
 ANS: D
-EXP: Kruskal–Wallis compara tres o más grupos independientes mediante rangos (D).
-La A se utiliza con tres o más medidas de los mismos sujetos. La B, con dos medidas relacionadas. La C, con dos grupos independientes: es la alternativa a la t de Student.
+EXP: <b>Teoría.</b> Pruebas paramétricas y sus alternativas no paramétricas, que trabajan con rangos:
+2 grupos independientes: t de Student → <i>Mann–Whitney</i>;
+2 medidas relacionadas: t relacionada → <i>Wilcoxon</i>;
+<i>3 o más grupos independientes</i>: ANOVA → <i>Kruskal–Wallis</i>;
+3 o más medidas relacionadas: medidas repetidas → <i>Friedman</i>.
+
+<b>Por qué la D.</b> Kruskal–Wallis.
+
+<ul><li><b>A:</b> Friedman es para medidas relacionadas.</li><li><b>B:</b> Wilcoxon es para dos medidas relacionadas.</li><li><b>C:</b> Mann–Whitney es para dos grupos.</li></ul>
 
 ### 21
 Q: En un ANOVA de dos factores, que exista interacción significa que:
@@ -205,8 +301,11 @@ B) Los factores no están correlacionados.
 C) El efecto de un factor depende del nivel del otro.
 D) Ninguno de los factores tiene efecto.
 ANS: C
-EXP: Hay interacción cuando, por ejemplo, el turno perjudica en las asignaturas teóricas y beneficia en las prácticas (C). En el gráfico, las líneas no son paralelas.
-La A describe efectos principales similares. La B se refiere a la relación entre los propios factores. La D es incompatible: la interacción es un efecto conjunto sobre la variable dependiente.
+EXP: <b>Teoría.</b> En el ANOVA de dos factores hay <i>interacción</i> cuando <i>el efecto de un factor depende del nivel del otro</i>. Por ejemplo, el turno perjudica en unas asignaturas y beneficia en otras. Hay que mirar primero la interacción: si existe, los efectos principales se interpretan con cautela.
+
+<b>Por qué la C.</b> Es su definición.
+
+<ul><li><b>A:</b> describe efectos principales parecidos.</li><li><b>B:</b> se refiere a la relación entre los propios factores.</li><li><b>D:</b> la interacción es un efecto conjunto sobre la variable dependiente.</li></ul>
 
 ### 22
 Q: En el gráfico de medias de un ANOVA de dos factores, unas líneas perfectamente paralelas indican:
@@ -215,8 +314,13 @@ B) Que hay interacción significativa.
 C) Que ningún factor influye.
 D) Que las varianzas son iguales.
 ANS: A
-EXP: El paralelismo significa que la diferencia entre los niveles de un factor es la misma en todos los niveles del otro: efectos aditivos, sin interacción (A).
-La B corresponde a líneas que se cruzan o con distinta inclinación. La C no se deduce: las líneas pueden ser paralelas, inclinadas y separadas, señal de efectos principales. La D no se aprecia en un gráfico de medias.
+EXP: <b>Teoría.</b> En el <i>gráfico de medias</i> de un ANOVA de dos factores:
+<i>líneas paralelas</i>: la diferencia entre los niveles de un factor es la misma en todos los niveles del otro; los efectos son aditivos y <i>no hay interacción</i>;
+líneas que se cruzan o con distinta inclinación: hay interacción.
+
+<b>Por qué la A.</b> No hay interacción.
+
+<ul><li><b>B:</b> correspondería a líneas que se cruzan.</li><li><b>C:</b> las líneas pueden ser paralelas y estar separadas, lo que indica efectos principales.</li><li><b>D:</b> las varianzas no se ven en un gráfico de medias.</li></ul>
 
 ### 23
 Q: Se comparan tres centros en satisfacción, descontando el efecto de la nota de acceso (cuantitativa). Se aplica:
@@ -225,8 +329,11 @@ B) ANCOVA.
 C) Kruskal–Wallis.
 D) Análisis de correspondencias.
 ANS: B
-EXP: La nota de acceso es una covariable cuantitativa que se controla: análisis de la covarianza, ANCOVA (B).
-La A requeriría varias variables dependientes. La C es una prueba con rangos que no admite covariables. La D analiza tablas de frecuencias de variables categóricas.
+EXP: <b>Teoría.</b> El <i>ANCOVA</i> (análisis de la covarianza) compara grupos <i>descontando el efecto de una o más covariables cuantitativas</i>. Por ejemplo, compara centros controlando la nota de acceso. Su supuesto propio es que las pendientes de regresión sean iguales en todos los grupos.
+
+<b>Por qué la B.</b> ANCOVA.
+
+<ul><li><b>A:</b> el MANOVA exige varias variables dependientes.</li><li><b>C:</b> Kruskal–Wallis no admite covariables.</li><li><b>D:</b> las correspondencias analizan tablas de frecuencias.</li></ul>
 
 ### 24
 Q: Se mide la satisfacción de los mismos estudiantes en 1.º, 2.º y 3.º. El supuesto específico del ANOVA de medidas repetidas y su prueba son:
@@ -235,8 +342,11 @@ B) Igualdad de covarianzas, M de Box.
 C) Normalidad, prueba de Bartlett.
 D) Esfericidad, prueba de Mauchly.
 ANS: D
-EXP: Las varianzas de las diferencias entre momentos deben ser iguales: esfericidad, que se contrasta con Mauchly. Si falla, se aplica la corrección de Greenhouse–Geisser (D).
-La A es propia de grupos independientes. La B, del MANOVA y del discriminante. La C asocia mal la prueba: Bartlett no contrasta la normalidad.
+EXP: <b>Teoría.</b> El <i>ANOVA de medidas repetidas</i> analiza a los mismos sujetos en varios momentos. Su supuesto propio es la <i>esfericidad</i>: las varianzas de las diferencias entre momentos deben ser iguales. Se contrasta con la prueba de <i>Mauchly</i>. Si falla, se aplica la corrección de <i>Greenhouse–Geisser</i>.
+
+<b>Por qué la D.</b> Esfericidad y Mauchly.
+
+<ul><li><b>A:</b> Levene es para grupos independientes.</li><li><b>B:</b> la M de Box es para el MANOVA y el discriminante.</li><li><b>C:</b> Bartlett no contrasta la normalidad.</li></ul>
 
 ### 25
 Q: Una prueba t entre dos grupos con varianzas iguales da \(t = -3\). Si se hiciera un ANOVA con los mismos datos, F sería:
@@ -245,5 +355,8 @@ B) 3
 C) 9
 D) 1,73
 ANS: C
-EXP: Con dos grupos, \(F = t^2 = (-3)^2 = 9\), y el p-valor bilateral es el mismo (C).
-La A es imposible: F es un cociente de medias cuadráticas y nunca es negativa. La B solo cambia el signo. La D extrae la raíz en lugar de elevar al cuadrado.
+EXP: <b>Teoría.</b> Con <i>dos grupos</i> y varianzas iguales, el ANOVA equivale a la prueba t: <i>\(F = t^2\)</i>, con el mismo p-valor. F es un cociente de medias cuadráticas, así que nunca es negativa.
+
+<b>Resolución (→ C).</b> (−3)² = 9.
+
+<ul><li><b>A:</b> F no puede ser negativa.</li><li><b>B:</b> solo cambia el signo de t.</li><li><b>D:</b> hace la raíz en vez del cuadrado.</li></ul>

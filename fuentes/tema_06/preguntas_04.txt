@@ -5,9 +5,18 @@ B) Análisis, codificación, diseño, pruebas, mantenimiento, implantación.
 C) Análisis, diseño, codificación, pruebas, implantación, mantenimiento.
 D) Codificación, análisis, diseño, implantación, pruebas, mantenimiento.
 ANS: C
-EXP: Primero se decide qué hacer, después cómo, se programa, se prueba, se pone en uso y se mantiene (C).
+EXP: <b>Teoría.</b> El ciclo de vida clásico tiene seis fases:
+<i>análisis</i>: qué debe hacer el sistema;
+<i>diseño</i>: cómo lo hará;
+<i>codificación</i>: escribirlo en un lenguaje;
+<i>pruebas</i>: comprobar que funciona;
+<i>implantación</i>: ponerlo en uso;
+<i>mantenimiento</i>: conservarlo útil.
+Cada fase parte del resultado de la anterior.
 
-La A empieza a diseñar sin requisitos. La B programa antes de diseñar. La D comienza por el código e implanta antes de probar. El análisis responde al «qué» y el diseño, al «cómo».
+<b>Por qué la C.</b> Análisis, diseño, codificación, pruebas, implantación y mantenimiento.
+
+<ul><li><b>A:</b> diseña sin conocer los requisitos.</li><li><b>B:</b> programa antes de diseñar.</li><li><b>D:</b> empieza por el código y pone el sistema en uso antes de probarlo.</li></ul>
 
 ### 77
 Q: ¿En qué fase se elabora la especificación de requisitos?
@@ -16,9 +25,11 @@ B) En el diseño.
 C) En la codificación.
 D) En la implantación.
 ANS: A
-EXP: El análisis determina qué debe hacer el sistema y lo recoge en la especificación (A).
+EXP: <b>Teoría.</b> En el <i>análisis</i> se averigua <i>qué</i> debe hacer el sistema. El resultado es la <i>especificación de requisitos</i>. En el diseño se decide cómo hacerlo: arquitectura, módulos, datos e interfaces. Un error de análisis que se descubre en el mantenimiento cuesta mucho más que si se hubiera detectado a tiempo.
 
-La B define la arquitectura, los módulos y los datos, es decir, cómo se hará. La C produce el código fuente. La D pone el sistema en uso. Los errores de análisis son los más caros si se descubren tarde.
+<b>Por qué la A.</b> En el análisis.
+
+<ul><li><b>B:</b> el diseño parte de los requisitos ya definidos.</li><li><b>C:</b> la codificación produce el código fuente.</li><li><b>D:</b> la implantación pone el sistema en uso.</li></ul>
 
 ### 78
 Q: «El sistema debe responder en menos de dos segundos» es un requisito:
@@ -27,9 +38,14 @@ B) De usuario final, no exigible.
 C) De codificación.
 D) No funcional.
 ANS: D
-EXP: Expresa una cualidad del sistema, el rendimiento, y no una función (D).
+EXP: <b>Teoría.</b> Hay dos tipos de requisitos:
+<i>funcionales</i>: lo que el sistema <i>hace</i>, como «exportar las respuestas a CSV»;
+<i>no funcionales</i>: <i>cómo debe ser</i>, como el rendimiento («responder en menos de dos segundos») o el cumplimiento legal («cumplir el RGPD»).
+Los dos tipos son exigibles.
 
-La A sería, por ejemplo, «exportar los datos a CSV». La B le resta valor: un requisito no funcional es tan exigible como los demás. La C no es una categoría de requisitos. También son no funcionales los de seguridad o accesibilidad.
+<b>Por qué la D.</b> Es un requisito de rendimiento, así que es no funcional.
+
+<ul><li><b>A:</b> no describe una función del sistema.</li><li><b>B:</b> un requisito no funcional también es exigible.</li><li><b>C:</b> esa categoría no existe.</li></ul>
 
 ### 79
 Q: Modificar un programa para adaptarlo a una nueva versión del sistema operativo es mantenimiento:
@@ -38,9 +54,15 @@ B) Adaptativo.
 C) Perfectivo.
 D) Preventivo.
 ANS: B
-EXP: Responde a un cambio en el entorno técnico o normativo (B).
+EXP: <b>Teoría.</b> Hay cuatro tipos de mantenimiento, y se distinguen por el <i>motivo</i> del cambio:
+<i>correctivo</i>: corregir errores;
+<i>adaptativo</i>: adaptarse a un <i>cambio del entorno</i>, como una nueva versión de Windows o un cambio de ley;
+<i>perfectivo</i> o evolutivo: añadir o mejorar funciones;
+<i>preventivo</i>: evitar problemas futuros.
 
-La A corrige errores. La C incorpora mejoras pedidas por los usuarios. La D se anticipa a problemas futuros, por ejemplo reorganizando el código. La clave es el motivo del cambio, no su tamaño.
+<b>Por qué la B.</b> Lo que ha cambiado es el entorno: el sistema operativo.
+
+<ul><li><b>A:</b> no había ningún error.</li><li><b>C:</b> no se pide ninguna función nueva.</li><li><b>D:</b> no se anticipa a ningún problema futuro.</li></ul>
 
 ### 80
 Q: Añadir a una aplicación un gráfico solicitado por los usuarios es mantenimiento:
@@ -49,9 +71,11 @@ B) Correctivo.
 C) Adaptativo.
 D) Preventivo.
 ANS: A
-EXP: Amplía o mejora las funciones según nuevas necesidades (A); también se llama evolutivo.
+EXP: <b>Teoría.</b> El mantenimiento <i>perfectivo</i> (o evolutivo) <i>añade o mejora funciones a petición de los usuarios</i>. El correctivo arregla errores. El adaptativo responde a cambios del entorno. El preventivo evita problemas futuros, por ejemplo reorganizando el código.
 
-La B exigiría que algo estuviera mal. La C, que hubiera cambiado el entorno. La D, que se tratara de evitar un fallo futuro. Los cuatro tipos suelen preguntarse mediante ejemplos como este.
+<b>Por qué la A.</b> Perfectivo: es una función nueva pedida por los usuarios.
+
+<ul><li><b>B:</b> no había nada mal.</li><li><b>C:</b> el entorno no ha cambiado.</li><li><b>D:</b> no se previene ningún fallo.</li></ul>
 
 ### 81
 Q: ¿Qué modelo de ciclo de vida incorpora de forma explícita el análisis de riesgos en cada vuelta?
@@ -60,9 +84,15 @@ B) En V.
 C) En espiral.
 D) De prototipo desechable.
 ANS: C
-EXP: El modelo en espiral, de Boehm, repite ciclos con una fase de análisis de riesgos (C).
+EXP: <b>Teoría.</b> Modelos de ciclo de vida:
+<i>cascada</i>: fases secuenciales;
+<i>V</i>: a cada fase le corresponde un nivel de prueba;
+<i>prototipos</i>: versión parcial para aclarar los requisitos, que puede ser desechable o evolutiva;
+<i>espiral</i> (Boehm, 1986): ciclos sucesivos con una fase explícita de <i>análisis de riesgos</i>.
 
-La A es secuencial. La B asocia un nivel de pruebas a cada fase. La D construye una versión rápida para aclarar los requisitos y después la descarta.
+<b>Por qué la C.</b> El modelo en espiral.
+
+<ul><li><b>A:</b> no analiza riesgos.</li><li><b>B:</b> se centra en las pruebas.</li><li><b>D:</b> se centra en los requisitos.</li></ul>
 
 ### 82
 Q: ¿Cuál es el principal inconveniente del modelo en cascada?
@@ -71,9 +101,11 @@ B) Que no tiene fase de pruebas.
 C) Que exige entregas semanales.
 D) Que es rígido y el usuario no ve el resultado hasta el final.
 ANS: D
-EXP: Las fases son secuenciales y los cambios de requisitos resultan caros (D).
+EXP: <b>Teoría.</b> En el modelo en <i>cascada</i> (Royce, 1970), cada fase empieza cuando termina la anterior. Es claro y está bien documentado, pero es <i>rígido</i>: <i>el usuario no ve nada hasta el final</i> y los cambios salen caros. Conviene cuando los requisitos son estables.
 
-La A es falsa: genera mucha documentación. La B también, pues las pruebas son una de sus fases. La C es propia de los métodos ágiles. Resulta adecuado cuando los requisitos son claros y estables.
+<b>Por qué la D.</b> Es rígido y el usuario no ve el resultado hasta el final.
+
+<ul><li><b>A:</b> al contrario, genera mucha documentación.</li><li><b>B:</b> las pruebas son una de sus fases.</li><li><b>C:</b> eso es propio de los métodos ágiles.</li></ul>
 
 ### 83
 Q: En Scrum, ¿quién prioriza las funcionalidades del producto?
@@ -82,9 +114,15 @@ B) El Product Owner.
 C) Los Developers.
 D) El director de informática.
 ANS: B
-EXP: El Product Owner gestiona y ordena el Product Backlog (B).
+EXP: <b>Teoría.</b> Responsabilidades en <i>Scrum</i>:
+<i>Product Owner</i>: <i>define y prioriza</i> el Product Backlog;
+<i>Scrum Master</i>: vela por que se siga el método;
+<i>Developers</i>: construyen el incremento.
+Se trabaja en sprints de un mes como máximo.
 
-La A vela por la aplicación del marco y elimina obstáculos. La C construye el producto y organiza su propio trabajo durante el sprint. La D no es una responsabilidad definida en Scrum.
+<b>Por qué la B.</b> El Product Owner.
+
+<ul><li><b>A:</b> el Scrum Master vela por el método.</li><li><b>C:</b> los Developers construyen.</li><li><b>D:</b> no es una responsabilidad de Scrum.</li></ul>
 
 ### 84
 Q: ¿Cuál de estos es uno de los valores del Manifiesto Ágil?
@@ -93,9 +131,16 @@ B) Seguimiento del plan por encima de la respuesta al cambio.
 C) Procesos y herramientas por encima de las personas.
 D) Negociación del contrato por encima de la colaboración con el cliente.
 ANS: A
-EXP: Es uno de los cuatro valores, formulados en 2001 (A).
+EXP: <b>Teoría.</b> El <i>Manifiesto Ágil</i> (2001) valora más:
+los <i>individuos e interacciones</i> que los procesos y herramientas;
+el <i>software que funciona</i> que la documentación exhaustiva;
+la <i>colaboración con el cliente</i> que la negociación de contratos;
+la <i>respuesta al cambio</i> que el seguimiento de un plan.
+No desprecia lo segundo, pero valora más lo primero.
 
-La B, la C y la D invierten los otros tres: el manifiesto antepone la respuesta al cambio, las personas y sus interacciones, y la colaboración con el cliente. No niega el valor de lo segundo, pero da prioridad a lo primero.
+<b>Por qué la A.</b> Es uno de los cuatro valores.
+
+<ul><li><b>B:</b> invierte el valor de la respuesta al cambio.</li><li><b>C:</b> invierte el de los individuos.</li><li><b>D:</b> invierte el de la colaboración con el cliente.</li></ul>
 
 ### 85
 Q: En Métrica v3, ¿qué proceso corresponde a las siglas ASI?
@@ -104,9 +149,11 @@ B) Auditoría de Sistemas de Información.
 C) Análisis del Sistema de Información.
 D) Arquitectura del Servicio Informático.
 ANS: C
-EXP: ASI es el análisis, dentro del desarrollo, entre el estudio de viabilidad (EVS) y el diseño (DSI): opción C.
+EXP: <b>Teoría.</b> <i>Métrica v3</i> es la metodología de la Administración española. Tiene tres procesos principales: PSI (planificación), desarrollo y MSI (mantenimiento). El desarrollo se divide en <i>EVS</i> (estudio de viabilidad), <i>ASI</i> (análisis), <i>DSI</i> (diseño), <i>CSI</i> (construcción) e <i>IAS</i> (implantación y aceptación).
 
-La A se recoge en IAS, implantación y aceptación. La B y la D no son procesos de la metodología. El desarrollo completo: EVS, ASI, DSI, CSI e IAS.
+<b>Por qué la C.</b> Análisis del Sistema de Información.
+
+<ul><li><b>A:</b> la aceptación forma parte de IAS.</li><li><b>B:</b> la auditoría no es un proceso de Métrica.</li><li><b>D:</b> esa denominación no existe en Métrica.</li></ul>
 
 ### 86
 Q: ¿Cuál de las siguientes NO es una interfaz de Métrica v3?
@@ -115,9 +162,11 @@ B) Seguridad.
 C) Gestión de la configuración.
 D) Planificación de sistemas de información.
 ANS: D
-EXP: La planificación (PSI) es uno de los procesos principales, no una interfaz (D).
+EXP: <b>Teoría.</b> Métrica v3 distingue dos tipos de elementos. Los <i>procesos principales</i> son PSI (planificación), desarrollo y MSI (mantenimiento). Las <i>cuatro interfaces</i> de apoyo son la gestión de proyectos, la seguridad, el aseguramiento de la calidad y la gestión de la configuración.
 
-La A, la B y la C sí son interfaces, junto con el aseguramiento de la calidad. Las interfaces apoyan a los procesos principales: planificación, desarrollo y mantenimiento.
+<b>Por qué la D (no es interfaz).</b> PSI es un proceso principal.
+
+<ul><li><b>A:</b> la gestión de proyectos es una interfaz.</li><li><b>B:</b> la seguridad también.</li><li><b>C:</b> la gestión de la configuración también.</li></ul>
 
 ### 87
 Q: Un programa divide por n − 1 cuando debería dividir por n, y no muestra ningún aviso. ¿Qué tipo de error es?
@@ -126,9 +175,15 @@ B) Lógico.
 C) De ejecución.
 D) Léxico.
 ANS: B
-EXP: El programa funciona, pero el resultado es incorrecto (B). Son los errores más difíciles de detectar.
+EXP: <b>Teoría.</b> Tipos de errores:
+<i>de sintaxis</i>: el traductor los detecta antes de ejecutar, como un paréntesis sin cerrar;
+<i>de ejecución</i>: interrumpen el programa, como una división por cero;
+<i>lógicos</i>: <i>no dan aviso</i>, pero el resultado es incorrecto.
+Los lógicos son los más difíciles de encontrar, porque el programa «funciona».
 
-La A y la D los descubre el traductor, porque el código está mal escrito. La C interrumpe el programa, por ejemplo al dividir por cero. Aquí la instrucción es válida; lo equivocado es la idea.
+<b>Por qué la B.</b> No hay aviso y el resultado es erróneo: es un error lógico.
+
+<ul><li><b>A:</b> el código está bien escrito.</li><li><b>C:</b> el programa no se interrumpe.</li><li><b>D:</b> el análisis léxico no encuentra ningún símbolo inválido.</li></ul>
 
 ### 88
 Q: La pregunta «¿estamos construyendo el producto correcto?» corresponde a:
@@ -137,9 +192,13 @@ B) La verificación.
 C) La depuración.
 D) La refactorización.
 ANS: A
-EXP: La validación comprueba que el producto satisface lo que el usuario necesita (A).
+EXP: <b>Teoría.</b> Dos preguntas distintas:
+<i>verificación</i>: ¿construimos el producto <i>correctamente</i>? Es decir, ¿cumple la especificación?
+<i>validación</i>: ¿construimos el producto <i>correcto</i>? Es decir, ¿satisface las necesidades del usuario?
 
-La B se pregunta si el producto se construye correctamente, conforme a la especificación. La C localiza y corrige errores. La D mejora el código sin cambiar su comportamiento. La pareja verificación-validación es muy habitual.
+<b>Por qué la A.</b> Validación.
+
+<ul><li><b>B:</b> la verificación se pregunta si se construye correctamente.</li><li><b>C:</b> la depuración localiza y corrige errores.</li><li><b>D:</b> la refactorización mejora el código sin cambiar su comportamiento.</li></ul>
 
 ### 89
 Q: Las pruebas que se diseñan a partir del código interno del programa son:
@@ -148,9 +207,13 @@ B) De aceptación.
 C) De caja blanca.
 D) Beta.
 ANS: C
-EXP: La caja blanca o prueba estructural examina los caminos y las condiciones del código (C).
+EXP: <b>Teoría.</b> Hay dos enfoques de prueba:
+<i>caja blanca</i> (estructural): se conoce el <i>código interno</i> y se prueban caminos, condiciones y bucles, con cobertura de sentencias, de decisiones y de caminos;
+<i>caja negra</i> (funcional): solo se conocen las entradas y salidas previstas.
 
-La A parte solo de las entradas y salidas previstas. La B y la D las realizan usuarios, que no miran el código. Las técnicas de caja blanca incluyen la cobertura de sentencias, de decisiones y de caminos.
+<b>Por qué la C.</b> Caja blanca.
+
+<ul><li><b>A:</b> la caja negra no mira el código.</li><li><b>B:</b> las pruebas de aceptación las hace el usuario.</li><li><b>D:</b> las pruebas beta también las hacen usuarios.</li></ul>
 
 ### 90
 Q: Las clases de equivalencia y los valores límite son técnicas de:
@@ -159,9 +222,14 @@ B) Compilación.
 C) Documentación.
 D) Caja negra.
 ANS: D
-EXP: Se basan en los datos de entrada y en los resultados esperados, sin conocer el código (D).
+EXP: <b>Teoría.</b> Técnicas de <i>caja negra</i>:
+<i>clases de equivalencia</i>: un valor de cada grupo, por ejemplo −3, 6 y 15 para una nota de 0 a 10;
+<i>valores límite</i>: los errores se concentran en las fronteras, así que se prueban −0,1; 0; 0,1; 9,9; 10 y 10,1;
+tablas de decisión.
 
-La A usa, por ejemplo, la cobertura de caminos. La B y la C no son pruebas. Para una nota de 0 a 10, unos valores límite adecuados serían −0,1, 0, 10 y 10,1.
+<b>Por qué la D.</b> Caja negra.
+
+<ul><li><b>A:</b> la caja blanca usa coberturas y la complejidad ciclomática.</li><li><b>B:</b> compilar no es probar.</li><li><b>C:</b> documentar tampoco.</li></ul>
 
 ### 91
 Q: ¿Qué pruebas comprueban un módulo de forma aislada?
@@ -170,9 +238,15 @@ B) Unitarias.
 C) De sistema.
 D) De aceptación.
 ANS: B
-EXP: Las unitarias son el primer nivel y prueban cada componente por separado (B).
+EXP: <b>Teoría.</b> Niveles de prueba, de la pieza al conjunto:
+<i>unitarias</i>: cada módulo por separado;
+<i>de integración</i>: módulos juntos, de forma ascendente o descendente;
+<i>de sistema</i>: el sistema completo, incluidos el rendimiento y la seguridad;
+<i>de aceptación</i>: el usuario.
 
-La A comprueba que los módulos funcionan juntos. La C, el sistema completo. La D, que el usuario obtiene lo que necesita. El orden habitual es precisamente ese: de la pieza al conjunto.
+<b>Por qué la B.</b> Unitarias.
+
+<ul><li><b>A:</b> las de integración prueban módulos juntos.</li><li><b>C:</b> las de sistema prueban el sistema completo.</li><li><b>D:</b> las de aceptación las hace el usuario.</li></ul>
 
 ### 92
 Q: ¿Para qué sirven las pruebas de regresión?
@@ -181,9 +255,11 @@ B) Para medir el rendimiento con muchos usuarios.
 C) Para volver a la versión anterior del programa.
 D) Para ajustar un modelo estadístico.
 ANS: A
-EXP: Se repiten pruebas anteriores después de modificar el código (A).
+EXP: <b>Teoría.</b> Las pruebas de <i>regresión</i> <i>repiten pruebas anteriores después de un cambio</i>, para comprobar que no se ha estropeado lo que funcionaba. Las pruebas de carga y de estrés miden el comportamiento con el volumen previsto y por encima de él. Las de humo comprueban rápidamente lo básico.
 
-La B corresponde a las pruebas de carga y de estrés. La C se hace con el control de versiones. La D juega con el sentido estadístico de la palabra regresión. Suelen automatizarse, porque se ejecutan muchas veces.
+<b>Por qué la A.</b> Comprueban que el cambio no ha roto nada.
+
+<ul><li><b>B:</b> son las pruebas de carga.</li><li><b>C:</b> eso es tarea del control de versiones.</li><li><b>D:</b> confunde el término con la regresión estadística.</li></ul>
 
 ### 93
 Q: Una función contiene tres instrucciones «si» simples y un bucle «mientras». ¿Cuál es su complejidad ciclomática?
@@ -192,9 +268,11 @@ B) 4.
 C) 5.
 D) 8.
 ANS: C
-EXP: Es el número de decisiones más 1: 4 + 1 = 5 (C).
+EXP: <b>Teoría.</b> La <i>complejidad ciclomática</i> (McCabe, 1976) es el número de caminos independientes, es decir, de pruebas mínimas. Se calcula como <i>\(V(G) = A - N + 2 = P + 1\)</i>, donde P es el número de decisiones simples. Cada «si» y cada bucle cuenta como una decisión. Por encima de 10, se recomienda dividir la función.
 
-La A cuenta solo los «si». La B olvida sumar 1. La D supone que cada decisión duplica los caminos independientes. Indica el número mínimo de caminos que hay que probar para cubrir el código.
+<b>Resolución (→ C).</b> Hay 3 «si» y 1 «mientras», así que P = 4 y \( 4 + 1 = 5 \).
+
+<ul><li><b>A:</b> olvida el bucle y el +1.</li><li><b>B:</b> olvida el +1.</li><li><b>D:</b> el +1 se suma, no se duplica nada.</li></ul>
 
 ### 94
 Q: Las pruebas beta se realizan:
@@ -203,9 +281,13 @@ B) En el entorno del desarrollador, con usuarios invitados.
 C) Por el compilador.
 D) Por usuarios reales, en su propio entorno.
 ANS: D
-EXP: Una versión casi definitiva se distribuye a usuarios reales (D).
+EXP: <b>Teoría.</b> Las pruebas de aceptación pueden ser de dos tipos:
+<i>alfa</i>: en el <i>entorno del desarrollador</i>;
+<i>beta</i>: con <i>usuarios reales en su propio entorno</i>, sobre una versión casi definitiva.
 
-La A describe las pruebas unitarias. La B, las pruebas alfa. La C no hace pruebas, solo comprueba la sintaxis y los tipos. Alfa y beta son dos formas de prueba de aceptación.
+<b>Por qué la D.</b> Usuarios reales en su propio entorno.
+
+<ul><li><b>A:</b> es una prueba unitaria.</li><li><b>B:</b> es una prueba alfa.</li><li><b>C:</b> el compilador no prueba.</li></ul>
 
 ### 95
 Q: ¿En qué consiste refactorizar?
@@ -214,9 +296,11 @@ B) En mejorar la estructura interna del código sin cambiar su comportamiento.
 C) En traducir el programa a otro lenguaje.
 D) En eliminar los comentarios.
 ANS: B
-EXP: El programa hace lo mismo, pero el código es más claro y fácil de mantener (B).
+EXP: <b>Teoría.</b> <i>Refactorizar</i> es <i>mejorar la estructura interna del código sin cambiar su comportamiento</i>: hacerlo más claro, más modular y más fácil de mantener. Las pruebas de regresión confirman que el programa sigue haciendo lo mismo.
 
-La A cambia el comportamiento: sería mantenimiento perfectivo. La C es una migración o conversión. La D suele empeorar la legibilidad. Para refactorizar con seguridad se usan pruebas de regresión.
+<b>Por qué la B.</b> Es la definición.
+
+<ul><li><b>A:</b> añadir funciones cambia el comportamiento: es mantenimiento perfectivo.</li><li><b>C:</b> eso es traducir el programa.</li><li><b>D:</b> quitar los comentarios empeora la documentación.</li></ul>
 
 ### 96
 Q: ¿Qué característica tiene un sistema de control de versiones distribuido, como Git?
@@ -225,9 +309,11 @@ B) Solo existe una copia, en el servidor.
 C) Impide trabajar en ramas.
 D) Compila el programa automáticamente.
 ANS: A
-EXP: Se puede trabajar y registrar cambios sin conexión, y después sincronizar (A).
+EXP: <b>Teoría.</b> Un sistema de <i>control de versiones</i> guarda el historial, permite volver atrás y trabajar en ramas. Puede ser <i>centralizado</i>, como Subversion, o <i>distribuido</i>, como Git. En un sistema distribuido, <i>cada persona tiene una copia completa del repositorio</i>. GitHub y GitLab alojan repositorios Git.
 
-La B describe un sistema centralizado, como Subversion. La C es falsa: las ramas son uno de sus puntos fuertes. La D corresponde a herramientas de construcción o de integración continua.
+<b>Por qué la A.</b> Cada persona tiene una copia completa.
+
+<ul><li><b>B:</b> describe un sistema centralizado.</li><li><b>C:</b> las ramas son una de sus funciones básicas.</li><li><b>D:</b> compilar es tarea de otras herramientas.</li></ul>
 
 ### 97
 Q: ¿Cuál es el efecto de los comentarios en un programa compilado?
@@ -236,9 +322,11 @@ B) Aumentan el tamaño del ejecutable en la misma proporción.
 C) Cambian el orden de ejecución.
 D) Ninguno en la ejecución, porque el compilador los ignora.
 ANS: D
-EXP: Se eliminan en el análisis léxico (D). Son documentación interna para las personas.
+EXP: <b>Teoría.</b> La documentación <i>interna</i> son los comentarios, los nombres significativos y el sangrado. La <i>externa</i> son la especificación, el diseño y los manuales técnico y de usuario. El compilador <i>ignora los comentarios</i>, que no hacen el programa más lento. Un buen comentario explica <i>por qué</i> se hace algo.
 
-La A, la B y la C les atribuyen efectos que no tienen. Un buen comentario explica por qué se hace algo, más que repetir lo que ya dice la instrucción.
+<b>Por qué la D.</b> No tienen ningún efecto en la ejecución.
+
+<ul><li><b>A:</b> no afectan a la velocidad.</li><li><b>B:</b> no llegan al ejecutable.</li><li><b>C:</b> no se ejecutan.</li></ul>
 
 ### 98
 Q: ¿Cuál de las siguientes es una característica de calidad del producto según la norma ISO/IEC 25010?
@@ -247,9 +335,13 @@ B) El número de programadores.
 C) La fiabilidad.
 D) El lenguaje utilizado.
 ANS: C
-EXP: La fiabilidad figura en el modelo de calidad del producto, junto con la eficiencia, la seguridad o la mantenibilidad (C).
+EXP: <b>Teoría.</b> La norma <i>ISO/IEC 25010</i> define la calidad del producto software.
+La versión de 2011 tiene 8 características: adecuación funcional, eficiencia, compatibilidad, usabilidad, <i>fiabilidad</i>, seguridad, mantenibilidad y portabilidad.
+La de 2023 tiene 9: añade la safety y renombra la usabilidad como capacidad de interacción y la portabilidad como flexibilidad.
 
-La A y la B pertenecen a la gestión del proyecto. La D es una decisión técnica, no una cualidad. La versión de 2023 tiene nueve características; la de 2011, ocho.
+<b>Por qué la C.</b> La fiabilidad.
+
+<ul><li><b>A:</b> el coste es un dato de gestión del proyecto.</li><li><b>B:</b> el tamaño del equipo también.</li><li><b>D:</b> el lenguaje es una decisión técnica, no una característica de calidad.</li></ul>
 
 ### 99
 Q: ¿Qué diferencia hay entre probar y depurar?
@@ -258,9 +350,11 @@ B) Probar descubre que existen errores; depurar los localiza y los corrige.
 C) Depurar se hace antes de programar.
 D) Probar corresponde al usuario y depurar, al compilador.
 ANS: B
-EXP: La prueba pone de manifiesto el fallo y la depuración busca su causa y la arregla (B).
+EXP: <b>Teoría.</b> <i>Probar</i> pone de manifiesto que <i>hay un error</i>. <i>Depurar</i> (debugging) <i>localiza la causa y la corrige</i>, con puntos de interrupción, ejecución paso a paso e inspección de variables. Dijkstra lo resumió así: las pruebas demuestran la presencia de errores, no su ausencia.
 
-La A ignora esa diferencia. La C es imposible sin código. La D es falsa: ambas tareas corresponden sobre todo al equipo de desarrollo. Dijkstra advirtió que las pruebas demuestran la presencia de errores, no su ausencia.
+<b>Por qué la B.</b> Probar descubre el error; depurar lo localiza y lo corrige.
+
+<ul><li><b>A:</b> no son sinónimos.</li><li><b>C:</b> sin código no hay nada que depurar.</li><li><b>D:</b> las dos tareas son del equipo de desarrollo.</li></ul>
 
 ### 100
 Q: ¿Qué escribe el siguiente programa en Python?
@@ -276,6 +370,12 @@ B) [1] 3
 C) [1, 3] 6
 D) [1, 6] 6
 ANS: A
-EXP: La lista es mutable y <code>append</code> modifica el objeto original; la asignación a n crea un valor local y b no cambia (A).
+EXP: <b>Teoría.</b> Python pasa los argumentos <i>por asignación</i>, o por referencia a objeto:
+si la función <i>modifica el contenido</i> de un objeto mutable, como una lista con <code>append</code>, el cambio <i>se ve fuera</i>;
+si <i>asigna un valor nuevo</i> al parámetro, el cambio queda dentro de la función.
 
-La B supone que también se copia la lista. La C, que el número se modifica fuera. La D mezcla los dos errores y añade a la lista el valor duplicado.
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li><code>v.append(3)</code> modifica la lista a, que pasa a ser [1, 3].</li><li><code>n = n * 2</code> asigna 6 a la variable local n; b sigue valiendo 3.</li><li>Se imprime [1, 3] 3.</li></ol>
+
+<ul><li><b>B:</b> supone que la lista no cambia.</li><li><b>C:</b> supone que b cambia.</li><li><b>D:</b> añade el valor duplicado a la lista y además cambia b.</li></ul>

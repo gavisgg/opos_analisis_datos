@@ -5,8 +5,14 @@ B) Cola larga hacia los valores altos.
 C) Una distribución más aplanada que la normal.
 D) Una relación inversa entre dos variables.
 ANS: A
-EXP: El signo negativo señala la cola larga a la izquierda, hacia los valores bajos (A). Es habitual en encuestas de satisfacción, donde predominan las puntuaciones altas.
-La B corresponde a un coeficiente positivo. La C se refiere a la curtosis, que mide el apuntamiento y no la simetría. La D confunde la asimetría, que es de una sola variable, con la correlación.
+EXP: <b>Teoría.</b> El <i>coeficiente de asimetría de Fisher</i> es \(g_1 = m_3/s^3\). El cubo conserva el signo:
+\(g_1 &gt; 0\): cola larga a la derecha (asimetría positiva), como en ingresos o tiempos;
+<i>\(g_1 &lt; 0\)</i>: <i>cola a la izquierda</i> (asimetría negativa), como en encuestas de satisfacción donde casi todos puntúan 4 o 5;
+\(g_1 = 0\): distribución simétrica.
+
+<b>Por qué la A.</b> Es negativo, así que la cola está hacia los valores bajos.
+
+<ul><li><b>B:</b> correspondería a un valor positivo.</li><li><b>C:</b> el aplanamiento lo mide la curtosis.</li><li><b>D:</b> la relación entre dos variables la mide la correlación.</li></ul>
 
 ### 77
 Q: Una distribución tiene media 12, moda 9 y desviación típica 4. Su coeficiente de asimetría de Pearson (con la moda) es:
@@ -15,8 +21,15 @@ B) 3
 C) 0,75
 D) 5,25
 ANS: C
-EXP: \(A_P = \frac{\bar{x} - Mo}{s} = \frac{12 - 9}{4} = 0{,}75\) (C): positivo, cola a la derecha.
-La A invierte la resta y cambia el sentido de la asimetría. La B no divide por la desviación típica, y el resultado conservaría las unidades. La D suma y divide (21/4), operación que no mide ninguna asimetría.
+EXP: <b>Teoría.</b> Coeficientes de asimetría:
+<i>Pearson</i>: <i>\(A_P = (\bar{x} - Mo)/s\)</i>. La cola arrastra la media lejos de la moda. Exige una distribución unimodal;
+<i>Bowley</i>: usa los cuartiles;
+<i>Fisher</i>: usa \(m_3\).
+Todos son adimensionales: el signo da el lado de la cola.
+
+<b>Resolución (→ C).</b> \( (12 - 9)/4 = 0{,}75 \). Es positivo: cola a la derecha.
+
+<ul><li><b>A:</b> resta al revés.</li><li><b>B:</b> no divide entre s.</li><li><b>D:</b> suma en lugar de restar.</li></ul>
 
 ### 78
 Q: Una distribución con \(m_4/s^4 - 3 = 1{,}8\) se denomina:
@@ -25,8 +38,14 @@ B) Leptocúrtica.
 C) Mesocúrtica.
 D) Bimodal.
 ANS: B
-EXP: La expresión es el coeficiente de curtosis \(g_2\). Si es positivo, la distribución es más apuntada y con colas más pesadas que la normal: leptocúrtica (B).
-La A corresponde a \(g_2 < 0\), más plana que la normal. La C, a \(g_2 = 0\), la propia normal. La D se refiere al número de modas, que no se deduce de este coeficiente.
+EXP: <b>Teoría.</b> El <i>coeficiente de curtosis</i> es \(g_2 = m_4/s^4 - 3\). Se compara con la normal, que da 0:
+<i>&gt; 0</i>: <i>leptocúrtica</i>, más apuntada y con colas pesadas («lepto» significa delgado);
+= 0: mesocúrtica;
+&lt; 0: platicúrtica, más plana, «como un plato».
+
+<b>Por qué la B.</b> \( g_2 = 1{,}8 &gt; 0 \), así que es leptocúrtica.
+
+<ul><li><b>A:</b> la platicúrtica tiene \( g_2 &lt; 0 \).</li><li><b>C:</b> la mesocúrtica tiene \( g_2 = 0 \).</li><li><b>D:</b> la curtosis no informa del número de modas.</li></ul>
 
 ### 79
 Q: ¿Cuánto vale siempre el momento central de orden 1, \(m_1\)?
@@ -35,8 +54,14 @@ B) 1
 C) La varianza.
 D) 0
 ANS: D
-EXP: \(m_1 = \frac{\sum (x_i - \bar{x})}{n}\), y la suma de las desviaciones respecto de la media es siempre cero (D).
-La A es el momento de orden 1 respecto al origen, \(a_1\). La B es el valor del momento de orden 0, en los dos tipos. La C es el momento central de orden 2, \(m_2\).
+EXP: <b>Teoría.</b> Hay dos tipos de momentos:
+<i>respecto al origen</i>: \(a_r = \sum x_i^r/n\). Así, \(a_1 = \bar{x}\);
+<i>centrales</i>: \(m_r = \sum (x_i - \bar{x})^r/n\). Así, <i>\(m_1 = 0\) siempre</i>, \(m_2 = s^2\), \(m_3\) da la asimetría y \(m_4\), la curtosis.
+En los dos tipos, el momento de orden 0 vale 1.
+
+<b>Por qué la D.</b> Las desviaciones respecto de la media suman 0.
+
+<ul><li><b>A:</b> la media es \( a_1 \).</li><li><b>B:</b> 1 es el momento de orden 0.</li><li><b>C:</b> la varianza es \( m_2 \).</li></ul>
 
 ### 80
 Q: Con \(Q_1 = 10\), \(Me = 12\) y \(Q_3 = 18\), el coeficiente de asimetría de Bowley es:
@@ -45,8 +70,11 @@ B) −0,5
 C) 4
 D) 0,25
 ANS: A
-EXP: \(A_B = \frac{Q_3 + Q_1 - 2Me}{Q_3 - Q_1} = \frac{18 + 10 - 24}{8} = \frac48 = 0{,}5\) (A). La mitad derecha de la caja (6) es más larga que la izquierda (2): cola a la derecha.
-La B invierte el signo. La C deja el numerador sin dividir por el recorrido intercuartílico. La D divide por 16, el doble de lo debido.
+EXP: <b>Teoría.</b> El <i>coeficiente de Bowley</i> es \(A_B = \frac{Q_3 + Q_1 - 2Me}{Q_3 - Q_1}\). Su numerador equivale a (Q₃ − Me) − (Me − Q₁): la mitad derecha de la caja menos la izquierda. Es robusto y está entre −1 y 1.
+
+<b>Resolución (→ A).</b> \( (18 + 10 - 24)/8 = 4/8 = 0{,}5 \). La mitad derecha (6) es más larga que la izquierda (2).
+
+<ul><li><b>B:</b> cambia el signo.</li><li><b>C:</b> no divide entre el RIC.</li><li><b>D:</b> divide entre 16.</li></ul>
 
 ### 81
 Q: Un índice de Gini igual a 0 significa que:
@@ -55,8 +83,11 @@ B) La distribución es simétrica.
 C) Todos los individuos tienen la misma cantidad de la variable.
 D) No existe ninguna relación lineal entre dos variables.
 ANS: C
-EXP: Gini 0 es la equidistribución: la curva de Lorenz coincide con la diagonal y el área entre ambas es nula (C).
-La A es el extremo opuesto, próximo a 1. La B confunde concentración con forma: una distribución simétrica puede repartir el total de manera desigual. La D describe un coeficiente de correlación igual a 0.
+EXP: <b>Teoría.</b> La <i>concentración</i> mide cómo se reparte un total entre los individuos. La <i>curva de Lorenz</i> compara el % acumulado de individuos (p) con el % acumulado del total (q). La diagonal es el reparto igualitario. El <i>índice de Gini</i> va de <i>0</i> (<i>equidistribución</i>: la curva coincide con la diagonal) a 1 (uno se lo lleva todo).
+
+<b>Por qué la C.</b> Todos tienen lo mismo.
+
+<ul><li><b>A:</b> eso corresponde a un Gini cercano a 1.</li><li><b>B:</b> la simetría es una cuestión de forma, no de concentración.</li><li><b>D:</b> eso describe r = 0.</li></ul>
 
 ### 82
 Q: Cinco departamentos tienen presupuestos de 10, 20, 30, 40 y 100. En la curva de Lorenz, al 80 % de los departamentos (de menor a mayor) le corresponde:
@@ -65,8 +96,11 @@ B) El 50 % del presupuesto.
 C) El 40 % del presupuesto.
 D) El 20 % del presupuesto.
 ANS: B
-EXP: El total es 200. Los cuatro menores (80 %) suman \(10+20+30+40 = 100\), el 50 % (B).
-La A sería el punto de la diagonal, propio de un reparto igualitario. La C toma el presupuesto del cuarto departamento (40) como porcentaje acumulado. La D es el porcentaje de departamentos que falta, no el de presupuesto.
+EXP: <b>Teoría.</b> Para construir la curva de Lorenz se ordenan los individuos <i>de menor a mayor</i> y se acumulan dos porcentajes: el de individuos (p) y el del total de la variable (q). Cada punto (p, q) dice qué parte del total tiene el p % más pobre. Siempre se cumple q ≤ p.
+
+<b>Resolución (→ B).</b> Total: 200. Los 4 menores suman 10 + 20 + 30 + 40 = 100, es decir, el 50 %.
+
+<ul><li><b>A:</b> sería el reparto igualitario.</li><li><b>C:</b> toma el presupuesto del 4.º departamento como si fuera un porcentaje.</li><li><b>D:</b> es el porcentaje de departamentos que falta.</li></ul>
 
 ### 83
 Q: Los valores acumulados (en %) de una distribución son \(p\): 20, 40, 60, 80, 100 y \(q\): 5, 15, 30, 50, 100. Con la fórmula \(I_G = \frac{\sum_{i=1}^{k-1}(p_i - q_i)}{\sum_{i=1}^{k-1} p_i}\), el índice de Gini es:
@@ -75,8 +109,11 @@ B) 1
 C) 0,20
 D) 0,50
 ANS: D
-EXP: Numerador, sin contar la última fila: \(15 + 25 + 30 + 30 = 100\). Denominador: \(20 + 40 + 60 + 80 = 200\). \(I_G = 0{,}50\) (D).
-La A incluye el último \(p\) en el denominador (100/300), cuando la suma llega solo hasta \(k-1\). La B correspondería a la concentración máxima, con todas las \(q\) intermedias nulas. La C divide por 500 o toma un único tramo.
+EXP: <b>Teoría.</b> Fórmula discreta del índice de Gini: <i>\(I_G = \sum_{i=1}^{k-1}(p_i - q_i) / \sum_{i=1}^{k-1} p_i\)</i>. Las sumas <i>excluyen la última fila</i>, que siempre vale 100 en p y en q. La versión geométrica, \(G = 1 - 2B\), puede dar un valor algo distinto con pocos individuos.
+
+<b>Resolución (→ D).</b> Numerador: 15 + 25 + 30 + 30 = 100. Denominador: 20 + 40 + 60 + 80 = 200. \( I_G = 0{,}50 \).
+
+<ul><li><b>A:</b> incluye en el denominador la última p.</li><li><b>B:</b> sería la concentración máxima.</li><li><b>C:</b> usa un denominador equivocado.</li></ul>
 
 ### 84
 Q: En una encuesta a 200 personas, 120 están satisfechas y 60 son de máster; hay 45 de máster satisfechas. ¿Qué porcentaje del estudiantado de máster está satisfecho?
@@ -85,8 +122,15 @@ B) 37,5 %
 C) 75 %
 D) 60 %
 ANS: C
-EXP: La condición es «de máster»: el denominador son las 60 personas de máster. \(45/60 = 75\,\%\) (C).
-La A es la proporción conjunta, sobre las 200. La B divide por las 120 satisfechas: responde a qué porcentaje de las satisfechas es de máster. La D es la proporción marginal de satisfechas en el total (120/200).
+EXP: <b>Teoría.</b> En una tabla de contingencia hay tres tipos de distribución:
+<i>conjunta</i>: sobre el total n;
+<i>marginal</i>: los totales de fila o de columna;
+<i>condicionada</i>: se fija una modalidad y se calcula el % <i>dentro de ella</i>.
+La condición marca el denominador.
+
+<b>Resolución (→ C).</b> La condición es «de máster», así que el denominador es 60. \( 45/60 = 75\,\% \).
+
+<ul><li><b>A:</b> es la proporción conjunta, sobre 200.</li><li><b>B:</b> condiciona a estar satisfecho, sobre 120.</li><li><b>D:</b> es la marginal de satisfechos.</li></ul>
 
 ### 85
 Q: En una tabla de contingencia con \(n = 200\), el total de una fila es 60 y el de una columna, 120. Si las variables fueran independientes, la frecuencia esperada de la celda común sería:
@@ -95,8 +139,11 @@ B) 36
 C) 30
 D) 90
 ANS: B
-EXP: \(e = \frac{60\cdot 120}{200} = 36\) (B): el 60 % marginal aplicado a las 60 personas de la fila.
-La A no se obtiene de los totales: ese valor podría ser la frecuencia observada, pero la esperada depende solo de los totales de fila y columna. La C reparte la fila por la mitad, como si las columnas fueran iguales. La D es la media de los dos totales, sin significado en este contexto.
+EXP: <b>Teoría.</b> Dos variables son <i>independientes</i> si todas las distribuciones condicionadas coinciden con la marginal. En ese caso, cada celda tendría la frecuencia <i>esperada</i>: <i>\(e = \frac{\text{total de la fila} \cdot \text{total de la columna}}{n}\)</i>. Comparar lo observado con lo esperado es la base del ji cuadrado.
+
+<b>Resolución (→ B).</b> \( 60 \cdot 120/200 = 36 \).
+
+<ul><li><b>A:</b> sería la frecuencia observada, no la esperada.</li><li><b>C:</b> reparte la fila en dos mitades iguales.</li><li><b>D:</b> es la media de los dos totales.</li></ul>
 
 ### 86
 Q: Para cinco pares de datos, \(\sum x_i y_i = 192\), \(\bar{x} = 6\) e \(\bar{y} = 6\). ¿Cuánto vale la covarianza?
@@ -105,8 +152,11 @@ B) 156
 C) 38,4
 D) 12
 ANS: A
-EXP: \(s_{xy} = \frac{\sum x_i y_i}{n} - \bar{x}\bar{y} = \frac{192}{5} - 36 = 38{,}4 - 36 = 2{,}4\) (A).
-La B resta el producto de las medias a la suma, sin dividir antes por 5 (192 − 36). La C es la media de los productos, y falta restar 36. La D es la suma de productos de desviaciones (192 − 180), sin dividir por \(n\).
+EXP: <b>Teoría.</b> La <i>covarianza</i> mide la variación conjunta de dos variables: \(s_{xy} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n}\). Fórmula abreviada: <i>\(s_{xy} = \frac{\sum x_i y_i}{n} - \bar{x}\,\bar{y}\)</i>, es decir, la media de los productos menos el producto de las medias. Su signo indica el sentido de la relación. Su tamaño depende de las unidades.
+
+<b>Resolución (→ A).</b> \( 192/5 - 36 = 38{,}4 - 36 = 2{,}4 \).
+
+<ul><li><b>B:</b> no divide entre 5 antes de restar.</li><li><b>C:</b> no resta el producto de las medias.</li><li><b>D:</b> no divide entre n.</li></ul>
 
 ### 87
 Q: Si \(s_{xy} = -6\), \(s_x = 2\) y \(s_y = 4\), el coeficiente de correlación de Pearson es:
@@ -115,8 +165,11 @@ B) 0,75
 C) −0,375
 D) −0,75
 ANS: D
-EXP: \(r = \frac{s_{xy}}{s_x s_y} = \frac{-6}{8} = -0{,}75\) (D): relación lineal inversa bastante fuerte.
-La A es la pendiente de la recta de \(y\) sobre \(x\) (−6/4); además, un coeficiente de correlación no puede ser inferior a −1. La B pierde el signo de la covarianza. La C divide por 16, la varianza de \(y\).
+EXP: <b>Teoría.</b> El <i>coeficiente de correlación de Pearson</i> es <i>\(r = s_{xy}/(s_x\,s_y)\)</i>. Es adimensional, está entre −1 y 1, y tiene el signo de la covarianza. Mide la intensidad de la relación <i>lineal</i>.
+
+<b>Resolución (→ D).</b> \( -6/(2 \cdot 4) = -0{,}75 \).
+
+<ul><li><b>A:</b> es menor que −1, así que es imposible; es la pendiente.</li><li><b>B:</b> pierde el signo.</li><li><b>C:</b> divide entre la varianza de y.</li></ul>
 
 ### 88
 Q: ¿Cuál de estos coeficientes de correlación indica la relación lineal más fuerte?
@@ -125,8 +178,11 @@ B) 0,15
 C) −0,85
 D) 0,00
 ANS: C
-EXP: La fuerza la mide el valor absoluto: \(|-0{,}85| = 0{,}85\) es el mayor (C). El signo solo indica el sentido, aquí inverso.
-La A es la opción que se elige si se cree que un coeficiente negativo es «menor» y, por tanto, más débil. La B señala una relación directa muy débil. La D indica ausencia de relación lineal.
+EXP: <b>Teoría.</b> En la correlación, la <i>fuerza</i> la da el <i>valor absoluto</i> de r: cuanto más cerca de 1 o de −1, más fuerte. El <i>signo</i> solo indica el sentido: directo o inverso. Por ejemplo, r = −0,9 indica una relación más fuerte que r = 0,6.
+
+<b>Por qué la C.</b> |−0,85| es el mayor valor absoluto.
+
+<ul><li><b>A:</b> trata el signo negativo como si significara debilidad.</li><li><b>B:</b> es una relación débil.</li><li><b>D:</b> no hay relación lineal.</li></ul>
 
 ### 89
 Q: Un coeficiente de correlación de Pearson igual a 0 permite afirmar que:
@@ -135,8 +191,11 @@ B) No hay relación lineal, aunque puede haber otra de distinto tipo.
 C) Se ha cometido un error de cálculo.
 D) La covarianza es igual a 1.
 ANS: B
-EXP: Pearson solo detecta relaciones rectilíneas: una parábola perfecta puede dar \(r = 0\) (B).
-La A invierte la implicación: la independencia implica \(r = 0\), pero no al revés. La C es falsa, porque 0 es un valor posible. La D también: si \(r = 0\), la covarianza es 0, ya que es el numerador de la fórmula.
+EXP: <b>Teoría.</b> Pearson <i>solo detecta relaciones lineales</i>. Si las variables son independientes, r = 0. Pero <i>r = 0 no implica independencia</i>: puede haber una relación curvilínea, como una parábola, que Pearson no detecta. Hay que mirar siempre la nube de puntos.
+
+<b>Por qué la B.</b> No hay relación lineal, pero puede haber otra.
+
+<ul><li><b>A:</b> invierte la implicación.</li><li><b>C:</b> 0 es un valor posible.</li><li><b>D:</b> si r = 0, la covarianza también es 0.</li></ul>
 
 ### 90
 Q: Con \(\bar{x} = 6\), \(\bar{y} = 6\), \(s_{xy} = 2{,}4\) y \(s_x^2 = 8\), la recta de regresión de \(y\) sobre \(x\) es:
@@ -145,8 +204,14 @@ B) \(\hat{y} = 0{,}3 + 4{,}2x\)
 C) \(\hat{y} = 6 + 0{,}3x\)
 D) \(\hat{y} = -14 + 3{,}33x\)
 ANS: A
-EXP: \(b = s_{xy}/s_x^2 = 2{,}4/8 = 0{,}3\); \(a = \bar{y} - b\bar{x} = 6 - 1{,}8 = 4{,}2\) (A). Comprobación: en \(x = 6\) da 6, el punto de medias.
-La B intercambia pendiente y ordenada. La C toma la media de \(y\) como ordenada en el origen: en \(x = 6\) daría 7,8. La D invierte el cociente de la pendiente (8/2,4), aunque la recta pase por el punto de medias.
+EXP: <b>Teoría.</b> La recta de mínimos cuadrados de y sobre x es \(\hat{y} = a + b\,x\), con:
+pendiente <i>\(b = s_{xy}/s_x^2\)</i>;
+ordenada en el origen <i>\(a = \bar{y} - b\,\bar{x}\)</i>.
+La recta pasa siempre por el punto de medias \((\bar{x}, \bar{y})\).
+
+<b>Resolución (→ A).</b> b = 2,4/8 = 0,3. a = 6 − 0,3 · 6 = 4,2. Comprobación: para x = 6, ŷ = 6.
+
+<ul><li><b>B:</b> intercambia a y b.</li><li><b>C:</b> usa \( \bar{y} \) como ordenada; no pasa por el punto de medias.</li><li><b>D:</b> invierte el cociente de la pendiente.</li></ul>
 
 ### 91
 Q: La recta de regresión de la nota sobre las horas de estudio es \(\hat{y} = 4{,}2 + 0{,}3x\). Una persona que estudia 4 horas obtiene un 6. ¿Cuál es su residuo?
@@ -155,8 +220,11 @@ B) 5,4
 C) 1,8
 D) 0,6
 ANS: D
-EXP: Predicción: \(4{,}2 + 0{,}3\cdot 4 = 5{,}4\). Residuo = observado − predicho = \(6 - 5{,}4 = 0{,}6\) (D): ha superado lo previsto.
-La A resta en orden contrario. La B es la predicción, no el residuo. La C resta solo la ordenada en el origen (6 − 4,2) y olvida el efecto de las horas.
+EXP: <b>Teoría.</b> El <i>residuo</i> de cada individuo es <i>\(e = y - \hat{y}\)</i>: el valor observado menos el predicho por la recta. Si es positivo, el individuo supera la predicción. Los residuos suman 0 y su varianza es la residual, \(s_y^2(1 - r^2)\).
+
+<b>Resolución (→ D).</b> ŷ = 4,2 + 0,3 · 4 = 5,4. e = 6 − 5,4 = 0,6.
+
+<ul><li><b>A:</b> resta al revés.</li><li><b>B:</b> es la predicción.</li><li><b>C:</b> olvida el efecto de x.</li></ul>
 
 ### 92
 Q: En la recta \(\hat{y} = 35 - 1{,}5x\), la pendiente se interpreta así:
@@ -165,8 +233,14 @@ B) Por cada unidad que aumenta \(y\), \(x\) disminuye 1,5.
 C) Por cada unidad que aumenta \(x\), el valor predicho de \(y\) disminuye 1,5.
 D) La recta explica el 1,5 % de la variabilidad de \(y\).
 ANS: C
-EXP: La pendiente es la variación de la predicción cuando \(x\) aumenta una unidad: aquí baja 1,5 (C).
-La A describe la ordenada en el origen, que además vale 35. La B intercambia los papeles de las variables. La D confunde la pendiente con el coeficiente de determinación, que no puede ser negativo ni se lee en la ecuación.
+EXP: <b>Teoría.</b> En \(\hat{y} = a + b\,x\):
+la <i>pendiente b</i> es el <i>cambio de ŷ cuando x aumenta una unidad</i>, y su signo es el de r;
+la <i>ordenada a</i> es la predicción cuando x = 0.
+\(R^2\) no aparece en la ecuación.
+
+<b>Por qué la C.</b> Por cada unidad más de x, ŷ baja 1,5.
+
+<ul><li><b>A:</b> eso es la ordenada, que vale 35.</li><li><b>B:</b> intercambia las variables.</li><li><b>D:</b> confunde la pendiente con R².</li></ul>
 
 ### 93
 Q: Si el coeficiente de correlación entre dos variables es \(r = -0{,}6\), la recta de regresión explica:
@@ -175,8 +249,11 @@ B) El 36 % de la variabilidad.
 C) El −36 % de la variabilidad.
 D) El 64 % de la variabilidad.
 ANS: B
-EXP: En regresión lineal simple, \(R^2 = r^2 = (-0{,}6)^2 = 0{,}36\) (B).
-La A olvida elevar al cuadrado. La C conserva el signo negativo, imposible en un cuadrado y en una proporción de varianza. La D es la parte no explicada, la residual: \(1 - 0{,}36\).
+EXP: <b>Teoría.</b> El <i>coeficiente de determinación</i> R² es la proporción de la varianza de y que explica la recta. En regresión lineal simple, <i>R² = r²</i>. Está entre 0 y 1 y no tiene signo. El resto, 1 − R², es la parte residual.
+
+<b>Resolución (→ B).</b> \( (-0{,}6)^2 = 0{,}36 \), es decir, el 36 %.
+
+<ul><li><b>A:</b> olvida elevar al cuadrado.</li><li><b>C:</b> un cuadrado no puede ser negativo.</li><li><b>D:</b> es la parte no explicada.</li></ul>
 
 ### 94
 Q: Dos evaluadores ordenan cinco proyectos. La suma de los cuadrados de las diferencias de rangos es \(\sum d_i^2 = 4\). El coeficiente de Spearman es:
@@ -185,8 +262,11 @@ B) 0,2
 C) 0,97
 D) −0,8
 ANS: A
-EXP: \(r_s = 1 - \frac{6\sum d_i^2}{n(n^2-1)} = 1 - \frac{24}{5\cdot 24} = 1 - 0{,}2 = 0{,}8\) (A): ordenaciones muy parecidas.
-La B olvida restar de 1. La C omite el factor 6 y redondea (1 − 4/120 = 0,967). La D tiene el signo equivocado: una suma de diferencias pequeña indica concordancia, no órdenes inversos.
+EXP: <b>Teoría.</b> El <i>coeficiente de Spearman</i> es el de Pearson aplicado a los <i>rangos</i>: <i>\(r_s = 1 - \frac{6\sum d_i^2}{n(n^2-1)}\)</i>, donde \(d_i\) es la diferencia de rangos de cada individuo. Si las ordenaciones son idénticas, vale 1; si son inversas, −1.
+
+<b>Resolución (→ A).</b> \( 1 - \frac{6 \cdot 4}{5 \cdot 24} = 1 - 0{,}2 = 0{,}8 \).
+
+<ul><li><b>B:</b> olvida restar de 1.</li><li><b>C:</b> omite el 6.</li><li><b>D:</b> diferencias pequeñas indican concordancia, no inversión.</li></ul>
 
 ### 95
 Q: ¿Cuándo es preferible el coeficiente de Spearman al de Pearson?
@@ -195,8 +275,14 @@ B) Cuando la relación es lineal y no hay atípicos.
 C) Cuando se quiere predecir \(y\) a partir de \(x\).
 D) Cuando las variables son ordinales o la relación es monótona pero no lineal.
 ANS: D
-EXP: Spearman trabaja con rangos: basta con poder ordenar, y capta cualquier relación creciente o decreciente (D).
-La A es falsa: las categorías nominales no se pueden ordenar; se usa, por ejemplo, la V de Cramer. La B describe la situación ideal para Pearson. La C corresponde a la regresión, no a un coeficiente de correlación.
+EXP: <b>Teoría.</b> Cuándo usar cada coeficiente:
+<i>Spearman</i>: trabaja con rangos; sirve para variables <i>ordinales</i>, cuando hay atípicos o cuando la relación es <i>monótona pero no lineal</i>;
+<i>Pearson</i>: para relaciones lineales entre variables cuantitativas;
+<i>V de Cramer</i>: para variables nominales.
+
+<b>Por qué la D.</b> Variables ordinales o relación monótona.
+
+<ul><li><b>A:</b> las variables nominales no se pueden ordenar.</li><li><b>B:</b> esa es la situación ideal para Pearson.</li><li><b>C:</b> predecir es tarea de la regresión.</li></ul>
 
 ### 96
 Q: Un informe constata que los estudiantes que más usan la biblioteca obtienen mejores notas (\(r = 0{,}7\)). ¿Qué conclusión es correcta?
@@ -205,8 +291,11 @@ B) El 70 % de las notas altas se debe a la biblioteca.
 C) Hay asociación, pero no prueba que una cosa cause la otra.
 D) Las buenas notas causan un mayor uso de la biblioteca.
 ANS: C
-EXP: La correlación indica variación conjunta; una tercera variable, como la motivación, podría explicar ambas (C).
-La A y la D eligen, sin pruebas, uno de los dos sentidos causales posibles. La B interpreta mal el coeficiente: la proporción de variabilidad explicada sería \(0{,}7^2 = 0{,}49\), y «explicada» en sentido estadístico tampoco significa causada.
+EXP: <b>Teoría.</b> <i>Correlación no implica causalidad</i>. Una asociación puede deberse a que X causa Y, a que Y causa X (causalidad inversa), a una <i>variable de confusión</i> que causa ambas (correlación espuria) o al azar. Además, «explicar» un porcentaje de varianza (r²) no significa causar.
+
+<b>Por qué la C.</b> Hay asociación, pero no prueba de causa.
+
+<ul><li><b>A:</b> elige un sentido causal sin pruebas.</li><li><b>B:</b> r² = 0,49, y además «explicar» no es causar.</li><li><b>D:</b> elige el otro sentido sin pruebas.</li></ul>
 
 ### 97
 Q: Si las horas de estudio se expresan en minutos (se multiplican por 60), ¿qué ocurre con la covarianza y con la correlación entre horas y nota?
@@ -215,8 +304,13 @@ B) La covarianza se multiplica por 60 y la correlación no cambia.
 C) Las dos se multiplican por 60.
 D) La covarianza no cambia y la correlación se divide por 60.
 ANS: B
-EXP: La covarianza depende de las unidades: \(s_{bx,y} = b\,s_{xy}\). En la correlación, el 60 aparece también en \(s_x\) y se cancela (B).
-La A olvida que la covarianza no es adimensional. La C es imposible: la correlación no puede superar 1. La D invierte el comportamiento de las dos medidas.
+EXP: <b>Teoría.</b> Efecto de cambiar las unidades:
+la <i>covarianza</i> depende de ellas: si x se multiplica por b, \(s_{xy}\) se multiplica por b;
+la <i>correlación</i> es <i>invariante</i> ante cambios de origen y de escala positivos, porque b aparece también en \(s_x\) y se cancela.
+
+<b>Por qué la B.</b> La covarianza se multiplica por 60; r no cambia.
+
+<ul><li><b>A:</b> la covarianza sí cambia.</li><li><b>C:</b> r no puede pasar de 1.</li><li><b>D:</b> describe el comportamiento al revés.</li></ul>
 
 ### 98
 Q: En una tabla de frecuencias de SPSS con 42 cuestionarios, 2 sin respuesta, hay 16 personas que eligen la opción 4. El «porcentaje válido» de esa opción es:
@@ -225,8 +319,14 @@ B) 16 %
 C) 75 %
 D) 40 %
 ANS: D
-EXP: El porcentaje válido excluye los valores perdidos: \(16/40 = 40\,\%\) (D).
-La A es el «porcentaje», calculado sobre los 42 casos, perdidos incluidos. La B presenta la frecuencia absoluta como porcentaje. La C sería el «porcentaje acumulado» hasta la opción 4 en el ejemplo del tema, que suma también las anteriores.
+EXP: <b>Teoría.</b> Columnas de la tabla de frecuencias de SPSS:
+<i>Porcentaje</i>: sobre todos los casos, incluidos los perdidos;
+<i>Porcentaje válido</i>: <i>solo sobre quienes contestan</i>;
+<i>Porcentaje acumulado</i>: acumula el válido.
+
+<b>Resolución (→ D).</b> 16/40 = 40 %.
+
+<ul><li><b>A:</b> es el porcentaje sobre 42.</li><li><b>B:</b> da la frecuencia como si fuera un porcentaje.</li><li><b>C:</b> es un porcentaje acumulado.</li></ul>
 
 ### 99
 Q: En una escala de 1 a 5, las respuestas en blanco se grabaron con el código 99 y no se declararon como valores perdidos. Con los datos 4, 5, 3, 4 y 99, el programa dará como media:
@@ -235,8 +335,11 @@ B) 4, porque el programa descarta solo los valores imposibles.
 C) 3,2, porque cuenta el 99 como 0.
 D) 4, porque la media es robusta frente a atípicos.
 ANS: A
-EXP: El programa no sabe que 99 significa «sin respuesta»: \((16 + 99)/5 = 23\), imposible en una escala 1–5 (A). Declarado como perdido, la media es \(16/4 = 4\).
-La B es falsa: los valores perdidos deben definirse expresamente. La C supone una recodificación a cero que nadie ha hecho (16/5). La D atribuye a la media una robustez que no tiene; es propia de la mediana.
+EXP: <b>Teoría.</b> Los códigos de no respuesta, como 9 o 99, deben <i>declararse como valores perdidos</i>. Si no se declaran, el programa los trata como datos reales, entran en la media y la disparan. La media no es robusta, así que un solo 99 la distorsiona.
+
+<b>Resolución (→ A).</b> (4 + 5 + 3 + 4 + 99)/5 = 115/5 = 23, imposible en una escala 1–5. Declarando el 99 como perdido: 16/4 = 4.
+
+<ul><li><b>B:</b> el programa no descarta nada si no se le indica.</li><li><b>C:</b> nadie ha recodificado el 99 a 0.</li><li><b>D:</b> la media no es robusta.</li></ul>
 
 ### 100
 Q: ¿Qué procedimiento de SPSS permite guardar las puntuaciones típicas (z) como variables nuevas?
@@ -245,5 +348,12 @@ B) Tablas cruzadas.
 C) Descriptivos.
 D) Explorar.
 ANS: C
-EXP: En Analizar → Estadísticos descriptivos → Descriptivos hay una casilla para guardar los valores tipificados como variables (C); en sintaxis, <code>/SAVE</code>.
-La A produce tablas de frecuencias, cuartiles y gráficos, pero no guarda z. La B cruza dos variables y calcula porcentajes y ji cuadrado. La D ofrece descriptivos por grupos, diagramas de caja y detección de atípicos.
+EXP: <b>Teoría.</b> Procedimientos de SPSS (Analizar → Estadísticos descriptivos):
+<i>Frecuencias</i>: tablas, moda, mediana, cuartiles y gráficos;
+<i>Descriptivos</i>: media, s, asimetría, curtosis, y <i>puede guardar las z</i> como variables nuevas (/SAVE);
+<i>Explorar</i>: análisis por grupos, cajas y atípicos;
+<i>Tablas cruzadas</i>: tablas de contingencia.
+
+<b>Por qué la C.</b> Descriptivos.
+
+<ul><li><b>A:</b> Frecuencias no guarda las z.</li><li><b>B:</b> Tablas cruzadas cruza dos variables.</li><li><b>D:</b> Explorar describe por grupos, pero no guarda las z.</li></ul>

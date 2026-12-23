@@ -5,8 +5,11 @@ B) MCD101
 C) Solo DER102
 D) Ninguna
 ANS: A
-EXP: La anticombinación LEFT JOIN encuesta … WHERE en.id_enc IS NULL deja DER102 y PSI102, que no tienen encuesta (A).
-MCD101 (B) tiene encuesta, aunque en borrador; la (C) olvida PSI102; la (D) es falsa.
+EXP: <b>Teoría.</b> Una <i>anticombinación</i> encuentra lo que no tiene pareja. Se hace un LEFT JOIN desde la tabla principal y se filtra con WHERE derecha.clave IS NULL. Una fila de la derecha cuenta como pareja aunque tenga cualquier estado, también «borrador».
+
+<b>Resolución (→ A).</b> Las 7 asignaturas menos las 5 con encuesta dejan DER102 y PSI102.
+
+<ul><li><b>B:</b> MCD101 tiene encuesta.</li><li><b>C:</b> olvida PSI102.</li><li><b>D:</b> sí hay dos.</li></ul>
 
 ### 277
 Q: ¿Qué afirmación sobre la autocombinación (self join) es correcta?
@@ -15,8 +18,11 @@ B) No admite LEFT JOIN.
 C) Es un JOIN normal de la tabla consigo misma, con dos alias obligatorios.
 D) Solo funciona en Access.
 ANS: C
-EXP: No existe la palabra clave SELF JOIN: es un JOIN normal con dos alias, obligatorios para distinguir las dos «copias» de la tabla (C).
-La (A) inventa una palabra clave; el ejemplo profesor-jefe usa LEFT JOIN (B); la (D) es falsa.
+EXP: <b>Teoría.</b> Una autocombinación es una tabla combinada consigo misma, por ejemplo cada profesor con su jefe. <i>No existe la palabra clave SELF JOIN</i>: es un JOIN normal, INNER o LEFT, con <i>dos alias obligatorios</i> para distinguir las dos «copias» de la tabla.
+
+<b>Por qué la C.</b> Un JOIN normal con dos alias.
+
+<ul><li><b>A:</b> la palabra clave SELF JOIN no existe.</li><li><b>B:</b> admite LEFT, como en el ejemplo de los jefes.</li><li><b>D:</b> funciona en cualquier gestor.</li></ul>
 
 ### 278
 Q: Las notas no nulas de Psicología (PSI101 y PSI102) son 9,5; 9,0; 5,0 y 6,5. ¿Qué media da la consulta por titulación?
@@ -25,8 +31,11 @@ B) 6,5
 C) 30
 D) 7,5
 ANS: D
-EXP: 9,5 + 9,0 + 5,0 + 6,5 = 30, entre 4 notas no nulas: 30/4 = 7,5 (D).
-7,83 (A) es la media de PSI101 sola; 6,5 (B), la de Matemáticas; 30 (C) es la suma.
+EXP: <b>Teoría.</b> Al encadenar titulacion → asignatura → matricula y agrupar por titulación, AVG(nota) promedia <i>todas las notas no nulas</i> de las asignaturas de esa titulación. No es la media de las medias de cada asignatura.
+
+<b>Resolución (→ D).</b> \( (9{,}5 + 9{,}0 + 5{,}0 + 6{,}5)/4 = 30/4 = 7{,}5 \).
+
+<ul><li><b>A:</b> es la media de PSI101 sola.</li><li><b>B:</b> es la de Matemáticas.</li><li><b>C:</b> es la suma.</li></ul>
 
 ### 279
 Q: ¿Qué valor tiene una subconsulta escalar que no devuelve ninguna fila?
@@ -35,8 +44,11 @@ B) NULL
 C) Una cadena vacía
 D) Provoca un error
 ANS: B
-EXP: Si una subconsulta escalar no devuelve ninguna fila, su valor es NULL; el error se produce cuando devuelve más de una fila (B).
-No vale 0 (A) ni una cadena vacía (C); el error (D) corresponde a varias filas.
+EXP: <b>Teoría.</b> Una subconsulta escalar usada con = o &gt; tiene dos casos especiales. Si devuelve <i>más de una fila</i>, da <i>error</i>. Si <i>no devuelve ninguna</i>, su valor es <i>NULL</i>, y cualquier comparación con ella será desconocida.
+
+<b>Por qué la B.</b> NULL.
+
+<ul><li><b>A:</b> no vale 0.</li><li><b>C:</b> no es una cadena vacía.</li><li><b>D:</b> el error se produce con varias filas.</li></ul>
 
 ### 280
 Q: Si la lista no está vacía ni contiene nulos, ¿a qué equivale x > ANY (subconsulta)?
@@ -45,8 +57,11 @@ B) A x NOT IN (subconsulta)
 C) A que x sea mayor que el mínimo
 D) A x = ALL (subconsulta)
 ANS: C
-EXP: Basta con que x supere a alguno de los valores, es decir, al mínimo (C).
-Mayor que el máximo (A) es > ALL; NOT IN (B) equivale a <> ALL; la (D) no es una equivalencia del tema.
+EXP: <b>Teoría.</b> ANY exige que se cumpla con <i>alguno</i> de los valores. Para ser mayor que alguno basta con ser <i>mayor que el mínimo</i>. Las demás equivalencias: &gt; ALL es mayor que el máximo, = ANY es IN y &lt;&gt; ALL es NOT IN. Solo valen con listas no vacías y sin nulos.
+
+<b>Por qué la C.</b> Mayor que el mínimo.
+
+<ul><li><b>A:</b> es &gt; ALL.</li><li><b>B:</b> NOT IN es &lt;&gt; ALL.</li><li><b>D:</b> no es una de las equivalencias.</li></ul>
 
 ### 281
 Q: ¿Qué palabra es sinónimo de ANY en las comparaciones con subconsultas?
@@ -55,8 +70,11 @@ B) ALL
 C) EXISTS
 D) IN
 ANS: A
-EXP: SOME es sinónimo de ANY (A).
-ALL (B) exige que se cumpla con todos; EXISTS (C) comprueba si hay filas; IN (D) equivale solo a = ANY.
+EXP: <b>Teoría.</b> En las comparaciones con subconsultas, <i>SOME es sinónimo de ANY</i>: x &gt; SOME (…) es lo mismo que x &gt; ANY (…). SQLite no implementa ni ANY ni ALL.
+
+<b>Por qué la A.</b> SOME.
+
+<ul><li><b>B:</b> ALL exige que se cumpla con todos.</li><li><b>C:</b> EXISTS comprueba si hay filas.</li><li><b>D:</b> IN solo equivale a = ANY.</li></ul>
 
 ### 282
 Q: Hay dos asignaturas de Psicología (PSI101, PSI102). Núria y Òscar están en las dos; Laura, solo en PSI101. ¿Qué devuelve la consulta de doble NOT EXISTS que busca a quienes están en todas?
@@ -65,8 +83,11 @@ B) Solo Laura
 C) Ninguno
 D) Núria y Òscar
 ANS: D
-EXP: La división relacional busca a quienes no les falta ninguna asignatura de Psicología: Núria y Òscar (D).
-La (A) es el resultado de «alguna» (IN); a Laura le falta PSI102 (B); la (C) es falsa.
+EXP: <b>Teoría.</b> «Matriculados en <i>todas</i>» se reformula como «<i>no existe</i> ninguna asignatura de Psicología en la que <i>no</i> estén matriculados». Se escribe con un NOT EXISTS anidado dentro de otro. Basta que falte una asignatura para quedar fuera.
+
+<b>Resolución (→ D).</b> A Núria y a Òscar no les falta ninguna. A Laura le falta PSI102.
+
+<ul><li><b>A:</b> es el resultado de «alguna», con IN.</li><li><b>B:</b> a Laura le falta una.</li><li><b>C:</b> sí hay dos.</li></ul>
 
 ### 283
 Q: La media general de las notas es 6,65 y la media de las medias por asignatura, 6,51. ¿Por qué difieren?
@@ -75,8 +96,11 @@ B) Porque la media de medias da el mismo peso a cada asignatura, aunque tengan d
 C) Porque AVG cuenta los nulos.
 D) Porque la tabla derivada omite una asignatura.
 ANS: B
-EXP: La media de medias pondera igual a todas las asignaturas, mientras que la media general pondera cada nota (B).
-No es un redondeo (A); AVG ignora los nulos (C); no se omite ninguna asignatura con notas (D).
+EXP: <b>Teoría.</b> La <i>media de medias</i> se calcula en dos pasos, con una tabla derivada, porque AVG(AVG()) no se puede escribir. Da el <i>mismo peso a cada grupo</i>, aunque tengan distinto número de datos. La media general da el mismo peso a <i>cada nota</i>. Por eso suelen diferir.
+
+<b>Por qué la B.</b> Por la distinta ponderación.
+
+<ul><li><b>A:</b> no es un redondeo.</li><li><b>C:</b> AVG ignora los nulos.</li><li><b>D:</b> no falta ninguna asignatura con notas.</li></ul>
 
 ### 284
 Q: En el estándar, ¿qué operador de conjuntos tiene mayor prioridad?
@@ -85,8 +109,11 @@ B) EXCEPT
 C) INTERSECT
 D) Todos tienen la misma
 ANS: C
-EXP: En el estándar INTERSECT tiene más prioridad que UNION y EXCEPT (C).
-UNION (A) y EXCEPT (B) tienen menor prioridad; la (D) es falsa.
+EXP: <b>Teoría.</b> En el estándar, <i>INTERSECT tiene más prioridad</i> que UNION y EXCEPT, igual que la multiplicación respecto a la suma. Así, A UNION B INTERSECT C se evalúa como A UNION (B INTERSECT C). Los paréntesis cambian el orden.
+
+<b>Por qué la C.</b> INTERSECT.
+
+<ul><li><b>A:</b> UNION tiene menos prioridad.</li><li><b>B:</b> EXCEPT también.</li><li><b>D:</b> no tienen la misma.</li></ul>
 
 ### 285
 Q: En una consulta con UNION, ¿de dónde salen los nombres de las columnas del resultado?
@@ -95,8 +122,11 @@ B) De la última consulta
 C) Se generan automáticamente
 D) Hay que darlos en el ORDER BY
 ANS: A
-EXP: Los nombres de las columnas los pone la primera consulta, y el ORDER BY, único, va al final (A).
-La (B) los atribuye a la última; no se generan (C) ni se definen en el ORDER BY (D).
+EXP: <b>Teoría.</b> Reglas de los operadores de conjuntos: mismo número de columnas, en el mismo orden y con tipos compatibles. Los <i>nombres de las columnas los pone la primera consulta</i>. El ORDER BY es único y va al final.
+
+<b>Por qué la A.</b> Los toma de la primera consulta.
+
+<ul><li><b>B:</b> no los toma de la última.</li><li><b>C:</b> no se generan automáticamente.</li><li><b>D:</b> el ORDER BY no define nombres.</li></ul>
 
 ### 286
 Q: MAT102 tiene 2 matrículas, 1 presentada y 1 aprobada. ¿Qué tasas de rendimiento (aprobados/matriculados) y de éxito (aprobados/presentados) da la agregación condicional?
@@ -105,8 +135,11 @@ B) 50 % y 50 %
 C) 100 % y 100 %
 D) 50 % y 100 %
 ANS: D
-EXP: Rendimiento = 1/2 = 50 % y éxito = 1/1 = 100 %: el no presentado cuenta en el rendimiento, pero no en el éxito (D).
-La (A) invierte los indicadores; la (B) olvida que el éxito se calcula sobre presentados; la (C) ignora al no presentado.
+EXP: <b>Teoría.</b> Indicadores académicos con agregación condicional. <i>Rendimiento</i> = aprobados / <i>matriculados</i>, con COUNT(*). <i>Éxito</i> = aprobados / <i>presentados</i>, con COUNT(nota). Un no presentado baja el rendimiento pero no afecta al éxito.
+
+<b>Resolución (→ D).</b> Rendimiento = 1/2 = 50 %. Éxito = 1/1 = 100 %.
+
+<ul><li><b>A:</b> invierte los dos indicadores.</li><li><b>B:</b> calcula el éxito sobre matriculados.</li><li><b>C:</b> ignora al no presentado.</li></ul>
 
 ### 287
 Q: En la CTE recursiva que recorre la jerarquía de profesores, ¿cuántos aparecen en el nivel 2 (los que tienen jefe)?
@@ -115,8 +148,11 @@ B) 1
 C) 6
 D) 2
 ANS: A
-EXP: El caso base da el nivel 1 (Ana Ferrer, Marta Gil y Pau Ribes, sin jefe); la parte recursiva añade en el nivel 2 a Carla Mora, Jordi Vidal y Lluís Soler (A).
-1 (B) y 2 (D) olvidan subordinados; 6 (C) es el total de profesores.
+EXP: <b>Teoría.</b> Una CTE recursiva tiene un <i>caso base</i>, que aquí son los profesores sin jefe (nivel 1). La <i>parte recursiva</i> añade a los subordinados de los ya encontrados con nivel + 1, y se repite hasta que no aparecen filas nuevas.
+
+<b>Resolución (→ A).</b> Nivel 1: Ana Ferrer, Marta Gil y Pau Ribes. Nivel 2: Carla Mora, Jordi Vidal y Lluís Soler, que son 3.
+
+<ul><li><b>B:</b> olvida subordinados.</li><li><b>C:</b> es el total de profesores.</li><li><b>D:</b> olvida uno.</li></ul>
 
 ### 288
 Q: En la sintaxis de una función de ventana, ¿qué hace el marco (ROWS BETWEEN … AND …)?
@@ -125,8 +161,11 @@ B) Limita las filas que intervienen en el cálculo.
 C) Ordena el resultado final.
 D) Filtra las filas del WHERE.
 ANS: B
-EXP: El marco ROWS BETWEEN … AND … limita las filas de la ventana que intervienen en el cálculo (B).
-Dividir en grupos (A) es PARTITION BY; no ordena el resultado final (C) ni filtra como un WHERE (D).
+EXP: <b>Teoría.</b> La cláusula OVER tiene tres partes. <i>PARTITION BY</i> divide las filas en grupos. <i>ORDER BY</i> ordena cada partición para el cálculo. El <i>marco</i> (ROWS BETWEEN … AND …) <i>limita las filas que intervienen</i> en el cálculo de cada fila, por ejemplo para una media móvil.
+
+<b>Por qué la B.</b> Limita las filas de la ventana.
+
+<ul><li><b>A:</b> dividir es tarea de PARTITION BY.</li><li><b>C:</b> el resultado final lo ordena el ORDER BY de la consulta.</li><li><b>D:</b> filtrar es tarea del WHERE.</li></ul>
 
 ### 289
 Q: Las respuestas de la encuesta 2, por id_resp, valen 2, 3 y 4. ¿Qué devuelve LAG(valor) OVER (ORDER BY id_resp) en la primera fila?
@@ -135,8 +174,11 @@ B) 3
 C) NULL, porque no existe una fila anterior
 D) 0
 ANS: C
-EXP: LAG toma el valor de la fila anterior; en la primera no existe, así que devuelve nulo (C).
-2 (A) es su propio valor; 3 (B) sería LEAD; 0 (D) no corresponde.
+EXP: <b>Teoría.</b> <i>LAG</i> toma el valor de la fila anterior y LEAD el de la siguiente, según el ORDER BY del OVER. Si esa fila <i>no existe</i>, como ocurre en la primera fila con LAG, devuelven <i>NULL</i>.
+
+<b>Por qué la C.</b> No hay fila anterior.
+
+<ul><li><b>A:</b> es el valor de la propia fila.</li><li><b>B:</b> es lo que daría LEAD.</li><li><b>D:</b> devuelve NULL, no 0.</li></ul>
 
 ### 290
 Q: Las respuestas al ítem 1, de mayor a menor, son 5, 5, 5, 4, 3, 3 y 2. ¿Qué valor asigna RANK() a las respuestas de valor 3?
@@ -145,8 +187,11 @@ B) 5
 C) 4
 D) 6
 ANS: B
-EXP: RANK deja huecos tras los empates: 1, 1, 1, 4 y, para los dos treses, 5 (B).
-3 (A) es su DENSE_RANK; 4 (C) es el puesto del valor 4; 6 (D) sería el ROW_NUMBER del segundo 3.
+EXP: <b>Teoría.</b> RANK da el mismo número a los empates y luego <i>salta tantos puestos como filas empatadas</i>. Por eso su valor es «1 + número de filas que van por delante».
+
+<b>Resolución (→ B).</b> Valores 5, 5, 5, 4, 3, 3, 2. Los tres 5 son 1; el 4 es 4; los dos 3 son 5, porque hay cuatro filas por delante; el 2 es 7.
+
+<ul><li><b>A:</b> es el DENSE_RANK.</li><li><b>C:</b> es el puesto del 4.</li><li><b>D:</b> es el ROW_NUMBER del segundo 3.</li></ul>
 
 ### 291
 Q: ¿Qué devuelven MOD(17, 5) y CEILING(6.1)?
@@ -155,8 +200,11 @@ B) 2 y 6
 C) 3 y 7
 D) 2 y 7
 ANS: D
-EXP: MOD(17, 5) es el resto de dividir 17 entre 5, es decir, 2, y CEILING(6.1) redondea hacia arriba hasta 7 (D).
-3 (A y C) no es el resto; 6 (A y B) sería FLOOR, no CEILING.
+EXP: <b>Teoría.</b> Funciones numéricas: ABS, POWER, SQRT, ROUND, <i>MOD(a, b)</i>, que da el <i>resto</i> de la división entera, <i>CEILING</i>, que redondea <i>hacia arriba</i>, y <i>FLOOR</i>, que redondea <i>hacia abajo</i>.
+
+<b>Resolución (→ D).</b> 17 = 3 · 5 + 2, así que el resto es 2. CEILING(6,1) = 7.
+
+<ul><li><b>A:</b> 3 es el cociente y 6 es FLOOR.</li><li><b>B:</b> 6 es FLOOR.</li><li><b>C:</b> 3 es el cociente.</li></ul>
 
 ### 292
 Q: ¿Cómo se insertan varias filas con una sola sentencia INSERT … VALUES?
@@ -165,8 +213,11 @@ B) Repitiendo VALUES con punto y coma
 C) No es posible
 D) Con UNION entre los VALUES
 ANS: A
-EXP: Una sola sentencia INSERT inserta varias filas separando con comas los paréntesis: VALUES (…), (…) (A).
-La (B) serían varias sentencias; la (C) es falsa; UNION (D) no es la forma de las filas en VALUES.
+EXP: <b>Teoría.</b> INSERT INTO t VALUES (…), (…), (…) inserta <i>varias filas</i> en una sola sentencia, separando con comas los paréntesis de cada fila. La otra vía masiva es INSERT … SELECT.
+
+<b>Por qué la A.</b> Paréntesis separados por comas.
+
+<ul><li><b>B:</b> serían varias sentencias.</li><li><b>C:</b> sí es posible.</li><li><b>D:</b> UNION no se usa entre VALUES.</li></ul>
 
 ### 293
 Q: Se ejecuta UPDATE matricula SET nota = nota + 0.5 WHERE cod = 'MAT102'. ¿Qué ocurre con la nota nula de 1002 en MAT102?
@@ -175,8 +226,11 @@ B) La sentencia falla.
 C) Sigue siendo nula.
 D) Pasa a 5.
 ANS: C
-EXP: Una operación aritmética con NULL da NULL: la nota nula sigue siendo nula después de sumarle 0,5 (C).
-La (A) trataría el nulo como cero; no hay error (B); la (D) no tiene base.
+EXP: <b>Teoría.</b> <i>Cualquier operación aritmética con NULL da NULL</i>. Un UPDATE que suma a una columna deja intactos sus nulos. Para tratarlos como cero habría que escribir SET nota = COALESCE(nota, 0) + 0.5.
+
+<b>Por qué la C.</b> NULL + 0,5 = NULL.
+
+<ul><li><b>A:</b> trata el nulo como cero.</li><li><b>B:</b> no hay error.</li><li><b>D:</b> no tiene base.</li></ul>
 
 ### 294
 Q: En UPDATE matricula SET nota = NULL WHERE …, ¿qué papel tiene el signo = de la cláusula SET?
@@ -185,8 +239,11 @@ B) Es una asignación, por lo que vacía el campo.
 C) Es un error: debe escribirse IS NULL.
 D) Equivale a COALESCE.
 ANS: B
-EXP: En la cláusula SET el signo = es una asignación, no una comparación: SET nota = NULL vacía el campo (B).
-La (A) lo confunde con el = del WHERE; IS NULL (C) es un predicado; COALESCE (D) no interviene.
+EXP: <b>Teoría.</b> El signo «=» cambia de papel según dónde esté. En la cláusula <i>SET</i> es una <i>asignación</i>: SET nota = NULL vacía el campo. En el WHERE es una <i>comparación</i>, y nota = NULL da desconocido. Para preguntar por los nulos se usa IS NULL.
+
+<b>Por qué la B.</b> Es una asignación.
+
+<ul><li><b>A:</b> confunde el «=» del SET con el del WHERE.</li><li><b>C:</b> IS NULL es un predicado, no una asignación.</li><li><b>D:</b> COALESCE no interviene.</li></ul>
 
 ### 295
 Q: La tabla respuesta tiene 13 filas, dos con valor nulo. ¿Cuántas quedan tras DELETE FROM respuesta WHERE valor IS NULL?
@@ -195,8 +252,11 @@ B) 2
 C) 0
 D) 11
 ANS: D
-EXP: Se borran las dos respuestas en blanco y quedan 13 − 2 = 11 (D).
-13 (A) supondría que IS NULL no encuentra nada; 2 (B) son las borradas; 0 (C) sería un DELETE sin WHERE.
+EXP: <b>Teoría.</b> DELETE borra las filas en que la condición es verdadera. <i>IS NULL</i> es el único predicado que da verdadero con un nulo, por eso sí encuentra las respuestas en blanco. Con WHERE valor = NULL no se borraría nada.
+
+<b>Resolución (→ D).</b> 13 − 2 = 11.
+
+<ul><li><b>A:</b> supone que no se borra nada.</li><li><b>B:</b> son las filas borradas.</li><li><b>C:</b> sería un DELETE sin WHERE.</li></ul>
 
 ### 296
 Q: ¿En qué gestores se puede deshacer un TRUNCATE con ROLLBACK, según el tema?
@@ -205,8 +265,11 @@ B) En todos
 C) En ninguno
 D) Solo en Oracle
 ANS: A
-EXP: Depende del gestor: en SQL Server y PostgreSQL sí se puede deshacer; en Oracle y MySQL, no (A).
-Las opciones (B) y (C) generalizan; la (D) invierte el caso de Oracle.
+EXP: <b>Teoría.</b> Si TRUNCATE se puede deshacer con ROLLBACK depende del gestor. En <i>SQL Server y PostgreSQL</i>, sí. En <i>Oracle y MySQL</i>, no, porque al ser DDL lleva un COMMIT implícito. DELETE siempre se puede deshacer.
+
+<b>Por qué la A.</b> Se puede en SQL Server y PostgreSQL, no en Oracle ni MySQL.
+
+<ul><li><b>B:</b> generaliza.</li><li><b>C:</b> también generaliza.</li><li><b>D:</b> invierte el caso de Oracle.</li></ul>
 
 ### 297
 Q: ¿Qué ocurre con el contador de identidad de una tabla al vaciarla con DELETE sin WHERE?
@@ -215,8 +278,11 @@ B) Desaparece.
 C) No se reinicia.
 D) Se pone a NULL.
 ANS: C
-EXP: DELETE no reinicia el contador; TRUNCATE suele reiniciarlo (SQL Server, MySQL) o puede pedirse con RESTART IDENTITY, y con DROP desaparece (C).
-Reiniciarlo (A) es propio de TRUNCATE; desaparecer (B), de DROP; la (D) no ocurre.
+EXP: <b>Teoría.</b> El contador de identidad se comporta distinto según la sentencia. Con <i>DELETE</i>, <i>no se reinicia</i>. Con TRUNCATE suele reiniciarse (SQL Server, MySQL) o puede pedirse con RESTART IDENTITY. Con DROP, desaparece junto con la tabla.
+
+<b>Por qué la C.</b> No se reinicia.
+
+<ul><li><b>A:</b> reiniciarlo es propio de TRUNCATE.</li><li><b>B:</b> desaparecer es propio de DROP.</li><li><b>D:</b> no pasa a NULL.</li></ul>
 
 ### 298
 Q: ¿Qué sentencia usa MySQL en lugar de MERGE para insertar o, si la clave ya existe, modificar?
@@ -225,8 +291,11 @@ B) INSERT … ON DUPLICATE KEY UPDATE
 C) UPSERT INTO
 D) REPLACE VIEW
 ANS: B
-EXP: MySQL usa INSERT … ON DUPLICATE KEY UPDATE (B).
-ON CONFLICT DO UPDATE (A) es de SQLite y PostgreSQL; UPSERT INTO (C) y REPLACE VIEW (D) no son esa sintaxis.
+EXP: <b>Teoría.</b> MERGE (upsert) lo tienen Oracle, SQL Server, Db2 y PostgreSQL desde la versión 15. Las alternativas son <i>INSERT … ON DUPLICATE KEY UPDATE</i> en <i>MySQL</i> e INSERT … ON CONFLICT DO UPDATE en SQLite y PostgreSQL. Access no tiene ninguna.
+
+<b>Por qué la B.</b> ON DUPLICATE KEY UPDATE.
+
+<ul><li><b>A:</b> es la sintaxis de SQLite y PostgreSQL.</li><li><b>C:</b> no es una sintaxis de MySQL.</li><li><b>D:</b> no es una sintaxis de MySQL.</li></ul>
 
 ### 299
 Q: ¿Qué tipo de disparador se ejecuta en lugar de la operación que lo provoca, y en qué versión del estándar apareció?
@@ -235,8 +304,11 @@ B) AFTER, en SQL:2003
 C) FOR EACH ROW, en SQL:2016
 D) INSTEAD OF, en SQL:2008
 ANS: D
-EXP: Los disparadores pueden ejecutarse antes (BEFORE), después (AFTER) o en lugar (INSTEAD OF) de la operación; INSTEAD OF llegó con SQL:2008 (D).
-BEFORE (A) y AFTER (B) no sustituyen la operación; FOR EACH ROW (C) indica que se ejecuta por fila.
+EXP: <b>Teoría.</b> Un disparador puede ejecutarse <i>antes</i> (BEFORE), <i>después</i> (AFTER) o <i>en lugar</i> (INSTEAD OF) de la operación que lo provoca. Los disparadores llegaron con SQL:1999, y el tipo INSTEAD OF con <i>SQL:2008</i>. FOR EACH ROW indica que se ejecuta una vez por cada fila afectada.
+
+<b>Por qué la D.</b> INSTEAD OF, en SQL:2008.
+
+<ul><li><b>A:</b> BEFORE no sustituye la operación.</li><li><b>B:</b> AFTER tampoco.</li><li><b>C:</b> FOR EACH ROW indica ejecución por fila.</li></ul>
 
 ### 300
 Q: ¿Qué diferencia a una función almacenada de un procedimiento almacenado?
@@ -245,5 +317,11 @@ B) La función se ejecuta sola ante un evento.
 C) El procedimiento devuelve siempre un valor.
 D) No hay diferencia.
 ANS: A
-EXP: La función devuelve un valor y se usa en una expresión; el procedimiento se llama con CALL y no tiene por qué devolver un valor (A).
-Ejecutarse ante un evento (B) es propio del disparador; la (C) invierte los papeles; la (D) es falsa.
+EXP: <b>Teoría.</b> Hay tres tipos de rutinas:
+<i>procedimiento</i>: se llama con <i>CALL</i> y no tiene por qué devolver un valor;
+<i>función</i>: <i>devuelve un valor</i> y se usa dentro de una expresión, como SELECT f(x);
+<i>disparador</i>: se ejecuta solo ante un evento.
+
+<b>Por qué la A.</b> La función devuelve un valor y se usa en expresiones; el procedimiento se llama con CALL.
+
+<ul><li><b>B:</b> describe un disparador.</li><li><b>C:</b> invierte los papeles.</li><li><b>D:</b> sí hay diferencia.</li></ul>

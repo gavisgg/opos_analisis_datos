@@ -106,9 +106,17 @@ EXP: Explicación. Párrafos separados por línea en blanco.
 - **Dificultad** de oposición A2 real: aprox. 25 % fáciles, 50 % medias, 25 % difíciles. Distractores verosímiles
   (cambios de un plazo, de un órgano, de un «podrá» por un «deberá», errores de cálculo típicos). Evita «todas las
   anteriores»/«ninguna de las anteriores» salvo de forma excepcional. Opciones de longitud parecida.
-- **Explicación detallada (EXP)**: primero por qué la correcta lo es (citando artículo, fórmula o paso de cálculo
-  desarrollado) y después, **opción por opción**, por qué cada una de las otras tres es incorrecta. Orientación: 70–160
-  palabras. En preguntas de cálculo, el cálculo completo; verifica el resultado con código.
+- **Explicación (EXP)**: debe permitir aprender el contenido aunque no se haya visto antes, yendo al grano. Tres
+  bloques separados por una línea en blanco:
+  1. `<b>Teoría.</b>` El mínimo de teoría necesario para entender la pregunta (definición, regla, artículo, fórmula),
+     con los términos clave en `<i>…</i>`. Puede llevar líneas de lista del tipo `concepto: explicación;`.
+  2. `<b>Por qué la X.</b>` Una o dos frases que conectan esa teoría con la opción correcta. En preguntas de cálculo,
+     `<b>Resolución (→ X).</b>` con el cálculo en línea o, si hay varios pasos, `<b>Resolución paso a paso (→ X).</b>`
+     seguido de una línea en blanco y `<ol><li>…</li></ol>` con cada paso. Verifica el resultado con código.
+  3. `<ul><li><b>A:</b> …</li>…</ul>` con **exactamente las tres letras incorrectas, en orden**, y el motivo de cada
+     una en una frase (el error típico que lleva a ella).
+  Solo datos que estén en la teoría del tema; si un distractor menciona algo que no está, descártalo sin añadir datos
+  nuevos («no figura en…», «no es el artículo que…»). Mínimo 120 caracteres.
 - **Todo lo que se pregunta debe estar explicado en tu teoría.** Si una pregunta necesita un dato que no está, añádelo a la teoría.
 - Cubre **todos** los apartados del tema de forma proporcional; no repitas la misma pregunta con otras palabras.
 

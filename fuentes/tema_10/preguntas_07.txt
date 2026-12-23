@@ -5,8 +5,11 @@ B) 1
 C) 2
 D) 3
 ANS: C
-EXP: Cuenta los valores mayores o iguales que 4: el 4 y el 5 (C).
-11 (A) es la suma; 1 (B) no incluye el propio 4; 3 (D) cuenta todas las variables.
+EXP: <b>Teoría.</b> <i>countifop(op, v, …)</i> cuenta <i>cuántos argumentos cumplen la comparación op con v</i>. Por ejemplo, countifop("&gt;=", 4, 5, 3, 4) da 2. Su pariente countif(v, …) cuenta los iguales a v.
+
+<b>Resolución (→ C).</b> 4 &gt;= 4 sí, 2 no y 5 sí: 2.
+
+<ul><li><b>A:</b> es la suma.</li><li><b>B:</b> excluye el 4, como haría &gt;.</li><li><b>D:</b> cuenta todas las variables.</li></ul>
 
 ### 152
 Q: ¿Qué sufijo devuelve el valor de evaluación, en puntos, de la opción elegida?
@@ -15,8 +18,17 @@ B) .value
 C) .question
 D) .relevanceStatus
 ANS: B
-EXP: .value devuelve los puntos asignados a la opción (B).
-.code (A) devuelve el código; .question (C), el texto de la pregunta; .relevanceStatus (D), si la pregunta es relevante.
+EXP: <b>Teoría.</b> Sufijos de las variables:
+.code: código;
+.shown: texto visible;
+<i>.value</i>: <i>valor de evaluación (puntos)</i> de la opción;
+.NAOK: el código, admitiendo que la pregunta esté oculta;
+.question: texto de la pregunta;
+.relevanceStatus: 1 si es relevante.
+
+<b>Por qué la B.</b> .value.
+
+<ul><li><b>A:</b> .code da el código.</li><li><b>C:</b> .question da el texto de la pregunta.</li><li><b>D:</b> .relevanceStatus indica si es relevante.</li></ul>
 
 ### 153
 Q: ¿Por qué <code>EDAD &lt; 25 and EDAD &gt; 60</code> no muestra nunca la pregunta?
@@ -25,8 +37,11 @@ B) Porque EDAD no puede compararse.
 C) Porque los números deben ir entre comillas.
 D) Porque nadie puede cumplir a la vez las dos condiciones; debe usarse or.
 ANS: D
-EXP: Para incluir a menores de 25 o mayores de 60 se usa or (D).
-Las condiciones se escriben sin llaves (A), los números se comparan sin problema (B) y van sin comillas (C).
+EXP: <b>Teoría.</b> Con <i>and</i> deben cumplirse las dos condiciones a la vez, y nadie tiene menos de 25 y más de 60. Para incluir a un grupo <i>o</i> al otro se usa <i>or</i>: (EDAD.NAOK &lt; 25) or (EDAD.NAOK &gt; 60).
+
+<b>Por qué la D.</b> Debe usarse or.
+
+<ul><li><b>A:</b> las condiciones se escriben sin llaves.</li><li><b>B:</b> los números se comparan sin problema.</li><li><b>C:</b> los números van sin comillas.</li></ul>
 
 ### 154
 Q: ¿Qué hace <code>{rand(1, 2)}</code> en una pregunta ecuación?
@@ -35,8 +50,11 @@ B) Suma 1 y 2.
 C) Cuenta las preguntas.
 D) Redondea a dos decimales.
 ANS: A
-EXP: Sirve, por ejemplo, para asignar al azar una versión del cuestionario (A).
-Sumar (B) es sum; contar (C), count; redondear (D), round.
+EXP: <b>Teoría.</b> <i>rand(a, b)</i> devuelve un <i>entero aleatorio</i> entre a y b. Dentro de una pregunta ecuación, el resultado <i>se guarda</i>. Con rand(1, 2) se asigna al azar la versión A o la B de un experimento de formulación.
+
+<b>Por qué la A.</b> 1 o 2 al azar.
+
+<ul><li><b>B:</b> sumar es sum.</li><li><b>C:</b> contar es count.</li><li><b>D:</b> redondear es round.</li></ul>
 
 ### 155
 Q: ¿Qué condición comprueba que se han marcado al menos tres casillas de la opción múltiple USO?
@@ -45,8 +63,11 @@ B) <code>sum(USO) == "Y"</code>
 C) <code>count(that.USO.NAOK) &gt;= 3</code>
 D) <code>USO_SQ003.NAOK == "Y"</code>
 ANS: C
-EXP: that.USO reúne todas las subpreguntas y count cuenta las marcadas (C).
-La (A) compara la pregunta, no sus casillas; la (B) suma textos; la (D) solo comprueba la tercera casilla.
+EXP: <b>Teoría.</b> <i>that.CODIGO</i> agrupa todas las subpreguntas de una pregunta. Combinado con <i>count()</i>, que cuenta las que no están vacías, da el número de casillas marcadas: count(that.USO.NAOK) &gt;= 3.
+
+<b>Por qué la C.</b> count(that.USO.NAOK).
+
+<ul><li><b>A:</b> compara la pregunta, no sus casillas.</li><li><b>B:</b> suma textos.</li><li><b>D:</b> solo comprueba la tercera casilla.</li></ul>
 
 ### 156
 Q: En una matriz de escala dual, la variable <code>IMP_SQ002_1</code> corresponde a:
@@ -55,8 +76,11 @@ B) la segunda escala de la fila SQ002.
 C) el comentario de la fila SQ002.
 D) la posición 2 de una clasificación.
 ANS: B
-EXP: Las escalas se numeran 0 y 1 (B).
-La primera escala sería _0 y no es la fila 1 (A); no hay comentarios (C) ni posiciones (D) en este tipo.
+EXP: <b>Teoría.</b> En la <i>matriz de escala dual</i>, cada fila tiene dos escalas, que se numeran <i>_0 (primera) y _1 (segunda)</i>: IMP_SQ001_0 e IMP_SQ001_1. En las matrices de números o de textos se añade fila y columna: HORAS_lun_tarde.
+
+<b>Por qué la B.</b> Segunda escala de SQ002.
+
+<ul><li><b>A:</b> la primera escala sería _0.</li><li><b>C:</b> este tipo no tiene comentarios.</li><li><b>D:</b> no hay posiciones.</li></ul>
 
 ### 157
 Q: ¿Qué función comprueba con una expresión regular que un correo termina en «@uv.es»?
@@ -65,8 +89,11 @@ B) implode
 C) unique
 D) regexMatch
 ANS: D
-EXP: regexMatch recibe el patrón y la variable (D).
-strlen (A) cuenta caracteres; implode (B) une textos; unique (C) comprueba que los valores sean distintos.
+EXP: <b>Teoría.</b> <i>regexMatch(patrón, x)</i> es verdadero si x cumple la expresión regular. Por ejemplo, regexMatch("/@uv\.es$/", CORREO): el $ ancla «@uv.es» al final y \. es un punto literal. Otras funciones de texto son strlen, substr y strtoupper.
+
+<b>Por qué la D.</b> regexMatch.
+
+<ul><li><b>A:</b> strlen cuenta caracteres.</li><li><b>B:</b> implode une textos.</li><li><b>C:</b> unique comprueba que los valores sean distintos.</li></ul>
 
 ### 158
 Q: ¿Dónde pueden usarse las variables <code>this</code> y <code>self</code>?
@@ -75,8 +102,15 @@ B) Solo en los correos.
 C) En el nombre de la encuesta.
 D) En la base de datos central.
 ANS: A
-EXP: self reúne las subpreguntas de la pregunta y this se refiere a cada celda (A).
-Los correos (B) usan marcadores como {FIRSTNAME}; no tienen sentido en el título (C) ni en la base central (D).
+EXP: <b>Teoría.</b> Variables reservadas:
+<i>self</i>: todas las subpreguntas de la propia pregunta;
+<i>this</i>: cada celda; <i>solo en las ecuaciones de validación</i>;
+that.X: otra pregunta.
+Se usan sobre todo en las validaciones, como sum(self.NAOK) == 100 o this &gt; 3.
+
+<b>Por qué la A.</b> Validación.
+
+<ul><li><b>B:</b> los correos usan marcadores como {FIRSTNAME}.</li><li><b>C:</b> no tienen sentido en el título.</li><li><b>D:</b> tampoco en la base central.</li></ul>
 
 ### 159
 Q: Una cuota tiene límite 100 y contiene «Mujer» y «Hombre», respuestas de la misma pregunta. ¿Cuántas personas admite en total?
@@ -85,8 +119,11 @@ B) 50
 C) 100
 D) Ninguna
 ANS: C
-EXP: Las respuestas de la misma pregunta en una cuota se suman, sea cual sea el reparto (C).
-200 (A) haría falta dos cuotas de 100; no garantiza 50 de cada (B); solo excluiría a todos (D) un límite 0.
+EXP: <b>Teoría.</b> Dentro de una cuota, las respuestas de la <i>misma pregunta se suman</i>. Una cuota de 100 con «mujer» y «hombre» admite <i>100 personas en total, sea cual sea el reparto</i>. Para conseguir 50 y 50 hacen falta dos cuotas de 50.
+
+<b>Por qué la C.</b> 100 en total.
+
+<ul><li><b>A:</b> para 200 harían falta dos cuotas.</li><li><b>B:</b> no garantiza 50 de cada.</li><li><b>D:</b> solo excluiría a todos un límite 0.</li></ul>
 
 ### 160
 Q: ¿En qué se diferencia la terminación suave de una cuota?
@@ -95,8 +132,14 @@ B) En que permite volver atrás y cambiar la respuesta.
 C) En que no muestra ningún mensaje.
 D) En que amplía el límite.
 ANS: B
-EXP: Muestra el mensaje, pero la persona puede corregir (B).
-La respuesta no se borra (A), el mensaje aparece (C) y el límite es el mismo (D).
+EXP: <b>Teoría.</b> Acciones de una cuota:
+terminar la encuesta;
+<i>terminación suave</i>: <i>muestra el mensaje y permite volver y cambiar la respuesta</i>.
+El mensaje puede redirigir a otra URL.
+
+<b>Por qué la B.</b> Permite corregir.
+
+<ul><li><b>A:</b> no borra la respuesta.</li><li><b>C:</b> sí muestra el mensaje.</li><li><b>D:</b> el límite no cambia.</li></ul>
 
 ### 161
 Q: ¿Cómo se puede aplicar una cuota según la edad escrita en una entrada numérica?
@@ -105,8 +148,11 @@ B) No es posible de ningún modo.
 C) Con un correo de confirmación.
 D) Con una pregunta ecuación que clasifique la edad.
 ANS: D
-EXP: Las cuotas admiten ecuaciones, pero no números ni textos directamente (D).
-Por eso fallan la (A) y la (B); el correo (C) no interviene en las cuotas.
+EXP: <b>Teoría.</b> Las cuotas admiten género, Sí/No, listas, opción múltiple, matrices de 5 y 10 puntos, cambio de idioma y <i>ecuación</i>. <i>No admiten texto ni entrada numérica</i>, salvo <i>a través de una ecuación</i>. Por ejemplo, una ecuación puede convertir la edad en tramos.
+
+<b>Por qué la D.</b> Una ecuación.
+
+<ul><li><b>A:</b> no se admiten todos los tipos.</li><li><b>B:</b> sí es posible.</li><li><b>C:</b> el correo no interviene.</li></ul>
 
 ### 162
 Q: En el modo de evaluación, ¿qué marcador muestra la puntuación de un grupo en el mensaje de una regla?
@@ -115,8 +161,14 @@ B) {TOTAL}
 C) {TOKEN}
 D) {SID}
 ANS: A
-EXP: {PERC} es la puntuación del grupo (A).
-{TOTAL} (B) es la de toda la encuesta; {TOKEN} (C), el código de acceso; {SID} (D), el identificador de la encuesta.
+EXP: <b>Teoría.</b> Marcadores de evaluación:
+{TOTAL}: puntuación total;
+<i>{PERC}</i>: <i>puntuación del grupo</i>.
+Los dos se usan en los mensajes de las reglas. {ASSESSMENT_CURRENT_TOTAL} se puede usar en cualquier punto.
+
+<b>Por qué la A.</b> {PERC}.
+
+<ul><li><b>B:</b> {TOTAL} es la puntuación de toda la encuesta.</li><li><b>C:</b> {TOKEN} es el código de acceso.</li><li><b>D:</b> {SID} es el identificador de la encuesta.</li></ul>
 
 ### 163
 Q: Las reglas de una evaluación van de 0 a 4 y de 6 a 10. ¿Qué problema tienen?
@@ -125,8 +177,11 @@ B) Faltan los participantes.
 C) Queda un hueco: quien obtiene 5 no recibe mensaje.
 D) Ninguno.
 ANS: C
-EXP: Los intervalos no deben solaparse ni dejar huecos (C).
-No hay solapamiento (A), la lista de participantes no influye (B) y sí hay un defecto (D).
+EXP: <b>Teoría.</b> Las reglas de evaluación definen intervalos de puntuación, cada uno con un mensaje. Al final se muestra el de la regla en la que cae la puntuación. Los intervalos <i>no deben solaparse ni dejar huecos</i>.
+
+<b>Resolución (→ C).</b> Entre 4 y 6 queda el 5 sin regla.
+
+<ul><li><b>A:</b> no se solapan.</li><li><b>B:</b> los participantes no influyen.</li><li><b>D:</b> sí hay un defecto.</li></ul>
 
 ### 164
 Q: ¿Para qué sirve añadir <code>newtest=Y</code> a la dirección de una encuesta?
@@ -135,8 +190,15 @@ B) Para forzar una sesión nueva, útil al hacer pruebas.
 C) Para cambiar de idioma.
 D) Para identificar al participante.
 ANS: B
-EXP: Evita que se retome una sesión anterior (B).
-La activación (A) se hace en la administración; el idioma (C) se indica con lang, y el participante (D), con token.
+EXP: <b>Teoría.</b> Parámetros de URL:
+?token=: entrar con un código;
+&amp;lang=: idioma;
+<i>&amp;newtest=Y</i>: <i>fuerza una sesión nueva</i>, útil en pruebas;
+&amp;CODIGO=valor: precarga una respuesta.
+
+<b>Por qué la B.</b> Sesión nueva.
+
+<ul><li><b>A:</b> la activación se hace en la administración.</li><li><b>C:</b> el idioma se indica con lang.</li><li><b>D:</b> el participante se indica con token.</li></ul>
 
 ### 165
 Q: En la dirección <code>https://encuestas.ejemplo.es/4829?lang=ca&amp;CENTRO=A2</code>, ¿qué función tiene el signo «?»?
@@ -145,8 +207,11 @@ B) Indicar una pregunta obligatoria.
 C) Terminar la dirección.
 D) Iniciar la lista de parámetros.
 ANS: D
-EXP: El primer parámetro va tras «?» y los siguientes, tras «&amp;» (D).
-No separa idiomas (A), no indica obligatoriedad (B) ni cierra la dirección (C).
+EXP: <b>Teoría.</b> La dirección de una encuesta es la del sitio más el SID. Los parámetros se añaden así: <i>el primero tras «?»</i> y <i>los siguientes tras «&amp;»</i>. Por ejemplo: …/4829?lang=ca&amp;CENTRO=A2.
+
+<b>Por qué la D.</b> Inicia los parámetros.
+
+<ul><li><b>A:</b> no separa idiomas.</li><li><b>B:</b> no indica obligatoriedad.</li><li><b>C:</b> no cierra la dirección.</li></ul>
 
 ### 166
 Q: ¿Cuál es la longitud por defecto del código de acceso de un participante?
@@ -155,8 +220,15 @@ B) 4 caracteres
 C) 50 caracteres
 D) 100 caracteres
 ANS: A
-EXP: Puede cambiarse en los ajustes de participantes (A).
-Cuatro (B) serían fáciles de adivinar; 50 (C) es el tamaño por defecto de un lote de correos; 100 (D) no es un valor predeterminado.
+EXP: <b>Teoría.</b> Valores por defecto que conviene recordar:
+<i>código de acceso: 15 caracteres</i>;
+usos restantes: 1;
+lote de correos: 50, con una pausa de 60 segundos.
+La longitud del código se cambia en la configuración de participantes.
+
+<b>Por qué la A.</b> 15.
+
+<ul><li><b>B:</b> 4 sería fácil de adivinar.</li><li><b>C:</b> 50 es el tamaño del lote de correos.</li><li><b>D:</b> no es un valor predeterminado.</li></ul>
 
 ### 167
 Q: Un participante tiene el estado de correo «OptOut». ¿Qué significa?
@@ -165,8 +237,11 @@ B) Que su código ha caducado.
 C) Que ha pedido no recibir más correos de esa encuesta.
 D) Que no tiene nombre.
 ANS: C
-EXP: El programa deja de enviarle mensajes (C).
-Completar (A) se refleja en otro campo; la validez del código (B) depende de sus fechas; el nombre (D) no interviene.
+EXP: <b>Teoría.</b> El <i>estado del correo</i> (emailstatus) vale OK o un valor que <i>impide el envío</i>, como rebotado u <i>OptOut</i>. OptOut aparece cuando la persona usa el enlace {OPTOUTURL} para <i>no recibir más correos de esa encuesta</i>.
+
+<b>Por qué la C.</b> Baja de los correos.
+
+<ul><li><b>A:</b> haber completado la encuesta se registra en otro campo.</li><li><b>B:</b> la validez del código depende de sus fechas.</li><li><b>D:</b> el nombre no interviene.</li></ul>
 
 ### 168
 Q: ¿Qué diferencia hay entre {SURVEYURL} y {SURVEYIDURL} en un correo?
@@ -175,8 +250,14 @@ B) El primero lleva el código de acceso del participante; el segundo, no.
 C) El segundo es el enlace de baja.
 D) El primero solo funciona en valenciano.
 ANS: B
-EXP: En la invitación se necesita el enlace personal (B).
-No son equivalentes (A); la baja es {OPTOUTURL} (C); el idioma no depende del marcador (D).
+EXP: <b>Teoría.</b> Enlaces de los correos:
+<i>{SURVEYURL}</i>: enlace <i>con el código de acceso</i> del destinatario; imprescindible en invitaciones y recordatorios;
+<i>{SURVEYIDURL}</i>: enlace a la encuesta <i>sin código</i>;
+{OPTOUTURL}: baja.
+
+<b>Por qué la B.</b> Con o sin código.
+
+<ul><li><b>A:</b> no son equivalentes.</li><li><b>C:</b> la baja es {OPTOUTURL}.</li><li><b>D:</b> el idioma no depende del marcador.</li></ul>
 
 ### 169
 Q: Al importar un CSV de participantes, ¿qué hace LimeSurvey por defecto con los duplicados?
@@ -185,8 +266,15 @@ B) Cancela la importación.
 C) Les asigna el mismo código.
 D) Los filtra.
 ANS: D
-EXP: También descarta los correos vacíos y los no válidos (D).
-No se importan repetidos (A), no se interrumpe el proceso (B) y cada persona tiene un código propio (C).
+EXP: <b>Teoría.</b> Al importar un CSV de participantes, LimeSurvey <i>filtra por defecto</i>:
+los <i>duplicados</i>;
+los correos vacíos;
+los correos no válidos.
+Los campos obligatorios son firstname, lastname y email.
+
+<b>Por qué la D.</b> Los filtra.
+
+<ul><li><b>A:</b> no se importan repetidos.</li><li><b>B:</b> la importación no se cancela.</li><li><b>C:</b> cada persona tiene su propio código.</li></ul>
 
 ### 170
 Q: ¿Qué medida técnica evita saturar el servidor de correo al invitar a 5.000 personas?
@@ -195,8 +283,11 @@ B) La activación del CAPTCHA.
 C) La exportación a SPSS.
 D) El modo de evaluación.
 ANS: A
-EXP: Se configura el tamaño del lote y el intervalo (A).
-El CAPTCHA (B) frena respuestas automáticas; las opciones (C) y (D) no tienen relación con el correo.
+EXP: <b>Teoría.</b> Los correos se envían <i>por lotes</i> para no saturar el servidor. En la configuración de correo se fijan el tamaño del lote, por defecto 50 correos, y la <i>pausa entre lotes</i>, por defecto 60 segundos.
+
+<b>Por qué la A.</b> Lotes con pausa.
+
+<ul><li><b>B:</b> el CAPTCHA frena respuestas automáticas.</li><li><b>C:</b> la exportación no tiene relación con el correo.</li><li><b>D:</b> la evaluación tampoco.</li></ul>
 
 ### 171
 Q: En una encuesta anonimizada con lista de participantes, ¿se puede usar <code>{TOKEN:FIRSTNAME}</code> en una pregunta?
@@ -205,8 +296,14 @@ B) Solo si hay cuotas.
 C) No, porque exige que las respuestas no sean anónimas.
 D) Solo en la matriz.
 ANS: C
-EXP: En el cuestionario no hay acceso a los datos del participante (C).
-En los correos sí se puede usar {FIRSTNAME}; ni las cuotas (B) ni el tipo de pregunta (D) cambian la regla (A).
+EXP: <b>Teoría.</b> Hay dos formas de usar los datos del participante:
+en los correos: {FIRSTNAME}, siempre;
+<i>en el cuestionario</i>: <i>{TOKEN:FIRSTNAME}</i>, <i>solo si la encuesta no es anónima</i>.
+Con respuestas anonimizadas, el cuestionario no accede a los datos de la lista.
+
+<b>Por qué la C.</b> Exige que no sea anónima.
+
+<ul><li><b>A:</b> no siempre se puede.</li><li><b>B:</b> las cuotas no cambian la regla.</li><li><b>D:</b> el tipo de pregunta tampoco.</li></ul>
 
 ### 172
 Q: ¿Por qué una encuesta anonimizada no muestra la fecha exacta en que cada participante la completó?
@@ -215,8 +312,11 @@ B) Porque permitiría relacionar a la persona con su respuesta.
 C) Porque ocupa demasiado espacio.
 D) Porque lo impide el navegador.
 ANS: B
-EXP: Cruzar la fecha de la lista con la de la respuesta delataría al autor (B).
-Las razones técnicas de (A), (C) y (D) no son ciertas.
+EXP: <b>Teoría.</b> En una encuesta anonimizada se sabe quién ha completado, <i>sin la fecha exacta</i>. Si se conocieran la fecha de la lista y la de la respuesta, <i>se podrían cruzar y se delataría al autor</i>. Por eso la fecha de envío se guarda como 1/1/1980.
+
+<b>Por qué la B.</b> Permitiría el vínculo.
+
+<ul><li><b>A:</b> no es una razón técnica.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 173
 Q: ¿Qué función tiene la lista de bloqueo de la base de datos central?
@@ -225,8 +325,11 @@ B) Guardar las respuestas incompletas.
 C) Limitar las cuotas.
 D) Recoger a quienes no desean recibir encuestas.
 ANS: D
-EXP: Se respeta su petición en todas las encuestas del sitio (D).
-No afecta a la activación (A), a las respuestas (B) ni a las cuotas (C).
+EXP: <b>Teoría.</b> La <i>base de datos central de participantes</i> sirve a todo el sitio: cada persona se da de alta una vez y se copia a las encuestas. Además mantiene una <i>lista de bloqueo</i> con <i>quienes no desean recibir encuestas</i>, que se respeta en todas.
+
+<b>Por qué la D.</b> Quien no desea encuestas.
+
+<ul><li><b>A:</b> no afecta a la activación.</li><li><b>B:</b> no guarda respuestas.</li><li><b>C:</b> no afecta a las cuotas.</li></ul>
 
 ### 174
 Q: ¿Dónde se graban a mano los cuestionarios contestados en papel?
@@ -235,8 +338,11 @@ B) En «Cuotas».
 C) En «Conjuntos de etiquetas».
 D) En la lista de bloqueo.
 ANS: A
-EXP: Es una pantalla para introducir respuestas manualmente (A).
-Cuotas (B) limita respuestas; las etiquetas (C) guardan escalas; la lista de bloqueo (D), a quienes no desean encuestas.
+EXP: <b>Teoría.</b> LimeSurvey es CAWI, pero la pantalla <i>«Entrada de datos»</i> permite <i>grabar a mano</i> respuestas recogidas en papel o por teléfono. También puede generar cuestionarios imprimibles.
+
+<b>Por qué la A.</b> Entrada de datos.
+
+<ul><li><b>B:</b> las cuotas limitan respuestas.</li><li><b>C:</b> los conjuntos de etiquetas guardan escalas.</li><li><b>D:</b> la lista de bloqueo recoge a quien no desea encuestas.</li></ul>
 
 ### 175
 Q: En las estadísticas, ¿qué significa «sin respuesta»?
@@ -245,5 +351,11 @@ B) Que la persona no fue invitada.
 C) Que la pregunta se mostró y quedó en blanco.
 D) Que la respuesta se borró.
 ANS: C
-EXP: Se diferencia de «no completada o no mostrada» (C).
-La (A) describe precisamente esa otra categoría; no informa de las invitaciones (B) ni de borrados (D).
+EXP: <b>Teoría.</b> Categorías de las estadísticas:
+<i>sin respuesta</i>: <i>se mostró y quedó en blanco</i>; cadena vacía;
+no completada o no mostrada: no llegó o una condición la ocultó; NULL;
+incompletas.
+
+<b>Por qué la C.</b> Mostrada y en blanco.
+
+<ul><li><b>A:</b> es «no mostrada».</li><li><b>B:</b> las invitaciones no aparecen aquí.</li><li><b>D:</b> no indica borrados.</li></ul>

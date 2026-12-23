@@ -5,8 +5,13 @@ B) Entre comillas: <code>"EDAD.NAOK &gt;= 18"</code>.
 C) Sin llaves: <code>EDAD.NAOK &gt;= 18</code>.
 D) Con barras: <code>/EDAD.NAOK &gt;= 18/</code>.
 ANS: C
-EXP: En los campos de condición y validación la expresión se escribe sin llaves: EDAD.NAOK &gt;= 18. Las llaves, pegadas a la expresión, se usan cuando va dentro de un texto (C).
-Con llaves y espacios la expresión ni siquiera se evaluaría (A); entre comillas sería un texto (B), y las barras delimitan expresiones regulares (D).
+EXP: <b>Teoría.</b> Dónde van las llaves:
+en los <i>campos de condición y validación</i>: la expresión va <i>sin llaves</i>, por ejemplo EDAD.NAOK &gt;= 18;
+<i>dentro de un texto</i> o una ecuación: entre llaves <i>pegadas</i>, por ejemplo {NOMBRE}. Con { NOMBRE } no se evalúa; así se evita interpretar JavaScript.
+
+<b>Por qué la C.</b> Sin llaves.
+
+<ul><li><b>A:</b> con espacios ni siquiera se evaluaría.</li><li><b>B:</b> entre comillas sería un texto.</li><li><b>D:</b> las barras son para expresiones regulares.</li></ul>
 
 ### 277
 Q: La condición de P3 usa la respuesta a P2, y P2 está oculta por su propia condición. ¿Qué ocurre con P3?
@@ -15,8 +20,11 @@ B) Se muestra siempre.
 C) Se muestra con P2 vacía como si valiera 0.
 D) Provoca un error al activar la encuesta.
 ANS: A
-EXP: Por la relevancia en cascada, una expresión que usa una variable no relevante resulta falsa; ocultar P2 oculta automáticamente P3, sin repetir condiciones (A).
-Por eso P3 no se muestra (B) ni se trata P2 como 0 (C). No se produce ningún error de activación (D); para admitir variables ocultas se usa el sufijo .NAOK.
+EXP: <b>Teoría.</b> <i>Relevancia en cascada</i>: si una expresión usa una variable no relevante (oculta), <i>la expresión entera resulta falsa</i>. Así, ocultar P2 oculta automáticamente P3 sin repetir condiciones. Para admitir variables ocultas se usa el sufijo .NAOK.
+
+<b>Por qué la A.</b> P3 se oculta.
+
+<ul><li><b>B:</b> no se muestra.</li><li><b>C:</b> P2 no vale 0, es no relevante.</li><li><b>D:</b> no se produce ningún error.</li></ul>
 
 ### 278
 Q: ¿Qué devuelve el sufijo <code>.question</code> de una variable en ExpressionScript?
@@ -25,8 +33,17 @@ B) El valor de evaluación en puntos.
 C) 1 si la pregunta es relevante y 0 si no.
 D) El texto de la pregunta.
 ANS: D
-EXP: El sufijo .question devuelve el texto de la pregunta (D).
-El código de la respuesta se obtiene sin sufijo o con .code (A); los puntos, con .value (B), y el estado de relevancia, con .relevanceStatus (C).
+EXP: <b>Teoría.</b> Sufijos de las variables:
+ninguno o .code: el código;
+.shown: el texto visible de la respuesta;
+.value: los puntos;
+.NAOK: el código, aunque la pregunta esté oculta;
+<i>.question</i>: <i>el texto de la pregunta</i>;
+.relevanceStatus: 1 o 0.
+
+<b>Por qué la D.</b> El enunciado.
+
+<ul><li><b>A:</b> eso es .code.</li><li><b>B:</b> eso es .value.</li><li><b>C:</b> eso es .relevanceStatus.</li></ul>
 
 ### 279
 Q: ¿Qué devuelve <code>P5.relevanceStatus</code>?
@@ -35,8 +52,11 @@ B) 1 si P5 es relevante y 0 si no lo es.
 C) El número de veces que se ha mostrado P5.
 D) El código de la opción elegida en P5.
 ANS: B
-EXP: El sufijo .relevanceStatus devuelve 1 si la pregunta es relevante y 0 si no lo es (B).
-El texto visible de la respuesta se obtiene con .shown (A); no existe un contador de veces mostrada (C), y el código se obtiene sin sufijo o con .code (D).
+EXP: <b>Teoría.</b> El sufijo <i>.relevanceStatus</i> devuelve <i>1 si la pregunta es relevante</i> (se muestra) <i>y 0 si no</i>. Sirve para saber si una pregunta se le presentó a la persona.
+
+<b>Por qué la B.</b> 1 o 0.
+
+<ul><li><b>A:</b> eso es .shown.</li><li><b>C:</b> no hay contador.</li><li><b>D:</b> eso es .code.</li></ul>
 
 ### 280
 Q: En ExpressionScript, ¿qué equivalente en letras tiene el operador <code>&lt;=</code>?
@@ -45,8 +65,17 @@ B) ge
 C) le
 D) ne
 ANS: C
-EXP: Los operadores de comparación tienen equivalentes en letras: == eq, != ne, &lt; lt, &lt;= le, &gt; gt, &gt;= ge. El de &lt;= es le (C).
-lt equivale a &lt; (A); ge, a &gt;= (B), y ne, a != (D).
+EXP: <b>Teoría.</b> Equivalentes en letras de los operadores de comparación:
+== eq;
+!= ne;
+&lt; lt;
+<i>&lt;= le</i> (less or equal);
+&gt; gt;
+&gt;= ge.
+
+<b>Por qué la C.</b> le.
+
+<ul><li><b>A:</b> lt es &lt;.</li><li><b>B:</b> ge es &gt;=.</li><li><b>D:</b> ne es !=.</li></ul>
 
 ### 281
 Q: ¿Qué operador aritmético NO tiene ExpressionScript?
@@ -55,8 +84,11 @@ B) La suma (+).
 C) La multiplicación (*).
 D) La división (/).
 ANS: A
-EXP: Los operadores aritméticos de ExpressionScript son + - * /; no hay operador de módulo (A).
-La suma (B), la multiplicación (C) y la división (D) sí están disponibles, junto con la resta.
+EXP: <b>Teoría.</b> Los operadores aritméticos de ExpressionScript son <i>+ - * /</i>. <i>No hay operador de módulo</i>.
+
+<b>Por qué la A.</b> El módulo.
+
+<ul><li><b>B:</b> la suma existe.</li><li><b>C:</b> la multiplicación también.</li><li><b>D:</b> la división también.</li></ul>
 
 ### 282
 Q: ¿Qué devuelve <code>{strlen("hola")}</code>?
@@ -65,8 +97,14 @@ B) 1
 C) h
 D) 4
 ANS: D
-EXP: strlen devuelve la longitud de un texto: «hola» tiene 4 caracteres (D).
-HOLA sería el resultado de strtoupper, que pasa a mayúsculas (A). 1 no corresponde a ninguna función aplicada a «hola» (B), y «h» se obtendría extrayendo una parte con substr (C).
+EXP: <b>Teoría.</b> Funciones de texto:
+<i>strlen</i>: <i>longitud</i>, en caracteres;
+substr: una parte del texto;
+strtoupper: pasa a mayúsculas.
+
+<b>Resolución (→ D).</b> «hola» = h-o-l-a, 4 caracteres.
+
+<ul><li><b>A:</b> es strtoupper.</li><li><b>B:</b> no corresponde a ninguna función.</li><li><b>C:</b> es substr.</li></ul>
 
 ### 283
 Q: La ecuación <code>{if(count(that.SATIS.NAOK) &gt; 0, round(sum(that.SATIS.NAOK)/count(that.SATIS.NAOK), 2), "")}</code> se aplica a una matriz con las respuestas 4, 5 y una fila sin contestar. ¿Qué devuelve?
@@ -75,8 +113,13 @@ B) 4.5
 C) 9
 D) Vacío
 ANS: B
-EXP: Suma de las contestadas: 4 + 5 = 9; número de contestadas: 2; media: 9/2 = 4,5. Requiere que los códigos de las opciones sean números (B).
-3 divide entre las tres filas, contando la vacía (A); 9 es la suma, sin dividir (C), y la expresión solo devuelve vacío si no hay ninguna fila contestada (D).
+EXP: <b>Teoría.</b> Con <i>.NAOK</i>, una celda vacía no anula la expresión: sum() suma solo lo contestado y count() cuenta solo lo contestado. Su cociente da la <i>media de los ítems respondidos</i>. El if evita dividir entre 0. Requiere que los códigos de las opciones sean números.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>count = 2, porque hay dos filas contestadas; como es &gt; 0, se calcula.</li><li>sum = 4 + 5 = 9.</li><li>9/2 = 4,5, que round(…, 2) deja en 4,5.</li></ol>
+
+<ul><li><b>A:</b> divide entre 3, contando la fila vacía.</li><li><b>C:</b> es la suma sin dividir.</li><li><b>D:</b> solo daría vacío si no se hubiera contestado nada.</li></ul>
 
 ### 284
 Q: ¿Qué comprueba la función <code>unique()</code> de ExpressionScript?
@@ -85,8 +128,11 @@ B) Que hay exactamente un valor.
 C) Que todos los valores indicados son distintos entre sí.
 D) Que el código de pregunta es único en la encuesta.
 ANS: C
-EXP: unique() es verdadera si todos los valores indicados son distintos; sirve, por ejemplo, para validar que no se repite una respuesta (C).
-Comprobar que una variable no está vacía se hace con !is_empty() (A); unique no cuenta valores (B), y la unicidad del código de pregunta la controla el programa al guardar y activar (D).
+EXP: <b>Teoría.</b> <i>unique()</i> es verdadera si <i>todos los valores indicados son distintos</i>. Se usa en validaciones para impedir respuestas repetidas.
+
+<b>Por qué la C.</b> Todos distintos.
+
+<ul><li><b>A:</b> eso es !is_empty().</li><li><b>B:</b> unique no cuenta valores.</li><li><b>D:</b> la unicidad de los códigos la controla el programa.</li></ul>
 
 ### 285
 Q: ¿Por qué en LimeSurvey las preguntas condicionadas pueden aparecer y desaparecer dentro de la misma página, sin pasar a la siguiente?
@@ -95,8 +141,11 @@ B) Porque se recarga la página cada segundo.
 C) Porque las condiciones solo se evalúan al enviar la encuesta.
 D) Porque se usa la API RemoteControl.
 ANS: A
-EXP: El motor de ExpressionScript funciona en el servidor (PHP) y en el navegador (JavaScript); por eso las preguntas aparecen y desaparecen dentro de la misma página (A).
-No hay recarga periódica (B); las condiciones se evalúan mientras se responde, no solo al enviar (C), y la API sirve para que otras aplicaciones manejen LimeSurvey (D).
+EXP: <b>Teoría.</b> El motor de ExpressionScript funciona <i>en el servidor (PHP) y en el navegador (JavaScript)</i>. Por eso las condiciones se reevalúan <i>mientras se responde</i>, y las preguntas aparecen y desaparecen en la misma página.
+
+<b>Por qué la A.</b> Servidor y navegador.
+
+<ul><li><b>B:</b> no hay recarga periódica.</li><li><b>C:</b> se evalúan mientras se responde.</li><li><b>D:</b> la API es para otras aplicaciones.</li></ul>
 
 ### 286
 Q: Se crea una cuota cuando la encuesta ya tiene respuestas. ¿Cuáles cuenta?
@@ -105,8 +154,11 @@ B) Todas las respuestas, completas e incompletas.
 C) Solo las de la vista previa.
 D) Las respuestas completas, incluidas las anteriores a la creación de la cuota.
 ANS: D
-EXP: Una cuota cuenta las respuestas completas que cumplen su característica, incluidas las recogidas antes de crearla (D).
-Por eso no se limita a las posteriores (A). Las incompletas no cuentan (B), y la vista previa de una encuesta inactiva no guarda respuestas (C).
+EXP: <b>Teoría.</b> Una cuota cuenta <i>las respuestas completas</i> que cumplen su característica, <i>incluidas las anteriores a su creación</i>. Solo actúa con la encuesta activa.
+
+<b>Por qué la D.</b> Completas, también las previas.
+
+<ul><li><b>A:</b> también cuenta las anteriores.</li><li><b>B:</b> las incompletas no cuentan.</li><li><b>C:</b> la vista previa no guarda respuestas.</li></ul>
 
 ### 287
 Q: Un participante con código de acceso es excluido por una cuota. ¿Qué le ocurre?
@@ -115,8 +167,14 @@ B) Su respuesta se guarda como completa.
 C) Su respuesta se guarda como incompleta y el participante queda marcado con «Q», sin poder volver a empezar.
 D) Pasa automáticamente a otra encuesta.
 ANS: C
-EXP: Al excluido por una cuota su respuesta se le guarda como incompleta; si tenía código de acceso, el participante queda marcado con «Q» y no puede volver a empezar (C).
-Por eso no se borra ni puede reintentarlo (A), y no se guarda como completa (B). Puede redirigirse a una URL, pero no se le inscribe en otra encuesta (D).
+EXP: <b>Teoría.</b> Al <i>excluido por una cuota</i>:
+su respuesta se guarda como <i>incompleta</i>;
+si tenía código de acceso, queda <i>marcado con «Q»</i> y <i>no puede volver a empezar</i>.
+Opcionalmente, se le redirige a una URL.
+
+<b>Por qué la C.</b> Incompleta y «Q».
+
+<ul><li><b>A:</b> no se borra ni puede reintentarlo.</li><li><b>B:</b> no cuenta como completa.</li><li><b>D:</b> no se le inscribe en otra encuesta.</li></ul>
 
 ### 288
 Q: En el modo de evaluación, ¿qué marcador muestra la puntuación acumulada en cualquier punto de la encuesta, y no solo en los mensajes de las reglas?
@@ -125,8 +183,13 @@ B) {ASSESSMENT_CURRENT_TOTAL}
 C) {PERC}
 D) {SAVEDID}
 ANS: B
-EXP: {ASSESSMENT_CURRENT_TOTAL} muestra el acumulado en cualquier punto de la encuesta; {TOTAL} y {PERC} solo funcionan en los mensajes de las reglas (B).
-{TOTAL} es la puntuación total en el mensaje de una regla (A), y {PERC}, la del grupo (C). {SAVEDID} es el identificador de la respuesta en la URL final (D).
+EXP: <b>Teoría.</b> Marcadores de las evaluaciones:
+<i>{TOTAL}</i> y <i>{PERC}</i>: solo en los mensajes de las reglas; son el total y la puntuación del grupo;
+<i>{ASSESSMENT_CURRENT_TOTAL}</i>: el acumulado, <i>en cualquier punto</i> de la encuesta.
+
+<b>Por qué la B.</b> ASSESSMENT_CURRENT_TOTAL.
+
+<ul><li><b>A:</b> {TOTAL} solo funciona en las reglas.</li><li><b>C:</b> {PERC} también.</li><li><b>D:</b> {SAVEDID} es de la URL final.</li></ul>
 
 ### 289
 Q: Una encuesta con modo de evaluación redirige automáticamente a la URL de finalización. ¿Qué consecuencia tiene?
@@ -135,8 +198,11 @@ B) El mensaje de la regla de evaluación no llega a verse.
 C) La evaluación se guarda como pregunta ecuación.
 D) La encuesta no puede activarse.
 ANS: B
-EXP: El mensaje de la evaluación se muestra al final; si la encuesta redirige automáticamente a la URL de finalización, no llega a verse (B).
-La puntuación sí se calcula (A). Para guardarla en los datos hay que crear una pregunta ecuación: no se hace sola (C). La redirección no impide activar (D).
+EXP: <b>Teoría.</b> El mensaje de una regla de evaluación se muestra <i>al final</i>, en la pantalla de despedida. Si la encuesta <i>redirige automáticamente</i> a la URL de finalización, esa pantalla se salta y <i>el mensaje no llega a verse</i>. Para guardar la puntuación en los datos hace falta una pregunta ecuación.
+
+<b>Por qué la B.</b> No se ve el mensaje.
+
+<ul><li><b>A:</b> la puntuación sí se calcula.</li><li><b>C:</b> la ecuación no se crea sola.</li><li><b>D:</b> la redirección no impide activar.</li></ul>
 
 ### 290
 Q: ¿Cómo se añaden varios parámetros a la dirección de una encuesta?
@@ -145,8 +211,11 @@ B) Todos con ?.
 C) Separados por comas.
 D) Entre llaves.
 ANS: A
-EXP: A la dirección de la encuesta se añaden parámetros: el primero con ? y los siguientes con &amp;. Por ejemplo, ?token=ABC123&amp;lang=ca (A).
-Repetir ? no es correcto (B); las comas no separan parámetros (C), y las llaves son propias de ExpressionScript, no de las URL (D).
+EXP: <b>Teoría.</b> A la URL de la encuesta se le añaden parámetros: <i>el primero con ?</i> y <i>los siguientes con &amp;</i>. Por ejemplo: …/482917?token=ABC123&amp;lang=ca&amp;newtest=Y.
+
+<b>Por qué la A.</b> ? y luego &amp;.
+
+<ul><li><b>B:</b> ? solo se pone una vez.</li><li><b>C:</b> las comas no separan parámetros.</li><li><b>D:</b> las llaves son de ExpressionScript.</li></ul>
 
 ### 291
 Q: En la URL de finalización, ¿qué marcador se sustituye por el identificador de la respuesta guardada?
@@ -155,8 +224,16 @@ B) {TOKEN}
 C) {LANG}
 D) {SAVEDID}
 ANS: D
-EXP: En la URL final pueden usarse {SAVEDID}, el identificador de la respuesta; {SID}, el de la encuesta; {TOKEN}, el código de acceso, y {LANG}, el idioma (D).
-{SID} identifica la encuesta, no la respuesta (A); {TOKEN} es el código del participante (B), y {LANG}, el idioma (C).
+EXP: <b>Teoría.</b> Marcadores de la URL de finalización:
+<i>{SAVEDID}</i>: <i>identificador de la respuesta</i>;
+{SID}: la encuesta;
+{TOKEN}: el código de acceso;
+{LANG}: el idioma.
+Sirven, por ejemplo, para pasar a otra aplicación qué respuesta acaba de terminar.
+
+<b>Por qué la D.</b> SAVEDID.
+
+<ul><li><b>A:</b> {SID} es la encuesta.</li><li><b>B:</b> {TOKEN} es el código.</li><li><b>C:</b> {LANG} es el idioma.</li></ul>
 
 ### 292
 Q: ¿Para qué sirven los campos «Válido desde» y «Válido hasta» de un participante?
@@ -165,8 +242,11 @@ B) Para programar el envío de las invitaciones.
 C) Para fijar las fechas de inicio y caducidad de la encuesta.
 D) Para indicar las fechas de nacimiento y de baja.
 ANS: A
-EXP: «Válido desde» y «Válido hasta» fijan el periodo en que funciona el código de acceso de cada participante (A).
-Los envíos se hacen desde la gestión de correos (B). Las fechas de inicio y caducidad son ajustes de la encuesta, no del participante (C), y esos campos no son datos personales de nacimiento o baja (D).
+EXP: <b>Teoría.</b> Cada participante tiene campos propios: nombre, correo, código, usos restantes y <i>«Válido desde/hasta»</i>, que es el <i>periodo en que funciona su código</i>. Así se puede abrir la encuesta a cada persona en fechas distintas.
+
+<b>Por qué la A.</b> Validez del código.
+
+<ul><li><b>B:</b> los envíos se hacen desde la gestión de correos.</li><li><b>C:</b> esos son ajustes de la encuesta.</li><li><b>D:</b> no son datos personales.</li></ul>
 
 ### 293
 Q: Al enviar recordatorios, ¿qué se puede limitar?
@@ -175,8 +255,11 @@ B) El número de participantes de la lista.
 C) Un mínimo de días desde el último envío y un número máximo de recordatorios.
 D) La longitud del código de acceso.
 ANS: C
-EXP: El recordatorio se envía a quienes fueron invitados y no han completado la encuesta; se puede fijar un mínimo de días desde el último envío y un máximo de recordatorios (C).
-No limita el cuestionario (A) ni la lista de participantes (B), y la longitud del código se fija en la configuración de participantes (D).
+EXP: <b>Teoría.</b> El <i>recordatorio</i> va a quienes fueron invitados y no han completado la encuesta. Se pueden fijar <i>un mínimo de días desde el último envío</i> y <i>un máximo de recordatorios</i>, para no insistir demasiado.
+
+<b>Por qué la C.</b> Días y número máximo.
+
+<ul><li><b>A:</b> no limita el cuestionario.</li><li><b>B:</b> tampoco la lista.</li><li><b>D:</b> la longitud del código es otro ajuste.</li></ul>
 
 ### 294
 Q: ¿Qué diferencia hay entre los marcadores de correo {OPTOUTURL} y {GLOBALOPTOUTURL}?
@@ -185,8 +268,14 @@ B) Son sinónimos.
 C) {OPTOUTURL} lleva el enlace personal a la encuesta.
 D) {GLOBALOPTOUTURL} borra todas las respuestas del participante.
 ANS: A
-EXP: {OPTOUTURL} ofrece un enlace para no recibir más correos de esa encuesta, y {GLOBALOPTOUTURL}, para darse de baja de la base de datos central de participantes (A).
-Por eso no son sinónimos (B). El enlace personal a la encuesta es {SURVEYURL} (C), y ningún marcador borra las respuestas (D).
+EXP: <b>Teoría.</b> Dos enlaces de baja:
+<i>{OPTOUTURL}</i>: dejar de recibir correos <i>de esa encuesta</i>;
+<i>{GLOBALOPTOUTURL}</i>: darse de baja <i>de la base de datos central</i> de participantes.
+{SURVEYURL} es el enlace personal para responder.
+
+<b>Por qué la A.</b> Encuesta frente a central.
+
+<ul><li><b>B:</b> no son sinónimos.</li><li><b>C:</b> el enlace a la encuesta es {SURVEYURL}.</li><li><b>D:</b> ninguno borra respuestas.</li></ul>
 
 ### 295
 Q: ¿Qué marcador incluye la notificación detallada al administrador para mostrar las contestaciones?
@@ -195,8 +284,13 @@ B) {EXPIRY}
 C) {ADMINNAME}
 D) {ANSWERTABLE}
 ANS: D
-EXP: La notificación al administrador se envía por cada respuesta; la detallada incluye las contestaciones mediante el marcador {ANSWERTABLE} (D).
-{SURVEYURL} es el enlace personal del participante (A); {EXPIRY}, la fecha de caducidad (B), y {ADMINNAME}, el nombre del administrador (C).
+EXP: <b>Teoría.</b> La notificación al administrador se envía por cada respuesta:
+básica: solo avisa;
+detallada: incluye las contestaciones con <i>{ANSWERTABLE}</i>.
+
+<b>Por qué la D.</b> ANSWERTABLE.
+
+<ul><li><b>A:</b> {SURVEYURL} es el enlace del participante.</li><li><b>B:</b> {EXPIRY} es la caducidad.</li><li><b>C:</b> {ADMINNAME} es el administrador.</li></ul>
 
 ### 296
 Q: ¿Qué limitación tienen las estadísticas en modo simple de LimeSurvey?
@@ -205,8 +299,14 @@ B) Solo se exportan a SPSS.
 C) Ofrecen un gráfico de barras por pregunta y solo filtran por completas, incompletas o todas.
 D) Incluyen contrastes de hipótesis, pero no gráficos.
 ANS: C
-EXP: El modo simple ofrece un gráfico de barras por pregunta y solo filtra por respuestas completas, incompletas o todas; el modo experto añade filtros por respuestas, fechas e identificadores y salida en HTML, PDF o Excel (C).
-No dependen del anonimato (A) ni se exportan a SPSS (B), y LimeSurvey no ofrece contrastes de hipótesis (D).
+EXP: <b>Teoría.</b> Modos de las estadísticas:
+<i>simple</i>: <i>un gráfico de barras por pregunta</i>; solo filtra por <i>completas, incompletas o todas</i>;
+experto: filtros por respuestas, fechas e identificadores; salida en HTML, PDF o Excel; más tipos de gráfico.
+Son descriptivas; para inferencia se exporta a SPSS o a R.
+
+<b>Por qué la C.</b> Barras y un único filtro.
+
+<ul><li><b>A:</b> no dependen del anonimato.</li><li><b>B:</b> no se exportan a SPSS.</li><li><b>D:</b> no hay contrastes.</li></ul>
 
 ### 297
 Q: Se exporta un cuestionario en formato queXML para pasarlo en papel y escanearlo. ¿Qué no se exporta?
@@ -215,8 +315,11 @@ B) Las condiciones.
 C) Las opciones de respuesta.
 D) Los textos de las preguntas.
 ANS: B
-EXP: queXML (.xml, PDF) genera cuestionarios en papel preparados para escanear, pero no exporta las condiciones (B).
-Las preguntas (A), las opciones de respuesta (C) y sus textos (D) sí forman parte del cuestionario en papel.
+EXP: <b>Teoría.</b> <i>queXML</i> (.xml, PDF) genera <i>cuestionarios en papel para escanear</i>. En papel no se puede mostrar u ocultar preguntas, así que <i>no exporta las condiciones</i>.
+
+<b>Por qué la B.</b> Las condiciones.
+
+<ul><li><b>A:</b> las preguntas sí se exportan.</li><li><b>C:</b> las opciones también.</li><li><b>D:</b> los textos también.</li></ul>
 
 ### 298
 Q: Al editar en una hoja de cálculo un fichero VV de respuestas para volver a importarlo, ¿qué no hay que modificar?
@@ -225,8 +328,11 @@ B) Los códigos de respuesta.
 C) Las filas de las respuestas incompletas.
 D) Las dos primeras filas.
 ANS: D
-EXP: El fichero VV (.csv tabulado) sirve para editar las respuestas en bloque y volver a importarlas; no hay que tocar sus dos primeras filas (D).
-Las respuestas de texto (A), los códigos (B) y las filas de respuestas incompletas (C) son precisamente lo que puede corregirse en bloque.
+EXP: <b>Teoría.</b> El fichero <i>VV</i> (.csv tabulado) sirve para <i>editar las respuestas en bloque</i> y volver a importarlas. Sus <i>dos primeras filas</i> (cabeceras de control) <i>no se tocan</i>; si se alteran, la importación falla.
+
+<b>Por qué la D.</b> Las dos primeras filas.
+
+<ul><li><b>A:</b> los textos se pueden corregir.</li><li><b>B:</b> los códigos también.</li><li><b>C:</b> las filas incompletas también.</li></ul>
 
 ### 299
 Q: Un programa del sistema académico debe dar de alta participantes en una encuesta de LimeSurvey a través de la API RemoteControl 2. ¿Qué función utiliza?
@@ -235,8 +341,16 @@ B) release_session_key
 C) export_responses
 D) list_surveys
 ANS: A
-EXP: add_participants da de alta participantes en una encuesta; antes hay que obtener una clave con get_session_key. Los protocolos son JSON-RPC (recomendado) y XML-RPC: no es una API REST (A).
-release_session_key cierra la sesión (B); export_responses descarga las respuestas en Base64 (C), y list_surveys lista las encuestas (D).
+EXP: <b>Teoría.</b> Funciones habituales de RemoteControl 2, siempre tras get_session_key:
+list_surveys, activate_survey;
+<i>add_participants</i>: <i>dar de alta participantes</i>;
+invite_participants, remind_participants;
+get_summary, export_responses (Base64).
+Los protocolos son JSON-RPC (recomendado) y XML-RPC; no es una API REST.
+
+<b>Por qué la A.</b> add_participants.
+
+<ul><li><b>B:</b> cierra la sesión.</li><li><b>C:</b> descarga las respuestas.</li><li><b>D:</b> lista las encuestas.</li></ul>
 
 ### 300
 Q: Según la documentación del Servei d'Informàtica de la Universitat de València, ¿quién puede solicitar una cuenta en la aplicación de encuestas basada en LimeSurvey?
@@ -245,5 +359,8 @@ B) Solo el personal de la Unitat de Qualitat.
 C) El personal (PDI y PTGAS) con cuenta activa; el estudiantado accede a través de un profesor o profesora, para trabajos académicos.
 D) Solo el estudiantado de doctorado.
 ANS: C
-EXP: Puede solicitar una cuenta el personal (PDI y PTGAS) con cuenta activa en la universidad; el estudiantado accede a través de un profesor o profesora, para trabajos académicos. Los datos no salen de la institución (C).
-Por eso no está abierto a cualquiera (A). No se limita a la Unitat de Qualitat (B), y el estudiantado no tiene acceso directo propio, sea o no de doctorado (D).
+EXP: <b>Teoría.</b> El SIUV ofrece LimeSurvey en los servidores de la propia Universitat de València, así que los datos no salen de la institución. Puede pedir cuenta el <i>personal (PDI y PTGAS) con cuenta activa</i>. El <i>estudiantado</i> accede <i>a través de un profesor o profesora</i>, para trabajos académicos.
+
+<b>Por qué la C.</b> PDI y PTGAS.
+
+<ul><li><b>A:</b> no está abierto a cualquiera.</li><li><b>B:</b> no se limita a la Unitat de Qualitat.</li><li><b>D:</b> el estudiantado no tiene acceso directo.</li></ul>

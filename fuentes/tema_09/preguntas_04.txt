@@ -5,8 +5,14 @@ B) KR-20.
 C) Spearman-Brown.
 D) el NPS.
 ANS: A
-EXP: La kappa de Fleiss generaliza la medida de acuerdo a tres o más jueces con categorías nominales (A).
-La B estima la consistencia interna de ítems dicotómicos. La C predice la fiabilidad al cambiar la longitud. La D mide la recomendación de un servicio.
+EXP: <b>Teoría.</b> Medidas de acuerdo entre jueces:
+2 jueces y categorías nominales: kappa de Cohen;
+2 jueces y categorías ordinales: kappa ponderada;
+<i>3 o más jueces y categorías nominales</i>: <i>kappa de Fleiss</i>.
+
+<b>Por qué la A.</b> Cuatro evaluadores con categorías nominales.
+
+<ul><li><b>B:</b> KR-20 mide la consistencia de ítems dicotómicos.</li><li><b>C:</b> Spearman-Brown predice la fiabilidad al cambiar la longitud.</li><li><b>D:</b> el NPS mide la recomendación.</li></ul>
 
 ### 77
 Q: En SPSS, la columna «Alfa de Cronbach si el elemento se ha suprimido» muestra 0,87 para el ítem 6, y el alfa de la escala completa es 0,79. ¿Qué indica?
@@ -15,8 +21,14 @@ B) Que la escala tiene 87 ítems.
 C) Que el ítem 6 es imprescindible para la fiabilidad.
 D) Que el ítem 6 reduce la consistencia interna y debe revisarse.
 ANS: D
-EXP: Sin él, alfa subiría de 0,79 a 0,87: el ítem no encaja con los demás (D).
-Las opciones A y C describirían un ítem cuya eliminación hiciera bajar alfa. La B confunde un coeficiente con un número de ítems.
+EXP: <b>Teoría.</b> La columna «<i>Alfa si el elemento se ha suprimido</i>» indica qué alfa tendría la escala sin cada ítem:
+si <i>sube</i> al quitarlo, el ítem <i>no encaja</i> y reduce la consistencia;
+si baja, el ítem aporta.
+Eliminar no es automático: primero hay que averiguar por qué falla.
+
+<b>Por qué la D.</b> Sin el ítem 6, alfa sube de 0,79 a 0,87.
+
+<ul><li><b>A:</b> el mejor ítem haría bajar alfa al quitarlo.</li><li><b>B:</b> 0,87 es un coeficiente, no un número de ítems.</li><li><b>C:</b> sería imprescindible si alfa bajara al quitarlo.</li></ul>
 
 ### 78
 Q: Un ítem presenta una correlación elemento-total corregida de −0,45. Lo primero que hay que comprobar es:
@@ -25,8 +37,11 @@ B) si está redactado en sentido inverso y no se ha recodificado.
 C) si la muestra es estratificada.
 D) si el NPS es negativo.
 ANS: B
-EXP: Una correlación claramente negativa es la señal típica de un ítem invertido sin recodificar (B).
-La A y la C atañen al diseño muestral y no explican el signo. La D es un indicador de recomendación sin relación con el análisis de ítems.
+EXP: <b>Teoría.</b> La <i>correlación elemento-total corregida</i> debe ser de al menos 0,30. Si es <i>negativa</i>, lo primero es comprobar si el ítem está <i>invertido y no se ha recodificado</i>. Ese olvido hace que el ítem vaya contra el total y hunde el alfa.
+
+<b>Por qué la B.</b> ¿Invertido sin recodificar?
+
+<ul><li><b>A:</b> pertenece al diseño muestral.</li><li><b>C:</b> también.</li><li><b>D:</b> el NPS no tiene relación con el análisis de ítems.</li></ul>
 
 ### 79
 Q: ¿Por qué se usa la correlación elemento-total «corregida»?
@@ -35,8 +50,11 @@ B) Porque se eliminan las personas con valores extremos.
 C) Porque el propio ítem se excluye del total y así no se infla la correlación.
 D) Porque se expresa en porcentaje.
 ANS: C
-EXP: Si el ítem formara parte del total, se correlacionaría en parte consigo mismo (C).
-La A es propia del cálculo de la muestra. La B es un tratamiento de atípicos distinto. La D es falsa: se expresa como cualquier correlación, entre −1 y 1.
+EXP: <b>Teoría.</b> La correlación elemento-total es <i>corregida</i> porque <i>se excluye el propio ítem del total</i>. Si se incluyera, el ítem se correlacionaría en parte consigo mismo y la correlación saldría inflada.
+
+<b>Por qué la C.</b> Se excluye el ítem.
+
+<ul><li><b>A:</b> la corrección por población finita es del cálculo de la muestra.</li><li><b>B:</b> no se eliminan personas.</li><li><b>D:</b> es una correlación, entre −1 y 1.</li></ul>
 
 ### 80
 Q: El 96 % de las personas marca «5» en un ítem de 1 a 5. Este fenómeno se denomina:
@@ -45,8 +63,14 @@ B) efecto suelo.
 C) efecto de diseño.
 D) efecto de recencia.
 ANS: A
-EXP: Las respuestas se acumulan en el máximo, y el ítem no diferencia a unas personas de otras (A).
-La B es la acumulación en el mínimo. La C es el aumento de varianza por el tipo de muestreo. La D es la preferencia por las últimas opciones oídas.
+EXP: <b>Teoría.</b> En el análisis de ítems se miran la media y la distribución:
+<i>efecto techo</i>: casi todos responden el <i>máximo</i>;
+efecto suelo: casi todos responden el mínimo.
+En los dos casos el ítem <i>no discrimina</i> entre personas.
+
+<b>Por qué la A.</b> Efecto techo.
+
+<ul><li><b>B:</b> el efecto suelo es la acumulación en el mínimo.</li><li><b>C:</b> el efecto de diseño pertenece al muestreo.</li><li><b>D:</b> la recencia consiste en elegir las últimas opciones oídas.</li></ul>
 
 ### 81
 Q: ¿Cuál es la relación correcta entre fiabilidad y validez?
@@ -55,8 +79,14 @@ B) Son dos nombres de la misma propiedad.
 C) Todo instrumento fiable es válido.
 D) La fiabilidad es necesaria, pero no suficiente, para la validez.
 ANS: D
-EXP: Sin precisión no puede haber validez, pero se puede medir con precisión algo distinto de lo pretendido (D).
-La A mezcla propiedades del instrumento y de la muestra. La B es falsa: una es precisión, y la otra, significado. La C olvida los instrumentos precisos pero sesgados.
+EXP: <b>Teoría.</b> Dos propiedades distintas:
+<i>fiabilidad</i>: precisión, es decir, si al repetir se obtiene lo mismo;
+<i>validez</i>: significado, es decir, si se mide lo que se quiere.
+La fiabilidad es <i>condición necesaria pero no suficiente</i> para la validez: sin precisión no hay validez, pero se puede medir con precisión otra cosa.
+
+<b>Por qué la D.</b> Necesaria, no suficiente.
+
+<ul><li><b>A:</b> el tamaño de la muestra no tiene relación.</li><li><b>B:</b> son propiedades distintas.</li><li><b>C:</b> un instrumento fiable puede estar sesgado.</li></ul>
 
 ### 82
 Q: Una báscula marca siempre exactamente 3 kg de más. Es un instrumento:
@@ -65,8 +95,11 @@ B) fiable, pero no válido.
 C) ni fiable ni válido.
 D) fiable y válido.
 ANS: B
-EXP: Es consistente, pues repite el mismo resultado, pero tiene un error sistemático (B).
-La A es imposible, porque sin fiabilidad no hay validez. La C ignora su consistencia. La D ignora el sesgo de 3 kg.
+EXP: <b>Teoría.</b> Una báscula que siempre marca lo mismo de más es <i>fiable</i>, porque no tiene error aleatorio y repite el resultado. Pero <i>no es válida</i>, porque tiene un error sistemático y no da el peso real. Es el ejemplo clásico de que la fiabilidad no basta.
+
+<b>Por qué la B.</b> Fiable, pero no válida.
+
+<ul><li><b>A:</b> sin fiabilidad no puede haber validez.</li><li><b>C:</b> sí es fiable.</li><li><b>D:</b> el sesgo impide que sea válida.</li></ul>
 
 ### 83
 Q: Según los Standards de AERA, APA y NCME, la validez se refiere:
@@ -75,8 +108,11 @@ B) al número de ítems.
 C) a la interpretación de las puntuaciones para un uso propuesto.
 D) a la impresión que causa en quien lo contesta.
 ANS: C
-EXP: Se valida una interpretación para un uso, con evidencias y teoría que la apoyen (C).
-La A es la visión antigua que los Standards corrigen. La B influye en la fiabilidad. La D es la validez aparente, que no es evidencia técnica.
+EXP: <b>Teoría.</b> Según los <i>Standards</i> (AERA, APA y NCME, 2014), la validez es el grado en que la evidencia y la teoría apoyan las <i>interpretaciones de las puntuaciones para los usos propuestos</i>. Es un concepto unitario (Messick): no hay «tipos», sino fuentes de evidencia.
+
+<b>Por qué la C.</b> La interpretación para un uso.
+
+<ul><li><b>A:</b> la validez no es del cuestionario en abstracto.</li><li><b>B:</b> el número de ítems influye en la fiabilidad.</li><li><b>D:</b> eso es la validez aparente, que no es una evidencia técnica.</li></ul>
 
 ### 84
 Q: Un grupo de especialistas examina si los ítems cubren de forma representativa todos los aspectos de la satisfacción con un máster. Se estudia la validez:
@@ -85,8 +121,11 @@ B) predictiva.
 C) discriminante.
 D) concurrente.
 ANS: A
-EXP: El juicio de expertos sobre la relevancia y representatividad de los ítems aporta evidencia de contenido (A).
-La B y la D requieren correlacionar con un criterio, futuro o simultáneo. La C, comprobar que correlaciona poco con constructos distintos.
+EXP: <b>Teoría.</b> La <i>validez de contenido</i> es el grado en que los ítems son una <i>muestra representativa y relevante del dominio</i>. Se estudia con el <i>juicio de expertos</i>, antes de aplicar el cuestionario, y se cuantifica con la CVR, el IVC o la V de Aiken.
+
+<b>Por qué la A.</b> Contenido.
+
+<ul><li><b>B:</b> la predictiva requiere un criterio futuro.</li><li><b>C:</b> la discriminante requiere correlaciones bajas con otros constructos.</li><li><b>D:</b> la concurrente requiere un criterio medido a la vez.</li></ul>
 
 ### 85
 Q: De 12 expertos, 9 consideran esencial un ítem. La razón de validez de contenido (CVR) de Lawshe es:
@@ -95,8 +134,11 @@ B) 0,50.
 C) 0,25.
 D) 1,50.
 ANS: B
-EXP: (9 − 6)/6 = 0,50 (B).
-La A es la simple proporción de acuerdo, 9/12. La C divide 3 entre 12 en vez de entre 6. La D es 9/6, sin restar la mitad, y supera el máximo posible.
+EXP: <b>Teoría.</b> La <i>razón de validez de contenido</i> de Lawshe (1975) es <i>\(CVR = (n_e - N/2)/(N/2)\)</i>, donde \(n_e\) son los expertos que consideran el ítem esencial y N el total de expertos. Va de −1 a 1.
+
+<b>Resolución (→ B).</b> N/2 = 6. (9 − 6)/6 = 0,50.
+
+<ul><li><b>A:</b> es 9/12.</li><li><b>C:</b> divide entre 12.</li><li><b>D:</b> no resta N/2.</li></ul>
 
 ### 86
 Q: La puntuación en una escala de riesgo aplicada en octubre se correlaciona con el abandono de los estudios registrado un año después. Es evidencia de validez:
@@ -105,8 +147,13 @@ B) concurrente.
 C) aparente.
 D) predictiva.
 ANS: D
-EXP: El criterio, el abandono, se observa después de aplicar la escala: validez predictiva (D).
-La A se basa en el juicio de expertos. La B exige que el criterio se mida al mismo tiempo. La C es solo la impresión de que el cuestionario es adecuado.
+EXP: <b>Teoría.</b> La validez de <i>criterio</i> correlaciona el cuestionario con un criterio externo:
+<i>concurrente</i>: el criterio se mide <i>al mismo tiempo</i>;
+<i>predictiva</i>: el criterio se mide <i>después</i>; por ejemplo, la satisfacción en 1.º y el abandono en 2.º.
+
+<b>Por qué la D.</b> El abandono se observa un año después.
+
+<ul><li><b>A:</b> la de contenido se basa en expertos.</li><li><b>B:</b> la concurrente mide el criterio a la vez.</li><li><b>C:</b> la aparente es solo una impresión.</li></ul>
 
 ### 87
 Q: Un cuestionario correlaciona 0,60 con su criterio. ¿Qué parte de la variabilidad del criterio explica?
@@ -115,8 +162,11 @@ B) El 40 %.
 C) El 36 %.
 D) El 77 %.
 ANS: C
-EXP: El coeficiente de determinación es 0,60² = 0,36 (C).
-La A confunde la correlación con el porcentaje de varianza. La B es su complemento, 1 − 0,60. La D es la raíz de 0,60.
+EXP: <b>Teoría.</b> El cuadrado del coeficiente de validez, <i>\(r_{xy}^2\)</i>, es el <i>coeficiente de determinación</i>: la proporción de variabilidad del criterio que explica el cuestionario. Con r = 0,5, explica el 25 %.
+
+<b>Resolución (→ C).</b> 0,60² = 0,36, es decir, 36 %.
+
+<ul><li><b>A:</b> confunde r con r².</li><li><b>B:</b> es 1 − r.</li><li><b>D:</b> es \(\sqrt{0{,}6}\).</li></ul>
 
 ### 88
 Q: La correlación entre dos escalas es 0,42 y sus fiabilidades son 0,70 en ambos casos. La correlación corregida por atenuación es:
@@ -125,8 +175,11 @@ B) 0,29.
 C) 0,42.
 D) 0,86.
 ANS: A
-EXP: 0,42/√(0,70 · 0,70) = 0,42/0,70 = 0,60 (A).
-La B multiplica por 0,70 en vez de dividir. La C deja la correlación sin corregir. La D divide por el producto, 0,49, sin extraer la raíz.
+EXP: <b>Teoría.</b> El error de medida <i>atenúa</i> las correlaciones. La <i>correlación corregida por atenuación</i> estima la que habría si los dos instrumentos midieran sin error: <i>\(r_{xy}/\sqrt{r_{xx'}\,r_{yy'}}\)</i>.
+
+<b>Resolución (→ A).</b> \(\sqrt{0{,}70\cdot0{,}70} = 0{,}70\). 0,42/0,70 = 0,60.
+
+<ul><li><b>B:</b> multiplica en vez de dividir.</li><li><b>C:</b> no corrige.</li><li><b>D:</b> divide por 0,49, sin la raíz.</li></ul>
 
 ### 89
 Q: Si un cuestionario tiene una fiabilidad de 0,64, su coeficiente de validez no puede superar:
@@ -135,8 +188,11 @@ B) 0,41.
 C) 0,64.
 D) 0,80.
 ANS: D
-EXP: El máximo es la raíz cuadrada de la fiabilidad: √0,64 = 0,80 (D).
-La A es la mitad de la fiabilidad. La B, su cuadrado. La C es la propia fiabilidad, que no es el límite.
+EXP: <b>Teoría.</b> La fiabilidad pone techo a la validez: <i>\(r_{xy} \le \sqrt{r_{xx'}}\)</i>. Un instrumento no puede correlacionar con otro más de lo que correlaciona con su propia puntuación verdadera, que es el índice de fiabilidad.
+
+<b>Resolución (→ D).</b> \(\sqrt{0{,}64} = 0{,}80\).
+
+<ul><li><b>A:</b> es la mitad de la fiabilidad.</li><li><b>B:</b> es su cuadrado.</li><li><b>C:</b> es la propia fiabilidad.</li></ul>
 
 ### 90
 Q: Una nueva escala de satisfacción correlaciona 0,82 con otra escala reconocida que mide el mismo constructo. Es evidencia de validez:
@@ -145,8 +201,13 @@ B) convergente.
 C) aparente.
 D) de contenido.
 ANS: B
-EXP: Correlación alta entre medidas del mismo constructo: validez convergente (B).
-La A requiere una correlación baja con constructos distintos. La C no se cuantifica con correlaciones. La D se basa en el juicio de expertos.
+EXP: <b>Teoría.</b> Evidencias de constructo por relación con otras variables:
+<i>convergente</i>: <i>correlación alta</i> con otras medidas del <i>mismo constructo</i>;
+<i>discriminante</i> (divergente): correlación baja con medidas de constructos distintos.
+
+<b>Por qué la B.</b> Mismo constructo y correlación alta.
+
+<ul><li><b>A:</b> la discriminante requiere correlaciones bajas con otros constructos.</li><li><b>C:</b> la aparente no se cuantifica.</li><li><b>D:</b> la de contenido se basa en expertos.</li></ul>
 
 ### 91
 Q: En una matriz multirrasgo-multimétodo, la validez convergente se observa en las correlaciones entre:
@@ -155,8 +216,11 @@ B) rasgos distintos medidos con el mismo método.
 C) rasgos distintos medidos con métodos distintos.
 D) cada persona y la media del grupo.
 ANS: A
-EXP: Si dos métodos miden el mismo rasgo, sus resultados deben correlacionar alto (A).
-Las opciones B y C deben ser bajas, y su comparación informa de la validez discriminante; valores altos en la B revelan varianza de método. La D no forma parte de la matriz, que relaciona medidas y no personas.
+EXP: <b>Teoría.</b> La <i>matriz multirrasgo-multimétodo</i> (Campbell y Fiske, 1959) mide varios rasgos con varios métodos. Hay evidencia de validez si las correlaciones del <i>mismo rasgo con distinto método</i> (las convergentes) son <i>altas</i> y superan a las de rasgos distintos. Si las de distinto rasgo con el mismo método fueran altas, habría varianza de método.
+
+<b>Por qué la A.</b> Mismo rasgo, métodos distintos.
+
+<ul><li><b>B:</b> si son altas, revelan varianza de método.</li><li><b>C:</b> deben ser bajas.</li><li><b>D:</b> la matriz relaciona medidas, no personas.</li></ul>
 
 ### 92
 Q: ¿Qué técnica estadística se utiliza para comprobar si los ítems se agrupan en las dimensiones previstas?
@@ -165,8 +229,11 @@ B) El muestreo sistemático.
 C) El análisis factorial.
 D) La afijación proporcional.
 ANS: C
-EXP: El análisis factorial, exploratorio o confirmatorio, estudia la estructura interna y aporta evidencia de constructo (C).
-La A mide el acuerdo entre jueces. La B es un procedimiento de selección de la muestra. La D, un modo de repartirla entre estratos.
+EXP: <b>Teoría.</b> La estructura interna del cuestionario se comprueba con el <i>análisis factorial</i>, exploratorio o confirmatorio. Así se ve si los <i>ítems se agrupan en las dimensiones previstas</i>, y se obtiene evidencia de validez de constructo.
+
+<b>Por qué la C.</b> Análisis factorial.
+
+<ul><li><b>A:</b> kappa mide el acuerdo entre jueces.</li><li><b>B:</b> el sistemático es un tipo de muestreo.</li><li><b>D:</b> la afijación reparte la muestra entre estratos.</li></ul>
 
 ### 93
 Q: Cuatro ítems cargan 0,8; 0,8; 0,6 y 0,6 en su factor. La varianza media extraída (AVE) es:
@@ -175,8 +242,11 @@ B) 0,50.
 C) 0,49.
 D) 2,00.
 ANS: B
-EXP: (0,64 + 0,64 + 0,36 + 0,36)/4 = 2/4 = 0,50 (B), justo el mínimo recomendado.
-La A es la media de las cargas sin elevarlas al cuadrado. La C es el cuadrado de esa media. La D es la suma de los cuadrados sin dividir entre cuatro.
+EXP: <b>Teoría.</b> En el AFC, la <i>varianza media extraída</i> (AVE) es la <i>media de los cuadrados de las cargas</i> de un factor. Si es de al menos 0,50, hay validez convergente: el factor explica al menos la mitad de la varianza de sus ítems.
+
+<b>Resolución (→ B).</b> (0,64 + 0,64 + 0,36 + 0,36)/4 = 2/4 = 0,50.
+
+<ul><li><b>A:</b> no eleva al cuadrado.</li><li><b>C:</b> eleva al cuadrado la media.</li><li><b>D:</b> no divide entre 4.</li></ul>
 
 ### 94
 Q: Según el criterio de Fornell-Larcker, hay validez discriminante entre dos factores cuando:
@@ -185,8 +255,11 @@ B) el alfa de ambos es idéntica.
 C) todas las cargas son negativas.
 D) la raíz de la AVE de cada factor es mayor que la correlación entre ellos.
 ANS: D
-EXP: Cada factor debe compartir más varianza con sus propios ítems que con el otro factor (D).
-La A indicaría que casi no se distinguen. La B se refiere a la fiabilidad y no compara los factores entre sí. La C solo señalaría la dirección de los ítems.
+EXP: <b>Teoría.</b> Criterio de <i>Fornell-Larcker</i>: hay validez discriminante si la <i>\(\sqrt{AVE}\)</i> de cada factor es <i>mayor que la correlación</i> entre factores. Cada factor comparte más con sus propios ítems que con el otro factor. En el ejemplo del tema, 0,752 y 0,804 frente a 0,55.
+
+<b>Por qué la D.</b> Es el criterio.
+
+<ul><li><b>A:</b> una correlación de 0,90 indicaría que apenas se distinguen.</li><li><b>B:</b> alfa es fiabilidad.</li><li><b>C:</b> el signo no es el criterio.</li></ul>
 
 ### 95
 Q: Dos servicios obtienen una media de 3 en una escala de 1 a 5. En el primero, todos responden 3; en el segundo, la mitad responde 1 y la otra mitad, 5. Para apreciar la diferencia hay que:
@@ -195,8 +268,11 @@ B) calcular el NPS con esas respuestas.
 C) informar también de la dispersión o de la distribución de las respuestas.
 D) aplicar la corrección por población finita.
 ANS: C
-EXP: La desviación típica (0 frente a 2) o la distribución muestran la polarización que la media oculta (C).
-La A no aporta nada: ambas medias son exactamente 3. La B exige la pregunta de recomendación de 0 a 10. La D se usa al calcular la muestra o el error.
+EXP: <b>Teoría.</b> La media debe acompañarse siempre de la <i>desviación típica</i>, el número de respuestas y, si es posible, la <i>distribución</i>. Dos medias de 3 pueden esconder una <i>opinión neutra generalizada o una polarización</i> entre 1 y 5.
+
+<b>Por qué la C.</b> Dispersión o distribución. Aquí s = 0 frente a s = 2.
+
+<ul><li><b>A:</b> las dos medias son exactamente 3.</li><li><b>B:</b> el NPS exige la pregunta de recomendación de 0 a 10.</li><li><b>D:</b> esa corrección pertenece al cálculo de la muestra.</li></ul>
 
 ### 96
 Q: En la ficha técnica de una encuesta probabilística NO es necesario indicar:
@@ -205,8 +281,11 @@ B) el nombre de las personas encuestadas.
 C) el tamaño de la muestra.
 D) el error muestral y el nivel de confianza.
 ANS: B
-EXP: La identidad de los participantes no se publica: vulneraría la confidencialidad y no informa de la calidad de los datos (B).
-Las opciones A, C y D son elementos básicos de la ficha, junto con el tipo de muestreo, el modo, las fechas y la tasa de respuesta.
+EXP: <b>Teoría.</b> La <i>ficha técnica</i> permite juzgar la calidad de los datos. Incluye el universo, el marco, el tipo de muestreo, el tamaño de la muestra, el error muestral con su nivel de confianza, el modo, las fechas y la tasa de respuesta. No incluye la identidad de los participantes, que es confidencial.
+
+<b>Por qué la B.</b> Los nombres no se publican.
+
+<ul><li><b>A:</b> es un elemento de la ficha.</li><li><b>C:</b> también.</li><li><b>D:</b> también.</li></ul>
 
 ### 97
 Q: En el procedimiento de evaluación docente de la Universitat de València, los resultados de un grupo se consideran válidos cuando la participación es:
@@ -215,8 +294,11 @@ B) de al menos el 50 %, sin mínimo de encuestas.
 C) superior al 70 %.
 D) cualquiera, siempre que haya una encuesta.
 ANS: A
-EXP: El procedimiento RE3 fija un doble umbral: 20 % de participación y cinco encuestas (A).
-La B y la D no responden al procedimiento. La C utiliza un 70 %, cifra que en ese procedimiento se refiere a la docencia impartida antes de abrir la encuesta.
+EXP: <b>Teoría.</b> En la UV, la evaluación docente (procedimiento RE3) se hace cada curso, por docente y grupo. Los resultados se consideran válidos con un <i>doble umbral</i>: al menos un <i>20 % de participación</i> y al menos <i>5 encuestas</i>. Es un umbral administrativo: con pocas respuestas el margen de error sigue siendo grande.
+
+<b>Por qué la A.</b> 20 % y 5 encuestas.
+
+<ul><li><b>B:</b> no es el umbral del procedimiento.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 98
 Q: En una encuesta censal en línea, invitados los 600 estudiantes de un centro, responden 150. ¿Cuál es la tasa de respuesta y qué error es el más preocupante?
@@ -225,8 +307,11 @@ B) 40 %; el sesgo de no respuesta.
 C) 25 %; el sesgo de no respuesta.
 D) 75 %; el error de cobertura.
 ANS: C
-EXP: 150/600 = 25 %. Como se invitó a todos, el riesgo principal es que el 75 % que calla opine de otra manera (C).
-La A acierta la tasa, pero no hubo muestreo por conglomerados. La B señala bien el error, pero la tasa no corresponde a 150 de 600. La D da la tasa de no respuesta y, además, se invitó a toda la población, por lo que la cobertura no es el problema.
+EXP: <b>Teoría.</b> En una encuesta <i>censal</i> se invita a toda la población, así que no hay error de muestreo ni de cobertura por selección. El riesgo principal es la <i>no respuesta</i>: si quienes no contestan opinan distinto, hay <i>sesgo</i>. Tasa de respuesta = cuestionarios válidos / elegibles.
+
+<b>Resolución (→ C).</b> 150/600 = 25 %. Calla el 75 %, así que el riesgo es el sesgo de no respuesta.
+
+<ul><li><b>A:</b> no hubo muestreo por conglomerados.</li><li><b>B:</b> la tasa es incorrecta.</li><li><b>D:</b> 75 % es la tasa de no respuesta, y con todos invitados la cobertura no es el problema.</li></ul>
 
 ### 99
 Q: Un servicio pregunta al estudiantado si los contenidos científicos impartidos por un docente están actualizados. Desde el punto de vista de la medida, el principal problema es que:
@@ -235,8 +320,11 @@ B) aumenta el margen de error muestral.
 C) la escala deja de ser ordinal.
 D) disminuye el número de ítems.
 ANS: A
-EXP: Solo debe preguntarse por lo que quien responde ha podido observar o conocer; si no, la respuesta no refleja lo que se pretende medir (A).
-La B depende del número de respuestas. La C depende del formato de respuesta, no del contenido. La D es falsa: se añade un ítem.
+EXP: <b>Teoría.</b> Para que una respuesta sea <i>válida</i>, solo debe preguntarse por lo que quien responde <i>ha podido observar o conocer</i>. El estudiantado puede valorar la claridad o la puntualidad, pero no la actualización científica de los contenidos.
+
+<b>Por qué la A.</b> Falta información para juzgar, y eso afecta a la validez.
+
+<ul><li><b>B:</b> el margen de error depende de n.</li><li><b>C:</b> la escala depende del formato de respuesta.</li><li><b>D:</b> el número de ítems no disminuye.</li></ul>
 
 ### 100
 Q: Una universidad quiere comparar la satisfacción de un año a otro. ¿Qué decisión favorece más la comparabilidad?
@@ -245,5 +333,8 @@ B) Sustituir la encuesta web por entrevistas telefónicas.
 C) Modificar el orden de las preguntas en cada edición.
 D) Mantener las mismas preguntas, la misma escala y el mismo modo de administración.
 ANS: D
-EXP: Si cambia el instrumento o el modo, no se sabe si las diferencias se deben a la satisfacción o a la forma de medirla (D).
-La A rompe la serie por el cambio de escala. La B introduce un efecto de modo. La C, un efecto de contexto o de orden.
+EXP: <b>Teoría.</b> La <i>comparabilidad</i> entre ediciones exige mantener <i>las mismas preguntas, la misma escala y el mismo modo</i> cada año. Si algo cambia, no se sabe si la diferencia se debe a la satisfacción o a la forma de medirla. Por ejemplo, el efecto de modo: la misma persona puede responder distinto según el modo.
+
+<b>Por qué la D.</b> Mantener el instrumento y el modo.
+
+<ul><li><b>A:</b> cambiar la escala rompe la serie.</li><li><b>B:</b> cambiar el modo introduce un efecto de modo.</li><li><b>C:</b> cambiar el orden introduce un efecto de orden.</li></ul>

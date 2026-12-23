@@ -5,8 +5,13 @@ B) Máxima verosimilitud.
 C) Autovalores de \(W^{-1}B\).
 D) Ejes principales.
 ANS: B
-EXP: La regresión logística se estima por máxima verosimilitud; su ajuste se valora con −2 log verosimilitud, Hosmer–Lemeshow y los R² de Cox–Snell y Nagelkerke (B).
-Los mínimos cuadrados son propios de la regresión lineal (A); los autovalores de \(W^{-1}B\), del análisis discriminante (C), y los ejes principales, del análisis factorial (D).
+EXP: <b>Teoría.</b> Estimación y ajuste según la técnica:
+discriminante: autovalores de \(W^{-1}B\) y mínimos cuadrados; se valora con la lambda de Wilks y el porcentaje de aciertos;
+<i>logística</i>: <i>máxima verosimilitud</i>; se valora con −2 log verosimilitud, Hosmer–Lemeshow, los R² de Cox–Snell y Nagelkerke y la curva ROC.
+
+<b>Por qué la B.</b> Máxima verosimilitud.
+
+<ul><li><b>A:</b> los mínimos cuadrados ordinarios son de la regresión lineal.</li><li><b>C:</b> los autovalores de \(W^{-1}B\) son del discriminante.</li><li><b>D:</b> los ejes principales son del análisis factorial.</li></ul>
 
 ### 277
 Q: En una regresión logística, el coeficiente de una variable es 0. ¿Qué significa?
@@ -15,8 +20,15 @@ B) Que la probabilidad del suceso es 0,5 para cualquier valor.
 C) Que la odds ratio es \(e^0 = 1\): la variable no influye.
 D) Que la odds ratio es infinita.
 ANS: C
-EXP: La odds ratio es \(e^{b}\); con \(b = 0\), \(e^0 = 1\): subir la variable una unidad no cambia la odds y la variable no influye (C).
-La odds ratio nunca es 0, porque \(e^b\) es siempre positivo (A). La probabilidad depende también de la constante y de las demás variables (B), y la odds ratio no es infinita (D).
+EXP: <b>Teoría.</b> La <i>odds ratio</i> es \(e^b\):
+b &gt; 0: OR &gt; 1, y la odds aumenta;
+b &lt; 0: OR &lt; 1, y la odds disminuye;
+<i>b = 0</i>: <i>OR = 1</i>, y la variable <i>no influye</i>.
+\(e^b\) siempre es positivo.
+
+<b>Por qué la C.</b> \(e^0 = 1\).
+
+<ul><li><b>A:</b> \(e^b\) nunca vale 0.</li><li><b>B:</b> la probabilidad depende también de la constante y de las demás variables.</li><li><b>D:</b> la OR no es infinita.</li></ul>
 
 ### 278
 Q: La variable dependiente tiene tres categorías ordenadas: detractor, neutro y promotor. ¿Qué tipo de regresión logística corresponde?
@@ -25,8 +37,14 @@ B) Ordinal (o multinomial).
 C) Lineal múltiple.
 D) Log-lineal.
 ANS: B
-EXP: La regresión logística binaria trata dos grupos; con más categorías se usa la multinomial u ordinal, y la ordinal aprovecha el orden de las categorías (B).
-La binaria solo admite dos categorías (A). La lineal múltiple exige una dependiente cuantitativa (C), y el modelo log-lineal no distingue entre dependiente e independientes (D).
+EXP: <b>Teoría.</b> Tipos de regresión logística según la variable dependiente:
+<i>binaria</i>: dos categorías;
+<i>multinomial</i>: más de dos categorías sin orden;
+<i>ordinal</i>: más de dos categorías <i>ordenadas</i>; aprovecha ese orden.
+
+<b>Por qué la B.</b> Tres categorías ordenadas.
+
+<ul><li><b>A:</b> la binaria solo admite dos categorías.</li><li><b>C:</b> la lineal exige una dependiente cuantitativa.</li><li><b>D:</b> el log-lineal no distingue entre dependiente e independientes.</li></ul>
 
 ### 279
 Q: ¿Por qué es esencial validar e interpretar el resultado de un análisis de conglomerados?
@@ -35,8 +53,11 @@ B) Porque exige normalidad multivariante.
 C) Porque siempre produce grupos, existan o no en la realidad.
 D) Porque su hipótesis nula suele rechazarse.
 ANS: C
-EXP: El análisis de conglomerados es exploratorio, no tiene hipótesis nula y siempre produce grupos, existan o no en la realidad; por eso hay que validarlos e interpretarlos (C).
-Admite variables cuantitativas y categóricas (A), no tiene supuestos distribucionales (B) y no contrasta ninguna hipótesis nula (D).
+EXP: <b>Teoría.</b> El análisis de conglomerados es <i>exploratorio</i>: descubre grupos que no se conocen de antemano. <i>No hay hipótesis nula</i> y <i>siempre produce grupos, existan o no en la realidad</i>. Por eso es esencial validarlos (con otra muestra u otro método) e interpretarlos.
+
+<b>Por qué la C.</b> Siempre produce grupos.
+
+<ul><li><b>A:</b> admite variables cuantitativas y categóricas.</li><li><b>B:</b> no tiene supuestos distribucionales.</li><li><b>D:</b> no hay hipótesis nula.</li></ul>
 
 ### 280
 Q: ¿Cuál es la distancia euclídea al cuadrado entre los puntos (1, 3) y (7, 11)?
@@ -45,8 +66,11 @@ B) 100.
 C) 14.
 D) 196.
 ANS: B
-EXP: La euclídea al cuadrado es \(\sum(x_i - y_i)^2 = (7-1)^2 + (11-3)^2 = 36 + 64 = 100\); es la distancia que usa el método de Ward (B).
-10 es la distancia euclídea, la raíz de 100 (A); 14 es la Manhattan, \(6 + 8\) (C), y 196 es el cuadrado de la Manhattan (D).
+EXP: <b>Teoría.</b> La <i>euclídea al cuadrado</i> es \(\sum (x_i - y_i)^2\), sin la raíz. Es la distancia que usa <i>Ward</i>. La euclídea es su raíz, y la Manhattan suma las diferencias absolutas.
+
+<b>Resolución (→ B).</b> (7 − 1)² + (11 − 3)² = 36 + 64 = 100.
+
+<ul><li><b>A:</b> es la euclídea, \(\sqrt{100}\).</li><li><b>C:</b> es la Manhattan, 6 + 8.</li><li><b>D:</b> es 14².</li></ul>
 
 ### 281
 Q: ¿Qué distancias se obtienen con la de Minkowski de orden \(r = 1\) y \(r = 2\)?
@@ -55,8 +79,13 @@ B) Mahalanobis y Manhattan.
 C) Manhattan y euclídea.
 D) Euclídea y euclídea al cuadrado.
 ANS: C
-EXP: La distancia de Minkowski es \(\left(\sum|x_i - y_i|^r\right)^{1/r}\); con \(r = 1\) es la Manhattan o de bloques, y con \(r = 2\), la euclídea (C).
-La Chebyshev es el máximo de las diferencias, no el orden 1 (A). La Mahalanobis no es un caso de Minkowski (B), y la euclídea al cuadrado no es una distancia de Minkowski (D).
+EXP: <b>Teoría.</b> La distancia de <i>Minkowski</i> de orden r es \(\left(\sum|x_i-y_i|^r\right)^{1/r}\). Generaliza otras distancias:
+<i>r = 1</i>: <i>Manhattan</i>;
+<i>r = 2</i>: <i>euclídea</i>.
+
+<b>Por qué la C.</b> Manhattan y euclídea.
+
+<ul><li><b>A:</b> Chebyshev es el máximo, no r = 1.</li><li><b>B:</b> Mahalanobis no es un caso de Minkowski.</li><li><b>D:</b> la euclídea al cuadrado no es una distancia de Minkowski.</li></ul>
 
 ### 282
 Q: Las distancias de un caso E a los casos A y B son 7,07 y 6,08. Con el enlace completo, ¿a qué distancia queda E del grupo {A, B}?
@@ -65,8 +94,14 @@ B) 6,58.
 C) 7,07.
 D) 13,15.
 ANS: C
-EXP: El enlace completo (vecino más lejano) toma la mayor de las distancias entre los casos de los dos grupos: \(\max(7{,}07;\ 6{,}08) = 7{,}07\) (C).
-6,08 es la mínima, la del enlace simple (A); 6,58 es la media, la del enlace medio (B), y 13,15 es la suma de las dos distancias (D).
+EXP: <b>Teoría.</b> Distancia entre un caso y un grupo según el enlace:
+<i>simple</i>: la <i>mínima</i>;
+<i>completo</i> (vecino más lejano): la <i>máxima</i>;
+<i>medio</i>: la <i>media</i>.
+
+<b>Resolución (→ C).</b> max(7,07; 6,08) = 7,07.
+
+<ul><li><b>A:</b> 6,08 es la mínima, la del enlace simple.</li><li><b>B:</b> 6,58 es la media, la del enlace medio.</li><li><b>D:</b> es la suma de las dos.</li></ul>
 
 ### 283
 Q: ¿Qué método de enlace usa SPSS por defecto en el análisis de conglomerados jerárquico?
@@ -75,8 +110,16 @@ B) Enlace medio entre grupos (UPGMA).
 C) Ward.
 D) Centroide.
 ANS: B
-EXP: El enlace medio entre grupos (UPGMA), que usa la media de las distancias entre todas las parejas, es un compromiso entre el simple y el completo y es el que usa SPSS por defecto (B).
-El simple tiende a encadenar (A); Ward, muy utilizado, minimiza el aumento de la suma de cuadrados intragrupos (C), y el centroide puede producir inversiones (D). Ninguno es el método por defecto.
+EXP: <b>Teoría.</b> Métodos de enlace:
+simple: tiende a encadenar;
+completo: grupos compactos;
+<i>medio entre grupos (UPGMA)</i>: usa la media de todas las parejas; es un compromiso entre los dos anteriores y es el que <i>SPSS usa por defecto</i>;
+Ward: muy utilizado;
+centroide: puede producir inversiones.
+
+<b>Por qué la B.</b> UPGMA.
+
+<ul><li><b>A:</b> no es el método por defecto.</li><li><b>C:</b> tampoco, aunque se use mucho.</li><li><b>D:</b> tampoco.</li></ul>
 
 ### 284
 Q: ¿Qué método de enlace puede producir inversiones en el dendrograma?
@@ -85,8 +128,11 @@ B) El enlace completo.
 C) El del centroide.
 D) El de Ward.
 ANS: C
-EXP: El método del centroide mide la distancia entre los centros de los grupos y puede producir inversiones en el dendrograma (C).
-El enlace simple tiende al encadenamiento (A); el completo forma grupos compactos y es sensible a los atípicos (B), y Ward forma grupos compactos y de tamaño similar (D).
+EXP: <b>Teoría.</b> El método del <i>centroide</i> mide la distancia entre los centros de los grupos. Al fusionar, el nuevo centro puede quedar más cerca de otro grupo que en el paso anterior. Por eso <i>puede producir inversiones</i> en el dendrograma: una fusión aparece a menor altura que la anterior.
+
+<b>Por qué la C.</b> Centroide.
+
+<ul><li><b>A:</b> el enlace simple tiende a encadenar.</li><li><b>B:</b> el completo forma grupos compactos.</li><li><b>D:</b> Ward forma grupos compactos y de tamaño similar.</li></ul>
 
 ### 285
 Q: ¿Qué medida de distancia utiliza el método de Ward?
@@ -95,8 +141,11 @@ B) Euclídea al cuadrado.
 C) Chebyshev.
 D) Coeficiente de Jaccard.
 ANS: B
-EXP: Ward une los grupos que menos aumentan la suma de cuadrados intragrupos y emplea la distancia euclídea al cuadrado (B).
-La Manhattan (A) y la Chebyshev (C) no son las propias de Ward, y Jaccard es un coeficiente de similitud para variables binarias (D).
+EXP: <b>Teoría.</b> El método de <i>Ward</i> une en cada paso los dos grupos que <i>menos aumentan la suma de cuadrados intragrupos</i>, es decir, la varianza interna. Usa la <i>distancia euclídea al cuadrado</i>. Forma grupos compactos y de tamaño similar.
+
+<b>Por qué la B.</b> La euclídea al cuadrado.
+
+<ul><li><b>A:</b> no es la de Ward.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> Jaccard es una similitud para variables binarias.</li></ul>
 
 ### 286
 Q: ¿Qué características tiene el enlace completo (vecino más lejano)?
@@ -105,8 +154,11 @@ B) Une los grupos que menos aumentan la varianza interna.
 C) Forma grupos compactos de diámetro parecido y es sensible a los atípicos.
 D) Usa la distancia entre los centroides de los grupos.
 ANS: C
-EXP: El enlace completo toma la mayor distancia entre los casos de dos grupos; forma grupos compactos de diámetro parecido y es sensible a los atípicos (C).
-El encadenamiento es propio del enlace simple (A); el criterio de la varianza interna es el de Ward (B), y la distancia entre centros, la del método del centroide (D).
+EXP: <b>Teoría.</b> El <i>enlace completo</i> (vecino más lejano) toma la <i>mayor</i> distancia entre los casos de dos grupos. Así forma <i>grupos compactos</i> de diámetro parecido. Como depende de los casos extremos, es <i>sensible a los atípicos</i>.
+
+<b>Por qué la C.</b> Compactos y sensibles a atípicos.
+
+<ul><li><b>A:</b> el encadenamiento es propio del enlace simple.</li><li><b>B:</b> la varianza interna es el criterio de Ward.</li><li><b>D:</b> la distancia entre centros es la del método del centroide.</li></ul>
 
 ### 287
 Q: Se corta un dendrograma con una línea horizontal que atraviesa tres ramas verticales. ¿Cuántos conglomerados se obtienen?
@@ -115,8 +167,11 @@ B) 3.
 C) 4.
 D) Tantos como casos.
 ANS: B
-EXP: Una línea horizontal a una altura determinada produce tantos grupos como ramas verticales corta: tres (B).
-Dos o cuatro no se corresponden con las ramas cortadas (A, C). Solo un corte por debajo de la primera fusión daría tantos grupos como casos (D).
+EXP: <b>Teoría.</b> Al cortar el dendrograma con una línea horizontal se obtienen <i>tantos grupos como ramas verticales corta</i>. La altura del corte se elige donde hay un salto grande entre fusiones.
+
+<b>Por qué la B.</b> Tres ramas, tres grupos.
+
+<ul><li><b>A:</b> no corresponde a las ramas cortadas.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> solo un corte bajo la primera fusión daría un grupo por caso.</li></ul>
 
 ### 288
 Q: En una iteración de k-medias, un conglomerado queda formado por los casos (2, 4), (4, 6) y (6, 2). ¿Cuál es su nuevo centro?
@@ -125,8 +180,11 @@ B) (12, 12).
 C) (4, 4).
 D) (3, 4).
 ANS: C
-EXP: Cada centro se recalcula como la media de sus casos (el centroide): \(((2+4+6)/3;\ (4+6+2)/3) = (4;\ 4)\) (C).
-(4, 6) es uno de los casos (A); (12, 12) son las sumas sin dividir (B), y (3, 4) no corresponde a ninguna media (D).
+EXP: <b>Teoría.</b> En cada iteración de k-medias, cada centro se recalcula como el <i>centroide</i>: la <i>media de sus casos en cada variable</i>. Después se reasignan los casos al centro más próximo, hasta que nada cambia.
+
+<b>Resolución (→ C).</b> x: (2 + 4 + 6)/3 = 4. y: (4 + 6 + 2)/3 = 4. El centro es (4, 4).
+
+<ul><li><b>A:</b> es uno de los casos.</li><li><b>B:</b> son las sumas sin dividir.</li><li><b>D:</b> no es la media.</li></ul>
 
 ### 289
 Q: ¿Qué puede hacer un método jerárquico que no hace k-medias?
@@ -135,8 +193,15 @@ B) Agrupar variables, además de casos.
 C) Reasignar un caso a otro grupo en una iteración posterior.
 D) Trabajar con un número de grupos fijado de antemano.
 ANS: B
-EXP: Los métodos jerárquicos pueden agrupar variables; k-medias solo agrupa casos (B).
-Las muestras grandes son el terreno de k-medias (A). La reasignación también es propia de k-medias, porque las fusiones jerárquicas son definitivas (C), y fijar \(k\) de antemano lo exige k-medias (D).
+EXP: <b>Teoría.</b> Jerárquicos frente a k-medias:
+número de grupos: los jerárquicos no lo fijan antes; k-medias sí;
+reasignación: en los jerárquicos las fusiones son definitivas; k-medias permite reasignar;
+muestra: los jerárquicos son para cientos de casos; k-medias, para miles;
+<i>agrupar variables</i>: <i>solo los jerárquicos</i>; k-medias solo agrupa casos.
+
+<b>Por qué la B.</b> Agrupar variables.
+
+<ul><li><b>A:</b> las muestras grandes son el terreno de k-medias.</li><li><b>C:</b> reasignar es propio de k-medias.</li><li><b>D:</b> fijar k es propio de k-medias.</li></ul>
 
 ### 290
 Q: ¿Cuál es la estrategia habitual para combinar un método jerárquico con k-medias?
@@ -145,8 +210,13 @@ B) Aplicar los dos a todos los casos y quedarse con el de menos grupos.
 C) Aplicar Ward a una submuestra para decidir \(k\) y obtener los centros, y luego k-medias a todos los casos.
 D) Usar el dendrograma de k-medias para fijar las semillas.
 ANS: C
-EXP: La estrategia habitual es aplicar un jerárquico (Ward) a una submuestra para decidir \(k\) y obtener los centros, y después k-medias con todos los casos (C).
-(A) invierte el orden: el jerárquico no es adecuado para miles de casos. Elegir por el número de grupos no es el criterio (B), y k-medias no produce dendrograma (D).
+EXP: <b>Teoría.</b> La <i>estrategia habitual</i> combina las ventajas de los dos métodos:
+1) se aplica un <i>jerárquico (Ward) a una submuestra</i> para decidir k y obtener los centros;
+2) se aplica <i>k-medias a todos los casos</i>, usando esos centros como semillas.
+
+<b>Por qué la C.</b> Ward primero y k-medias después.
+
+<ul><li><b>A:</b> invierte el orden.</li><li><b>B:</b> el número de grupos no es el criterio.</li><li><b>D:</b> k-medias no produce dendrograma.</li></ul>
 
 ### 291
 Q: ¿Con qué criterios selecciona el método bietápico (TwoStep) de SPSS el número de conglomerados?
@@ -155,8 +225,14 @@ B) Con el KMO.
 C) Con la lambda de Wilks.
 D) Con la prueba de Levene.
 ANS: A
-EXP: El método bietápico, para ficheros grandes con variables continuas y categóricas, selecciona automáticamente el número de grupos con los criterios BIC o AIC (A).
-El KMO valora la adecuación al análisis factorial (B); la lambda de Wilks, la separación en el discriminante y el MANOVA (C), y Levene, la igualdad de varianzas (D).
+EXP: <b>Teoría.</b> El método <i>bietápico</i> (TwoStep) de SPSS:
+está pensado para <i>ficheros grandes</i>;
+admite variables continuas y categóricas a la vez;
+<i>elige automáticamente</i> el número de grupos con los criterios <i>BIC o AIC</i>.
+
+<b>Por qué la A.</b> BIC o AIC.
+
+<ul><li><b>B:</b> el KMO pertenece al análisis factorial.</li><li><b>C:</b> la lambda de Wilks, al discriminante y al MANOVA.</li><li><b>D:</b> Levene contrasta la igualdad de varianzas.</li></ul>
 
 ### 292
 Q: Se quiere aplicar un método de partición a casos descritos únicamente por variables categóricas. ¿Qué método corresponde?
@@ -165,8 +241,14 @@ B) DBSCAN.
 C) Ward.
 D) k-modas.
 ANS: D
-EXP: k-modas es la versión de los métodos de partición para variables categóricas (D).
-k-medias calcula medias, que no tienen sentido con categorías (A). DBSCAN se basa en la densidad (B), y Ward es un método jerárquico que usa la euclídea al cuadrado (C).
+EXP: <b>Teoría.</b> Variantes de los métodos de partición:
+k-medias: el centro es una media; necesita variables cuantitativas;
+k-medoides: el centro es un caso real; es robusto a los atípicos;
+<i>k-modas</i>: para <i>variables categóricas</i>, con la moda como centro.
+
+<b>Por qué la D.</b> k-modas.
+
+<ul><li><b>A:</b> la media de categorías no tiene sentido.</li><li><b>B:</b> DBSCAN se basa en la densidad.</li><li><b>C:</b> Ward es jerárquico.</li></ul>
 
 ### 293
 Q: ¿Qué corrección puede aplicarse a la prueba ji cuadrado en las tablas 2×2?
@@ -175,8 +257,13 @@ B) La de continuidad de Yates.
 C) La de Greenhouse–Geisser.
 D) La de Lilliefors.
 ANS: B
-EXP: En las tablas 2×2 se puede aplicar a la ji cuadrado la corrección de continuidad de Yates (B).
-Bonferroni corrige las comparaciones múltiples (A); Greenhouse–Geisser, la falta de esfericidad en medidas repetidas (C), y Lilliefors, la prueba de normalidad de Kolmogorov–Smirnov (D).
+EXP: <b>Teoría.</b> Opciones de la χ² en tablas pequeñas:
+si hay pocas esperadas, se agrupan categorías o se usa la <i>prueba exacta de Fisher</i> en tablas 2×2;
+en <i>tablas 2×2</i> se puede aplicar la <i>corrección de continuidad de Yates</i>.
+
+<b>Por qué la B.</b> Yates.
+
+<ul><li><b>A:</b> Bonferroni corrige las comparaciones múltiples.</li><li><b>C:</b> Greenhouse–Geisser corrige la falta de esfericidad.</li><li><b>D:</b> Lilliefors corrige la prueba de Kolmogorov–Smirnov.</li></ul>
 
 ### 294
 Q: En una tabla de contingencia, ¿qué valor de los residuos tipificados corregidos (ajustados) señala una celda significativa al 5 %?
@@ -185,8 +272,13 @@ B) Mayor que 1 en valor absoluto.
 C) Mayor que 1,96 en valor absoluto.
 D) Mayor que 3,84.
 ANS: C
-EXP: Los residuos tipificados corregidos mayores que 1,96 en valor absoluto señalan las celdas en que la frecuencia observada se aparta significativamente de la esperada (C).
-0,05 es un nivel de significación, no un residuo (A). Un umbral de 1 es demasiado bajo (B), y 3,84 es el valor crítico de la ji cuadrado con un grado de libertad (D).
+EXP: <b>Teoría.</b> Los <i>residuos tipificados corregidos</i> (ajustados) siguen aproximadamente una normal tipificada. Por eso, al 5 %, una celda es significativa si su residuo es <i>mayor que 1,96 en valor absoluto</i>:
+positivo: hay más casos de lo esperado;
+negativo: hay menos.
+
+<b>Por qué la C.</b> 1,96.
+
+<ul><li><b>A:</b> 0,05 es un nivel de significación.</li><li><b>B:</b> 1 es un umbral demasiado bajo.</li><li><b>D:</b> 3,84 es el valor crítico de χ² con 1 gl.</li></ul>
 
 ### 295
 Q: Una tabla de contingencia con 75 casos da \(\chi^2 = 25\). ¿Cuánto vale el coeficiente de contingencia C?
@@ -195,8 +287,11 @@ B) 0,50.
 C) 0,58.
 D) 1.
 ANS: B
-EXP: \(C = \sqrt{\frac{\chi^2}{\chi^2 + n}} = \sqrt{\frac{25}{25 + 75}} = \sqrt{0{,}25} = 0{,}50\). Su máximo es menor que 1 (B).
-0,33 es \(25/75\) sin la raíz (A); 0,58 es \(\sqrt{25/75}\), la phi (C), y 1 es imposible, porque C nunca alcanza 1 (D).
+EXP: <b>Teoría.</b> El <i>coeficiente de contingencia</i> es <i>\(C = \sqrt{\chi^2/(\chi^2+n)}\)</i>. Su <i>máximo es menor que 1</i>, lo que complica compararlo entre tablas. Por eso suele preferirse la V de Cramer.
+
+<b>Resolución (→ B).</b> 25/(25 + 75) = 0,25. \(\sqrt{0{,}25} = 0{,}50\).
+
+<ul><li><b>A:</b> es 25/75, sin la raíz.</li><li><b>C:</b> es \(\sqrt{25/75}\), que corresponde a φ.</li><li><b>D:</b> C nunca alcanza 1.</li></ul>
 
 ### 296
 Q: Una tabla de 4 filas y 3 columnas con 300 casos da \(\chi^2 = 54\). ¿Cuánto vale la V de Cramer?
@@ -205,8 +300,11 @@ B) 0,42.
 C) 0,30.
 D) 0,09.
 ANS: C
-EXP: \(V = \sqrt{\frac{\chi^2}{n\cdot\min(f-1,\ c-1)}} = \sqrt{\frac{54}{300\cdot2}} = \sqrt{0{,}09} = 0{,}30\) (C).
-0,18 es \(54/300\) sin dividir por el mínimo ni extraer la raíz (A); 0,42 es \(\sqrt{54/300}\), sin el mínimo (B), y 0,09 olvida la raíz (D).
+EXP: <b>Teoría.</b> La <i>V de Cramer</i> sirve para cualquier tabla y va de 0 a 1. Su fórmula es <i>\(V = \sqrt{\dfrac{\chi^2}{n\cdot\min(f-1,\,c-1)}}\)</i>. En las tablas 2×2 coincide con φ.
+
+<b>Resolución (→ C).</b> min(3, 2) = 2. 54/(300 · 2) = 0,09. \(\sqrt{0{,}09} = 0{,}30\).
+
+<ul><li><b>A:</b> no divide por el mínimo ni hace la raíz.</li><li><b>B:</b> no divide por el mínimo.</li><li><b>D:</b> olvida la raíz.</li></ul>
 
 ### 297
 Q: De los estudiantes con beca, aprueban 30 y suspenden 10; de los que no la tienen, aprueban 20 y suspenden 20. ¿Cuál es la odds ratio de aprobar?
@@ -215,8 +313,11 @@ B) 1,5.
 C) 0,33.
 D) 0,75.
 ANS: A
-EXP: \(OR = \frac{ad}{bc} = \frac{30\cdot20}{10\cdot20} = 3\): la ventaja de aprobar es 3 veces mayor con beca (odds 3) que sin ella (odds 1) (A).
-1,5 es el cociente de las probabilidades, el riesgo relativo: 0,75 / 0,5 (B); 0,33 es el inverso de la odds ratio (C), y 0,75 es la probabilidad de aprobar con beca (D).
+EXP: <b>Teoría.</b> En una tabla 2×2, la <i>odds ratio</i> es <i>\(OR = ad/bc\)</i>: el cociente de las odds de los dos grupos. No es el riesgo relativo, que es el cociente de las probabilidades.
+
+<b>Resolución (→ A).</b> Odds con beca: 30/10 = 3. Odds sin beca: 20/20 = 1. OR = 3/1 = 3. Por la fórmula: (30 · 20)/(10 · 20) = 3.
+
+<ul><li><b>B:</b> es el riesgo relativo, 0,75/0,5.</li><li><b>C:</b> es la inversa.</li><li><b>D:</b> es la probabilidad de aprobar con beca.</li></ul>
 
 ### 298
 Q: En un análisis de correspondencias, la fila de Física tiene 10 estudiantes con satisfacción baja, 40 con media y 50 con alta (100 en total). ¿Cuál es su perfil fila?
@@ -225,8 +326,11 @@ B) (0,33; 0,33; 0,33).
 C) (0,25; 0,40; 0,35).
 D) (0,10; 0,40; 0,50).
 ANS: D
-EXP: El perfil es la distribución condicionada de la fila: cada frecuencia dividida por el total de la fila, 100. (0,10; 0,40; 0,50) (D).
-(10; 40; 50) son las frecuencias absolutas (A); (0,33; 0,33; 0,33) es un perfil uniforme que no corresponde a los datos (B), y (C) no resulta de dividir por el total de la fila.
+EXP: <b>Teoría.</b> El <i>perfil fila</i> es la <i>distribución condicionada</i> de la fila: cada frecuencia dividida por el total de la fila. El análisis de correspondencias compara estos perfiles con la distancia ji cuadrado.
+
+<b>Resolución (→ D).</b> 10/100 = 0,10. 40/100 = 0,40. 50/100 = 0,50.
+
+<ul><li><b>A:</b> son las frecuencias absolutas.</li><li><b>B:</b> es un perfil uniforme.</li><li><b>C:</b> no divide por el total de la fila.</li></ul>
 
 ### 299
 Q: Una tabla de contingencia con 600 casos tiene \(\chi^2 = 30\). ¿Cuánto vale su inercia total en el análisis de correspondencias?
@@ -235,8 +339,11 @@ B) 20.
 C) 0,22.
 D) 570.
 ANS: A
-EXP: La inercia total es \(\chi^2/n = 30/600 = 0{,}05\) (A).
-20 es \(n/\chi^2\), el cociente invertido (B); 0,22 es la raíz de 0,05, que no se toma (C), y 570 es la diferencia \(n - \chi^2\) (D).
+EXP: <b>Teoría.</b> En el análisis de correspondencias, la variabilidad de la tabla se llama <i>inercia total</i> y vale <i>χ²/n</i>. Las dimensiones se la reparten, igual que los autovalores reparten la varianza en el ACP.
+
+<b>Resolución (→ A).</b> 30/600 = 0,05.
+
+<ul><li><b>B:</b> invierte el cociente.</li><li><b>C:</b> hace la raíz.</li><li><b>D:</b> es n − χ².</li></ul>
 
 ### 300
 Q: Hay dos pruebas con el nombre de Bartlett. ¿Qué p-valor interesa en cada una?
@@ -245,5 +352,10 @@ B) En las dos interesa un p-valor grande.
 C) En la de esfericidad interesa un p grande, y en la de homogeneidad de varianzas, uno pequeño.
 D) En la de esfericidad (factorial) interesa un p pequeño, y en la de homogeneidad de varianzas (ANOVA), uno grande.
 ANS: D
-EXP: En la de esfericidad interesa rechazar que R sea la identidad (p pequeño), para que tenga sentido factorizar. La de homogeneidad de varianzas es una prueba de supuestos, en la que interesa no rechazar (p grande) (D).
-Por eso no interesa lo mismo en las dos (A, B), y (C) invierte las dos situaciones.
+EXP: <b>Teoría.</b> Hay dos pruebas con el nombre de <i>Bartlett</i>:
+<i>esfericidad</i> (análisis factorial): \(H_0\) dice que R es la identidad; <i>interesa rechazar</i> (p pequeño) para que tenga sentido factorizar;
+<i>homogeneidad de varianzas</i> (ANOVA): es una prueba de supuestos; <i>interesa no rechazar</i> (p grande).
+
+<b>Por qué la D.</b> Pequeño en la de esfericidad; grande en la de varianzas.
+
+<ul><li><b>A:</b> no interesa lo mismo en las dos.</li><li><b>B:</b> tampoco.</li><li><b>C:</b> invierte las dos situaciones.</li></ul>

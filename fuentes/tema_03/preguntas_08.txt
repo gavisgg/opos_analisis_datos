@@ -5,8 +5,11 @@ B) La caducidad y el archivo de las actuaciones.
 C) La duplicación de la multa.
 D) Ninguno.
 ANS: B
-EXP: Transcurridos doce meses desde el acuerdo de inicio se produce la caducidad y el archivo (B).
-El silencio estimatorio (A) es propio solo del procedimiento por falta de atención de derechos; la multa no aumenta por el retraso (C); sí hay efecto (D).
+EXP: <b>Teoría.</b> El procedimiento sancionador de la AEPD dura como máximo <i>12 meses</i> desde el acuerdo de inicio. Si se supera, se produce la <i>caducidad</i> y el archivo de las actuaciones (lo mismo ocurre en el de apercibimiento, a los seis meses). El silencio estimatorio solo existe en el procedimiento por falta de atención de derechos.
+
+<b>Por qué la B.</b> Caducidad y archivo.
+
+<ul><li><b>A:</b> el silencio estimatorio es del procedimiento de derechos.</li><li><b>C:</b> el retraso no aumenta la multa.</li><li><b>D:</b> el vencimiento sí tiene efecto.</li></ul>
 
 ### 177
 Q: ¿Cuál es la multa máxima, según el artículo 83.4 del RGPD, por incumplir las obligaciones de responsable y encargado, como la seguridad o el registro de actividades?
@@ -15,8 +18,11 @@ B) 300 000 €.
 C) 1 000 000 € o el 1 % del volumen de negocio.
 D) 10 000 000 € o, en una empresa, el 2 % del volumen de negocio total anual global, la mayor de ambas.
 ANS: D
-EXP: Es el tramo inferior de multas del RGPD, para los artículos 8, 11, 25 a 39, 42 y 43 (D).
-La (A) es el tramo superior, del artículo 83.5; 300 000 € (B) es un umbral de prescripción de sanciones; la (C) no corresponde a ningún tramo.
+EXP: <b>Teoría.</b> Dos tramos de multa en el RGPD. <i>Art. 83.4</i> (inferior): hasta <i>10 M€ o el 2 %</i> del volumen de negocio anual global, la mayor; para obligaciones de responsable y encargado (arts. 8, 11, 25–39, 42 y 43: seguridad, registro, EIPD, DPD…). <i>Art. 83.5</i> (superior): 20 M€ o el 4 %; principios, bases, derechos y transferencias.
+
+<b>Por qué la D.</b> Seguridad y registro son obligaciones del tramo inferior.
+
+<ul><li><b>A:</b> es el tramo superior.</li><li><b>B:</b> 300.000 € es un umbral de prescripción de sanciones.</li><li><b>C:</b> no corresponde a ningún tramo.</li></ul>
 
 ### 178
 Q: Una empresa con un volumen de negocio mundial de 900 millones de euros infringe los derechos de los interesados (artículo 83.5 del RGPD). ¿Cuál es la multa máxima posible?
@@ -25,8 +31,13 @@ B) 20 millones de euros.
 C) 18 millones de euros.
 D) 10 millones de euros.
 ANS: A
-EXP: El máximo es 20 millones o el 4 % del volumen mundial, lo que sea mayor: 4 % de 900 = 36 millones (A).
-20 millones (B) es la cuantía fija, menor que 36; 18 millones (C) es el 2 %, propio del artículo 83.4; 10 millones (D) es la cuantía fija de ese mismo tramo inferior.
+EXP: <b>Teoría.</b> En el tramo del art. 83.5 RGPD, el máximo es <i>20 M€ o el 4 % del volumen de negocio anual mundial</i>, la cuantía <i>mayor</i> de las dos. Hay que calcular el porcentaje y compararlo con la cifra fija.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>4 % de 900 M€: \( 0{,}04\cdot900 = 36 \) M€.</li><li>Comparar con la cifra fija: 36 &gt; 20.</li><li>Se toma la mayor: 36 M€.</li></ol>
+
+<ul><li><b>B:</b> 20 M€ es la cifra fija, menor que el 4 %.</li><li><b>C:</b> 18 M€ es el 2 %, propio del tramo inferior.</li><li><b>D:</b> 10 M€ es la cifra fija del tramo inferior.</li></ul>
 
 ### 179
 Q: ¿Cuál de los siguientes criterios de graduación de las sanciones añade el artículo 76.2 de la LO 3/2018 a los del RGPD?
@@ -35,8 +46,11 @@ B) El número de delegados designados.
 C) Disponer, cuando no fuera obligatorio, de un delegado de protección de datos.
 D) La fecha de creación de la entidad.
 ANS: C
-EXP: Tener delegado sin estar obligado es un criterio favorable previsto en el artículo 76.2 (C), junto a otros como el carácter continuado o la afectación a menores.
-La nacionalidad (A), el número de delegados (B) y la antigüedad de la entidad (D) no son criterios legales.
+EXP: <b>Teoría.</b> Además de los criterios del artículo 83.2 RGPD, el artículo 76.2 LOPDGDD añade otros para graduar la sanción: el carácter continuado de la infracción, la vinculación con tratamientos de datos personales, los beneficios obtenidos, la afectación a menores, <i>disponer de DPD sin estar obligado</i>, o el sometimiento a mecanismos alternativos de resolución.
+
+<b>Por qué la C.</b> Tener DPD voluntario es criterio atenuante del 76.2.
+
+<ul><li><b>A:</b> la nacionalidad no es criterio legal.</li><li><b>B:</b> el número de delegados tampoco.</li><li><b>D:</b> la antigüedad de la entidad tampoco.</li></ul>
 
 ### 180
 Q: Una sanción de 60 000 € impuesta por la Agencia, ¿cuándo prescribe?
@@ -45,8 +59,11 @@ B) A los dos años.
 C) A los tres años.
 D) A los cinco años.
 ANS: B
-EXP: Las sanciones entre 40 001 y 300 000 € prescriben a los dos años (B).
-Un año (A) corresponde a las de hasta 40 000 €; tres años (C), a las superiores a 300 000 €; cinco años (D) no es un plazo del artículo 78.
+EXP: <b>Teoría.</b> Las <i>sanciones</i> prescriben según su cuantía (art. 78 LOPDGDD): hasta 40.000 €, <i>1 año</i>; de 40.001 a 300.000 €, <i>2 años</i>; más de 300.000 €, <i>3 años</i>.
+
+<b>Resolución (→ B).</b> 60.000 € está en el tramo 40.001–300.000 € → 2 años.
+
+<ul><li><b>A:</b> un año es para las de hasta 40.000 €.</li><li><b>C:</b> tres años es para las superiores a 300.000 €.</li><li><b>D:</b> cinco años no es un plazo del artículo 78.</li></ul>
 
 ### 181
 Q: No disponer de registro de actividades cuando es obligatorio es una infracción:
@@ -55,8 +72,11 @@ B) leve.
 C) muy grave.
 D) inexistente desde el RGPD.
 ANS: A
-EXP: El artículo 73.n) la tipifica como grave (A).
-Leve (B) es tenerlo incompleto; no alcanza la categoría de muy grave (C); lo que desapareció con el RGPD es la inscripción de ficheros, no el registro interno (D).
+EXP: <b>Teoría.</b> El registro de actividades (art. 30 RGPD) es una obligación del responsable y del encargado. Su incumplimiento se gradúa: <i>no disponer</i> de él, <i>grave</i> (art. 73.n LOPDGDD); tenerlo <i>incompleto</i>, leve (74.l). Lo que desapareció con el RGPD fue la inscripción de ficheros, no el registro interno.
+
+<b>Por qué la A.</b> Grave, artículo 73.n).
+
+<ul><li><b>B:</b> leve es tenerlo incompleto.</li><li><b>C:</b> no llega a muy grave.</li><li><b>D:</b> el registro interno sigue siendo obligatorio.</li></ul>
 
 ### 182
 Q: Omitir por completo el deber de informar al afectado, frente a facilitar una información incompleta, se califica respectivamente como:
@@ -65,8 +85,11 @@ B) grave y leve.
 C) muy grave y muy grave.
 D) muy grave y leve.
 ANS: D
-EXP: La omisión total es muy grave (72.1.h) y la información incompleta, leve (74.a) (D).
-La (A) invierte la lógica; la (B) rebaja la omisión a grave; la (C) iguala ambos casos, que la ley distingue.
+EXP: <b>Teoría.</b> La LOPDGDD gradúa el incumplimiento del deber de informar: la <i>omisión total</i> es <i>muy grave</i> (art. 72.1.h), porque afecta a un derecho; la información <i>incompleta</i> es <i>leve</i> (art. 74.a), por ser un defecto formal.
+
+<b>Por qué la D.</b> Muy grave la omisión y leve la información incompleta.
+
+<ul><li><b>A:</b> invierte la lógica.</li><li><b>B:</b> rebaja la omisión a grave.</li><li><b>C:</b> iguala dos supuestos que la ley distingue.</li></ul>
 
 ### 183
 Q: Un investigador revierte deliberadamente la anonimización de un fichero para identificar a los participantes. ¿Cómo se califica?
@@ -75,8 +98,11 @@ B) Grave.
 C) Muy grave.
 D) Lícito si el fin es científico.
 ANS: C
-EXP: El artículo 72.1.p) la tipifica como muy grave (C).
-No es leve (A) ni grave (B), y el fin científico no autoriza a reidentificar (D): la disposición adicional 17.ª exige incluso un compromiso de no hacerlo.
+EXP: <b>Teoría.</b> Revertir deliberadamente la anonimización para reidentificar a los afectados es infracción <i>muy grave</i> (art. 72.1.p LOPDGDD). En investigación con datos seudonimizados, la DA 17.ª exige incluso un <i>compromiso expreso de no reidentificar</i>.
+
+<b>Por qué la C.</b> Muy grave, artículo 72.1.p).
+
+<ul><li><b>A:</b> no es leve.</li><li><b>B:</b> no es grave.</li><li><b>D:</b> el fin científico no autoriza reidentificar.</li></ul>
 
 ### 184
 Q: ¿A qué universidad NO se aplica el régimen especial del artículo 77 de la LO 3/2018?
@@ -85,8 +111,11 @@ B) A una universidad privada.
 C) A la Universitat Politècnica de València.
 D) A ninguna: se aplica a todas.
 ANS: B
-EXP: El artículo 77.1.i) menciona «las Universidades Públicas»; las privadas responden con multa (B).
-La Universitat de València (A) y la Politècnica (C) son públicas y quedan sujetas al régimen sin multas; la (D) ignora esa distinción.
+EXP: <b>Teoría.</b> El régimen especial del artículo 77 LOPDGDD (declaración de infracción y medidas, sin multa) se aplica a las entidades del 77.1, cuya letra i) menciona solo las <i>Universidades Públicas</i>. Las universidades privadas responden con el régimen general de multas.
+
+<b>Por qué la B.</b> Una universidad privada queda fuera del artículo 77.
+
+<ul><li><b>A:</b> la Universitat de València es pública.</li><li><b>C:</b> la Politècnica también.</li><li><b>D:</b> ignora la distinción entre públicas y privadas.</li></ul>
 
 ### 185
 Q: En el régimen del artículo 77, si la infracción es imputable a un directivo que desatendió informes técnicos, la resolución incluirá:
@@ -95,8 +124,11 @@ B) su cese inmediato.
 C) la inhabilitación para cargo público.
 D) una amonestación con denominación del cargo responsable, que se publicará en el boletín oficial correspondiente.
 ANS: D
-EXP: Es la previsión del artículo 77.3 para autoridades y directivos que no atendieron informes o recomendaciones (D).
-No cabe multa en este régimen (A); la Agencia no cesa (B) ni inhabilita (C): propone, en su caso, actuaciones disciplinarias.
+EXP: <b>Teoría.</b> Artículo 77.3 LOPDGDD: si la infracción es imputable a <i>autoridades o directivos</i> y consta que desatendieron informes técnicos o recomendaciones, la resolución incluye una <i>amonestación con denominación del cargo</i> responsable, que se publica en el boletín oficial correspondiente. La Agencia puede proponer actuaciones disciplinarias.
+
+<b>Por qué la D.</b> Amonestación nominal por cargo, publicada en boletín.
+
+<ul><li><b>A:</b> en este régimen no hay multa.</li><li><b>B:</b> la Agencia no cesa a nadie.</li><li><b>C:</b> tampoco inhabilita.</li></ul>
 
 ### 186
 Q: ¿A quién se comunican las actuaciones y resoluciones dictadas en el régimen del artículo 77?
@@ -105,8 +137,11 @@ B) Al Tribunal de Cuentas.
 C) Al Consejo de Universidades.
 D) A la Comisión Europea.
 ANS: A
-EXP: El artículo 77.5 ordena comunicarlas al Defensor del Pueblo o institución análoga (A), en la Comunitat Valenciana el Síndic de Greuges.
-El Tribunal de Cuentas (B), el Consejo de Universidades (C) y la Comisión Europea (D) no son destinatarios previstos.
+EXP: <b>Teoría.</b> Artículo 77.5 LOPDGDD: las actuaciones y resoluciones del régimen del artículo 77 se <i>comunican al Defensor del Pueblo</i> o, en su caso, a la institución análoga autonómica; en la Comunitat Valenciana, el Síndic de Greuges.
+
+<b>Por qué la A.</b> Defensor del Pueblo o institución análoga.
+
+<ul><li><b>B:</b> el Tribunal de Cuentas no es destinatario.</li><li><b>C:</b> el Consejo de Universidades tampoco.</li><li><b>D:</b> la Comisión Europea tampoco.</li></ul>
 
 ### 187
 Q: ¿Qué puede reclamar una persona perjudicada por una infracción cometida por una universidad pública que no es multada?
@@ -115,8 +150,11 @@ B) Que se multe al delegado de protección de datos.
 C) Una indemnización por daños y perjuicios.
 D) Que la multa se imponga al técnico responsable.
 ANS: C
-EXP: El artículo 82 del RGPD reconoce el derecho a indemnización, con independencia de que no proceda multa (C).
-La falta de multa no es impunidad (A); el delegado no está sujeto al régimen sancionador (B); la responsabilidad del personal sería, en su caso, disciplinaria, no una multa del RGPD (D).
+EXP: <b>Teoría.</b> Que no haya multa no supone impunidad. El artículo 82 RGPD reconoce a toda persona perjudicada por una infracción el <i>derecho a indemnización</i> por daños materiales o inmateriales, a cargo del responsable o encargado. Además, puede haber responsabilidad disciplinaria del personal.
+
+<b>Por qué la C.</b> Indemnización por daños y perjuicios.
+
+<ul><li><b>A:</b> no haber multa no es impunidad.</li><li><b>B:</b> el DPD no es sancionable.</li><li><b>D:</b> la responsabilidad del personal sería disciplinaria, no una multa.</li></ul>
 
 ### 188
 Q: Según el artículo 83 de la LO 3/2018, ¿en qué temarios deben incluirse materias de protección de datos y derechos digitales?
@@ -125,8 +163,11 @@ B) En los de cuerpos superiores y en aquellos en que se desempeñen habitualment
 C) En los de todas las oposiciones sin excepción.
 D) Solo en los de la Administración de Justicia.
 ANS: B
-EXP: Así lo dispone el apartado 4 del artículo 83 (B), lo que explica la presencia de este tema en el programa.
-No se limita a informática (A) ni a Justicia (D), pero tampoco se extiende a todas las pruebas sin distinción (C).
+EXP: <b>Teoría.</b> Artículo 83.4 LOPDGDD: los temarios de acceso a los <i>cuerpos superiores</i> de las Administraciones y a aquellos en que habitualmente se desempeñen <i>funciones con acceso a datos personales</i> deben incluir protección de datos y derechos digitales. Explica la presencia de este tema en el programa.
+
+<b>Por qué la B.</b> Cuerpos superiores y puestos con acceso a datos.
+
+<ul><li><b>A:</b> no se limita a informática.</li><li><b>C:</b> no se extiende a todas las oposiciones.</li><li><b>D:</b> no se limita a Justicia.</li></ul>
 
 ### 189
 Q: ¿Cuál es la diferencia entre los artículos 87 y 88 respecto de la intervención de los representantes de los trabajadores?
@@ -135,8 +176,11 @@ B) En el 87 tienen veto, y en el 88, no.
 C) En el 87 se les consulta después, y en el 88, nunca.
 D) En los criterios de uso de dispositivos participan; en la política de desconexión se les da audiencia previa.
 ANS: D
-EXP: El artículo 87 exige su participación en la elaboración de los criterios de uso; el 88, su audiencia previa para la política de desconexión (D).
-No es una mera información (A), ni existe un derecho de veto (B), ni la intervención es posterior o inexistente (C).
+EXP: <b>Teoría.</b> Intervención de los representantes en el Título X: en los <i>criterios de uso de dispositivos</i> (art. 87) <i>participan</i> en su elaboración; en la <i>política de desconexión</i> (art. 88) se les da <i>audiencia previa</i>. En videovigilancia y geolocalización (arts. 89–90) se les informa.
+
+<b>Por qué la D.</b> Participación en el 87, audiencia en el 88.
+
+<ul><li><b>A:</b> no es mera información.</li><li><b>B:</b> no hay derecho de veto.</li><li><b>C:</b> la intervención no es posterior ni inexistente.</li></ul>
 
 ### 190
 Q: ¿Qué información debe dar el empleador antes de implantar la geolocalización de sus empleados?
@@ -145,8 +189,11 @@ B) Ninguna, si el vehículo es de la empresa.
 C) Solo la autorización de la inspección de trabajo.
 D) El consentimiento escrito de cada persona.
 ANS: A
-EXP: El artículo 90 exige esa información previa a los trabajadores y empleados públicos y, en su caso, a sus representantes (A).
-La propiedad del vehículo no exime (B); no se requiere autorización de la inspección (C) ni consentimiento individual (D), porque la base es el control laboral dentro de su marco legal.
+EXP: <b>Teoría.</b> Artículo 90 LOPDGDD (<i>geolocalización</i>): el empleador puede tratar estos datos para el control laboral dentro de su marco legal, pero debe informar <i>previamente</i>, de forma expresa, clara e inequívoca, a los trabajadores y, en su caso, a sus representantes, sobre los dispositivos y sobre los derechos de acceso, rectificación, limitación y supresión.
+
+<b>Por qué la A.</b> Información previa sobre dispositivos y derechos.
+
+<ul><li><b>B:</b> la propiedad del vehículo no exime.</li><li><b>C:</b> no hace falta autorización de la inspección.</li><li><b>D:</b> la base es el control laboral, no el consentimiento.</li></ul>
 
 ### 191
 Q: ¿En qué consiste el derecho regulado en el artículo 86 de la LO 3/2018?
@@ -155,8 +202,11 @@ B) En exigir la neutralidad de los proveedores.
 C) En solicitar un aviso de actualización junto a una noticia que ya no refleja la situación actual y causa un perjuicio.
 D) En transmitir los contenidos de una red social a otra.
 ANS: C
-EXP: Es el derecho a la actualización de informaciones en medios digitales, en particular ante decisiones judiciales posteriores favorables (C).
-No se borra la noticia (A); la neutralidad (B) es el artículo 80; la portabilidad en redes sociales (D), el 95.
+EXP: <b>Teoría.</b> Artículo 86 LOPDGDD (<i>actualización de informaciones</i> en medios digitales): se puede pedir que se incluya un <i>aviso</i> junto a la noticia cuando esta no refleje la situación actual por circunstancias posteriores y cause un perjuicio, en especial tras decisiones judiciales favorables. La noticia no se borra.
+
+<b>Por qué la C.</b> Aviso de actualización junto a la noticia.
+
+<ul><li><b>A:</b> la noticia no se borra.</li><li><b>B:</b> la neutralidad es el artículo 80.</li><li><b>D:</b> la portabilidad en redes es el artículo 95.</li></ul>
 
 ### 192
 Q: Los datos que una persona facilitó a una red social siendo menor de edad se suprimen:
@@ -165,8 +215,11 @@ B) a simple solicitud.
 C) solo con autorización judicial.
 D) cuando cumple 18 años, de oficio.
 ANS: B
-EXP: El artículo 94 dispone que, si los datos se facilitaron durante la minoría de edad, basta la simple solicitud, los aportara ella misma o un tercero (B).
-No hay que probar un perjuicio (A) ni acudir al juez (C); la supresión no es automática al llegar a la mayoría de edad (D).
+EXP: <b>Teoría.</b> Artículo 94 LOPDGDD: los datos que la persona facilitó a redes sociales se suprimen a simple solicitud; los de terceros, si son inadecuados, inexactos, no pertinentes, no actualizados o excesivos. Pero si se facilitaron <i>durante la minoría de edad</i>, basta la <i>simple solicitud</i>, los aportara ella misma o un tercero.
+
+<b>Por qué la B.</b> Datos de la minoría de edad: simple solicitud.
+
+<ul><li><b>A:</b> no hay que probar perjuicio.</li><li><b>C:</b> no hace falta juez.</li><li><b>D:</b> la supresión no es de oficio.</li></ul>
 
 ### 193
 Q: ¿Qué permite el artículo 96 de la LO 3/2018, conocido como «testamento digital»?
@@ -175,8 +228,11 @@ B) Heredar el DNI electrónico.
 C) Suprimir todos los datos del fallecido en cualquier registro.
 D) Que familiares y herederos accedan a los contenidos del fallecido gestionados por prestadores de servicios y decidan su uso, destino o supresión.
 ANS: D
-EXP: Se refiere a los contenidos gestionados por prestadores de servicios de la sociedad de la información, salvo prohibición del fallecido o de una ley (D).
-No regula la forma de los testamentos (A) ni documentos de identidad (B); la supresión en cualquier tratamiento (C) se rige por el artículo 3, que es distinto.
+EXP: <b>Teoría.</b> Artículo 96 LOPDGDD (<i>testamento digital</i>): familiares y herederos pueden acceder a los <i>contenidos del fallecido gestionados por prestadores de servicios de la sociedad de la información</i> y decidir su uso, destino o supresión, salvo prohibición expresa del fallecido o de una ley. El artículo 3 regula, aparte, los datos personales del fallecido.
+
+<b>Por qué la D.</b> Acceso y decisión sobre los contenidos digitales.
+
+<ul><li><b>A:</b> no regula la forma del testamento.</li><li><b>B:</b> no trata de documentos de identidad.</li><li><b>C:</b> la supresión de datos personales es el artículo 3.</li></ul>
 
 ### 194
 Q: ¿Qué debe publicarse para identificar a una persona en la lista de admitidos de un proceso selectivo de la universidad?
@@ -185,8 +241,11 @@ B) Nombre, apellidos y DNI completo.
 C) Solo el DNI completo.
 D) Solo las iniciales.
 ANS: A
-EXP: Es la publicación de un acto administrativo: disposición adicional séptima, nombre y apellidos con cuatro cifras (A).
-El nombre junto con el documento completo (B) está prohibido en todo caso; el documento completo sin nombre (C) es la regla de la notificación por anuncios; las iniciales (D) no identifican suficientemente.
+EXP: <b>Teoría.</b> DA 7.ª LOPDGDD: al <i>publicar un acto administrativo</i> (como una lista de admitidos) se identifica a la persona con <i>nombre, apellidos y cuatro cifras</i> del documento; nunca nombre con número completo. En la notificación por anuncios se usa solo el número completo.
+
+<b>Por qué la A.</b> Lista de admitidos = publicación de un acto.
+
+<ul><li><b>B:</b> nombre y documento completo juntos están prohibidos.</li><li><b>C:</b> el número completo solo es la regla de los anuncios.</li><li><b>D:</b> las iniciales no identifican suficientemente.</li></ul>
 
 ### 195
 Q: En un DNI de ocho cifras, ¿qué posiciones se muestran según la orientación de la Agencia?
@@ -195,8 +254,11 @@ B) De la quinta a la octava.
 C) De la cuarta a la séptima.
 D) Las pares.
 ANS: C
-EXP: Se muestran la cuarta, la quinta, la sexta y la séptima, para que todas las administraciones publiquen las mismas y no pueda reconstruirse el número (C).
-Las opciones (A), (B) y (D) proponen otras posiciones; si cada entidad eligiera las suyas, el cruce de boletines revelaría el documento completo.
+EXP: <b>Teoría.</b> Criterio común de la Agencia para la DA 7.ª: mostrar las cifras de las <i>posiciones cuarta a séptima</i> (***4567**). Si cada Administración eligiera posiciones distintas, cruzando boletines podría reconstruirse el documento completo.
+
+<b>Por qué la C.</b> De la cuarta a la séptima.
+
+<ul><li><b>A:</b> no son las primeras.</li><li><b>B:</b> no son las últimas.</li><li><b>D:</b> no son las pares.</li></ul>
 
 ### 196
 Q: ¿Qué forma de difundir los resultados de una asignatura se ajusta al artículo 25.5 del Estatuto del Estudiantado Universitario de 2026?
@@ -205,8 +267,11 @@ B) Cada estudiante ve su nota, y se publican la media y la distribución del gru
 C) Lista con nota y cuatro cifras del DNI en el aula virtual.
 D) Correo a todo el grupo con las notas de todos.
 ANS: B
-EXP: Cada estudiante conoce únicamente su calificación, sin perjuicio de publicar resultados agregados anonimizados (B).
-Las listas nominativas (A) y los correos colectivos (D) permiten conocer las notas ajenas; las cuatro cifras (C) no anonimizan dentro del grupo.
+EXP: <b>Teoría.</b> Artículo 25.5 del Estatuto del Estudiantado (RD 855/2026): cada estudiante conoce <i>únicamente su propia calificación</i>, sin perjuicio de publicar <i>resultados agregados anonimizados</i> (media, distribución, tasa de éxito). Las cuatro cifras del DNI identifican, no anonimizan.
+
+<b>Por qué la B.</b> Nota individual a cada uno y agregados anonimizados para el grupo.
+
+<ul><li><b>A:</b> la lista nominativa revela notas ajenas.</li><li><b>C:</b> las cuatro cifras no anonimizan dentro del grupo.</li><li><b>D:</b> el correo colectivo revela notas ajenas.</li></ul>
 
 ### 197
 Q: Un fichero de encuesta se considera 5-anónimo cuando:
@@ -215,8 +280,11 @@ B) lo han respondido cinco personas.
 C) se han eliminado cinco identificadores.
 D) cada combinación de características conocidas aparece al menos en cinco personas.
 ANS: D
-EXP: La k-anonimidad mide el tamaño mínimo de los grupos indistinguibles; con k = 5, cada combinación la comparten al menos cinco personas (D).
-No cuenta variables (A), ni el total de respuestas (B), ni los identificadores eliminados (C).
+EXP: <b>Teoría.</b> <i>k-anonimidad</i>: un fichero es k-anónimo si cada combinación de cuasi-identificadores (características conocidas: sexo, edad, titulación…) la comparten <i>al menos k personas</i>. Así nadie puede ser distinguido dentro de su grupo. Mide el tamaño mínimo de los grupos indistinguibles.
+
+<b>Por qué la D.</b> Con k = 5, cada combinación aparece en al menos cinco personas.
+
+<ul><li><b>A:</b> no cuenta variables.</li><li><b>B:</b> no cuenta el total de respuestas.</li><li><b>C:</b> no cuenta identificadores eliminados.</li></ul>
 
 ### 198
 Q: Una tabla publica 10 mujeres con media 4,2 y el total de 12 personas con media 4,0, y oculta la media de los 2 hombres. ¿Qué media se deduce para ellos?
@@ -225,8 +293,13 @@ B) 3,8.
 C) 2,0.
 D) No puede deducirse.
 ANS: A
-EXP: 12 × 4,0 − 10 × 4,2 = 48 − 42 = 6; repartido entre 2 hombres, la media es 3,0 (A). Por eso hace falta la supresión secundaria.
-3,8 (B) supone que la media general es la semisuma de las dos; 2,0 (C) divide mal la diferencia; el cálculo muestra que sí puede deducirse (D).
+EXP: <b>Teoría.</b> Si se publican el total y todas las celdas menos una, la oculta se despeja por diferencia de <i>sumas</i> (\( \text{suma} = n\cdot\bar x \)). Por eso se necesita una supresión secundaria.
+
+<b>Resolución paso a paso (→ A).</b>
+
+<ol><li>Suma total: \( 12\cdot4{,}0 = 48 \).</li><li>Suma de las mujeres: \( 10\cdot4{,}2 = 42 \).</li><li>Suma de los hombres: \( 48-42 = 6 \).</li><li>Media de los hombres: \( 6/2 = 3{,}0 \).</li></ol>
+
+<ul><li><b>B:</b> trata la media general como semisuma de las dos medias.</li><li><b>C:</b> no divide la diferencia entre los 2 hombres.</li><li><b>D:</b> el cálculo demuestra que sí se puede deducir.</li></ul>
 
 ### 199
 Q: Un grupo de investigación solicita microdatos académicos para un estudio. ¿Qué opción es preferente?
@@ -235,8 +308,11 @@ B) Denegarlos siempre.
 C) Entregarlos anonimizados o, si no es posible, seudonimizados y con garantías.
 D) Exigir el consentimiento individual en todo caso.
 ANS: C
-EXP: El fin de investigación es compatible con el inicial, pero con las garantías del artículo 89: anonimizar o, en su defecto, seudonimizar (C).
-Entregar identificadores innecesarios (A) vulnera la minimización; la denegación sistemática (B) y el consentimiento en todo caso (D) ignoran esa compatibilidad.
+EXP: <b>Teoría.</b> El uso ulterior con fines de investigación es compatible con la finalidad inicial (art. 5.1.b RGPD), pero con las garantías del artículo 89: <i>minimización</i>, y preferiblemente <i>anonimización</i>; si no es posible, <i>seudonimización</i> con medidas (separación técnica, compromiso de no reidentificar).
+
+<b>Por qué la C.</b> Anonimizados o, en su defecto, seudonimizados con garantías.
+
+<ul><li><b>A:</b> nombre y DNI son innecesarios: vulnera la minimización.</li><li><b>B:</b> la denegación sistemática ignora la compatibilidad.</li><li><b>D:</b> no se exige siempre consentimiento.</li></ul>
 
 ### 200
 Q: ¿Cuál es el plazo de conservación que figura en el registro de actividades de la UV para el tratamiento de la Unitat de Qualitat, y qué destinatarios prevé?
@@ -245,5 +321,8 @@ B) Duración indefinida; personal de administración y profesorado implicados en
 C) Cinco años; la Agencia Española de Protección de Datos.
 D) Seis años; cualquier persona, al ser información pública.
 ANS: B
-EXP: La ficha publicada recoge duración indefinida, esos destinatarios internos, ninguna transferencia internacional prevista y seguridad conforme al ENS (B).
-No figuran empresas (A) ni la Agencia (C) como destinatarias, y los datos identificados no son de acceso público (D); los plazos de esas opciones tampoco son los del registro.
+EXP: <b>Teoría.</b> La ficha del registro de actividades de la UV para la Unitat de Qualitat recoge: base 6.1.e RGPD + art. 8 LOPDGDD; <i>conservación indefinida</i>; destinatarios internos, el <i>personal de administración y el profesorado implicados en procesos de calidad y evaluación</i>; sin transferencias internacionales; seguridad conforme al ENS.
+
+<b>Por qué la B.</b> Duración indefinida y destinatarios internos.
+
+<ul><li><b>A:</b> no figuran empresas ni un año.</li><li><b>C:</b> la Agencia no es destinataria.</li><li><b>D:</b> los datos identificados no son públicos.</li></ul>

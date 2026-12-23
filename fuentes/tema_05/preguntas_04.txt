@@ -5,9 +5,11 @@ B) Su valor DEFAULT y, si no lo tiene, NULL.
 C) Una cadena vacía.
 D) El valor de la fila anterior.
 ANS: B
-EXP: Se aplica el valor por defecto o, si no existe, NULL (B). Si la columna es NOT NULL y no tiene DEFAULT, la inserción falla.
+EXP: <b>Teoría.</b> En INSERT INTO t (col1, col2) VALUES (…), las columnas no mencionadas toman su <i>DEFAULT</i> y, si no lo tienen, <i>NULL</i>. En rigor, DEFAULT no es una restricción sino una cláusula de columna. Si falta una columna NOT NULL sin DEFAULT, la sentencia falla.
 
-La A y la C inventan valores que el gestor no asigna por su cuenta. La D supone un orden entre filas que no existe en una tabla.
+<b>Por qué la B.</b> Toma el DEFAULT y, si no lo hay, NULL.
+
+<ul><li><b>A:</b> el gestor no pone 0 por su cuenta.</li><li><b>C:</b> tampoco pone una cadena vacía.</li><li><b>D:</b> las filas de una tabla no tienen orden.</li></ul>
 
 ### 77
 Q: ¿Qué sentencia copia en la tabla historico los estudiantes nacidos antes de 2000?
@@ -16,9 +18,11 @@ B) <code>INSERT INTO historico VALUES SELECT * FROM estudiante WHERE f_nac &lt; 
 C) <code>UPDATE historico SELECT * FROM estudiante</code>
 D) <code>COPY estudiante INTO historico WHERE f_nac &lt; DATE '2000-01-01'</code>
 ANS: A
-EXP: INSERT admite una consulta como origen de las filas, sin la palabra VALUES (A).
+EXP: <b>Teoría.</b> INSERT tiene dos formas. <i>INSERT INTO t VALUES (…)</i> lleva valores literales. <i>INSERT INTO t [(columnas)] SELECT …</i> copia filas de otra consulta y <i>no lleva VALUES</i>. La tabla de destino debe existir y las columnas deben corresponderse.
 
-La B mezcla las dos formas: VALUES va con una lista de valores, no con un SELECT. La C usa una sentencia que modifica filas existentes. La D no es SQL estándar. La tabla de destino debe existir.
+<b>Por qué la A.</b> INSERT … SELECT con el filtro en el WHERE.
+
+<ul><li><b>B:</b> mezcla VALUES con SELECT.</li><li><b>C:</b> UPDATE modifica filas que ya existen.</li><li><b>D:</b> no es SQL estándar.</li></ul>
 
 ### 78
 Q: ¿Qué hace <code>UPDATE matricula SET nota = 5;</code>?
@@ -27,9 +31,11 @@ B) Da un error de sintaxis.
 C) Cambia solo las notas nulas.
 D) Pone un 5 en todas las filas de la tabla.
 ANS: D
-EXP: Sin WHERE, la modificación afecta a toda la tabla (D). La sentencia es válida y el gestor no avisa.
+EXP: <b>Teoría.</b> <i>UPDATE t SET col = valor [WHERE …]</i>. <i>Sin WHERE, UPDATE y DELETE afectan a toda la tabla</i>. La sentencia es válida y el gestor no avisa. Por prudencia, conviene probar antes la condición con un SELECT.
 
-La A y la B suponen que el WHERE es obligatorio. La C requeriría <code>WHERE nota IS NULL</code>. La precaución habitual es probar antes la condición con un SELECT.
+<b>Por qué la D.</b> Sin WHERE, todas las filas pasan a tener nota 5.
+
+<ul><li><b>A:</b> el WHERE es opcional.</li><li><b>B:</b> no hay error de sintaxis.</li><li><b>C:</b> exigiría WHERE nota IS NULL.</li></ul>
 
 ### 79
 Q: ¿Cómo se borra la nota de una matrícula sin eliminar la matrícula?
@@ -38,9 +44,11 @@ B) <code>DROP nota FROM matricula WHERE …</code>
 C) <code>UPDATE matricula SET nota = NULL WHERE …</code>
 D) <code>UPDATE matricula SET nota IS NULL WHERE …</code>
 ANS: C
-EXP: Vaciar una columna es modificar su valor, y en SET el signo = es una asignación (C).
+EXP: <b>Teoría.</b> «Borrar» un valor sin borrar la fila es una <i>modificación</i>: UPDATE … SET col = NULL. En el SET, el signo «=» es una <i>asignación</i>. IS NULL solo sirve para preguntar en una condición. DELETE elimina filas completas y DROP elimina objetos del esquema.
 
-La A elimina filas completas y, además, no admite nombres de columna. La B mezcla DDL y DML. La D usa IS NULL, que sirve para preguntar en una condición, no para asignar.
+<b>Por qué la C.</b> SET nota = NULL, con el WHERE de esa matrícula.
+
+<ul><li><b>A:</b> DELETE no admite columnas.</li><li><b>B:</b> DROP es DDL.</li><li><b>D:</b> IS NULL no asigna.</li></ul>
 
 ### 80
 Q: ¿Qué sentencia borra las filas de una tabla que cumplen una condición?
@@ -49,9 +57,11 @@ B) DELETE FROM … WHERE.
 C) TRUNCATE TABLE … WHERE.
 D) ALTER TABLE … DROP.
 ANS: B
-EXP: DELETE es la única de las tres sentencias de borrado que admite WHERE (B).
+EXP: <b>Teoría.</b> Hay tres formas de borrar. <i>DELETE FROM t WHERE …</i> es DML: borra las filas elegidas y activa los disparadores. <i>TRUNCATE TABLE t</i> es DDL: vacía toda la tabla, conserva la estructura y no admite WHERE. <i>DROP TABLE t</i> elimina la tabla completa. Es una pregunta segura de examen.
 
-La A elimina la tabla completa. La C vacía la tabla, sin posibilidad de elegir filas. La D elimina una columna o una restricción. La comparación DELETE, TRUNCATE y DROP es una de las más preguntadas.
+<b>Por qué la B.</b> Solo DELETE admite WHERE.
+
+<ul><li><b>A:</b> elimina la tabla entera.</li><li><b>C:</b> TRUNCATE no tiene WHERE.</li><li><b>D:</b> elimina una columna o una restricción.</li></ul>
 
 ### 81
 Q: ¿Qué hace la sentencia MERGE?
@@ -60,9 +70,11 @@ B) Une los resultados de dos consultas.
 C) Fusiona dos columnas en una.
 D) Combina dos tablas en una vista.
 ANS: A
-EXP: MERGE, con WHEN MATCHED y WHEN NOT MATCHED, actualiza o inserta en una sola sentencia (A).
+EXP: <b>Teoría.</b> <i>MERGE</i> (SQL:2003) compara una tabla de destino con un origen. Las filas que coinciden (WHEN MATCHED) se modifican y las que no (WHEN NOT MATCHED) se insertan. Se le llama <i>upsert</i> y es habitual en las cargas periódicas de un almacén de datos.
 
-La B corresponde a UNION. La C, a una concatenación. La D, a CREATE VIEW con un JOIN. Es habitual en la carga periódica de un almacén de datos.
+<b>Por qué la A.</b> Actualiza o inserta en una sola sentencia.
+
+<ul><li><b>B:</b> es UNION.</li><li><b>C:</b> es una concatenación.</li><li><b>D:</b> es CREATE VIEW.</li></ul>
 
 ### 82
 Q: ¿Qué es un disparador (trigger)?
@@ -71,9 +83,11 @@ B) Una consulta guardada con nombre.
 C) Una copia de seguridad programada.
 D) Código que se ejecuta automáticamente ante un evento sobre una tabla.
 ANS: D
-EXP: Se activa solo al insertar, modificar o borrar filas (D), y sirve, por ejemplo, para registrar una auditoría.
+EXP: <b>Teoría.</b> Un <i>disparador</i> (trigger) es código que el SGBD ejecuta <i>automáticamente</i> ante un evento (INSERT, UPDATE o DELETE) sobre una tabla, antes (BEFORE), después (AFTER) o en lugar (INSTEAD OF) de la operación. Sirve para auditorías y reglas que no caben en un CHECK. Un procedimiento almacenado, en cambio, se llama con CALL.
 
-La A define un procedimiento almacenado. La B, una vista. La C es una tarea de administración. La diferencia clave entre procedimiento y disparador es quién inicia la ejecución.
+<b>Por qué la D.</b> Se ejecuta solo ante el evento.
+
+<ul><li><b>A:</b> describe un procedimiento almacenado.</li><li><b>B:</b> describe una vista.</li><li><b>C:</b> es una tarea de administración.</li></ul>
 
 ### 83
 Q: ¿Qué contiene la tabla t, inicialmente vacía, después de ejecutar estas sentencias?
@@ -89,9 +103,13 @@ B) Solo 3.
 C) 1 y 3.
 D) Está vacía.
 ANS: C
-EXP: Volver al punto de guardado deshace solo el 2; la transacción sigue abierta, se inserta el 3 y se confirma (C).
+EXP: <b>Teoría.</b> <i>SAVEPOINT</i> marca un punto intermedio en la transacción. <i>ROLLBACK TO SAVEPOINT</i> deshace solo lo posterior a ese punto, y <i>la transacción sigue abierta</i>. COMMIT confirma lo que queda.
 
-La A ignora el ROLLBACK. La B supone que se deshace toda la transacción. La D, que el ROLLBACK la cierra y anula lo demás.
+<b>Resolución paso a paso (→ C).</b>
+
+<ol><li>Se inserta el 1 y se marca el punto a.</li><li>Se inserta el 2, que es posterior a a.</li><li>ROLLBACK TO a deshace el 2.</li><li>Se inserta el 3 y COMMIT confirma: quedan 1 y 3.</li></ol>
+
+<ul><li><b>A:</b> ignora el ROLLBACK TO.</li><li><b>B:</b> lo trata como un ROLLBACK completo.</li><li><b>D:</b> supone que se deshace todo.</li></ul>
 
 ### 84
 Q: ¿Qué efecto tiene un ROLLBACK ejecutado justo después de un COMMIT?
@@ -100,9 +118,11 @@ B) Ninguno sobre los cambios ya confirmados.
 C) Borra la tabla.
 D) Repite la transacción.
 ANS: B
-EXP: COMMIT cierra la transacción y sus cambios son permanentes; ROLLBACK solo actúa sobre la que esté en curso (B).
+EXP: <b>Teoría.</b> <i>COMMIT</i> confirma la transacción: sus cambios son permanentes y visibles para los demás. <i>ROLLBACK</i> solo deshace la transacción <i>en curso</i>. Después de un COMMIT, ROLLBACK ya no puede deshacer esos cambios; para revertirlos haría falta otra modificación.
 
-La A contradice la durabilidad. La C confunde ROLLBACK con DROP. La D no existe como operación de SQL. Para volver atrás habría que ejecutar otra modificación o recuperar una copia.
+<b>Por qué la B.</b> No hay nada pendiente que deshacer.
+
+<ul><li><b>A:</b> contradice la durabilidad.</li><li><b>C:</b> confunde ROLLBACK con DROP.</li><li><b>D:</b> no existe esa operación.</li></ul>
 
 ### 85
 Q: ¿Qué nivel de aislamiento permite leer datos que otra transacción todavía no ha confirmado?
@@ -111,9 +131,15 @@ B) READ COMMITTED.
 C) REPEATABLE READ.
 D) SERIALIZABLE.
 ANS: A
-EXP: READ UNCOMMITTED admite la lectura sucia (A).
+EXP: <b>Teoría.</b> Cada nivel de aislamiento impide más anomalías que el anterior.
+READ UNCOMMITTED las permite todas, incluida la <i>lectura sucia</i>.
+READ COMMITTED impide la lectura sucia.
+REPEATABLE READ impide además la no repetible.
+SERIALIZABLE impide también los fantasmas.
 
-La B ya la impide, aunque permite lecturas no repetibles y fantasmas. La C impide además las no repetibles. La D evita las tres anomalías. El propio nombre lo indica: «leer lo no confirmado».
+<b>Por qué la A.</b> READ UNCOMMITTED: «leer lo no confirmado».
+
+<ul><li><b>B:</b> ya impide la lectura sucia.</li><li><b>C:</b> también la impide.</li><li><b>D:</b> no permite ninguna anomalía.</li></ul>
 
 ### 86
 Q: ¿Cuál es la sintaxis correcta para conceder permiso de consulta sobre la tabla encuesta a la usuaria nuria?
@@ -122,9 +148,11 @@ B) <code>GRANT SELECT TO nuria FROM encuesta;</code>
 C) <code>ALLOW SELECT ON encuesta TO nuria;</code>
 D) <code>GRANT SELECT ON encuesta TO nuria;</code>
 ANS: D
-EXP: El orden es GRANT privilegio ON objeto TO usuario (D). Para retirarlo: REVOKE … ON … FROM.
+EXP: <b>Teoría.</b> La sintaxis DCL es <i>GRANT privilegios ON objeto TO usuario_o_rol</i> y <i>REVOKE privilegios ON objeto FROM usuario_o_rol</i>. Se concede TO, «a», y se retira FROM, «de».
 
-La A altera el orden. La B usa FROM, propio de REVOKE. La C emplea un verbo que no existe en SQL. Las preposiciones son la pista: se concede «a» (TO) y se retira «de» (FROM).
+<b>Por qué la D.</b> GRANT SELECT ON encuesta TO nuria.
+
+<ul><li><b>A:</b> altera el orden.</li><li><b>B:</b> usa FROM, que es de REVOKE.</li><li><b>C:</b> ALLOW no existe en SQL.</li></ul>
 
 ### 87
 Q: ¿Qué permite la opción WITH GRANT OPTION?
@@ -133,9 +161,11 @@ B) Que el privilegio caduque.
 C) Que quien recibe el privilegio pueda concederlo a otros.
 D) Que se puedan modificar los datos de una vista.
 ANS: C
-EXP: Autoriza al receptor a propagar el privilegio (C).
+EXP: <b>Teoría.</b> Con <i>WITH GRANT OPTION</i>, quien recibe el privilegio <i>puede a su vez concederlo</i>. Para los roles, la opción equivalente es WITH ADMIN OPTION. REVOKE … CASCADE retira también lo que esa persona hubiera concedido. No hay que confundirla con WITH CHECK OPTION, que es de las vistas.
 
-La A se consigue con ALL PRIVILEGES. La B no existe en esa sentencia. La D tiene que ver con las vistas actualizables. No debe confundirse con WITH CHECK OPTION, que se aplica a las vistas.
+<b>Por qué la C.</b> Permite propagar el privilegio.
+
+<ul><li><b>A:</b> eso es ALL PRIVILEGES.</li><li><b>B:</b> GRANT no tiene caducidad.</li><li><b>D:</b> se confunde con las vistas y WITH CHECK OPTION.</li></ul>
 
 ### 88
 Q: ¿Qué ventaja tiene usar roles en la gestión de permisos?
@@ -144,9 +174,11 @@ B) Hacen innecesarias las contraseñas.
 C) Cifran los datos.
 D) Aceleran las consultas.
 ANS: A
-EXP: Un cambio en los privilegios del rol afecta a todas las personas que lo tienen (A).
+EXP: <b>Teoría.</b> Un <i>rol</i> (CREATE ROLE, SQL:1999) es un conjunto de privilegios con nombre. Se conceden los privilegios al rol y el rol a las personas según su puesto (GRANT analista TO nuria). Un cambio en el rol afecta a todas. Junto con las vistas, aplica el <i>mínimo privilegio</i>.
 
-La B, la C y la D atribuyen a los roles funciones ajenas: la autenticación, el cifrado y el rendimiento se resuelven con otros medios. Los roles se incorporaron al estándar en SQL:1999.
+<b>Por qué la A.</b> Simplifica la administración.
+
+<ul><li><b>B:</b> la autenticación es otra cosa.</li><li><b>C:</b> el cifrado no es función de los roles.</li><li><b>D:</b> el rendimiento tampoco.</li></ul>
 
 ### 89
 Q: ¿Cómo se escribe en el SQL de Access una condición sobre la fecha 9 de noviembre de 2026?
@@ -155,9 +187,11 @@ B) <code>fecha = #11/09/2026#</code>
 C) <code>fecha = DATE '2026-11-09'</code>
 D) <code>fecha = "9/11/2026"</code>
 ANS: B
-EXP: En la vista SQL de Access, las fechas van entre almohadillas y en orden mes/día/año (B).
+EXP: <b>Teoría.</b> Hay que conocer las particularidades del SQL de Access. Las <i>fechas</i> se escriben <i>entre almohadillas y en orden mes/día/año</i>: #11/09/2026#. Los comodines de LIKE son * y ?. Usa TOP, IIf y Nz. El estándar escribe la fecha como DATE '2026-11-09'.
 
-La A y la D son cadenas de texto. La C es el literal del SQL estándar, que Access no admite. En la cuadrícula de diseño, en cambio, se usa el formato regional del equipo.
+<b>Por qué la B.</b> #mes/día/año#.
+
+<ul><li><b>A:</b> es un texto.</li><li><b>C:</b> es el literal estándar, que no es el de Access.</li><li><b>D:</b> también es un texto.</li></ul>
 
 ### 90
 Q: ¿Cuál de estas características NO ofrece el SQL de Access?
@@ -166,9 +200,11 @@ B) LEFT JOIN.
 C) TRANSFORM … PIVOT.
 D) FULL JOIN.
 ANS: D
-EXP: Access no tiene FULL JOIN; se simula uniendo un LEFT JOIN y un RIGHT JOIN con UNION (D).
+EXP: <b>Teoría.</b> Diferencias del dialecto de Access: TOP n para limitar filas, &amp; para concatenar, Nz, IIf, fechas entre # y TRANSFORM … PIVOT para las consultas de referencias cruzadas. <i>No tiene FULL JOIN</i> (ni EXCEPT). El FULL JOIN se simula con UNION de un LEFT y un RIGHT JOIN.
 
-La A limita el número de filas e incluye los empates. La B está disponible, igual que RIGHT JOIN. La C es una sentencia propia de Access para las consultas de referencias cruzadas.
+<b>Por qué la D.</b> FULL JOIN.
+
+<ul><li><b>A:</b> TOP es propio de Access.</li><li><b>B:</b> LEFT JOIN sí está disponible.</li><li><b>C:</b> es la sintaxis de las referencias cruzadas.</li></ul>
 
 ### 91
 Q: ¿Qué condición aprovecha mejor un índice sobre la columna <code>f_nac</code>?
@@ -177,9 +213,11 @@ B) <code>CAST(f_nac AS VARCHAR(10)) LIKE '2004%'</code>
 C) <code>f_nac BETWEEN DATE '2004-01-01' AND DATE '2004-12-31'</code>
 D) <code>COALESCE(f_nac, DATE '1900-01-01') >= DATE '2004-01-01'</code>
 ANS: C
-EXP: La columna aparece sola, sin transformar, y el índice ordenado localiza directamente el intervalo (C).
+EXP: <b>Teoría.</b> Una condición es <i>sargable</i> cuando la columna aparece <i>sin transformar</i> y el gestor puede usar su índice ordenado. Aplicar una función a la columna indexada, como EXTRACT o CAST, suele impedir usar el índice, porque obliga a calcularla fila a fila. El índice es transparente y es el optimizador quien decide usarlo.
 
-La A, la B y la D aplican una función a la columna, y el gestor, en general, tiene que calcularla fila a fila. Además, la D no equivale al año 2004, porque incluye todos los posteriores.
+<b>Por qué la C.</b> f_nac aparece sola, con un intervalo de fechas.
+
+<ul><li><b>A:</b> aplica EXTRACT a la columna.</li><li><b>B:</b> aplica CAST a la columna.</li><li><b>D:</b> aplica COALESCE y además incluye los años posteriores.</li></ul>
 
 ### 92
 Q: Una aplicación concatena lo que escribe el usuario en una consulta. Si alguien escribe <code>' OR '1'='1</code>, se trata de:
@@ -188,9 +226,11 @@ B) Un interbloqueo.
 C) Un error de sintaxis sin consecuencias.
 D) Una lectura sucia.
 ANS: A
-EXP: El texto introducido modifica la consulta y hace que la condición sea siempre verdadera: inyección SQL (A).
+EXP: <b>Teoría.</b> La <i>inyección SQL</i> se produce cuando la aplicación <i>construye la sentencia concatenando texto</i> del usuario y este introduce código SQL. Con ' OR '1'='1, el WHERE pasa a ser email = '' OR '1'='1, que siempre es verdadero, y la consulta devuelve todas las filas.
 
-La B y la D son problemas de concurrencia entre transacciones. La C subestima el efecto: la sentencia resultante es válida y puede devolver todos los registros.
+<b>Por qué la A.</b> Es el ejemplo clásico de inyección.
+
+<ul><li><b>B:</b> es un problema de concurrencia.</li><li><b>C:</b> la sentencia resultante es válida y peligrosa.</li><li><b>D:</b> es una anomalía de aislamiento.</li></ul>
 
 ### 93
 Q: ¿Cuál es la principal defensa frente a la inyección SQL?
@@ -199,9 +239,16 @@ B) Exigir contraseñas largas a los usuarios.
 C) Crear índices en todas las columnas.
 D) Usar consultas parametrizadas.
 ANS: D
-EXP: Los parámetros viajan separados del texto de la sentencia y se tratan siempre como datos (D).
+EXP: <b>Teoría.</b> Defensas contra la inyección, por orden de importancia:
+1. <i>Consultas parametrizadas</i> (sentencias preparadas): el texto SQL es fijo y los valores viajan aparte, como datos (WHERE email = ?).
+2. Validar las entradas.
+3. Mínimo privilegio.
+4. No mostrar los errores internos.
+El cifrado o una contraseña robusta no la evitan.
 
-La A protege los datos en tránsito, no la construcción de la consulta. La B mejora la autenticación, pero la sentencia la ejecuta la propia aplicación. La C afecta al rendimiento. Se completa con la validación y el mínimo privilegio.
+<b>Por qué la D.</b> Los parámetros nunca se interpretan como código.
+
+<ul><li><b>A:</b> HTTPS protege el transporte.</li><li><b>B:</b> la sentencia la ejecuta la aplicación ya autenticada.</li><li><b>C:</b> los índices afectan al rendimiento.</li></ul>
 
 ### 94
 Q: ¿Qué calcula la siguiente expresión sobre las matrículas de una asignatura?
@@ -211,9 +258,14 @@ B) El porcentaje de aprobados sobre los presentados.
 C) La nota media.
 D) El porcentaje de no presentados.
 ANS: B
-EXP: El numerador cuenta los aprobados y COUNT(nota), las matrículas con nota, es decir, los presentados (B).
+EXP: <b>Teoría.</b> Indicadores con SUM(CASE …). El número de aprobados es SUM(CASE WHEN nota &gt;= 5 THEN 1 ELSE 0 END). Hay dos tasas:
+<i>Éxito</i> = aprobados / <i>presentados</i>, que es COUNT(nota).
+<i>Rendimiento</i> = aprobados / <i>matriculados</i>, que es COUNT(*).
+Se multiplica por 100.0 para evitar la división entera.
 
-La A usaría COUNT(*) en el denominador. La C sería AVG(nota). La D necesitaría contar los nulos: COUNT(*) − COUNT(nota). Se multiplica por 100.0 para evitar la división entera.
+<b>Por qué la B.</b> El denominador COUNT(nota) cuenta solo los presentados.
+
+<ul><li><b>A:</b> exigiría COUNT(*).</li><li><b>C:</b> sería AVG(nota).</li><li><b>D:</b> exigiría COUNT(*) − COUNT(nota).</li></ul>
 
 ### 95
 Q: ¿Qué ocurre al ejecutar <code>DELETE FROM titulacion WHERE id_tit = 1</code> si la titulación tiene estudiantes y la clave ajena es ON DELETE SET NULL?
@@ -222,9 +274,15 @@ B) Se borran también los estudiantes.
 C) Se borra la titulación y sus estudiantes quedan con id_tit nulo.
 D) Se borra la titulación y los estudiantes mantienen el valor 1.
 ANS: C
-EXP: SET NULL desvincula las filas hijas sin borrarlas (C); la columna debe admitir nulos.
+EXP: <b>Teoría.</b> Acciones referenciales al borrar un padre con hijas:
+<i>NO ACTION</i> (por defecto) y RESTRICT rechazan el borrado.
+<i>CASCADE</i> borra también las hijas.
+<i>SET NULL</i> pone a NULL la clave ajena de las hijas, que debe admitir nulos.
+SET DEFAULT les asigna su valor por defecto.
 
-La A corresponde a NO ACTION o RESTRICT. La B, a CASCADE. La D dejaría referencias a una fila inexistente, justo lo que la integridad referencial impide.
+<b>Por qué la C.</b> Se borra el padre y los estudiantes quedan con id_tit nulo.
+
+<ul><li><b>A:</b> es NO ACTION o RESTRICT.</li><li><b>B:</b> es CASCADE.</li><li><b>D:</b> violaría la integridad referencial.</li></ul>
 
 ### 96
 Q: ¿Cuántas filas devuelve la consulta si <code>id_tit</code> vale 1, 1, 2, 2, 3, 3 y NULL en siete estudiantes?
@@ -234,9 +292,11 @@ B) 5.
 C) 2.
 D) 7.
 ANS: A
-EXP: Cumplen la condición los de las titulaciones 2 y 3: cuatro filas. Para el nulo, <code>NULL &lt;> 1</code> es desconocido (A).
+EXP: <b>Teoría.</b> Con id_tit nulo, id_tit &lt;&gt; 1 da <i>desconocido</i> y la fila no pasa el WHERE. Una condición y su contraria no suman el total: las filas nulas no aparecen en ninguna de las dos. Para incluirlas hay que añadir OR id_tit IS NULL.
 
-La B incluye a quien no tiene titulación, que es la respuesta intuitiva y errónea; para incorporarla habría que añadir <code>OR id_tit IS NULL</code>. La C cuenta las que valen 1. La D ignora el filtro.
+<b>Resolución (→ A).</b> Valen distinto de 1 los dos 2 y los dos 3: 4 filas. El NULL queda fuera.
+
+<ul><li><b>B:</b> cuenta el nulo.</li><li><b>C:</b> son las filas con id_tit = 1.</li><li><b>D:</b> ignora el filtro.</li></ul>
 
 ### 97
 Q: Se quiere que una persona analista consulte la tabla estudiante sin ver el correo ni la fecha de nacimiento. La solución más adecuada es:
@@ -245,9 +305,11 @@ B) Borrar esas columnas.
 C) Concederle UPDATE sobre la tabla.
 D) Crear una vista sin esas columnas y concederle SELECT solo sobre la vista.
 ANS: D
-EXP: La vista muestra únicamente lo necesario y el permiso se limita a ella: mínimo privilegio y minimización de datos (D).
+EXP: <b>Teoría.</b> Una <i>vista combinada con GRANT</i> da acceso a ciertas columnas o filas sin abrir la tabla entera. GRANT SELECT sobre la vista no da acceso a la tabla base. Es la aplicación técnica del <i>mínimo privilegio</i> y de la minimización de datos.
 
-La A no es una medida técnica. La B destruye información que otros necesitan. La C concede un permiso de modificación, mayor que el solicitado y sin ocultar nada.
+<b>Por qué la D.</b> Una vista sin email ni fecha, y SELECT solo sobre ella.
+
+<ul><li><b>A:</b> no es una medida técnica.</li><li><b>B:</b> destruye datos que otros necesitan.</li><li><b>C:</b> da más permisos y no oculta nada.</li></ul>
 
 ### 98
 Q: ¿Qué afirmación sobre las filas de una tabla SQL es FALSA?
@@ -256,9 +318,11 @@ B) Tienen siempre el orden en que se insertaron.
 C) Pueden contener valores nulos.
 D) Se pueden modificar varias con una sola sentencia.
 ANS: B
-EXP: Una tabla no tiene orden; solo ORDER BY garantiza el del resultado (B es falsa).
+EXP: <b>Teoría.</b> Las tablas SQL son <i>multiconjuntos</i>: admiten duplicados si no hay clave. Como todo conjunto, <i>no tienen orden</i>, y un orden concreto solo se garantiza con ORDER BY. SQL opera sobre conjuntos de filas completos: un UPDATE puede modificar miles.
 
-La A es cierta: las tablas SQL son multiconjuntos. La C también, salvo en las columnas NOT NULL o en la clave primaria. La D refleja que SQL trabaja con conjuntos de filas.
+<b>Por qué la B (falsa).</b> No hay ningún orden de inserción garantizado.
+
+<ul><li><b>A:</b> es cierta: son multiconjuntos.</li><li><b>C:</b> es cierta, salvo NOT NULL y la clave primaria.</li><li><b>D:</b> es cierta.</li></ul>
 
 ### 99
 Q: ¿Qué consulta obtiene la asignatura con mayor número de matrículas?
@@ -267,9 +331,11 @@ B) <code>SELECT cod FROM matricula WHERE COUNT(*) = MAX</code>
 C) <code>SELECT cod, COUNT(*) AS n FROM matricula GROUP BY cod ORDER BY n DESC FETCH FIRST 1 ROW ONLY</code>
 D) <code>SELECT cod, MAX(nia) FROM matricula GROUP BY cod</code>
 ANS: C
-EXP: Agrupa, cuenta, ordena de mayor a menor y toma la primera fila (C). Si hubiera empate, solo mostraría una de las asignaturas.
+EXP: <b>Teoría.</b> Las funciones de agregación <i>no se pueden anidar</i> directamente: MAX(COUNT(*)) es un error en el estándar. Tampoco pueden ir en el WHERE. Para obtener «el máximo de los recuentos» se agrupa, se ordena de forma descendente y se limita con FETCH FIRST, o se usa una subconsulta.
 
-La A anida funciones de agregación, algo que el estándar no permite. La B usa una agregación en el WHERE. La D da el mayor nia de cada asignatura.
+<b>Por qué la C.</b> Agrupa, cuenta, ordena y se queda con la primera fila. Con empates, solo saldría una.
+
+<ul><li><b>A:</b> anida agregados.</li><li><b>B:</b> usa un agregado en el WHERE.</li><li><b>D:</b> da el mayor nia.</li></ul>
 
 ### 100
 Q: En SQL estándar, ¿cuál de las siguientes sentencias es DDL?
@@ -278,6 +344,13 @@ B) DELETE.
 C) MERGE.
 D) REVOKE.
 ANS: A
-EXP: TRUNCATE se clasifica como definición de datos, junto con CREATE, ALTER y DROP (A).
+EXP: <b>Teoría.</b> Los sublenguajes de SQL son cuatro.
+<i>DDL</i>: CREATE, ALTER, DROP y <i>TRUNCATE</i>.
+DML: INSERT, UPDATE, DELETE y MERGE.
+DCL: GRANT y REVOKE.
+TCL: COMMIT, ROLLBACK y SAVEPOINT.
+TRUNCATE vacía filas pero se clasifica como DDL, porque en la práctica recrea la tabla vacía.
 
-La B y la C son DML: borran, insertan o modifican filas. La D es DCL: retira privilegios. El distractor más fuerte es DELETE, porque ambas eliminan filas; pero TRUNCATE no admite WHERE y vacía la tabla completa.
+<b>Por qué la A.</b> TRUNCATE.
+
+<ul><li><b>B:</b> DELETE es DML.</li><li><b>C:</b> MERGE es DML.</li><li><b>D:</b> REVOKE es DCL.</li></ul>

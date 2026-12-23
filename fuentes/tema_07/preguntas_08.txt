@@ -5,8 +5,11 @@ B) 0
 C) La varianza residual.
 D) El coeficiente de determinación.
 ANS: B
-EXP: Los errores positivos y negativos se compensan exactamente (B).
-No suman 1 (A); la varianza residual (C) es la media de sus cuadrados; R² (D) es la proporción de varianza explicada.
+EXP: <b>Teoría.</b> El <i>residuo</i> de cada punto es \(e_i = y_i - \hat{y}_i\). En la recta de mínimos cuadrados con término independiente, los <i>residuos suman 0</i>: los positivos y los negativos se compensan, igual que las desviaciones respecto de la media. Su varianza es la varianza residual, \(s_y^2(1 - r^2)\).
+
+<b>Por qué la B.</b> Suman 0.
+
+<ul><li><b>A:</b> no suman 1.</li><li><b>C:</b> la varianza residual es la media de sus cuadrados, no su suma.</li><li><b>D:</b> R² es la proporción de varianza explicada.</li></ul>
 
 ### 177
 Q: En una regresión lineal simple, \(R^2 = 0{,}49\) y la pendiente es negativa. ¿Cuánto vale \(r\)?
@@ -15,8 +18,11 @@ B) 0,49
 C) −0,7
 D) −0,49
 ANS: C
-EXP: \(r = \pm\sqrt{0{,}49}\) con el signo de la pendiente: −0,7 (C).
-0,7 (A) ignora el signo; 0,49 (B) y −0,49 (D) confunden R² con r.
+EXP: <b>Teoría.</b> En la regresión lineal simple, \(R^2 = r^2\). Para recuperar r se hace la raíz, pero el <i>signo se toma de la pendiente</i>, porque \(b = r\,s_y/s_x\) y las desviaciones típicas son positivas. R² no tiene signo; r sí.
+
+<b>Resolución (→ C).</b> \( \sqrt{0{,}49} = 0{,}7 \). Como la pendiente es negativa, r = −0,7.
+
+<ul><li><b>A:</b> ignora el signo.</li><li><b>B:</b> confunde R² con r.</li><li><b>D:</b> también confunde R² con r.</li></ul>
 
 ### 178
 Q: La recta \(\hat{y} = 4{,}2 + 0{,}3x\) se ajustó con x entre 2 y 10 horas. ¿Qué problema tiene predecir para 30 horas?
@@ -25,8 +31,11 @@ B) Ninguno.
 C) La pendiente cambia de signo.
 D) El residuo siempre sería 0.
 ANS: A
-EXP: Daría 13,2, una nota imposible: la recta solo es fiable en el recorrido observado (A).
-Por tanto sí hay un problema (B); la pendiente es fija (C) y el residuo no puede conocerse sin el dato real (D).
+EXP: <b>Teoría.</b> Una recta de regresión solo es fiable <i>dentro del recorrido observado de x</i>. Predecir fuera de él se llama <i>extrapolar</i> y no tiene garantías: nada asegura que la relación siga siendo lineal.
+
+<b>Resolución (→ A).</b> Con x = 30: 4,2 + 0,3 · 30 = 13,2, una nota imposible.
+
+<ul><li><b>B:</b> sí hay un problema.</li><li><b>C:</b> la pendiente de la recta es fija.</li><li><b>D:</b> sin el dato real no se puede conocer el residuo.</li></ul>
 
 ### 179
 Q: La venta de helados y los ahogamientos aumentan a la vez en verano. ¿Qué explica la correlación?
@@ -35,8 +44,11 @@ B) Que los ahogamientos hacen vender helados.
 C) Un error de cálculo.
 D) Una variable de confusión: el calor.
 ANS: D
-EXP: Una tercera variable influye en las dos: es una correlación espuria (D).
-No hay relación causal en ninguno de los dos sentidos (A y B), ni el cálculo tiene por qué estar mal (C).
+EXP: <b>Teoría.</b> <i>Correlación no es causalidad</i>. Si una <i>variable de confusión</i> Z influye en X y en Y a la vez, X e Y aparecen correlacionadas sin que una cause la otra: es una <i>correlación espuria</i>. Aquí Z es el calor, que aumenta a la vez el consumo de helados y los baños.
+
+<b>Por qué la D.</b> La causa común es el calor.
+
+<ul><li><b>A:</b> no hay causalidad en ese sentido.</li><li><b>B:</b> tampoco en el contrario.</li><li><b>C:</b> el cálculo puede ser correcto.</li></ul>
 
 ### 180
 Q: Una titulación supera a otra en tasa de éxito tanto en primero como en segundo, pero no en el conjunto. ¿Cómo se llama este fenómeno?
@@ -45,8 +57,11 @@ B) Paradoja de Simpson.
 C) Regla empírica.
 D) Desigualdad de Chebyshev.
 ANS: B
-EXP: La relación de los subgrupos se invierte al agregarlos, por su distinta composición (B).
-El efecto suelo (A) es la acumulación en el mínimo; la regla empírica (C) y Chebyshev (D) tratan de la dispersión alrededor de la media.
+EXP: <b>Teoría.</b> La <i>paradoja de Simpson</i>: una relación que se ve en <i>todos los subgrupos</i> puede desaparecer o <i>invertirse al agregarlos</i>. Ocurre cuando los grupos tienen una composición distinta respecto de una tercera variable, como el curso o el turno. Por eso, antes de comparar titulaciones hay que comprobar que los grupos son comparables.
+
+<b>Por qué la B.</b> Es la inversión al agregar.
+
+<ul><li><b>A:</b> el efecto suelo es la acumulación en el mínimo.</li><li><b>C:</b> la regla empírica trata de la dispersión alrededor de la media.</li><li><b>D:</b> Chebyshev también trata de la dispersión.</li></ul>
 
 ### 181
 Q: ¿Qué gráfico es adecuado para comparar la distribución de las notas (cuantitativa) entre cinco titulaciones?
@@ -55,8 +70,15 @@ B) Una ojiva.
 C) Diagramas de caja, uno por titulación.
 D) Un cartograma.
 ANS: C
-EXP: Permiten comparar de un vistazo la mediana, la dispersión y los atípicos (C).
-Los sectores (A) son para una variable cualitativa; la ojiva (B) representa una distribución acumulada; el cartograma (D), datos por territorios.
+EXP: <b>Teoría.</b> Cada gráfico tiene su uso:
+<i>diagramas de caja</i> uno junto a otro: el mejor gráfico para <i>comparar una variable cuantitativa entre grupos</i>, porque muestran la mediana, el RIC y los atípicos;
+sectores: una variable cualitativa;
+ojiva: la distribución acumulada;
+cartograma: datos por territorios.
+
+<b>Por qué la C.</b> Cajas por titulación.
+
+<ul><li><b>A:</b> los sectores son para una variable cualitativa.</li><li><b>B:</b> la ojiva representa una distribución acumulada.</li><li><b>D:</b> el cartograma es para datos por territorios.</li></ul>
 
 ### 182
 Q: ¿Qué función de Excel calcula la cuasidesviación típica (divisor \(n-1\))?
@@ -65,8 +87,14 @@ B) DESVEST.P
 C) VAR.S
 D) PROMEDIO
 ANS: A
-EXP: La M indica muestra (A).
-DESVEST.P (B) divide entre n; VAR.S (C) da la cuasivarianza, sin la raíz; PROMEDIO (D) es la media.
+EXP: <b>Teoría.</b> Funciones de Excel:
+.P (población): divisor n;
+.S o .M (muestra): divisor n − 1.
+<i>DESVEST.M</i> da la cuasidesviación típica; DESVEST.P, la desviación típica con divisor n; VAR.S y VAR.P, las varianzas correspondientes.
+
+<b>Por qué la A.</b> DESVEST.M.
+
+<ul><li><b>B:</b> DESVEST.P divide entre n.</li><li><b>C:</b> VAR.S da la cuasivarianza, sin la raíz.</li><li><b>D:</b> PROMEDIO da la media.</li></ul>
 
 ### 183
 Q: En Excel, ¿qué función cuenta las celdas no vacías, sean números o textos?
@@ -75,8 +103,15 @@ B) CONTAR.SI
 C) FRECUENCIA
 D) CONTARA
 ANS: D
-EXP: CONTARA cuenta todas las celdas no vacías (D).
-CONTAR (A) solo cuenta números; CONTAR.SI (B), las que cumplen una condición; FRECUENCIA (C) reparte los datos en intervalos.
+EXP: <b>Teoría.</b> Funciones de Excel para contar:
+<i>CONTAR</i>: solo celdas con números;
+<i>CONTARA</i>: <i>todas las celdas no vacías</i>, incluidos los textos;
+CONTAR.SI: las que cumplen una condición;
+FRECUENCIA: reparte los datos en intervalos.
+
+<b>Por qué la D.</b> CONTARA.
+
+<ul><li><b>A:</b> CONTAR ignora los textos.</li><li><b>B:</b> CONTAR.SI exige una condición.</li><li><b>C:</b> FRECUENCIA reparte en intervalos.</li></ul>
 
 ### 184
 Q: ¿Qué devuelve <code>mean(x)</code> en R si x contiene un NA?
@@ -85,8 +120,11 @@ B) NA.
 C) 0.
 D) Un error que detiene el programa.
 ANS: B
-EXP: Para ignorar los perdidos hay que escribir <code>mean(x, na.rm = TRUE)</code> (B).
-Sin ese argumento no se descartan los NA (A); no devuelve 0 (C) ni se interrumpe (D).
+EXP: <b>Teoría.</b> En R, los valores perdidos son <i>NA</i>. Por defecto, cualquier cálculo con un NA <i>devuelve NA</i>: R no los descarta sin que se le pida. Para ignorarlos se añade <code>na.rm = TRUE</code>: <code>mean(x, na.rm = TRUE)</code>.
+
+<b>Por qué la B.</b> Devuelve NA.
+
+<ul><li><b>A:</b> R no descarta los NA si no se le indica.</li><li><b>C:</b> no devuelve 0.</li><li><b>D:</b> no da un error que detenga el programa.</li></ul>
 
 ### 185
 Q: ¿Qué función de R calcula el recorrido intercuartílico?
@@ -95,8 +133,15 @@ B) quantile()
 C) IQR()
 D) sd()
 ANS: C
-EXP: IQR devuelve \(Q_3 - Q_1\) (C).
-range (A) da el mínimo y el máximo; quantile (B), los cuartiles; sd (D), la desviación típica con divisor n − 1.
+EXP: <b>Teoría.</b> Funciones de R para describir datos:
+<code>IQR()</code>: el recorrido intercuartílico, \(Q_3 - Q_1\);
+<code>quantile()</code>: los cuantiles;
+<code>sd()</code> y <code>var()</code>: con divisor n − 1;
+<code>summary()</code>: el resumen de cinco números más la media.
+
+<b>Por qué la C.</b> IQR().
+
+<ul><li><b>A:</b> <code>range()</code> no da el RIC.</li><li><b>B:</b> <code>quantile()</code> da los cuartiles, no su diferencia.</li><li><b>D:</b> <code>sd()</code> da la desviación típica.</li></ul>
 
 ### 186
 Q: ¿Qué procedimiento de SPSS ofrece el diagrama de caja, el de tallo y hojas y las pruebas de normalidad?
@@ -105,8 +150,15 @@ B) Frecuencias.
 C) Descriptivos.
 D) Tablas cruzadas.
 ANS: A
-EXP: Explorar (EXAMINE) da descriptivos por grupos y gráficos exploratorios (A).
-Frecuencias (B) ofrece tablas y medidas básicas; Descriptivos (C), medias y desviaciones, sin mediana; Tablas cruzadas (D), el cruce de dos variables.
+EXP: <b>Teoría.</b> Procedimientos de SPSS:
+<i>Explorar</i> (EXAMINE): descriptivos por grupos, <i>cajas, tallo y hojas, atípicos y pruebas de normalidad</i>;
+Frecuencias: tablas, cuartiles y gráficos básicos;
+Descriptivos: media, s y z;
+Tablas cruzadas: cruza dos variables.
+
+<b>Por qué la A.</b> Explorar.
+
+<ul><li><b>B:</b> Frecuencias no hace pruebas de normalidad.</li><li><b>C:</b> Descriptivos ni siquiera da la mediana.</li><li><b>D:</b> Tablas cruzadas cruza dos variables.</li></ul>
 
 ### 187
 Q: SPSS marca un caso con un asterisco (*) en un diagrama de caja. ¿Qué indica?
@@ -115,8 +167,13 @@ B) La media.
 C) Un atípico moderado.
 D) Un atípico extremo.
 ANS: D
-EXP: Está a más de 3 veces el RIC de la caja (D).
-Los perdidos (A) no se dibujan; la media (B) no aparece por defecto; los moderados (C) se marcan con un círculo.
+EXP: <b>Teoría.</b> En los diagramas de caja de SPSS:
+<i>círculo (○)</i>: <i>atípico moderado</i>, entre 1,5 y 3 RIC más allá de la caja;
+<i>asterisco (*)</i>: <i>atípico extremo</i>, a más de 3 RIC, más allá de las vallas exteriores.
+
+<b>Por qué la D.</b> El asterisco indica un atípico extremo.
+
+<ul><li><b>A:</b> los datos perdidos no se dibujan.</li><li><b>B:</b> la media no aparece por defecto.</li><li><b>C:</b> el atípico moderado se marca con un círculo.</li></ul>
 
 ### 188
 Q: En una encuesta de 1 a 5 aparece un valor 55. ¿Cuál es la actuación correcta?
@@ -125,8 +182,11 @@ B) Comprobar el cuestionario y corregirlo o tratarlo como perdido, porque es un 
 C) Sustituirlo siempre por 5.
 D) Eliminar todo el ítem.
 ANS: B
-EXP: Está fuera del recorrido posible, así que es un error que hay que revisar (B).
-Usarlo (A) falsearía la media; convertirlo en 5 sin comprobar (C) es una suposición; eliminar todo el ítem (D) es desproporcionado.
+EXP: <b>Teoría.</b> La <i>depuración</i> empieza con una tabla de frecuencias de cada ítem: revela <i>valores imposibles</i>, como un 55 en una escala de 1 a 5, que son <i>errores de grabación</i>. Lo correcto es <i>volver al cuestionario</i> y corregir el dato, o tratarlo como perdido si no se puede recuperar.
+
+<b>Por qué la B.</b> Comprobar y corregir.
+
+<ul><li><b>A:</b> usarlo falsearía la media.</li><li><b>C:</b> cambiarlo por 5 sin comprobar es una suposición.</li><li><b>D:</b> eliminar todo el ítem es desproporcionado.</li></ul>
 
 ### 189
 Q: Un ítem negativo se ha respondido en una escala de 1 a 7. ¿Cómo se invierte?
@@ -135,8 +195,11 @@ B) \(y = 7 - x\)
 C) \(y = -x\)
 D) \(y = x - 7\)
 ANS: A
-EXP: La suma de los extremos es 8: el 1 pasa a 7 y el 7, a 1 (A).
-Con 7 − x (B) el 7 pasaría a 0; −x (C) y x − 7 (D) dan valores negativos o nulos, fuera de la escala.
+EXP: <b>Teoría.</b> Los <i>ítems redactados en negativo</i> se recodifican para que todos vayan en el mismo sentido: <i>\(y = (\text{mín} + \text{máx}) - x\)</i>. En una escala de 1 a 5 es 6 − x; en una de 1 a 7, 8 − x. El mínimo pasa a ser el máximo, y al revés.
+
+<b>Resolución (→ A).</b> 1 + 7 = 8, así que y = 8 − x. Comprobación: 1 → 7, 4 → 4, 7 → 1.
+
+<ul><li><b>B:</b> el 7 pasaría a 0, fuera de la escala.</li><li><b>C:</b> da valores negativos.</li><li><b>D:</b> también da valores negativos o 0.</li></ul>
 
 ### 190
 Q: En un histograma con densidades calculadas con frecuencias relativas, ¿cuánto vale el área total?
@@ -145,8 +208,11 @@ B) 100
 C) 1
 D) El número de intervalos.
 ANS: C
-EXP: Cada área es una frecuencia relativa y todas suman 1 (C).
-n (A) es el área si se usan frecuencias absolutas; 100 (B), si se usaran porcentajes; el número de intervalos (D) no es un área.
+EXP: <b>Teoría.</b> En un histograma, la altura es la <i>densidad</i> y el <i>área de cada rectángulo es su frecuencia</i>, porque densidad × amplitud = frecuencia. Si las densidades se calculan con frecuencias relativas, las áreas son las \(f_i\) y <i>suman 1</i>. Si se calculan con absolutas, suman n.
+
+<b>Por qué la C.</b> El área total es 1.
+
+<ul><li><b>A:</b> n es el área con frecuencias absolutas.</li><li><b>B:</b> 100 sería el área con porcentajes.</li><li><b>D:</b> el número de intervalos no es un área.</li></ul>
 
 ### 191
 Q: Una asignatura de 6 créditos tiene nota 7 y otra de 12 créditos, nota 4. ¿Cuál es la nota media ponderada por créditos?
@@ -155,8 +221,11 @@ B) 6
 C) 11
 D) 5
 ANS: D
-EXP: (6·7 + 12·4)/18 = 90/18 = 5 (D).
-5,5 (A) es la media simple; 6 (B) intercambia los pesos; 11 (C) es la suma de las notas.
+EXP: <b>Teoría.</b> La <i>media ponderada</i> es \(\bar{x}_w = \sum w_i x_i / \sum w_i\). Cada dato pesa según su importancia, por ejemplo sus créditos. Es la forma correcta de calcular la nota media de un expediente.
+
+<b>Resolución (→ D).</b> (6 · 7 + 12 · 4)/18 = (42 + 48)/18 = 90/18 = 5.
+
+<ul><li><b>A:</b> es la media simple.</li><li><b>B:</b> intercambia los pesos.</li><li><b>C:</b> es la suma de las notas.</li></ul>
 
 ### 192
 Q: Los datos 4, 4, 5, 6, 6, 6 y 11 tienen media 6. ¿Cuál es su desviación media respecto de la media?
@@ -165,8 +234,13 @@ B) 1,43
 C) 2
 D) 10
 ANS: B
-EXP: Las desviaciones absolutas son 2, 2, 1, 0, 0, 0 y 5, que suman 10; 10/7 = 1,43 (B).
-0 (A) es la suma de las desviaciones con signo; 10 (D) no divide entre n; 2 (C) divide entre 5.
+EXP: <b>Teoría.</b> La <i>desviación media</i> es \(D_{\bar{x}} = \sum |x_i - \bar{x}|/n\): la distancia media a la media, sin signos. Si se olvida el valor absoluto, la suma es siempre 0.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>Desviaciones respecto de 6: −2, −2, −1, 0, 0, 0, 5.</li><li>En valor absoluto suman 2 + 2 + 1 + 5 = 10.</li><li>10/7 ≈ 1,43.</li></ol>
+
+<ul><li><b>A:</b> es la suma con signo.</li><li><b>C:</b> divide entre 5.</li><li><b>D:</b> no divide entre n.</li></ul>
 
 ### 193
 Q: ¿Qué medida de tendencia central coincide con el percentil 50?
@@ -175,8 +249,11 @@ B) La media.
 C) La moda.
 D) La media armónica.
 ANS: A
-EXP: \(Me = Q_2 = D_5 = P_{50}\) (A).
-La media (B) solo coincide en distribuciones simétricas o por casualidad; la moda (C) es el valor más frecuente y la armónica (D), otro tipo de promedio.
+EXP: <b>Teoría.</b> La <i>mediana</i> deja el 50 % de los datos por debajo. Por eso coincide con varios cuantiles: <i>\(Me = Q_2 = D_5 = P_{50}\)</i>. La media solo coincide con ella en distribuciones simétricas.
+
+<b>Por qué la A.</b> La mediana es el percentil 50.
+
+<ul><li><b>B:</b> la media solo coincide en distribuciones simétricas o por casualidad.</li><li><b>C:</b> la moda es el valor más frecuente.</li><li><b>D:</b> la armónica es otro tipo de promedio.</li></ul>
 
 ### 194
 Q: ¿Cuál es el coeficiente de apertura de unos datos con mínimo 4 y máximo 20?
@@ -185,8 +262,11 @@ B) 12
 C) 5
 D) 0,2
 ANS: C
-EXP: El coeficiente de apertura es el cociente entre el máximo y el mínimo: 20/4 = 5 (C).
-16 (A) es el rango; 12 (B), el punto medio; 0,2 (D) invierte el cociente.
+EXP: <b>Teoría.</b> Hay medidas de dispersión <i>relativas</i>, sin unidades: el CV (s/x̄), el <i>coeficiente de apertura</i>, \(x_{\max}/x_{\min}\), y el recorrido relativo, \(R/\bar{x}\). El de apertura indica cuántas veces cabe el mínimo en el máximo.
+
+<b>Resolución (→ C).</b> 20/4 = 5.
+
+<ul><li><b>A:</b> es el recorrido, una medida absoluta.</li><li><b>B:</b> es el punto medio.</li><li><b>D:</b> invierte el cociente.</li></ul>
 
 ### 195
 Q: El coeficiente de Spearman entre dos ordenaciones exactamente inversas vale:
@@ -195,8 +275,14 @@ B) 1
 C) −0,5
 D) −1
 ANS: D
-EXP: El desacuerdo es máximo: el primero de una lista es el último de la otra (D).
-0 (A) indica ausencia de relación monótona; 1 (B), órdenes idénticos; −0,5 (C), una discordancia parcial.
+EXP: <b>Teoría.</b> El <i>coeficiente de Spearman</i>, como Pearson, va de −1 a 1:
+<i>1</i>: ordenaciones idénticas;
+<i>−1</i>: ordenaciones <i>exactamente inversas</i>;
+0: no hay relación monótona.
+
+<b>Por qué la D.</b> Inversas: −1.
+
+<ul><li><b>A:</b> 0 indica que no hay relación monótona.</li><li><b>B:</b> 1 indica órdenes idénticos.</li><li><b>C:</b> −0,5 sería una discordancia parcial.</li></ul>
 
 ### 196
 Q: Seis candidatos se ordenan por dos tribunales y \(\sum d_i^2 = 7\). ¿Cuánto vale el coeficiente de Spearman?
@@ -205,8 +291,13 @@ B) 0,8
 C) 0,97
 D) 0,5
 ANS: B
-EXP: \(1 - \frac{6\cdot 7}{6\cdot 35} = 1 - 0{,}2 = 0{,}8\) (B).
-0,2 (A) olvida restar de 1; 0,97 (C) olvida el factor 6; 0,5 (D) no corresponde a la fórmula.
+EXP: <b>Teoría.</b> El coeficiente de Spearman es <i>\(r_s = 1 - \frac{6\sum d_i^2}{n(n^2-1)}\)</i>, donde \(d_i\) es la diferencia entre los dos rangos de cada individuo. Cuanto menor es \(\sum d_i^2\), más se parecen las dos ordenaciones.
+
+<b>Resolución paso a paso (→ B).</b>
+
+<ol><li>\( n(n^2 - 1) = 6 \cdot 35 = 210 \).</li><li>\( 6 \cdot 7 = 42 \), y 42/210 = 0,2.</li><li>\( r_s = 1 - 0{,}2 = 0{,}8 \).</li></ol>
+
+<ul><li><b>A:</b> olvida restar de 1.</li><li><b>C:</b> olvida el factor 6.</li><li><b>D:</b> no corresponde a la fórmula.</li></ul>
 
 ### 197
 Q: ¿Qué gráfico representa la distribución acumulada de una variable discreta?
@@ -215,8 +306,11 @@ B) El histograma.
 C) El pictograma.
 D) La nube de puntos.
 ANS: A
-EXP: La acumulada es constante entre valores y salta en cada uno de ellos (A).
-El histograma (B) es para datos continuos no acumulados; el pictograma (C), para frecuencias simples; la nube (D), para dos variables.
+EXP: <b>Teoría.</b> En una variable <i>discreta</i>, la frecuencia acumulada no crece poco a poco: se mantiene <i>constante</i> entre dos valores y <i>salta</i> en cada uno. El gráfico es el <i>diagrama en escalera</i> (función de distribución empírica). Con intervalos, la acumulada se representa con la ojiva.
+
+<b>Por qué la A.</b> Escalera.
+
+<ul><li><b>B:</b> el histograma no es acumulado.</li><li><b>C:</b> el pictograma representa frecuencias simples.</li><li><b>D:</b> la nube de puntos representa dos variables.</li></ul>
 
 ### 198
 Q: ¿Cuál es el principal motivo para usar barras apiladas al 100 % al comparar grupos?
@@ -225,8 +319,11 @@ B) Que calculan la media.
 C) Que permiten comparar grupos de distinto tamaño.
 D) Que ocupan menos espacio.
 ANS: C
-EXP: Todas las barras miden lo mismo y cada tramo es un porcentaje (C).
-Por eso no muestran las frecuencias absolutas (A); no calculan la media (B) ni se eligen por el espacio (D).
+EXP: <b>Teoría.</b> En las <i>barras apiladas al 100 %</i>, todas las barras miden lo mismo y cada tramo es un <i>porcentaje</i>. Así se pueden <i>comparar grupos de distinto tamaño</i>. Es la forma habitual de presentar ítems Likert por titulación.
+
+<b>Por qué la C.</b> Comparan porcentajes.
+
+<ul><li><b>A:</b> no muestran las frecuencias absolutas.</li><li><b>B:</b> no calculan medias.</li><li><b>D:</b> el espacio no es el motivo.</li></ul>
 
 ### 199
 Q: Un ítem de 1 a 5 tiene media 4,6 y casi todas las respuestas son 5. ¿Qué forma tiene su distribución?
@@ -235,8 +332,11 @@ B) Simétrica.
 C) Platicúrtica simétrica.
 D) Asimétrica negativa.
 ANS: D
-EXP: Las respuestas se acumulan en el máximo y la cola va hacia los valores bajos (D).
-La positiva (A) tendría la cola hacia los valores altos; con la acumulación en un extremo no puede ser simétrica (B y C).
+EXP: <b>Teoría.</b> Hay <i>efecto techo</i> cuando casi todos marcan el máximo. Los pocos valores bajos forman una <i>cola a la izquierda</i>: hay <i>asimetría negativa</i>, con \(\bar{x} &lt; Me\) y \(g_1 &lt; 0\). Es lo típico en las encuestas de satisfacción.
+
+<b>Por qué la D.</b> Asimétrica negativa.
+
+<ul><li><b>A:</b> la asimetría positiva tendría la cola hacia los valores altos.</li><li><b>B:</b> con acumulación en un extremo no puede ser simétrica.</li><li><b>C:</b> tampoco puede ser platicúrtica simétrica.</li></ul>
 
 ### 200
 Q: ¿Por qué es preferible indicar el número de respuestas junto a cada media?
@@ -245,5 +345,8 @@ B) Porque una media basada en pocas respuestas es menos fiable.
 C) Porque sin él la media no tiene unidades.
 D) Porque cambia el valor de la moda.
 ANS: B
-EXP: No merece la misma confianza una media de 4 respuestas que una de 150 (B).
-La fórmula se aplica igualmente (A); las unidades (C) y la moda (D) no dependen de que se informe del tamaño.
+EXP: <b>Teoría.</b> Buenas prácticas en los informes de encuestas: indicar <i>siempre el número de respuestas n</i> de cada media. Una media con 4 respuestas no merece la misma confianza que una con 150, porque con pocos datos un solo caso la mueve mucho.
+
+<b>Por qué la B.</b> Por la fiabilidad.
+
+<ul><li><b>A:</b> la fórmula no lo exige.</li><li><b>C:</b> las unidades no dependen de n.</li><li><b>D:</b> informar de n no cambia la moda.</li></ul>
