@@ -1,0 +1,249 @@
+### 326
+Q: El artículo 33 de la LOPDGDD considera responsable, y no encargado, a quien establezca relaciones con los afectados en su propio nombre. ¿A qué encargos NO se aplica esa previsión?
+A) A los efectuados en el marco de la legislación de contratación del sector público.
+B) A los de empresas establecidas fuera de la Unión.
+C) A los que traten categorías especiales de datos.
+D) A los de duración inferior a un año.
+ANS: A
+EXP: Tiene la consideración de responsable quien, en su propio nombre y sin que conste que actúa por cuenta de otro, establezca relaciones con los afectados, aunque exista contrato de encargo; esta previsión no se aplica a los encargos efectuados en el marco de la legislación de contratación del sector público (A).
+(B), (C) y (D) inventan excepciones que el artículo 33 no contiene.
+
+### 327
+Q: Al terminar la prestación, el responsable ordena al encargado destruir los datos, pero una norma legal obliga a conservarlos. ¿Qué procede?
+A) Destruirlos igualmente, porque lo decide el responsable.
+B) No destruirlos: no procede la destrucción si una previsión legal obliga a su conservación.
+C) Entregarlos a la Agencia Española de Protección de Datos.
+D) Publicarlos en el inventario de actividades.
+ANS: B
+EXP: El responsable determina si los datos se destruyen, se devuelven o se entregan a un nuevo encargado, pero no procede la destrucción cuando exista una previsión legal que obligue a conservarlos (art. 33 LOPDGDD) (B).
+(A) ignora el límite legal. (C) y (D) no son destinos previstos para esos datos.
+
+### 328
+Q: ¿Cuál de estas cláusulas NO puede figurar en un contrato de encargo conforme al artículo 28.3 del RGPD?
+A) Que el encargado tratará los datos solo siguiendo instrucciones documentadas del responsable.
+B) Que asistirá al responsable para responder al ejercicio de los derechos.
+C) Que el encargado podrá decidir libremente los fines del tratamiento.
+D) Que permitirá auditorías del responsable.
+ANS: C
+EXP: El contrato debe estipular que el encargado actúa siguiendo instrucciones documentadas, asiste al responsable, toma las medidas de seguridad, no subcontrata sin autorización y permite auditorías. Decidir los fines es propio del responsable: si el encargado lo hace, pasa a ser considerado responsable (art. 28.10 RGPD) (C).
+(A), (B) y (D) son contenidos obligatorios del contrato.
+
+### 329
+Q: En el registro de actividades del responsable (art. 30.1 RGPD), ¿qué dos contenidos se incluyen solo «cuando sea posible»?
+A) Los fines del tratamiento y las categorías de interesados.
+B) El nombre del responsable y el del delegado.
+C) Las categorías de destinatarios y las transferencias.
+D) Los plazos previstos para la supresión y la descripción general de las medidas de seguridad.
+ANS: D
+EXP: El artículo 30.1 incluye, «cuando sea posible», los plazos previstos para la supresión de las categorías de datos (letra f) y una descripción general de las medidas técnicas y organizativas de seguridad (letra g) (D).
+(A), (B) y (C) son contenidos que deben constar siempre.
+
+### 330
+Q: Según el artículo 31 de la LOPDGDD, ¿cómo puede organizarse el registro de actividades de tratamiento?
+A) En torno a conjuntos estructurados de datos, especificando las actividades de tratamiento según sus finalidades.
+B) Solo por orden alfabético de interesados.
+C) Únicamente en papel.
+D) Mediante su inscripción en la Agencia, como los antiguos ficheros.
+ANS: A
+EXP: El registro podrá organizarse en torno a conjuntos estructurados de datos y deberá especificar, según sus finalidades, las actividades de tratamiento (art. 31.1) (A).
+(B) no es un criterio legal. (C) es falsa: puede llevarse en formato electrónico. (D) describe la antigua inscripción de ficheros, suprimida con el RGPD.
+
+### 331
+Q: ¿A qué aspectos se extiende la obligación de tratar por defecto solo los datos necesarios para cada fin (art. 25.2 RGPD)?
+A) Solo al número de personas encuestadas.
+B) A la cantidad de datos, la extensión del tratamiento, su plazo de conservación y su accesibilidad.
+C) Solo al cifrado de las bases de datos.
+D) Al presupuesto destinado a seguridad.
+ANS: B
+EXP: La protección de datos por defecto exige tratar solo los datos necesarios para cada fin en cuanto a la cantidad de datos, la extensión del tratamiento, el plazo de conservación y la accesibilidad (B). En particular, los datos no deben ser accesibles a un número indeterminado de personas sin intervención de la persona.
+(A) y (C) toman una parte por el todo. (D) no es un criterio del artículo 25.
+
+### 332
+Q: ¿Cómo califica la LOPDGDD la falta de adopción de las medidas de protección de datos desde el diseño y por defecto?
+A) Leve.
+B) Muy grave.
+C) Grave (art. 73.d y e).
+D) No es infracción, sino una recomendación.
+ANS: C
+EXP: La falta de adopción de las medidas de privacidad desde el diseño y por defecto es infracción grave (art. 73.d y e) (C). Estas obligaciones del artículo 25 están entre las del artículo 83.4 del RGPD.
+(A) y (B) dan otra gravedad. (D) ignora que el artículo 25 es obligatorio.
+
+### 333
+Q: Con el RGPD, ¿cómo se determinan las medidas de seguridad del tratamiento?
+A) Con la lista cerrada de medidas de nivel básico, medio y alto del reglamento de 2007.
+B) Las fija la Agencia para cada fichero inscrito.
+C) Solo mediante el cifrado de todos los datos.
+D) Tras un análisis de riesgos, de modo que el nivel de seguridad sea adecuado al riesgo.
+ANS: D
+EXP: Ya no existe la lista cerrada de medidas de nivel básico, medio y alto del antiguo reglamento de 2007: las medidas se deciden tras un análisis de riesgos, para garantizar un nivel de seguridad adecuado (art. 32 RGPD) (D).
+(A) describe el régimen anterior. (B) supone la inscripción de ficheros, ya suprimida. (C) es solo una de las medidas posibles.
+
+### 334
+Q: Cuando un tercero presta un servicio a una universidad pública en régimen de concesión, encomienda de gestión o contrato, ¿qué medidas de seguridad debe aplicar según la disposición adicional primera?
+A) Las que libremente decida el tercero.
+B) Ninguna, porque es encargado.
+C) Las del antiguo reglamento de 2007.
+D) Las que correspondan a la Administración pública de origen, ajustadas al Esquema Nacional de Seguridad.
+ANS: D
+EXP: Cuando un tercero presta un servicio en régimen de concesión, encomienda de gestión o contrato, las medidas de seguridad se corresponden con las de la Administración pública de origen y se ajustan al Esquema Nacional de Seguridad (D).
+(A) y (B) ignoran la regla. (C) remite a una norma superada.
+
+### 335
+Q: Una persona sin autorización modifica varias calificaciones en la base de datos de actas. ¿Qué tipo de brecha de seguridad es, ante todo?
+A) De disponibilidad.
+B) De integridad.
+C) De portabilidad.
+D) No es una brecha, porque los datos no salieron de la universidad.
+ANS: B
+EXP: Las brechas se clasifican en brechas de confidencialidad (acceso no autorizado), de integridad (alteración de los datos) y de disponibilidad (pérdida de acceso). Modificar las notas sin autorización es una brecha de integridad (B).
+(A) sería la pérdida del acceso a los datos. (C) no es un tipo de brecha. (D) olvida que la alteración ilícita también es una violación de la seguridad.
+
+### 336
+Q: ¿Cómo califica la LOPDGDD notificar a la autoridad una brecha de forma incompleta, tardía o defectuosa?
+A) Muy grave.
+B) Grave.
+C) Leve (art. 74.m).
+D) No es infracción si al final se notifica.
+ANS: C
+EXP: No notificar la brecha a la autoridad es grave (art. 73.r), pero notificarla de forma incompleta, tardía o defectuosa es leve (art. 74.m) (C).
+(A) no corresponde. (B) es la calificación de no notificarla. (D) ignora la infracción leve.
+
+### 337
+Q: ¿Qué califica como leve el artículo 74.n de la LOPDGDD en materia de brechas de seguridad?
+A) No notificar una brecha con riesgo.
+B) No avisar el encargado al responsable.
+C) No comunicar al afectado una brecha de alto riesgo cuando la autoridad lo requirió.
+D) No documentar las brechas de seguridad.
+ANS: D
+EXP: El responsable debe documentar cualquier brecha, se notifique o no (art. 33.5 RGPD); no hacerlo es infracción leve (art. 74.n) (D).
+(A) es grave (art. 73.r). (B) es grave (art. 73.q). (C) es grave (art. 73.s).
+
+### 338
+Q: ¿En qué plazo y forma debe comunicarse una brecha de alto riesgo a las personas afectadas?
+A) Sin dilación indebida y en lenguaje claro y sencillo; no hay un plazo en horas.
+B) En 72 horas exactas, en lenguaje técnico.
+C) En el plazo de un mes, por correo certificado.
+D) Solo cuando lo pida cada persona.
+ANS: A
+EXP: La comunicación al interesado (art. 34 RGPD) se hace sin dilación indebida, en lenguaje claro y sencillo, describiendo la naturaleza de la brecha, el contacto del delegado, las consecuencias y las medidas; no tiene un plazo en horas (A).
+(B) traslada el plazo de 72 horas, propio de la notificación a la autoridad. (C) y (D) no corresponden al artículo 34.
+
+### 339
+Q: El 2 de marzo se produce una brecha y el responsable no tiene constancia de ella hasta el 9 de marzo a las 10:00. ¿Desde cuándo se cuentan las 72 horas para notificarla a la autoridad?
+A) Desde el 2 de marzo, cuando se produjo.
+B) Desde el 9 de marzo a las 10:00, cuando el responsable tuvo constancia.
+C) Desde el día hábil siguiente a la constancia.
+D) Desde que el delegado emite su informe.
+ANS: B
+EXP: La notificación debe hacerse, de ser posible, a más tardar 72 horas después de que el responsable haya tenido constancia de la brecha, no desde que se produjo (B). Las horas son naturales: vencerían el 12 de marzo a las 10:00.
+(A) cuenta desde un momento que la norma no fija. (C) convierte las horas en días hábiles. (D) inventa un hito que no existe.
+
+### 340
+Q: ¿Cuándo debe realizarse la evaluación de impacto relativa a la protección de datos, si es obligatoria?
+A) Antes del tratamiento.
+B) Al año de iniciarse el tratamiento.
+C) Solo después de una brecha.
+D) Cuando lo solicite el interesado.
+ANS: A
+EXP: La evaluación de impacto es obligatoria, antes del tratamiento, cuando sea probable que este entrañe un alto riesgo para los derechos y libertades (art. 35 RGPD) (A).
+(B) y (C) la convierten en un control posterior. (D) la hace depender de una solicitud individual.
+
+### 341
+Q: Según el artículo 34.5 de la LOPDGDD, ¿con qué dedicación puede desempeñar sus funciones el delegado de protección de datos?
+A) Siempre a tiempo completo.
+B) Solo a tiempo parcial.
+C) La que fije la Agencia en cada caso.
+D) Completa o a tiempo parcial, en función del volumen de los tratamientos, la categoría especial de los datos o los riesgos.
+ANS: D
+EXP: El delegado puede tener dedicación completa o a tiempo parcial, entre otros criterios en función del volumen de los tratamientos, la categoría especial de los datos tratados o los riesgos para los derechos o libertades (art. 34.5) (D).
+(A) y (B) imponen una sola modalidad. (C) atribuye a la Agencia una decisión que no le corresponde.
+
+### 342
+Q: ¿Puede oponerse al delegado de protección de datos un deber de confidencialidad o secreto para negarle el acceso a unos datos?
+A) No: tiene acceso a los datos y a los procesos de tratamiento, y no se le puede oponer deber de confidencialidad o secreto alguno (art. 36.3).
+B) Sí, si los datos son de categorías especiales.
+C) Sí, si así lo decide el jefe del servicio.
+D) Solo puede acceder con autorización judicial.
+ANS: A
+EXP: Según el artículo 36.3 de la LOPDGDD, el delegado tiene acceso a los datos personales y a los procesos de tratamiento, y no puede oponérsele la existencia de un deber de confidencialidad o secreto (A).
+(B), (C) y (D) introducen límites que la ley excluye.
+
+### 343
+Q: ¿Quién puede ser delegado de protección de datos según el artículo 37.6 del RGPD?
+A) Solo un funcionario de carrera de la propia entidad.
+B) Una persona física o jurídica, de la plantilla o mediante un contrato de servicios.
+C) Solo un abogado colegiado.
+D) Solo una persona con certificación oficial obligatoria.
+ANS: B
+EXP: El delegado puede ser persona física o jurídica, formar parte de la plantilla o desempeñar sus funciones mediante un contrato de servicios (art. 37.6 RGPD) (B).
+(A) y (C) restringen sin base. (D) es falsa: la certificación es voluntaria.
+
+### 344
+Q: Entre las funciones del delegado de protección de datos (art. 39 RGPD), ¿qué incluye la supervisión del cumplimiento?
+A) La imposición de sanciones al personal.
+B) La resolución de las reclamaciones ante la Agencia.
+C) La formación del personal que participa en los tratamientos y las auditorías correspondientes.
+D) La firma de los contratos de encargo.
+ANS: C
+EXP: El delegado informa y asesora, supervisa el cumplimiento (incluida la formación del personal y las auditorías), asesora sobre la evaluación de impacto, coopera con la autoridad de control y es su punto de contacto (C).
+(A) es ajena a su papel, que no es disciplinario. (B) corresponde a la Agencia. (D) corresponde al responsable.
+
+### 345
+Q: Una fundación que no está obligada designa voluntariamente un delegado de protección de datos. ¿Qué régimen se le aplica?
+A) Ninguno: al ser voluntario, no se rige por la ley.
+B) Un régimen simplificado, sin necesidad de comunicarlo.
+C) El de la Ley 40/2015, no el de la LOPDGDD.
+D) El mismo que al obligatorio, incluida la comunicación a la autoridad en diez días.
+ANS: D
+EXP: Quienes no estén obligados pueden designar delegado, que queda sometido al mismo régimen (art. 34.2), y su designación se comunica a la autoridad en diez días, sea obligatoria o voluntaria (art. 34.3) (D). Tenerlo sin obligación es, además, un criterio de graduación favorable.
+(A), (B) y (C) ignoran que el régimen es el mismo.
+
+### 346
+Q: ¿Cuál de estas entidades debe designar «en todo caso» un delegado de protección de datos según el artículo 34.1 de la LOPDGDD?
+A) Las empresas de seguridad privada.
+B) Cualquier comercio minorista.
+C) Las comunidades de propietarios.
+D) Los profesionales de la salud que ejerzan a título individual.
+ANS: A
+EXP: La lista del artículo 34.1 incluye, en su letra ñ), a las empresas de seguridad privada (A).
+(B) y (C) no figuran en la lista. (D) está expresamente exceptuado: los centros sanitarios obligados a mantener historias clínicas sí deben designarlo, pero no los profesionales que ejercen a título individual.
+
+### 347
+Q: ¿Qué excepción contiene el artículo 37.1.a) del RGPD a la obligación de las autoridades y organismos públicos de designar delegado de protección de datos?
+A) Las universidades públicas.
+B) Los tribunales que actúen en ejercicio de su función judicial.
+C) Los ayuntamientos de menos de 5000 habitantes.
+D) Las autoridades administrativas independientes.
+ANS: B
+EXP: El artículo 37.1.a) obliga a designar delegado cuando el tratamiento lo lleve a cabo una autoridad u organismo público, excepto los tribunales que actúen en ejercicio de su función judicial (B).
+(A) es lo contrario: las universidades públicas están obligadas por partida doble. (C) y (D) no son excepciones del RGPD.
+
+### 348
+Q: ¿Quién aprueba los códigos de conducta según la LOPDGDD?
+A) El Consejo de Ministros.
+B) Las Cortes Generales.
+C) La Agencia Española de Protección de Datos o, en su caso, la autoridad autonómica competente, que mantienen registros interconectados.
+D) La Entidad Nacional de Acreditación (ENAC).
+ANS: C
+EXP: Los códigos de conducta los aprueba la Agencia Española de Protección de Datos o la autoridad autonómica competente, que mantienen registros de códigos interconectados (art. 38) (C).
+(A) y (B) no intervienen. (D) acredita a las instituciones de certificación, no aprueba códigos.
+
+### 349
+Q: ¿Pueden las universidades públicas promover códigos de conducta?
+A) No: solo pueden hacerlo las asociaciones empresariales.
+B) Solo si lo autoriza el Consejo de Ministros.
+C) Solo las universidades privadas.
+D) Sí: pueden promoverlos los responsables o encargados del artículo 77.1, entre ellos las universidades públicas.
+ANS: D
+EXP: Según el artículo 38 de la LOPDGDD, pueden promover códigos de conducta las asociaciones y organismos representativos, las empresas o grupos de empresas y los responsables o encargados del artículo 77.1, por tanto también las universidades públicas u organizaciones que las agrupen (D).
+(A) y (C) excluyen a promotores previstos. (B) inventa una autorización.
+
+### 350
+Q: Una universidad pública envía datos de estudiantes de movilidad a una universidad de Noruega, Estado del Espacio Económico Europeo. ¿Es una transferencia internacional?
+A) No: el envío dentro del Espacio Económico Europeo es una comunicación de datos ordinaria.
+B) Sí, y exige autorización previa de la Agencia.
+C) Sí, y exige cláusulas contractuales tipo.
+D) Sí, porque Noruega no es Estado miembro de la Unión.
+ANS: A
+EXP: Una transferencia internacional es un flujo hacia un tercer país, fuera del Espacio Económico Europeo, o hacia una organización internacional. El envío a otro Estado del Espacio Económico Europeo es una comunicación de datos ordinaria (A).
+(B) y (C) aplican instrumentos propios de las transferencias. (D) olvida que el criterio es el Espacio Económico Europeo, no solo la Unión.

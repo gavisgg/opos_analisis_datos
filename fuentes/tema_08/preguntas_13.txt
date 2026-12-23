@@ -1,0 +1,249 @@
+### 301
+Q: Según el número de variables que se analizan a la vez, ¿cuándo se habla de análisis multivariante?
+A) Cuando se estudia una sola variable con varios estadísticos (media, desviación, histograma).
+B) Cuando se estudia la relación entre exactamente dos variables.
+C) Cuando se analizan simultáneamente tres o más variables, teniendo en cuenta las relaciones entre ellas.
+D) Cuando la muestra tiene más de 30 individuos.
+ANS: C
+EXP: El tema distingue tres niveles: univariante (una variable cada vez), bivariante (la relación entre dos, como una correlación o una tabla de contingencia) y multivariante, que analiza simultáneamente tres o más variables aprovechando sus relaciones (C).
+(A) Varios estadísticos de una sola variable siguen siendo un análisis univariante, el contenido del tema 7. (B) Dos variables definen el análisis bivariante. (D) El carácter multivariante depende del número de variables, no del tamaño de la muestra.
+
+### 302
+Q: En sentido estricto, el ANOVA de un factor es una técnica univariante. ¿Por qué lo incluye el temario entre las técnicas multivariantes?
+A) Porque el ANOVA de un factor tiene siempre varias variables dependientes.
+B) Porque intervienen varias variables (la dependiente y uno o más factores) y su extensión natural, el MANOVA, sí es multivariante.
+C) Porque el ANOVA no tiene variable dependiente y es de interdependencia.
+D) Porque el ANOVA solo puede aplicarse a variables categóricas.
+ANS: B
+EXP: El ANOVA de un factor tiene una sola variable dependiente y por eso es, en rigor, univariante. El temario lo incluye porque intervienen varias variables (la dependiente y uno o más factores) y porque su extensión natural, el MANOVA, sí es multivariante (B).
+(A) Varias variables dependientes caracterizan al MANOVA, no al ANOVA de un factor. (C) El ANOVA es de dependencia: la variable dependiente es cuantitativa y el factor, categórico. (D) Su variable dependiente es cuantitativa; solo el factor es categórico.
+
+### 303
+Q: En los métodos de dependencia, ¿con qué otros nombres se conoce a la variable dependiente (Y)?
+A) Predictora, explicativa o factor.
+B) Respuesta, criterio o explicada.
+C) Latente, constructo o componente.
+D) Covariable, bloque o nivel.
+ANS: B
+EXP: Según el tema, las variables dependientes se llaman también respuesta, criterio o explicadas y se designan con Y; las independientes, predictoras, explicativas o factores, con X (B).
+(A) «Predictora, explicativa o factor» son los nombres de las independientes (X). (C) Un factor latente o constructo es la causa no observable del análisis factorial, y una componente es la nueva variable del ACP; ninguno es la variable dependiente. (D) La covariable es una independiente cuantitativa del ANCOVA, el bloque es un factor de control y los niveles son las categorías del factor.
+
+### 304
+Q: En una matriz de datos, ¿qué es el vector de medias o centroide?
+A) La variable con la media más alta.
+B) La diagonal de la matriz de covarianzas.
+C) El individuo que más se aleja de los demás.
+D) El conjunto de las medias de todas las variables: el «individuo promedio», el centro de la nube de puntos.
+ANS: D
+EXP: El conjunto de las medias de las variables forma el vector de medias o centroide: el «individuo promedio», el centro de la nube de puntos (D).
+(A) El centroide no es una variable: reúne la media de cada una. (B) La diagonal de la matriz de covarianzas contiene las varianzas, no las medias. (C) El caso más alejado sería un posible atípico, que se detecta con la distancia de Mahalanobis al centroide; no es el centroide.
+
+### 305
+Q: En una salida de un programa en inglés aparece la expresión <i>factor loading</i>. En castellano y valenciano corresponde a:
+A) Autovalor / valor propi.
+B) Gráfico de sedimentación / gràfic de sedimentació.
+C) Carga o saturación factorial / càrrega o saturació factorial.
+D) Media cuadrática / mitjana quadràtica.
+ANS: C
+EXP: El vocabulario trilingüe del tema traduce <i>factor loading</i> como carga o saturación factorial, y en valenciano càrrega o saturació factorial (C).
+(A) Autovalor / valor propi es <i>eigenvalue</i>. (B) Gráfico de sedimentación / gràfic de sedimentació es <i>scree plot</i>. (D) Media cuadrática / mitjana quadràtica es <i>mean square</i>.
+
+### 306
+Q: ¿Qué tienen en común el análisis de componentes principales, el análisis factorial y el análisis de correspondencias, como técnicas de interdependencia?
+A) Exigen una variable dependiente categórica.
+B) Agrupan variables (o categorías), mientras que el análisis de conglomerados agrupa casos.
+C) Clasifican a los individuos en grupos conocidos de antemano.
+D) Comparan las medias de varios grupos.
+ANS: B
+EXP: En los métodos de interdependencia no hay variable Y y el objetivo es descubrir la estructura del conjunto, agrupando variables (componentes principales, factorial, correspondencias) o agrupando casos (conglomerados). Las tres técnicas citadas agrupan variables (B).
+(A) Las técnicas de interdependencia no tienen variable dependiente. (C) Clasificar en grupos conocidos es lo propio del análisis discriminante, de dependencia. (D) Comparar medias de grupos es el objetivo del ANOVA, también de dependencia.
+
+### 307
+Q: Una unidad de calidad quiere saber si influyen en la satisfacción el turno (mañana o tarde) y el tipo de asignatura (teórica o práctica), y si sus efectos se combinan. ¿Qué técnica corresponde?
+A) ANOVA de un factor.
+B) ANOVA factorial (de dos factores).
+C) Análisis de conglomerados.
+D) Análisis de correspondencias.
+ANS: B
+EXP: Según la tabla-guía, el ANOVA factorial tiene una variable dependiente cuantitativa (la satisfacción) y dos o más categóricas (turno y tipo), y permite estudiar si se combinan sus efectos, es decir, la interacción (B).
+(A) El ANOVA de un factor solo admite un factor y no puede estudiar la interacción. (C) Los conglomerados forman grupos de casos sin variable dependiente. (D) El análisis de correspondencias representa una tabla de contingencia entre variables categóricas; aquí la dependiente es cuantitativa.
+
+### 308
+Q: Según la clasificación de las escalas de medida recordada en el tema, ¿qué escala tiene una puntuación tipificada?
+A) Nominal.
+B) Ordinal.
+C) De razón, porque tiene un cero absoluto.
+D) De intervalo: permite restar (distancias iguales), pero su cero no es absoluto.
+ANS: D
+EXP: La tabla de tipos de variables pone como ejemplos de la escala de intervalo la temperatura en grados Celsius y la puntuación tipificada: permiten restar porque las distancias son iguales, pero no dividir (D).
+(A) La escala nominal solo distingue categorías, como el centro o la titulación. (B) La ordinal permite ordenar pero no restar, como el curso o «nada/poco/bastante/muy». (C) La de razón tiene cero absoluto, como los créditos superados o la edad; el cero de una puntuación tipificada es la media, no la ausencia de la magnitud.
+
+### 309
+Q: ¿Qué propiedad comparten la matriz de covarianzas S y la de correlaciones R?
+A) Las dos tienen tantas filas como individuos.
+B) Las dos tienen unos en la diagonal.
+C) Las dos son cuadradas (\(p\times p\)) y simétricas.
+D) Las dos tienen siempre determinante igual a 1.
+ANS: C
+EXP: Las dos matrices son cuadradas, de orden \(p\times p\), y simétricas: el elemento de la fila 1 y columna 2 es igual al de la fila 2 y columna 1 (C).
+(B) Solo la diagonal de R está formada por unos; la de S contiene las varianzas. (A) La matriz con una fila por individuo es la de datos X, de orden \(n\times p\). (D) \(|R| = 1\) solo si las variables no están correlacionadas, y \(|S|\) depende de las unidades.
+
+### 310
+Q: ¿Cuál es el resultado de multiplicar la matriz \(A = \begin{pmatrix}3&1\\2&4\end{pmatrix}\) por el vector \(\begin{pmatrix}1\\2\end{pmatrix}\)?
+A) \(\begin{pmatrix}3\\8\end{pmatrix}\)
+B) \(\begin{pmatrix}5\\6\end{pmatrix}\)
+C) \(\begin{pmatrix}5\\10\end{pmatrix}\)
+D) \(\begin{pmatrix}7\\9\end{pmatrix}\)
+ANS: C
+EXP: El producto de una matriz por un vector se hace multiplicando cada fila por la columna y sumando los productos: \(3\cdot1 + 1\cdot2 = 5\) y \(2\cdot1 + 4\cdot2 = 10\). El resultado es \((5;\ 10)\) (C).
+(A) \((3;\ 8)\) multiplica cada elemento de la diagonal por el elemento correspondiente del vector y olvida los demás términos. (B) \((5;\ 6)\) hace bien la primera fila, pero en la segunda multiplica 4 por 1 y 2 por 1. (D) \((7;\ 9)\) multiplica por columnas (\(3\cdot1 + 2\cdot2\) y \(1\cdot1 + 4\cdot2\)), es decir, usa la traspuesta.
+
+### 311
+Q: ¿Qué ecuación permite obtener los autovalores \(\lambda\) de una matriz A?
+A) \(|A - \lambda I| = 0\), la ecuación característica.
+B) \(A A^{-1} = I\).
+C) \(\lambda = \text{traza}(A)\cdot|A|\).
+D) \(A' = A\).
+ANS: A
+EXP: \(Av = \lambda v\) se reescribe como \((A - \lambda I)v = 0\), que solo tiene solución distinta de cero si \(|A - \lambda I| = 0\): es la ecuación característica, cuyas raíces son los autovalores (A).
+(B) \(AA^{-1} = I\) define la inversa: la identidad hace el papel del 1. (C) La traza es la suma de los autovalores y el determinante su producto; multiplicarlos no da un autovalor. (D) \(A' = A\) indica que la matriz es simétrica.
+
+### 312
+Q: ¿Qué caracteriza a un autovector (vector propio) de una matriz?
+A) Es el vector de las medias de las variables.
+B) Es una dirección que la matriz no desvía: al multiplicarlo por ella solo se estira o se encoge, y el factor de estiramiento es el autovalor.
+C) Es la fila de la matriz con la suma más alta.
+D) Es cualquier vector de longitud uno.
+ANS: B
+EXP: Multiplicar un vector por una matriz normalmente cambia su longitud y su dirección. Los autovectores son las direcciones especiales que no se desvían: solo se estiran o encogen, \(Av = \lambda v\), y el factor de estiramiento \(\lambda\) es el autovalor (B).
+(A) El vector de las medias es el centroide. (C) Ninguna fila de la matriz es, por definición, un autovector. (D) Los autovectores suelen normalizarse a longitud uno, pero no todo vector unitario es un autovector: la mayoría cambia de dirección al multiplicarlo por la matriz.
+
+### 313
+Q: ¿Qué propiedad tienen los autovectores de una matriz simétrica, como S o R?
+A) Son siempre iguales entre sí.
+B) Tienen todos los elementos positivos.
+C) Coinciden con las filas de la matriz.
+D) Son perpendiculares entre sí.
+ANS: D
+EXP: El tema lo destaca entre las propiedades de los autovalores y autovectores: los autovectores de una matriz simétrica (como S o R) son perpendiculares entre sí (D). Por eso las componentes principales, que siguen esas direcciones, son ejes perpendiculares.
+(A) Si fueran iguales no darían direcciones distintas; en el ejemplo de 2×2 son (0,707; 0,707) y (0,707; −0,707). (B) Ese mismo ejemplo muestra un autovector con un elemento negativo. (C) Los autovectores se obtienen de la ecuación \(Av = \lambda v\), no son las filas de la matriz.
+
+### 314
+Q: Dos estudiantes P y Q están a la misma distancia euclídea del centroide, pero Q se aparta en contra de la tendencia de la nube de puntos (dos variables con correlación positiva). ¿Qué ocurre con su distancia de Mahalanobis?
+A) La de Mahalanobis no puede calcularse si las variables están correlacionadas.
+B) Las dos son iguales, porque lo son las euclídeas.
+C) La de Q es menor que la de P.
+D) La de Q es mayor que la de P.
+ANS: D
+EXP: La distancia de Mahalanobis tiene en cuenta las correlaciones: un punto que va contra la tendencia de la nube es más raro. En el ejemplo del tema, P y Q tienen la misma euclídea (\(\sqrt{5} = 2{,}24\)), pero la \(D^2\) de Q es 2,5 frente a 0,714 de P: la de Q es mayor, casi el doble en D (D).
+(B) Las dos euclídeas coinciden, pero Mahalanobis corrige precisamente lo que la euclídea ignora, las correlaciones. (C) Es al revés: el punto que va contra la tendencia queda más lejos. (A) La distancia de Mahalanobis está pensada para variables correlacionadas: usa la inversa de la matriz de covarianzas.
+
+### 315
+Q: ¿Por qué se llama «análisis de la varianza» una técnica que compara medias?
+A) Porque solo compara las varianzas de los grupos, no sus medias.
+B) Porque exige que las varianzas de los grupos sean distintas.
+C) Porque considera que las medias de los grupos difieren si varían más de lo esperable por la variabilidad natural de los individuos: compara dos variabilidades.
+D) Porque calcula la varianza de cada individuo.
+ANS: C
+EXP: La paradoja se resuelve así: las medias de los grupos se consideran distintas si varían más de lo que cabría esperar por la variabilidad natural de los individuos. Se comparan, pues, dos variabilidades: la que hay entre los grupos y la que hay dentro de ellos (C).
+(A) El objetivo es decidir sobre las medias; las varianzas son el medio. Comparar varianzas de grupos es lo que hace la prueba de Levene. (B) Uno de sus supuestos es justamente el contrario: varianzas iguales (homocedasticidad). (D) La varianza se calcula para un conjunto de datos, no para un individuo.
+
+### 316
+Q: En un ANOVA, ¿cómo se llaman las categorías del factor?
+A) Covariables.
+B) Niveles o tratamientos.
+C) Componentes.
+D) Bloques.
+ANS: B
+EXP: La variable independiente del ANOVA, llamada factor, es categórica, y sus categorías son sus niveles o tratamientos (B). Con \(k\) niveles hay \(k\) grupos.
+(A) Las covariables son variables independientes cuantitativas, propias del ANCOVA. (C) Las componentes son las nuevas variables del ACP. (D) Un bloque es un factor de control que se añade para reducir el error, no el nombre de las categorías del factor.
+
+### 317
+Q: En un ANOVA, ¿qué refleja la variabilidad entre grupos?
+A) Solo el azar.
+B) Solo el error de medida de cada individuo.
+C) La variabilidad de los individuos de un mismo grupo.
+D) El efecto del factor más el azar.
+ANS: D
+EXP: La variabilidad entre grupos mide cuánto se separan las medias de los grupos de la media global: refleja el efecto del factor más el azar. La de dentro de los grupos refleja solo el azar (D). Por eso, si el factor no influye, las dos medias cuadráticas estiman lo mismo y F ronda 1.
+(A) Solo azar es lo que refleja la variabilidad dentro de los grupos. (B) El error individual \(\varepsilon_{ij}\) forma parte de la variabilidad dentro. (C) La variabilidad de los individuos de un mismo grupo es la intragrupos, no la intergrupos.
+
+### 318
+Q: En dos escenarios, tres centros tienen las mismas medias de satisfacción, 5, 7 y 9. En el primero las puntuaciones de cada centro están muy concentradas; en el segundo, muy dispersas. ¿En cuál se puede afirmar con seguridad que los centros difieren?
+A) En el segundo, porque una dispersión mayor hace más significativas las diferencias.
+B) En el primero, porque la dispersión interna es pequeña frente a la separación de las medias.
+C) En los dos por igual, porque las medias son idénticas.
+D) En ninguno, porque el ANOVA no depende de las medias.
+ANS: B
+EXP: El tema usa este ejemplo para explicar la lógica del ANOVA: las medias son idénticas en los dos escenarios, pero solo en el primero se puede afirmar con seguridad que los centros difieren, porque la dispersión interna es pequeña (B). F compara la variabilidad entre grupos con la variabilidad dentro de ellos.
+(A) Una dispersión interna mayor aumenta la media cuadrática dentro, reduce F y hace menos probable rechazar. (C) Con las mismas medias, la decisión depende de la variabilidad dentro de los grupos. (D) El ANOVA sí depende de las medias, pero las compara con la variabilidad natural de los individuos.
+
+### 319
+Q: En un ANOVA de un factor con \(k\) grupos y \(n\) observaciones, ¿por qué la suma de cuadrados dentro de los grupos tiene \(n - k\) grados de libertad?
+A) Porque se pierde un grado de libertad en total.
+B) Porque se pierde un grado de libertad por cada grupo, al estimar su media.
+C) Porque cada grupo aporta un solo grado de libertad.
+D) Porque los grados de libertad dentro son siempre la mitad de los totales.
+ANS: B
+EXP: Según la resolución del tema, los grados de libertad dentro son \(n - k\) porque se pierde uno por grupo, al calcular cada desviación respecto de la media de su grupo (B). Los de entre son \(k - 1\) porque las desviaciones de las \(k\) medias respecto de la global suman cero.
+(A) Perder uno en total da \(n - 1\), los grados de libertad de la suma total. (C) Que cada grupo aporte un grado de libertad describe aproximadamente el término entre (\(k - 1\)), no el dentro. (D) No existe esa regla: en el ejemplo, 12 de 14.
+
+### 320
+Q: En una tabla ANOVA, ¿qué magnitudes se pueden sumar para obtener la fila del total?
+A) Las sumas de cuadrados, los grados de libertad y las medias cuadráticas.
+B) Solo las medias cuadráticas.
+C) Las sumas de cuadrados y los grados de libertad, pero nunca las medias cuadráticas.
+D) Solo los valores de F.
+ANS: C
+EXP: Es el cálculo corto más probable en el examen: las sumas de cuadrados se suman y los grados de libertad se suman; las medias cuadráticas no se suman (C). En el ejemplo, \(40 + 20 = 60\) y \(2 + 12 = 14\), pero \(20 + 1{,}667\) no es ninguna media cuadrática total.
+(A) Incluye las medias cuadráticas, que no se suman: son cocientes SC/gl. (B) Las medias cuadráticas son, precisamente, lo único que no se suma. (D) F es un cociente de medias cuadráticas y solo hay uno por efecto; no se suma.
+
+### 321
+Q: Si los grupos de un ANOVA tienen tamaños iguales o parecidos, ¿cómo afectan a la prueba F unas diferencias moderadas entre las varianzas de los grupos?
+A) La invalidan por completo, aunque los grupos sean iguales.
+B) Obligan a usar siempre la prueba de Friedman.
+C) Convierten el ANOVA en una técnica de interdependencia.
+D) Poco: con tamaños iguales o parecidos la F resiste bien diferencias moderadas de varianzas.
+ANS: D
+EXP: El tema lo indica al comentar la prueba de Levene: con tamaños de grupo iguales o parecidos, la F resiste bien diferencias moderadas de varianzas (D). Si las diferencias son importantes se usan Welch o Brown–Forsythe y las comparaciones de Games–Howell.
+(A) La robustez es mayor justamente con grupos iguales. (B) Friedman es la alternativa no paramétrica para medidas relacionadas, no para la heterocedasticidad. (C) El tipo de técnica no depende del cumplimiento de los supuestos: el ANOVA sigue siendo de dependencia.
+
+### 322
+Q: Los errores de un ANOVA no siguen exactamente una distribución normal, pero los grupos son grandes. ¿Qué indica el tema?
+A) Que el ANOVA es robusto con grupos grandes y puede aplicarse; con grupos pequeños se usaría Kruskal–Wallis.
+B) Que hay que abandonar cualquier análisis.
+C) Que debe aplicarse la prueba de Mauchly.
+D) Que solo puede aplicarse la prueba t para cada par de grupos.
+ANS: A
+EXP: En la tabla de supuestos, para la normalidad se indica: «El ANOVA es robusto con grupos grandes; si no, Kruskal–Wallis» (A).
+(B) El incumplimiento de la normalidad con grupos grandes no impide el análisis. (C) Mauchly contrasta la esfericidad en las medidas repetidas, no la normalidad. (D) Las pruebas t por pares también suponen normalidad, y además acumulan el error de tipo I.
+
+### 323
+Q: ¿Cuánto vale el determinante de la matriz de correlaciones si las variables no están correlacionadas entre sí?
+A) 0
+B) −1
+C) 1
+D) El número de variables, \(p\)
+ANS: C
+EXP: Si las variables no están correlacionadas, R es la matriz identidad (unos en la diagonal, ceros fuera) y su determinante vale 1. Se acerca a 0 cuando hay correlaciones fuertes o alguna variable es combinación de otras (C).
+(A) \(|R| = 0\) corresponde al caso extremo contrario, la multicolinealidad perfecta: la matriz es singular. (B) El determinante de una matriz de correlaciones no es negativo, porque es el producto de sus autovalores, que nunca son negativos. (D) \(p\) es la traza de R, no su determinante.
+
+### 324
+Q: Entre las pruebas de comparaciones múltiples, ¿cómo caracteriza el tema la corrección de Bonferroni?
+A) Es la más liberal, porque no corrige la acumulación de error.
+B) Es sencilla y conservadora, adecuada con pocas comparaciones.
+C) Es la que compara cada grupo con un grupo de control.
+D) Es la que no supone varianzas iguales.
+ANS: B
+EXP: Bonferroni usa \(\alpha/c\) en cada uno de los \(c\) contrastes (o multiplica cada p por \(c\)). El tema la describe como sencilla y conservadora, adecuada con pocas comparaciones (B).
+(A) La más liberal es la LSD (DMS) de Fisher, que hace pruebas t sin corregir. (C) Comparar cada grupo con un control es lo que hace Dunnett. (D) La prueba para todas las parejas sin suponer varianzas iguales es Games–Howell.
+
+### 325
+Q: Se estudian a la vez el turno y el tipo de asignatura en un ANOVA de dos factores, en lugar de hacer dos ANOVA de un factor. ¿Qué ventajas destaca el tema?
+A) Que no hace falta comprobar ningún supuesto.
+B) Que convierte la variable dependiente en categórica.
+C) Que ahorra muestra y permite detectar la interacción: que el efecto de un factor dependa del nivel del otro.
+D) Que elimina el término de error del modelo.
+ANS: C
+EXP: Al presentar el diseño 2×2, el tema señala que, además de ahorrar muestra, este diseño permite detectar la interacción: que el efecto de un factor dependa del nivel del otro (C). Dos ANOVA separados no pueden detectarla.
+(A) Sigue exigiendo independencia, normalidad y homocedasticidad. (B) La variable dependiente sigue siendo cuantitativa; los factores son categóricos. (D) El modelo \(y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\) mantiene el término de error.

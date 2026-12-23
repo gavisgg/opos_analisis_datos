@@ -1,0 +1,249 @@
+### 326
+Q: ¿Con qué trabaja la prueba de Kruskal–Wallis, en lugar de con las puntuaciones originales?
+A) Con las medias de los grupos elevadas al cuadrado.
+B) Con las varianzas de los grupos.
+C) Con frecuencias de una tabla de contingencia.
+D) Con rangos: ordena todos los datos, asigna a cada uno su posición y compara las sumas de rangos de los grupos.
+ANS: D
+EXP: Kruskal–Wallis, alternativa no paramétrica al ANOVA de un factor, trabaja con rangos: ordena los datos, asigna a cada uno su posición y compara las sumas de rangos \(R_i\) de los grupos mediante el estadístico H (D). En el ejemplo, con empates, H se corrige de 9,935 a 10,23.
+(A) Las medias de los grupos son la base del ANOVA paramétrico, que es justo lo que se quiere evitar. (B) Comparar varianzas es lo que hace Levene. (C) Las frecuencias de una tabla de contingencia son el material de la ji cuadrado.
+
+### 327
+Q: En un diseño 2×2 con 3 personas por celda, la media de la satisfacción es 7,5 en el turno de mañana y 7 en el de tarde; la media global es 7,25. ¿Cuánto vale la suma de cuadrados del factor turno?
+A) 0,25
+B) 0,75
+C) 0,125
+D) 1,5
+ANS: B
+EXP: Cada turno tiene 6 personas (2 celdas de 3). \(SC_A = 6(7{,}5 - 7{,}25)^2 + 6(7 - 7{,}25)^2 = 6\cdot0{,}0625 + 6\cdot0{,}0625 = 0{,}375 + 0{,}375 = 0{,}75\) (B), como en el ejemplo del tema.
+(A) 0,25 es la diferencia entre cada media y la global, sin elevar al cuadrado ni multiplicar por el número de casos. (C) 0,125 suma los dos cuadrados (\(0{,}0625\cdot2\)) sin multiplicarlos por los 6 casos de cada turno. (D) 1,5 multiplica por 12 (todos los casos) en lugar de por 6.
+
+### 328
+Q: En el análisis de componentes principales se dice que las primeras componentes conservan casi toda la «información». ¿Qué significa aquí «información»?
+A) Varianza: una variable en la que todos responden lo mismo no distingue a nadie.
+B) El número de casos válidos.
+C) El número de variables originales.
+D) La media de cada variable.
+ANS: A
+EXP: El tema lo precisa: «información» significa aquí varianza. Una variable en la que todos responden lo mismo no distingue a nadie (A). Por eso las componentes se ordenan por varianza.
+(B) El número de casos no cambia al pasar de las variables a las componentes. (C) Se obtienen tantas componentes como variables; lo que se conserva con pocas es la varianza, no el número. (D) Las medias no informan sobre las diferencias entre individuos; la varianza sí.
+
+### 329
+Q: ¿Cómo se interpreta geométricamente el ACP con dos variables?
+A) Se desplaza el origen hasta el caso más extremo.
+B) Se proyectan los puntos sobre la diagonal de la matriz de covarianzas.
+C) Se giran los ejes hasta que el primero sigue la dirección en que la nube está más dispersa; el segundo es perpendicular al primero.
+D) Se agrupan los puntos en dos conglomerados.
+ANS: C
+EXP: La figura del tema lo resume: se giran los ejes hasta que el primero sigue la dirección en que la nube está más dispersa (máxima varianza); el segundo es perpendicular (C).
+(A) El ACP gira los ejes en torno al centro de la nube; no traslada el origen a un caso extremo. (B) La diagonal de S contiene las varianzas; no es una recta sobre la que se proyecten los puntos. (D) Agrupar casos es lo que hace el análisis de conglomerados.
+
+### 330
+Q: La matriz de covarianzas \(S = \begin{pmatrix}6&2\\2&3\end{pmatrix}\) tiene un autovalor igual a 7. ¿Cuál es su autovector unitario?
+A) \((0{,}447;\ 0{,}894)\)
+B) \((0{,}707;\ 0{,}707)\)
+C) \((0{,}6;\ 0{,}8)\)
+D) \((0{,}894;\ 0{,}447)\)
+ANS: D
+EXP: \((6 - 7)a_1 + 2a_2 = 0\) da \(a_1 = 2a_2\): la dirección es (2, 1). Dividiendo por su longitud, \(\sqrt{5}\), se obtiene \((0{,}894;\ 0{,}447)\) (D), como en el ejemplo del tema.
+(A) \((0{,}447;\ 0{,}894)\) intercambia los elementos: es la dirección (1, 2), que no cumple la ecuación. (B) \((0{,}707;\ 0{,}707)\) es el autovector de \(\begin{pmatrix}2&1\\1&2\end{pmatrix}\) para \(\lambda = 3\). (C) \((0{,}6;\ 0{,}8)\) es un vector unitario cualquiera; no cumple \(a_1 = 2a_2\).
+
+### 331
+Q: En un ACP, el primer autovector es \((0{,}894;\ 0{,}447)\). Una titulación se aparta de las medias en \(-4\) en docencia y \(-1\) en recursos. ¿Cuál es su puntuación en la primera componente?
+A) \(-4{,}02\)
+B) \(-2{,}68\)
+C) \(-3{,}13\)
+D) \(4{,}02\)
+ANS: A
+EXP: La puntuación es la combinación lineal de las desviaciones con los coeficientes del autovector: \(Z_1 = 0{,}894\cdot(-4) + 0{,}447\cdot(-1) = -3{,}576 - 0{,}447 = -4{,}02\) (A). La primera componente ordena las titulaciones por satisfacción general, y esta queda en el extremo bajo.
+(B) \(-2{,}68\) intercambia los coeficientes: \(0{,}447\cdot(-4) + 0{,}894\cdot(-1)\). (C) \(-3{,}13\) es el signo cambiado de la puntuación de otra titulación del ejemplo (3,13). (D) \(4{,}02\) tiene el valor correcto pero el signo contrario: la titulación está por debajo de las medias.
+
+### 332
+Q: Con las mismas dos variables, un ACP sobre la matriz de covarianzas S da a la primera componente un 77,8 % de la varianza, y un ACP sobre la matriz de correlaciones R, un 73,6 %. ¿Qué indica la diferencia?
+A) Que uno de los dos cálculos está mal hecho.
+B) Que el ACP no es invariante ante cambios de escala: los resultados con S y con R no coinciden.
+C) Que la matriz R siempre explica más varianza que S.
+D) Que las dos variables no están correlacionadas.
+ANS: B
+EXP: El tema lo muestra con este ejemplo: el ACP no es invariante ante cambios de escala, y los resultados con S y con R no coinciden. Con R, los autovalores son \(1 + r = 1{,}471\) y \(1 - r = 0{,}529\), y la primera componente explica el 73,6 %, no el 77,8 % (B).
+(A) Los dos cálculos son correctos: son análisis distintos. (C) En este ejemplo R explica menos (73,6 % frente a 77,8 %), así que la afirmación es falsa. (D) Las variables sí están correlacionadas (\(r = 0{,}471\)); si no lo estuvieran, con R cada componente explicaría el 50 %.
+
+### 333
+Q: ¿Qué matriz usa por defecto SPSS para el análisis de componentes principales?
+A) La matriz de correlaciones R.
+B) La matriz de covarianzas S.
+C) La matriz de datos sin centrar.
+D) La matriz de distancias euclídeas.
+ANS: A
+EXP: El tema indica que la matriz de correlaciones R es la adecuada para variables con unidades o dispersiones distintas y que es la opción por defecto de SPSS (A).
+(B) La matriz S se elige expresamente cuando todas las variables están en la misma escala y sus diferencias de varianza son informativas. (C) El ACP trabaja con covarianzas o correlaciones, no con los datos en bruto. (D) Una matriz de distancias es el punto de partida del análisis de conglomerados.
+
+### 334
+Q: ¿A quién se atribuye el gráfico de sedimentación (<i>scree plot</i>) como criterio para decidir el número de componentes?
+A) A Kaiser.
+B) A Horn.
+C) A Cattell.
+D) A Thurstone.
+ANS: C
+EXP: La tabla de criterios del tema atribuye el gráfico de sedimentación a Cattell: se conservan las componentes anteriores al «codo» en el que la curva se aplana (C).
+(A) A Kaiser (Kaiser–Guttman) se debe la regla de los autovalores mayores que 1. (B) A Horn se debe el análisis paralelo, que compara con autovalores de datos aleatorios. (D) Thurstone formuló la estructura simple que busca la rotación.
+
+### 335
+Q: Según el criterio del porcentaje de varianza, ¿cuántas componentes se retienen?
+A) Todas las que tengan un autovalor positivo.
+B) Una sola, la que más varianza explique.
+C) Tantas como la mitad de las variables.
+D) Las necesarias para llegar a un mínimo prefijado de varianza explicada, habitualmente entre el 60 % y el 80 %.
+ANS: D
+EXP: El criterio del porcentaje de varianza retiene las componentes necesarias para llegar a un mínimo prefijado, entre el 60 % y el 80 % (D). En el ejemplo de seis ítems, dos componentes alcanzan el 74,3 %.
+(A) Con correlaciones, todos los autovalores suelen ser positivos; retenerlos todos no reduciría la dimensión. (B) Una sola componente puede quedarse lejos del mínimo prefijado; en el ejemplo, la primera explica el 52,3 %. (C) No existe una regla de la mitad de las variables.
+
+### 336
+Q: Las cargas de seis variables tipificadas en un factor (solución sin rotar) son 0,8; 0,7; 0,6; 0,3; 0,2 y 0,1. ¿Cuánta varianza explica ese factor?
+A) 2,70
+B) 0,45
+C) 1,63
+D) 0,27
+ANS: C
+EXP: Por columnas, la suma de los cuadrados de las cargas de un factor es su autovalor, la varianza que explica: \(0{,}64 + 0{,}49 + 0{,}36 + 0{,}09 + 0{,}04 + 0{,}01 = 1{,}63\) (C). Dividida por 6 variables, un 27,2 % del total.
+(A) 2,70 suma las cargas sin elevarlas al cuadrado. (B) 0,45 es la media de las cargas (2,70/6). (D) 0,27 es la proporción de la varianza total (1,63/6, redondeado), no la varianza explicada por el factor.
+
+### 337
+Q: En el análisis factorial, ¿qué significa «ajustar el modelo»?
+A) Buscar las cargas que mejor reproducen la matriz de correlaciones R, de modo que los residuos sean pequeños.
+B) Eliminar las variables con media baja.
+C) Fijar el número de grupos de casos.
+D) Hacer que todos los autovalores sean iguales a 1.
+ANS: A
+EXP: El modelo predice que la correlación entre dos variables es la suma de los productos de sus cargas. Ajustarlo es buscar las cargas que mejor reproducen la matriz R; la diferencia entre R y la reproducida son los residuos, que deben ser pequeños (menores de 0,05 en valor absoluto, como orientación) (A).
+(B) Las medias de las variables no intervienen en el ajuste: se trabaja con correlaciones. (C) Fijar el número de grupos es propio de k-medias. (D) Los autovalores reflejan la varianza explicada por cada factor; no se fuerzan a valer 1.
+
+### 338
+Q: ¿En qué orden se suceden las fases de un análisis factorial exploratorio, según el tema?
+A) Rotación, extracción, KMO y Bartlett, número de factores.
+B) Comprobar si tiene sentido (KMO y Bartlett), extraer los factores, decidir su número y rotarlos para interpretarlos.
+C) Nombrar los factores, extraerlos y después comprobar el KMO.
+D) Calcular las puntuaciones factoriales y, con ellas, el KMO.
+ANS: B
+EXP: El tema ordena así las fases: 1, ¿tiene sentido? (KMO y Bartlett); 2, extracción de los factores; 3, número de factores; 4, rotación; y después se nombran los factores y se calculan las puntuaciones (B).
+(A) La rotación se aplica a una solución ya extraída: no puede ir primero. (C) Los factores se nombran al final, a partir de las cargas rotadas, y la viabilidad se comprueba al principio. (D) Las puntuaciones son el último paso; el KMO se calcula con la matriz de correlaciones, antes de extraer.
+
+### 339
+Q: ¿Cuál de los siguientes NO es un método de extracción del análisis factorial?
+A) Ejes principales (factor principal).
+B) Máxima verosimilitud.
+C) Mínimos cuadrados no ponderados, alfa o imagen.
+D) El método de Ward.
+ANS: D
+EXP: La tabla de métodos de extracción incluye componentes principales, ejes principales, máxima verosimilitud y otras opciones de SPSS: mínimos cuadrados no ponderados o generalizados, alfa e imagen. El método de Ward es un método de enlace del análisis de conglomerados jerárquico (D).
+(A) Ejes principales pone comunalidades estimadas en la diagonal e itera. (B) Máxima verosimilitud exige normalidad multivariante y permite contrastar el número de factores. (C) Son las otras opciones de extracción que ofrece SPSS.
+
+### 340
+Q: En el análisis factorial, la varianza de una variable tipificada se descompone en comunalidad y unicidad. ¿Qué recoge la unicidad?
+A) La parte compartida con las demás variables a través de los factores.
+B) La varianza de todos los factores juntos.
+C) La parte propia de la variable (especificidad) más el error de medida.
+D) La correlación de la variable con el primer factor.
+ANS: C
+EXP: Según el tema, \(1 = h^2 + \psi\): la comunalidad es la parte compartida con las demás a través de los factores, y la unicidad o especificidad, la propia de la variable más el error de medida (C). Si \(h^2 = 0{,}64\), la unicidad es 0,36.
+(A) La parte compartida es la comunalidad. (B) La varianza de los factores comunes se reparte entre las comunalidades; no es la unicidad. (D) La correlación con un factor es la carga (en solución ortogonal con variables tipificadas).
+
+### 341
+Q: Al aplicar una rotación varimax, ¿qué se mueve?
+A) Giran los ejes (los factores) hasta atravesar los grupos de ítems; los puntos que representan a las variables no se mueven.
+B) Se desplazan los puntos de las variables hacia los ejes.
+C) Se eliminan las variables con cargas bajas.
+D) Cambian las correlaciones observadas entre las variables.
+ANS: A
+EXP: La figura del tema lo explica: en la rotación varimax los puntos no se mueven; giran los ejes hasta atravesar los dos grupos de ítems (A). Así se busca la estructura simple: cada variable con una carga alta en un factor y próxima a cero en los demás.
+(B) Los puntos permanecen: lo que cambia son sus coordenadas, es decir, las cargas respecto de los nuevos ejes. (C) Rotar no elimina variables. (D) Las correlaciones observadas son datos; ni siquiera cambian las reproducidas por el modelo.
+
+### 342
+Q: Tras una rotación ortogonal, ¿qué cambia respecto de la solución inicial?
+A) La comunalidad de cada variable.
+B) El porcentaje total de varianza explicada.
+C) Las correlaciones reproducidas por el modelo.
+D) Las cargas de cada variable en cada factor y el reparto de la varianza entre los factores.
+ANS: D
+EXP: Según el tema, al rotar ortogonalmente no cambian las comunalidades, el porcentaje total de varianza explicada (74,3 % en el ejemplo) ni las correlaciones reproducidas. Lo que cambia son las cargas y, con ellas, cómo se reparte la varianza entre los factores (D): rotar mejora la interpretación, no la varianza total.
+(A) La comunalidad, suma de cuadrados por fila, se conserva. (B) El porcentaje total se conserva. (C) Las correlaciones reproducidas también se conservan.
+
+### 343
+Q: Entre las rotaciones ortogonales, ¿cuál se presenta como un compromiso entre las que simplifican los factores y las que simplifican las variables?
+A) Oblimin directo.
+B) Equamax.
+C) Promax.
+D) Quartimax.
+ANS: B
+EXP: La tabla de rotaciones del tema describe tres ortogonales: varimax (simplifica columnas o factores; la más usada), quartimax (simplifica filas o variables; tiende a un factor general) y equamax, un compromiso entre ambas (B).
+(A) Oblimin directo es una rotación oblicua. (C) Promax también es oblicua. (D) Quartimax es uno de los extremos del compromiso: simplifica las filas.
+
+### 344
+Q: Con una rotación oblicua se obtienen dos matrices distintas. ¿Qué contiene la matriz de estructura?
+A) Las correlaciones entre cada variable y cada factor.
+B) Los coeficientes de configuración (<i>pattern</i>).
+C) Las comunalidades iniciales.
+D) Las distancias entre los casos.
+ANS: A
+EXP: Con rotación oblicua hay dos matrices: la de configuración (<i>pattern</i>, los coeficientes) y la de estructura, que contiene las correlaciones variable-factor (A). En la rotación ortogonal coinciden.
+(B) Los coeficientes de configuración forman la otra matriz, la de configuración. (C) Las comunalidades iniciales son una columna de la salida, no la matriz de estructura. (D) Las distancias entre casos pertenecen al análisis de conglomerados.
+
+### 345
+Q: ¿Por qué, según el tema, una rotación oblicua es a menudo más realista en ciencias sociales?
+A) Porque obliga a que los factores sean incorrelacionados.
+B) Porque elimina la necesidad de interpretar los factores.
+C) Porque las dimensiones de satisfacción suelen estar relacionadas entre sí, y la rotación oblicua permite que los factores se correlacionen.
+D) Porque aumenta el porcentaje total de varianza explicada.
+ANS: C
+EXP: En ciencias sociales las dimensiones (por ejemplo, la calidad docente y los recursos) suelen estar relacionadas; la rotación oblicua permite factores correlacionados y por eso es a menudo más realista (C).
+(A) Los factores incorrelacionados son los de la rotación ortogonal. (B) Los factores hay que interpretarlos con cualquier rotación. (D) Rotar mejora la interpretación, no la varianza total.
+
+### 346
+Q: ¿Qué restricción caracteriza al análisis factorial confirmatorio frente al exploratorio?
+A) Que todos los ítems cargan en todos los factores.
+B) Que no tiene hipótesis previa sobre la estructura.
+C) Que solo admite un factor.
+D) Que las cargas se fijan a cero donde la teoría lo dice, según una hipótesis previa sobre qué ítems miden cada factor.
+ANS: D
+EXP: En el AFC se parte de una hipótesis previa (qué ítems miden qué factor) y las cargas se fijan a cero donde la teoría lo dice; después se contrasta el ajuste (D). En el AFE, en cambio, todos los ítems cargan en todos los factores.
+(A) Que todos los ítems carguen en todos los factores es lo propio del exploratorio. (B) No tener hipótesis previa también caracteriza al exploratorio. (C) El AFC admite tantos factores como diga la teoría.
+
+### 347
+Q: ¿Qué diferencia de «dirección» hay entre componentes principales y análisis factorial?
+A) En el ACP la variable es combinación de factores; en el AF la componente es combinación de variables.
+B) En el ACP la componente es combinación de las variables; en el AF cada variable es combinación de factores comunes más una parte única.
+C) Las dos técnicas tienen la misma dirección y solo cambia el nombre.
+D) En el AF no intervienen las variables observadas.
+ANS: B
+EXP: La tabla ACP/AF del tema lo resume: en el ACP, componente = combinación de variables (sumas de las variables, sin error); en el AF, variable = combinación de factores, que causan las respuestas, más un término de error (B).
+(A) Intercambia las dos direcciones. (C) Son modelos distintos: el AF tiene término de error y analiza solo la varianza común. (D) El AF parte de las correlaciones entre las variables observadas.
+
+### 348
+Q: ¿Qué prueba comprueba el supuesto de igualdad de las matrices de covarianzas en un MANOVA y en un análisis discriminante?
+A) La M de Box.
+B) La de Levene.
+C) La de Mauchly.
+D) La de Hosmer–Lemeshow.
+ANS: A
+EXP: La tabla para memorizar del tema asigna la M de Box como prueba de supuestos tanto al MANOVA como al discriminante: contrasta la igualdad de las matrices de covarianzas de los grupos, y en ella interesa no rechazar (A).
+(B) Levene contrasta la igualdad de varianzas de una sola variable, en el ANOVA. (C) Mauchly contrasta la esfericidad en las medidas repetidas. (D) Hosmer–Lemeshow es la prueba de ajuste de la regresión logística.
+
+### 349
+Q: ¿Qué emparejamiento entre prueba y supuesto contrastado es correcto?
+A) Levene: esfericidad; M de Box: varianzas; Mauchly: matrices de covarianzas.
+B) Levene: matrices de covarianzas; M de Box: esfericidad; Mauchly: varianzas.
+C) Levene: varianzas; M de Box: matrices de covarianzas; Mauchly: esfericidad en medidas repetidas.
+D) Levene: normalidad; M de Box: independencia; Mauchly: linealidad.
+ANS: C
+EXP: Es una de las parejas que se confunden del tema: Levene contrasta la igualdad de varianzas; la M de Box, la de matrices de covarianzas; Mauchly, la esfericidad en medidas repetidas (C). En las tres interesa un p-valor grande.
+(A) y (B) Permutan los supuestos entre las tres pruebas. (D) La normalidad se comprueba con Shapiro–Wilk o Kolmogorov–Smirnov, y la independencia, por el diseño de la recogida de datos.
+
+### 350
+Q: ¿Quién propuso el análisis discriminante y en qué año?
+A) Spearman, en 1904.
+B) Pearson, en 1901.
+C) MacQueen, en 1967.
+D) Fisher, en 1936.
+ANS: D
+EXP: El tema atribuye el análisis discriminante a Fisher (1936), que tradujo «separar los grupos» con la lógica del ANOVA: maximizar la variabilidad entre grupos en relación con la de dentro (D).
+(A) Spearman formuló en 1904 el primer modelo de análisis factorial. (B) Pearson (1901), junto con Hotelling (1933), está en el origen del ACP. (C) MacQueen propuso el algoritmo de k-medias en 1967.

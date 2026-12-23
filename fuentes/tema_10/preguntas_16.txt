@@ -1,0 +1,249 @@
+### 376
+Q: ¿Qué se pretende con el orden aleatorio de subpreguntas u opciones y con la aleatorización de grupos o preguntas?
+A) Cifrar las respuestas.
+B) Reducir el número de columnas de la tabla.
+C) Impedir que se repita la participación.
+D) Reducir los efectos de orden.
+ANS: D
+EXP: El orden aleatorio de subpreguntas u opciones y la aleatorización de grupos o preguntas reducen los efectos de orden, como se estudia en el tema 9 (D).
+(A) El cifrado depende del atributo «Cifrada». (B) El orden no cambia las columnas, que dependen del tipo y de las subpreguntas. (C) La participación repetida se controla con códigos de acceso o, débilmente, con la cookie.
+
+### 377
+Q: En el diseñador de condiciones, ¿qué se compara con el valor de referencia cuando la pregunta anterior es una lista?
+A) El texto que ve la persona.
+B) El número de orden en que aparece la opción.
+C) El valor de evaluación de la opción.
+D) El código de la respuesta.
+ANS: D
+EXP: Entre las precauciones del diseñador de condiciones, el tema subraya que se compara el código de la respuesta, no su texto (D).
+(A) El texto es lo que devuelve .shown, pero no lo que se compara. (B) La posición en pantalla no es un dato de la condición. (C) El valor de evaluación (.value) solo existe con el modo de evaluación y no es lo que compara el diseñador.
+
+### 378
+Q: Se quiere mostrar una pregunta según un atributo del participante (por ejemplo, su centro). ¿Qué requisito tiene esa condición?
+A) Que la encuesta sea abierta.
+B) Que las respuestas no estén anonimizadas.
+C) Que el atributo sea numérico.
+D) Que la pregunta esté en el primer grupo.
+ANS: B
+EXP: Las condiciones basadas en datos del participante exigen que las respuestas no estén anonimizadas (B).
+(A) Al contrario: hace falta lista de participantes, es decir, una encuesta cerrada. (C) No se exige que el atributo sea numérico. (D) La posición de la pregunta no importa para usar datos del participante.
+
+### 379
+Q: Con la encuesta activa, ¿pueden modificarse las condiciones de las preguntas?
+A) No, quedan bloqueadas al activar.
+B) Sí, y LimeSurvey recalcula todas las respuestas ya recogidas.
+C) Solo desactivando antes la encuesta.
+D) Sí, aunque no se comprueba su coherencia con lo ya recogido.
+ANS: D
+EXP: Las condiciones pueden modificarse con la encuesta activa, aunque no se comprueba su coherencia con lo ya recogido (D).
+(A) No están entre los ajustes bloqueados: no alteran las columnas. (B) No se recalculan las respuestas anteriores. (C) No hace falta desactivar.
+
+### 380
+Q: En una matriz de números de código HORAS, ¿cómo se nombra la variable de la fila «lun» y la columna «tarde»?
+A) HORAS.lun.tarde
+B) HORAS_lun_tarde
+C) HORAS[tarde][lun]
+D) HORAS_tarde_1
+ANS: B
+EXP: En las matrices de números y de textos la variable se nombra con el código de la pregunta, la fila y la columna separados por guiones bajos: HORAS_lun_tarde (B).
+(A) Los puntos se usan para los sufijos (.NAOK, .shown), no para separar filas y columnas. (C) Los corchetes aparecen en las cabeceras de un CSV exportado, no en ExpressionScript. (D) El número final es propio de la escala dual (_0, _1).
+
+### 381
+Q: Se crea una cuota con nombre, límite y acción, pero no se le añade ninguna respuesta. ¿Qué cuenta?
+A) Todas las respuestas completas.
+B) Solo las respuestas incompletas.
+C) Nada: la cuota se crea en dos pasos y sin respuestas no cuenta nada.
+D) Los participantes invitados.
+ANS: C
+EXP: Una cuota se crea en dos pasos: primero la cuota (nombre, límite, acción) y después se le añaden respuestas. Sin respuestas no cuenta nada (C).
+(A) No cuenta todas las completas si no se le asignan respuestas. (B) Las cuotas cuentan respuestas completas, no incompletas. (D) Las invitaciones no intervienen.
+
+### 382
+Q: ¿Qué se puede configurar en el mensaje de una cuota?
+A) Uno por idioma, y puede redirigir automáticamente a otra página.
+B) Un único mensaje en el idioma base.
+C) Ningún mensaje: la encuesta se cierra sin aviso.
+D) Solo un correo al administrador.
+ANS: A
+EXP: El mensaje y la URL de una cuota se definen uno por idioma, y puede redirigirse automáticamente a otra página (A).
+(B) Hay uno por idioma. (C) Al alcanzar el límite, quienes cumplen la condición ven un mensaje. (D) La notificación al administrador es otro ajuste.
+
+### 383
+Q: ¿Cuál de estos tipos de pregunta admite cuotas?
+A) El texto largo.
+B) El cambio de idioma.
+C) La entrada numérica directamente.
+D) La subida de ficheros.
+ANS: B
+EXP: Las cuotas admiten género, sí/no, listas, opción múltiple, matrices de 5 y de 10 puntos, cambio de idioma y ecuación (B).
+(A) y (D) No admiten texto ni ficheros. (C) La entrada numérica solo puede usarse a través de una ecuación.
+
+### 384
+Q: Para usar el modo de evaluación, ¿dónde se activa y qué ámbito pueden tener sus reglas?
+A) En Publicación y acceso; solo ámbito de pregunta.
+B) En la configuración global; solo ámbito total.
+C) En Presentación; ámbito de participante.
+D) En Notificaciones y datos; ámbito total o de grupo.
+ANS: D
+EXP: El modo de evaluación se activa en «Notificaciones y datos»; después se asignan valores a las opciones y se crean reglas con ámbito total o de grupo, mínimo, máximo y mensaje (D).
+(A) y (C) No se activa en esas páginas ni hay ámbito de pregunta o de participante. (B) Es un ajuste de cada encuesta, y el ámbito puede ser también de grupo.
+
+### 385
+Q: Una prueba de 10 preguntas da 1 punto por acierto, con reglas de 0 a 4 («Conviene repasar») y de 5 a 10 («Superado»). ¿Qué ve quien acierta 5?
+A) Ambos mensajes.
+B) Ningún mensaje.
+C) «Superado».
+D) «Conviene repasar».
+ANS: C
+EXP: Al final se muestra el mensaje de la regla en cuyo intervalo cae la puntuación: 5 está en el intervalo de 5 a 10, que da «Superado» (C).
+(A) Los intervalos no se solapan, así que solo se ve uno. (B) Hay una regla que cubre el 5. (D) «Conviene repasar» cubre de 0 a 4.
+
+### 386
+Q: ¿Para qué sirve la integración con paneles (parámetros de URL)?
+A) Para enviar invitaciones por SMS.
+B) Para guardar en preguntas los parámetros externos que llegan en la dirección.
+C) Para compartir participantes con otros administradores.
+D) Para cambiar el tema de la encuesta según el panel.
+ANS: B
+EXP: La integración con paneles (parámetros de URL) guarda parámetros externos en preguntas; con una pregunta oculta precargada se sabe de qué campaña o centro viene cada respuesta (B).
+(A) LimeSurvey envía invitaciones por correo. (C) Compartir participantes es función de la base de datos central. (D) El tema no cambia por parámetros de URL.
+
+### 387
+Q: ¿Qué determina el campo «idioma» de cada participante?
+A) El idioma de los correos y de la encuesta para esa persona.
+B) El idioma de la interfaz de administración.
+C) Si se le aplica una cuota.
+D) La longitud de su código de acceso.
+ANS: A
+EXP: En la lista de participantes, el idioma determina el de los correos y la encuesta (A).
+(B) El idioma de la administración es una preferencia de los usuarios. (C) Las cuotas dependen de respuestas. (D) La longitud del código es un ajuste de la encuesta.
+
+### 388
+Q: En la lista de participantes, ¿qué contienen los campos de invitación, recordatorio y completada?
+A) Una fecha o «N», y los pone el programa.
+B) Un texto libre que escribe el administrador.
+C) El número de usos restantes.
+D) El contenido del correo enviado.
+ANS: A
+EXP: Los campos de invitación, recordatorio y completada contienen una fecha o «N» y los rellena el programa (A).
+(B) No son texto libre. (C) Los usos restantes tienen su propio campo (usesleft). (D) El contenido del correo está en las plantillas.
+
+### 389
+Q: ¿Para qué sirven los atributos adicionales de los participantes (attribute_1…), como el centro o la titulación?
+A) Solo para filtrar los envíos de correo.
+B) Para generar el código de acceso.
+C) Para condiciones, textos y exportación, si la encuesta no es anónima.
+D) Para crear cuotas sin preguntas.
+ANS: C
+EXP: Los atributos son datos adicionales que sirven para condiciones, textos y exportación, siempre que la encuesta no sea anónima (C).
+(A) Su uso no se limita a los envíos. (B) El código se escribe o se genera aparte. (D) Las cuotas se basan en respuestas a preguntas.
+
+### 390
+Q: ¿Cuándo se envía el correo de la plantilla «Registro»?
+A) Al completar la encuesta.
+B) Cuando la persona se apunta en el registro público.
+C) A los invitados que no han completado.
+D) Cada vez que se recibe una respuesta.
+ANS: B
+EXP: La plantilla de registro se envía al apuntarse en el registro público, con el enlace personal (B).
+(A) Al completarla se envía la confirmación. (C) A los invitados que no han completado se les envía el recordatorio. (D) Por cada respuesta se envía la notificación al administrador.
+
+### 391
+Q: ¿Qué diferencia hay entre {FIRSTNAME} y {TOKEN:FIRSTNAME}?
+A) El primero es el nombre del administrador y el segundo el del participante.
+B) Ninguna; son sinónimos en cualquier lugar.
+C) El primero solo funciona en encuestas anónimas.
+D) {FIRSTNAME} se usa en los correos; {TOKEN:FIRSTNAME}, dentro de la encuesta, solo si no es anónima.
+ANS: D
+EXP: En las plantillas de correo se usa {FIRSTNAME}; dentro de la encuesta los mismos datos se escriben con prefijo, {TOKEN:FIRSTNAME}, y solo si no es anónima (D).
+(A) El nombre del administrador es {ADMINNAME}. (B) Se usan en contextos distintos. (C) En los correos funciona con independencia del anonimato de las respuestas.
+
+### 392
+Q: ¿Cómo lee el sistema de rebotes el buzón al que vuelven los correos fallidos?
+A) Por JSON-RPC.
+B) Por LDAP.
+C) Por IMAP o POP3.
+D) Por FTP.
+ANS: C
+EXP: El sistema de rebotes lee por IMAP o POP3 el buzón al que vuelven los correos fallidos y marca a esos participantes para no insistir (C).
+(A) JSON-RPC es un protocolo de la API. (B) LDAP sirve para importar participantes o autenticar administradores. (D) FTP no se menciona.
+
+### 393
+Q: En una encuesta anonimizada con lista de participantes, ¿puede una persona continuar su respuesta a medias con su enlace personal?
+A) Sí, siempre.
+B) No: la persistencia basada en el participante exige respuestas no anonimizadas.
+C) Sí, pero solo una vez.
+D) Solo si la encuesta es abierta.
+ANS: B
+EXP: Continuar con el enlace personal requiere la persistencia activada, que exige lista de participantes y respuestas no anonimizadas; en una encuesta anonimizada no es posible (B).
+(A) y (C) No es posible con respuestas anonimizadas. (D) En una encuesta abierta no hay enlace personal.
+
+### 394
+Q: Además de reunir personas para todas las encuestas, ¿qué permite la base de datos central de participantes?
+A) Generar estadísticas en PDF.
+B) Activar la API RemoteControl 2.
+C) Importar estructuras .lss.
+D) Compartir participantes con otros administradores y mantener una lista de bloqueo.
+ANS: D
+EXP: La base central permite dar de alta a cada persona una sola vez, compartir participantes con otros administradores y mantener una lista de bloqueo de quienes no desean recibir encuestas (D).
+(A) Las estadísticas están en la explotación de resultados. (B) La API se activa en Interfaces. (C) Las estructuras se importan al crear la encuesta.
+
+### 395
+Q: Desde la pantalla «Respuestas», ¿qué ocurre si se borra una respuesta?
+A) Se borra sin recuperación posible.
+B) Pasa a una tabla de archivo.
+C) Queda en la papelera durante 30 días.
+D) Se marca como incompleta.
+ANS: A
+EXP: En Respuestas se filtra, se consulta, se corrige o se borra (sin recuperación posible) y se descargan los ficheros subidos (A).
+(B) El archivo es lo que ocurre con todas las respuestas al desactivar. (C) No hay papelera. (D) Completa o incompleta depende de si se envió.
+
+### 396
+Q: ¿Qué gráficos ofrecen las estadísticas en modo experto?
+A) Solo barras.
+B) Solo sectores.
+C) Barras, sectores, líneas, radar, polar y anillo.
+D) Ninguno.
+ANS: C
+EXP: El modo experto ofrece gráficos de barras, sectores, líneas, radar, polar y anillo, además de filtros y salida en HTML, PDF o Excel (C).
+(A) Solo barras es el modo simple. (B) Los sectores son uno más de los disponibles. (D) Sí ofrece gráficos.
+
+### 397
+Q: En las estadísticas de una pregunta numérica, ¿qué se obtiene?
+A) Solo la media.
+B) El alfa de Cronbach.
+C) Un contraste de hipótesis.
+D) Recuento, suma, media, desviación típica, mínimo, máximo y cuartiles.
+ANS: D
+EXP: Para preguntas numéricas se obtienen recuento, suma, media, desviación típica, mínimo, máximo y cuartiles (D).
+(A) Hay más medidas. (B) y (C) No hay alfa de Cronbach ni contrastes: para eso se exporta a SPSS o R.
+
+### 398
+Q: Al exportar las respuestas a CSV, ¿qué separadores pueden elegirse?
+A) Solo la coma.
+B) Coma (por defecto), punto y coma o tabulador.
+C) Solo el tabulador.
+D) Barra vertical.
+ANS: B
+EXP: La exportación CSV admite coma (por defecto), punto y coma o tabulador (B).
+(A) y (C) Se puede elegir entre los tres. (D) La barra vertical no figura.
+
+### 399
+Q: ¿Qué es la exportación SPSS (.sav)?
+A) Un fichero de sintaxis que hay que ejecutar.
+B) Una exportación en texto plano sin etiquetas.
+C) Un fichero solo para Stata.
+D) Un fichero nativo, con etiquetas de variable y de valor, que se abre en SPSS o PSPP.
+ANS: D
+EXP: SPSS (.sav) es un fichero nativo con etiquetas de variable y de valor, que se abre en SPSS o PSPP (D).
+(A) Lo de ejecutar la sintaxis es el método clásico (.sps + .dat). (B) Lleva etiquetas. (C) Stata tiene su exportación .xml.
+
+### 400
+Q: ¿Para qué sirve exportar la estructura de una encuesta en formato .txt (TSV)?
+A) Para editarla como tabla en una hoja de cálculo.
+B) Para guardar las respuestas.
+C) Para cuestionarios en papel.
+D) Para la API.
+ANS: A
+EXP: El formato .txt (TSV) exporta la estructura como tabla, para editarla en una hoja de cálculo (A).
+(B) Las respuestas van en otros formatos (CSV, .lsa, VV). (C) El papel es queXML. (D) La API usa JSON-RPC o XML-RPC.

@@ -1,0 +1,249 @@
+### 376
+Q: ¿Cuándo es válida la fórmula simplificada de Spearman, \(r_s = 1 - \frac{6\sum d_i^2}{n(n^2-1)}\)?
+A) Cuando no hay empates en los rangos.
+B) Solo con más de 30 individuos.
+C) Solo si las variables son nominales.
+D) Siempre, haya o no empates.
+ANS: A
+EXP: El tema presenta el coeficiente de Spearman como el de Pearson aplicado a los rangos y precisa que, si no hay empates, se simplifica en \(r_s = 1 - \frac{6\sum d_i^2}{n(n^2-1)}\), donde \(d_i\) es la diferencia entre los dos rangos del individuo \(i\) (A).
+(B) El tema la aplica con cinco proyectos. (C) Exige poder ordenar: variables al menos ordinales. (D) La simplificación se da solo sin empates.
+
+### 377
+Q: Entre las explicaciones posibles de una correlación, el tema cita la casualidad. ¿Cuándo es frecuente?
+A) Cuando las dos variables están medidas en las mismas unidades.
+B) Cuando se prueban muchas parejas de variables con pocos datos.
+C) Cuando se usa el coeficiente de Spearman.
+D) Nunca: una correlación siempre indica causalidad.
+ANS: B
+EXP: El tema enumera cuatro explicaciones de una correlación: X causa Y, causalidad inversa, una variable de confusión que causa ambas (correlación espuria) y la casualidad, frecuente si se prueban muchas parejas de variables con pocos datos (B).
+(A) Las unidades no influyen en \(r\), que es adimensional. (C) El tipo de coeficiente no genera correlaciones casuales. (D) Correlación no implica causalidad.
+
+### 378
+Q: Según el tema, ¿cómo puede establecerse una relación de causa?
+A) Con un coeficiente de correlación superior a 0,9.
+B) Con un diagrama de dispersión.
+C) Con un coeficiente de determinación próximo a 1.
+D) Con un diseño adecuado, idealmente un experimento con asignación aleatoria, o, en estudios observacionales, controlando las variables de confusión.
+ANS: D
+EXP: El tema concluye que una causa solo se puede establecer con un diseño adecuado (idealmente un experimento con asignación aleatoria) o, en estudios observacionales, controlando las variables de confusión (D).
+(A) y (C) Una correlación o un \(R^2\) altos solo indican que las variables varían conjuntamente. (B) El diagrama muestra la relación, no su causa.
+
+### 379
+Q: ¿Qué herramienta de Excel construye tablas de frecuencias y de contingencia arrastrando campos a filas, columnas y valores?
+A) La función FRECUENCIA.
+B) La función CONTARA.
+C) Las tablas dinámicas.
+D) La función COEF.DE.CORREL.
+ANS: C
+EXP: El tema indica que en Excel las tablas dinámicas construyen tablas de frecuencias y de contingencia arrastrando campos a filas, columnas y valores (C).
+(A) FRECUENCIA es una función de recuento, no una herramienta para cruzar campos. (B) CONTARA cuenta las celdas no vacías. (D) COEF.DE.CORREL calcula el coeficiente de correlación.
+
+### 380
+Q: ¿Qué pareja de función de Excel y resultado es correcta?
+A) MEDIA.ARMO: media armónica; INTERSECCION.EJE: ordenada en el origen de la recta de regresión.
+B) MEDIA.GEOM: media recortada; COEFICIENTE.R2: pendiente.
+C) MEDIA.ACOTADA: media geométrica; PENDIENTE: coeficiente de determinación.
+D) VAR.P: cuasivarianza; DESVEST.M: desviación típica con divisor \(n\).
+ANS: A
+EXP: En la tabla de funciones de Excel del tema, MEDIA.GEOM, MEDIA.ARMO y MEDIA.ACOTADA calculan las medias geométrica, armónica y recortada; para la regresión están PENDIENTE, INTERSECCION.EJE (ordenada en el origen) y COEFICIENTE.R2; VAR.P divide por \(n\) y DESVEST.M, por \(n - 1\) (A).
+(B) MEDIA.GEOM es la geométrica y COEFICIENTE.R2, el coeficiente de determinación. (C) MEDIA.ACOTADA es la recortada y PENDIENTE, la pendiente. (D) VAR.P divide por \(n\) y DESVEST.M es la de \(n - 1\).
+
+### 381
+Q: ¿Qué afirmación sobre las funciones var() y sd() de R es correcta?
+A) Dividen por \(n\), como VAR.P de Excel.
+B) Dividen por \(n\) o por \(n - 1\) según el tamaño de la muestra.
+C) Solo funcionan con variables nominales.
+D) Dividen siempre por \(n - 1\), y R no trae una función para el divisor \(n\).
+ANS: D
+EXP: El tema señala dos detalles de R que se preguntan: var() y sd() dividen siempre por \(n - 1\) (R no trae función para el divisor \(n\)); y mean(x) devuelve NA si hay valores perdidos, salvo que se añada na.rm = TRUE (D).
+(A) VAR.P divide por \(n\), pero var() de R no. (B) El divisor no depende del tamaño de la muestra. (C) Exigen datos numéricos.
+
+### 382
+Q: ¿Qué devuelve en R la orden quantile(c(4, 6, 7, 8, 10))?
+A) Solo la mediana, 7.
+B) El mínimo, los tres cuartiles y el máximo: 4, 6, 7, 8 y 10.
+C) La media y la desviación típica.
+D) Los percentiles del 1 al 99.
+ANS: B
+EXP: En el ejemplo del tema, quantile(notas) da el mínimo, los cuartiles y el máximo: 0 % = 4, 25 % = 6, 50 % = 7, 75 % = 8 y 100 % = 10 (B).
+(A) La mediana se obtiene con median(). (C) La media y la desviación típica se obtienen con mean() y sd(). (D) Por defecto da cinco valores, no 99.
+
+### 383
+Q: En R, ¿qué órdenes calculan la correlación de Spearman y la recta de regresión de \(y\) sobre \(x\)?
+A) spearman(x, y) y regresion(x, y).
+B) cor(x, y) y prop.table(x, y).
+C) cor(x, y, method = "spearman") y lm(y ~ x).
+D) summary(x, y) y quantile(y ~ x).
+ANS: C
+EXP: En el código de R del tema, cor(x, y) da la correlación de Pearson, cor(x, y, method = "spearman") la de Spearman y lm(y ~ x) la recta de regresión (C).
+(A) No son funciones que cite el tema. (B) cor(x, y) sin más es Pearson, y prop.table() calcula proporciones de una tabla. (D) summary() resume una variable y quantile() da cuantiles.
+
+### 384
+Q: En SPSS, ¿qué sintaxis corresponde al procedimiento Explorar, que ofrece descriptivos por grupos, diagramas de caja y pruebas de normalidad?
+A) FREQUENCIES VARIABLES=p1.
+B) DESCRIPTIVES VARIABLES=p1 /SAVE.
+C) CROSSTABS /TABLES=grado BY p1.
+D) EXAMINE VARIABLES=p1 BY grado.
+ANS: D
+EXP: En la tabla de procedimientos de SPSS, Frecuencias es FREQUENCIES, Descriptivos es DESCRIPTIVES (con /SAVE guarda las puntuaciones z), Explorar es EXAMINE VARIABLES=p1 BY grado y Tablas cruzadas es CROSSTABS (D).
+(A) Es Frecuencias. (B) Es Descriptivos. (C) Es Tablas cruzadas.
+
+### 385
+Q: A mano, el ítem Likert de 40 respuestas tiene varianza 1,21 y desviación típica 1,1. SPSS muestra «Varianza» 1,241 y «Desviación» 1,114. ¿Por qué?
+A) Porque SPSS etiqueta así las versiones con divisor \(n - 1\).
+B) Porque SPSS redondea mal.
+C) Porque SPSS excluye los valores atípicos.
+D) Porque SPSS usa la mediana en lugar de la media.
+ANS: A
+EXP: El tema advierte que, en la tabla «Estadísticos», SPSS etiqueta como «Desviación» y «Varianza» las versiones con \(n - 1\): para estos 40 datos da 1,114 y 1,241, no 1,1 y 1,21. Comprobación: \(1{,}21\cdot 40/39 = 1{,}241\) (A).
+(B) La diferencia no es de redondeo, sino de divisor. (C) No elimina ningún dato. (D) Las dos se calculan respecto de la media.
+
+### 386
+Q: ¿Qué paso NO forma parte de la secuencia mínima de depuración de datos que propone el tema?
+A) Buscar valores imposibles con una tabla de frecuencias de cada ítem.
+B) Declarar los valores perdidos.
+C) Eliminar sin más todos los valores atípicos.
+D) Revisar duplicados e incoherencias entre preguntas.
+ANS: C
+EXP: La secuencia del tema es: valores imposibles; valores perdidos; duplicados e incoherencias; valores atípicos (comprobar si son errores, que se corrigen, o datos reales, que se conservan e informan, usando si hace falta medidas robustas; no se eliminan sin más); y recodificación (invertir ítems negativos, agrupar categorías) (C).
+(A), (B) y (D) Son pasos de la secuencia.
+
+### 387
+Q: Unos datos van de 2 a 9 y un compañero obtiene una media de 11. ¿Qué indica la comprobación de sentido del tema?
+A) Que la media es correcta si hay valores atípicos.
+B) Que debe calcularse la mediana en su lugar.
+C) Que la distribución tiene asimetría positiva.
+D) Que hay un error: la media y la mediana tienen que caer entre el mínimo y el máximo.
+ANS: D
+EXP: Entre las comprobaciones de sentido de la estrategia para el examen, el tema indica que la media y la mediana tienen que caer entre el mínimo y el máximo. Una media de 11 con datos entre 2 y 9 es imposible (D).
+(A) Ni siquiera un atípico saca la media fuera del recorrido de los datos. (B) El problema es un error de cálculo, no la elección de la medida. (C) La asimetría no permite que la media salga del recorrido.
+
+### 388
+Q: En las preguntas de cálculo corto sobre estadística descriptiva, ¿qué distractores aparecen siempre, según el tema?
+A) Los errores típicos: dividir por \(n-1\) en vez de por \(n\), olvidar la raíz cuadrada, no ordenar los datos antes de buscar la mediana…
+B) Los resultados de aplicar fórmulas de inferencia.
+C) Valores elegidos al azar.
+D) Resultados con unidades distintas de las de los datos.
+ANS: A
+EXP: El tema explica que la estadística descriptiva se pregunta de cuatro maneras (cálculo corto, interpretación, propiedades y elección de la herramienta) y que en el cálculo corto los distractores son siempre los errores típicos: dividir por \(n-1\) en vez de por \(n\), olvidar la raíz cuadrada, no ordenar los datos antes de buscar la mediana… (A).
+(B), (C) y (D) No son los distractores que describe el tema.
+
+### 389
+Q: ¿Con qué programa coincide casi punto por punto el contenido de este tema, según su introducción?
+A) Con los temas «Estadística descriptiva I a VIII» del programa del Cuerpo de Diplomados en Estadística del Estado del INE.
+B) Con la norma ISO/IEC 25010.
+C) Con el programa del Esquema Nacional de Seguridad.
+D) Con la guía de Métrica v3.
+ANS: A
+EXP: La introducción indica que el tema coincide casi punto por punto con los temas «Estadística descriptiva I a VIII» del programa oficial del Cuerpo de Diplomados en Estadística del Estado del INE, y que sigue ese mismo orden, el clásico de cualquier manual (A).
+(B) ISO/IEC 25010 es un modelo de calidad del software. (C) El Esquema Nacional de Seguridad no trata de estadística descriptiva. (D) Métrica v3 es una metodología de desarrollo de sistemas de información.
+
+### 390
+Q: ¿Cuándo es recomendable el diagrama de sectores, según el tema?
+A) Para variables cualitativas con pocas categorías (cinco o seis como mucho) y cuando interesa mostrar las partes de un todo.
+B) Para comparar con comodidad varios grupos.
+C) Para variables continuas agrupadas en intervalos.
+D) Para variables ordinales con muchas categorías, porque refleja bien el orden.
+ANS: A
+EXP: El tema indica que el diagrama de sectores solo es recomendable para variables cualitativas con pocas categorías (cinco o seis como mucho) y cuando interesa mostrar las partes de un todo (A).
+(C) Las continuas agrupadas se representan con histogramas. (B) El tema señala que no permite comparar con comodidad varios grupos. (D) No refleja bien el orden de una variable ordinal.
+
+### 391
+Q: ¿Cómo se llama la diferencia entre una medida calculada con datos agrupados y la que se obtendría con los datos originales?
+A) Error de muestreo.
+B) Error de agrupamiento.
+C) Sesgo de respuesta.
+D) Factor de mentira.
+ANS: B
+EXP: El tema explica que, al sustituir cada dato por la marca de clase, se supone que los datos se reparten de manera uniforme dentro de cada intervalo; como eso nunca es exactamente cierto, las medidas calculadas con datos agrupados son aproximaciones (error de agrupamiento) (B).
+(A) El error de muestreo procede de observar una muestra en lugar de la población. (C) El sesgo de respuesta no tiene que ver con el agrupamiento. (D) El factor de mentira mide la distorsión de un gráfico.
+
+### 392
+Q: ¿Cómo se llama el porcentaje de datos que queda por debajo de un valor dado, el problema inverso del cálculo de un percentil?
+A) Rango percentil de ese valor.
+B) Recorrido intercuartílico.
+C) Percentil 50.
+D) Frecuencia absoluta.
+ANS: A
+EXP: El tema explica que a veces se pregunta al revés: qué porcentaje de datos queda por debajo de un valor dado. Es el rango percentil de ese valor, que se obtiene interpolando la frecuencia acumulada que le corresponde (A).
+(B) El RIC es \(Q_3 - Q_1\). (C) El percentil 50 es la mediana, un valor de la variable. (D) La frecuencia absoluta cuenta los individuos de un valor.
+
+### 393
+Q: ¿Para qué se transforman las puntuaciones z en escalas derivadas, como \(T = 50 + 10z\) o \(CI = 100 + 15z\)?
+A) Para cambiar la forma de la distribución.
+B) Para que la distribución sea normal.
+C) Para evitar negativos y decimales, con una media y una desviación típica cómodas.
+D) Para eliminar los valores atípicos.
+ANS: C
+EXP: El tema indica que, para evitar negativos y decimales, las z se transforman en escalas derivadas con media y desviación típica cómodas: puntuaciones T y escalas de CI. Es la transformación lineal leída al revés: se elige la nueva media y la nueva desviación típica (C).
+(A) y (B) Una transformación lineal no cambia la forma de la distribución, ni la hace normal. (D) No elimina ningún dato.
+
+### 394
+Q: Trabajando en tanto por uno, el triángulo bajo la diagonal de la curva de Lorenz tiene área \(A + B = \frac12\). ¿A qué equivale, entonces, el índice de Gini \(G = \frac{A}{A+B}\)?
+A) A \(A/2\).
+B) A \(B\).
+C) A \(1 + B\).
+D) A \(2A\), o bien a \(1 - 2B\).
+ANS: D
+EXP: Como \(A + B = \frac12\), \(G = \frac{A}{1/2} = 2A\); y como \(A = \frac12 - B\), \(G = 1 - 2B\). La fórmula de los trapecios calcula precisamente el área \(B\) bajo la curva para obtener \(G = 1 - 2B\) (D).
+(A) Divide por 2 en lugar de multiplicar. (B) \(B\) es el área bajo la curva, no el índice. (C) Daría valores mayores que 1.
+
+### 395
+Q: En una tabla de contingencia, ¿qué es la distribución marginal?
+A) Cada celda dividida por el total general.
+B) La de los totales de fila o de columna: la distribución de una variable ignorando la otra.
+C) El porcentaje dentro de una fila o de una columna fijada.
+D) La frecuencia esperada si las variables fueran independientes.
+ANS: B
+EXP: El tema distingue tres distribuciones en una tabla de contingencia: la conjunta (cada celda sobre el total general), la marginal (los totales de fila o de columna, es decir, la distribución de una variable ignorando la otra) y la condicionada (el porcentaje dentro de una modalidad fijada) (B).
+(A) Es la distribución conjunta. (C) Es la distribución condicionada. (D) La frecuencia esperada se calcula como fila × columna / \(n\) para estudiar la independencia.
+
+### 396
+Q: Según la regla de la jerarquía de las escalas, ¿puede calcularse la moda de una variable de razón, como la edad?
+A) No: la moda solo se calcula en variables nominales.
+B) Sí: las escalas son acumulativas, y lo que vale para una escala inferior vale para todas las superiores, aunque se pierda información.
+C) Solo si se agrupa antes en intervalos de igual amplitud.
+D) No: en escala de razón solo pueden calcularse la media geométrica y la armónica.
+ANS: B
+EXP: El tema explica que las escalas son acumulativas: lo que vale para una escala inferior vale para todas las superiores, pero no al revés. De una variable de razón se puede calcular la moda (aunque se pierda información); de una nominal no se puede calcular la mediana ni la media (B).
+(A) La moda es la única medida válida en escala nominal, pero no es exclusiva de ella. (C) Puede calcularse también con los valores sin agrupar. (D) En escala de razón son admisibles todas las medidas.
+
+### 397
+Q: ¿Por qué el rango es, según el tema, la medida de dispersión más sencilla y también la más pobre?
+A) Porque se mide en unidades al cuadrado.
+B) Porque solo se calcula con variables nominales.
+C) Porque siempre vale cero.
+D) Porque usa solo dos datos e ignora lo que ocurre entre ellos, y basta un único valor extremo para dispararla.
+ANS: D
+EXP: El tema explica que el rango es la medida más pobre por dos razones: usa solo dos datos e ignora lo que ocurre entre ellos, y basta un único valor extremo para dispararla. En los once tiempos vale 18, y sin el 21 valdría 7 (D).
+(A) Se mide en las unidades de la variable. (B) Exige datos cuantitativos. (C) Solo vale cero si todos los datos son iguales.
+
+### 398
+Q: ¿Puede aplicarse la estadística descriptiva a los datos de una muestra?
+A) Sí: trabaja con los datos que se tienen, sean de una muestra o de toda la población; pasar de la muestra a la población es tarea de la inferencia.
+B) No: solo se aplica a censos completos.
+C) Solo si la muestra es aleatoria.
+D) Solo si la muestra tiene más de 100 datos.
+ANS: A
+EXP: El tema indica que la estadística descriptiva trabaja con los datos que se tienen (sean de una muestra o de toda la población) y que pasar de la muestra a la población es tarea de la inferencia (A).
+(B) No exige observar toda la población. (C) La aleatoriedad importa para generalizar, no para describir. (D) No hay un tamaño mínimo para describir unos datos.
+
+### 399
+Q: ¿Qué son las modas relativas de una distribución?
+A) Las modas calculadas con frecuencias relativas.
+B) Los valores con frecuencia mayor que la de sus vecinos, frente a la moda absoluta, que es el máximo global.
+C) Las modas de cada subgrupo.
+D) La moda dividida por la media.
+ANS: B
+EXP: El tema distingue la moda absoluta (máximo global) de las modas relativas (valores con frecuencia mayor que la de sus vecinos) (B).
+(A) Usar frecuencias relativas no cambia cuál es la moda. (C) El tema no las define por subgrupos. (D) No es un cociente.
+
+### 400
+Q: En un diagrama de caja, ¿se dibujan las vallas \(Q_1 - 1{,}5\cdot RIC\) y \(Q_3 + 1{,}5\cdot RIC\)?
+A) Sí: son los extremos de los bigotes.
+B) Sí: se dibujan como la línea central de la caja.
+C) Solo si hay valores atípicos.
+D) No: solo sirven para decidir qué datos son atípicos.
+ANS: D
+EXP: En la construcción del diagrama de caja, el tema indica que las vallas no se dibujan: solo sirven para decidir qué datos son atípicos. Los bigotes llegan hasta el dato más alejado que todavía está dentro de las vallas, no hasta la valla (D).
+(A) Los bigotes terminan en datos reales, no en las vallas. (B) La línea central de la caja es la mediana. (C) Aunque haya atípicos, las vallas no se dibujan; los atípicos se marcan con un punto, un círculo o un asterisco.

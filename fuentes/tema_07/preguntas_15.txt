@@ -1,0 +1,249 @@
+### 351
+Q: En la tabla de la varianza del ítem Likert, el valor 4 tiene frecuencia 16. ¿Qué se anota en la columna \(x_i^2 n_i\)?
+A) \((4\cdot 16)^2 = 4.096\).
+B) \(4\cdot 16^2 = 1.024\).
+C) \(4^2\cdot 16 = 256\).
+D) \(4 + 16^2 = 260\).
+ANS: C
+EXP: El tema advierte que en esa columna se eleva al cuadrado el valor, no la frecuencia: \(x_i^2 n_i = 4^2\cdot 16 = 256\), no \((4\cdot 16)^2\) (C).
+(A) Eleva al cuadrado el producto, el error que el tema señala. (B) Eleva al cuadrado la frecuencia. (D) Mezcla una suma con una potencia de la frecuencia.
+
+### 352
+Q: En un test, un enunciado describe un conjunto de datos y pide su «varianza», sin más. Otro muestra una salida de SPSS. Según el criterio del tema, ¿qué divisor corresponde a cada caso?
+A) \(n\) en el primero y \(n - 1\) en el segundo.
+B) \(n - 1\) en los dos.
+C) \(n\) en los dos.
+D) \(n - 1\) en el primero y \(n\) en el segundo.
+ANS: A
+EXP: El tema explica que en la tradición estadística española «varianza» es la de divisor \(n\) y «cuasivarianza», la de \(n - 1\), mientras que los libros anglosajones llaman sample variance a la de \(n - 1\) y los programas la calculan por defecto. En un test: si se dice «varianza» sin más y se describe un conjunto de datos, se divide por \(n\); si se dice «cuasivarianza», «varianza muestral corregida», «estimador insesgado» o es una salida de SPSS o R, por \(n - 1\) (A).
+(B) Con «varianza» sin más se usa \(n\). (C) SPSS da por defecto la de \(n - 1\). (D) Invierte los dos criterios.
+
+### 353
+Q: Una distribución tiene \(Q_1 = 10\), \(Me = 12\) y \(Q_3 = 18\). ¿Cuánto vale su recorrido intercuartílico relativo, \((Q_3 - Q_1)/Me\)?
+A) 8.
+B) 0,67.
+C) 1,5.
+D) 0,44.
+ANS: B
+EXP: El recorrido intercuartílico relativo, que el tema cita entre las medidas relativas menos usadas, es \((Q_3 - Q_1)/Me = (18 - 10)/12 = 8/12 \approx 0{,}67\) (B).
+(A) 8 es el RIC, sin dividir por la mediana. (C) Es \(Q_3/Me\). (D) Divide el RIC por \(Q_3\).
+
+### 354
+Q: Según el tema, además de describir la homogeneidad del grupo, ¿de qué informan sobre todo las medidas de dispersión?
+A) De si la variable es cualitativa o cuantitativa.
+B) Del número de datos de la muestra.
+C) De la forma de la cola de la distribución.
+D) De si la media es un buen representante de los datos: cuanto menor es la dispersión, más representativa es la media.
+ANS: D
+EXP: El tema explica que dos grupos con media 7 pueden ser completamente distintos, y que la función práctica de las medidas de dispersión es doble: describen la homogeneidad del grupo y, sobre todo, informan de si la media es un buen representante de los datos; cuanto menor es la dispersión, más representativa es la media (D).
+(A) El tipo de variable se decide antes de calcular. (B) El número de datos es \(n\), no una medida de dispersión. (C) La forma de las colas es objeto de las medidas de asimetría y curtosis.
+
+### 355
+Q: Según la tabla de elección de la medida de dispersión, ¿qué medida corresponde a una variable nominal?
+A) Ninguna de las anteriores (rango, RIC, desviación típica…), porque no hay distancias; se comentan los porcentajes.
+B) La desviación típica.
+C) El recorrido intercuartílico.
+D) El coeficiente de variación.
+ANS: A
+EXP: En la tabla de elección, para una variable nominal el centro es la moda y, como dispersión, ninguna de las medidas anteriores, porque no hay distancias entre categorías: se comentan los porcentajes (A).
+(B) La desviación típica exige al menos escala de intervalo. (C) El RIC exige poder ordenar: escala ordinal como mínimo. (D) El coeficiente de variación exige escala de razón.
+
+### 356
+Q: Una tabla tiene los intervalos extremos abiertos («menos de 5», «más de 20»). Según la tabla de elección de medidas, ¿qué medida de dispersión es la adecuada?
+A) La desviación típica, tomando como marca de clase el límite conocido.
+B) La varianza.
+C) El recorrido intercuartílico, porque no hay marca de clase para calcular \(s\).
+D) El rango.
+ANS: C
+EXP: La tabla de elección indica que, con intervalos extremos abiertos, el centro es la mediana y la dispersión, el recorrido intercuartílico, porque no hay marca de clase para calcular \(s\) (C).
+(A) y (B) Sin marca de clase en los intervalos abiertos no pueden calcularse sin fijar un criterio arbitrario. (D) Sin los extremos de los datos tampoco se conoce el rango.
+
+### 357
+Q: Se quiere comparar la dispersión del peso, en kilogramos, de un grupo de bebés y de un grupo de adultos. ¿Qué medida conviene?
+A) La desviación típica, porque las unidades son las mismas.
+B) El coeficiente de variación, porque las medias son muy diferentes: una desviación de 5 kg no significa lo mismo en bebés que en adultos.
+C) La varianza, que no depende de la media.
+D) El rango.
+ANS: B
+EXP: El tema indica que el coeficiente de variación se usa para comparar variables con unidades distintas y también cuando las unidades son iguales pero las medias son muy diferentes: una desviación de 5 kg no significa lo mismo en un grupo de bebés que en uno de adultos (B).
+(A) Con medias tan distintas, la misma desviación típica tiene un peso relativo muy diferente. (C) La varianza tampoco tiene en cuenta el nivel de la media. (D) El rango depende de las unidades y de los extremos.
+
+### 358
+Q: Los datos {1, 3} tienen momentos respecto al origen \(a_1 = 2\), \(a_2 = 5\) y \(a_3 = 14\). Con \(m_3 = a_3 - 3a_1 a_2 + 2a_1^3\), ¿cuánto vale el momento central de orden 3?
+A) 14.
+B) −16.
+C) 30.
+D) 0.
+ANS: D
+EXP: \(m_3 = 14 - 3\cdot 2\cdot 5 + 2\cdot 2^3 = 14 - 30 + 16 = 0\). Es lógico: los datos 1 y 3 son simétricos respecto de su media, 2 (D).
+(A) 14 es \(a_3\), el momento respecto al origen. (B) Olvida el término \(+2a_1^3\) y suma mal. (C) 30 es solo el término \(3a_1 a_2\).
+
+### 359
+Q: ¿Qué es el momento respecto al origen de orden 1, \(a_1\)?
+A) La varianza.
+B) Siempre 0.
+C) La media aritmética.
+D) La media de los cuadrados.
+ANS: C
+EXP: En la tabla de momentos del tema, los momentos respecto al origen son \(a_r = \sum x_i^r n_i / n\), con \(a_0 = 1\), \(a_1 = \bar{x}\) y \(a_2\) = media de los cuadrados; los centrales cumplen \(m_1 = 0\) siempre y \(m_2 = s^2\) (C).
+(A) La varianza es el momento central de orden 2. (B) El que siempre vale 0 es el momento central de orden 1. (D) La media de los cuadrados es \(a_2\).
+
+### 360
+Q: El numerador del coeficiente de asimetría de Bowley se reescribe como \(Q_3 + Q_1 - 2Me = (Q_3 - Me) - (Me - Q_1)\). ¿Qué representa?
+A) La mitad derecha de la caja menos la mitad izquierda.
+B) El recorrido intercuartílico.
+C) La distancia entre la media y la mediana.
+D) La longitud total de los bigotes.
+ANS: A
+EXP: El tema explica que el numerador de Bowley se entiende reescribiéndolo como \((Q_3 - Me) - (Me - Q_1)\): es la mitad derecha de la caja menos la izquierda. Si es positivo, la cola está a la derecha (A).
+(B) El RIC es la suma de las dos mitades, \(Q_3 - Q_1\), que es el denominador. (C) Bowley usa cuartiles; la distancia media–moda es la base del coeficiente de Pearson. (D) Los bigotes quedan fuera de la caja y no intervienen.
+
+### 361
+Q: ¿De qué informa sobre todo la curtosis, y por qué?
+A) De la posición de la media, porque usa la primera potencia.
+B) Del peso de las colas, es decir, de la frecuencia de valores extremos, porque con la cuarta potencia los datos muy alejados dominan por completo.
+C) Del sentido de la asimetría, porque conserva el signo.
+D) Del número de modas.
+ANS: B
+EXP: El tema explica que la curtosis compara la distribución con la normal (\(g_2 = m_4/s^4 - 3\)) y que, con la cuarta potencia, los datos muy alejados dominan por completo: por eso informa sobre todo del peso de las colas, es decir, de la frecuencia de valores extremos (B).
+(A) La posición se mide con las medidas de tendencia central. (C) Conservar el signo es lo propio del cubo del coeficiente de Fisher, de asimetría. (D) El número de modas no se mide con la curtosis.
+
+### 362
+Q: Según la «tabla de oro» del tema, ¿qué medidas no cambian ni al sumar una constante a todos los datos ni al multiplicarlos por \(b > 0\)?
+A) La media y la mediana.
+B) La desviación típica y el RIC.
+C) La varianza y la cuasivarianza.
+D) La asimetría, la curtosis, las puntuaciones z y la correlación.
+ANS: D
+EXP: En la tabla del efecto de transformar los datos, la asimetría, la curtosis, las puntuaciones z y la correlación no cambian ni al sumar \(a\) ni al multiplicar por \(b > 0\) (D).
+(A) Media y mediana se desplazan al sumar y se multiplican al multiplicar. (B) No cambian al sumar, pero se multiplican por \(b\). (C) No cambian al sumar, pero se multiplican por \(b^2\).
+
+### 363
+Q: ¿Para qué tipo de variable tiene sentido medir la concentración con la curva de Lorenz y el índice de Gini?
+A) Para cualquier variable nominal.
+B) Para variables ordinales, como un ítem Likert.
+C) Para variables acumulables, cuyo total se reparte entre los individuos: ingresos, presupuesto, número de publicaciones.
+D) Para variables con valores negativos.
+ANS: C
+EXP: El tema define la concentración como la medida de cómo de desigualmente se reparte el total de una variable acumulable (ingresos, presupuesto, número de publicaciones…) entre los individuos (C).
+(A) En una nominal no hay un total que repartir. (B) Sumar códigos de un ítem Likert no da un total con sentido. (D) La curva acumula porcentajes del total, lo que exige una variable acumulable.
+
+### 364
+Q: Según la tabla de lo que permite cada escala, ¿qué medidas de relación corresponden a variables nominales?
+A) La correlación de Pearson.
+B) El ji cuadrado y la V de Cramer.
+C) La covarianza.
+D) La recta de regresión.
+ANS: B
+EXP: En la tabla de lo que permite cada escala, la relación entre variables nominales se mide con el ji cuadrado y la V de Cramer; entre ordinales, con Spearman; y entre variables de intervalo o de razón, con Pearson (B).
+(A), (C) y (D) Exigen variables cuantitativas.
+
+### 365
+Q: Un individuo está por encima de la media en \(X\) y por debajo de la media en \(Y\). ¿Qué aporta su producto \((x_i - \bar{x})(y_i - \bar{y})\) a la covarianza?
+A) Una cantidad negativa.
+B) Una cantidad positiva.
+C) Siempre cero.
+D) Depende del tamaño de la muestra.
+ANS: A
+EXP: El tema explica la covarianza con los cuatro cuadrantes que forman las rectas \(x = \bar{x}\) e \(y = \bar{y}\): si un individuo está por encima de la media en ambas variables, o por debajo en ambas, el producto es positivo; si está por encima en una y por debajo en la otra, el producto es negativo (A).
+(B) Un factor positivo por uno negativo da negativo. (C) Solo es cero si coincide con la media en alguna de las dos variables. (D) El signo de cada producto no depende de \(n\).
+
+### 366
+Q: ¿Cómo se llaman dos variables con covarianza \(s_{xy} = 0\)?
+A) Independientes, con total seguridad.
+B) Perfectamente correlacionadas.
+C) Incorrelacionadas: no hay relación lineal entre ellas.
+D) Tipificadas.
+ANS: C
+EXP: Según el tema, \(s_{xy} > 0\) indica relación directa, \(s_{xy} < 0\), inversa, y \(s_{xy} = 0\), que no hay relación lineal: las variables están incorrelacionadas. Puede existir otra relación, curvilínea (C).
+(A) La independencia implica \(r = 0\), pero \(r = 0\) no implica independencia. (B) La correlación perfecta es \(|r| = 1\). (D) Tipificar es restar la media y dividir por la desviación típica.
+
+### 367
+Q: Con las variables tipificadas \(u_i\) y \(v_i\), el tema demuestra que \(\frac{1}{n}\sum (u_i - v_i)^2 = 2(1 - r)\). Si \(r = 0{,}8\), ¿cuánto vale esa media?
+A) 1,6.
+B) 0,2.
+C) 3,6.
+D) 0,4.
+ANS: D
+EXP: \(2(1 - 0{,}8) = 2\cdot 0{,}2 = 0{,}4\). Como una media de cuadrados no puede ser negativa, \(1 - r \ge 0\), es decir, \(r \le 1\); con la suma en lugar de la resta, \(2(1 + r) \ge 0\) da \(r \ge -1\) (D).
+(A) Es \(2r\). (B) Es \(1 - r\), sin multiplicar por 2. (C) Es \(2(1 + r)\), que corresponde a la suma \(u_i + v_i\).
+
+### 368
+Q: ¿Qué ocurre con el coeficiente de correlación de Pearson si se intercambian los papeles de \(X\) e \(Y\)?
+A) Cambia de signo.
+B) No cambia: es simétrico, \(r_{xy} = r_{yx}\).
+C) Se eleva al cuadrado.
+D) Pasa a ser la pendiente de la recta de \(x\) sobre \(y\).
+ANS: B
+EXP: Entre las propiedades de \(r\), el tema indica que es adimensional y simétrico: \(r_{xy} = r_{yx}\) (B).
+(A) Cambia de signo si una variable se multiplica por un número negativo, no al intercambiarlas. (C) El cuadrado de \(r\) es el coeficiente de determinación. (D) La pendiente de \(x\) sobre \(y\) es \(s_{xy}/s_y^2\), distinta de \(r\).
+
+### 369
+Q: ¿Cómo responde el coeficiente de correlación de Pearson ante los valores atípicos, y qué alternativa se usa cuando los hay?
+A) Es muy sensible a ellos; el coeficiente de Spearman, basado en rangos, se usa cuando hay atípicos.
+B) Es totalmente robusto; no hace falta ninguna alternativa.
+C) Los elimina automáticamente.
+D) Solo le afectan si son negativos.
+ANS: A
+EXP: El tema enumera entre las propiedades de \(r\) que es muy sensible a valores atípicos, y explica que el coeficiente de Spearman se usa con variables ordinales, cuando hay valores atípicos o cuando la relación es creciente pero no recta (A).
+(B) Es lo contrario de lo que afirma el tema. (C) No elimina ningún dato. (D) El signo del atípico no es lo que decide.
+
+### 370
+Q: En la recta \(\hat{y} = a + bx\), ¿cómo se llaman \(x\) e \(y\), y qué es el residuo?
+A) \(x\) es la variable dependiente; el residuo es \(\hat{y}_i - a\).
+B) \(x\) es la variable independiente o explicativa, \(y\) la dependiente, y el residuo es \(e_i = y_i - \hat{y}_i\).
+C) Las dos son independientes; el residuo es la pendiente.
+D) \(y\) es la explicativa; el residuo es \(x_i - \bar{x}\).
+ANS: B
+EXP: El tema explica que la recta se usa para predecir \(y\) (variable dependiente) a partir de \(x\) (independiente o explicativa), y que para cada individuo la diferencia entre lo observado y lo predicho es el residuo, \(e_i = y_i - \hat{y}_i\) (B).
+(A) Invierte los papeles y define mal el residuo. (C) La pendiente es \(b\); el residuo es una diferencia para cada individuo. (D) \(x_i - \bar{x}\) es la desviación de \(x\) respecto de su media.
+
+### 371
+Q: Con \(r = 0{,}6\), \(s_y = 2\) y \(s_x = 4\), ¿cuánto vale la pendiente de la recta de regresión de \(y\) sobre \(x\), según \(b = r\,\frac{s_y}{s_x}\)?
+A) 1,2.
+B) 0,15.
+C) 0,3.
+D) 0,6.
+ANS: C
+EXP: \(b = 0{,}6\cdot 2/4 = 0{,}3\). Esta forma de la pendiente confirma que tiene el mismo signo que \(r\) (C).
+(A) Usa el cociente invertido: \(0{,}6\cdot 4/2 = 1{,}2\). (B) Divide \(r\) por \(s_x\) sin multiplicar por \(s_y\). (D) Es el propio \(r\).
+
+### 372
+Q: En la recta \(\hat{y} = 4{,}2 + 0{,}3x\) de la nota sobre las horas de estudio, ¿cuándo tiene interpretación real la ordenada en el origen, 4,2?
+A) Siempre: es la nota media del grupo.
+B) Nunca: la ordenada no tiene interpretación.
+C) Solo si la pendiente es negativa.
+D) Solo si \(x = 0\) es posible y está cerca de los datos.
+ANS: D
+EXP: El tema interpreta la ordenada como la nota predicha con 0 horas, 4,2, y precisa que solo tiene interpretación real si \(x = 0\) es posible y está cerca de los datos (D).
+(A) La nota media es 6, no 4,2. (B) Puede interpretarse cuando se cumple esa condición. (C) El signo de la pendiente no influye.
+
+### 373
+Q: ¿Qué afirmación sobre las dos rectas de regresión es correcta?
+A) La de \(x\) sobre \(y\) es la de \(y\) sobre \(x\) despejada.
+B) Coinciden siempre.
+C) La de \(y\) sobre \(x\) minimiza distancias verticales y la de \(x\) sobre \(y\), horizontales; se cortan en \((\bar{x}, \bar{y})\) y solo coinciden si \(|r| = 1\).
+D) Las dos minimizan distancias horizontales.
+ANS: C
+EXP: El tema advierte que hay dos rectas: la de \(y\) sobre \(x\) minimiza distancias verticales y la de \(x\) sobre \(y\), horizontales, con pendiente \(s_{xy}/s_y^2\). En el ejemplo, \(\hat{x} = -6 + 2y\), que no es la primera recta despejada. Se cortan en \((\bar{x}, \bar{y})\) y solo coinciden si \(|r| = 1\) (C).
+(A) Despejar \(\hat{y} = 4{,}2 + 0{,}3x\) daría otra recta, distinta de \(\hat{x} = -6 + 2y\). (B) Solo coinciden con correlación perfecta. (D) La de \(y\) sobre \(x\) minimiza las verticales.
+
+### 374
+Q: Un estudio obtiene \(r = 0{,}5\) entre dos variables. ¿Qué proporción de la variabilidad de \(y\) explica la recta?
+A) El 50 %.
+B) El 25 %.
+C) El 75 %.
+D) El 5 %.
+ANS: B
+EXP: El coeficiente de determinación es \(R^2 = r^2 = 0{,}25\). El tema advierte que un \(r = 0{,}5\), que parece notable, solo explica el 25 % de la variabilidad (B).
+(A) Confunde \(r\) con \(R^2\). (C) Es \(1 - r^2\), la parte no explicada. (D) Divide \(r\) por 10.
+
+### 375
+Q: ¿Qué es el coeficiente de correlación de Spearman?
+A) El coeficiente de Pearson aplicado a los rangos (posiciones) en lugar de a los valores; mide relación monótona.
+B) La covarianza dividida por la media.
+C) El cuadrado del coeficiente de Pearson.
+D) Una medida de asociación entre dos variables nominales.
+ANS: A
+EXP: El tema define el coeficiente de Spearman, \(r_s\) o \(\rho\), como el de Pearson aplicado a los rangos (1.º, 2.º, 3.º…) en lugar de a los valores; mide relación monótona y se usa con variables ordinales, con atípicos o cuando la relación es creciente pero no recta (A).
+(B) No es ninguna medida del tema. (C) El cuadrado de \(r\) es \(R^2\). (D) Las nominales se relacionan con el ji cuadrado y la V de Cramer.

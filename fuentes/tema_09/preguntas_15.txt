@@ -1,0 +1,249 @@
+### 351
+Q: ¿Por qué los distintos métodos para estimar la fiabilidad (test-retest, formas paralelas, consistencia interna, acuerdo entre jueces) no son intercambiables?
+A) Porque solo el alfa de Cronbach es un coeficiente de fiabilidad.
+B) Porque todos dan siempre el mismo valor.
+C) Porque cada procedimiento detecta una fuente de error distinta.
+D) Porque solo se pueden aplicar a ítems dicotómicos.
+ANS: C
+EXP: Como la puntuación verdadera no se conoce, la fiabilidad se estima, y el tema advierte que cada procedimiento detecta una fuente de error distinta, por lo que no son intercambiables (C): test-retest, la estabilidad; formas paralelas, la equivalencia; mitades y alfa, la consistencia interna; kappa y CCI, el acuerdo entre jueces.
+(A) Test-retest, formas paralelas, dos mitades, KR-20, omega o kappa también estiman la fiabilidad. (B) Al recoger fuentes de error distintas, pueden dar valores distintos. (D) Solo KR-20 es específico de ítems dicotómicos.
+
+### 352
+Q: En el método de las dos mitades, ¿por qué se prefiere dividir el test en ítems pares e impares en lugar de en primera y segunda mitad?
+A) Porque así se mide la estabilidad temporal.
+B) Porque así no hace falta aplicar Spearman-Brown.
+C) Porque los ítems impares son siempre más fáciles.
+D) Porque la primera y segunda mitad se ven afectadas por la fatiga.
+ANS: D
+EXP: El tema indica que se divide el test en dos mitades, habitualmente ítems pares e impares, mejor que primera y segunda mitad, afectada por la fatiga (D): las últimas preguntas se contestan peor, y las dos mitades no serían equivalentes.
+(B) Sea cual sea la división, la correlación entre mitades corresponde a un test de la mitad de longitud y hay que corregirla con Spearman-Brown. (C) No hay ninguna regla sobre la dificultad de los ítems impares. (A) Con una sola aplicación no se mide la estabilidad temporal, sino la consistencia interna.
+
+### 353
+Q: Según la deducción de la fórmula de Spearman-Brown, ¿por qué alargar un test con partes paralelas mejora su fiabilidad?
+A) Porque la varianza de error se hace cero.
+B) Porque la parte verdadera (la señal) crece con \(k^2\) y el error (el ruido) solo con \(k\), ya que los errores son independientes.
+C) Porque los ítems nuevos son siempre mejores que los antiguos.
+D) Porque aumenta el número de personas que responden.
+ANS: B
+EXP: Al sumar \(k\) partes paralelas, la parte verdadera es la misma en todas: la suma es \(kV\) y su varianza, \(k^2 s_V^2\). Los errores son independientes y sus varianzas simplemente se suman, \(k\,s_E^2\). La señal crece con \(k^2\) y el ruido solo con \(k\) (B).
+(A) La varianza de error no desaparece: crece, aunque menos que la verdadera. (C) La fórmula supone partes paralelas, es decir, equivalentes, no mejores. (D) La longitud del test no cambia el número de personas.
+
+### 354
+Q: Al alargar un test, ¿cómo evoluciona la mejora de la fiabilidad?
+A) Crece de forma proporcional al número de ítems sin límite.
+B) Es mayor cuanto más largo es ya el test.
+C) No cambia: la fiabilidad no depende de la longitud.
+D) Es cada vez menor: hay rendimientos decrecientes.
+ANS: D
+EXP: La figura sobre el efecto de la longitud del tema lo muestra: la mejora es cada vez menor (rendimientos decrecientes) (D). Con la fórmula \(R = kr/(1+(k-1)r)\), R se acerca a 1 sin alcanzarlo.
+(A) La fiabilidad no puede superar 1, así que la mejora no puede ser proporcional e ilimitada. (B) Es al revés: los primeros ítems añadidos aportan más. (C) La longitud es uno de los factores de la fiabilidad: más ítems equivalentes, más fiabilidad.
+
+### 355
+Q: ¿Qué tienen en común las fórmulas de Rulon y de Guttman–Flanagan para el método de las dos mitades?
+A) Que solo se aplican a ítems dicotómicos.
+B) Que no exigen que las dos mitades tengan varianzas iguales, y dan el mismo resultado.
+C) Que miden la estabilidad temporal.
+D) Que dan siempre un valor menor que Spearman-Brown, sin excepción.
+ANS: B
+EXP: El tema presenta Rulon, \(1 - s_d^2/s_X^2\), y Guttman–Flanagan, \(2\left(1 - \dfrac{s_1^2+s_2^2}{s_X^2}\right)\), como otras fórmulas para las dos mitades que no exigen varianzas iguales y que dan el mismo resultado (B).
+(A) Se aplican a las puntuaciones de las dos mitades, sean los ítems dicotómicos o no. (C) Con una sola aplicación miden la consistencia interna. (D) El tema no establece esa relación; lo que destaca es que no exigen varianzas iguales, a diferencia de la corrección de Spearman-Brown.
+
+### 356
+Q: Las dos mitades de un test se pueden formar de muchas maneras, y cada una da un valor distinto. ¿Cómo lo resuelve el alfa de Cronbach?
+A) Elige la división que da la fiabilidad más alta.
+B) Usa siempre la división en primera y segunda mitad.
+C) Equivale a la media de todas las posibles divisiones en dos mitades (con la fórmula de Guttman).
+D) Sustituye las mitades por dos aplicaciones en el tiempo.
+ANS: C
+EXP: El tema explica que el alfa de Cronbach (1951) resuelve el problema de las muchas divisiones posibles: equivale a la media de todas las posibles divisiones en dos mitades (con la fórmula de Guttman) (C).
+(A) Quedarse con la división más favorable inflaría la fiabilidad; alfa promedia todas. (B) La división en primera y segunda mitad se desaconseja por la fatiga. (D) Dos aplicaciones en el tiempo corresponden al test-retest, que mide la estabilidad.
+
+### 357
+Q: Al calcular el alfa de Cronbach, ¿qué ocurre si todas las varianzas (de los ítems y del total) se dividen por n en lugar de por n − 1?
+A) Se obtiene el mismo alfa, porque el factor se cancela en el cociente.
+B) Alfa sale siempre negativo.
+C) Alfa se duplica.
+D) Se obtiene el coeficiente KR-21.
+ANS: A
+EXP: En el ejemplo resuelto del tema se advierte que se obtiene lo mismo dividiendo todas las varianzas por n en vez de por n − 1: el factor se cancela (A), porque alfa depende del cociente \(\sum s_i^2/s_T^2\).
+(B) Un alfa negativo suele delatar ítems invertidos sin recodificar, no un cambio de divisor. (C) Cambiar el divisor de todas las varianzas no altera el cociente. (D) KR-21 es una versión abreviada de KR-20 que supone ítems de igual dificultad.
+
+### 358
+Q: ¿Qué supone el coeficiente KR-21 y cómo se compara con KR-20?
+A) Supone ítems politómicos y siempre supera a KR-20.
+B) Supone todos los ítems de igual dificultad y nunca supera a KR-20.
+C) Supone dos aplicaciones y coincide con el test-retest.
+D) Supone cargas factoriales distintas y equivale a omega.
+ANS: B
+EXP: El tema describe KR-21 como una versión abreviada que supone todos los ítems de igual dificultad; nunca supera a KR-20 (B).
+(A) KR-20 y KR-21 son para ítems dicotómicos, y KR-21 no supera a KR-20. (C) Se calcula con una sola aplicación: mide consistencia interna. (D) Omega se calcula a partir de cargas factoriales distintas; no es KR-21.
+
+### 359
+Q: En la kappa de Cohen, ¿cómo se calcula la proporción de acuerdo esperada por azar, \(P_e\)?
+A) Como la proporción de casos en que coinciden los dos jueces.
+B) Siempre como 0,5, sea cual sea la tabla.
+C) Como uno menos el acuerdo observado.
+D) Con los totales de cada juez, como las frecuencias esperadas de la ji cuadrado.
+ANS: D
+EXP: En la fórmula \(\kappa = (P_o - P_e)/(1 - P_e)\), \(P_e\) es la proporción de acuerdo esperada por azar, calculada con los totales como en la ji cuadrado (D). En el ejemplo del tema, \(P_e = 0{,}50\cdot0{,}45 + 0{,}50\cdot0{,}55 = 0{,}50\).
+(A) La proporción de coincidencias es el acuerdo observado, \(P_o\). (B) En el ejemplo sale 0,50, pero depende de los totales de cada tabla. (C) \(1 - P_o\) es la proporción de desacuerdos observados.
+
+### 360
+Q: Según la escala de interpretación de Landis y Koch que recoge el tema, ¿cómo se califica una kappa de 0,70?
+A) Acuerdo considerable.
+B) Acuerdo pobre.
+C) Acuerdo esperable por azar.
+D) Acuerdo perfecto.
+ANS: A
+EXP: El tema califica la kappa de 0,70 de su ejemplo como acuerdo «considerable», según la escala de interpretación de Landis y Koch (A).
+(B) Un acuerdo pobre correspondería a valores bajos, cercanos a 0. (C) El acuerdo esperable por azar corresponde a kappa = 0. (D) El acuerdo perfecto es kappa = 1.
+
+### 361
+Q: En el análisis de ítems, un ítem tiene una desviación típica próxima a 0. ¿Qué indica?
+A) Que es el ítem más fiable de la escala.
+B) Que no diferencia a unas personas de otras.
+C) Que está invertido.
+D) Que tiene muchas respuestas en blanco.
+ANS: B
+EXP: En la tabla de índices del análisis de ítems, la desviación típica indica si el ítem diferencia a unas personas de otras; lo deseable es que no esté próxima a 0 (B). Si todos responden lo mismo, el ítem no discrimina.
+(A) Un ítem sin variabilidad no puede correlacionar con los demás y no aporta a la fiabilidad. (C) Un ítem invertido sin recodificar delata una correlación elemento-total negativa, no una desviación nula. (D) El porcentaje de no respuesta es otro índice distinto.
+
+### 362
+Q: En un test de aciertos, ¿qué valores del índice de dificultad (proporción de aciertos) se consideran deseables?
+A) Entre 0 y 0,1.
+B) Exactamente 1.
+C) Entre 0,3 y 0,8, con la varianza \(pq\) máxima en 0,5.
+D) Cualquier valor por encima de 0,9.
+ANS: C
+EXP: La tabla de índices del análisis de ítems da para la dificultad (proporción de aciertos, \(p\)) unos valores deseables de 0,3 a 0,8; la varianza \(pq\) es máxima en 0,5 (C).
+(A) Un ítem que casi nadie acierta apenas discrimina. (B) Si todos aciertan, la varianza es 0. (D) Valores muy altos producen efecto techo y poca variabilidad.
+
+### 363
+Q: En el análisis de ítems, ¿qué suele delatar un porcentaje alto de no respuesta en un ítem?
+A) Que el ítem es confuso, delicado o no aplicable.
+B) Que el ítem es el más fiable.
+C) Que la muestra es demasiado grande.
+D) Que el ítem tiene efecto techo.
+ANS: A
+EXP: La tabla de índices incluye el porcentaje de no respuesta, que señala un ítem confuso, delicado o no aplicable; lo deseable es que sea bajo (A).
+(B) La no respuesta no informa de la fiabilidad del ítem. (C) El tamaño de la muestra no explica que un ítem concreto quede en blanco. (D) El efecto techo es que casi todos respondan el máximo, no que dejen el ítem en blanco.
+
+### 364
+Q: En la tabla «Estadísticas de total de elemento» de SPSS del tema (alfa global 0,800), el ítem 1 tiene una correlación total de elementos corregida de 0,923 y un alfa si se suprime de 0,560. ¿Cómo se valora?
+A) Es el ítem más débil y debe eliminarse.
+B) Está invertido sin recodificar.
+C) Es el mejor ítem: sin él, alfa se desplomaría.
+D) No influye en la fiabilidad.
+ANS: C
+EXP: La lectura del tema es: «Ítem 1: el mejor. Correlación 0,923, y sin él alfa se desploma a 0,560» (C). Un ítem es problemático cuando su alfa si se suprime es mayor que la global, y aquí es mucho menor.
+(A) El más débil es el ítem 4 (correlación 0,329; sin él alfa sube a 0,872). (B) Un ítem invertido sin recodificar tendría una correlación negativa. (D) Su supresión cambiaría alfa de 0,80 a 0,56: influye mucho.
+
+### 365
+Q: ¿Con qué funciones de R se calculan el alfa de Cronbach y el coeficiente omega, según el tema?
+A) <code>lda()</code> y <code>qda()</code>.
+B) <code>chisq.test()</code> y <code>kruskal.test()</code>.
+C) <code>kmeans()</code> y <code>hclust()</code>.
+D) <code>psych::alpha(datos)</code> y <code>psych::omega()</code>.
+ANS: D
+EXP: Al comentar la tabla de SPSS, el tema añade que en R se usan <code>psych::alpha(datos)</code> y <code>psych::omega()</code> (D).
+(A) <code>lda()</code> y <code>qda()</code> ajustan el análisis discriminante lineal y cuadrático (tema 8). (B) <code>chisq.test()</code> y <code>kruskal.test()</code> son la ji cuadrado y Kruskal–Wallis. (C) <code>kmeans()</code> y <code>hclust()</code> son funciones de conglomerados.
+
+### 366
+Q: ¿Cuál de las siguientes NO es una de las comprobaciones que propone el tema cuando la fiabilidad sale baja?
+A) Comprobar errores de grabación, códigos de valores perdidos y la recodificación de los ítems invertidos.
+B) Ver con un análisis factorial si hay varias dimensiones mezcladas.
+C) Comprobar si el grupo es demasiado homogéneo.
+D) Reducir el número de ítems a la mitad, porque los tests cortos son más fiables.
+ANS: D
+EXP: La lista del tema incluye comprobar errores de grabación, perdidos y recodificación de invertidos; ver si hay varias dimensiones; revisar o suprimir ítems con correlación corregida baja; añadir ítems buenos del mismo contenido (Spearman-Brown orienta sobre cuántos), y comprobar si el grupo es demasiado homogéneo. Acortar el test a la mitad va en contra: más corto significa menos fiable (D).
+(A), (B) y (C) Son comprobaciones que el tema recomienda expresamente.
+
+### 367
+Q: ¿Qué relación hay entre el alfa estandarizada, \(\alpha = \dfrac{k\,\bar{r}}{1+(k-1)\bar{r}}\), y la fórmula de Spearman-Brown?
+A) Ninguna: se basan en supuestos opuestos.
+B) El alfa estandarizada es la fórmula de Spearman-Brown aplicada a ítems, a partir de la correlación media entre ellos.
+C) El alfa estandarizada es la raíz cuadrada de Spearman-Brown.
+D) Spearman-Brown solo se aplica a ítems dicotómicos.
+ANS: B
+EXP: El tema lo dice expresamente: el alfa estandarizada, calculada a partir de la correlación media entre ítems \(\bar{r}\), es Spearman-Brown aplicado a ítems (B): \(k\) es el número de ítems y \(\bar{r}\) hace el papel de la fiabilidad de cada parte.
+(A) Las dos fórmulas tienen exactamente la misma forma, \(kr/(1+(k-1)r)\). (C) No hay ninguna raíz cuadrada en la relación. (D) Spearman-Brown se aplica a partes paralelas de cualquier tipo, por ejemplo a dos mitades.
+
+### 368
+Q: Dos escalas tienen un alfa de 0,80: una con 4 ítems y otra con 40. ¿Qué advierte el tema?
+A) Que las dos tienen exactamente la misma calidad.
+B) Que la de 40 ítems es necesariamente unidimensional.
+C) Que no son comparables, porque alfa aumenta con el número de ítems.
+D) Que la de 4 ítems tiene un error de cálculo.
+ANS: C
+EXP: Entre lo que alfa no demuestra, el tema señala que alfa aumenta con el número de ítems: 0,80 con 4 ítems no es comparable a 0,80 con 40 (C). Con 40 ítems, una correlación media muy baja basta para un alfa alto.
+(A) El mismo valor con longitudes tan distintas refleja correlaciones medias entre ítems muy distintas. (B) Con muchos ítems, alfa puede ser alta aunque la escala mida varias dimensiones. (D) Un alfa de 0,80 con 4 ítems es perfectamente posible, como en el ejemplo resuelto del tema.
+
+### 369
+Q: ¿Quiénes propusieron el coeficiente KR-20 y en qué año?
+A) Kuder y Richardson, en 1937.
+B) Cronbach, en 1951.
+C) Cohen, en 1960.
+D) McDonald, como alternativa basada en cargas factoriales.
+ANS: A
+EXP: El tema atribuye el KR-20 a Kuder y Richardson (1937): es el caso particular del alfa para ítems dicotómicos (0/1), en los que la varianza de cada ítem es \(pq\) (A).
+(B) Cronbach propuso el alfa en 1951. (C) Cohen propuso la kappa en 1960. (D) McDonald da nombre al coeficiente omega, que se calcula a partir de las cargas factoriales.
+
+### 370
+Q: Según la concepción actual de la validez que recoge el tema, ¿cuál de estas afirmaciones es correcta?
+A) Un cuestionario es válido o no lo es, sin término medio.
+B) La validez es una propiedad fija del cuestionario, sea cual sea su uso.
+C) La validez se demuestra con un único coeficiente.
+D) La validez es cuestión de grado, no de todo o nada.
+ANS: D
+EXP: Entre los tres matices de la definición de los Standards (AERA, APA y NCME, 2014), el tema señala que la validez es cuestión de grado, no de todo o nada (D); además, se valida la interpretación de las puntuaciones para un uso, y es un concepto unitario con distintas fuentes de evidencia.
+(A) Es lo que niega el tema. (B) No se valida el cuestionario en abstracto, sino la interpretación de sus puntuaciones para un uso. (C) Se acumulan varias fuentes de evidencia (contenido, criterio, constructo).
+
+### 371
+Q: Para el índice de validez de contenido (IVC) de un ítem, ¿qué valor se suele exigir?
+A) Al menos 0,50, con cualquier número de expertos.
+B) Al menos 0,78, con seis o más expertos.
+C) Exactamente 1, con al menos tres expertos.
+D) Al menos 0,30, como la correlación elemento-total.
+ANS: B
+EXP: El IVC es la proporción de expertos que puntúan el ítem con 3 o 4 en una escala de relevancia de 1 a 4. Según la tabla del tema, se suele exigir un valor de al menos 0,78 con seis o más expertos (B).
+(A) 0,50 es el mínimo de la AVE para la validez convergente, no del IVC. (C) No se exige la unanimidad. (D) 0,30 es el mínimo orientativo de la correlación elemento-total corregida.
+
+### 372
+Q: En un análisis factorial confirmatorio, ¿qué valor mínimo se pide a la fiabilidad compuesta (FC) de un factor?
+A) 0,70
+B) 0,50
+C) 0,95
+D) 0,30
+ANS: A
+EXP: La tabla de medidas del análisis factorial confirmatorio da para la fiabilidad compuesta (que se calcula con la fórmula de omega; 0,838 en el ejemplo) el criterio de 0,70 o más (A).
+(B) 0,50 es el mínimo de la varianza media extraída (AVE) para la validez convergente. (C) Por encima de 0,95 se sospecha más bien que hay ítems redundantes. (D) 0,30 es el mínimo de la correlación elemento-total corregida.
+
+### 373
+Q: ¿Quiénes propusieron la matriz multirrasgo-multimétodo y en qué año?
+A) Fornell y Larcker.
+B) Martilla y James, en 1977.
+C) Campbell y Fiske, en 1959.
+D) Osgood, Suci y Tannenbaum, en 1957.
+ANS: C
+EXP: El tema indica que Campbell y Fiske (1959) propusieron medir varios rasgos con varios métodos y examinar todas las correlaciones: la matriz multirrasgo-multimétodo (C).
+(A) Fornell y Larcker dan nombre al criterio de validez discriminante con la AVE; el tema no les asigna la matriz. (B) Martilla y James propusieron el análisis de importancia-valoración (1977). (D) Osgood, Suci y Tannenbaum propusieron el diferencial semántico (1957).
+
+### 374
+Q: ¿Qué lugar ocupa la validez de constructo respecto de los otros tipos de validez de la clasificación clásica?
+A) Es la más amplia y engloba a las demás.
+B) Es un caso particular de la validez de criterio.
+C) Solo se estudia con el juicio de expertos.
+D) Es lo mismo que la validez aparente.
+ANS: A
+EXP: El tema define la validez de constructo como el grado en que las puntuaciones reflejan el constructo teórico, y añade: «Es la más amplia y engloba a las demás». Se acumulan varias evidencias: estructura interna, convergente, discriminante, grupos conocidos y sensibilidad al cambio (A).
+(B) Es al revés: la de criterio aporta evidencias a la de constructo. (C) El juicio de expertos es el método de la validez de contenido. (D) La validez aparente es la impresión superficial de quien contesta, no una evidencia técnica.
+
+### 375
+Q: En la lista de comprobación de la calidad de una encuesta, ¿qué evidencia corresponde a la pertinencia («¿responde a los objetivos? ¿se usará?»)?
+A) El alfa u omega por dimensión.
+B) La tasa de respuesta.
+C) El error o intervalo de confianza.
+D) La matriz objetivos-ítems.
+ANS: D
+EXP: La lista de comprobación del tema asocia a la pertinencia la matriz objetivos-ítems (D), que muestra qué ítems responden a cada objetivo.
+(A) El alfa u omega por dimensión es la evidencia de la fiabilidad. (B) La tasa de respuesta es evidencia de la representatividad. (C) El error o intervalo corresponde a la precisión muestral.

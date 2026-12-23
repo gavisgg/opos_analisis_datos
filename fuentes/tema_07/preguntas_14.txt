@@ -1,0 +1,249 @@
+### 326
+Q: En los diagramas de barras el eje de frecuencias debe empezar en cero. ¿Qué admite el tema para los gráficos de líneas o de dispersión?
+A) Que tampoco pueden empezar nunca en un valor distinto de cero.
+B) Que pueden no empezar en cero, si se indica con claridad.
+C) Que deben empezar siempre en el valor máximo.
+D) Que no necesitan ejes rotulados.
+ANS: B
+EXP: Entre las buenas prácticas, el tema pide que en los diagramas de barras el eje de frecuencias empiece en cero, y añade que en un gráfico de líneas o de dispersión sí es admisible no empezar en cero, si se indica con claridad (B).
+(A) El tema admite expresamente esa excepción. (C) No tiene sentido empezar un eje en el máximo. (D) Los ejes deben ir siempre rotulados con unidades.
+
+### 327
+Q: ¿Qué recomienda el tema sobre los colores de un gráfico?
+A) Usar colores sobrios y distinguibles, también por personas con daltonismo, y en variables ordinales una gama de color ordenada.
+B) Usar un color distinto y llamativo para cada barra, sin orden.
+C) Usar solo el rojo y el verde, para destacar lo positivo y lo negativo.
+D) Evitar los colores y usar siempre efectos 3D.
+ANS: A
+EXP: Entre las buenas prácticas de representación gráfica, el tema recomienda colores sobrios y distinguibles (también por personas con daltonismo) y, en variables ordinales, una gama de color ordenada (A).
+(B) En una variable ordinal la gama debe reflejar el orden. (C) El rojo y el verde son difíciles de distinguir para muchas personas con daltonismo. (D) Los efectos 3D deforman áreas y ángulos y deben evitarse.
+
+### 328
+Q: ¿Cuál de estas prácticas figura en el tema entre las formas de distorsión de un gráfico?
+A) Indicar la fuente de los datos.
+B) Rotular los ejes con sus unidades.
+C) Usar dos ejes verticales con escalas elegidas para sugerir una coincidencia.
+D) Usar porcentajes para comparar grupos de distinto tamaño.
+ANS: C
+EXP: Entre las formas más frecuentes de distorsión, el tema cita las escalas no uniformes o los cambios de escala no advertidos y los dos ejes verticales con escalas elegidas para sugerir una coincidencia, además del eje truncado, la selección interesada del periodo o de las categorías y la falta de título, rótulos, unidades, fuente o número de casos (C).
+(A), (B) y (D) Son buenas prácticas que el tema recomienda.
+
+### 329
+Q: Un ítem de 1 a 5 tiene frecuencias 2, 4, 8, 16 y 10. Un compañero calcula la media como \((2+4+8+16+10)/5 = 8\). ¿Qué error ha cometido?
+A) Ha dividido por \(n - 1\).
+B) Ha promediado las frecuencias, que no es una media de la variable.
+C) Ha olvidado elevar al cuadrado.
+D) Ninguno: la media es 8.
+ANS: B
+EXP: El tema enumera tres errores al calcular la media en una tabla: dividir por el número de filas \(k\) en lugar de por \(n\) (148/5), promediar los valores sin tener en cuenta las frecuencias ((1+2+3+4+5)/5 = 3) y promediar las frecuencias ((2+4+8+16+10)/5 = 8), que no es una media de la variable. La media correcta es 148/40 = 3,7 (B).
+(A) No ha usado \(n - 1\). (C) La media no lleva cuadrados. (D) Una media de 8 es imposible en una escala de 1 a 5.
+
+### 330
+Q: Con intervalos de distinta amplitud, la densidad puede calcularse con la frecuencia absoluta (\(d_i = n_i/a_i\)) o con la relativa (\(d_i = f_i/a_i\)). ¿Cambian las conclusiones?
+A) Sí: el intervalo modal cambia según la frecuencia usada.
+B) Sí: con la relativa, los intervalos anchos tienen siempre más densidad.
+C) No se puede usar la frecuencia relativa para calcular densidades.
+D) No: las conclusiones son las mismas.
+ANS: D
+EXP: El tema indica que la densidad también puede definirse con la frecuencia relativa, \(d_i = f_i/a_i\), y que las conclusiones son las mismas: todas las densidades quedan divididas por el mismo \(n\) (D).
+(A) Dividir todas las densidades por \(n\) no cambia cuál es la mayor. (B) No favorece a ningún intervalo. (C) El tema la admite expresamente.
+
+### 331
+Q: ¿Qué relación hay entre la media calculada en una tabla de frecuencias y la media ponderada?
+A) La media de una tabla de frecuencias es una media ponderada cuyos pesos son las frecuencias; la media simple es el caso en que todos los pesos son iguales.
+B) Ninguna: son medidas de naturaleza distinta.
+C) La media ponderada divide siempre por el número de datos, no por la suma de los pesos.
+D) La media ponderada solo se usa con variables nominales.
+ANS: A
+EXP: El tema explica que la media ponderada multiplica cada dato por su peso, suma y divide por la suma de los pesos (no por el número de datos), y que la media con frecuencias es una media ponderada cuyos pesos son las frecuencias; la media simple es el caso en que todos los pesos son iguales (A).
+(B) Son la misma idea con pesos distintos. (C) Se divide por la suma de los pesos. (D) Exige una variable cuantitativa.
+
+### 332
+Q: Las notas 4, 6, 7, 8 y 10 tienen media 7 y \(\sum (x_i - 7)^2 = 20\). Según la identidad \(\sum (x_i - c)^2 = \sum (x_i - \bar{x})^2 + n(\bar{x} - c)^2\), ¿cuánto vale \(\sum (x_i - 9)^2\)?
+A) 20.
+B) 24.
+C) 40.
+D) 30.
+ANS: C
+EXP: \(\sum (x_i - 9)^2 = 20 + 5\cdot(7 - 9)^2 = 20 + 20 = 40\). Comprobación directa: \(25 + 9 + 4 + 1 + 1 = 40\). Es la propiedad de mínimo de la media (teorema de König): cualquier \(c\) distinto de la media da una suma mayor (C).
+(A) 20 es la suma respecto de la media, la mínima posible. (B) Suma \(n\) veces la distancia sin elevarla al cuadrado. (D) No corresponde a la identidad.
+
+### 333
+Q: Un bloque de la encuesta tiene seis ítems y la puntuación del bloque es la suma de los seis. ¿Cómo se obtiene la media de esa puntuación?
+A) Como la suma de las medias de los seis ítems.
+B) Como la media de las medias de los ítems.
+C) Como el producto de las medias.
+D) No puede calcularse sin repetir todas las respuestas.
+ANS: A
+EXP: Entre las propiedades de la media, el tema indica que la media de una suma de variables es la suma de las medias: si \(w_i = x_i + y_i\), entonces \(\bar{w} = \bar{x} + \bar{y}\). Por eso la puntuación media de un bloque de ítems es la suma de las medias de sus ítems (A).
+(B) La media de las medias correspondería a un promedio de los ítems, no a su suma. (C) La propiedad es aditiva, no multiplicativa. (D) Basta conocer las medias de los ítems.
+
+### 334
+Q: Un operador graba cuestionarios a 20 por hora y a 30 por hora. ¿En qué caso es correcta la media aritmética de los dos ritmos (25 por hora)?
+A) Si graba el mismo número de cuestionarios a cada ritmo.
+B) Nunca: los ritmos siempre se promedian con la media geométrica.
+C) Si trabaja el mismo tiempo a cada ritmo.
+D) Si los ritmos son iguales.
+ANS: C
+EXP: En el ejemplo del tema, con el mismo número de cuestionarios en cada lote (600 y 600) corresponde la media armónica, 24 por hora. La media aritmética (25) sería la correcta si hubiera trabajado el mismo tiempo a cada ritmo (C).
+(A) Con la misma cantidad a cada ritmo corresponde la armónica. (B) La geométrica es la de las tasas de crecimiento encadenadas. (D) Si los ritmos fueran iguales, todas las medias coincidirían; no es la condición que da el tema.
+
+### 335
+Q: ¿Qué casos límite de la media recortada señala el tema?
+A) La media recortada al 0 % es la mediana, y recortando casi el 50 % por cada lado se obtiene la media.
+B) La media aritmética es la recortada al 0 %, y la mediana es el caso límite en que se recorta casi el 50 % por cada lado.
+C) La media recortada al 100 % es la moda.
+D) No tiene casos límite.
+ANS: B
+EXP: El tema explica que la media aritmética es la recortada al 0 % y la mediana es el caso límite en que se recorta casi el 50 % por cada lado (B).
+(A) Invierte los dos casos. (C) Recortar el 100 % no deja ningún dato. (D) El tema señala los dos casos límite.
+
+### 336
+Q: Además de las tasas de crecimiento, ¿para qué se usa la media geométrica y frente a qué valores es menos sensible que la aritmética?
+A) Para datos nominales; es menos sensible a los valores negativos.
+B) Para promediar velocidades; es menos sensible a los valores pequeños.
+C) Para promediar errores sin signo; es menos sensible a los ceros.
+D) Para promediar tasas de variación, porcentajes de crecimiento, números índices y razones; es menos sensible que la aritmética a los valores muy grandes.
+ANS: D
+EXP: El tema indica que la media geométrica se usa para promediar tasas de variación, porcentajes de crecimiento, números índices y razones; solo se define para valores positivos y es menos sensible que la aritmética a los valores muy grandes (D).
+(A) Exige datos cuantitativos positivos. (B) Las velocidades se promedian con la armónica, que es la muy influida por los valores pequeños. (C) Promediar errores sin signo es el uso de la media cuadrática, y si un dato vale 0 la geométrica es 0.
+
+### 337
+Q: ¿Cuándo se usa la media cuadrática?
+A) Cuando interesa el tamaño de los valores sin importar su signo, por ejemplo para promediar errores.
+B) Para promediar velocidades con la misma distancia.
+C) Para promediar tasas de crecimiento.
+D) Para variables nominales.
+ANS: A
+EXP: El tema define la media cuadrática como la raíz cuadrada de la media de los cuadrados y explica que se usa cuando interesa el tamaño de los valores sin importar su signo, por ejemplo para promediar errores (A).
+(B) Las velocidades con la misma distancia se promedian con la armónica. (C) Las tasas de crecimiento, con la geométrica. (D) Ninguna media tiene sentido en una variable nominal.
+
+### 338
+Q: Con 11 datos ordenados, se calcula \((n+1)/2 = 6\). ¿Qué es ese 6?
+A) El valor de la mediana.
+B) La media de los datos.
+C) La posición de la mediana: la mediana es el valor del sexto dato.
+D) El número de datos mayores que la mediana.
+ANS: C
+EXP: El tema advierte que \(\frac{n+1}{2}\) es la posición de la mediana, no su valor: con \(n\) impar, la mediana es el dato que ocupa esa posición en los datos ordenados (C).
+(A) Confunde la posición con el valor. (B) La media se calcula sumando y dividiendo por \(n\). (D) Por encima de la mediana quedan cinco datos, no seis.
+
+### 339
+Q: ¿Cuál de estos es uno de los errores típicos al aplicar la fórmula de la mediana con intervalos, \(Me = L_i + \frac{n/2 - N_{i-1}}{n_i}\,a_i\)?
+A) Usar la frecuencia acumulada del intervalo anterior.
+B) Partir del límite inferior del intervalo mediano.
+C) Usar la amplitud del intervalo mediano.
+D) Usar \(N_i\), la acumulada del propio intervalo, en lugar de \(N_{i-1}\).
+ANS: D
+EXP: El tema enumera como errores típicos usar \(N_i\) en lugar de \(N_{i-1}\), dividir por la frecuencia acumulada en lugar de por la simple \(n_i\), partir de la marca de clase o del límite superior en lugar del inferior y tomar como intervalo mediano el «del medio» de la tabla o el de mayor frecuencia. Como comprobación, el resultado debe caer dentro del intervalo mediano (D).
+(A), (B) y (C) Son los pasos correctos de la fórmula.
+
+### 340
+Q: En una encuesta, las respuestas a un ítem muestran una distribución bimodal. ¿Qué suele delatar?
+A) Un error de cálculo de la media.
+B) Que la variable es nominal.
+C) La mezcla de dos grupos distintos, por ejemplo opiniones polarizadas.
+D) Que la distribución es simétrica y normal.
+ANS: C
+EXP: El tema explica que una distribución con dos máximos es bimodal y que suele delatar la mezcla de dos grupos distintos: en una encuesta, opiniones polarizadas (C).
+(A) La forma de la distribución no depende de cómo se calcule la media. (B) Una variable cuantitativa u ordinal también puede ser bimodal. (D) La normal tiene una sola moda.
+
+### 341
+Q: ¿Qué inconveniente de la moda señala el tema?
+A) Es poco estable: en muestras pequeñas puede cambiar mucho con una ligera variación de los datos o de la forma de agruparlos en intervalos.
+B) Es muy sensible a los valores extremos.
+C) Solo puede calcularse en escala de razón.
+D) Usa todos los datos y, por eso, se desplaza hacia la cola.
+ANS: A
+EXP: Entre las propiedades de la moda, el tema indica que no intervienen en ella todos los datos, que no le afectan los valores extremos y que es poco estable: en muestras pequeñas puede cambiar mucho con una ligera variación de los datos o de la forma de agruparlos (A).
+(B) No le afectan los valores extremos. (C) Es la única medida de tendencia central válida en cualquier escala, incluida la nominal. (D) No usa todos los datos; es la media la que se desplaza hacia la cola.
+
+### 342
+Q: Para los tiempos agrupados (intervalo modal [8, 12), frecuencias vecinas 10 y 8), algunos manuales usan la aproximación \(Mo = L_i + \frac{n_{i+1}}{n_{i-1} + n_{i+1}}\cdot a_i\). ¿Qué valor da?
+A) 9,6.
+B) 10.
+C) 8,44.
+D) 9,78.
+ANS: D
+EXP: \(Mo = 8 + \frac{8}{10 + 8}\cdot 4 = 8 + 1{,}78 = 9{,}78\). La fórmula que el material usa por defecto, con \(\Delta_1 = 4\) y \(\Delta_2 = 6\), da 9,6. Las dos son aproximaciones y sitúan la moda más cerca del vecino con mayor frecuencia (D).
+(A) 9,6 es el resultado de la fórmula con \(\Delta_1\) y \(\Delta_2\). (B) 10 es la marca de clase del intervalo modal. (C) No corresponde a ninguna de las dos fórmulas: con \(\frac{8}{18}\cdot 4 = 1{,}78\) el resultado es 9,78.
+
+### 343
+Q: En una distribución, la media, la mediana y la moda coinciden. ¿Qué puede afirmarse?
+A) Que la distribución es simétrica, con total seguridad.
+B) Que la coincidencia es una consecuencia de la simetría, pero no la demuestra por sí sola.
+C) Que la distribución tiene asimetría positiva.
+D) Que la variable es nominal.
+ANS: B
+EXP: El tema indica que en una distribución simétrica y unimodal media, mediana y moda coinciden, pero advierte que esa coincidencia es una consecuencia de la simetría y no la demuestra por sí sola (B).
+(A) Es la conclusión que el tema advierte que no puede sacarse. (C) Con asimetría positiva lo típico es \(Mo \le Me \le \bar{x}\), con la media desplazada hacia la cola. (D) En una nominal no existen la media ni la mediana.
+
+### 344
+Q: Según la tabla comparativa de las medidas de tendencia central, ¿qué medida de dispersión se asocia a la mediana?
+A) La varianza.
+B) La desviación típica.
+C) El recorrido intercuartílico.
+D) El coeficiente de variación.
+ANS: C
+EXP: En la tabla comparativa, la dispersión asociada a la media es la varianza o la desviación típica, y la asociada a la mediana, el recorrido intercuartílico; la moda no tiene una medida asociada. La pareja mediana–RIC se presenta cuando la distribución es muy asimétrica o tiene atípicos (C).
+(A) y (B) Son las medidas asociadas a la media. (D) El coeficiente de variación relaciona la desviación típica con la media.
+
+### 345
+Q: En los once tiempos 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 21, el método de la mediana de cada mitad da \(Q_3 = 9\). ¿Qué hacen las bisagras de Tukey y qué valor dan?
+A) Cuentan el dato central (la mediana) en las dos mitades; para \(Q_3\) dan 8,5. Las usan fivenum() y boxplot() de R.
+B) Eliminan los valores atípicos antes de calcular; dan 10.
+C) Usan la posición \((n+1)p\); dan 9.
+D) Calculan la media de la mitad superior; dan 11.
+ANS: A
+EXP: El tema explica que las bisagras de Tukey siguen la idea de la mediana de cada mitad, pero cuentan el dato central en las dos mitades si \(n\) es impar. La mitad superior queda 7, 8, 8, 9, 10, 21, cuya mediana es \((8 + 9)/2 = 8{,}5\). Las usan fivenum() y boxplot() de R y las «bisagras de Tukey» de SPSS (A).
+(B) No eliminan ningún dato. (C) La posición \((n+1)p\) es otro método, el de SPSS por defecto. (D) Los cuartiles no son medias de una mitad.
+
+### 346
+Q: Con datos sueltos, tres métodos dan para el primer cuartil de las mismas diez notas 4,75, 5,25 y 5. ¿Qué concluye el tema?
+A) Que solo 5 es correcto.
+B) Que hay que promediar los tres resultados.
+C) Que los tres son defendibles, porque cada libro y cada programa usa un convenio; en un test, las preguntas indican el método o usan datos sin discrepancia.
+D) Que con datos sueltos los cuartiles no existen.
+ANS: C
+EXP: El tema explica que con pocos datos «el valor que deja por debajo el 25 %» no está definido de manera única: cada libro y cada programa usa un convenio, todos coinciden con muestras grandes y ninguno es «el» correcto. Por eso, en un examen de test, las preguntas indican el método o usan datos en los que no hay discrepancia (C).
+(A) El tema afirma que los tres resultados son defendibles. (B) Promediar métodos no es ninguno de los convenios. (D) Existen; lo que varía es el convenio de cálculo.
+
+### 347
+Q: ¿Qué caracteriza a las medidas de dispersión relativas, como el coeficiente de variación o el coeficiente de apertura?
+A) Se expresan en las unidades de la variable.
+B) Se expresan en las unidades al cuadrado.
+C) Solo se usan con variables nominales.
+D) No tienen unidades (son adimensionales) y sirven para comparar la variabilidad de variables con unidades o medias distintas.
+ANS: D
+EXP: El tema clasifica las medidas de dispersión en absolutas (rango, RIC, desviación media, varianza, cuasivarianza, desviación típica), con las unidades de la variable (la varianza, al cuadrado), y relativas (coeficiente de variación, coeficiente de apertura, recorrido relativo), adimensionales, que sirven para comparar variables con unidades o medias distintas (D).
+(A) y (B) Son rasgos de las medidas absolutas. (C) Exigen datos cuantitativos; el coeficiente de variación, en rigor, escala de razón.
+
+### 348
+Q: Los tiempos están agrupados en [0, 4), [4, 8), [8, 12), [12, 16) y [16, 20]. ¿Cómo se aproxima el rango?
+A) Por la diferencia entre los límites extremos: \(20 - 0 = 20\) minutos.
+B) Por la diferencia entre la última y la primera marca de clase: 16 minutos.
+C) Por el recorrido intercuartílico.
+D) No puede aproximarse de ningún modo.
+ANS: A
+EXP: El tema indica que, con datos agrupados, el rango solo se puede aproximar por la diferencia entre los límites extremos: \(20 - 0 = 20\) minutos; en cambio, el RIC se obtiene de los cuartiles interpolados: \(13 - 6{,}4 = 6{,}6\) (A).
+(B) Las marcas de clase no son los extremos de los datos. (C) El RIC es otra medida, que mide el 50 % central. (D) Se aproxima con los límites extremos.
+
+### 349
+Q: La desviación media tiene una interpretación inmediata. ¿Por qué se usa poco, según el tema?
+A) Porque siempre vale cero.
+B) Porque solo puede calcularse con datos nominales.
+C) Porque el valor absoluto es incómodo en las demostraciones (no se puede derivar en 0).
+D) Porque se expresa en unidades al cuadrado.
+ANS: C
+EXP: El tema calcula la desviación media de las cinco notas (1,6 puntos) y explica que, aunque su interpretación es inmediata, se usa poco porque el valor absoluto es incómodo en las demostraciones (no se puede derivar en 0) (C).
+(A) Lo que siempre vale cero es la suma de las desviaciones con signo; el valor absoluto lo evita. (B) Exige datos cuantitativos. (D) Se expresa en las unidades de la variable; es la varianza la que usa unidades al cuadrado.
+
+### 350
+Q: Al calcular la varianza, las desviaciones se elevan al cuadrado. ¿Qué efecto tiene eso, además de evitar que se cancelen?
+A) Da el mismo peso a todas las desviaciones.
+B) Penaliza mucho más las desviaciones grandes: una desviación de 3 cuenta 9, nueve veces más que una de 1.
+C) Elimina el efecto de los valores atípicos.
+D) Expresa el resultado en las unidades originales.
+ANS: B
+EXP: El tema explica que elevar al cuadrado hace que todas las desviaciones sumen (ningún cuadrado es negativo) y, además, penaliza mucho más las desviaciones grandes: una desviación de 3 cuenta 9, nueve veces más que una de 1 (B).
+(A) Las desviaciones grandes pesan mucho más. (C) Por eso mismo la varianza es muy sensible a los atípicos. (D) La varianza se mide en unidades al cuadrado; las originales se recuperan con la raíz.

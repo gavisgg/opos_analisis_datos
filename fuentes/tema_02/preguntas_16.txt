@@ -1,0 +1,257 @@
+### 376
+Q: En la dimensión de planificación, un docente tiene 20 horas de formación recibida, 1 proyecto-curso de innovación, ningún material propio, medias de 3,0 en utilidad de los materiales, 3,5 en guía docente y 3,0 en coordinación, y ninguna incidencia de coordinación. ¿Cuántos puntos obtiene en la dimensión?
+A) 25.
+B) 5,95.
+C) 13,3.
+D) 10,95.
+ANS: D
+EXP: Formación \( 20\cdot0{,}1=2 \); innovación 1,2; materiales: evidencias 0, encuesta \( 3\cdot\frac{0{,}5}{2}=0{,}75 \); guía \( 3\cdot\frac{1}{2}=1{,}5 \); coordinación \( 5+2\cdot\frac{0{,}5}{2}=5{,}5 \). Total:
+\[ 2+1{,}2+0{,}75+1{,}5+5{,}5=10{,}95 \]
+(D). (A) es el máximo de la dimensión. (B) olvida los 5 puntos de ausencia de incidencias. (C) convierte las encuestas dividiendo la media entre 5, sin el umbral de 2,5.
+
+### 377
+Q: ¿Cuántos informes de la Comisión Académica de Título (CAT) o de la Comisión de Coordinación Académica (CCA) se tienen en cuenta en la evaluación de un docente?
+A) Uno por cada título en que ha impartido docencia.
+B) Uno solo, del título con más créditos.
+C) Ninguno: solo informa el departamento.
+D) Uno por cada asignatura.
+ANS: A
+EXP: El informe de la CAT o la CCA tiene el mismo contenido que el del departamento (incidencias, quejas, felicitaciones y encargos), y se emite por cada título en que se ha impartido docencia (A).
+(B) limita sin base el número de informes. (C) olvida a la CAT y la CCA como responsables académicos. (D) confunde el título con la asignatura.
+
+### 378
+Q: ¿Qué dimensión del nivel avanzado de DOCENTIA-UV no tiene ningún indicador basado en las encuestas del estudiantado?
+A) Planificación.
+B) Dedicación.
+C) Desarrollo.
+D) Resultados.
+ANS: B
+EXP: La dedicación (créditos, estudiantes, asignaturas nuevas, encargos y otras tareas) se mide con datos de registro (B).
+(A) incluye encuestas en los criterios 2.3, 2.4 y 2.5. (C) incluye los cuatro bloques del 3.1. (D) incluye la satisfacción global del 4.1.
+
+### 379
+Q: ¿En qué orden se aplican los topes del baremo del nivel avanzado de DOCENTIA-UV?
+A) Primero se suman los puntos de todos los criterios y después se recorta a 200.
+B) Solo existe un tope, el de 100 puntos.
+C) Primero se recorta la suma a 100 y después cada dimensión a su máximo.
+D) Primero se recorta cada dimensión a su máximo y después la suma de las dimensiones a 100.
+ANS: D
+EXP: Hay dos topes sucesivos:
+\[ \text{Puntuación final} = 100 + \min\!\left(100,\; \sum_{d=1}^{4}\min(\text{máx}_d,\ \text{puntos}_d)\right) \]
+Primero se recorta cada dimensión a su máximo y después la suma a 100 (D).
+(A) olvida el tope de cada dimensión. (B) olvida los topes por dimensión. (C) invierte el orden.
+
+### 380
+Q: ¿Cuántos puntos de la dimensión de planificación dependen, como máximo, de las encuestas del estudiantado?
+A) 3.
+B) 5.
+C) 8.
+D) 25.
+ANS: C
+EXP: En planificación puntúan por encuesta la utilidad de los materiales (3), el cumplimiento de la guía (3) y la coordinación (2): 3 + 3 + 2 = 8 (C).
+(A) cuenta solo un indicador. (B) suma solo materiales y coordinación. (D) es el máximo de toda la dimensión.
+
+### 381
+Q: En la dimensión de desarrollo de la docencia (criterio 3.1), ¿qué bloques de la encuesta se valoran, con 5 puntos cada uno?
+A) Metodología, actitud, tutorías y evaluación.
+B) Materiales, guía docente, coordinación y satisfacción global.
+C) Asistencia, puntualidad, lengua y tutorías.
+D) Metodología, materiales, coordinación y resultados.
+ANS: A
+EXP: El criterio 3.1 valora cuatro bloques de encuesta (metodología, actitud, tutorías y evaluación), de 5 puntos cada uno, hasta 20 (A).
+(B) reúne ítems que puntúan en planificación (materiales, guía, coordinación) y en resultados (satisfacción global). (C) mezcla criterios del nivel básico. (D) mezcla bloques de dimensiones distintas.
+
+### 382
+Q: Dentro del criterio 3.1 de DOCENTIA-UV, ¿cuántos puntos aporta la ausencia de incidencias y reclamaciones?
+A) 2.
+B) 10.
+C) 20.
+D) 5.
+ANS: D
+EXP: El criterio 3.1 tiene tres partes: autoinforme (rúbrica), hasta 5; encuesta en cuatro bloques, hasta 20; y ausencia de incidencias y reclamaciones, 5 (D).
+(A) es el máximo de la encuesta de coordinación (criterio 2.5). (B) es el máximo del criterio 3.2 de lenguas. (C) es el máximo de la parte de encuesta del 3.1.
+
+### 383
+Q: Un profesor ha recibido 10 horas de formación docente y ha impartido 15 horas de formación dentro de su POD. ¿Cuántos puntos obtiene en el criterio 2.1?
+A) 4.
+B) 1.
+C) 2,5.
+D) 0.
+ANS: B
+EXP: El criterio 2.1 da 0,1 por hora recibida y 0,2 por hora impartida fuera del POD. Las 15 horas impartidas dentro del POD no cuentan, así que obtiene \( 10\cdot0{,}1=1 \) (B).
+(A) cuenta las horas impartidas dentro del POD (1 + 3). (C) valora las 25 horas a 0,1. (D) ignora también las horas recibidas.
+
+### 384
+Q: ¿Cómo se define la tasa de éxito que se utiliza en el criterio 4.3 de DOCENTIA-UV?
+A) Aprobados entre presentados.
+B) Aprobados entre matriculados.
+C) Presentados entre matriculados.
+D) Suspensos entre presentados.
+ANS: A
+EXP: La tasa de éxito es el cociente entre aprobados y presentados (A).
+(B) es la tasa de rendimiento. (C) mide la presentación a examen, no el éxito. (D) es el complemento del éxito, no la tasa de éxito.
+
+### 385
+Q: ¿Por qué el criterio 4.3 compara la tasa de éxito del docente con la de los grupos de la misma titulación y curso, expresando la distancia en desviaciones típicas?
+A) Para premiar a quien suspende menos en términos absolutos.
+B) Para eliminar la influencia de las encuestas.
+C) Porque una misma tasa puede ser alta o baja según la titulación y el curso; la distancia en desviaciones típicas es una tipificación, z = (x − x̄)/s.
+D) Porque la normativa estatal fija una tasa mínima del 70 %.
+ANS: C
+EXP: Una tasa del 70 % puede ser excelente en primero de Matemáticas y baja en un último curso de máster. Comparar con la misma titulación y curso elimina parte de esas diferencias, y expresar la distancia en desviaciones típicas es la tipificación del tema 7 (C).
+(A) es lo contrario: se busca una comparación relativa. (B) no tiene relación con el criterio. (D) inventa una norma.
+
+### 386
+Q: En sus grupos, un profesor tiene 54 aprobados de 60 presentados; la tasa de éxito de referencia de su titulación y curso es 0,80, con desviación típica 0,20. ¿Cuántos puntos obtiene en el criterio 4.3?
+A) 3.
+B) 1.
+C) 0.
+D) 5.
+ANS: D
+EXP: La tasa de éxito es aprobados entre presentados: 54/60 = 0,90. La desviación tipificada es
+\[ z=\frac{0{,}90-0{,}80}{0{,}20}=+0{,}5 \]
+Es superior a la referencia, así que obtiene 5 puntos (D).
+(A) corresponde a desviaciones entre 0 y −0,5. (B) corresponde a desviaciones entre −0,5 y −1. (C) corresponde a desviaciones inferiores a −1.
+
+### 387
+Q: Cuando el periodo evaluado es inferior a cinco años, ¿a qué indicadores se aplica el recálculo por 5/años?
+A) A todos, incluidas las encuestas.
+B) Solo a los acumulativos (formación, proyectos, tribunales, encargos…), sin superar el máximo.
+C) Solo a la satisfacción global.
+D) A ninguno: se evalúa con los datos tal cual.
+ANS: B
+EXP: Los indicadores acumulativos están pensados para cinco años; si el periodo es menor, su puntuación se multiplica por 5/años sin superar el máximo (B).
+(A) y (C) lo extienden a las encuestas, que usan medias y no acumulan. (D) ignora la regla del recálculo.
+
+### 388
+Q: Un docente imparte 6 créditos en un grupo de 60 estudiantes y 3 créditos en otro de 30 (modelo de 80). ¿Cuántos puntos obtiene en el criterio 1.2, que usa la media ponderada por créditos?
+A) 5,83.
+B) 10.
+C) 6,67.
+D) 8,33.
+ANS: C
+EXP: La media ponderada por créditos es \( \frac{6\cdot60+3\cdot30}{9}=\frac{450}{9}=50 \). Entonces
+\[ 10\cdot\frac{50-10}{60}=6{,}67 \]
+(C). (A) usa la media simple, 45 estudiantes. (B) supone que se alcanza el máximo. (D) divide 50 entre 60 sin restar el umbral de 10.
+
+### 389
+Q: Los tres grupos de una profesora tienen tasas de éxito a +0,3, −0,6 y −0,6 desviaciones típicas de sus referencias. ¿Cuántos puntos obtiene en el criterio 4.3, que usa la desviación media?
+A) 3.
+B) 5.
+C) 1.
+D) 0.
+ANS: A
+EXP: La desviación media es \( \frac{0{,}3-0{,}6-0{,}6}{3}=-0{,}3 \), entre 0 y −0,5, así que obtiene 3 puntos (A).
+(B) exige una desviación media superior a la referencia. (C) aplica la desviación de los grupos peores (−0,6) en lugar de la media. (D) corresponde a desviaciones inferiores a −1.
+
+### 390
+Q: Un profesor obtiene 120 puntos en DOCENTIA-UV (mejorable). ¿Puede obtener el componente por méritos docentes (quinquenio)?
+A) No, porque mejorable es una calificación negativa.
+B) Sí, automáticamente, sin necesidad de solicitarlo.
+C) No, hasta que obtenga al menos 150 puntos.
+D) Sí, si lo solicita en su convocatoria, porque ha superado el nivel básico; además se le propondrá un plan de formación.
+ANS: D
+EXP: Superar el nivel básico equivale al reconocimiento del quinquenio para quien lo solicita (art. 22). La calificación mejorable implica un plan de formación personalizado (art. 28), pero no impide el quinquenio (D).
+(A) confunde mejorable con no favorable. (B) olvida que hay que solicitarlo en su propia convocatoria. (C) inventa un umbral de 150.
+
+### 391
+Q: ¿Qué relación hay entre el umbral de 2,5 del nivel básico de DOCENTIA-UV y el punto central de la escala de 1 a 5?
+A) Coinciden, porque 2,5 es la mitad de 5.
+B) El umbral queda por debajo del punto central, que es 3; y no debe confundirse con el umbral de alerta del SAIQ, que es 3.
+C) El umbral queda por encima del punto central, que es 2.
+D) No hay relación: la escala es de 0 a 10.
+ANS: B
+EXP: En una escala de 1 a 5 el punto central es (1 + 5)/2 = 3, de modo que el umbral de 2,5 queda por debajo. No debe confundirse con el umbral de alerta de las encuestas de satisfacción del SAIQ, que sí es 3 (B).
+(A) calcula la mitad de 5, olvidando que la escala empieza en 1. (C) da un punto central erróneo. (D) da una escala que no es la de las encuestas.
+
+### 392
+Q: En el criterio 1.1, con un máximo M = 24 créditos, ¿cuántos puntos se ganan por cada crédito adicional impartido entre 8 y 24?
+A) 0,625.
+B) 0,417.
+C) 1.
+D) 0,5.
+ANS: A
+EXP: La función es una recta entre (8, 0) y (M, 10); su pendiente es
+\[ \frac{10-0}{24-8}=\frac{10}{16}=0{,}625 \]
+(A). (B) divide 10 entre 24. (C) supone un punto por crédito. (D) divide 10 entre 20.
+
+### 393
+Q: El procedimiento de encuestas docentes que figura como anexo II del Manual de DOCENTIA-UV, ¿a qué procedimiento del SAIQ corresponde?
+A) Al de verificación de títulos.
+B) Al de acreditación institucional.
+C) Al RE3 del SAIQ.
+D) Al de quejas y sugerencias.
+ANS: C
+EXP: El procedimiento de las encuestas al estudiantado, anexo II del Manual, es el RE3 del SAIQ, que se estudia en el tema 1 (C).
+(A) y (B) son procesos de evaluación de títulos y centros, no de encuesta. (D) corresponde al buzón de quejas y felicitaciones, que es otro registro distinto.
+
+### 394
+Q: En la dimensión de dedicación, ¿en qué criterios puntúan coordinar un título con reducción de créditos y ser miembro de su Comisión Académica de Título (CAT)?
+A) Ambas en el criterio 1.4.
+B) Ambas en el criterio 1.5.
+C) La coordinación en el 1.5 y la pertenencia a la CAT en el 1.4.
+D) La coordinación en el 1.4 (1 punto por curso) y la pertenencia a la CAT en el 1.5 (0,5 por curso).
+ANS: D
+EXP: El criterio 1.4 valora los encargos institucionales de coordinación con reducción de créditos (1 por encargo y curso, máximo 5). El 1.5 valora otras tareas, como ser miembro de una CAT o CCA (0,5 por tarea y curso, máximo 2,5) (D).
+(A) y (B) agrupan tareas que el baremo separa. (C) invierte los criterios.
+
+### 395
+Q: En el caso resuelto del tema (182,28 puntos), la profesora fue miembro de la CAT durante 2 cursos. Si lo hubiera sido durante 4, ¿cuál sería su puntuación final?
+A) 183,28.
+B) 184,28.
+C) 182,28.
+D) 182,78.
+ANS: A
+EXP: El criterio 1.5 pasaría de 2 · 0,5 = 1 a 4 · 0,5 = 2 puntos. La dedicación subiría de 18,75 a 19,75, por debajo de su tope de 20, de modo que la final sería 183,28 (A).
+(B) suma 2 puntos en lugar de 1. (C) supone que el tope ya se alcanzaba. (D) suma solo 0,5.
+
+### 396
+Q: Si la persona evaluada presenta alegaciones contra el informe provisional, ¿cuál es el orden correcto de los trámites siguientes?
+A) La Comisión Permanente informa, el subcomité decide y la Comisión de Garantías resuelve.
+B) El subcomité informa las alegaciones, la Comisión Permanente hace la evaluación definitiva y el Rector o Rectora resuelve.
+C) El Rector o Rectora resuelve y después el subcomité informa las alegaciones.
+D) La Comisión de Garantías informa, la Comisión Permanente decide y el Consell de Govern resuelve.
+ANS: B
+EXP: Con alegaciones, el subcomité las informa, la Comisión Permanente hace la evaluación definitiva y el Rector o Rectora resuelve (B). Contra la resolución cabe reposición, que informa la Comisión de Garantías.
+(A) intercambia los papeles e inventa una resolución de la Comisión de Garantías. (C) invierte el orden. (D) atribuye la resolución al Consell de Govern.
+
+### 397
+Q: El informe del curso 2024-25 de DOCENTIA-UV corresponde a la sexta convocatoria. ¿Qué periodo se evaluó?
+A) 2020-2025.
+B) 2016-2019.
+C) Solo el curso 2024-25.
+D) 2019-2024.
+ANS: D
+EXP: El informe del curso 2024-25 (sexta convocatoria) evaluó el periodo 2019-2024 y recoge 649 personas evaluadas (D).
+(A) desplaza el periodo un año. (B) corresponde a la fase experimental. (C) olvida que el periodo de evaluación es, en general, quinquenal.
+
+### 398
+Q: En el caso resuelto del tema, ¿cuántos puntos aportan en total los indicadores basados en encuestas (materiales 1,5; guía 1,8; coordinación por encuesta 0,8; bloques de desarrollo 10,25; satisfacción global 13,75)?
+A) 53.
+B) 10,25.
+C) 28,1.
+D) 24,1.
+ANS: C
+EXP: Sumando los cinco indicadores de encuesta:
+\[ 1{,}5+1{,}8+0{,}8+10{,}25+13{,}75=28{,}1 \]
+(C), algo más de la mitad del máximo posible de 53. (A) es el máximo que pueden aportar las encuestas. (B) cuenta solo los bloques de desarrollo. (D) omite los indicadores de planificación (1,5 + 1,8 + 0,8 = 4,1).
+
+### 399
+Q: Un docente tiene una media exacta de 2,5 en los ítems de satisfacción. ¿Qué efecto tiene en el nivel básico y en los indicadores de encuesta del nivel avanzado?
+A) En el nivel básico cumple el criterio (2,5 o más), pero en el nivel avanzado esa media equivale a 0 puntos.
+B) No cumple en el básico y obtiene 0 en el avanzado.
+C) Cumple en el básico y obtiene el 50 % en el avanzado.
+D) No cumple en el básico, pero obtiene algunos puntos en el avanzado.
+ANS: A
+EXP: El nivel básico exige una media igual o superior a 2,5, así que 2,5 exacto cumple. En el nivel avanzado la conversión parte de 2,5 = 0 puntos y llega al máximo con 4,5, así que obtiene 0 (A).
+(B) olvida que 2,5 exacto cumple el básico. (C) confunde 2,5 con el punto medio de la conversión, que es 3,5. (D) invierte los dos efectos.
+
+### 400
+Q: ¿Qué media se usa en todos los indicadores de encuesta de DOCENTIA-UV?
+A) La media simple de todos los grupos.
+B) La mediana de las respuestas.
+C) La media del mejor grupo del quinquenio.
+D) La media ponderada por créditos y estudiantes.
+ANS: D
+EXP: Todos los indicadores de encuesta usan la media ponderada por créditos y estudiantes, y la misma conversión: 2,5 equivale a 0 puntos y 4,5 o más, al máximo (D).
+(A) da el mismo peso a grupos de tamaños muy distintos. (B) no es la medida prevista. (C) sesgaría al alza el resultado.

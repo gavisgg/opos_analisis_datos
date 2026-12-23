@@ -131,7 +131,7 @@ function montarTeoria(t, src) {
 }
 
 // ---------------------------------------------------------------- Preguntas
-const N_PREG = 300; // preguntas por tema (bloques de 100)
+const N_PREG = 400; // preguntas por tema (bloques de 100)
 function leerPreguntas(t) {
   const d = dirTema(t);
   if (!fs.existsSync(d)) return null;
@@ -183,7 +183,7 @@ function montarEjercicios(t, ps) {
   const instr = `<div class="instrucciones"><h2 class="sin-num">Instrucciones</h2>
 <p>Este cuaderno contiene <b>${N_PREG} preguntas tipo test</b> del Tema ${t.n}, con cuatro respuestas alternativas (A, B, C, D) de las que <b>solo una es correcta</b>, con el mismo formato que la prueba de la convocatoria (Annex II).</p>
 <p><b>Calificación oficial:</b> \\( N = \\dfrac{A - \\frac{E}{d-1}}{n} \\times 10 \\), con \\(d = 4\\): cada error descuenta \\(1/3\\) de acierto y las preguntas en blanco no puntúan. Se aprueba con \\(N \\ge 5{,}000\\).</p>
-<p><b>Ritmo recomendado:</b> 1 min 30 s por pregunta (37 min 30 s cada tanda de 25 preguntas; el cuaderno completo son doce tandas, 450 minutos en total). Las preguntas 1 a 100, 101 a 200 y 201 a 300 forman tres vueltas completas al tema, de modo que puedes usar la segunda y la tercera como repaso. Las soluciones razonadas están en el cuaderno <i>Tema_${dd(t.n)}_Soluciones.pdf</i>.</p></div>`;
+<p><b>Ritmo recomendado:</b> 1 min 30 s por pregunta (37 min 30 s cada tanda de 25 preguntas; el cuaderno completo son dieciséis tandas, 600 minutos en total). Las preguntas 1 a 100, 101 a 200, 201 a 300 y 301 a 400 forman cuatro vueltas completas al tema, de modo que puedes usar las tres últimas como repaso. Las soluciones razonadas están en el cuaderno <i>Tema_${dd(t.n)}_Soluciones.pdf</i>.</p></div>`;
   return plantilla({ titulo: `Tema ${dd(t.n)} · ${t.corto} · Ejercicios`, cabIzq: `Tema ${dd(t.n)} · ${t.corto}`, cabDer: 'Ejercicios tipo test',
     cuerpo: portada(t, `Cuaderno de ejercicios · ${N_PREG} preguntas tipo test`, 'Cuatro alternativas · una sola correcta · cada error descuenta 1/3') + mates(instr + cuerpo, donde) });
 }

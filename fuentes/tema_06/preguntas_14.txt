@@ -1,0 +1,249 @@
+### 326
+Q: ¿Qué es el álgebra de Boole?
+A) Un sistema de numeración en base 16 propuesto por Von Neumann.
+B) El sistema matemático, formulado por George Boole en 1854, que opera con solo dos valores, verdadero y falso.
+C) Un lenguaje de programación lógica, antecesor de Prolog.
+D) La norma que define la coma flotante en los ordenadores.
+ANS: B
+EXP: El tema define el álgebra de Boole (George Boole, 1854) como el sistema matemático que opera con solo dos valores, verdadero (V, 1, True) y falso (F, 0, False). Es la base de los circuitos digitales, de las condiciones de un programa y de las cláusulas WHERE de SQL (B).
+(A) No es un sistema de numeración, y la arquitectura de Von Neumann es otro concepto. (C) No es un lenguaje de programación; Prolog es el lenguaje representativo del paradigma lógico. (D) La coma flotante la define la norma IEEE 754.
+
+### 327
+Q: Según la ley distributiva del álgebra de Boole, ¿a qué equivale p O (q Y r)?
+A) (p O q) O (p O r).
+B) (p Y q) O (p Y r).
+C) p Y q Y r.
+D) (p O q) Y (p O r).
+ANS: D
+EXP: La ley distributiva tiene dos formas: con Y, p Y (q O r) = (p Y q) O (p Y r); con O, p O (q Y r) = (p O q) Y (p O r) (D).
+(A) Cambia el Y central por un O, lo que no conserva el valor. (B) Es el desarrollo de p Y (q O r), la otra forma de la ley. (C) Sustituye la disyunción por una conjunción.
+
+### 328
+Q: Aplicando las leyes del álgebra de Boole, ¿a qué se simplifica (p Y q) O (p Y NO q)?
+A) p.
+B) q.
+C) Verdadero, siempre.
+D) Falso, siempre.
+ANS: A
+EXP: Por la ley distributiva, (p Y q) O (p Y NO q) = p Y (q O NO q). Por la ley del complemento, q O NO q = V, y por la del elemento neutro, p Y V = p (A).
+(B) El valor no depende de q: q y su negación se compensan. (C) Si p es falso, las dos conjunciones son falsas y la expresión también. (D) Si p es verdadero, una de las dos conjunciones es verdadera.
+
+### 329
+Q: ¿Cuándo son equivalentes dos expresiones lógicas?
+A) Cuando tienen el mismo número de operadores.
+B) Cuando usan las mismas variables.
+C) Cuando sus columnas coinciden en todas las filas de la tabla de verdad.
+D) Cuando coinciden en la primera fila de la tabla de verdad.
+ANS: C
+EXP: El tema lo explica al demostrar las leyes de De Morgan: dos expresiones lógicas son equivalentes si sus columnas coinciden en todas las filas de la tabla de verdad. Con dos variables solo hay 4 combinaciones, y comprobarlas todas es una demostración completa (C).
+(A) El número de operadores no decide nada: NO (p Y q) y (NO p) O (NO q) son equivalentes con operadores distintos. (B) Usar las mismas variables no garantiza el mismo resultado: p Y q y p O q no son equivalentes. (D) Deben coincidir en todas las filas, no solo en una.
+
+### 330
+Q: La tabla de precedencia del tema sitúa la negación (NO) después de los operadores aritméticos y relacionales. ¿Qué advierte sobre C y Java?
+A) Que en ellos la negación ! tiene prioridad superior a los aritméticos, por lo que ante la duda deben usarse paréntesis.
+B) Que no tienen operador de negación.
+C) Que en ellos el O se evalúa antes que el Y.
+D) Que en ellos la suma se evalúa antes que la multiplicación.
+ANS: A
+EXP: El tema indica que su tabla corresponde a Python y al pseudocódigo habitual; en C y Java la negación ! tiene prioridad superior a los aritméticos, por lo que ante la duda deben usarse paréntesis (A).
+(B) C y Java tienen el operador de negación !. (C) Entre los lógicos se mantiene el orden NO → Y → O. (D) La multiplicación va antes que la suma en todos estos lenguajes.
+
+### 331
+Q: ¿Cuál de estos operadores es unario?
+A) La suma en a + b.
+B) La conjunción en p Y q.
+C) El módulo en n mod 2.
+D) El signo menos en −x.
+ANS: D
+EXP: El tema clasifica los operadores según el número de operandos: unarios (un operando: −x, NO p) o binarios (dos: a + b). El signo menos de −x actúa sobre un solo operando (D).
+(A) La suma tiene dos operandos: es binaria. (B) La conjunción relaciona dos condiciones: es binaria. (C) El módulo necesita el dividendo y el divisor: es binario.
+
+### 332
+Q: En R, ¿qué operadores dan el cociente entero y el resto de una división?
+A) // y %.
+B) %/% y %%.
+C) \ y Mod.
+D) div y mod.
+ANS: B
+EXP: En la tabla de operadores del tema, la división entera se escribe %/% en R y el módulo, %% (B).
+(A) // y % son los operadores de Python. (C) \ y Mod son los de VBA. (D) div y mod son los del pseudocódigo.
+
+### 333
+Q: ¿Qué operador concatena cadenas en VBA?
+A) %%.
+B) paste().
+C) ||.
+D) &.
+ANS: D
+EXP: En la tabla de operadores, la concatenación se escribe + o & en pseudocódigo, + en Python, con la función paste() en R y con & en VBA (D).
+(B) paste() es la función que concatena en R. (C) || es la disyunción en cortocircuito de C, Java y R. (A) %% es el módulo en R.
+
+### 334
+Q: Si n ≥ 0, ¿entre qué valores está siempre el resultado de n mod 7?
+A) Entre 1 y 7.
+B) Entre 0 y 7.
+C) Entre 0 y 6.
+D) Entre −6 y 6.
+ANS: C
+EXP: El tema indica que el resultado de n mod k (con n ≥ 0) siempre está entre 0 y k − 1. Con k = 7, entre 0 y 6 (C).
+(A) El resto puede ser 0 (cuando n es múltiplo de 7) y nunca llega a 7. (B) El resto siempre es menor que el divisor: nunca vale 7. (D) Con n ≥ 0 el resto no es negativo.
+
+### 335
+Q: ¿Por qué la instrucción contador ← contador + 1 tiene sentido, aunque como ecuación sería absurda?
+A) Porque la asignación no es una igualdad matemática: primero se evalúa la expresión de la derecha y después se guarda el resultado en la variable de la izquierda.
+B) Porque el ordenador ignora la parte izquierda de la instrucción.
+C) Porque la asignación conserva el valor anterior y añade el nuevo.
+D) Porque contador es una constante y su valor no cambia.
+ANS: A
+EXP: El tema explica que la asignación es una operación destructiva (el valor anterior se pierde) y no es una igualdad matemática: primero se evalúa la expresión de la derecha y después se guarda el resultado en la variable de la izquierda. Por eso contador ← contador + 1 significa «el nuevo valor de contador es el antiguo más 1» (A).
+(B) La parte izquierda indica dónde se guarda el resultado. (C) La asignación es destructiva: el valor anterior se sustituye. (D) Una constante no puede cambiar durante la ejecución; contador es una variable.
+
+### 336
+Q: ¿Qué define un tipo de dato?
+A) Solo el nombre de la variable.
+B) El conjunto de valores que puede tomar un dato y el conjunto de operaciones que se le pueden aplicar; también determina cuánta memoria ocupa y cómo se interpretan sus bits.
+C) El lenguaje en el que se escribe el programa.
+D) La zona de memoria (pila o montículo) en la que se guarda el dato.
+ANS: B
+EXP: Según el tema, un tipo de dato define el conjunto de valores que puede tomar un dato y el conjunto de operaciones que se le pueden aplicar. También determina cuánta memoria ocupa y cómo se interpretan sus bits (B).
+(A) El nombre es otro atributo de la variable, distinto de su tipo. (C) Un mismo tipo, como el entero, existe en muchos lenguajes. (D) La zona de memoria depende de dónde y cómo se crea el dato, no de su tipo.
+
+### 337
+Q: Según la tabla de tipos simples, ¿cómo se representa en Python un único carácter, como 'A'?
+A) Con el tipo char, como en C y Java.
+B) Con el tipo bool.
+C) Con un entero sin signo de 8 bits.
+D) Como una cadena de longitud 1: Python no tiene tipo carácter.
+ANS: D
+EXP: En la tabla de tipos simples, el tipo carácter figura como char en C y Java, mientras que en Python, R y VBA no existe: en Python un carácter es una cadena de longitud 1 (D).
+(A) char es el tipo de C y Java, no de Python. (B) bool es el tipo lógico, con los valores True y False. (C) Python no tiene un tipo carácter numérico; 'A' es un str.
+
+### 338
+Q: Muchos lenguajes ofrecen la cadena (string) como tipo básico. ¿Qué precisa el tema sobre ella?
+A) Que es un tipo ordinal, como el entero.
+B) Que en rigor es un tipo compuesto, porque es una secuencia de caracteres.
+C) Que es un tipo real de coma flotante.
+D) Que solo existe en los lenguajes compilados.
+ANS: B
+EXP: El tema advierte que la cadena es, en rigor, un tipo compuesto (una secuencia de caracteres), pero muchos lenguajes la ofrecen como tipo básico (B).
+(A) Los ordinales son el entero, el carácter, el lógico y el enumerado. (C) No es un tipo numérico. (D) Existe en Python (str), R (character) y VBA (String), entre otros.
+
+### 339
+Q: ¿Qué es el tiempo de vida de una variable?
+A) La zona del programa en la que puede usarse.
+B) El número de veces que se modifica su valor.
+C) El intervalo de la ejecución durante el cual la variable tiene memoria asignada.
+D) El tiempo que tarda el procesador en leerla.
+ANS: C
+EXP: El tema distingue el ámbito (la zona del programa en la que la variable puede usarse) del tiempo de vida (el intervalo de la ejecución durante el cual tiene memoria asignada). Una local «nace» al entrar en el subprograma y «muere» al salir; una global vive toda la ejecución (C).
+(A) Esa es la definición de ámbito. (B) El número de modificaciones no define el tiempo de vida. (D) No se refiere a la velocidad de acceso.
+
+### 340
+Q: ¿Cuándo es obligatoria la conversión explícita (casting)?
+A) Siempre que se suma un entero y un real.
+B) Nunca: los lenguajes convierten siempre de forma automática.
+C) Solo en los lenguajes de tipado débil.
+D) Cuando puede perderse información (estrechamiento), como al pasar de real a entero.
+ANS: D
+EXP: El tema explica que la conversión explícita o casting la pide el programador con una función o un operador, y es obligatoria cuando puede perderse información (estrechamiento), como al pasar de real a entero. La implícita es segura del tipo «pequeño» al «grande» (ensanchamiento) (D).
+(A) Al operar un entero con un real se produce la promoción numérica implícita: el entero pasa a real sin pérdida. (B) Existen funciones de conversión explícita, como int() o CInt(), porque no todo se convierte solo. (C) Los lenguajes de tipado fuerte son precisamente los que exigen una conversión explícita para mezclar tipos incompatibles.
+
+### 341
+Q: ¿Qué bucle es el adecuado cuando se conoce de antemano el número de vueltas?
+A) El bucle «para» (for).
+B) El bucle «mientras» (while).
+C) El bucle «repetir… hasta que».
+D) Ninguno: ese caso exige recursividad.
+ANS: A
+EXP: En la tabla de estructuras repetitivas, el «para» se usa cuando se conoce el número de vueltas de antemano y termina cuando se agota el recorrido (A).
+(B) El «mientras» se usa cuando no se sabe cuántas vueltas harán falta y puede no ser necesaria ninguna. (C) El «repetir» se usa cuando el cuerpo debe ejecutarse al menos una vez, como en menús o validación de datos. (D) No hace falta recursividad para repetir un número conocido de veces.
+
+### 342
+Q: Para contar las vueltas de un bucle «para» de 1 a 10 de tres en tres se calcula ⌊9/3⌋ + 1 = 4. ¿Cómo se llama el error de olvidar el «+ 1»?
+A) Desbordamiento de pila.
+B) Error por uno (off-by-one).
+C) Error léxico.
+D) Bucle infinito.
+ANS: B
+EXP: El tema explica que el «+ 1» es fácil de olvidar: es el error por uno (off-by-one), como contar los postes de una valla por el número de tramos (B).
+(A) El desbordamiento de pila aparece cuando una recursión no termina. (C) Un error léxico es un carácter o identificador mal formado. (D) Un bucle infinito aparece si no se actualiza la variable de la condición.
+
+### 343
+Q: ¿Cuál de estas situaciones NO es una excepción en el sentido del tema?
+A) Dividir por cero.
+B) Abrir un archivo que no existe.
+C) Calcular la media dividiendo por n − 1 en lugar de por n.
+D) Convertir el texto «abc» en número.
+ANS: C
+EXP: El tema define la excepción como un suceso anómalo que interrumpe el flujo normal, con los ejemplos de dividir por cero, abrir un archivo que no existe o convertir «abc» en número. Dividir por n − 1 es un error lógico: no da aviso y el resultado es incorrecto (C).
+(A), (B) y (D) Son los tres ejemplos de excepción que da el tema, que pueden tratarse con try … except.
+
+### 344
+Q: En una estructura selectiva doble (Si c entonces A si no B), ¿qué ocurre?
+A) Se ejecutan A y B, en ese orden.
+B) Se ejecuta A solo si c es verdadera; si no, no se ejecuta nada.
+C) Puede no ejecutarse ninguna de las dos ramas.
+D) Se ejecuta siempre una de las dos ramas, y solo una.
+ANS: D
+EXP: En la tabla de estructuras selectivas, la doble ejecuta siempre una de las dos ramas, y solo una: A si la condición es verdadera, B si es falsa (D).
+(A) Nunca se ejecutan las dos. (B) Es el comportamiento de la selección simple. (C) En la doble siempre se ejecuta una rama.
+
+### 345
+Q: ¿Cómo se escriben en VBA una función y un procedimiento?
+A) Con Function … End Function y con Sub … End Sub, respectivamente.
+B) Los dos con def.
+C) Con Sub … End Sub y con Function … End Function, respectivamente.
+D) VBA solo tiene funciones.
+ANS: A
+EXP: En la tabla que compara funciones y procedimientos, en VBA la función se escribe Function … End Function y el procedimiento, Sub … End Sub. La función devuelve un valor asociado a su nombre y se usa dentro de una expresión; el procedimiento se usa como una instrucción (A).
+(B) def es la palabra de Python. (C) Invierte las dos estructuras. (D) Son Python y R los lenguajes en los que todos los subprogramas son funciones.
+
+### 346
+Q: Según el tema, ¿qué ventajas tiene la programación modular?
+A) Elimina la necesidad de usar parámetros entre los módulos.
+B) Obliga a escribir todo el programa en un único bloque.
+C) Se reutiliza el código, se entiende mejor, se prueba por partes, se reparte el trabajo entre varias personas y los cambios quedan localizados.
+D) Hace innecesario el uso de estructuras de control.
+ANS: C
+EXP: La programación modular divide un problema en partes más pequeñas, llamadas módulos o subprogramas, que se resuelven por separado: «divide y vencerás». El tema enumera sus ventajas: se reutiliza el código, se entiende mejor, se prueba por partes, se reparte el trabajo entre varias personas y los cambios quedan localizados (C).
+(A) Al contrario: la comunicación entre subprogramas debe hacerse mediante parámetros. (B) Es lo opuesto a dividir en módulos. (D) Cada módulo sigue usando secuencia, selección e iteración.
+
+### 347
+Q: Según el tema, ¿cómo se comporta R en el paso de parámetros?
+A) Como un paso por referencia: los cambios siempre se ven fuera.
+B) Como un paso por valor.
+C) Igual que VBA, con ByRef como opción predeterminada.
+D) R no admite parámetros.
+ANS: B
+EXP: El tema explica que Python sigue un sistema propio, el paso por asignación, y que R se comporta como un paso por valor: si la función modifica el parámetro, la variable original no cambia (B).
+(A) En R los cambios dentro de la función no afectan a la variable original. (C) ByRef como opción predeterminada es propio de VBA. (D) Las funciones de R reciben argumentos.
+
+### 348
+Q: ¿Qué ventaja tiene el paso por referencia frente al paso por valor?
+A) Seguridad: no produce efectos laterales.
+B) Impide que el subprograma modifique la variable original.
+C) Hace innecesario declarar los parámetros formales.
+D) No copia datos grandes y permite devolver varios resultados.
+ANS: D
+EXP: En la tabla de paso de parámetros, la ventaja del paso por referencia es que no copia datos grandes y permite devolver varios resultados; la del paso por valor es la seguridad, sin efectos laterales (D).
+(A) La seguridad sin efectos laterales es la ventaja del paso por valor. (B) Con el paso por referencia, si se modifica el parámetro, la variable original cambia. (C) Los parámetros formales aparecen en la definición con cualquier tipo de paso.
+
+### 349
+Q: Comparando recursividad e iteración, ¿qué afirmación es correcta?
+A) La recursividad consume más memoria: una entrada en la pila por cada llamada.
+B) La iteración consume más memoria, porque guarda cada vuelta del bucle en la pila.
+C) Las dos consumen siempre exactamente la misma memoria.
+D) La recursividad termina con la condición del bucle.
+ANS: A
+EXP: La tabla comparativa del tema indica que la recursividad repite mediante llamadas a sí misma, termina con el caso base y usa más memoria (una entrada en la pila por llamada); la iteración repite con bucles, termina con la condición del bucle y usa menos memoria. La ventaja de la recursividad es el código breve y natural; la de la iteración, la eficiencia (A).
+(B) Invierte la comparación. (C) La recursividad añade una entrada en la pila por cada llamada. (D) La recursividad termina con el caso base; es la iteración la que termina con la condición del bucle.
+
+### 350
+Q: ¿Puede escribirse de forma iterativa cualquier algoritmo recursivo?
+A) No: los algoritmos recursivos no tienen equivalente iterativo.
+B) Solo si la recursividad es lineal.
+C) Sí, si es necesario con una pila propia.
+D) Solo en los lenguajes funcionales.
+ANS: C
+EXP: El tema afirma que todo algoritmo recursivo puede escribirse de forma iterativa, si es necesario con una pila propia (C).
+(A) El tema afirma lo contrario. (B) También los de recursividad múltiple, como Fibonacci, admiten versión iterativa. (D) No depende del paradigma; además, la programación funcional expresa la repetición con recursividad.

@@ -1,0 +1,249 @@
+### 301
+Q: ¿En qué modo de administración de encuestas hay que grabar después los datos, porque las respuestas quedan inicialmente en papel?
+A) CAWI.
+B) CATI.
+C) CAPI.
+D) PAPI.
+ANS: D
+EXP: PAPI (Paper And Pencil Interviewing) es el cuestionario en papel: lo rellena el entrevistador o el encuestado y después hay que grabar los datos (D).
+(A) CAWI es el cuestionario web autoadministrado: la respuesta se graba directamente en la base de datos. (B) CATI y (C) CAPI son entrevistas asistidas por ordenador (telefónica y presencial), en las que el entrevistador registra la respuesta en el propio sistema.
+
+### 302
+Q: Entre los riesgos de la encuesta en línea figura el «satisficing». ¿A qué se refiere y por qué aparece?
+A) A la repetición de respuestas desde el mismo navegador.
+B) Al exceso de satisfacción que declaran quienes responden por internet.
+C) A los errores de grabación al pasar los datos del papel al ordenador.
+D) A respuestas poco meditadas, favorecidas porque no hay entrevistador que aclare dudas ni motive.
+ANS: D
+EXP: El tema señala que, sin entrevistador, nadie aclara dudas, lo que aumenta el riesgo de abandono y de respuestas poco meditadas (satisficing) (D).
+(B) No es un sesgo hacia la satisfacción: el término alude al esfuerzo mínimo al responder. (C) La encuesta web, precisamente, no tiene errores de grabación. (A) La respuesta repetida es un problema de control de acceso (cookie, códigos), no el satisficing.
+
+### 303
+Q: ¿Qué son los paradatos de una encuesta en línea?
+A) Las respuestas de los participantes ficticios.
+B) Las preguntas ocultas que reciben valores de la URL.
+C) Los atributos de la lista de participantes, como el centro o la titulación.
+D) Datos sobre el propio proceso de respuesta (tiempos por página, fecha, dispositivo) que ayudan a evaluar la calidad.
+ANS: D
+EXP: Entre las ventajas de la encuesta en línea el tema cita los paradatos: tiempos por página, fecha o dispositivo, que ayudan a evaluar la calidad de las respuestas (D).
+(A) Los participantes ficticios son códigos sin datos personales para repartir en papel. (C) Los atributos son datos adicionales de cada participante, no del proceso de respuesta. (B) Una pregunta oculta precargada es un dato de la encuesta, no un paradato.
+
+### 304
+Q: ¿Por qué una encuesta web autoadministrada suele reducir la deseabilidad social en preguntas sensibles?
+A) Porque obliga a contestar todas las preguntas.
+B) Porque guarda siempre la dirección IP.
+C) Porque las respuestas se cifran automáticamente.
+D) Porque no hay efecto del entrevistador y la persona tiene mayor sensación de anonimato.
+ANS: D
+EXP: Al no haber entrevistador desaparece su efecto y aumenta la sensación de anonimato, lo que reduce la deseabilidad social en temas sensibles (D).
+(A) La obligatoriedad es un ajuste opcional, y en preguntas delicadas se desaconseja porque provoca abandonos o respuestas falsas. (B) Guardar la IP está desactivado por defecto y, en todo caso, restaría anonimato. (C) El cifrado solo se aplica a las preguntas marcadas como «Cifrada» y no influye en lo que la persona percibe al responder.
+
+### 305
+Q: Según el tema, ¿por qué el error de cobertura de la encuesta web es poco relevante en una universidad?
+A) Porque en una universidad no existe sesgo de no respuesta.
+B) Porque en las universidades las encuestas siempre son obligatorias.
+C) Porque LimeSurvey corrige automáticamente la cobertura con pesos.
+D) Porque toda la comunidad universitaria tiene correo institucional y acceso a internet.
+ANS: D
+EXP: El error de cobertura surge porque solo responde quien tiene internet y dirección de contacto; en una universidad, toda la comunidad tiene correo institucional, por lo que ese error pierde importancia (D).
+(B) Las encuestas no son obligatorias. (C) LimeSurvey no pondera ni corrige la cobertura. (A) El sesgo de no respuesta sigue existiendo y exige recordatorios y seguimiento.
+
+### 306
+Q: ¿Quién fundó la organización que formuló la definición de software libre basada en las cuatro libertades?
+A) Jason Cleeland, autor original de LimeSurvey.
+B) Carsten Schmitz, líder del proyecto LimeSurvey.
+C) Richard Stallman, que fundó la Free Software Foundation (FSF).
+D) La Open Source Initiative, que fundó la FSF.
+ANS: C
+EXP: La definición de software libre es de la Free Software Foundation (FSF), fundada por Richard Stallman, y pone el acento en la libertad del usuario (C).
+(A) Jason Cleeland creó PHPSurveyor, antecedente de LimeSurvey. (B) Carsten Schmitz lidera el proyecto LimeSurvey desde 2007. (D) La Open Source Initiative (OSI) es otra organización, autora de la definición de «código abierto», no fundadora de la FSF.
+
+### 307
+Q: ¿Qué años corresponden a las versiones 2 y 3 de la licencia GNU GPL?
+A) v2 de 2003 y v3 de 2007.
+B) v2 de 1985 y v3 de 1991.
+C) v2 de 2007 y v3 de 2015.
+D) v2 de 1991 y v3 de 2007.
+ANS: D
+EXP: El tema sitúa la GNU GPL v2 en 1991 y la v3 en 2007, como ejemplos de licencias con copyleft fuerte (D).
+(A) 2003 es el año en que nació PHPSurveyor. (C) 2007 es el año de la GPL v3 (y del cambio de nombre a LimeSurvey), y 2015 el de la constitución de LimeSurvey GmbH. (B) 1991 corresponde a la v2, no a la v3.
+
+### 308
+Q: Entre los argumentos a favor del código abierto en una encuesta institucional, ¿qué significa la «auditabilidad»?
+A) Que el programa genera automáticamente informes para el Tribunal de Cuentas.
+B) Que la empresa desarrolladora certifica cada encuesta.
+C) Que las respuestas pueden revisarse sin permisos.
+D) Que el código puede revisarse, de modo que se sabe exactamente qué se almacena.
+ANS: D
+EXP: La auditabilidad consiste en que el código puede revisarse y, por tanto, se sabe exactamente qué datos se almacenan (D).
+(A) No hay ninguna función de informes para órganos de control. (B) LimeSurvey GmbH no certifica encuestas. (C) El acceso a las respuestas sigue sujeto a permisos; la auditabilidad se refiere al código, no a los datos.
+
+### 309
+Q: ¿Qué herramienta de encuestas tiene un núcleo libre bajo licencia AGPL, con funciones de pago, y está orientada a encuestas incrustadas en productos web y aplicaciones?
+A) SurveyMonkey.
+B) KoboToolbox.
+C) Microsoft Forms.
+D) Formbricks.
+ANS: D
+EXP: Formbricks tiene un núcleo libre (AGPL) con funciones de pago y se orienta a encuestas incrustadas en productos web y aplicaciones, para medir la experiencia de usuario (D).
+(B) KoboToolbox es libre y está pensada para la recogida de datos en campo con móviles. (C) Microsoft Forms y (A) SurveyMonkey son propietarias.
+
+### 310
+Q: ¿En qué estándar de formularios se basan KoboToolbox y ODK?
+A) En el formato .lss de LimeSurvey.
+B) En queXML.
+C) En XLSForm/XForms.
+D) En JSON-RPC.
+ANS: C
+EXP: KoboToolbox y ODK (Open Data Kit) son libres y se basan en el estándar de formularios XLSForm/XForms (C).
+(A) El .lss es el fichero de estructura propio de LimeSurvey. (B) queXML es el formato de LimeSurvey para cuestionarios en papel que se escanean. (D) JSON-RPC es un protocolo de llamadas remotas, el recomendado para la API RemoteControl 2.
+
+### 311
+Q: Según la comparación de herramientas del tema, ¿cuántos tipos de pregunta ofrece aproximadamente LimeSurvey?
+A) Cinco.
+B) Cerca de treinta.
+C) Exactamente cien.
+D) Más de trescientos.
+ANS: B
+EXP: La tabla de herramientas describe LimeSurvey como una herramienta completa con cerca de treinta tipos de pregunta, además de lógica condicional avanzada, participantes, cuotas y exportación (B).
+(A) Cinco son las familias en que el editor clásico agrupa los tipos, no los tipos. (C) y (D) son cifras inventadas que no figuran en la teoría.
+
+### 312
+Q: ¿Quién fue el autor original de PHPSurveyor, el antecedente de LimeSurvey?
+A) Carsten Schmitz, desarrollador alemán.
+B) Richard Stallman.
+C) Un equipo de la Universitat de València.
+D) El desarrollador australiano Jason Cleeland.
+ANS: D
+EXP: PHPSurveyor se registró en SourceForge en febrero de 2003 y su autor original fue el desarrollador australiano Jason Cleeland (D).
+(A) Carsten Schmitz es el líder del proyecto desde 2007, no el autor original. (B) Richard Stallman fundó la Free Software Foundation. (C) La Universitat de València es usuaria del programa a través del SIUV, no su autora.
+
+### 313
+Q: En mayo de 2007 PHPSurveyor pasó a llamarse LimeSurvey. ¿Qué razón recoge el tema?
+A) Que el programa dejó de estar escrito en PHP.
+B) Que cambió la licencia de GPL a MIT.
+C) Entre otras razones, que el nombre no incluyera «PHP».
+D) Que lo compró una empresa propietaria.
+ANS: C
+EXP: Según el tema, el cambio de nombre se hizo, entre otras razones, para que el nombre no incluyera «PHP» (C).
+(A) LimeSurvey sigue escrito en PHP. (B) La licencia libre se mantiene: GPL v2 o posterior. (D) No hubo compra por una empresa propietaria; LimeSurvey GmbH se constituyó en 2015 y el programa sigue siendo libre.
+
+### 314
+Q: ¿Qué era «LimeService»?
+A) El nombre inicial del servicio de alojamiento creado por el líder del proyecto, antecedente de LimeSurvey Cloud.
+B) El antiguo nombre del motor de expresiones.
+C) El actualizador de pago de la edición Community.
+D) La aplicación de encuestas del Servei d'Informàtica de la Universitat de València.
+ANS: A
+EXP: Carsten Schmitz creó además el servicio de alojamiento, llamado inicialmente LimeService, que es el antecedente de la actual LimeSurvey Cloud (A).
+(B) El motor de expresiones se llamaba Expression Manager y hoy ExpressionScript. (C) El actualizador de pago es ComfortUpdate. (D) La aplicación del SIUV es una instalación propia de LimeSurvey, no LimeService.
+
+### 315
+Q: ¿Qué soporte tiene quien usa LimeSurvey Community Edition?
+A) Un servicio de asistencia telefónica gratuito de LimeSurvey GmbH.
+B) La comunidad (foros) y la documentación.
+C) El que fije el plan de suscripción contratado.
+D) Ninguno: la licencia GPL prohíbe publicar documentación.
+ANS: B
+EXP: En la comparación entre ediciones, el soporte de la Community Edition es el de la comunidad (foros) y la documentación (B).
+(A) LimeSurvey GmbH no ofrece asistencia telefónica gratuita a la edición Community. (C) El soporte según el plan contratado es el de LimeSurvey Cloud. (D) Es falso: el manual se publica y la GPL no prohíbe documentar.
+
+### 316
+Q: ¿Qué designa la expresión «pila LAMP» con la que se describe el servidor de LimeSurvey?
+A) Linux, AuthLDAP, Moodle y PostgreSQL.
+B) LimeSurvey, Apache, MariaDB y Python.
+C) LDAP, Apache, MSSQL y PHP.
+D) Linux, Apache, MySQL/MariaDB y PHP.
+ANS: D
+EXP: LAMP son las iniciales de Linux, Apache, MySQL/MariaDB y PHP: el sistema operativo, el servidor web, la base de datos y el lenguaje que necesita LimeSurvey en el servidor, aunque admite variantes (D).
+(B) LimeSurvey no está escrito en Python. (C) LDAP es un directorio opcional, no parte de la pila, y MSSQL no es la «M» habitual. (A) AuthLDAP es un complemento de autenticación y Moodle no forma parte de la arquitectura.
+
+### 317
+Q: El framework Yii, en el que se apoya LimeSurvey desde la versión 2.0, sigue el patrón:
+A) Cliente-servidor sin base de datos.
+B) De microservicios con API REST.
+C) Modelo-vista-controlador (MVC).
+D) De hoja de cálculo compartida.
+ANS: C
+EXP: El tema indica que LimeSurvey se apoya, desde la versión 2.0, en el framework Yii, que sigue el patrón modelo-vista-controlador (MVC) (C).
+(A) LimeSurvey necesita una base de datos relacional. (B) Su API, RemoteControl 2, usa JSON-RPC o XML-RPC y no es REST. (D) No tiene relación con hojas de cálculo.
+
+### 318
+Q: En los temas de LimeSurvey, ¿qué papel tienen Twig y Bootstrap?
+A) Twig cifra los datos y Bootstrap hace las copias de seguridad.
+B) Twig es la base de datos y Bootstrap el servidor web.
+C) Twig envía los correos y Bootstrap lee los rebotes.
+D) Twig es el motor de plantillas y Bootstrap aporta la maquetación adaptable a móviles.
+ANS: D
+EXP: Desde la versión 3 los temas se basan en Twig, el motor de plantillas, y en Bootstrap, que da un diseño adaptable a móviles (D).
+(A) El cifrado usa claves guardadas en security.php y la copia de seguridad es tarea de la organización. (B) La base de datos es MySQL, MariaDB, PostgreSQL o SQL Server, y el servidor web Apache, nginx o IIS. (C) Los correos y los rebotes dependen de la configuración de correo y del sistema de rebotes (IMAP o POP).
+
+### 319
+Q: ¿Qué necesitan instalar en su ordenador quien diseña una encuesta de LimeSurvey y quien la contesta?
+A) Solo un navegador: LimeSurvey es una aplicación web que se ejecuta en el servidor.
+B) El diseñador, el programa completo; el encuestado, solo un navegador.
+C) Ambos, un cliente de escritorio de LimeSurvey.
+D) Ambos, PHP y una base de datos local.
+ANS: A
+EXP: LimeSurvey es una aplicación web: no se instala nada en el ordenador del diseñador ni en el del encuestado, que usan un navegador; todo se ejecuta en el servidor (A).
+(B) También el diseñador trabaja desde el navegador. (C) No existe un cliente de escritorio. (D) PHP y la base de datos están en el servidor, no en los ordenadores de los usuarios.
+
+### 320
+Q: Además de las versiones mínimas de PHP y de la base de datos, ¿qué otros requisitos fija el manual de instalación?
+A) Al menos 50 GB de disco y 8 GB de memory_limit.
+B) Al menos 500 MB de espacio en disco y memory_limit de PHP de 128 MB como mínimo.
+C) Un servidor con Windows y la extensión IMAP obligatoria.
+D) Ningún requisito de disco ni de memoria.
+ANS: B
+EXP: El manual pide al menos 500 MB de espacio en disco y un memory_limit de PHP de 128 MB como mínimo, además de extensiones como mbstring, PDO, GD, zip, zlib, curl, fileinfo y json (B).
+(A) Son cifras desproporcionadas que no figuran en el tema. (C) LimeSurvey no exige Windows, e IMAP es opcional (solo para los rebotes). (D) Sí hay requisitos de disco y memoria.
+
+### 321
+Q: En LimeSurvey 7.x, ¿qué formato de URL es obligatorio para usar el nuevo editor?
+A) get.
+B) query.
+C) path.
+D) Cualquiera; el formato de URL no afecta al editor.
+ANS: C
+EXP: En la tabla de requisitos, la versión 6.x admite el formato de URL get o path, mientras que la 7.x exige path, obligatorio para el nuevo editor (C).
+(A) get se admite en 6.x, pero no basta para el nuevo editor de 7.x. (B) «query» no es una opción del formato de URL. (D) Sí le afecta: es un requisito expreso.
+
+### 322
+Q: Al subir los ficheros de LimeSurvey al servidor durante la instalación, ¿qué advierte el tema que no debe olvidarse?
+A) Borrar la carpeta upload.
+B) Renombrar config.php como security.php.
+C) Subir solo los ficheros de la carpeta tmp.
+D) Subir también los ficheros ocultos .htaccess.
+ANS: D
+EXP: El paso de instalación es descomprimir y subir los ficheros al servidor web, incluidos los ficheros ocultos .htaccess (D).
+(A) La carpeta upload es necesaria y debe tener permiso de escritura. (B) config.php y security.php son ficheros distintos: conexión y ajustes por un lado, claves de cifrado por otro. (C) Hay que subir todos los ficheros del paquete, no solo tmp.
+
+### 323
+Q: Al abrir por primera vez la URL de una instalación nueva, ¿qué hace el instalador web de LimeSurvey?
+A) Pide idioma y aceptación de la licencia, verifica requisitos, pide los datos de conexión, crea las tablas y solicita la cuenta de administrador.
+B) Descarga ComfortUpdate y lo activa con una clave de pago.
+C) Crea una encuesta de ejemplo activa y la publica en la lista pública.
+D) Importa automáticamente los usuarios del directorio LDAP.
+ANS: A
+EXP: El instalador web pide idioma y aceptación de la licencia, verifica requisitos, pide los datos de conexión a la base de datos, crea las tablas y solicita los datos de la cuenta de administrador (A).
+(B) ComfortUpdate es un servicio de pago opcional, no parte del instalador. (C) No se crean ni publican encuestas. (D) La conexión con LDAP es opcional y se configura aparte.
+
+### 324
+Q: En una actualización manual de LimeSurvey, después de hacer copia de seguridad y sustituir los ficheros, ¿cómo se actualiza la base de datos?
+A) Hay que borrarla y reinstalar el programa.
+B) Con el actualizador de la base de datos que LimeSurvey lanza al entrar.
+C) Importando un fichero .lsa de cada encuesta.
+D) Solo puede hacerse con ComfortUpdate.
+ANS: B
+EXP: La actualización manual, gratuita, consiste en copia de seguridad, sustitución de ficheros conservando config.php, security.php y upload, y ejecución del actualizador de la base de datos que LimeSurvey lanza al entrar (B).
+(A) Borrar la base de datos haría perder todas las encuestas. (C) Los .lsa son archivos de encuestas, no un mecanismo de actualización. (D) ComfortUpdate es una vía de pago alternativa, no la única.
+
+### 325
+Q: En la configuración global, ¿qué muestra la pestaña «Visión general»?
+A) El tema y el logotipo de cada encuesta.
+B) Los parámetros del servidor de correo.
+C) Recuentos de usuarios, encuestas, encuestas activas, tablas desactivadas y listas de participantes, y un botón para ver la información de PHP.
+D) El estado de la API RemoteControl.
+ANS: C
+EXP: La pestaña Visión general reúne el recuento de usuarios, encuestas, encuestas activas, tablas de resultados desactivadas y listas de participantes, con un botón para ver la información de PHP (C).
+(A) El tema y sus opciones se fijan en otros lugares (pestaña General para el tema del sitio, opciones del tema). (B) El correo tiene su propia pestaña, Configuración de correo. (D) La API se activa en la pestaña Interfaces.

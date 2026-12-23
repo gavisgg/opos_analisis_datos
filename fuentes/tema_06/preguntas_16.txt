@@ -1,0 +1,249 @@
+### 376
+Q: Un algoritmo contiene una selección: si se cumple la condición ejecuta un bucle de 1 a n; si no, una sola asignación. Según la tabla del tema, ¿qué complejidad tiene la selección?
+A) O(1), la de la rama más barata.
+B) La media de las dos ramas.
+C) O(n²), porque hay dos ramas.
+D) O(n), la de la rama más costosa.
+ANS: D
+EXP: En la tabla de cálculo de la complejidad a partir del código, la selección (si… si no) tiene la complejidad de la rama más costosa. Aquí, el bucle de 1 a n: O(n) (D).
+(A) Se toma la rama más costosa, no la más barata. (B) No se promedian las ramas. (C) Tener dos ramas no multiplica el coste: solo se ejecuta una.
+
+### 377
+Q: Un método O(n²) sencillo y un método O(n log n) ordenan una lista de 8 elementos. ¿Qué advierte el tema?
+A) Que una complejidad menor no significa ser más rápido siempre: con pocos datos, un método O(n²) sencillo puede ganar.
+B) Que el O(n log n) es siempre más rápido, sea cual sea el tamaño.
+C) Que con pocos datos la complejidad deja de existir.
+D) Que el O(n²) nunca puede ser más rápido.
+ANS: A
+EXP: El tema advierte que una complejidad menor no significa ser más rápido siempre: con pocos datos, un método O(n²) sencillo puede ganar. La complejidad describe cómo crece el coste cuando n es grande (A).
+(B) y (D) Contradicen la advertencia del tema. (C) La complejidad existe para cualquier tamaño; lo que ocurre es que, con n pequeño, las constantes pesan más.
+
+### 378
+Q: Si no se indica otra cosa, ¿qué caso se suele dar al expresar la complejidad de un algoritmo?
+A) El mejor caso.
+B) El peor caso.
+C) El caso medio.
+D) El caso con n = 1.
+ANS: B
+EXP: El tema indica que se estudian el mejor, el peor y el caso medio y que, si no se indica otra cosa, se suele dar el peor (B).
+(A) El mejor caso solo se da cuando se pide expresamente. (C) El caso medio también se estudia, pero no es el que se da por defecto. (D) La complejidad describe el crecimiento con n, no un tamaño concreto.
+
+### 379
+Q: Según la tabla de órdenes de complejidad, ¿qué orden corresponde a generar todas las ordenaciones posibles de n elementos?
+A) O(2ⁿ).
+B) O(n³).
+C) O(n!).
+D) O(n log n).
+ANS: C
+EXP: En la tabla de órdenes, O(n!) (factorial) tiene como ejemplo todas las ordenaciones; con n = 10 son 3.628.800. O(2ⁿ) corresponde a todos los subconjuntos y O(n³), al producto clásico de matrices (C).
+(A) O(2ⁿ) es el de todos los subconjuntos. (B) O(n³) es el del producto clásico de matrices. (D) O(n log n) es el de la mezcla y la rápida en el caso medio.
+
+### 380
+Q: En la programación funcional, ¿qué significa la inmutabilidad?
+A) Que las funciones no pueden recibir parámetros.
+B) Que los datos no se modifican: se crean otros nuevos.
+C) Que el programa no puede tener funciones de orden superior.
+D) Que las variables globales se modifican desde cualquier función.
+ANS: B
+EXP: Entre las ideas de la programación funcional, el tema cita la inmutabilidad: los datos no se modifican; se crean otros nuevos. Las demás son la función pura, las funciones de orden superior y la repetición mediante recursividad (B).
+(A) Las funciones reciben argumentos; las puras dan siempre el mismo resultado con los mismos argumentos. (C) Las funciones de orden superior, como map, filter y reduce, son una de sus ideas centrales. (D) Modificar datos compartidos produce efectos laterales, que el estilo funcional evita.
+
+### 381
+Q: ¿En qué se basa la programación funcional y cómo expresa la repetición?
+A) Se basa en el cálculo lambda y expresa la repetición con recursividad.
+B) Se basa en hechos y reglas, y repite por inferencia.
+C) Se basa en objetos y repite con mensajes.
+D) Se basa en el álgebra de Boole y repite con GOTO.
+ANS: A
+EXP: El tema describe el programa funcional como una composición de funciones matemáticas que se basa en el cálculo lambda; la repetición se expresa con recursividad (A).
+(B) Los hechos, las reglas y la inferencia son propios de la programación lógica. (C) Los objetos y los mensajes son propios de la POO. (D) El álgebra de Boole no es la base del paradigma, y GOTO es la instrucción que la programación estructurada evita.
+
+### 382
+Q: ¿Cuál de estos lenguajes NO aparece en el tema entre los lenguajes funcionales?
+A) Haskell.
+B) Lisp.
+C) Erlang.
+D) Prolog.
+ANS: D
+EXP: El tema cita como lenguajes funcionales Lisp, Haskell, ML, Scala y Erlang, y añade que R tiene una base funcional fuerte. Prolog es el lenguaje representativo de la programación lógica (D).
+(A), (B) y (C) Figuran en la lista de lenguajes funcionales del tema.
+
+### 383
+Q: ¿Qué paradigma separa las funciones transversales, como el registro o la seguridad?
+A) La programación orientada a aspectos.
+B) La programación concurrente.
+C) La programación lógica.
+D) La programación dirigida por eventos.
+ANS: A
+EXP: Entre los otros paradigmas, el tema define la programación orientada a aspectos como la que separa funciones transversales, como el registro o la seguridad (A).
+(B) La concurrente y paralela ejecuta varias tareas a la vez. (C) La lógica se compone de hechos y reglas. (D) En la dirigida por eventos el flujo depende de sucesos como un clic.
+
+### 384
+Q: ¿Qué modificadores de acceso cita el tema al hablar del encapsulamiento?
+A) Estático, dinámico y global.
+B) Local, global y constante.
+C) Público, protegido y privado.
+D) Abstracto, virtual y final.
+ANS: C
+EXP: El tema define el encapsulamiento como reunir datos y métodos en una unidad y ocultar el interior, con acceso mediante una interfaz pública. Sus modificadores son público, protegido y privado (C).
+(A) Estático y dinámico se refieren al tipado o al tamaño de las estructuras. (B) Local y global se refieren al ámbito de las variables. (D) No son los modificadores que menciona el tema.
+
+### 385
+Q: ¿Qué es una interfaz en la programación orientada a objetos?
+A) Una clase que puede instanciarse directamente.
+B) Un contrato que enumera los métodos que deben implementarse.
+C) La pantalla de un programa.
+D) Una clase hija con varias clases padre.
+ANS: B
+EXP: En la tabla de conceptos que se confunden, el tema explica que la clase abstracta no puede instanciarse y puede tener métodos ya implementados, mientras que la interfaz es un contrato: enumera los métodos que deben implementarse (B).
+(A) Ni la interfaz ni la clase abstracta pueden instanciarse como un objeto normal. (C) En este contexto, interfaz no es la pantalla. (D) Tener varias clases padre es la herencia múltiple.
+
+### 386
+Q: ¿Qué estilo de programación organiza el programa en procedimientos y funciones que se llaman entre sí?
+A) La programación lógica.
+B) La programación procedimental.
+C) La programación declarativa.
+D) La programación orientada a aspectos.
+ANS: B
+EXP: El tema distingue la programación estructurada (solo secuencia, selección e iteración, sin GOTO, con diseño descendente), la procedimental (organiza el programa en procedimientos y funciones que se llaman entre sí) y la modular (agrupa los subprogramas en módulos con una interfaz definida) (B).
+(A) La lógica se basa en hechos, reglas y consultas. (C) La declarativa describe qué se quiere y no cómo. (D) La orientada a aspectos separa funciones transversales como el registro o la seguridad.
+
+### 387
+Q: ¿Qué norma define los procesos del ciclo de vida del software?
+A) ISO/IEC 25010.
+B) ISO 5807.
+C) ISO/IEC/IEEE 12207.
+D) IEEE 754.
+ANS: C
+EXP: El tema define el ciclo de vida como el conjunto de fases por las que pasa un producto desde que se concibe hasta que se retira, y señala que la norma ISO/IEC/IEEE 12207 define sus procesos (C).
+(A) ISO/IEC 25010 es el modelo de calidad del producto. (B) ISO 5807 normaliza los símbolos de los diagramas de flujo. (D) IEEE 754 regula la coma flotante.
+
+### 388
+Q: ¿Cómo define el tema la ingeniería del software?
+A) Como la aplicación de un enfoque sistemático, disciplinado y cuantificable al desarrollo, la operación y el mantenimiento del software.
+B) Como la fabricación de los componentes físicos del ordenador.
+C) Como la fase de codificación del ciclo de vida.
+D) Como el conjunto de lenguajes de cuarta generación.
+ANS: A
+EXP: El tema define la ingeniería del software como la que aplica un enfoque sistemático, disciplinado y cuantificable al desarrollo, la operación y el mantenimiento del software (A).
+(B) Los componentes físicos son el hardware. (C) La codificación es solo una de las fases del ciclo de vida. (D) Los 4GL son una generación de lenguajes.
+
+### 389
+Q: ¿Con qué autor y fecha asocia el tema el modelo en cascada, y cuándo lo considera adecuado?
+A) Con Barry Boehm, 1986; cuando el proyecto tiene muchos riesgos.
+B) Con W. Royce, 1970; cuando los requisitos son estables.
+C) Con el Manifiesto Ágil, 2001; cuando los requisitos cambian con frecuencia.
+D) Con Thomas McCabe, 1976; cuando se necesitan muchas pruebas.
+ANS: B
+EXP: El tema presenta el modelo en cascada como el clásico, asociado a W. Royce (1970): las fases son secuenciales y cada una empieza cuando termina la anterior. Es adecuado si los requisitos son estables (B).
+(A) Barry Boehm (1986) es el autor del modelo en espiral, guiado por los riesgos. (C) El Manifiesto Ágil (2001) da origen a los métodos ágiles, adecuados ante requisitos cambiantes. (D) McCabe propuso en 1976 la complejidad ciclomática.
+
+### 390
+Q: ¿Para qué se construye un prototipo en el modelo de ciclo de vida de prototipos?
+A) Para sustituir la fase de pruebas.
+B) Para entregar el producto final sin análisis.
+C) Para documentar el código fuente.
+D) Para aclarar los requisitos con una versión parcial construida pronto, que puede ser desechable o evolutiva.
+ANS: D
+EXP: Según el tema, en el modelo de prototipos se construye pronto una versión parcial para aclarar los requisitos. Puede ser desechable o evolutivo (D).
+(A) El prototipo no sustituye las pruebas. (B) Precisamente sirve para mejorar el análisis de requisitos. (C) La documentación del código es interna (comentarios) o externa (manuales).
+
+### 391
+Q: ¿Qué prácticas caracterizan a XP (programación extrema) y a Kanban, según el tema?
+A) XP: programación en parejas y pruebas antes que código; Kanban: tablero visual con límite al trabajo en curso.
+B) XP: sprints de seis meses; Kanban: análisis de riesgos en cada vuelta.
+C) XP: una fase de prueba por cada fase de desarrollo; Kanban: fases secuenciales.
+D) Los dos prohíben las entregas frecuentes.
+ANS: A
+EXP: Entre los métodos ágiles, el tema cita XP (programación extrema: programación en parejas, pruebas antes que código) y Kanban (tablero visual con límite al trabajo en curso) (A).
+(B) Un sprint de Scrum dura como máximo un mes, y el análisis de riesgos por vuelta es del modelo en espiral. (C) Una prueba por fase es el modelo en V, y las fases secuenciales, la cascada. (D) Los métodos ágiles se basan en entregas frecuentes.
+
+### 392
+Q: El Manifiesto Ágil valora más el software que funciona que la documentación exhaustiva. ¿Qué precisa el tema sobre esa preferencia?
+A) Que el manifiesto prohíbe documentar.
+B) Que el manifiesto no desprecia lo segundo: valora más lo primero.
+C) Que la preferencia solo se aplica en Métrica v3.
+D) Que el manifiesto considera la documentación más importante que el software.
+ANS: B
+EXP: El tema recoge los cuatro valores del Manifiesto Ágil (2001) y precisa que no desprecia lo segundo (procesos y herramientas, documentación exhaustiva, negociación de contratos, seguimiento de un plan): valora más lo primero (B).
+(A) No prohíbe documentar. (C) Métrica v3 es la metodología de la Administración española, ajena al manifiesto. (D) Invierte la preferencia.
+
+### 393
+Q: ¿En qué orden aparecen los procesos del Desarrollo de Sistemas de Información en Métrica v3?
+A) ASI, EVS, CSI, DSI, IAS.
+B) PSI, ASI, DSI, MSI, IAS.
+C) DSI, ASI, EVS, IAS, CSI.
+D) EVS, ASI, DSI, CSI, IAS.
+ANS: D
+EXP: El proceso de Desarrollo de Sistemas de Información de Métrica v3 comprende EVS (estudio de viabilidad), ASI (análisis), DSI (diseño), CSI (construcción) e IAS (implantación y aceptación). PSI (planificación) y MSI (mantenimiento) son los otros dos procesos principales (D).
+(A) La viabilidad va antes del análisis, y el diseño antes de la construcción. (B) PSI y MSI no forman parte del desarrollo. (C) Es un orden desordenado: el diseño no puede ir antes del análisis.
+
+### 394
+Q: ¿Qué herramientas cita el tema para la depuración (debugging)?
+A) Clases de equivalencia y valores límite.
+B) Puntos de interrupción, ejecución paso a paso e inspección de variables.
+C) El modelo en V y el modelo en espiral.
+D) Diagramas de clases y de casos de uso.
+ANS: B
+EXP: El tema define la depuración como localizar y corregir los errores, con puntos de interrupción, ejecución paso a paso e inspección de variables (B).
+(A) Son técnicas de prueba de caja negra, que descubren errores pero no los localizan. (C) Son modelos de ciclo de vida. (D) Son diagramas de UML, para el diseño.
+
+### 395
+Q: Entre las cualidades de un buen programa, ¿qué significa la robustez?
+A) Que da resultados correctos con datos válidos.
+B) Que funciona en distintas plataformas.
+C) Que puede leerse con facilidad.
+D) Que responde bien ante datos anómalos.
+ANS: D
+EXP: El tema enumera las cualidades de un buen programa: corrección, robustez (responde bien ante datos anómalos), legibilidad, eficiencia, facilidad de mantenimiento, reutilización y portabilidad (D).
+(A) Dar el resultado correcto es la corrección. (B) Funcionar en distintas plataformas es la portabilidad. (C) Leerse con facilidad es la legibilidad.
+
+### 396
+Q: ¿Qué es la integración continua?
+A) Incorporar cada cambio con frecuencia y probarlo automáticamente.
+B) Unir todos los módulos al final del proyecto, en una sola vez.
+C) Una prueba de aceptación hecha por usuarios reales.
+D) El paso del enlazador que une los módulos objeto con las bibliotecas.
+ANS: A
+EXP: En el apartado de control de versiones y entornos, el tema define la integración continua: cada cambio se incorpora con frecuencia y se prueba automáticamente (A).
+(B) Es justo lo contrario de incorporar los cambios con frecuencia. (C) La prueba con usuarios reales en su entorno es la beta. (D) El enlace es un paso de la generación del ejecutable, no una práctica de desarrollo.
+
+### 397
+Q: Según el tema, ¿qué se suele recomendar a partir de cierto valor de la complejidad ciclomática de una función?
+A) Por debajo de 10, añadir más decisiones.
+B) Por encima de 10, dividirla.
+C) Por encima de 2, reescribirla en ensamblador.
+D) Ninguna recomendación: la complejidad ciclomática solo cuenta líneas.
+ANS: B
+EXP: La complejidad ciclomática, propuesta por Thomas McCabe en 1976, mide el número de caminos independientes del código. El tema indica que por encima de 10 se suele recomendar dividir la función (B).
+(A) No se recomienda añadir decisiones. (C) Un valor de 2 corresponde a una sola decisión, algo muy común. (D) No cuenta líneas: mide caminos independientes, V(G) = A − N + 2.
+
+### 398
+Q: Según el tema, ¿qué deben explicar los comentarios de un programa?
+A) Cada instrucción, traducida al lenguaje natural.
+B) El código máquina que genera el compilador.
+C) Por qué se hace algo.
+D) Nada: los comentarios están desaconsejados.
+ANS: C
+EXP: El tema clasifica los comentarios dentro de la documentación interna, junto con los nombres significativos y el sangrado, e indica que deben explicar por qué se hace algo (C).
+(A) Repetir lo que hace cada instrucción no es lo que pide el tema. (B) El compilador ignora los comentarios. (D) Son parte de la documentación interna, que el tema recomienda.
+
+### 399
+Q: ¿Qué es un entorno de desarrollo integrado (IDE)?
+A) Un sistema de control de versiones distribuido.
+B) Una plataforma que aloja repositorios Git.
+C) Una metodología ágil.
+D) Una herramienta que reúne editor, compilador o intérprete y depurador, como RStudio o Visual Studio Code.
+ANS: D
+EXP: El tema define el IDE como el entorno que reúne editor, compilador o intérprete y depurador: RStudio, Visual Studio Code, Eclipse, el editor de VBA (D).
+(A) Git es un sistema de control de versiones distribuido. (B) GitHub y GitLab son plataformas que alojan repositorios Git. (C) Scrum, XP y Kanban son métodos ágiles.
+
+### 400
+Q: ¿Qué nombres cambia la versión de 2023 de la norma ISO/IEC 25010 respecto a la de 2011?
+A) La usabilidad pasa a ser capacidad de interacción y la portabilidad, flexibilidad.
+B) La fiabilidad pasa a ser seguridad y la eficiencia, rapidez.
+C) La mantenibilidad pasa a ser refactorización.
+D) Ninguno: solo añade características nuevas.
+ANS: A
+EXP: El tema explica que la versión de 2011 tenía ocho características y la de 2023 tiene nueve: añade la safety (protección frente a daños a personas o bienes) y cambia dos nombres: la usabilidad pasa a ser capacidad de interacción y la portabilidad, flexibilidad (A).
+(B) La fiabilidad y la seguridad ya eran características distintas en 2011. (C) La refactorización es una técnica de mejora del código, no una característica de calidad. (D) Además de añadir la safety, cambia dos nombres.

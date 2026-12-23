@@ -1,0 +1,249 @@
+### 326
+Q: ¿En qué pestaña de la configuración global se fijan la zona horaria, el modo del editor HTML y las claves de Google (Maps, Analytics, Translate)?
+A) Interfaces.
+B) Almacenamiento.
+C) Seguridad.
+D) General.
+ANS: D
+EXP: La pestaña General reúne el nombre del sitio, los temas de la lista pública y de administración, la zona horaria, el modo del editor HTML, el modo de mantenimiento y las claves de Google (D).
+(A) Interfaces sirve para activar la API RemoteControl. (B) Almacenamiento calcula el espacio que ocupan los ficheros subidos. (C) Seguridad trata la vista previa, el filtrado XSS, HTTPS, la fuerza bruta y los iframes.
+
+### 327
+Q: ¿Qué ajuste se encuentra en la pestaña «Presentación» de la configuración global?
+A) La repetición de cabeceras en las matrices y los ajustes de los PDF.
+B) El idioma base de cada encuesta.
+C) El tamaño del lote de envío de correos.
+D) La activación de la API.
+ANS: A
+EXP: La pestaña Presentación de la configuración global contiene la repetición de cabeceras en matrices y los ajustes de los PDF (A).
+(B) El idioma base se fija en la configuración general de cada encuesta. (C) El lote de envío pertenece a Configuración de correo. (D) La API se activa en Interfaces.
+
+### 328
+Q: ¿En qué pestaña de la configuración global se puede forzar HTTPS y activar la protección contra ataques de fuerza bruta?
+A) General.
+B) Seguridad.
+C) Configuración de rebotes.
+D) Idioma.
+ANS: B
+EXP: La pestaña Seguridad incluye la vista previa solo para administradores, el filtrado de HTML contra XSS, forzar HTTPS, la protección contra fuerza bruta, «los miembros de un grupo solo ven su propio grupo» y la incrustación en iframes (B).
+(A) General recoge nombre del sitio, temas, zona horaria o claves de Google. (C) Rebotes define el buzón de correos devueltos. (D) Idioma fija el idioma por defecto y los disponibles.
+
+### 329
+Q: ¿Qué se define en la página «Configuración global de encuestas», distinta de la configuración global?
+A) Los permisos de cada usuario sobre toda la instalación.
+B) La conexión con la base de datos.
+C) Los valores por defecto de los ajustes de encuesta, que heredan los grupos de encuestas y las encuestas.
+D) El texto de la política de privacidad de todas las encuestas, ya redactado por LimeSurvey.
+ANS: C
+EXP: La Configuración global de encuestas (o ajustes por defecto de las encuestas) define los valores por defecto de los ajustes de encuesta, que se heredan en cadena: global → grupo de encuestas → encuesta (C).
+(A) Los permisos se gestionan en Configuración → Usuarios. (B) La conexión está en application/config/config.php. (D) LimeSurvey no proporciona un texto modelo de privacidad: es responsabilidad de la organización.
+
+### 330
+Q: En LimeSurvey, cada área de los permisos globales admite una serie de operaciones en forma de matriz de casillas. ¿Cuáles?
+A) Solo leer y escribir.
+B) Activar, caducar y desactivar.
+C) Invitar, recordar y confirmar.
+D) Crear, ver/leer, actualizar, borrar, importar y exportar.
+ANS: D
+EXP: Los permisos globales se conceden por áreas y cada área admite las operaciones de crear, ver/leer, actualizar, borrar, importar y exportar, en una matriz de casillas (D).
+(A) Hay más operaciones que leer y escribir. (B) Activar es un área de los permisos de encuesta, y caducar y desactivar son acciones del ciclo de vida. (C) Invitar, recordar y confirmar son envíos de correo a participantes.
+
+### 331
+Q: Un usuario debe poder crear sus propias encuestas. ¿Qué permiso necesita?
+A) El permiso global Encuestas → Crear.
+B) El permiso de encuesta «Traducción rápida».
+C) Ser miembro de un grupo de usuarios.
+D) El permiso de superadministrador, obligatoriamente.
+ANS: A
+EXP: El permiso global Encuestas → Crear permite crear encuestas propias, de las que el usuario será propietario con todos los permisos (A).
+(B) Traducción rápida solo permite traducir los textos de una encuesta. (C) Un grupo de usuarios es una lista de personas sin permisos propios. (D) No hace falta acceso total a la aplicación para crear encuestas.
+
+### 332
+Q: Los permisos de encuesta, ¿a quién pueden concederse?
+A) Solo al propietario de la encuesta.
+B) A un usuario o a todos los miembros de un grupo de usuarios.
+C) Solo a los participantes de la lista.
+D) Únicamente a los roles.
+ANS: B
+EXP: Los permisos de encuesta se conceden sobre una encuesta concreta a un usuario o a todos los miembros de un grupo de usuarios (B).
+(A) El propietario ya tiene todos los permisos; los permisos se dan precisamente a otros usuarios. (C) Los participantes no son usuarios de administración. (D) Los roles agrupan permisos globales, no de encuesta.
+
+### 333
+Q: ¿Tienen cuenta de usuario en LimeSurvey las personas que contestan una encuesta?
+A) Sí, deben registrarse siempre antes de contestar.
+B) Sí, se crea automáticamente al importar la lista de participantes.
+C) No: los usuarios son quienes diseñan y gestionan encuestas; los encuestados no tienen cuenta.
+D) Solo en las encuestas abiertas.
+ANS: C
+EXP: Los usuarios de administración son quienes diseñan y gestionan encuestas; los encuestados no tienen cuenta y, como mucho, acceden con un código de acceso (C).
+(A) El registro público es opcional y solo añade a la persona a la lista de participantes. (B) Importar participantes no crea cuentas de usuario. (D) En una encuesta abierta, precisamente, no hay ni siquiera lista de participantes.
+
+### 334
+Q: ¿Qué tema de encuesta es el predeterminado actual de LimeSurvey y cuál lo fue antes?
+A) Bootswatch actual y Vanilla anterior.
+B) Vanilla actual y Fruity anterior.
+C) Fruity actual y Fruity TwentyThree anterior.
+D) Fruity TwentyThree actual y Fruity anterior.
+ANS: D
+EXP: Entre los temas de encuesta incluidos, Fruity TwentyThree es el predeterminado actual y Fruity el predeterminado anterior; también vienen Bootswatch y Vanilla (D).
+(A) y (B) Bootswatch y Vanilla son temas incluidos, pero no los predeterminados. (C) Invierte el orden: Fruity TwentyThree sustituyó a Fruity.
+
+### 335
+Q: Se quiere poner el logotipo de la universidad y sus colores en una encuesta sin programar. ¿Qué se utiliza?
+A) Las opciones del tema, que se ajustan sin tocar código y se heredan de la configuración global al grupo de encuestas y a la encuesta.
+B) Un complemento escrito en PHP.
+C) La edición directa de los ficheros Twig del tema del núcleo.
+D) La API RemoteControl 2.
+ANS: A
+EXP: Las opciones del tema (logotipo, colores, tipografía, imagen de fondo) se ajustan sin tocar código y siguen la herencia global → grupo de encuestas → encuesta (A).
+(B) Un complemento amplía funciones, no es el medio para cambiar un logotipo. (C) Los temas del núcleo no se editan directamente: se extienden, y eso ya supone tocar código. (D) La API sirve para que otra aplicación maneje encuestas, participantes y respuestas.
+
+### 336
+Q: ¿Cómo se instala un complemento (plugin) en LimeSurvey y cómo actúa?
+A) Se copia dentro del núcleo, sustituyendo ficheros del programa.
+B) Se sube como fichero ZIP, queda en upload/plugins y se engancha a eventos del programa.
+C) Se importa como fichero .lss en cada encuesta.
+D) Solo puede instalarlo LimeSurvey GmbH en cualquier edición.
+ANS: B
+EXP: Los complementos se gestionan en Configuración → Complementos, se instalan subiendo un ZIP (quedan en upload/plugins) y se enganchan a eventos, sin modificar el núcleo (B).
+(A) Precisamente evitan modificar el núcleo, para que las actualizaciones no los pisen. (C) El .lss es la estructura de una encuesta. (D) En la edición Community se instalan libremente; la limitación existe en Cloud.
+
+### 337
+Q: ¿Por qué una pregunta de tipo Sí/No o Género no permite añadir opciones de respuesta propias?
+A) Porque son tipos de texto libre.
+B) Porque solo se permiten con la encuesta activa.
+C) Porque traen la escala ya definida.
+D) Porque exigen un conjunto de etiquetas.
+ANS: C
+EXP: Algunos tipos traen la escala ya definida (Sí/No, Género, elección de 5 puntos…) y no admiten opciones propias (C).
+(A) No son de texto libre: guardan códigos fijos (Y/N, F/M). (B) La activación no tiene relación con esto. (D) Los conjuntos de etiquetas sirven para cargar opciones en las preguntas que sí las admiten.
+
+### 338
+Q: ¿Cuál de estos tipos de pregunta utiliza subpreguntas, de modo que cada elemento genera una columna?
+A) La lista radio.
+B) La lista desplegable.
+C) La entrada numérica simple.
+D) La clasificación (ranking).
+ANS: D
+EXP: Usan subpreguntas las matrices, la opción múltiple, la clasificación (un elemento = una subpregunta), los textos cortos múltiples y la entrada numérica múltiple (D).
+(A) y (B) Las listas de opción única usan opciones de respuesta, no subpreguntas. (C) Los tipos simples de texto, número o fecha no usan ni subpreguntas ni opciones.
+
+### 339
+Q: ¿Cómo se llama en ExpressionScript la variable que contiene el comentario de la lista con comentario de código P5?
+A) P5_comment.
+B) P5_other.
+C) P5.shown.
+D) P5_SQ001.
+ANS: A
+EXP: Combinando códigos, P5_comment es el comentario de una lista con comentario, igual que CURSO_other es el texto de la opción «Otro» (A).
+(B) El sufijo _other corresponde a la opción «Otro». (C) .shown devuelve el texto de la opción elegida, no el comentario. (D) SQ001 es un código de subpregunta, que esta pregunta no tiene.
+
+### 340
+Q: Un conjunto de etiquetas (label set) puede cargarse en una pregunta como:
+A) Solo como texto de ayuda.
+B) Opciones de respuesta o subpreguntas.
+C) Ecuación de relevancia.
+D) Atributos de los participantes.
+ANS: B
+EXP: Los conjuntos de etiquetas son listas guardadas de códigos y textos que se cargan como opciones de respuesta o subpreguntas en cualquier pregunta (B).
+(A) No son textos de ayuda. (C) La relevancia es una expresión lógica, no una lista de códigos. (D) Los atributos de los participantes son campos de la lista de participantes.
+
+### 341
+Q: Se importa en LimeSurvey 7 una encuesta antigua cuyos textos usan etiquetas SGQA o INSERTANS. ¿Qué ocurre?
+A) La importación falla y hay que reescribir la encuesta.
+B) Las etiquetas se muestran literalmente al encuestado.
+C) Se convierten automáticamente.
+D) Solo se convierten si se compra ComfortUpdate.
+ANS: C
+EXP: En la versión 7 las columnas pasan a llamarse Q<id> y Q<id>_S<id>, y las etiquetas SGQA o INSERTANS de las encuestas importadas se convierten automáticamente (C).
+(A) La importación no falla por ese motivo. (B) No quedan como texto literal, porque se convierten. (D) ComfortUpdate es un actualizador del programa y no interviene en la conversión.
+
+### 342
+Q: Además del SID numérico que aparece en la URL, ¿qué puede indicarse opcionalmente para la dirección de una encuesta?
+A) Un alias para la URL.
+B) El GID del primer grupo.
+C) El código de acceso de cada participante.
+D) El nombre del fichero .lss.
+ANS: A
+EXP: La encuesta se identifica con el SID, que aparece en la URL, y su código visible es el título, con opcionalmente un alias para la URL (A).
+(B) El GID identifica grupos internamente. (C) El código de acceso se añade como parámetro (token=), pero es individual, no el nombre de la encuesta. (D) El .lss es un fichero de exportación.
+
+### 343
+Q: En LimeSurvey 7 conviven el nuevo editor y el editor clásico. ¿Cómo elige cada usuario con cuál trabaja?
+A) Lo decide el superadministrador para todos en la configuración global.
+B) Depende del formato de presentación de la encuesta.
+C) Solo puede usarse el editor clásico con encuestas activas.
+D) En su menú de usuario, con la opción «Versión del editor».
+ANS: D
+EXP: Cada usuario elige el editor en su menú de usuario («Versión del editor»); el nuevo es el que se abre por defecto y ambos trabajan sobre las mismas encuestas (D).
+(A) La elección es de cada usuario, no global. (B) El formato (pregunta a pregunta, grupo a grupo, todo en uno) no decide el editor; lo que limita el nuevo editor es el tema. (C) El estado de activación no determina el editor.
+
+### 344
+Q: Al crear una encuesta, además de partir de cero, ¿qué permite LimeSurvey?
+A) Solo convertir un formulario de Google.
+B) Importar una estructura (.lss, .lsa, .txt) o copiar una encuesta existente.
+C) Importar únicamente ficheros .lsl.
+D) Descargarla de la base de datos central de participantes.
+ANS: B
+EXP: Al crear una encuesta se indica título, idioma base y grupo, y también se puede importar una estructura (.lss, .lsa, .txt) o copiar una encuesta existente (B).
+(A) No se menciona ninguna conversión desde Google Forms. (C) El .lsl contiene conjuntos de etiquetas, no encuestas. (D) La base central guarda participantes, no estructuras de encuesta.
+
+### 345
+Q: En el nuevo editor, ¿cómo se denomina el modo de acceso abierto, sin lista de participantes?
+A) «Enlace con código de acceso».
+B) «Solo administradores».
+C) «Cualquiera con el enlace».
+D) «Registro público».
+ANS: C
+EXP: El modo abierto se llama en el nuevo editor «Cualquiera con el enlace»; el cerrado, «Enlace con código de acceso» (C).
+(A) Es el nombre del modo cerrado. (B) No es un modo de acceso. (D) El registro público es un ajuste de los participantes que permite apuntarse a una encuesta con lista.
+
+### 346
+Q: En los elementos de texto de una encuesta, que tienen una pestaña por idioma, ¿qué ajustes de formato numérico y de fechas se fijan?
+A) El formato de fecha y el separador decimal.
+B) El juego de caracteres de la base de datos.
+C) La zona horaria del servidor.
+D) La longitud del código de acceso.
+ANS: A
+EXP: Los elementos de texto incluyen, por idioma, título, descripción, bienvenida, despedida, URL de finalización y su descripción, formato de fecha y separador decimal (A).
+(B) El juego de caracteres (utf8mb4) se decide al crear la base de datos. (C) La zona horaria es un ajuste de la configuración global. (D) La longitud del código es un ajuste de participantes.
+
+### 347
+Q: ¿Para qué sirve el campo «Correo de rebotes» (bounce email) de la configuración general de una encuesta?
+A) Para recibir una copia de cada respuesta.
+B) Para enviar las invitaciones.
+C) Para que los participantes se den de baja.
+D) Es la dirección a la que llegan los avisos de entrega fallida.
+ANS: D
+EXP: El correo de rebotes es la dirección a la que llegan los avisos de entrega fallida (D).
+(A) La copia de cada respuesta es la notificación al administrador. (B) Las invitaciones salen con el nombre y la dirección del administrador. (C) La baja se hace con los enlaces {OPTOUTURL} o {GLOBALOPTOUTURL}.
+
+### 348
+Q: ¿Qué ocurre si se desactiva el ajuste «Mostrar pantalla de bienvenida»?
+A) La encuesta no puede activarse.
+B) La encuesta empieza directamente en la primera página.
+C) Se desactiva también la política de privacidad.
+D) Se pasa al formato todo en uno.
+ANS: B
+EXP: Si se desactiva la pantalla de bienvenida, la encuesta empieza directamente en la primera página (B).
+(A) No afecta a la activación. (C) La política de privacidad tiene su propio ajuste. (D) El formato de presentación se fija aparte; es en el formato todo en uno donde no hay pantalla de bienvenida separada.
+
+### 349
+Q: ¿Qué ofrece el ajuste «Los participantes pueden imprimir sus respuestas»?
+A) Un resumen imprimible al final de la encuesta.
+B) Un cuestionario queXML para escanear.
+C) La exportación a PDF de todas las respuestas.
+D) Un correo con las estadísticas públicas.
+ANS: A
+EXP: Es un ajuste de presentación que ofrece al final un resumen imprimible de las respuestas de esa persona (A).
+(B) queXML genera cuestionarios en papel desde la exportación. (C) Exportar todas las respuestas es tarea de administración. (D) Las estadísticas públicas se muestran mediante un enlace, no por correo.
+
+### 350
+Q: ¿Qué enseña el ajuste de presentación «Mostrar "Hay X preguntas en esta encuesta"»?
+A) Cuántas personas han respondido.
+B) El porcentaje recorrido.
+C) El número total de preguntas.
+D) Las preguntas que quedan sin contestar.
+ANS: C
+EXP: Este ajuste enseña el número total de preguntas de la encuesta (C).
+(A) El número de respuestas solo se ve en la administración. (B) El porcentaje recorrido lo indica la barra de progreso. (D) LimeSurvey no muestra una lista de preguntas pendientes con este ajuste; el índice permite saltar entre grupos.

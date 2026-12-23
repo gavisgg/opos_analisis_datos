@@ -1,0 +1,249 @@
+### 351
+Q: Con el registro público activado, ¿qué limitación tiene el formulario de registro?
+A) Solo pueden registrarse personas con cuenta en LDAP.
+B) Solo se admite un registro por dirección de correo.
+C) Solo se admite si la encuesta es abierta.
+D) Exige un código de acceso previo.
+ANS: B
+EXP: Quien no tiene código ve un formulario (nombre, apellidos, correo), se le añade a la lista y recibe por correo su enlace personal; solo se admite un registro por dirección (B).
+(A) No se exige LDAP. (C) El registro tiene sentido en encuestas con lista de participantes (cerradas): añade a la persona a esa lista. (D) Precisamente sirve a quien todavía no tiene código.
+
+### 352
+Q: ¿En qué formato se envían por defecto los correos a los participantes?
+A) En texto plano, sin posibilidad de cambiarlo.
+B) En PDF adjunto.
+C) En HTML, ajuste activado por defecto que puede cambiarse a texto plano.
+D) En formato queXML.
+ANS: C
+EXP: El ajuste «Usar formato HTML en los correos a los participantes» está activado por defecto; puede desactivarse para enviar texto plano (C).
+(A) El texto plano es la alternativa, no lo predeterminado, y sí se puede cambiar. (B) Los correos no se envían como PDF adjunto. (D) queXML es un formato de cuestionario en papel.
+
+### 353
+Q: ¿Qué guarda el ajuste «Marca de fecha» (Date stamp) en cada respuesta?
+A) Cuándo se inició, se modificó por última vez y se envió.
+B) Solo la fecha de nacimiento del participante.
+C) La fecha de caducidad de la encuesta.
+D) La fecha de la invitación.
+ANS: A
+EXP: La marca de fecha guarda cuándo se inició, se modificó por última vez y se envió cada respuesta; queda bloqueada al activar (A).
+(B) La fecha de nacimiento sería una respuesta a una pregunta. (C) La caducidad es un ajuste de publicación y acceso. (D) La fecha de invitación se guarda en la lista de participantes, no en la respuesta.
+
+### 354
+Q: ¿Qué registra el ajuste «Guardar tiempos» (Save timings) y qué ocurre con él al activar la encuesta?
+A) La hora del servidor; puede cambiarse siempre.
+B) El tiempo empleado en cada página y el total; queda bloqueado al activar.
+C) El tiempo entre la invitación y el recordatorio; se fija tras el primer envío.
+D) La duración de la sesión del administrador; solo con la encuesta inactiva.
+ANS: B
+EXP: Guardar tiempos registra el tiempo empleado en cada página y el total, y es uno de los ajustes que se bloquean al activar la encuesta (B).
+(A) No registra la hora del servidor y no puede cambiarse tras activar. (C) Los intervalos entre envíos se controlan en los recordatorios. (D) No mide la actividad del administrador.
+
+### 355
+Q: Se quiere que tres personas reciban la notificación básica cada vez que se envía una respuesta. ¿Cómo se indican sus direcciones?
+A) Separadas por punto y coma.
+B) Solo se admite una dirección.
+C) Como atributos de la lista de participantes.
+D) En la configuración de rebotes.
+ANS: A
+EXP: Las notificaciones básica y detallada al administrador se envían a las direcciones indicadas, separadas por punto y coma, cada vez que se envía una respuesta (A).
+(B) Se admiten varias direcciones. (C) Los atributos describen a los participantes, no a quién notificar. (D) La configuración de rebotes define el buzón de correos devueltos.
+
+### 356
+Q: En el ajuste de Google Analytics de una encuesta, ¿qué puede elegirse?
+A) Solo el código global, sin posibilidad de cambiarlo por encuesta.
+B) Ningún código; LimeSurvey no lo admite.
+C) Un código de seguimiento propio de la encuesta o el global.
+D) El código se fija al activar y queda bloqueado.
+ANS: C
+EXP: En Notificaciones y datos, Google Analytics permite usar un código de seguimiento propio de la encuesta o el global, y no se bloquea al activar (C).
+(A) Puede tener uno propio. (B) Sí lo admite. (D) No está entre los ajustes bloqueados.
+
+### 357
+Q: Al pulsar «Activar esta encuesta», ¿qué comprueba LimeSurvey en primer lugar?
+A) Que haya al menos cien participantes.
+B) Que se haya exportado un .lsa.
+C) Que la encuesta tenga fecha de caducidad.
+D) La consistencia de la encuesta: al menos una pregunta y códigos válidos y sin duplicar.
+ANS: D
+EXP: Al activar, LimeSurvey comprueba la consistencia de la encuesta (al menos una pregunta, códigos válidos y sin duplicar), pide confirmar los ajustes que se fijan, crea la tabla y ofrece elegir el modo de acceso (D).
+(A) No exige participantes: puede quedar abierta. (B) El .lsa solo puede exportarse con la encuesta ya activa. (C) La fecha de caducidad es opcional.
+
+### 358
+Q: En LimeSurvey 7, ¿cómo se llaman las tablas de respuestas y de tiempos de la encuesta con SID 482917?
+A) lime_survey_482917 y lime_survey_482917_timings.
+B) lime_old_survey_482917 y lime_old_tokens_482917.
+C) lime_tokens_482917 y lime_quota_482917.
+D) lime_responses_482917 y lime_timings_482917.
+ANS: D
+EXP: En la versión 7 las tablas se llaman lime_responses_<SID> y lime_timings_<SID> (D).
+(A) Son los nombres hasta la versión 6. (B) Los nombres con «old» corresponden a tablas archivadas al desactivar. (C) No son las tablas de respuestas y tiempos.
+
+### 359
+Q: ¿Qué ve un encuestado que abre el enlace de una encuesta caducada y qué ve si la encuesta se ha desactivado?
+A) Caducada: un mensaje de que ha caducado; desactivada: que no está disponible.
+B) En ambos casos, la encuesta en blanco para empezar de nuevo.
+C) Caducada: la pantalla de bienvenida; desactivada: sus respuestas.
+D) En ambos casos, un formulario de registro público.
+ANS: A
+EXP: Con la encuesta caducada, el encuestado ve un mensaje de que ha caducado; con la encuesta desactivada, ve que no está disponible (A).
+(B) En ninguno de los dos casos se puede responder. (C) No se muestra la bienvenida ni las respuestas. (D) El registro público solo actúa en encuestas activas y dentro de plazo.
+
+### 360
+Q: Al desactivar una encuesta con lista de participantes, ¿qué pasa con esa lista?
+A) Se borra definitivamente.
+B) Se envía a la base de datos central de participantes.
+C) Se archiva (lime_old_tokens_…) y puede restaurarse desde la pantalla de participantes.
+D) Se conserva visible, igual que al caducar.
+ANS: C
+EXP: Al desactivar, la lista de participantes se archiva en una tabla lime_old_tokens_…; al reactivar, los participantes se restauran desde su pantalla (C).
+(A) No se borra: se archiva. (B) La base central se alimenta copiando participantes, no por desactivación. (D) Conservarla visible es lo que ocurre al caducar.
+
+### 361
+Q: Una encuesta activa no tiene fecha de caducidad. ¿Hasta cuándo admite respuestas?
+A) Hasta 30 días después de la activación.
+B) Hasta que se agoten los usos restantes de todos los participantes.
+C) Sigue abierta hasta que se detenga.
+D) Hasta el final del año natural.
+ANS: C
+EXP: Sin fecha de caducidad la encuesta sigue abierta hasta que se detenga (caducándola o desactivándola) (C).
+(A) y (D) No hay plazos automáticos. (B) Los usos restantes limitan a cada participante, no a la encuesta, y en una encuesta abierta ni siquiera existen.
+
+### 362
+Q: ¿Qué les ocurre a los encuestados que tienen una respuesta a medias si el administrador desactiva la encuesta?
+A) Ya no pueden continuar.
+B) Pueden continuar con su enlace personal.
+C) Su respuesta se marca automáticamente como completa.
+D) Reciben un recordatorio para terminar.
+ANS: A
+EXP: El tema advierte que, al desactivar, las respuestas desaparecen de la pantalla (archivadas, no borradas) y los encuestados con respuestas a medias ya no pueden continuar (A).
+(B) La encuesta deja de estar disponible. (C) Una respuesta solo es completa si se pulsó «Enviar» en la última página. (D) No se envía ningún recordatorio automático.
+
+### 363
+Q: ¿En cuántas familias agrupa el editor clásico los tipos de pregunta?
+A) Tres: abiertas, cerradas y mixtas.
+B) Cinco: elección única, opción múltiple, matrices, texto y máscara.
+C) Diez, una por cada código numérico.
+D) Dos: obligatorias y opcionales.
+ANS: B
+EXP: El editor clásico agrupa los tipos en cinco familias: elección única, opción múltiple, matrices, texto y máscara (las de entrada predefinida: fecha, número, sí/no…) (B).
+(A) No es la clasificación de LimeSurvey. (C) Los códigos son de un carácter y no siempre numéricos (L, M, F…). (D) La obligatoriedad es un atributo, no una familia.
+
+### 364
+Q: ¿Dónde aparece el código interno de un carácter que identifica cada tipo de pregunta?
+A) Solo en la base de datos central de participantes.
+B) En la URL de la encuesta.
+C) En el código de acceso del participante.
+D) En el atributo .type, en los ficheros .lss y en el formato .txt.
+ANS: D
+EXP: Cada tipo se identifica con un código de un carácter, que aparece en el atributo .type, en los ficheros .lss y en el formato .txt (D).
+(A) La base central guarda personas. (B) La URL lleva el SID y parámetros, no el tipo. (C) El código de acceso es una clave individual.
+
+### 365
+Q: ¿Qué permite la lista desplegable, útil para listas largas como países o titulaciones?
+A) Marcar varias opciones a la vez.
+B) Agrupar las opciones por categorías.
+C) Generar una columna por opción.
+D) Escribir un comentario obligatorio.
+ANS: B
+EXP: La lista desplegable se usa para listas largas y sus opciones pueden agruparse por categorías; guarda una columna (B).
+(A) Marcar varias es propio de la opción múltiple. (C) Guarda una sola columna con el código. (D) El comentario es propio de la lista con comentario.
+
+### 366
+Q: Una batería Likert necesita 5 grados de acuerdo y además «No procede». ¿Qué tipo de matriz lo permite, por ser el más flexible?
+A) Matriz · F, cuya escala define quien diseña.
+B) Matriz (5 puntos) · A.
+C) Matriz (Sí/No/No sabe) · C.
+D) Matriz (Aumentar/Igual/Disminuir) · E.
+ANS: A
+EXP: En la matriz · F la escala la define quien diseña: es la más flexible, por ejemplo 5 grados de acuerdo y «No procede» (A).
+(B) La matriz de 5 puntos tiene la escala fija de 1 a 5. (C) La de Sí/No/No sabe guarda Y, N, U. (D) La de Aumentar/Igual/Disminuir guarda I, S, D.
+
+### 367
+Q: ¿Qué ajuste permite que una pregunta de texto corto valide números?
+A) El filtro de matriz.
+B) «Ocultar siempre esta pregunta».
+C) «Solo números».
+D) La escala de exportación a SPSS.
+ANS: C
+EXP: El texto corto (S) recoge una línea y, con el ajuste «solo números», valida números; es también la base del mapa (C).
+(A) El filtro de matriz muestra filas según otra pregunta. (B) Ocultar siempre impide mostrarla. (D) La escala de SPSS solo afecta a la exportación.
+
+### 368
+Q: Se quieren pedir el teléfono y el correo en una sola pregunta con campos rotulados. ¿Qué tipo se usa y cuántas columnas genera?
+A) Texto largo; una columna.
+B) Lista con comentario; dos columnas.
+C) Textos cortos múltiples; una columna por campo.
+D) Matriz de textos; filas × columnas.
+ANS: C
+EXP: Los textos cortos múltiples (Q) ofrecen varios campos rotulados (teléfono, correo…) y generan una columna por campo (C).
+(A) El texto largo es un único cuadro de comentarios. (B) La lista con comentario es una elección con un texto. (D) La matriz de textos tiene dos juegos de subpreguntas, filas y columnas; no es lo adecuado para dos campos.
+
+### 369
+Q: Para preguntar la edad, ¿por qué se recomienda la entrada numérica antes que el texto corto?
+A) Porque la entrada numérica es mejor si se va a calcular con el dato.
+B) Porque el texto corto no puede ser obligatorio.
+C) Porque la entrada numérica es la única que admite cuotas directamente.
+D) Porque el texto corto no se exporta a SPSS.
+ANS: A
+EXP: La entrada numérica (N) recoge un número y es mejor que el texto corto si se va a calcular con él (A).
+(B) El texto corto puede ser obligatorio. (C) Es al revés: las cuotas no admiten la entrada numérica salvo a través de una ecuación. (D) Todas las preguntas se exportan.
+
+### 370
+Q: ¿Cómo puede mostrarse una entrada numérica múltiple, por ejemplo para repartir porcentajes?
+A) Como una lista desplegable con categorías.
+B) Con deslizadores.
+C) Como un mapa.
+D) Como una pregunta de ranking.
+ANS: B
+EXP: La entrada numérica múltiple (K) recoge varios números, puede exigir una suma total y puede mostrarse con deslizadores (B).
+(A) La lista desplegable es de opción única. (C) El mapa se basa en el texto corto. (D) El ranking es otro tipo de pregunta, que ordena elementos.
+
+### 371
+Q: En una pregunta de subida de ficheros, ¿qué se puede fijar?
+A) El número, el tipo y el tamaño de los ficheros.
+B) Solo el nombre del fichero.
+C) La carpeta del ordenador del encuestado donde se guardará.
+D) Nada; acepta cualquier fichero sin límite.
+ANS: A
+EXP: En la subida de ficheros se fija el número, el tipo y el tamaño de los ficheros (A).
+(B) El nombre lo pone el encuestado. (C) Los ficheros quedan en el servidor (carpeta upload), no en el ordenador del encuestado. (D) Sí se limitan.
+
+### 372
+Q: ¿Qué cambia en una pregunta cerrada cuando se marca como obligatoria (sí)?
+A) Se añade la opción «No procede».
+B) Sus respuestas se cifran.
+C) Se duplica su columna en la tabla.
+D) No se avanza sin contestar y desaparece la opción «Sin respuesta».
+ANS: D
+EXP: Con «Obligatoria: sí» no se avanza sin contestar y desaparece la opción «Sin respuesta» (D).
+(A) «No procede» es una opción que define quien diseña la escala. (B) El cifrado es otro atributo, «Cifrada». (C) La obligatoriedad no cambia las columnas.
+
+### 373
+Q: ¿Por qué se recomienda no hacer obligatorias las preguntas delicadas?
+A) Porque las preguntas obligatorias no pueden tener condiciones.
+B) Porque se provocan abandonos o respuestas falsas.
+C) Porque LimeSurvey no permite exportarlas.
+D) Porque impiden activar la encuesta.
+ANS: B
+EXP: El tema aconseja no hacer obligatorias las preguntas delicadas, porque se provocan abandonos o respuestas falsas (B).
+(A) Una pregunta obligatoria puede tener condición; si no es relevante, no bloquea el avance. (C) Se exportan igual. (D) No impiden la activación.
+
+### 374
+Q: ¿Para qué sirven el prefijo y el sufijo de una pregunta numérica?
+A) Para añadir unidades como «€» u «horas» junto al campo.
+B) Para cambiar el código de la pregunta.
+C) Para fijar el mínimo y el máximo.
+D) Para precargar el valor desde la URL.
+ANS: A
+EXP: Entre los atributos de presentación están el prefijo y el sufijo («€», «horas»), junto al tamaño del campo, el número de columnas o el deslizador (A).
+(B) El código de la pregunta es un dato distinto. (C) El mínimo y el máximo son atributos de validación. (D) La precarga se hace con un parámetro de URL con el código de la pregunta.
+
+### 375
+Q: ¿Qué característica tiene el atributo «Valor por defecto» de una pregunta?
+A) Solo admite el valor «Y».
+B) Se aplica únicamente a preguntas ocultas.
+C) Es una respuesta preseleccionada que admite expresiones.
+D) Bloquea la pregunta para que no pueda modificarse.
+ANS: C
+EXP: El valor por defecto es una respuesta preseleccionada y admite expresiones (C).
+(A) Puede ser cualquier valor válido de la pregunta. (B) Se aplica a cualquier pregunta, visible u oculta. (D) La persona puede cambiar la respuesta preseleccionada.

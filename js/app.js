@@ -88,7 +88,7 @@
       <section class="rejilla tarjetas">
         <a class="tarjeta" href="#/simulacro"><span class="t-ico" aria-hidden="true">⏱</span><h2>Simulacro de examen</h2><p>Preguntas aleatorias de los 11 temas con el tiempo total del examen y cronómetro por pregunta.</p><span class="t-ir">Configurar →</span></a>
         <a class="tarjeta" href="#/practica"><span class="t-ico" aria-hidden="true">🎯</span><h2>Práctica por temas</h2><p>Elige uno o varios temas y el número de preguntas. Corrección inmediata con explicación.</p><span class="t-ir">Elegir temas →</span></a>
-        <a class="tarjeta" href="#/biblioteca"><span class="t-ico" aria-hidden="true">📚</span><h2>Temario en PDF</h2><p>Teoría, cuaderno de 300 ejercicios y soluciones razonadas de cada uno de los 11 temas.</p><span class="t-ir">Abrir biblioteca →</span></a>
+        <a class="tarjeta" href="#/biblioteca"><span class="t-ico" aria-hidden="true">📚</span><h2>Temario en PDF</h2><p>Teoría, cuaderno de 400 ejercicios y soluciones razonadas de cada uno de los 11 temas.</p><span class="t-ir">Abrir biblioteca →</span></a>
         <button class="tarjeta" type="button" data-acc="fallos" ${fallos.length ? '' : 'disabled'}><span class="t-ico" aria-hidden="true">🔁</span><h2>Repasar mis fallos</h2><p>${fallos.length ? `Tienes <b>${fallos.length}</b> preguntas falladas pendientes de acertar.` : 'Aquí aparecerán las preguntas que falles para repetirlas hasta acertarlas.'}</p><span class="t-ir">${fallos.length ? 'Empezar →' : 'Sin fallos pendientes'}</span></button>
       </section>
       <section class="rejilla dos">
@@ -128,7 +128,7 @@
     const pdf = (href, txt, cls) => `<span class="doc ${cls}"><a class="doc-ver" href="${href}" target="_blank" rel="noopener">${txt}</a><a class="doc-desc" href="${href}" download title="Descargar ${txt} (PDF)" aria-label="Descargar ${txt} (PDF)">⭳</a></span>`;
     app.innerHTML = `
       <h1>Temario</h1>
-      <p class="entrada">Los 11 temas del Annex IV. Cada tema tiene su PDF de <b>teoría</b>, un cuaderno de <b>300 ejercicios</b> tipo test y sus <b>soluciones razonadas</b>. Pulsa el nombre para verlo en el navegador o ⭳ para descargarlo.</p>
+      <p class="entrada">Los 11 temas del Annex IV. Cada tema tiene su PDF de <b>teoría</b>, un cuaderno de <b>400 ejercicios</b> tipo test y sus <b>soluciones razonadas</b>. Pulsa el nombre para verlo en el navegador o ⭳ para descargarlo.</p>
       <div class="temas">
         ${BANCO.temas.map(t => `
         <article class="tema">

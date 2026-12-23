@@ -3,9 +3,9 @@
 Material de estudio completo para la bolsa de trabajo de la Universitat de València, escala técnica media de
 planificación, análisis y evaluación, subescala de evaluación y análisis de datos:
 
-- **11 PDF de teoría** (`teoria/`), **11 cuadernos de 300 ejercicios** (`ejercicios/`) y **11 cuadernos de soluciones
+- **11 PDF de teoría** (`teoria/`), **11 cuadernos de 400 ejercicios** (`ejercicios/`) y **11 cuadernos de soluciones
   razonadas** (`soluciones/`).
-- **Banco de 3.300 preguntas** en `data/questions.json`.
+- **Banco de 4.400 preguntas** en `data/questions.json`.
 - **Aplicación web estática** (`index.html`, `css/`, `js/`) con biblioteca de PDF, simulacro de examen, práctica por
   temas, cronómetro por pregunta, corrección con la fórmula oficial e historial en `localStorage`.
 

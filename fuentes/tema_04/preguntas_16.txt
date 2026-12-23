@@ -1,0 +1,249 @@
+### 376
+Q: En la cuadrícula de una consulta, la columna «curso» tiene el criterio "2025-26" y la casilla Mostrar desmarcada. ¿Qué devuelve la consulta?
+A) Todos los cursos, porque al desmarcar Mostrar se anula el criterio.
+B) Solo los registros de 2025-26, aunque la columna «curso» no aparece en el resultado.
+C) Un error, porque no puede haber criterios en una columna oculta.
+D) Los registros de 2025-26, con la columna «curso» visible al final.
+ANS: B
+EXP: El tema lo advierte: desmarcar Mostrar oculta la columna, pero su criterio se sigue aplicando. La consulta filtra por 2025-26 y no muestra la columna (B).
+(A) El criterio no se anula: solo se oculta la columna. (C) Es perfectamente válido poner criterios en una columna que no se muestra. (D) Con Mostrar desmarcado la columna no aparece en el resultado.
+
+### 377
+Q: ¿Qué registros devuelve en Access el criterio Como "[!AB]*" sobre el campo «codigo»?
+A) Los que empiezan por A o por B.
+B) Los que contienen la cadena «!AB».
+C) Los que terminan en A o en B.
+D) Los que no empiezan ni por A ni por B.
+ANS: D
+EXP: Entre los comodines, [! ] representa un carácter que no esté en la lista, y * cualquier número de caracteres. Como "[!AB]*" devuelve los códigos cuyo primer carácter no es A ni B (D).
+(A) Eso lo hace Como "[AB]*", sin el signo de exclamación. (B) Los corchetes no buscan el texto literal «!AB», sino un carácter. (C) El asterisco va al final, así que la condición se aplica al primer carácter, no al último.
+
+### 378
+Q: ¿Qué vista de un informe de Access muestra el resultado página a página?
+A) Vista Informe.
+B) Vista Presentación.
+C) Vista Diseño.
+D) Vista preliminar.
+ANS: D
+EXP: El tema indica que un informe tiene cuatro vistas: Informe, Presentación, Diseño y Vista preliminar, que muestra el resultado página a página (D).
+(A) La vista Informe muestra los datos, pero no es la que el tema describe página a página. (B) La vista Presentación permite ver los datos y ajustar la mayoría de los aspectos del diseño. (C) La vista Diseño da control completo del diseño, sin mostrar los datos.
+
+### 379
+Q: En Access se escribe Como "Mat%" y la consulta no devuelve las asignaturas que empiezan por «Mat». ¿Por qué?
+A) Porque el % solo funciona con números.
+B) Porque en Access el comodín de varios caracteres es el signo #.
+C) Porque Access solo usa los comodines % y _ del SQL estándar si la base se configura con la sintaxis ANSI-92 o con el operador ALIKE.
+D) Porque los comodines solo funcionan con el signo igual.
+ANS: C
+EXP: En el SQL estándar los comodines son % (varios caracteres) y _ (uno). El tema indica que Access los usa solo si la base se configura con la sintaxis ANSI-92 o con el operador ALIKE; por defecto, el comodín de varios caracteres es * (C).
+(A) El problema no es el tipo de dato, sino el comodín. (B) # representa un dígito; el de varios caracteres es *. (D) Al contrario: los comodines funcionan con Como; con el signo igual se buscan literalmente.
+
+### 380
+Q: En la fila Criterios se escribe ="Mat*" en lugar de Como "Mat*". ¿Qué ocurre?
+A) Devuelve lo mismo, porque Access convierte el signo igual en Como.
+B) El asterisco se busca literalmente: solo coincidiría el texto «Mat*».
+C) Devuelve todas las asignaturas que contienen «Mat» en cualquier posición.
+D) Se produce un error de sintaxis.
+ANS: B
+EXP: Según el tema, los comodines funcionan con Como; con el signo igual, el asterisco se busca literalmente. ="Mat*" solo encontraría un valor que fuera exactamente «Mat*» (B).
+(A) Access no hace esa conversión. (C) Ni siquiera con Como "Mat*" se buscaría en cualquier posición: eso exigiría "*Mat*". (D) La expresión es válida; simplemente no actúa como comodín.
+
+### 381
+Q: Se quiere una consulta que pida al usuario un texto y devuelva las asignaturas que lo contienen en cualquier posición del nombre. ¿Qué criterio se escribe?
+A) [Texto que se busca].
+B) Como [Texto que se busca].
+C) ="*" & [Texto que se busca] & "*".
+D) Como "*" & [Texto que se busca] & "*".
+ANS: D
+EXP: El tema da exactamente esta combinación para pedir un parámetro que admita una parte del texto: Como "*" & [Texto que se busca] & "*" (D).
+(A) Un parámetro solo busca el valor exacto que se escribe. (B) Sin asteriscos, Como equivale a buscar el valor exacto. (C) Con el signo igual los asteriscos se buscan literalmente.
+
+### 382
+Q: En la versión en castellano de Access se escribe un campo calculado en la cuadrícula. ¿Cómo se escriben las funciones y sus argumentos, y cómo aparecen en la vista SQL?
+A) En la cuadrícula, traducidas y con punto y coma; en la vista SQL y en VBA, en inglés y con comas.
+B) En ambos sitios, en castellano y con punto y coma.
+C) En la cuadrícula, en inglés y con comas; en la vista SQL, traducidas y con punto y coma.
+D) En ambos sitios, en inglés y con comas.
+ANS: A
+EXP: El tema indica que, en la versión en castellano, las funciones se escriben traducidas y los argumentos se separan con punto y coma; en la vista SQL y en VBA, en inglés y con comas. Por eso SiInm(cond; a; b) se convierte en IIf(cond, a, b) (A).
+(B) La vista SQL no usa los nombres traducidos. (C) Invierte los dos casos. (D) La cuadrícula de la versión en castellano usa las funciones traducidas.
+
+### 383
+Q: ¿Qué devuelve AgregFecha("m"; 3; #15/01/2026#)?
+A) El número de meses entre dos fechas.
+B) La fecha 18/01/2026.
+C) La fecha 15/04/2026.
+D) El mes 3 de la fecha, marzo.
+ANS: C
+EXP: AgregFecha (DateAdd) devuelve una fecha desplazada: con "m" y 3, la fecha tres meses después. Tres meses después del 15/01/2026 es el 15/04/2026 (C).
+(A) Contar los intervalos entre dos fechas es lo que hace DifFecha (DateDiff). (B) Sumaría tres días, que exigiría el intervalo "d". (D) Para obtener el mes de una fecha se usa la función Mes.
+
+### 384
+Q: ¿Qué devuelve Longitud("Álgebra") y cuál es su nombre en inglés?
+A) 8, y se llama Left.
+B) 7, y se llama Len.
+C) «Álg», y se llama Mid.
+D) 7, y se llama DLookup.
+ANS: B
+EXP: Longitud (Len) devuelve el número de caracteres de un texto. «Álgebra» tiene 7 caracteres: Á-l-g-e-b-r-a (B).
+(A) La palabra no tiene 8 caracteres, y Left (Izq) devuelve una parte del texto por la izquierda. (C) Devolver una parte del texto es propio de Izq, Der o Medio (Mid). (D) DLookup es DBúsq, que busca un valor en otra tabla.
+
+### 385
+Q: En una consulta sobre RESPUESTA se quiere mostrar el nombre de la titulación, guardado en otra tabla que no forma parte de la consulta. ¿Qué función del tema lo permite?
+A) DBúsq(campo; tabla; criterio), DLookup en inglés.
+B) Nz(campo; valor).
+C) SiInm(cond; a; b).
+D) DifFecha("d"; f1; f2).
+ANS: A
+EXP: En la tabla de funciones del tema, DBúsq(campo; tabla; criterio), DLookup en inglés, devuelve un valor de otra tabla (A).
+(B) Nz sustituye un nulo por el valor indicado. (C) SiInm devuelve un valor u otro según una condición. (D) DifFecha cuenta los intervalos entre dos fechas.
+
+### 386
+Q: Con la tabla T_RESP del tema, una consulta de totales agrupa por asignatura; «curso» lleva «Dónde» con el criterio "2025-26" y «satisfaccion», «Promedio» con el criterio >3. Si en 2025-26 los promedios son Estadística 4,5, Álgebra 3 y Cálculo 5, ¿cuántas filas devuelve?
+A) Tres: las tres asignaturas.
+B) Una: solo Cálculo.
+C) Cuatro, una por cada respuesta mayor que 3.
+D) Dos: Estadística y Cálculo.
+ANS: D
+EXP: «Dónde» filtra los registros antes de agrupar (WHERE): quedan los de 2025-26. El criterio en la columna con función filtra los grupos después de agrupar (HAVING): pasan los promedios mayores que 3, es decir, Estadística (4,5) y Cálculo (5). Álgebra, con 3 justo, no cumple >3 (D).
+(A) Serían tres con el criterio >=3, que es el ejemplo del tema; aquí el criterio es estrictamente mayor. (B) Estadística también supera 3. (C) El criterio de un total se aplica a los grupos, no a cada respuesta.
+
+### 387
+Q: Una consulta de datos anexados rechaza algunos registros. ¿Cuál de estos motivos NO está entre los cuatro que Access indica en su mensaje?
+A) Errores de conversión de tipo.
+B) Infracciones de clave.
+C) Campos con formato distinto en la tabla de destino.
+D) Infracciones de reglas de validación.
+ANS: C
+EXP: El tema enumera los cuatro motivos por los que una consulta de datos anexados puede rechazar registros: errores de conversión de tipo, infracciones de clave, infracciones de bloqueo e infracciones de reglas de validación. Un formato distinto no es motivo de rechazo, porque el formato solo decide cómo se ve el dato (C).
+(A), (B) y (D) Son tres de los cuatro motivos; el que falta en la lista de opciones es el de las infracciones de bloqueo.
+
+### 388
+Q: ¿Qué diferencia hay entre las propiedades Valores únicos y Registros únicos de una consulta de Access?
+A) Valores únicos elimina nulos y Registros únicos elimina duplicados.
+B) Valores únicos (DISTINCT) elimina duplicados según los campos mostrados; Registros únicos (DISTINCTROW) tiene en cuenta el registro completo.
+C) Son la misma propiedad con dos nombres.
+D) Valores únicos devuelve los n primeros registros y Registros únicos, los n últimos.
+ANS: B
+EXP: El tema lo define así: Valores únicos (DISTINCT) elimina duplicados teniendo en cuenta los campos mostrados; Registros únicos (DISTINCTROW) tiene en cuenta el registro completo (B).
+(A) Ninguna de las dos se dedica a eliminar nulos. (C) Se diferencian en qué campos comparan. (D) Devolver los primeros n registros es la propiedad Valores superiores (TOP n).
+
+### 389
+Q: En la consulta de referencias cruzadas del tema (filas: asignatura; columnas: curso; valor: promedio), la celda Cálculo / 2024-25 aparece vacía. ¿Por qué, y qué más caracteriza al resultado?
+A) Cálculo no tiene respuestas en 2024-25, así que el valor es nulo; y el resultado es de solo lectura.
+B) Cálculo tiene una respuesta 0 en 2024-25; y el resultado puede editarse.
+C) Es un error de la consulta, que debe repetirse con Nz; y el resultado puede editarse.
+D) Las consultas de referencias cruzadas no calculan promedios; y el resultado es de solo lectura.
+ANS: A
+EXP: En T_RESP, Cálculo solo tiene una respuesta, de 2025-26, así que en la columna 2024-25 su valor es nulo. Además, el tema indica que el resultado de una referencias cruzadas es de solo lectura: no se puede editar (A).
+(B) No hay ninguna respuesta de Cálculo en 2024-25, y el resultado no se puede editar. (C) No es un error: no hay datos que promediar. (D) El valor de una referencias cruzadas usa una función de agregado, y el ejemplo del tema es precisamente Avg (promedio).
+
+### 390
+Q: Un formulario de TITULACION contiene un subformulario con sus asignaturas. ¿Con qué propiedades se enlazan ambos?
+A) Origen del registro y Origen del control.
+B) Origen de la fila y Columna dependiente.
+C) Limitar a la lista y Valor predeterminado.
+D) Vincular campos principales y Vincular campos secundarios.
+ANS: D
+EXP: El subformulario representa una relación de uno a varios: el principal muestra el lado «uno» y el subformulario, el lado «varios». Según el tema, se enlazan con las propiedades Vincular campos principales y Vincular campos secundarios (D).
+(A) Origen del registro indica la tabla o consulta de un formulario, y Origen del control, el campo de un control. (B) Son propiedades del cuadro combinado o de lista. (C) Limitar a la lista es del cuadro combinado, y Valor predeterminado, de un campo.
+
+### 391
+Q: Un cuadro combinado muestra el nombre de cada departamento, pero en la tabla debe guardarse su código. ¿Qué propiedad indica cuál de sus columnas se guarda?
+A) Origen de la fila.
+B) Limitar a la lista.
+C) Columna dependiente.
+D) Origen del registro.
+ANS: C
+EXP: El tema explica que la Columna dependiente indica cuál de las columnas del cuadro combinado se guarda: es habitual mostrar el nombre y guardar el código (C).
+(A) Origen de la fila indica qué opciones muestra la lista, no cuál de sus columnas se guarda. (B) Limitar a la lista decide si se aceptan valores que no están en ella. (D) Origen del registro es una propiedad del formulario o informe, no del cuadro combinado.
+
+### 392
+Q: En un cuadro combinado de titulaciones se pone la propiedad Limitar a la lista en Sí. ¿Qué efecto tiene?
+A) El cuadro muestra siempre varias filas y admite selección múltiple.
+B) Solo acepta valores que ya existen en la lista.
+C) Guarda el código en lugar del nombre.
+D) Impide que el campo quede vacío.
+ANS: B
+EXP: Con Limitar a la lista en Sí, el cuadro combinado solo acepta valores existentes (B).
+(A) Mostrar siempre varias filas y admitir selección múltiple es propio del cuadro de lista, no del combinado. (C) Qué columna se guarda lo decide la Columna dependiente. (D) Que el campo no quede vacío depende de la propiedad Requerido del campo.
+
+### 393
+Q: En la sección Detalle de un informe agrupado se coloca un cuadro de texto con =1 y la propiedad Suma continua en «Sobre el grupo». ¿Qué muestra?
+A) Numera los registros, empezando de nuevo en 1 en cada grupo.
+B) Muestra un 1 en todos los registros.
+C) Numera todos los registros del informe sin reiniciar nunca.
+D) Cuenta los grupos del informe.
+ANS: A
+EXP: Según el tema, un cuadro de texto con =1 y Suma continua numera los registros, y la suma continua puede acumular Sobre el grupo (empieza de cero en cada uno) o Sobre todo. Con «Sobre el grupo», la numeración vuelve a empezar en cada grupo (A).
+(B) Sin suma continua se vería un 1 en cada registro, pero la propiedad acumula los valores. (C) Eso ocurriría con «Sobre todo». (D) El cuadro está en el Detalle y acumula registros, no grupos.
+
+### 394
+Q: Se copia un formulario cuyo botón ejecuta una macro incrustada en su evento Al hacer clic. ¿Qué ocurre con la macro?
+A) Se queda en el formulario original y el botón copiado deja de funcionar.
+B) Aparece como un objeto nuevo en el panel de navegación.
+C) Se convierte en una macro de datos asociada a la tabla.
+D) Se copia con el formulario, porque forma parte de él y no aparece en el panel de navegación.
+ANS: D
+EXP: La tabla de tipos de macros del tema dice que la macro incrustada está dentro de un evento de un formulario, informe o control, no aparece en el panel y forma parte del objeto y se copia con él (D).
+(A) Como forma parte del objeto, la copia la lleva consigo. (B) Las incrustadas no aparecen en el panel de navegación; las que sí aparecen son las independientes. (C) Las macros de datos se asocian a los eventos de una tabla, no a un botón.
+
+### 395
+Q: ¿Qué consultas puede ejecutar la acción de macro EjecutarSQL?
+A) Cualquier consulta, incluidas las de selección.
+B) Solo las de selección y las de referencias cruzadas.
+C) Solo las de acción o las de definición de datos.
+D) Solo las de paso a través.
+ANS: C
+EXP: Entre las acciones frecuentes de las macros, el tema cita EjecutarSQL e indica entre paréntesis: solo consultas de acción o de definición de datos (C).
+(A) No ejecuta consultas de selección. (B) Las de selección y referencias cruzadas son justo las que no admite. (D) La restricción que da el tema no se refiere a las de paso a través, sino a las de acción y definición de datos.
+
+### 396
+Q: En VBA, ¿qué diferencia hay entre un procedimiento Sub y un procedimiento Function?
+A) Sub solo puede estar en módulos de clase y Function solo en módulos estándar.
+B) Sub ejecuta acciones; Function devuelve un valor y puede usarse en una consulta.
+C) Sub devuelve un valor y Function solo ejecuta acciones.
+D) No hay diferencia: son dos nombres para lo mismo.
+ANS: B
+EXP: El tema distingue: un procedimiento Sub ejecuta acciones; un procedimiento Function devuelve un valor y puede usarse en una consulta, como la función Nivel del ejemplo (B).
+(A) El tipo de procedimiento no depende del tipo de módulo. (C) Invierte los papeles. (D) Se diferencian en que Function devuelve un valor.
+
+### 397
+Q: Con la función Nivel del tema (Nulo → «Sin datos»; media ≥ 4 → «Alto»; media ≥ 3 → «Medio»; en otro caso, «Bajo»), ¿qué devuelven Nivel(3,5) y Nivel(Nulo)?
+A) «Alto» y «Bajo».
+B) «Bajo» y «Sin datos».
+C) «Medio» y «Bajo».
+D) «Medio» y «Sin datos».
+ANS: D
+EXP: La función comprueba primero si la media es nula (IsNull): Nivel(Nulo) devuelve «Sin datos». Para 3,5, no es nula ni llega a 4, pero sí es ≥ 3: devuelve «Medio» (D).
+(A) 3,5 no alcanza 4, y el nulo se trata antes que las comparaciones. (B) 3,5 cumple ≥ 3, así que no es «Bajo». (C) El nulo no cae en «Bajo»: la primera rama lo convierte en «Sin datos».
+
+### 398
+Q: Se vincula desde Access una hoja de Excel que mantiene otro servicio. ¿Qué afirmación es correcta?
+A) La hoja vinculada es de solo lectura desde Access, aunque los cambios hechos en Excel se ven.
+B) Los datos se copian dentro de Access y los cambios posteriores en Excel no se reflejan.
+C) Desde Access se pueden modificar los datos y la estructura de la hoja.
+D) Ocupa en el archivo de Access tanto como si se hubiera importado.
+ANS: A
+EXP: Al vincular, los datos siguen en su origen y Access guarda solo la conexión, de modo que los cambios posteriores se ven. El tema añade que las hojas de Excel vinculadas son de solo lectura desde Access (A).
+(B) Describe la importación, no la vinculación. (C) Las hojas de Excel vinculadas son de solo lectura, y en general la estructura de lo vinculado no se cambia desde Access. (D) Vincular apenas ocupa espacio, porque solo se guarda la conexión.
+
+### 399
+Q: ¿Qué opción de bloqueo de registros de Access bloquea un registro mientras alguien lo está editando, y qué estrategia sigue?
+A) Sin bloquear, estrategia optimista.
+B) Todos los registros, estrategia optimista.
+C) Registro modificado, estrategia pesimista.
+D) Sin bloquear, estrategia pesimista.
+ANS: C
+EXP: En la tabla de opciones de bloqueo, Registro modificado bloquea el registro mientras alguien lo edita: es la estrategia pesimista (C).
+(A) Sin bloquear deja editar a todos y avisa al guardar si hay conflicto: es la optimista, pero no bloquea nada. (B) Todos los registros bloquea todos los registros del objeto mientras está abierto, la opción más restrictiva. (D) Sin bloquear no es pesimista: no bloquea nada.
+
+### 400
+Q: Una base se configura con las Opciones de inicio para ocultar el panel de navegación y abrir un formulario al iniciar. ¿Protege eso los datos?
+A) Sí: sin el panel de navegación nadie puede llegar a las tablas.
+B) No: es comodidad, no seguridad real, porque se salta con la tecla Mayús.
+C) Sí, siempre que el archivo esté en formato .accdb.
+D) Sí, porque equivale a cifrar la base con contraseña.
+ANS: B
+EXP: El tema es claro: las Opciones de inicio (ocultar el panel de navegación y abrir un formulario al iniciar) son comodidad, no seguridad real, porque se saltan con la tecla Mayús (B).
+(A) Basta con mantener pulsada Mayús al abrir para saltárselas. (C) El formato no cambia nada: siguen siendo solo opciones de comodidad. (D) Cifrar con contraseña protege el archivo completo; ocultar el panel no cifra nada.

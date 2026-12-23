@@ -1,0 +1,249 @@
+### 301
+Q: Una unidad propone encargar una encuesta muy cara para obtener un dato cuyo uso en la decisión aportaría mucho menos de lo que cuesta. ¿Qué cualidad exigible a la información se incumpliría?
+A) La oportunidad, porque el dato llegaría tarde a la decisión.
+B) Un coste de obtención inferior a su valor.
+C) La completitud, porque faltaría algún dato necesario.
+D) La concisión, porque la información sería excesiva.
+ANS: B
+EXP: Entre las cualidades de la información útil el tema cita, junto a la exactitud, la completitud, la oportunidad o la relevancia, un coste de obtención inferior a su valor: si obtenerla cuesta más de lo que aporta, no compensa (B).
+(A) La oportunidad se refiere a que la información llegue a tiempo para decidir; el enunciado habla de coste, no de plazo. (C) La completitud exige que no falte nada necesario, y aquí no falta ningún dato. (D) La concisión evita el exceso de información, que no es el problema descrito.
+
+### 302
+Q: ¿Qué sistemas de información apoyan a los profesionales que crean conocimiento, como ingenieros, analistas o investigadores?
+A) Los TPS, sistemas de procesamiento de transacciones.
+B) Los CRM, de gestión de la relación con clientes.
+C) Los ERP, de planificación de recursos empresariales.
+D) Los KWS, sistemas de trabajo del conocimiento.
+ANS: D
+EXP: Los KWS (Knowledge Work Systems, sistemas de trabajo del conocimiento) apoyan a los profesionales que crean conocimiento: ingenieros, analistas o investigadores (D).
+(A) Los TPS registran las operaciones rutinarias del nivel operativo, como la matrícula. (B) El CRM se dedica a la gestión de la relación con clientes. (C) El ERP integra con una base de datos única todas las áreas de gestión de la organización; no es un apoyo específico al trabajo del conocimiento.
+
+### 303
+Q: Durante el plazo de matrícula el servidor de la base de datos queda fuera de servicio y nadie puede consultar los expedientes, aunque ningún dato se ha alterado ni ha llegado a manos ajenas. ¿Qué dimensión de la seguridad ha fallado?
+A) La disponibilidad.
+B) La confidencialidad.
+C) La integridad.
+D) La autenticación.
+ANS: A
+EXP: El tema distingue tres dimensiones de la seguridad: confidencialidad (solo accede quien debe), integridad (solo modifica quien debe) y disponibilidad (los datos están accesibles cuando se necesitan). Que nadie pueda acceder a datos intactos es un fallo de disponibilidad (A).
+(B) La confidencialidad fallaría si alguien no autorizado accediera a los expedientes, y el enunciado lo descarta. (C) La integridad, como dimensión de la seguridad, fallaría si alguien modificara datos sin deber hacerlo. (D) La autenticación no es una de las tres dimensiones, sino un mecanismo (contraseña, certificado).
+
+### 304
+Q: En el control de acceso discrecional (DAC), ¿cómo se gestionan los permisos?
+A) Asignando a datos y usuarios niveles de clasificación que el sistema compara automáticamente.
+B) Mediante disparadores que se ejecutan al insertar, modificar o borrar.
+C) Con privilegios sobre objetos que se conceden con GRANT y se retiran con REVOKE, normalmente agrupados en roles.
+D) Cifrando los datos almacenados y las comunicaciones.
+ANS: C
+EXP: Según el tema, la autorización puede ser discrecional (DAC), mediante privilegios sobre objetos que se conceden con GRANT y se retiran con REVOKE, normalmente agrupados en roles, u obligatoria (MAC) (C).
+(A) Los niveles de clasificación de datos y usuarios definen el control de acceso obligatorio (MAC), no el discrecional. (B) Los disparadores son un mecanismo de integridad, no de autorización. (D) El cifrado es otro mecanismo de seguridad, distinto de la concesión de privilegios.
+
+### 305
+Q: Tras detectar un cambio sospechoso de calificaciones, se quiere saber qué usuario lo hizo y cuándo. ¿Qué mecanismo de seguridad lo permite?
+A) Las vistas, que ocultan filas o columnas.
+B) El control de acceso obligatorio (MAC).
+C) La auditoría.
+D) La restricción de dominio CHECK.
+ANS: C
+EXP: Entre los mecanismos de seguridad, el tema define la auditoría como el registro de quién hace qué y cuándo: es lo que permite reconstruir quién modificó las calificaciones y en qué momento (C).
+(A) Las vistas ocultan filas o columnas a determinados usuarios, pero no registran lo que hacen. (B) El MAC asigna permisos por niveles de clasificación; impide accesos, no los registra. (D) CHECK es una restricción de integridad de dominio que limita los valores admitidos.
+
+### 306
+Q: En la tabla PROFESOR se quiere impedir que dos filas tengan el mismo correo institucional, aunque el correo no sea la clave primaria. ¿Qué restricción de integridad se declara?
+A) UNIQUE, restricción de unicidad.
+B) NOT NULL, restricción de obligatoriedad.
+C) FOREIGN KEY, restricción referencial.
+D) CHECK, restricción de dominio.
+ANS: A
+EXP: El tema enumera las restricciones que el SGBD comprueba en cada actualización: de dominio (CHECK), de obligatoriedad (NOT NULL), de unicidad (UNIQUE), de entidad (PRIMARY KEY) y referencial (FOREIGN KEY). Impedir valores repetidos en una columna que no es la clave es la de unicidad (A).
+(B) NOT NULL obliga a que el campo tenga valor, pero no impide repetirlo. (C) FOREIGN KEY obliga a que el valor exista en otra tabla. (D) CHECK limita los valores admitidos con una condición, pero no compara una fila con las demás.
+
+### 307
+Q: ¿Qué caracteriza a la arquitectura centralizada (o de una capa)?
+A) El servidor guarda los datos y los clientes ejecutan la interfaz y la lógica de la aplicación.
+B) Un servidor de aplicaciones se intercala entre el navegador y el servidor de datos.
+C) La base de datos se reparte entre varios nodos que se presentan como una sola.
+D) Todo reside en un ordenador central (mainframe), al que se accede desde terminales sin capacidad de proceso.
+ANS: D
+EXP: En la arquitectura centralizada, todo (SGBD, datos y aplicaciones) reside en un único ordenador central (mainframe), al que se accede desde terminales sin capacidad de proceso, los llamados terminales «tontos» (D).
+(A) Describe la arquitectura cliente-servidor de dos capas. (B) Describe la de tres capas, con un servidor de aplicaciones intermedio. (C) Describe una base de datos distribuida, con transparencia de distribución.
+
+### 308
+Q: En la arquitectura cliente-servidor de dos capas, ¿qué papel desempeña cada parte en la comunicación?
+A) El servidor inicia la comunicación (parte activa) y el cliente espera sus órdenes (parte pasiva).
+B) El cliente inicia la comunicación (parte activa) y el servidor espera peticiones y responde (parte pasiva).
+C) Ambos son activos: cada uno envía peticiones SQL al otro cuando lo necesita.
+D) El cliente guarda los datos y el servidor ejecuta la interfaz de usuario.
+ANS: B
+EXP: El tema lo dice así: el cliente inicia la comunicación (parte activa); el servidor espera peticiones y responde (parte pasiva). El servidor ejecuta el SGBD y guarda los datos, y los clientes envían peticiones SQL por la red (B).
+(A) Invierte los papeles: no es el servidor quien inicia la comunicación. (C) Las peticiones van del cliente al servidor; el servidor no envía peticiones al cliente. (D) También invierte los papeles: los datos están en el servidor y la interfaz en el cliente.
+
+### 309
+Q: Una aplicación escrita en Java debe conectarse a un servidor de bases de datos. ¿Qué interfaz estándar cita el tema para ese lenguaje?
+A) JDBC.
+B) DAO.
+C) OQL.
+D) ODMG.
+ANS: A
+EXP: En la arquitectura cliente-servidor, el cliente se conecta mediante una interfaz estándar como ODBC (Open Database Connectivity) o JDBC, que es la de Java (A).
+(B) DAO es una biblioteca de Access para recorrer datos desde VBA, no la interfaz de Java. (C) OQL es el lenguaje de consulta de las bases de datos orientadas a objetos. (D) ODMG es el estándar de esas bases de datos orientadas a objetos, no una interfaz de conexión.
+
+### 310
+Q: Sobre los datos de una base de datos distribuida, ¿qué afirmación recoge el tema?
+A) Deben estar siempre completos y sin copias en un único nodo, que hace de servidor central.
+B) Solo pueden repartirse por columnas, nunca por filas.
+C) Pueden estar fragmentados, horizontal o verticalmente, y replicados, aunque se presentan al usuario como una sola base.
+D) Cada nodo debe usar obligatoriamente un SGBD distinto.
+ANS: C
+EXP: En la arquitectura distribuida la base de datos está repartida entre varios nodos, cada uno con su SGBD, pero se presenta al usuario como una sola (transparencia de distribución); los datos pueden estar fragmentados (horizontal o verticalmente) y replicados (C).
+(A) Concentrar todo en un único nodo contradice la propia idea de base distribuida. (B) El tema admite tanto la fragmentación horizontal como la vertical. (D) Si todos los nodos usan el mismo SGBD el sistema es homogéneo; usar SGBD distintos (heterogéneo) es posible, no obligatorio.
+
+### 311
+Q: Una base de datos distribuida cuyos nodos utilizan todos el mismo SGBD se clasifica como:
+A) Heterogénea.
+B) Centralizada.
+C) Monousuario.
+D) Homogénea.
+ANS: D
+EXP: Por el número de sitios, el tema distingue los SGBD centralizados (datos en un solo lugar) y los distribuidos, que son homogéneos si todos los nodos usan el mismo SGBD, o heterogéneos en caso contrario (D).
+(A) Heterogénea es la distribuida cuyos nodos usan SGBD distintos. (B) Centralizada es la que tiene los datos en un solo lugar, no repartidos en nodos. (C) Monousuario es una clasificación por el número de usuarios, no por el de sitios.
+
+### 312
+Q: Según la clasificación de los SGBD por su tamaño, ¿cuál de estos grupos reúne solo SGBD de escritorio?
+A) Oracle, SQL Server y PostgreSQL.
+B) Access, LibreOffice Base y SQLite.
+C) MongoDB, Cassandra y Redis.
+D) IMS, CODASYL y Access.
+ANS: B
+EXP: Por su tamaño, el tema distingue los SGBD de escritorio (Access, LibreOffice Base, SQLite) de los corporativos o de servidor (B).
+(A) Oracle, SQL Server y PostgreSQL son SGBD de servidor, propios de entornos corporativos. (C) Son sistemas NoSQL, no los ejemplos de escritorio que da el tema. (D) IMS es el sistema jerárquico de IBM y CODASYL es el grupo que normalizó el modelo en red, no un SGBD de escritorio.
+
+### 313
+Q: Una técnica de evaluación escribe sus propias consultas en SQL o con QBE para obtener los datos que necesita, sin desarrollar aplicaciones. ¿Qué tipo de usuario final es?
+A) Sofisticado o casual.
+B) Paramétrico o normal (naive).
+C) Especializado.
+D) Administrador de la base de datos.
+ANS: A
+EXP: Entre los usuarios finales el tema distingue los paramétricos (usan formularios y programas ya hechos), los sofisticados o casuales, que escriben sus propias consultas (SQL, QBE), y los especializados (A).
+(B) El paramétrico se limita a formularios y programas ya hechos, sin conocer la estructura. (C) El especializado desarrolla aplicaciones no tradicionales. (D) El administrador no es un usuario final: gestiona la base de datos.
+
+### 314
+Q: ¿Qué usuarios finales, según el tema, desarrollan aplicaciones no tradicionales?
+A) Los paramétricos.
+B) Los sofisticados.
+C) Los especializados.
+D) Los casuales.
+ANS: C
+EXP: Los usuarios finales se clasifican en paramétricos o normales (usan formularios ya hechos), sofisticados o casuales (escriben sus propias consultas) y especializados, que desarrollan aplicaciones no tradicionales (C).
+(A) Los paramétricos usan formularios y programas ya hechos, sin conocer la estructura de la base. (B) y (D) Sofisticado y casual son dos nombres del mismo tipo de usuario, el que escribe sus propias consultas en SQL o QBE.
+
+### 315
+Q: Un SGBD detecta un ciclo en el grafo de esperas entre dos transacciones. ¿Qué hace para resolver el interbloqueo?
+A) Confirma las dos transacciones a la vez.
+B) Aborta una de ellas, la «víctima».
+C) Convierte los bloqueos exclusivos en compartidos.
+D) Espera indefinidamente a que una de ellas libere sus bloqueos.
+ANS: B
+EXP: El tema explica que el SGBD resuelve el interbloqueo detectándolo (grafo de esperas con un ciclo) y abortando una de las transacciones, la «víctima»; también puede prevenirlo o usar tiempos de espera máximos (B).
+(A) Ninguna de las dos puede avanzar, así que no pueden confirmarse. (C) Cambiar el tipo de bloqueo no es una de las soluciones que da el tema y rompería el control de concurrencia. (D) Esperar indefinidamente es justo el problema: en el interbloqueo ninguna transacción avanza por sí sola.
+
+### 316
+Q: Se rompe el disco del servidor y se pierde lo almacenado. ¿Cómo se recupera la base de datos?
+A) Deshaciendo con el diario las transacciones confirmadas.
+B) Basta con reiniciar el servidor, porque el disco no se pierde nunca.
+C) Rehaciendo solo los cambios desde el último punto de control, sin necesidad de copias.
+D) Restaurando la última copia de seguridad y rehaciendo con el diario las transacciones confirmadas desde entonces.
+ANS: D
+EXP: Es un fallo del soporte. El tema indica que, si se ha perdido el disco, se restaura la última copia de seguridad y se rehacen con el diario las transacciones confirmadas desde entonces (D).
+(A) Las transacciones confirmadas no se deshacen: se rehacen para no perder lo confirmado. (B) Reiniciar basta para recuperar memoria en un fallo del sistema, pero aquí lo perdido es el propio disco. (C) Sin la copia de seguridad no hay de dónde partir: el punto de control sirve para acotar la revisión del diario tras una caída del sistema.
+
+### 317
+Q: Una transacción se interrumpe por un error lógico en sus datos. ¿Qué tipo de fallo es, según la clasificación del tema?
+A) Fallo de la transacción.
+B) Fallo del sistema.
+C) Fallo del soporte.
+D) Fallo de la red.
+ANS: A
+EXP: El tema clasifica los fallos en fallos de la transacción (error lógico, interbloqueo), del sistema (caída del servidor o corte de luz: se pierde la memoria principal, pero no el disco) y del soporte (rotura del disco). Un error lógico es un fallo de la transacción (A).
+(B) El fallo del sistema es la caída del servidor o el corte de luz. (C) El fallo del soporte es la rotura del disco. (D) El fallo de la red no figura en la clasificación del tema.
+
+### 318
+Q: En el modelo jerárquico, cuyo representante es IMS de IBM, ¿cuál de estos es uno de sus inconvenientes?
+A) Un hijo puede tener varios padres, lo que complica las búsquedas.
+B) No admite relaciones 1:N entre registros.
+C) El acceso tiene que empezar siempre por la raíz.
+D) Exige usar SQL para recorrer el árbol.
+ANS: C
+EXP: El modelo jerárquico organiza los segmentos en árbol, con relaciones padre-hijo 1:N, y el nodo sin padre es la raíz. Sus inconvenientes: no representa de forma natural las N:M, el acceso tiene que empezar siempre por la raíz y borrar un padre borra a sus hijos (C).
+(A) Al contrario: cada hijo tiene un único padre; los varios padres son propios del modelo en red. (B) Precisamente se basa en relaciones padre-hijo de tipo 1:N. (D) Sus lenguajes son procedimentales; SQL es el lenguaje declarativo del modelo relacional.
+
+### 319
+Q: ¿Qué estándar y qué lenguaje de consulta se asocian a las bases de datos orientadas a objetos?
+A) CODASYL y DML de red.
+B) SQL:1999 y PL/SQL.
+C) ANSI/SPARC y QBE.
+D) ODMG y OQL.
+ANS: D
+EXP: Las bases de datos orientadas a objetos (años ochenta y noventa) tienen como estándar ODMG y como lenguaje OQL; almacenan objetos con atributos y métodos, organizados en clases con herencia y con identidad de objeto (D).
+(A) CODASYL es el grupo que normalizó el modelo en red. (B) SQL:1999 incorporó a SQL los rasgos objeto-relacionales, que es otra cosa: el modelo objeto-relacional, no el de objetos puro. (C) ANSI/SPARC es la arquitectura de tres niveles y QBE es la consulta por ejemplo.
+
+### 320
+Q: Apache Cassandra y HBase son, según el tema, ejemplos de bases de datos NoSQL de tipo:
+A) Clave-valor.
+B) De columnas (o de familias de columnas).
+C) Documental.
+D) De grafos.
+ANS: B
+EXP: En la clasificación NoSQL del tema, las bases de columnas (o de familias de columnas) almacenan los datos por columnas, cada fila puede tener columnas distintas, y sus ejemplos son Apache Cassandra y HBase (B).
+(A) Los ejemplos de clave-valor son Redis y Amazon DynamoDB. (C) El ejemplo documental es MongoDB. (D) Las de grafos guardan nodos y aristas con propiedades.
+
+### 321
+Q: Sobre el modelo entidad-relación de Chen, ¿qué afirmación es correcta?
+A) Se propuso en 1970 y es un modelo lógico implementado por los «SGBD entidad-relación».
+B) Lo propuso Codd junto con el modelo relacional.
+C) Se propuso en 1976 y es un modelo conceptual: no existen «SGBD entidad-relación».
+D) Es un modelo físico que describe ficheros e índices.
+ANS: C
+EXP: El modelo entidad-relación fue propuesto por Peter P. Chen en 1976. Es un modelo conceptual, no lógico: el tema recalca que no existen «SGBD entidad-relación» y que el modelo no depende de ningún SGBD (C).
+(A) 1970 es el año del modelo relacional de Codd, y el E/R no es un modelo lógico. (B) El autor del E/R es Chen, no Codd. (D) El E/R describe la realidad con entidades, atributos y relaciones, no ficheros ni índices.
+
+### 322
+Q: Sobre la relación débil (o de dependencia) que une una entidad débil con su entidad fuerte, ¿qué afirmación es correcta?
+A) Es siempre de tipo 1:N (o 1:1) y la participación de la entidad débil es total.
+B) Es siempre de tipo N:M y la participación de la débil es parcial.
+C) Puede tener cualquier cardinalidad y la débil puede no participar.
+D) Es siempre 1:1, porque cada débil depende de una sola fuerte y viceversa.
+ANS: A
+EXP: El tema lo dice expresamente: la relación débil o de dependencia es siempre de tipo 1:N (o 1:1) y la participación de la débil es total, porque si desaparece la ocurrencia de la fuerte desaparecen las de la débil (A).
+(B) No puede ser N:M ni la débil participar de forma parcial: no existe sin su fuerte. (C) La débil siempre participa, y la cardinalidad está limitada a 1:N o 1:1. (D) Lo habitual es 1:N: una fuerte tiene varias débiles, como una asignatura con varios grupos.
+
+### 323
+Q: En la notación de Chen, ¿cómo se marca el discriminante (clave parcial) de una entidad débil?
+A) Con una elipse doble.
+B) Con una elipse discontinua.
+C) Con un rombo doble.
+D) Con un subrayado discontinuo.
+ANS: D
+EXP: En la notación de Chen la entidad débil se dibuja con rectángulo doble, la relación identificadora con rombo doble y el discriminante con subrayado discontinuo (D).
+(A) La elipse doble representa un atributo multivaluado. (B) La elipse discontinua representa un atributo derivado. (C) El rombo doble es la relación identificadora, no el discriminante.
+
+### 324
+Q: En el E/R extendido, ¿qué expresan las «relaciones exclusivas»?
+A) Que una relación solo puede tener atributos propios si es N:M.
+B) Que una ocurrencia participa en una relación o en otra, pero no en ambas.
+C) Que una ocurrencia del supertipo pertenece como máximo a un subtipo.
+D) Que una relación se trata como una entidad de nivel superior.
+ANS: B
+EXP: Además de la generalización y la agregación, el tema cita como extensiones las relaciones exclusivas (una ocurrencia participa en una relación o en otra, pero no en ambas) y la categoría o tipo unión (B).
+(A) Nada tiene que ver con los atributos de las relaciones. (C) Describe la jerarquía exclusiva o disjunta, que es una propiedad de la generalización, no de las relaciones exclusivas. (D) Describe la agregación.
+
+### 325
+Q: ¿Qué otros nombres recibe la notación de pata de gallo (crow's foot)?
+A) Notación de Martin o de ingeniería de la información.
+B) Notación de Chen o de rombos.
+C) Notación UML o de clases.
+D) Notación CODASYL o de conjuntos.
+ANS: A
+EXP: El tema presenta la notación de pata de gallo (crow's foot) como «también llamada de Martin o de ingeniería de la información», muy habitual en las herramientas de diseño (A).
+(B) La notación de Chen es la original, con rectángulos, rombos y elipses; en la de pata de gallo no hay rombos. (C) Los diagramas de clases UML son otro modelo, de tipo orientado a objetos. (D) CODASYL normalizó el modelo en red, con sus conjuntos propietario-miembro; no es una notación E/R.

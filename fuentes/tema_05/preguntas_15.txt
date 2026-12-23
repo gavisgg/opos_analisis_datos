@@ -1,0 +1,249 @@
+### 351
+Q: En Access se necesita contar cuántos estudiantes distintos tienen matrícula. ¿Cómo se hace, según el tema?
+A) Contando sobre una subconsulta con SELECT DISTINCT, porque Access no admite COUNT(DISTINCT …).
+B) Con COUNT(DISTINCT nia), igual que en el estándar.
+C) Con COUNT(*) OVER (PARTITION BY nia).
+D) Con TRUNCATE y después COUNT(*).
+ANS: A
+EXP: Entre las particularidades del SQL de Access, el tema señala que no admite COUNT(DISTINCT …): se cuenta sobre una subconsulta con SELECT DISTINCT (A).
+(B) Es la forma estándar, pero Access no la admite. (C) Access no tiene funciones de ventana. (D) Access no tiene TRUNCATE y, además, vaciar la tabla no sirve para contar.
+
+### 352
+Q: La tabla cruzada de Access TRANSFORM Avg(r.valor) … PIVOT r.item se reescribe en SQL estándar con AVG(CASE WHEN r.item = 1 THEN r.valor END) AS item_1 y AVG(CASE WHEN r.item = 2 THEN r.valor END) AS item_2, agrupando por asignatura. Las respuestas de MAT101 son: ítem 1, 4 y 5; ítem 2, 3 y nulo. ¿Qué fila sale para MAT101?
+A) item_1 = 4,5 e item_2 = 1,5.
+B) item_1 = 2,25 e item_2 = 1,5.
+C) item_1 = 4,5 e item_2 = 3,0.
+D) item_1 = 9 e item_2 = 3.
+ANS: C
+EXP: El CASE sin ELSE devuelve nulo para las filas del otro ítem, y AVG ignora los nulos. Ítem 1: (4 + 5)/2 = 4,5. Ítem 2: solo cuenta el 3, porque la respuesta en blanco es nula: 3,0. Coincide con la fila MAT101 del resultado del tema (C).
+(A) Dividir el ítem 2 entre dos contaría el nulo como cero. (B) Dividir entre cuatro mezclaría las filas de los dos ítems. (D) Son sumas, no medias.
+
+### 353
+Q: ¿Por qué el tema desaconseja usar SELECT * en las aplicaciones?
+A) Porque no es sintaxis estándar.
+B) Porque impide usar índices en el WHERE.
+C) Porque devuelve las filas en orden aleatorio.
+D) Porque transfiere datos innecesarios y se rompe cuando cambia la tabla; pedir solo las columnas necesarias es también minimización de datos.
+ANS: D
+EXP: Entre las buenas prácticas, el tema indica que no hay que usar SELECT * en aplicaciones: transfiere datos innecesarios y se rompe cuando cambia la tabla; pedir solo las columnas necesarias es también minimización de datos (D).
+(A) El asterisco es estándar: devuelve todas las columnas en su orden de definición. (B) Lo que impide usar un índice es, por ejemplo, aplicar una función a la columna indexada. (C) El orden depende de ORDER BY, no del asterisco.
+
+### 354
+Q: Dos consultas que se apilan no pueden tener filas en común. ¿Qué operador recomienda el tema y por qué?
+A) UNION, porque elimina los duplicados.
+B) UNION ALL, porque evita el trabajo de eliminar duplicados.
+C) INTERSECT, porque es el más rápido.
+D) EXCEPT, porque conserva todas las filas.
+ANS: B
+EXP: Entre las buenas prácticas de rendimiento: UNION ALL en lugar de UNION si no puede haber duplicados o no importan, porque evita el trabajo de eliminarlos (B).
+(A) UNION haría un trabajo de eliminación inútil si no hay duplicados. (C) INTERSECT devuelve solo las filas comunes, que aquí no existen. (D) EXCEPT devuelve las de la primera consulta que no están en la segunda.
+
+### 355
+Q: Frente a la inyección SQL, ¿cuál de estas medidas NO la evita, según el tema?
+A) Cifrar las comunicaciones o usar una contraseña robusta.
+B) Usar consultas parametrizadas.
+C) Validar las entradas (tipo, longitud y valores permitidos).
+D) No mostrar al usuario los mensajes de error internos del gestor.
+ANS: A
+EXP: El tema lo advierte: el cifrado de las comunicaciones o una contraseña robusta no evitan este ataque, porque la sentencia maliciosa la ejecuta la propia aplicación, ya autenticada (A).
+(B) Las consultas parametrizadas son la primera defensa: los valores viajan aparte y se tratan como datos. (C) La validación de entradas es otra de las defensas citadas. (D) No mostrar los errores internos también figura entre las defensas.
+
+### 356
+Q: ¿Qué medida de mínimo privilegio cita el tema como defensa frente a la inyección SQL?
+A) Que todos los usuarios de la aplicación compartan la misma contraseña.
+B) Que la aplicación se conecte como administrador para evitar errores de permisos.
+C) Que la cuenta de la aplicación no pueda borrar tablas.
+D) Que se use SELECT * para no tener que conceder permisos por columnas.
+ANS: C
+EXP: Entre las defensas, por orden de importancia, el tema cita el mínimo privilegio: la cuenta de la aplicación no debe poder borrar tablas (C).
+(A) Compartir contraseñas no limita los privilegios y no figura entre las defensas. (B) Conectarse como administrador es lo contrario del mínimo privilegio. (D) SELECT * se desaconseja en las aplicaciones.
+
+### 357
+Q: En la base de ejemplo, ¿cuántas filas devuelve SELECT * FROM estudiante WHERE email IS NULL OR id_tit IS NULL?
+A) 1.
+B) 2.
+C) 7.
+D) 3.
+ANS: D
+EXP: No tienen correo Núria Vives (1003) y Quim Ferrer (1006); no tiene titulación Rosa Navarro (1007). Con OR basta una de las dos condiciones: 3 filas (D).
+(A) Solo contaría a Rosa, olvidando a quienes no tienen correo. (B) Solo contaría a quienes no tienen correo. (C) IS NULL da verdadero o falso y filtra con normalidad; no devuelve todas las filas.
+
+### 358
+Q: En la base de ejemplo, ¿qué devuelve SELECT departamento, COUNT(*) FROM profesor GROUP BY departamento HAVING COUNT(*) > 1?
+A) Una fila: Estadística, 3.
+B) Dos filas: Estadística, 3 y Psicología, 2.
+C) Tres filas, una por departamento.
+D) Un error, porque HAVING no admite COUNT(*).
+ANS: B
+EXP: Por departamento hay: Estadística, 3 (Ana Ferrer, Lluís Soler y Jordi Vidal); Psicología, 2 (Marta Gil y Carla Mora); Derecho Civil, 1 (Pau Ribes). HAVING descarta el grupo con un solo profesor: quedan dos filas (B).
+(A) Psicología también tiene más de uno. (C) Derecho Civil, con 1, no cumple COUNT(*) > 1. (D) HAVING filtra grupos y admite funciones de agregación.
+
+### 359
+Q: En la base de ejemplo, ¿qué devuelve SELECT SUM(creditos) FROM asignatura WHERE id_tit = 3?
+A) 7,5.
+B) 15,0.
+C) 2.
+D) 9,0.
+ANS: B
+EXP: La titulación 3 (Grado en Derecho) tiene DER101, con 9,0 créditos, y DER102, con 6,0. La suma es 15,0 (B).
+(A) Es la media de los dos valores, no la suma. (C) Es el número de asignaturas, lo que daría COUNT(*). (D) Solo cuenta los créditos de DER101.
+
+### 360
+Q: Las respuestas al ítem 2 son 3, NULL, 4, 4, NULL y 2. ¿Qué devuelve SELECT AVG(valor) FROM respuesta WHERE item = 2?
+A) 2,17.
+B) 3,5.
+C) 3,25.
+D) 13.
+ANS: C
+EXP: AVG ignora los nulos: suma los cuatro valores válidos (3 + 4 + 4 + 2 = 13) y divide entre 4: 3,25 (C).
+(A) Es 13/6: dividir entre todas las filas equivale a SUM(valor)/COUNT(*), no a AVG. (B) No corresponde a ningún cálculo correcto sobre esos datos. (D) Es la suma, SUM(valor).
+
+### 361
+Q: En la base de ejemplo, ¿qué devuelve SELECT id_enc FROM encuesta EXCEPT SELECT id_enc FROM respuesta?
+A) Las encuestas 1, 2, 3 y 4.
+B) Ninguna fila, porque las dos tablas tienen la columna id_enc.
+C) Las 13 respuestas que no son encuestas.
+D) La encuesta 5, que no tiene respuestas.
+ANS: D
+EXP: EXCEPT devuelve las filas de la primera consulta que no están en la segunda, sin duplicados. Las encuestas son 1 a 5, y en respuesta aparecen 1, 2, 3 y 4; queda la encuesta 5, en borrador y sin respuestas (D).
+(A) Son justo las que sí están en respuesta, lo que daría INTERSECT. (B) Tener columnas con el mismo nombre no impide la operación; lo que se comparan son los valores. (C) EXCEPT devuelve filas de la primera consulta, la de encuesta.
+
+### 362
+Q: En la base de ejemplo, ¿cuántas filas devuelve SELECT cod FROM asignatura WHERE id_prof IN (SELECT id_prof FROM profesor WHERE departamento = 'Estadística')?
+A) 2.
+B) 3.
+C) 4.
+D) 7.
+ANS: B
+EXP: Los profesores de Estadística son el 1, el 2 y el 6. Coordinan MAT101 (profesor 2), MAT102 (1) y MCD101 (1); el 6 no coordina ninguna. Salen 3 filas (B).
+(A) Olvida que la profesora 1 coordina dos asignaturas. (C) Ninguna otra asignatura tiene un profesor de Estadística. (D) IN filtra las asignaturas; no devuelve todas.
+
+### 363
+Q: En la base de ejemplo, ¿cuántas filas devuelve SELECT nombre FROM estudiante WHERE f_nac BETWEEN '2004-01-01' AND '2004-12-31'?
+A) 1.
+B) 2.
+C) 3.
+D) 0.
+ANS: B
+EXP: Nacieron en 2004 Laura Pons (2004-03-15) y Paula Martí (2004-09-30). BETWEEN incluye los dos extremos: 2 filas (B).
+(A) Olvida a una de las dos estudiantes. (C) Núria Vives nació en 2005 y Marc Soler en 2003: no están en el intervalo. (D) Las fechas en formato año-mes-día se comparan con normalidad.
+
+### 364
+Q: ¿Qué devuelve SELECT COUNT(CASE WHEN estado = 'cerrada' THEN 1 END) FROM encuesta en la base de ejemplo?
+A) 5, porque COUNT cuenta todas las filas.
+B) 0, porque el CASE no tiene ELSE.
+C) 3, porque el CASE sin ELSE da nulo en las encuestas no cerradas y COUNT ignora los nulos.
+D) Un error, porque COUNT no admite expresiones CASE.
+ANS: C
+EXP: Hay tres encuestas cerradas (1, 2 y 3). Para ellas el CASE devuelve 1; para las otras dos, al no haber ELSE, devuelve NULL. COUNT(expresión) solo cuenta los valores no nulos: 3 (C).
+(A) Eso haría COUNT(*), que cuenta filas. (B) La falta de ELSE solo afecta a las filas que no cumplen la condición. (D) Una función de agregación admite cualquier expresión, también un CASE.
+
+### 365
+Q: En la base de ejemplo, ¿qué devuelve SELECT MAX(f_nac) FROM estudiante?
+A) 2001-05-12, la fecha de la persona de más edad.
+B) Un error, porque MAX solo admite números.
+C) El número 7.
+D) 2005-01-20, la fecha más reciente, la de Núria Vives.
+ANS: D
+EXP: MAX admite también fechas y devuelve la mayor, es decir, la más reciente: 2005-01-20, de Núria Vives, la estudiante más joven (D).
+(A) 2001-05-12 (Quim Ferrer) es la fecha mínima, la que daría MIN. (B) MIN, MAX y COUNT admiten también cadenas y fechas; SUM y AVG solo números. (C) 7 es el número de estudiantes, lo que daría COUNT(*).
+
+### 366
+Q: En la base de ejemplo, ¿qué devuelve SELECT nombre FROM profesor p WHERE EXISTS (SELECT 1 FROM profesor x WHERE x.id_jefe = p.id_prof)?
+A) Los profesores que tienen jefe: Lluís Soler, Carla Mora y Jordi Vidal.
+B) Los profesores que son jefes de alguien: Ana Ferrer y Marta Gil.
+C) Todos los profesores, porque SELECT 1 siempre devuelve una fila.
+D) Ninguno, porque una tabla no puede consultarse a sí misma.
+ANS: B
+EXP: La subconsulta, correlacionada, busca profesores cuyo id_jefe sea el del profesor exterior. Son jefes Ana Ferrer (de Lluís Soler y Jordi Vidal) y Marta Gil (de Carla Mora) (B).
+(A) Serían los que tienen id_jefe no nulo, otra pregunta distinta. (C) EXISTS solo es verdadero si la subconsulta devuelve alguna fila, y SELECT 1 no cambia eso. (D) Con alias distintos, una tabla puede usarse dentro de su propia subconsulta.
+
+### 367
+Q: Las respuestas de la encuesta 3 son 5, 5, 4 y NULL. ¿Qué devuelve SUM(valor) OVER (PARTITION BY id_enc) en sus filas?
+A) 14 en cada una de las cuatro filas.
+B) Una sola fila con 14.
+C) 5, 10, 14 y 14, acumulando.
+D) NULL en las cuatro filas, porque hay un nulo.
+ANS: A
+EXP: La función de ventana calcula la suma de la partición sin agrupar: conserva todas las filas y pone en cada una el total de su encuesta. SUM ignora el nulo: 5 + 5 + 4 = 14, repetido en las cuatro filas (A).
+(B) Una sola fila por encuesta es lo que daría GROUP BY. (C) El acumulado exigiría ORDER BY dentro del OVER. (D) Las funciones de agregación, también en ventana, ignoran los nulos.
+
+### 368
+Q: Se aplica NTILE(2) OVER (ORDER BY nia) a los 7 estudiantes. ¿Cómo quedan los grupos?
+A) Dos grupos de 3,5 filas.
+B) Siete grupos de una fila.
+C) Un grupo de 4 filas y otro de 3.
+D) Un grupo de 7 filas y otro vacío.
+ANS: C
+EXP: NTILE(n) reparte las filas en n grupos de tamaño lo más parecido posible. Siete filas en dos grupos solo pueden quedar en 4 y 3 (C).
+(A) Una fila no puede partirse. (B) Siete grupos los daría NTILE(7). (D) Dejar un grupo vacío no es el reparto más parecido posible.
+
+### 369
+Q: Las respuestas de la encuesta 1, por id_resp, valen 4, 5, 3 y NULL. ¿Qué devuelve SUM(valor) OVER (ORDER BY id_resp)?
+A) 4, 9, 12 y NULL.
+B) 12 en las cuatro filas.
+C) 4, 5, 3 y NULL.
+D) 4, 9, 12 y 12.
+ANS: D
+EXP: Con un agregado y ORDER BY en el OVER se obtiene un acumulado. Fila a fila: 4; 4 + 5 = 9; 9 + 3 = 12; y en la última, SUM ignora el nulo, así que el acumulado sigue en 12 (D).
+(A) El nulo no anula la suma de las filas anteriores: SUM ignora los nulos. (B) El total en todas las filas se obtendría sin ORDER BY en el OVER. (C) Son los valores originales, sin acumular.
+
+### 370
+Q: En la base de ejemplo, ¿cuántas filas devuelve SELECT nia FROM estudiante WHERE COALESCE(email, 'sin correo') = 'sin correo'?
+A) 0, porque COALESCE no puede usarse en el WHERE.
+B) 2.
+C) 7.
+D) 1.
+ANS: B
+EXP: COALESCE devuelve el primer argumento no nulo. Para Núria Vives (1003) y Quim Ferrer (1006), que no tienen correo, devuelve 'sin correo'; para los demás, su correo. Cumplen la igualdad 2 filas (B).
+(A) COALESCE es una expresión escalar y puede usarse en el WHERE. (C) Los estudiantes con correo devuelven su dirección, que no es 'sin correo'. (D) Son dos los estudiantes sin correo.
+
+### 371
+Q: En la base de ejemplo hay 5 encuestas, una en borrador. ¿Qué devuelve SELECT COUNT(NULLIF(estado, 'borrador')) FROM encuesta?
+A) NULL.
+B) 5.
+C) 1.
+D) 4.
+ANS: D
+EXP: NULLIF(a, b) devuelve NULL si a = b, y a en otro caso. Para la encuesta en borrador da NULL; para las otras cuatro, su estado. COUNT(expresión) no cuenta el nulo: 4 (D).
+(B) Es COUNT(*), que cuenta todas las filas. (C) Sería contar solo las encuestas en borrador. (A) COUNT nunca devuelve NULL: como mínimo, 0.
+
+### 372
+Q: ¿Cuántas filas devuelve SELECT SUBSTRING(cod FROM 1 FOR 3), COUNT(*) FROM asignatura GROUP BY SUBSTRING(cod FROM 1 FOR 3)?
+A) 7, una por asignatura.
+B) 3.
+C) 4: DER, MAT, MCD y PSI.
+D) 1.
+ANS: C
+EXP: SUBSTRING(cod FROM 1 FOR 3) toma los tres primeros caracteres del código: MAT (MAT101, MAT102), PSI (PSI101, PSI102), DER (DER101, DER102) y MCD (MCD101). Se forma un grupo por cada prefijo distinto: 4 filas (C).
+(A) Se agrupa por el prefijo, no por el código completo. (B) Olvida el prefijo MCD de Minería de Datos. (D) Una sola fila saldría sin GROUP BY.
+
+### 373
+Q: En la base de ejemplo, PSI101 la cursan 1001, 1003 y 1004, y PSI102, 1003 y 1004. ¿Cuántas filas devuelve la intersección de los nia de ambas asignaturas?
+A) 5.
+B) 3.
+C) 1.
+D) 2.
+ANS: D
+EXP: INTERSECT devuelve las filas que están en las dos consultas: 1003 (Núria Vives) y 1004 (Òscar Blasco). Son 2 filas (D).
+(A) Sería UNION ALL: 3 + 2 filas. (B) Sería UNION, que elimina los repetidos: 1001, 1003 y 1004. (C) Sería EXCEPT en el sentido de PSI101 menos PSI102: solo 1001.
+
+### 374
+Q: Las 5 encuestas tienen en total 13 respuestas, y la encuesta 5 no tiene ninguna. ¿Cuántas filas devuelve SELECT * FROM encuesta e LEFT JOIN respuesta r ON r.id_enc = e.id_enc?
+A) 13.
+B) 14.
+C) 18.
+D) 65.
+ANS: B
+EXP: LEFT JOIN devuelve las parejas (P) más las filas de la izquierda sin pareja (I). Las 13 respuestas emparejan con su encuesta, y la encuesta 5 aparece una vez con nulos: 13 + 1 = 14 (B).
+(A) Es el INNER JOIN, que pierde la encuesta sin respuestas. (C) Suma las filas de las dos tablas, lo que no corresponde a ninguna combinación. (D) Es el producto cartesiano, 5 · 13.
+
+### 375
+Q: Las encuestas cerradas (1, 2 y 3) tienen respuestas válidas que suman 35, con 9 valores no nulos y 2 nulos. ¿Qué devuelve SELECT AVG(r.valor) FROM encuesta e JOIN respuesta r ON r.id_enc = e.id_enc WHERE e.estado = 'cerrada'?
+A) Aproximadamente 3,89.
+B) Aproximadamente 3,18.
+C) 35.
+D) 11.
+ANS: A
+EXP: La combinación y el WHERE dejan las 11 respuestas de las encuestas cerradas. AVG ignora los 2 nulos: 35 / 9 ≈ 3,89 (A).
+(B) Es 35/11: dividir también entre los nulos equivaldría a SUM/COUNT(*). (C) Es la suma, no la media. (D) Es el número de filas, lo que daría COUNT(*).
