@@ -234,6 +234,10 @@ input[type=number] { font: inherit; font-size: 1.1rem; font-variant-numeric: tab
 .preg caption { caption-side: top; text-align: left; padding: .1rem 0 .25rem; font: 600 .85rem ui-monospace, Consolas, monospace; color: var(--marca); }
 .enun table + table { margin-top: .9rem; }
 .preg svg { max-width: 100%; height: auto; background: #fff; border-radius: 8px; }
+.graf { margin: .8rem 0; }
+.graf svg { display: block; max-width: 100%; height: auto; background: #fff; border-radius: 8px; }
+.graf-par { display: flex; flex-wrap: wrap; gap: .6rem; }
+.graf-par svg { max-width: calc(50% - .3rem); min-width: 220px; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 
 .ex-botones { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }

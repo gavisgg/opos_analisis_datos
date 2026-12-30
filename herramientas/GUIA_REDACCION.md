@@ -115,6 +115,10 @@ EXP: Explicación. Párrafos separados por línea en blanco.
      seguido de una línea en blanco y `<ol><li>…</li></ol>` con cada paso. Verifica el resultado con código.
   3. `<ul><li><b>A:</b> …</li>…</ul>` con **exactamente las tres letras incorrectas, en orden**, y el motivo de cada
      una en una frase (el error típico que lleva a ella).
+  En preguntas de gráficos o de resultados que se entienden mejor dibujados (cajas, histogramas, sectores, curva
+  normal, Lorenz, regresión, sedimentación…), añade entre los bloques 2 y 3 un gráfico SVG en una sola línea:
+  `<div class="graf"><svg viewBox="…" width="…" …>…</svg></div>` (fondo blanco, sin líneas en blanco dentro). Para dos
+  gráficos lado a lado, `<div class="graf graf-par">` con los dos `<svg>`.
   Solo datos que estén en la teoría del tema; si un distractor menciona algo que no está, descártalo sin añadir datos
   nuevos («no figura en…», «no es el artículo que…»). Mínimo 120 caracteres.
 - **Todo lo que se pregunta debe estar explicado en tu teoría.** Si una pregunta necesita un dato que no está, añádelo a la teoría.
