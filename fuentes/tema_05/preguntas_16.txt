@@ -38,7 +38,7 @@ EXP: <b>Teoría.</b> <i>CHECK rechaza solo si la condición es falsa</i>. Si es 
 <ul><li><b>A:</b> CHECK rechaza las condiciones falsas, no las desconocidas.</li><li><b>B:</b> la columna sí se menciona.</li><li><b>C:</b> el valor no se convierte en nulo.</li></ul>
 
 ### 379
-Q: Se ejecuta UPDATE asignatura SET id_prof = (SELECT id_prof FROM profesor WHERE nombre = 'Jordi Vidal') WHERE cod = 'DER102'. Antes, Jordi Vidal (profesor 6) era el único profesor sin asignaturas y DER102 no tenía profesor. ¿Cuántos profesores quedan sin asignaturas?
+Q: Se ejecuta UPDATE asignatura SET id_prof = (SELECT id_prof FROM profesor WHERE nombre = 'Jordi Vidal') WHERE cod = 'DER102'. Antes, Jordi Vidal (profesor 6) era el único profesor sin asignaturas y DER102 no tenía profesor. ¿Cuántos profesores quedan sin asignaturas?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>
 A) 1.
 B) 0.
 C) 2.
@@ -66,7 +66,7 @@ EXP: <b>Teoría.</b> Una subconsulta <i>correlacionada</i> se evalúa para cada 
 <ul><li><b>A:</b> son las que superan la media general.</li><li><b>B:</b> no corresponde.</li><li><b>D:</b> son todas las notas no nulas.</li></ul>
 
 ### 381
-Q: Las notas de MAT101 son 8,5 y 4,0, sin nulos. ¿Cuántas matrículas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT101')?
+Q: Las notas de MAT101 son 8,5 y 4,0, sin nulos. ¿Cuántas matrículas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT101')?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 3: incluye el 8,5.
 B) 8: las mayores que 4,0.
 C) 0.
@@ -79,7 +79,7 @@ EXP: <b>Teoría.</b> Si la lista no está vacía ni contiene nulos, x &gt; ALL (
 <ul><li><b>A:</b> 8,5 no es mayor que 8,5.</li><li><b>B:</b> es &gt; ANY, mayor que el mínimo.</li><li><b>C:</b> la lista es normal y sí hay notas que cumplen.</li></ul>
 
 ### 382
-Q: Las notas de MAT102 son 7,0 y NULL. ¿Cuántas filas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT102')?
+Q: Las notas de MAT102 son 7,0 y NULL. ¿Cuántas filas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT102')?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 4: las mayores que 7,0.
 B) 10: todas las notas no nulas.
 C) 1: la nota 9,5.
@@ -105,7 +105,7 @@ EXP: <b>Teoría.</b> CASE devuelve el resultado de la <i>primera condición verd
 <ul><li><b>A:</b> incluye las de Notable y Sobresaliente.</li><li><b>C:</b> no corresponde a ningún tramo.</li><li><b>D:</b> son los suspensos.</li></ul>
 
 ### 384
-Q: Las notas de PSI101 son 9,5, 9,0 y 5,0. ¿Qué devuelve SELECT ROUND(AVG(nota), 1) FROM matricula WHERE cod = 'PSI101'?
+Q: Las notas de PSI101 son 9,5, 9,0 y 5,0. ¿Qué devuelve SELECT ROUND(AVG(nota), 1) FROM matricula WHERE cod = 'PSI101'?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 7,83.
 B) 23,5.
 C) 7,8.
@@ -118,7 +118,7 @@ EXP: <b>Teoría.</b> <i>ROUND(x, d)</i> redondea x a d decimales. El tema usa RO
 <ul><li><b>A:</b> es el redondeo a 2 decimales.</li><li><b>B:</b> es la suma.</li><li><b>D:</b> es el redondeo a 0 decimales.</li></ul>
 
 ### 385
-Q: Se calcula ROW_NUMBER() OVER (PARTITION BY id_tit ORDER BY f_nac) sobre los estudiantes. En la titulación 3 están Paula Martí (2004-09-30) y Quim Ferrer (2001-05-12). ¿Quién recibe el número 1?
+Q: Se calcula ROW_NUMBER() OVER (PARTITION BY id_tit ORDER BY f_nac) sobre los estudiantes. En la titulación 3 están Paula Martí (2004-09-30) y Quim Ferrer (2001-05-12). ¿Quién recibe el número 1?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>
 A) Quim Ferrer, porque es la fecha más antigua de su partición.
 B) Paula Martí, porque aparece antes en la tabla.
 C) Los dos, porque ROW_NUMBER repite números.
@@ -159,7 +159,7 @@ EXP: <b>Teoría.</b> Las combinaciones se encadenan: para unir 3 tablas hacen fa
 <ul><li><b>A:</b> solo cuenta PSI101.</li><li><b>C:</b> solo cuenta PSI102.</li><li><b>D:</b> no hay más matrículas de Psicología.</li></ul>
 
 ### 388
-Q: ¿Cuántas filas devuelve la autocombinación FROM profesor p JOIN profesor q ON p.departamento = q.departamento AND p.id_prof < q.id_prof? (Estadística: profesores 1, 2 y 6; Psicología: 3 y 5; Derecho Civil: 4.)
+Q: ¿Cuántas filas devuelve la autocombinación FROM profesor p JOIN profesor q ON p.departamento = q.departamento AND p.id_prof < q.id_prof? (Estadística: profesores 1, 2 y 6; Psicología: 3 y 5; Derecho Civil: 4.)<table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>
 A) 8.
 B) 9.
 C) 4.
@@ -172,7 +172,7 @@ EXP: <b>Teoría.</b> En una autocombinación para formar <i>parejas</i>, la cond
 <ul><li><b>A:</b> sería con &lt;&gt;, cada pareja dos veces.</li><li><b>B:</b> no corresponde.</li><li><b>D:</b> olvida Psicología.</li></ul>
 
 ### 389
-Q: Se define WITH media_asig AS (SELECT cod, AVG(nota) AS media FROM matricula GROUP BY cod) y se cuentan las filas con media < (SELECT AVG(media) FROM media_asig). Las medias son 5,5; 6,0; 6,25; 7,0; 7,83 y 6,5, y su media es 6,51. ¿Cuántas cumplen la condición?
+Q: Se define WITH media_asig AS (SELECT cod, AVG(nota) AS media FROM matricula GROUP BY cod) y se cuentan las filas con media < (SELECT AVG(media) FROM media_asig). Las medias son 5,5; 6,0; 6,25; 7,0; 7,83 y 6,5, y su media es 6,51. ¿Cuántas cumplen la condición?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 6.
 B) 2.
 C) 4.
@@ -211,7 +211,7 @@ EXP: <b>Teoría.</b> INSERT … SELECT copia el resultado de una consulta, sin V
 <ul><li><b>A:</b> las asignaturas con encuesta no pasan el filtro.</li><li><b>C:</b> el SELECT parte de asignatura.</li><li><b>D:</b> INSERT sí admite SELECT.</li></ul>
 
 ### 392
-Q: Se ejecuta ALTER TABLE encuesta ADD COLUMN canal VARCHAR(10) DEFAULT 'web' sobre la tabla, que ya tiene 5 filas. ¿Qué valor toma canal en esas filas?
+Q: Se ejecuta ALTER TABLE encuesta ADD COLUMN canal VARCHAR(10) DEFAULT 'web' sobre la tabla, que ya tiene 5 filas. ¿Qué valor toma canal en esas filas?<table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table>
 A) NULL en todas.
 B) La sentencia falla, porque la tabla tiene filas.
 C) 'web' en todas.
@@ -237,7 +237,7 @@ EXP: <b>Teoría.</b> <i>CHAR(n)</i> es de <i>longitud fija</i>: si el valor es m
 <ul><li><b>B:</b> eso es VARCHAR.</li><li><b>C:</b> los valores cortos se admiten.</li><li><b>D:</b> el relleno es con espacios, no con ceros.</li></ul>
 
 ### 394
-Q: El tema calcula ROUND(nota - AVG(nota) OVER (PARTITION BY cod), 2) en PSI101, cuya media es 7,83. ¿Qué valor obtiene la matrícula de 1004, con un 5,0?
+Q: El tema calcula ROUND(nota - AVG(nota) OVER (PARTITION BY cod), 2) en PSI101, cuya media es 7,83. ¿Qué valor obtiene la matrícula de 1004, con un 5,0?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 2,83.
 B) 7,83.
 C) −2,25.

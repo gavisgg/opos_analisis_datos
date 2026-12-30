@@ -287,7 +287,7 @@ EXP: <b>Teoría.</b> En Access se pueden indexar los campos Texto largo, Hiperv�
 <ul><li><b>A:</b> Texto largo sí se indexa.</li><li><b>B:</b> Número también.</li><li><b>D:</b> Hipervínculo también.</li></ul>
 
 ### 298
-Q: En la tabla T_RESP del tema, Álgebra tiene en 2025-26 una respuesta 3 y otra nula. ¿Qué promedio de satisfacción da una consulta de totales para ese grupo?
+Q: En la tabla T_RESP del tema, Álgebra tiene en 2025-26 una respuesta 3 y otra nula. ¿Qué promedio de satisfacción da una consulta de totales para ese grupo?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>
 A) 1,5
 B) 3
 C) 0

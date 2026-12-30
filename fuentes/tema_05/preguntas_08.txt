@@ -51,7 +51,7 @@ EXP: <b>Teoría.</b> Las funciones de ventana (SQL:2003) se reconocen por la cl�
 <ul><li><b>A:</b> HAVING filtra grupos.</li><li><b>B:</b> DISTINCT elimina duplicados.</li><li><b>C:</b> FETCH limita filas.</li></ul>
 
 ### 180
-Q: Las puntuaciones, de mayor a menor, son 10, 8, 8, 8 y 5. ¿Qué valor da <code>DENSE_RANK()</code> a la puntuación 5?
+Q: Las puntuaciones, de mayor a menor, son 10, 8, 8, 8 y 5. ¿Qué valor da <code>DENSE_RANK()</code> a la puntuación 5?<table><caption>t</caption><thead><tr><th>puntuacion</th></tr></thead><tbody><tr><td>10</td></tr><tr><td>8</td></tr><tr><td>8</td></tr><tr><td>8</td></tr><tr><td>5</td></tr></tbody></table>
 A) 5.
 B) 4.
 C) 3.

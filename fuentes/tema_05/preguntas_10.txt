@@ -64,7 +64,7 @@ EXP: <b>Teoría.</b> La integridad referencial puede romperse por dos lados. <i>
 <ul><li><b>B:</b> ON DELETE actúa al borrar el padre.</li><li><b>C:</b> no se cambia el valor por NULL.</li><li><b>D:</b> el gestor no crea filas padre.</li></ul>
 
 ### 231
-Q: asignatura.id_prof tiene ON DELETE SET NULL. ¿Qué ocurre con PSI102 al ejecutar DELETE FROM profesor WHERE id_prof = 5?
+Q: asignatura.id_prof tiene ON DELETE SET NULL. ¿Qué ocurre con PSI102 al ejecutar DELETE FROM profesor WHERE id_prof = 5?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>
 A) Se borra también PSI102.
 B) Se rechaza el borrado del profesor.
 C) PSI102 sigue existiendo, pero con id_prof nulo.
@@ -77,7 +77,7 @@ EXP: <b>Teoría.</b> Con <i>ON DELETE SET NULL</i>, al borrar el padre las filas
 <ul><li><b>A:</b> sería CASCADE.</li><li><b>B:</b> sería NO ACTION o RESTRICT.</li><li><b>D:</b> no existe una acción así.</li></ul>
 
 ### 232
-Q: matricula.nia tiene ON DELETE CASCADE y la tabla tiene 12 filas. La estudiante 1001 tiene tres matrículas. ¿Cuántas quedan tras DELETE FROM estudiante WHERE nia = 1001?
+Q: matricula.nia tiene ON DELETE CASCADE y la tabla tiene 12 filas. La estudiante 1001 tiene tres matrículas. ¿Cuántas quedan tras DELETE FROM estudiante WHERE nia = 1001?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 12
 B) 9
 C) 3
@@ -281,7 +281,7 @@ EXP: <b>Teoría.</b> El orden lógico de evaluación es una <i>descripción del 
 <ul><li><b>A:</b> confunde el orden lógico con la ejecución.</li><li><b>B:</b> el orden de escritura es distinto.</li><li><b>C:</b> es general, no propio de Access.</li></ul>
 
 ### 247
-Q: ¿Qué devuelve SELECT nombre, creditos * 25 AS horas FROM asignatura WHERE cod = 'DER101' (DER101 tiene 9 créditos)?
+Q: ¿Qué devuelve SELECT nombre, creditos * 25 AS horas FROM asignatura WHERE cod = 'DER101' (DER101 tiene 9 créditos)?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table>
 A) 9
 B) 34
 C) 150
@@ -294,7 +294,7 @@ EXP: <b>Teoría.</b> La lista del SELECT admite <i>expresiones</i>: operaciones 
 <ul><li><b>A:</b> son los créditos.</li><li><b>B:</b> suma en vez de multiplicar.</li><li><b>C:</b> correspondería a 6 créditos.</li></ul>
 
 ### 248
-Q: Siete estudiantes tienen id_tit 1, 1, 2, 2, 3, 3 y NULL. ¿Cuántas filas devuelve SELECT DISTINCT id_tit FROM estudiante?
+Q: Siete estudiantes tienen id_tit 1, 1, 2, 2, 3, 3 y NULL. ¿Cuántas filas devuelve SELECT DISTINCT id_tit FROM estudiante?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>
 A) 3
 B) 4
 C) 7

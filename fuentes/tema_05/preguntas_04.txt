@@ -285,7 +285,7 @@ SET DEFAULT les asigna su valor por defecto.
 <ul><li><b>A:</b> es NO ACTION o RESTRICT.</li><li><b>B:</b> es CASCADE.</li><li><b>D:</b> violaría la integridad referencial.</li></ul>
 
 ### 96
-Q: ¿Cuántas filas devuelve la consulta si <code>id_tit</code> vale 1, 1, 2, 2, 3, 3 y NULL en siete estudiantes?
+Q: ¿Cuántas filas devuelve la consulta si <code>id_tit</code> vale 1, 1, 2, 2, 3, 3 y NULL en siete estudiantes?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>
 <pre><code>SELECT * FROM estudiante WHERE id_tit &lt;> 1;</code></pre>
 A) 4.
 B) 5.
@@ -325,7 +325,7 @@ EXP: <b>Teoría.</b> Las tablas SQL son <i>multiconjuntos</i>: admiten duplicado
 <ul><li><b>A:</b> es cierta: son multiconjuntos.</li><li><b>C:</b> es cierta, salvo NOT NULL y la clave primaria.</li><li><b>D:</b> es cierta.</li></ul>
 
 ### 99
-Q: ¿Qué consulta obtiene la asignatura con mayor número de matrículas?
+Q: ¿Qué consulta obtiene la asignatura con mayor número de matrículas?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) <code>SELECT MAX(COUNT(*)) FROM matricula GROUP BY cod</code>
 B) <code>SELECT cod FROM matricula WHERE COUNT(*) = MAX</code>
 C) <code>SELECT cod, COUNT(*) AS n FROM matricula GROUP BY cod ORDER BY n DESC FETCH FIRST 1 ROW ONLY</code>

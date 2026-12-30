@@ -90,7 +90,7 @@ EXP: <b>Teoría.</b> Comodines del SQL estándar: <i>%</i> (varios caracteres) y
 <ul><li><b>A:</b> ? equivale a _.</li><li><b>B:</b> # es un dígito.</li><li><b>C:</b> _ es el comodín estándar de un carácter.</li></ul>
 
 ### 83
-Q: En la tabla hay 8 registros y el campo «satisfaccion» es nulo en uno; la suma de los demás es 26. ¿Cuánto vale Promedio([satisfaccion])?
+Q: En la tabla hay 8 registros y el campo «satisfaccion» es nulo en uno; la suma de los demás es 26. ¿Cuánto vale Promedio([satisfaccion])?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>
 A) 3,25.
 B) 3,71.
 C) 4,33.
@@ -235,7 +235,7 @@ EXP: <b>Teoría.</b> Ni formularios ni informes almacenan datos: solo las tablas
 <ul><li><b>A:</b> ninguno almacena datos.</li><li><b>B:</b> lo que se orienta a imprimir es el informe.</li><li><b>D:</b> tienen finalidades distintas.</li></ul>
 
 ### 94
-Q: La media general de un informe es 26/7 = 3,71, pero la media de las medias por asignatura es 3,83. ¿Por qué no coinciden?
+Q: La media general de un informe es 26/7 = 3,71, pero la media de las medias por asignatura es 3,83. ¿Por qué no coinciden?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>
 A) Porque hay un error de cálculo en el informe.
 B) Porque el informe no admite decimales.
 C) Porque los nulos se cuentan como ceros.

@@ -25,7 +25,7 @@ EXP: <b>Teoría.</b> Una autocombinación es una tabla combinada consigo misma, 
 <ul><li><b>A:</b> la palabra clave SELF JOIN no existe.</li><li><b>B:</b> admite LEFT, como en el ejemplo de los jefes.</li><li><b>D:</b> funciona en cualquier gestor.</li></ul>
 
 ### 278
-Q: Las notas no nulas de Psicología (PSI101 y PSI102) son 9,5; 9,0; 5,0 y 6,5. ¿Qué media da la consulta por titulación?
+Q: Las notas no nulas de Psicología (PSI101 y PSI102) son 9,5; 9,0; 5,0 y 6,5. ¿Qué media da la consulta por titulación?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 7,83
 B) 6,5
 C) 30
@@ -77,7 +77,7 @@ EXP: <b>Teoría.</b> En las comparaciones con subconsultas, <i>SOME es sinónimo
 <ul><li><b>B:</b> ALL exige que se cumpla con todos.</li><li><b>C:</b> EXISTS comprueba si hay filas.</li><li><b>D:</b> IN solo equivale a = ANY.</li></ul>
 
 ### 282
-Q: Hay dos asignaturas de Psicología (PSI101, PSI102). Núria y Òscar están en las dos; Laura, solo en PSI101. ¿Qué devuelve la consulta de doble NOT EXISTS que busca a quienes están en todas?
+Q: Hay dos asignaturas de Psicología (PSI101, PSI102). Núria y Òscar están en las dos; Laura, solo en PSI101. ¿Qué devuelve la consulta de doble NOT EXISTS que busca a quienes están en todas?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) Laura, Núria y Òscar
 B) Solo Laura
 C) Ninguno
@@ -90,7 +90,7 @@ EXP: <b>Teoría.</b> «Matriculados en <i>todas</i>» se reformula como «<i>no 
 <ul><li><b>A:</b> es el resultado de «alguna», con IN.</li><li><b>B:</b> a Laura le falta una.</li><li><b>C:</b> sí hay dos.</li></ul>
 
 ### 283
-Q: La media general de las notas es 6,65 y la media de las medias por asignatura, 6,51. ¿Por qué difieren?
+Q: La media general de las notas es 6,65 y la media de las medias por asignatura, 6,51. ¿Por qué difieren?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) Por un error de redondeo.
 B) Porque la media de medias da el mismo peso a cada asignatura, aunque tengan distinto número de notas.
 C) Porque AVG cuenta los nulos.
@@ -129,7 +129,7 @@ EXP: <b>Teoría.</b> Reglas de los operadores de conjuntos: mismo número de col
 <ul><li><b>B:</b> no los toma de la última.</li><li><b>C:</b> no se generan automáticamente.</li><li><b>D:</b> el ORDER BY no define nombres.</li></ul>
 
 ### 286
-Q: MAT102 tiene 2 matrículas, 1 presentada y 1 aprobada. ¿Qué tasas de rendimiento (aprobados/matriculados) y de éxito (aprobados/presentados) da la agregación condicional?
+Q: MAT102 tiene 2 matrículas, 1 presentada y 1 aprobada. ¿Qué tasas de rendimiento (aprobados/matriculados) y de éxito (aprobados/presentados) da la agregación condicional?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 100 % y 50 %
 B) 50 % y 50 %
 C) 100 % y 100 %
@@ -142,7 +142,7 @@ EXP: <b>Teoría.</b> Indicadores académicos con agregación condicional. <i>Ren
 <ul><li><b>A:</b> invierte los dos indicadores.</li><li><b>B:</b> calcula el éxito sobre matriculados.</li><li><b>C:</b> ignora al no presentado.</li></ul>
 
 ### 287
-Q: En la CTE recursiva que recorre la jerarquía de profesores, ¿cuántos aparecen en el nivel 2 (los que tienen jefe)?
+Q: En la CTE recursiva que recorre la jerarquía de profesores, ¿cuántos aparecen en el nivel 2 (los que tienen jefe)?<table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>
 A) 3
 B) 1
 C) 6
@@ -168,7 +168,7 @@ EXP: <b>Teoría.</b> La cláusula OVER tiene tres partes. <i>PARTITION BY</i> di
 <ul><li><b>A:</b> dividir es tarea de PARTITION BY.</li><li><b>C:</b> el resultado final lo ordena el ORDER BY de la consulta.</li><li><b>D:</b> filtrar es tarea del WHERE.</li></ul>
 
 ### 289
-Q: Las respuestas de la encuesta 2, por id_resp, valen 2, 3 y 4. ¿Qué devuelve LAG(valor) OVER (ORDER BY id_resp) en la primera fila?
+Q: Las respuestas de la encuesta 2, por id_resp, valen 2, 3 y 4. ¿Qué devuelve LAG(valor) OVER (ORDER BY id_resp) en la primera fila?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) 2
 B) 3
 C) NULL, porque no existe una fila anterior
@@ -181,7 +181,7 @@ EXP: <b>Teoría.</b> <i>LAG</i> toma el valor de la fila anterior y LEAD el de l
 <ul><li><b>A:</b> es el valor de la propia fila.</li><li><b>B:</b> es lo que daría LEAD.</li><li><b>D:</b> devuelve NULL, no 0.</li></ul>
 
 ### 290
-Q: Las respuestas al ítem 1, de mayor a menor, son 5, 5, 5, 4, 3, 3 y 2. ¿Qué valor asigna RANK() a las respuestas de valor 3?
+Q: Las respuestas al ítem 1, de mayor a menor, son 5, 5, 5, 4, 3, 3 y 2. ¿Qué valor asigna RANK() a las respuestas de valor 3?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) 3
 B) 5
 C) 4
@@ -220,7 +220,7 @@ EXP: <b>Teoría.</b> INSERT INTO t VALUES (…), (…), (…) inserta <i>varias 
 <ul><li><b>B:</b> serían varias sentencias.</li><li><b>C:</b> sí es posible.</li><li><b>D:</b> UNION no se usa entre VALUES.</li></ul>
 
 ### 293
-Q: Se ejecuta UPDATE matricula SET nota = nota + 0.5 WHERE cod = 'MAT102'. ¿Qué ocurre con la nota nula de 1002 en MAT102?
+Q: Se ejecuta UPDATE matricula SET nota = nota + 0.5 WHERE cod = 'MAT102'. ¿Qué ocurre con la nota nula de 1002 en MAT102?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) Pasa a 0,5.
 B) La sentencia falla.
 C) Sigue siendo nula.
@@ -246,7 +246,7 @@ EXP: <b>Teoría.</b> El signo «=» cambia de papel según dónde esté. En la c
 <ul><li><b>A:</b> confunde el «=» del SET con el del WHERE.</li><li><b>C:</b> IS NULL es un predicado, no una asignación.</li><li><b>D:</b> COALESCE no interviene.</li></ul>
 
 ### 295
-Q: La tabla respuesta tiene 13 filas, dos con valor nulo. ¿Cuántas quedan tras DELETE FROM respuesta WHERE valor IS NULL?
+Q: La tabla respuesta tiene 13 filas, dos con valor nulo. ¿Cuántas quedan tras DELETE FROM respuesta WHERE valor IS NULL?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) 13
 B) 2
 C) 0

@@ -17,7 +17,7 @@ Para contar valores distintos se cuenta sobre una subconsulta: SELECT COUNT(*) F
 <ul><li><b>B:</b> Access no admite esa forma.</li><li><b>C:</b> Access no tiene funciones de ventana.</li><li><b>D:</b> Access no tiene TRUNCATE, y vaciar la tabla no sirve para contar.</li></ul>
 
 ### 352
-Q: La tabla cruzada de Access TRANSFORM Avg(r.valor) … PIVOT r.item se reescribe en SQL estándar con AVG(CASE WHEN r.item = 1 THEN r.valor END) AS item_1 y AVG(CASE WHEN r.item = 2 THEN r.valor END) AS item_2, agrupando por asignatura. Las respuestas de MAT101 son: ítem 1, 4 y 5; ítem 2, 3 y nulo. ¿Qué fila sale para MAT101?
+Q: La tabla cruzada de Access TRANSFORM Avg(r.valor) … PIVOT r.item se reescribe en SQL estándar con AVG(CASE WHEN r.item = 1 THEN r.valor END) AS item_1 y AVG(CASE WHEN r.item = 2 THEN r.valor END) AS item_2, agrupando por asignatura. Las respuestas de MAT101 son: ítem 1, 4 y 5; ítem 2, 3 y nulo. ¿Qué fila sale para MAT101?<table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table><table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) item_1 = 4,5 e item_2 = 1,5.
 B) item_1 = 2,25 e item_2 = 1,5.
 C) item_1 = 4,5 e item_2 = 3,0.
@@ -132,7 +132,7 @@ EXP: <b>Teoría.</b> SUM suma los valores de las filas que pasan el WHERE. COUNT
 <ul><li><b>A:</b> es la media.</li><li><b>C:</b> es el recuento.</li><li><b>D:</b> solo cuenta DER101.</li></ul>
 
 ### 360
-Q: Las respuestas al ítem 2 son 3, NULL, 4, 4, NULL y 2. ¿Qué devuelve SELECT AVG(valor) FROM respuesta WHERE item = 2?
+Q: Las respuestas al ítem 2 son 3, NULL, 4, 4, NULL y 2. ¿Qué devuelve SELECT AVG(valor) FROM respuesta WHERE item = 2?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) 2,17.
 B) 3,5.
 C) 3,25.
@@ -225,7 +225,7 @@ EXP: <b>Teoría.</b> <i>EXISTS</i> con una subconsulta <i>correlacionada</i> se 
 <ul><li><b>A:</b> son los que tienen jefe, la pregunta contraria.</li><li><b>C:</b> EXISTS depende de que la subconsulta encuentre filas.</li><li><b>D:</b> con alias distintos sí se puede.</li></ul>
 
 ### 367
-Q: Las respuestas de la encuesta 3 son 5, 5, 4 y NULL. ¿Qué devuelve SUM(valor) OVER (PARTITION BY id_enc) en sus filas?
+Q: Las respuestas de la encuesta 3 son 5, 5, 4 y NULL. ¿Qué devuelve SUM(valor) OVER (PARTITION BY id_enc) en sus filas?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) 14 en cada una de las cuatro filas.
 B) Una sola fila con 14.
 C) 5, 10, 14 y 14, acumulando.
@@ -238,7 +238,7 @@ EXP: <b>Teoría.</b> Una función de ventana con <i>PARTITION BY sin ORDER BY</i
 <ul><li><b>B:</b> una fila por grupo es lo que daría GROUP BY.</li><li><b>C:</b> el acumulado exigiría ORDER BY.</li><li><b>D:</b> SUM ignora el nulo.</li></ul>
 
 ### 368
-Q: Se aplica NTILE(2) OVER (ORDER BY nia) a los 7 estudiantes. ¿Cómo quedan los grupos?
+Q: Se aplica NTILE(2) OVER (ORDER BY nia) a los 7 estudiantes. ¿Cómo quedan los grupos?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>
 A) Dos grupos de 3,5 filas.
 B) Siete grupos de una fila.
 C) Un grupo de 4 filas y otro de 3.
@@ -251,7 +251,7 @@ EXP: <b>Teoría.</b> <i>NTILE(n)</i> reparte las filas ordenadas en <i>n grupos 
 <ul><li><b>A:</b> las filas no se parten.</li><li><b>B:</b> eso sería NTILE(7).</li><li><b>D:</b> no es un reparto equilibrado.</li></ul>
 
 ### 369
-Q: Las respuestas de la encuesta 1, por id_resp, valen 4, 5, 3 y NULL. ¿Qué devuelve SUM(valor) OVER (ORDER BY id_resp)?
+Q: Las respuestas de la encuesta 1, por id_resp, valen 4, 5, 3 y NULL. ¿Qué devuelve SUM(valor) OVER (ORDER BY id_resp)?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) 4, 9, 12 y NULL.
 B) 12 en las cuatro filas.
 C) 4, 5, 3 y NULL.
@@ -305,7 +305,7 @@ EXP: <b>Teoría.</b> Se puede agrupar por una <i>expresión</i>, no solo por una
 <ul><li><b>A:</b> agrupa por el código completo.</li><li><b>B:</b> olvida MCD.</li><li><b>D:</b> sería el resultado sin GROUP BY.</li></ul>
 
 ### 373
-Q: En la base de ejemplo, PSI101 la cursan 1001, 1003 y 1004, y PSI102, 1003 y 1004. ¿Cuántas filas devuelve la intersección de los nia de ambas asignaturas?
+Q: En la base de ejemplo, PSI101 la cursan 1001, 1003 y 1004, y PSI102, 1003 y 1004. ¿Cuántas filas devuelve la intersección de los nia de ambas asignaturas?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 5.
 B) 3.
 C) 1.
@@ -322,7 +322,7 @@ EXCEPT da los de la primera que no están en la segunda.
 <ul><li><b>A:</b> es UNION ALL.</li><li><b>B:</b> es UNION.</li><li><b>C:</b> es PSI101 EXCEPT PSI102.</li></ul>
 
 ### 374
-Q: Las 5 encuestas tienen en total 13 respuestas, y la encuesta 5 no tiene ninguna. ¿Cuántas filas devuelve SELECT * FROM encuesta e LEFT JOIN respuesta r ON r.id_enc = e.id_enc?
+Q: Las 5 encuestas tienen en total 13 respuestas, y la encuesta 5 no tiene ninguna. ¿Cuántas filas devuelve SELECT * FROM encuesta e LEFT JOIN respuesta r ON r.id_enc = e.id_enc?<table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table><table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) 13.
 B) 14.
 C) 18.
@@ -335,7 +335,7 @@ EXP: <b>Teoría.</b> LEFT JOIN = P + I: las parejas más las filas de la izquier
 <ul><li><b>A:</b> es el INNER.</li><li><b>C:</b> suma las dos tablas.</li><li><b>D:</b> es el producto cartesiano, \( 5 \cdot 13 \).</li></ul>
 
 ### 375
-Q: Las encuestas cerradas (1, 2 y 3) tienen respuestas válidas que suman 35, con 9 valores no nulos y 2 nulos. ¿Qué devuelve SELECT AVG(r.valor) FROM encuesta e JOIN respuesta r ON r.id_enc = e.id_enc WHERE e.estado = 'cerrada'?
+Q: Las encuestas cerradas (1, 2 y 3) tienen respuestas válidas que suman 35, con 9 valores no nulos y 2 nulos. ¿Qué devuelve SELECT AVG(r.valor) FROM encuesta e JOIN respuesta r ON r.id_enc = e.id_enc WHERE e.estado = 'cerrada'?<table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table><table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) Aproximadamente 3,89.
 B) Aproximadamente 3,18.
 C) 35.

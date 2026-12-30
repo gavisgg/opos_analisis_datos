@@ -25,7 +25,7 @@ EXP: <b>Teoría.</b> Una combinación externa conserva, además de las parejas, 
 <ul><li><b>A:</b> es INNER JOIN.</li><li><b>B:</b> es RIGHT JOIN.</li><li><b>D:</b> es FULL JOIN.</li></ul>
 
 ### 53
-Q: ESTUDIANTE tiene 7 filas, una con titulación nula; TITULACION tiene 4, una sin estudiantes. ¿Cuántas filas da el INNER JOIN por el código de titulación?
+Q: ESTUDIANTE tiene 7 filas, una con titulación nula; TITULACION tiene 4, una sin estudiantes. ¿Cuántas filas da el INNER JOIN por el código de titulación?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table><table><caption>titulacion</caption><thead><tr><th>id_tit</th><th>nombre</th><th>rama</th><th>creditos</th></tr></thead><tbody><tr><td>1</td><td>Grado en Matemáticas</td><td>Ciencias</td><td>240</td></tr><tr><td>2</td><td>Grado en Psicología</td><td>Salud</td><td>240</td></tr><tr><td>3</td><td>Grado en Derecho</td><td>Sociales</td><td>240</td></tr><tr><td>4</td><td>Máster en Ciencia de Datos</td><td>Ingeniería</td><td>60</td></tr></tbody></table>
 A) 7.
 B) 6.
 C) 8.
@@ -38,7 +38,7 @@ EXP: <b>Teoría.</b> Llamemos P a las parejas, I a las filas de la izquierda sin
 <ul><li><b>A:</b> es el LEFT (6 + 1).</li><li><b>C:</b> es el FULL (6 + 1 + 1).</li><li><b>D:</b> es el producto cartesiano, \( 7 \cdot 4 \).</li></ul>
 
 ### 54
-Q: Con las mismas tablas (7 estudiantes, uno sin titulación; 4 titulaciones, una sin estudiantes), ¿cuántas filas da el FULL JOIN?
+Q: Con las mismas tablas (7 estudiantes, uno sin titulación; 4 titulaciones, una sin estudiantes), ¿cuántas filas da el FULL JOIN?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table><table><caption>titulacion</caption><thead><tr><th>id_tit</th><th>nombre</th><th>rama</th><th>creditos</th></tr></thead><tbody><tr><td>1</td><td>Grado en Matemáticas</td><td>Ciencias</td><td>240</td></tr><tr><td>2</td><td>Grado en Psicología</td><td>Salud</td><td>240</td></tr><tr><td>3</td><td>Grado en Derecho</td><td>Sociales</td><td>240</td></tr><tr><td>4</td><td>Máster en Ciencia de Datos</td><td>Ingeniería</td><td>60</td></tr></tbody></table>
 A) 6.
 B) 7.
 C) 11.
@@ -51,7 +51,7 @@ EXP: <b>Teoría.</b> FULL JOIN = P + I + D: las parejas, las filas de la izquier
 <ul><li><b>A:</b> es el INNER.</li><li><b>B:</b> es el LEFT o el RIGHT, que aquí coinciden.</li><li><b>C:</b> suma las tablas (7 + 4), como si nada emparejase.</li></ul>
 
 ### 55
-Q: ¿Qué obtiene la siguiente consulta?
+Q: ¿Qué obtiene la siguiente consulta?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table>
 <pre><code>SELECT a.nombre
 FROM asignatura a
 LEFT JOIN encuesta e ON e.cod = a.cod
@@ -68,7 +68,7 @@ EXP: <b>Teoría.</b> Una <i>anticombinación</i> sirve para encontrar lo que no 
 <ul><li><b>B:</b> sería el resultado sin el WHERE.</li><li><b>C:</b> exigiría partir de encuesta.</li><li><b>D:</b> exigiría mirar la tabla respuesta.</li></ul>
 
 ### 56
-Q: Se quiere contar las matrículas de cada asignatura, mostrando 0 en las que no tienen. ¿Qué expresión es correcta con <code>asignatura a LEFT JOIN matricula m</code>?
+Q: Se quiere contar las matrículas de cada asignatura, mostrando 0 en las que no tienen. ¿Qué expresión es correcta con <code>asignatura a LEFT JOIN matricula m</code>?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) <code>COUNT(*)</code>
 B) <code>COUNT(a.cod)</code>
 C) <code>SUM(m.nota)</code>
@@ -81,7 +81,7 @@ EXP: <b>Teoría.</b> Para contar ceros con LEFT JOIN hay que tener en cuenta que
 <ul><li><b>A:</b> da 1 por la fila de nulos.</li><li><b>B:</b> también da 1, porque a.cod nunca es nulo.</li><li><b>C:</b> suma notas, no cuenta.</li></ul>
 
 ### 57
-Q: ¿Qué efecto tiene añadir <code>WHERE e.estado = 'cerrada'</code> a una consulta con <code>asignatura a LEFT JOIN encuesta e ON e.cod = a.cod</code>?
+Q: ¿Qué efecto tiene añadir <code>WHERE e.estado = 'cerrada'</code> a una consulta con <code>asignatura a LEFT JOIN encuesta e ON e.cod = a.cod</code>?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table>
 A) Ninguno sobre las asignaturas: siguen saliendo todas.
 B) Da un error de sintaxis.
 C) Elimina las asignaturas sin encuesta cerrada, como si fuera un INNER JOIN.
@@ -94,7 +94,7 @@ EXP: <b>Teoría.</b> En una combinación externa, el <i>ON decide qué se empare
 <ul><li><b>A:</b> pasaría con la condición en el ON.</li><li><b>B:</b> la consulta es válida.</li><li><b>D:</b> el filtro quita filas, no las añade.</li></ul>
 
 ### 58
-Q: La tabla profesor tiene la columna <code>id_jefe</code>, que apunta a la misma tabla. ¿Cómo se lista cada profesor con el nombre de su jefe, incluidos los que no tienen?
+Q: La tabla profesor tiene la columna <code>id_jefe</code>, que apunta a la misma tabla. ¿Cómo se lista cada profesor con el nombre de su jefe, incluidos los que no tienen?<table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>
 A) <code>profesor NATURAL JOIN profesor</code>
 B) <code>profesor p LEFT JOIN profesor j ON j.id_prof = p.id_jefe</code>
 C) <code>profesor p JOIN profesor j ON j.id_prof = p.id_prof</code>
@@ -198,7 +198,7 @@ EXP: <b>Teoría.</b> Los <i>operadores de conjuntos</i> (UNION, INTERSECT, EXCEP
 <ul><li><b>A:</b> suelen ser tablas distintas.</li><li><b>B:</b> el número de filas es libre.</li><li><b>D:</b> los nombres pueden diferir.</li></ul>
 
 ### 66
-Q: La consulta 1 devuelve {1, 2, 2, 3} y la 2, {2, 3, 4}. ¿Cuántas filas devuelven UNION y UNION ALL?
+Q: La consulta 1 devuelve {1, 2, 2, 3} y la 2, {2, 3, 4}. ¿Cuántas filas devuelven UNION y UNION ALL?<table><caption>Consulta 1</caption><thead><tr><th>valor</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>3</td></tr></tbody></table><table><caption>Consulta 2</caption><thead><tr><th>valor</th></tr></thead><tbody><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table>
 A) 4 y 7.
 B) 5 y 7.
 C) 7 y 4.
@@ -279,7 +279,7 @@ EXP: <b>Teoría.</b> Una <i>función de ventana</i> (SQL:2003, cláusula OVER) c
 <ul><li><b>A:</b> la diferencia es esencial.</li><li><b>B:</b> admite agregados y funciones propias.</li><li><b>C:</b> describe GROUP BY.</li></ul>
 
 ### 72
-Q: Las puntuaciones, de mayor a menor, son 9, 9, 8 y 7. ¿Qué devuelve <code>RANK() OVER (ORDER BY puntuacion DESC)</code>?
+Q: Las puntuaciones, de mayor a menor, son 9, 9, 8 y 7. ¿Qué devuelve <code>RANK() OVER (ORDER BY puntuacion DESC)</code>?<table><caption>t</caption><thead><tr><th>puntuacion</th></tr></thead><tbody><tr><td>9</td></tr><tr><td>9</td></tr><tr><td>8</td></tr><tr><td>7</td></tr></tbody></table>
 A) 1, 2, 3, 4.
 B) 1, 1, 3, 4.
 C) 1, 1, 2, 3.

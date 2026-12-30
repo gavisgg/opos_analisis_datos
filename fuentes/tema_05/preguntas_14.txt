@@ -160,7 +160,7 @@ EXP: <b>Teoría.</b> Un <i>disparador</i> es código que el SGBD ejecuta automá
 <ul><li><b>A:</b> no depende del COMMIT.</li><li><b>C:</b> lo que se llama con CALL es un procedimiento.</li><li><b>D:</b> no se activa al arrancar el gestor.</li></ul>
 
 ### 338
-Q: La tabla matricula tiene el disparador del tema, AFTER UPDATE OF nota … FOR EACH ROW, que inserta en auditoria (nia, cod, antes, despues) los valores OLD y NEW. Se ejecuta UPDATE matricula SET nota = 5 WHERE cod = 'DER101', que afecta a 1005 (7,5) y a 1006 (3,5). ¿Qué filas se añaden a auditoria?
+Q: La tabla matricula tiene el disparador del tema, AFTER UPDATE OF nota … FOR EACH ROW, que inserta en auditoria (nia, cod, antes, despues) los valores OLD y NEW. Se ejecuta UPDATE matricula SET nota = 5 WHERE cod = 'DER101', que afecta a 1005 (7,5) y a 1006 (3,5). ¿Qué filas se añaden a auditoria?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) Una sola fila, porque es una sola sentencia.
 B) Ninguna, porque el disparador solo actúa sobre inserciones.
 C) Dos filas: (1005, DER101, 7,5, 5) y (1006, DER101, 3,5, 5).
@@ -201,7 +201,7 @@ EXP: <b>Teoría.</b> En modo <i>autocommit</i>, muchos gestores confirman <i>cad
 <ul><li><b>A:</b> ROLLBACK no deshace lo ya confirmado.</li><li><b>B:</b> tampoco deshace lo confirmado antes.</li><li><b>C:</b> el número de filas no influye.</li></ul>
 
 ### 341
-Q: Se ejecuta: BEGIN; UPDATE matricula SET nota = 6 WHERE nia = 1002 AND cod = 'MAT102'; SAVEPOINT sp1; DELETE FROM matricula WHERE cod = 'PSI101'; ROLLBACK; COMMIT;. Antes, la nota de 1002 en MAT102 era nula y PSI101 tenía 3 matrículas. ¿Qué queda?
+Q: Se ejecuta: BEGIN; UPDATE matricula SET nota = 6 WHERE nia = 1002 AND cod = 'MAT102'; SAVEPOINT sp1; DELETE FROM matricula WHERE cod = 'PSI101'; ROLLBACK; COMMIT;. Antes, la nota de 1002 en MAT102 era nula y PSI101 tenía 3 matrículas. ¿Qué queda?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) Nota 6 y 3 matrículas de PSI101.
 B) Nota nula y 3 matrículas de PSI101.
 C) Nota 6 y ninguna matrícula de PSI101.

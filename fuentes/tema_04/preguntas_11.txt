@@ -233,7 +233,7 @@ EXP: <b>Teoría.</b> Un lenguaje es <i>relacionalmente completo</i> si puede exp
 <ul><li><b>A:</b> las reglas de Codd son otra cosa.</li><li><b>B:</b> SQL es declarativo y es relacionalmente completo.</li><li><b>C:</b> crear índices no tiene relación.</li></ul>
 
 ### 269
-Q: Con la relación MATRICULA del tema (6 filas, notas 7, 9, 5, 8, 6 y 4), ¿qué cardinalidad tiene \( \sigma_{\text{nota}<6}(M) \)?
+Q: Con la relación MATRICULA del tema (6 filas, notas 7, 9, 5, 8, 6 y 4), ¿qué cardinalidad tiene \( \sigma_{\text{nota}<6}(M) \)?<table><caption>MATRICULA (M)</caption><thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>7</td></tr><tr><td>1</td><td>A2</td><td>9</td></tr><tr><td>2</td><td>A1</td><td>5</td></tr><tr><td>3</td><td>A1</td><td>8</td></tr><tr><td>3</td><td>A2</td><td>6</td></tr><tr><td>3</td><td>A3</td><td>4</td></tr></tbody></table>
 A) 2
 B) 3
 C) 4
@@ -248,7 +248,7 @@ EXP: <b>Teoría.</b> La <i>selección</i> σ elige las filas que cumplen la cond
 <ul><li><b>B:</b> cuenta también el 6.</li><li><b>C:</b> no corresponde.</li><li><b>D:</b> son todas las filas.</li></ul>
 
 ### 270
-Q: Con MATRICULA (cod_asig: A1, A2, A1, A1, A2, A3), ¿cuántas tuplas tiene la proyección \( \pi_{\text{cod\_asig}}(M) \)?
+Q: Con MATRICULA (cod_asig: A1, A2, A1, A1, A2, A3), ¿cuántas tuplas tiene la proyección \( \pi_{\text{cod\_asig}}(M) \)?<table><caption>MATRICULA (M)</caption><thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>7</td></tr><tr><td>1</td><td>A2</td><td>9</td></tr><tr><td>2</td><td>A1</td><td>5</td></tr><tr><td>3</td><td>A1</td><td>8</td></tr><tr><td>3</td><td>A2</td><td>6</td></tr><tr><td>3</td><td>A3</td><td>4</td></tr></tbody></table>
 A) 6
 B) 3
 C) 2
@@ -261,7 +261,7 @@ EXP: <b>Teoría.</b> La <i>proyección</i> π elige columnas y, como su resultad
 <ul><li><b>A:</b> no elimina los duplicados.</li><li><b>C:</b> omite A3.</li><li><b>D:</b> omite dos valores.</li></ul>
 
 ### 271
-Q: Con ESTUDIANTE (4 filas, ids 1 a 4) y MATRICULA (matrículas de los ids 1, 2 y 3), ¿qué devuelve la semicombinación \( E \ltimes M \)?
+Q: Con ESTUDIANTE (4 filas, ids 1 a 4) y MATRICULA (matrículas de los ids 1, 2 y 3), ¿qué devuelve la semicombinación \( E \ltimes M \)?<table><caption>ESTUDIANTE (E)</caption><thead><tr><th>id_est</th><th>nombre</th><th>tit</th></tr></thead><tbody><tr><td>1</td><td>Ana</td><td>GEST</td></tr><tr><td>2</td><td>Bruno</td><td>GMAT</td></tr><tr><td>3</td><td>Carla</td><td>GEST</td></tr><tr><td>4</td><td>Dídac</td><td>GFIS</td></tr></tbody></table><table><caption>MATRICULA (M)</caption><thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>7</td></tr><tr><td>1</td><td>A2</td><td>9</td></tr><tr><td>2</td><td>A1</td><td>5</td></tr><tr><td>3</td><td>A1</td><td>8</td></tr><tr><td>3</td><td>A2</td><td>6</td></tr><tr><td>3</td><td>A3</td><td>4</td></tr></tbody></table>
 A) 6 tuplas con 5 atributos.
 B) 7 tuplas con 5 atributos.
 C) 3 tuplas, solo con los atributos de E.

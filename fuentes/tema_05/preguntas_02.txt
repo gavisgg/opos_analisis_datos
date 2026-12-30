@@ -93,7 +93,7 @@ EXP: <b>Teoría.</b> Comodines de LIKE en el estándar: <i>%</i> equivale a cero
 <ul><li><b>A:</b> la segunda letra es «n».</li><li><b>B:</b> tiene un solo carácter.</li><li><b>C:</b> la segunda letra es «e».</li></ul>
 
 ### 33
-Q: ¿Qué devuelve <code>SELECT * FROM matricula WHERE nota = NULL</code>?
+Q: ¿Qué devuelve <code>SELECT * FROM matricula WHERE nota = NULL</code>?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) Las matrículas sin nota.
 B) Ninguna fila.
 C) Las matrículas con nota 0.
@@ -132,7 +132,7 @@ EXP: <b>Teoría.</b> Por la lógica de tres valores, una condición y su negaci�
 <ul><li><b>A:</b> incluye las nulas.</li><li><b>B:</b> cuenta todas las filas con nota.</li><li><b>C:</b> la negación no anula la consulta.</li></ul>
 
 ### 36
-Q: La columna <code>id_prof</code> de asignatura contiene 1, 2, 3 y un NULL. ¿Cuántas filas devuelve la consulta si en profesor existen los valores 1 a 6?
+Q: La columna <code>id_prof</code> de asignatura contiene 1, 2, 3 y un NULL. ¿Cuántas filas devuelve la consulta si en profesor existen los valores 1 a 6?<table><caption>asignatura (columna id_prof)</caption><thead><tr><th>id_prof</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>NULL</td></tr></tbody></table><table><caption>profesor (columna id_prof)</caption><thead><tr><th>id_prof</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr><tr><td>5</td></tr><tr><td>6</td></tr></tbody></table>
 <pre><code>SELECT * FROM profesor
 WHERE id_prof NOT IN (SELECT id_prof FROM asignatura);</code></pre>
 A) 0.
@@ -199,7 +199,7 @@ EXP: <b>Teoría.</b> Para limitar filas, el estándar (SQL:2008) usa <i>FETCH FI
 <ul><li><b>A:</b> TOP no es estándar y no ordena.</li><li><b>B:</b> ROWNUM es de Oracle y tampoco ordena.</li><li><b>D:</b> es una sintaxis inventada.</li></ul>
 
 ### 41
-Q: Una columna contiene los valores 4, 6, NULL y 8. ¿Qué devuelve <code>AVG(columna)</code>?
+Q: Una columna contiene los valores 4, 6, NULL y 8. ¿Qué devuelve <code>AVG(columna)</code>?<table><caption>t</caption><thead><tr><th>columna</th></tr></thead><tbody><tr><td>4</td></tr><tr><td>6</td></tr><tr><td>NULL</td></tr><tr><td>8</td></tr></tbody></table>
 A) 4,5.
 B) 6.
 C) NULL.
@@ -212,7 +212,7 @@ EXP: <b>Teoría.</b> Las funciones de agregación <i>ignoran los nulos</i>, salv
 <ul><li><b>A:</b> \( 18/4 \), que sería con COALESCE(x, 0).</li><li><b>C:</b> el nulo no anula la función.</li><li><b>D:</b> es la suma.</li></ul>
 
 ### 42
-Q: Con los valores 4, 6, NULL y 4 en la columna x, ¿qué devuelven COUNT(*), COUNT(x) y COUNT(DISTINCT x)?
+Q: Con los valores 4, 6, NULL y 4 en la columna x, ¿qué devuelven COUNT(*), COUNT(x) y COUNT(DISTINCT x)?<table><caption>t</caption><thead><tr><th>x</th></tr></thead><tbody><tr><td>4</td></tr><tr><td>6</td></tr><tr><td>NULL</td></tr><tr><td>4</td></tr></tbody></table>
 A) 4, 4 y 3.
 B) 3, 3 y 2.
 C) 4, 3 y 3.
@@ -280,7 +280,7 @@ EXP: <b>Teoría.</b> <i>WHERE</i> filtra <i>filas</i> antes de agrupar y no admi
 <ul><li><b>A:</b> invierte las definiciones.</li><li><b>B:</b> no son equivalentes.</li><li><b>C:</b> el que no admite agregados es WHERE.</li></ul>
 
 ### 47
-Q: Matrículas (asignatura, nota): (A, 8), (A, 4), (B, 7), (B, NULL), (C, 3). ¿Qué devuelve la consulta?
+Q: Matrículas (asignatura, nota): (A, 8), (A, 4), (B, 7), (B, NULL), (C, 3). ¿Qué devuelve la consulta?<table><caption>matriculas</caption><thead><tr><th>asignatura</th><th>nota</th></tr></thead><tbody><tr><td>A</td><td>8</td></tr><tr><td>A</td><td>4</td></tr><tr><td>B</td><td>7</td></tr><tr><td>B</td><td>NULL</td></tr><tr><td>C</td><td>3</td></tr></tbody></table>
 <pre><code>SELECT asignatura, COUNT(*) FROM matriculas
 WHERE nota >= 5
 GROUP BY asignatura;</code></pre>

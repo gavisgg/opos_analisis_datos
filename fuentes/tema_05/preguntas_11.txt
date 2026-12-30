@@ -118,7 +118,7 @@ EXP: <b>Teoría.</b> Como cada gestor coloca los nulos en un sitio, el estándar
 <ul><li><b>B:</b> IS NULL es un predicado.</li><li><b>C:</b> COALESCE sustituye nulos.</li><li><b>D:</b> WITH NULLS no existe.</li></ul>
 
 ### 260
-Q: Las notas no nulas de matricula, de mayor a menor, son 9,5; 9,0; 8,5; 7,5; 7,0; 6,5… ¿Qué primera nota devuelve ORDER BY nota DESC NULLS LAST OFFSET 3 ROWS FETCH FIRST 3 ROWS ONLY?
+Q: Las notas no nulas de matricula, de mayor a menor, son 9,5; 9,0; 8,5; 7,5; 7,0; 6,5… ¿Qué primera nota devuelve ORDER BY nota DESC NULLS LAST OFFSET 3 ROWS FETCH FIRST 3 ROWS ONLY?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 9,5
 B) 8,5
 C) 7,5
@@ -131,7 +131,7 @@ EXP: <b>Teoría.</b> En la paginación, <i>OFFSET m</i> salta las m primeras fil
 <ul><li><b>A:</b> sería el resultado sin OFFSET.</li><li><b>B:</b> es la última fila saltada.</li><li><b>D:</b> es la última fila de la página.</li></ul>
 
 ### 261
-Q: La tabla matricula tiene 12 filas de 6 estudiantes distintos. ¿Qué devuelve COUNT(DISTINCT nia)?
+Q: La tabla matricula tiene 12 filas de 6 estudiantes distintos. ¿Qué devuelve COUNT(DISTINCT nia)?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 12
 B) 6
 C) 10
@@ -183,7 +183,7 @@ EXP: <b>Teoría.</b> GROUP BY produce una fila por cada combinación distinta de
 <ul><li><b>A:</b> GROUP BY no ordena.</li><li><b>C:</b> CROSS JOIN combina tablas.</li><li><b>D:</b> HAVING filtra grupos.</li></ul>
 
 ### 265
-Q: ¿Por qué SELECT cod, COUNT(*) FROM matricula GROUP BY cod no muestra MCD101, que no tiene matrículas?
+Q: ¿Por qué SELECT cod, COUNT(*) FROM matricula GROUP BY cod no muestra MCD101, que no tiene matrículas?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) Porque COUNT(*) ignora los ceros.
 B) Porque hay un error de sintaxis.
 C) Porque el gestor lo oculta si no hay ORDER BY.
@@ -209,7 +209,7 @@ EXP: <b>Teoría.</b> <i>GROUP BY no ordena el resultado</i>, aunque a veces lo p
 <ul><li><b>B:</b> no ordena.</li><li><b>C:</b> los nulos forman un grupo.</li><li><b>D:</b> basta con las columnas no agregadas.</li></ul>
 
 ### 267
-Q: La tabla respuesta tiene las combinaciones de encuesta e ítem (1,1), (1,2), (2,1), (2,2), (3,1), (3,2), (4,1) y (4,2). ¿Cuántas filas devuelve GROUP BY id_enc, item?
+Q: La tabla respuesta tiene las combinaciones de encuesta e ítem (1,1), (1,2), (2,1), (2,2), (3,1), (3,2), (4,1) y (4,2). ¿Cuántas filas devuelve GROUP BY id_enc, item?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>
 A) 4
 B) 2
 C) 13
@@ -274,7 +274,7 @@ EXP: <b>Teoría.</b> La sintaxis antigua (SQL-89) lista las tablas separadas por
 <ul><li><b>A:</b> no conserva las filas sin pareja.</li><li><b>C:</b> tampoco.</li><li><b>D:</b> solo es un producto cartesiano si falta la condición.</li></ul>
 
 ### 272
-Q: Hay 7 asignaturas (una, DER102, sin profesor) y 6 profesores (uno, Jordi Vidal, sin asignaturas). ¿Cuántas filas da asignatura FULL JOIN profesor por id_prof?
+Q: Hay 7 asignaturas (una, DER102, sin profesor) y 6 profesores (uno, Jordi Vidal, sin asignaturas). ¿Cuántas filas da asignatura FULL JOIN profesor por id_prof?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>
 A) 6
 B) 7
 C) 9
@@ -287,7 +287,7 @@ EXP: <b>Teoría.</b> FULL = P + I + D. Una clave ajena nula, como la de DER102, 
 <ul><li><b>A:</b> es el INNER.</li><li><b>B:</b> es el LEFT o el RIGHT.</li><li><b>C:</b> no corresponde a ninguno.</li></ul>
 
 ### 273
-Q: Los profesores 2, 5 y 6 tienen jefe y los demás tienen id_jefe nulo. ¿Qué devuelve SELECT COUNT(id_jefe) FROM profesor?
+Q: Los profesores 2, 5 y 6 tienen jefe y los demás tienen id_jefe nulo. ¿Qué devuelve SELECT COUNT(id_jefe) FROM profesor?<table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>
 A) 6
 B) 3
 C) 2
@@ -318,7 +318,7 @@ ALL PRIVILEGES para todos.
 <ul><li><b>A:</b> EXECUTE es para rutinas.</li><li><b>B:</b> REFERENCES es para claves ajenas.</li><li><b>D:</b> no hace falta concederlo todo.</li></ul>
 
 ### 275
-Q: Las 12 matrículas incluyen dos con nota nula. ¿Cuántas filas borra DELETE FROM matricula WHERE nota < 5 OR nota >= 5?
+Q: Las 12 matrículas incluyen dos con nota nula. ¿Cuántas filas borra DELETE FROM matricula WHERE nota < 5 OR nota >= 5?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>
 A) 10, porque las nulas no cumplen ninguna de las dos condiciones
 B) 12
 C) 2

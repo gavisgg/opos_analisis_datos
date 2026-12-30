@@ -18060,7 +18060,7 @@
    "id": "T04-083",
    "tema": 4,
    "num": 83,
-   "enunciado": "En la tabla hay 8 registros y el campo «satisfaccion» es nulo en uno; la suma de los demás es 26. ¿Cuánto vale Promedio([satisfaccion])?",
+   "enunciado": "En la tabla hay 8 registros y el campo «satisfaccion» es nulo en uno; la suma de los demás es 26. ¿Cuánto vale Promedio([satisfaccion])?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>",
    "opciones": [
     "3,25.",
     "3,71.",
@@ -18214,7 +18214,7 @@
    "id": "T04-094",
    "tema": 4,
    "num": 94,
-   "enunciado": "La media general de un informe es 26/7 = 3,71, pero la media de las medias por asignatura es 3,83. ¿Por qué no coinciden?",
+   "enunciado": "La media general de un informe es 26/7 = 3,71, pero la media de las medias por asignatura es 3,83. ¿Por qué no coinciden?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>",
    "opciones": [
     "Porque hay un error de cálculo en el informe.",
     "Porque el informe no admite decimales.",
@@ -18942,7 +18942,7 @@
    "id": "T04-146",
    "tema": 4,
    "num": 146,
-   "enunciado": "R tiene 10 filas y los valores de la columna «tit» son GEST (6 veces), GMAT (3) y GFIS (1). ¿Cuántas filas tiene la proyección de R sobre «tit»?",
+   "enunciado": "R tiene 10 filas y los valores de la columna «tit» son GEST (6 veces), GMAT (3) y GFIS (1). ¿Cuántas filas tiene la proyección de R sobre «tit»?<table><caption>R (columna tit)</caption><thead><tr><th>tit</th></tr></thead><tbody><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GMAT</td></tr><tr><td>GMAT</td></tr><tr><td>GMAT</td></tr><tr><td>GFIS</td></tr></tbody></table>",
    "opciones": [
     "10.",
     "3.",
@@ -18956,7 +18956,7 @@
    "id": "T04-147",
    "tema": 4,
    "num": 147,
-   "enunciado": "E tiene 4 estudiantes y M 6 matrículas, todas de los estudiantes 1, 2 y 3. ¿Qué cardinalidad tiene la combinación externa izquierda de E con M por «id_est»?",
+   "enunciado": "E tiene 4 estudiantes y M 6 matrículas, todas de los estudiantes 1, 2 y 3. ¿Qué cardinalidad tiene la combinación externa izquierda de E con M por «id_est»?<table><caption>ESTUDIANTE (E)</caption><thead><tr><th>id_est</th><th>nombre</th><th>tit</th></tr></thead><tbody><tr><td>1</td><td>Ana</td><td>GEST</td></tr><tr><td>2</td><td>Bruno</td><td>GMAT</td></tr><tr><td>3</td><td>Carla</td><td>GEST</td></tr><tr><td>4</td><td>Dídac</td><td>GFIS</td></tr></tbody></table><table><caption>MATRICULA (M)</caption><thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>7</td></tr><tr><td>1</td><td>A2</td><td>9</td></tr><tr><td>2</td><td>A1</td><td>5</td></tr><tr><td>3</td><td>A1</td><td>8</td></tr><tr><td>3</td><td>A2</td><td>6</td></tr><tr><td>3</td><td>A3</td><td>4</td></tr></tbody></table>",
    "opciones": [
     "6.",
     "4.",
@@ -19460,7 +19460,7 @@
    "id": "T04-183",
    "tema": 4,
    "num": 183,
-   "enunciado": "En la fila Criterios de «asignatura» se escribe \"Estadística\" y en la de «curso», \"2025-26\"; en la fila «o» se escribe solo \"Álgebra\" bajo «asignatura». ¿Qué devuelve la consulta?",
+   "enunciado": "En la fila Criterios de «asignatura» se escribe \"Estadística\" y en la de «curso», \"2025-26\"; en la fila «o» se escribe solo \"Álgebra\" bajo «asignatura». ¿Qué devuelve la consulta?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>",
    "opciones": [
     "Estadística y Álgebra, ambas solo de 2025-26.",
     "Solo Estadística de 2025-26.",
@@ -19544,7 +19544,7 @@
    "id": "T04-189",
    "tema": 4,
    "num": 189,
-   "enunciado": "En una tabla de 8 registros con un nulo en «satisfaccion», ¿qué devuelven Cuenta(*) y Cuenta([satisfaccion])?",
+   "enunciado": "En una tabla de 8 registros con un nulo en «satisfaccion», ¿qué devuelven Cuenta(*) y Cuenta([satisfaccion])?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>",
    "opciones": [
     "8 y 8.",
     "7 y 7.",
@@ -20664,7 +20664,7 @@
    "id": "T04-269",
    "tema": 4,
    "num": 269,
-   "enunciado": "Con la relación MATRICULA del tema (6 filas, notas 7, 9, 5, 8, 6 y 4), ¿qué cardinalidad tiene \\( \\sigma_{\\text{nota}<6}(M) \\)?",
+   "enunciado": "Con la relación MATRICULA del tema (6 filas, notas 7, 9, 5, 8, 6 y 4), ¿qué cardinalidad tiene \\( \\sigma_{\\text{nota}<6}(M) \\)?<table><caption>MATRICULA (M)</caption><thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>7</td></tr><tr><td>1</td><td>A2</td><td>9</td></tr><tr><td>2</td><td>A1</td><td>5</td></tr><tr><td>3</td><td>A1</td><td>8</td></tr><tr><td>3</td><td>A2</td><td>6</td></tr><tr><td>3</td><td>A3</td><td>4</td></tr></tbody></table>",
    "opciones": [
     "2",
     "3",
@@ -20678,7 +20678,7 @@
    "id": "T04-270",
    "tema": 4,
    "num": 270,
-   "enunciado": "Con MATRICULA (cod_asig: A1, A2, A1, A1, A2, A3), ¿cuántas tuplas tiene la proyección \\( \\pi_{\\text{cod\\_asig}}(M) \\)?",
+   "enunciado": "Con MATRICULA (cod_asig: A1, A2, A1, A1, A2, A3), ¿cuántas tuplas tiene la proyección \\( \\pi_{\\text{cod\\_asig}}(M) \\)?<table><caption>MATRICULA (M)</caption><thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>7</td></tr><tr><td>1</td><td>A2</td><td>9</td></tr><tr><td>2</td><td>A1</td><td>5</td></tr><tr><td>3</td><td>A1</td><td>8</td></tr><tr><td>3</td><td>A2</td><td>6</td></tr><tr><td>3</td><td>A3</td><td>4</td></tr></tbody></table>",
    "opciones": [
     "6",
     "3",
@@ -20692,7 +20692,7 @@
    "id": "T04-271",
    "tema": 4,
    "num": 271,
-   "enunciado": "Con ESTUDIANTE (4 filas, ids 1 a 4) y MATRICULA (matrículas de los ids 1, 2 y 3), ¿qué devuelve la semicombinación \\( E \\ltimes M \\)?",
+   "enunciado": "Con ESTUDIANTE (4 filas, ids 1 a 4) y MATRICULA (matrículas de los ids 1, 2 y 3), ¿qué devuelve la semicombinación \\( E \\ltimes M \\)?<table><caption>ESTUDIANTE (E)</caption><thead><tr><th>id_est</th><th>nombre</th><th>tit</th></tr></thead><tbody><tr><td>1</td><td>Ana</td><td>GEST</td></tr><tr><td>2</td><td>Bruno</td><td>GMAT</td></tr><tr><td>3</td><td>Carla</td><td>GEST</td></tr><tr><td>4</td><td>Dídac</td><td>GFIS</td></tr></tbody></table><table><caption>MATRICULA (M)</caption><thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>7</td></tr><tr><td>1</td><td>A2</td><td>9</td></tr><tr><td>2</td><td>A1</td><td>5</td></tr><tr><td>3</td><td>A1</td><td>8</td></tr><tr><td>3</td><td>A2</td><td>6</td></tr><tr><td>3</td><td>A3</td><td>4</td></tr></tbody></table>",
    "opciones": [
     "6 tuplas con 5 atributos.",
     "7 tuplas con 5 atributos.",
@@ -21070,7 +21070,7 @@
    "id": "T04-298",
    "tema": 4,
    "num": 298,
-   "enunciado": "En la tabla T_RESP del tema, Álgebra tiene en 2025-26 una respuesta 3 y otra nula. ¿Qué promedio de satisfacción da una consulta de totales para ese grupo?",
+   "enunciado": "En la tabla T_RESP del tema, Álgebra tiene en 2025-26 una respuesta 3 y otra nula. ¿Qué promedio de satisfacción da una consulta de totales para ese grupo?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>",
    "opciones": [
     "1,5",
     "3",
@@ -22302,7 +22302,7 @@
    "id": "T04-386",
    "tema": 4,
    "num": 386,
-   "enunciado": "Con la tabla T_RESP del tema, una consulta de totales agrupa por asignatura; «curso» lleva «Dónde» con el criterio \"2025-26\" y «satisfaccion», «Promedio» con el criterio >3. Si en 2025-26 los promedios son Estadística 4,5, Álgebra 3 y Cálculo 5, ¿cuántas filas devuelve?",
+   "enunciado": "Con la tabla T_RESP del tema, una consulta de totales agrupa por asignatura; «curso» lleva «Dónde» con el criterio \"2025-26\" y «satisfaccion», «Promedio» con el criterio >3. Si en 2025-26 los promedios son Estadística 4,5, Álgebra 3 y Cálculo 5, ¿cuántas filas devuelve?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>",
    "opciones": [
     "Tres: las tres asignaturas.",
     "Una: solo Cálculo.",
@@ -22960,7 +22960,7 @@
    "id": "T05-033",
    "tema": 5,
    "num": 33,
-   "enunciado": "¿Qué devuelve <code>SELECT * FROM matricula WHERE nota = NULL</code>?",
+   "enunciado": "¿Qué devuelve <code>SELECT * FROM matricula WHERE nota = NULL</code>?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "Las matrículas sin nota.",
     "Ninguna fila.",
@@ -23002,7 +23002,7 @@
    "id": "T05-036",
    "tema": 5,
    "num": 36,
-   "enunciado": "La columna <code>id_prof</code> de asignatura contiene 1, 2, 3 y un NULL. ¿Cuántas filas devuelve la consulta si en profesor existen los valores 1 a 6?\n<pre><code>SELECT * FROM profesor\nWHERE id_prof NOT IN (SELECT id_prof FROM asignatura);</code></pre>",
+   "enunciado": "La columna <code>id_prof</code> de asignatura contiene 1, 2, 3 y un NULL. ¿Cuántas filas devuelve la consulta si en profesor existen los valores 1 a 6?<table><caption>asignatura (columna id_prof)</caption><thead><tr><th>id_prof</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>NULL</td></tr></tbody></table><table><caption>profesor (columna id_prof)</caption><thead><tr><th>id_prof</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr><tr><td>5</td></tr><tr><td>6</td></tr></tbody></table>\n<pre><code>SELECT * FROM profesor\nWHERE id_prof NOT IN (SELECT id_prof FROM asignatura);</code></pre>",
    "opciones": [
     "0.",
     "3.",
@@ -23072,7 +23072,7 @@
    "id": "T05-041",
    "tema": 5,
    "num": 41,
-   "enunciado": "Una columna contiene los valores 4, 6, NULL y 8. ¿Qué devuelve <code>AVG(columna)</code>?",
+   "enunciado": "Una columna contiene los valores 4, 6, NULL y 8. ¿Qué devuelve <code>AVG(columna)</code>?<table><caption>t</caption><thead><tr><th>columna</th></tr></thead><tbody><tr><td>4</td></tr><tr><td>6</td></tr><tr><td>NULL</td></tr><tr><td>8</td></tr></tbody></table>",
    "opciones": [
     "4,5.",
     "6.",
@@ -23086,7 +23086,7 @@
    "id": "T05-042",
    "tema": 5,
    "num": 42,
-   "enunciado": "Con los valores 4, 6, NULL y 4 en la columna x, ¿qué devuelven COUNT(*), COUNT(x) y COUNT(DISTINCT x)?",
+   "enunciado": "Con los valores 4, 6, NULL y 4 en la columna x, ¿qué devuelven COUNT(*), COUNT(x) y COUNT(DISTINCT x)?<table><caption>t</caption><thead><tr><th>x</th></tr></thead><tbody><tr><td>4</td></tr><tr><td>6</td></tr><tr><td>NULL</td></tr><tr><td>4</td></tr></tbody></table>",
    "opciones": [
     "4, 4 y 3.",
     "3, 3 y 2.",
@@ -23156,7 +23156,7 @@
    "id": "T05-047",
    "tema": 5,
    "num": 47,
-   "enunciado": "Matrículas (asignatura, nota): (A, 8), (A, 4), (B, 7), (B, NULL), (C, 3). ¿Qué devuelve la consulta?\n<pre><code>SELECT asignatura, COUNT(*) FROM matriculas\nWHERE nota >= 5\nGROUP BY asignatura;</code></pre>",
+   "enunciado": "Matrículas (asignatura, nota): (A, 8), (A, 4), (B, 7), (B, NULL), (C, 3). ¿Qué devuelve la consulta?<table><caption>matriculas</caption><thead><tr><th>asignatura</th><th>nota</th></tr></thead><tbody><tr><td>A</td><td>8</td></tr><tr><td>A</td><td>4</td></tr><tr><td>B</td><td>7</td></tr><tr><td>B</td><td>NULL</td></tr><tr><td>C</td><td>3</td></tr></tbody></table>\n<pre><code>SELECT asignatura, COUNT(*) FROM matriculas\nWHERE nota >= 5\nGROUP BY asignatura;</code></pre>",
    "opciones": [
     "(A, 1) y (B, 1).",
     "(A, 2) y (B, 2).",
@@ -23240,7 +23240,7 @@
    "id": "T05-053",
    "tema": 5,
    "num": 53,
-   "enunciado": "ESTUDIANTE tiene 7 filas, una con titulación nula; TITULACION tiene 4, una sin estudiantes. ¿Cuántas filas da el INNER JOIN por el código de titulación?",
+   "enunciado": "ESTUDIANTE tiene 7 filas, una con titulación nula; TITULACION tiene 4, una sin estudiantes. ¿Cuántas filas da el INNER JOIN por el código de titulación?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table><table><caption>titulacion</caption><thead><tr><th>id_tit</th><th>nombre</th><th>rama</th><th>creditos</th></tr></thead><tbody><tr><td>1</td><td>Grado en Matemáticas</td><td>Ciencias</td><td>240</td></tr><tr><td>2</td><td>Grado en Psicología</td><td>Salud</td><td>240</td></tr><tr><td>3</td><td>Grado en Derecho</td><td>Sociales</td><td>240</td></tr><tr><td>4</td><td>Máster en Ciencia de Datos</td><td>Ingeniería</td><td>60</td></tr></tbody></table>",
    "opciones": [
     "7.",
     "6.",
@@ -23254,7 +23254,7 @@
    "id": "T05-054",
    "tema": 5,
    "num": 54,
-   "enunciado": "Con las mismas tablas (7 estudiantes, uno sin titulación; 4 titulaciones, una sin estudiantes), ¿cuántas filas da el FULL JOIN?",
+   "enunciado": "Con las mismas tablas (7 estudiantes, uno sin titulación; 4 titulaciones, una sin estudiantes), ¿cuántas filas da el FULL JOIN?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table><table><caption>titulacion</caption><thead><tr><th>id_tit</th><th>nombre</th><th>rama</th><th>creditos</th></tr></thead><tbody><tr><td>1</td><td>Grado en Matemáticas</td><td>Ciencias</td><td>240</td></tr><tr><td>2</td><td>Grado en Psicología</td><td>Salud</td><td>240</td></tr><tr><td>3</td><td>Grado en Derecho</td><td>Sociales</td><td>240</td></tr><tr><td>4</td><td>Máster en Ciencia de Datos</td><td>Ingeniería</td><td>60</td></tr></tbody></table>",
    "opciones": [
     "6.",
     "7.",
@@ -23268,7 +23268,7 @@
    "id": "T05-055",
    "tema": 5,
    "num": 55,
-   "enunciado": "¿Qué obtiene la siguiente consulta?\n<pre><code>SELECT a.nombre\nFROM asignatura a\nLEFT JOIN encuesta e ON e.cod = a.cod\nWHERE e.id_enc IS NULL;</code></pre>",
+   "enunciado": "¿Qué obtiene la siguiente consulta?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table>\n<pre><code>SELECT a.nombre\nFROM asignatura a\nLEFT JOIN encuesta e ON e.cod = a.cod\nWHERE e.id_enc IS NULL;</code></pre>",
    "opciones": [
     "Las asignaturas que no tienen ninguna encuesta.",
     "Todas las asignaturas.",
@@ -23282,7 +23282,7 @@
    "id": "T05-056",
    "tema": 5,
    "num": 56,
-   "enunciado": "Se quiere contar las matrículas de cada asignatura, mostrando 0 en las que no tienen. ¿Qué expresión es correcta con <code>asignatura a LEFT JOIN matricula m</code>?",
+   "enunciado": "Se quiere contar las matrículas de cada asignatura, mostrando 0 en las que no tienen. ¿Qué expresión es correcta con <code>asignatura a LEFT JOIN matricula m</code>?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "<code>COUNT(*)</code>",
     "<code>COUNT(a.cod)</code>",
@@ -23296,7 +23296,7 @@
    "id": "T05-057",
    "tema": 5,
    "num": 57,
-   "enunciado": "¿Qué efecto tiene añadir <code>WHERE e.estado = 'cerrada'</code> a una consulta con <code>asignatura a LEFT JOIN encuesta e ON e.cod = a.cod</code>?",
+   "enunciado": "¿Qué efecto tiene añadir <code>WHERE e.estado = 'cerrada'</code> a una consulta con <code>asignatura a LEFT JOIN encuesta e ON e.cod = a.cod</code>?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table>",
    "opciones": [
     "Ninguno sobre las asignaturas: siguen saliendo todas.",
     "Da un error de sintaxis.",
@@ -23310,7 +23310,7 @@
    "id": "T05-058",
    "tema": 5,
    "num": 58,
-   "enunciado": "La tabla profesor tiene la columna <code>id_jefe</code>, que apunta a la misma tabla. ¿Cómo se lista cada profesor con el nombre de su jefe, incluidos los que no tienen?",
+   "enunciado": "La tabla profesor tiene la columna <code>id_jefe</code>, que apunta a la misma tabla. ¿Cómo se lista cada profesor con el nombre de su jefe, incluidos los que no tienen?<table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>",
    "opciones": [
     "<code>profesor NATURAL JOIN profesor</code>",
     "<code>profesor p LEFT JOIN profesor j ON j.id_prof = p.id_jefe</code>",
@@ -23422,7 +23422,7 @@
    "id": "T05-066",
    "tema": 5,
    "num": 66,
-   "enunciado": "La consulta 1 devuelve {1, 2, 2, 3} y la 2, {2, 3, 4}. ¿Cuántas filas devuelven UNION y UNION ALL?",
+   "enunciado": "La consulta 1 devuelve {1, 2, 2, 3} y la 2, {2, 3, 4}. ¿Cuántas filas devuelven UNION y UNION ALL?<table><caption>Consulta 1</caption><thead><tr><th>valor</th></tr></thead><tbody><tr><td>1</td></tr><tr><td>2</td></tr><tr><td>2</td></tr><tr><td>3</td></tr></tbody></table><table><caption>Consulta 2</caption><thead><tr><th>valor</th></tr></thead><tbody><tr><td>2</td></tr><tr><td>3</td></tr><tr><td>4</td></tr></tbody></table>",
    "opciones": [
     "4 y 7.",
     "5 y 7.",
@@ -23506,7 +23506,7 @@
    "id": "T05-072",
    "tema": 5,
    "num": 72,
-   "enunciado": "Las puntuaciones, de mayor a menor, son 9, 9, 8 y 7. ¿Qué devuelve <code>RANK() OVER (ORDER BY puntuacion DESC)</code>?",
+   "enunciado": "Las puntuaciones, de mayor a menor, son 9, 9, 8 y 7. ¿Qué devuelve <code>RANK() OVER (ORDER BY puntuacion DESC)</code>?<table><caption>t</caption><thead><tr><th>puntuacion</th></tr></thead><tbody><tr><td>9</td></tr><tr><td>9</td></tr><tr><td>8</td></tr><tr><td>7</td></tr></tbody></table>",
    "opciones": [
     "1, 2, 3, 4.",
     "1, 1, 3, 4.",
@@ -23842,7 +23842,7 @@
    "id": "T05-096",
    "tema": 5,
    "num": 96,
-   "enunciado": "¿Cuántas filas devuelve la consulta si <code>id_tit</code> vale 1, 1, 2, 2, 3, 3 y NULL en siete estudiantes?\n<pre><code>SELECT * FROM estudiante WHERE id_tit &lt;> 1;</code></pre>",
+   "enunciado": "¿Cuántas filas devuelve la consulta si <code>id_tit</code> vale 1, 1, 2, 2, 3, 3 y NULL en siete estudiantes?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>\n<pre><code>SELECT * FROM estudiante WHERE id_tit &lt;> 1;</code></pre>",
    "opciones": [
     "4.",
     "5.",
@@ -23884,7 +23884,7 @@
    "id": "T05-099",
    "tema": 5,
    "num": 99,
-   "enunciado": "¿Qué consulta obtiene la asignatura con mayor número de matrículas?",
+   "enunciado": "¿Qué consulta obtiene la asignatura con mayor número de matrículas?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "<code>SELECT MAX(COUNT(*)) FROM matricula GROUP BY cod</code>",
     "<code>SELECT cod FROM matricula WHERE COUNT(*) = MAX</code>",
@@ -24640,7 +24640,7 @@
    "id": "T05-153",
    "tema": 5,
    "num": 153,
-   "enunciado": "¿Qué ocurre con <code>SELECT MAX(nombre) FROM estudiante</code>?",
+   "enunciado": "¿Qué ocurre con <code>SELECT MAX(nombre) FROM estudiante</code>?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>",
    "opciones": [
     "Da error: MAX solo admite números.",
     "Devuelve el nombre más largo.",
@@ -24654,7 +24654,7 @@
    "id": "T05-154",
    "tema": 5,
    "num": 154,
-   "enunciado": "Las matrículas de una asignatura tienen notas 8, 6, NULL y 4. ¿Qué devuelve <code>SUM(nota) / COUNT(*)</code>?",
+   "enunciado": "Las matrículas de una asignatura tienen notas 8, 6, NULL y 4. ¿Qué devuelve <code>SUM(nota) / COUNT(*)</code>?<table><caption>matricula (una asignatura)</caption><thead><tr><th>nota</th></tr></thead><tbody><tr><td>8</td></tr><tr><td>6</td></tr><tr><td>NULL</td></tr><tr><td>4</td></tr></tbody></table>",
    "opciones": [
     "6.",
     "NULL.",
@@ -24724,7 +24724,7 @@
    "id": "T05-159",
    "tema": 5,
    "num": 159,
-   "enunciado": "Las asignaturas A, B y C tienen 3, 1 y 2 aprobados, y 3, 4 y 2 matrículas. ¿Qué devuelve la consulta agrupada por asignatura con <code>WHERE nota >= 5</code> y <code>HAVING COUNT(*) >= 2</code>?",
+   "enunciado": "Las asignaturas A, B y C tienen 3, 1 y 2 aprobados, y 3, 4 y 2 matrículas. ¿Qué devuelve la consulta agrupada por asignatura con <code>WHERE nota >= 5</code> y <code>HAVING COUNT(*) >= 2</code>?<table><caption>matricula</caption><thead><tr><th>asignatura</th><th>nota</th></tr></thead><tbody><tr><td>A</td><td>7</td></tr><tr><td>A</td><td>8</td></tr><tr><td>A</td><td>6</td></tr><tr><td>B</td><td>5</td></tr><tr><td>B</td><td>3</td></tr><tr><td>B</td><td>2</td></tr><tr><td>B</td><td>4</td></tr><tr><td>C</td><td>9</td></tr><tr><td>C</td><td>6</td></tr></tbody></table>",
    "opciones": [
     "A y C.",
     "A, B y C.",
@@ -24934,7 +24934,7 @@
    "id": "T05-174",
    "tema": 5,
    "num": 174,
-   "enunciado": "X devuelve {1001, 1002} e Y, {1001, 1003, 1004}. ¿Qué devuelve <code>X INTERSECT Y</code>?",
+   "enunciado": "X devuelve {1001, 1002} e Y, {1001, 1003, 1004}. ¿Qué devuelve <code>X INTERSECT Y</code>?<table><caption>X</caption><thead><tr><th>nia</th></tr></thead><tbody><tr><td>1001</td></tr><tr><td>1002</td></tr></tbody></table><table><caption>Y</caption><thead><tr><th>nia</th></tr></thead><tbody><tr><td>1001</td></tr><tr><td>1003</td></tr><tr><td>1004</td></tr></tbody></table>",
    "opciones": [
     "{1002}.",
     "{1001, 1002, 1003, 1004}.",
@@ -25018,7 +25018,7 @@
    "id": "T05-180",
    "tema": 5,
    "num": 180,
-   "enunciado": "Las puntuaciones, de mayor a menor, son 10, 8, 8, 8 y 5. ¿Qué valor da <code>DENSE_RANK()</code> a la puntuación 5?",
+   "enunciado": "Las puntuaciones, de mayor a menor, son 10, 8, 8, 8 y 5. ¿Qué valor da <code>DENSE_RANK()</code> a la puntuación 5?<table><caption>t</caption><thead><tr><th>puntuacion</th></tr></thead><tbody><tr><td>10</td></tr><tr><td>8</td></tr><tr><td>8</td></tr><tr><td>8</td></tr><tr><td>5</td></tr></tbody></table>",
    "opciones": [
     "5.",
     "4.",
@@ -25732,7 +25732,7 @@
    "id": "T05-231",
    "tema": 5,
    "num": 231,
-   "enunciado": "asignatura.id_prof tiene ON DELETE SET NULL. ¿Qué ocurre con PSI102 al ejecutar DELETE FROM profesor WHERE id_prof = 5?",
+   "enunciado": "asignatura.id_prof tiene ON DELETE SET NULL. ¿Qué ocurre con PSI102 al ejecutar DELETE FROM profesor WHERE id_prof = 5?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>",
    "opciones": [
     "Se borra también PSI102.",
     "Se rechaza el borrado del profesor.",
@@ -25746,7 +25746,7 @@
    "id": "T05-232",
    "tema": 5,
    "num": 232,
-   "enunciado": "matricula.nia tiene ON DELETE CASCADE y la tabla tiene 12 filas. La estudiante 1001 tiene tres matrículas. ¿Cuántas quedan tras DELETE FROM estudiante WHERE nia = 1001?",
+   "enunciado": "matricula.nia tiene ON DELETE CASCADE y la tabla tiene 12 filas. La estudiante 1001 tiene tres matrículas. ¿Cuántas quedan tras DELETE FROM estudiante WHERE nia = 1001?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "12",
     "9",
@@ -25956,7 +25956,7 @@
    "id": "T05-247",
    "tema": 5,
    "num": 247,
-   "enunciado": "¿Qué devuelve SELECT nombre, creditos * 25 AS horas FROM asignatura WHERE cod = 'DER101' (DER101 tiene 9 créditos)?",
+   "enunciado": "¿Qué devuelve SELECT nombre, creditos * 25 AS horas FROM asignatura WHERE cod = 'DER101' (DER101 tiene 9 créditos)?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table>",
    "opciones": [
     "9",
     "34",
@@ -25970,7 +25970,7 @@
    "id": "T05-248",
    "tema": 5,
    "num": 248,
-   "enunciado": "Siete estudiantes tienen id_tit 1, 1, 2, 2, 3, 3 y NULL. ¿Cuántas filas devuelve SELECT DISTINCT id_tit FROM estudiante?",
+   "enunciado": "Siete estudiantes tienen id_tit 1, 1, 2, 2, 3, 3 y NULL. ¿Cuántas filas devuelve SELECT DISTINCT id_tit FROM estudiante?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>",
    "opciones": [
     "3",
     "4",
@@ -26138,7 +26138,7 @@
    "id": "T05-260",
    "tema": 5,
    "num": 260,
-   "enunciado": "Las notas no nulas de matricula, de mayor a menor, son 9,5; 9,0; 8,5; 7,5; 7,0; 6,5… ¿Qué primera nota devuelve ORDER BY nota DESC NULLS LAST OFFSET 3 ROWS FETCH FIRST 3 ROWS ONLY?",
+   "enunciado": "Las notas no nulas de matricula, de mayor a menor, son 9,5; 9,0; 8,5; 7,5; 7,0; 6,5… ¿Qué primera nota devuelve ORDER BY nota DESC NULLS LAST OFFSET 3 ROWS FETCH FIRST 3 ROWS ONLY?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "9,5",
     "8,5",
@@ -26152,7 +26152,7 @@
    "id": "T05-261",
    "tema": 5,
    "num": 261,
-   "enunciado": "La tabla matricula tiene 12 filas de 6 estudiantes distintos. ¿Qué devuelve COUNT(DISTINCT nia)?",
+   "enunciado": "La tabla matricula tiene 12 filas de 6 estudiantes distintos. ¿Qué devuelve COUNT(DISTINCT nia)?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "12",
     "6",
@@ -26208,7 +26208,7 @@
    "id": "T05-265",
    "tema": 5,
    "num": 265,
-   "enunciado": "¿Por qué SELECT cod, COUNT(*) FROM matricula GROUP BY cod no muestra MCD101, que no tiene matrículas?",
+   "enunciado": "¿Por qué SELECT cod, COUNT(*) FROM matricula GROUP BY cod no muestra MCD101, que no tiene matrículas?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "Porque COUNT(*) ignora los ceros.",
     "Porque hay un error de sintaxis.",
@@ -26236,7 +26236,7 @@
    "id": "T05-267",
    "tema": 5,
    "num": 267,
-   "enunciado": "La tabla respuesta tiene las combinaciones de encuesta e ítem (1,1), (1,2), (2,1), (2,2), (3,1), (3,2), (4,1) y (4,2). ¿Cuántas filas devuelve GROUP BY id_enc, item?",
+   "enunciado": "La tabla respuesta tiene las combinaciones de encuesta e ítem (1,1), (1,2), (2,1), (2,2), (3,1), (3,2), (4,1) y (4,2). ¿Cuántas filas devuelve GROUP BY id_enc, item?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "4",
     "2",
@@ -26306,7 +26306,7 @@
    "id": "T05-272",
    "tema": 5,
    "num": 272,
-   "enunciado": "Hay 7 asignaturas (una, DER102, sin profesor) y 6 profesores (uno, Jordi Vidal, sin asignaturas). ¿Cuántas filas da asignatura FULL JOIN profesor por id_prof?",
+   "enunciado": "Hay 7 asignaturas (una, DER102, sin profesor) y 6 profesores (uno, Jordi Vidal, sin asignaturas). ¿Cuántas filas da asignatura FULL JOIN profesor por id_prof?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>",
    "opciones": [
     "6",
     "7",
@@ -26320,7 +26320,7 @@
    "id": "T05-273",
    "tema": 5,
    "num": 273,
-   "enunciado": "Los profesores 2, 5 y 6 tienen jefe y los demás tienen id_jefe nulo. ¿Qué devuelve SELECT COUNT(id_jefe) FROM profesor?",
+   "enunciado": "Los profesores 2, 5 y 6 tienen jefe y los demás tienen id_jefe nulo. ¿Qué devuelve SELECT COUNT(id_jefe) FROM profesor?<table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>",
    "opciones": [
     "6",
     "3",
@@ -26348,7 +26348,7 @@
    "id": "T05-275",
    "tema": 5,
    "num": 275,
-   "enunciado": "Las 12 matrículas incluyen dos con nota nula. ¿Cuántas filas borra DELETE FROM matricula WHERE nota < 5 OR nota >= 5?",
+   "enunciado": "Las 12 matrículas incluyen dos con nota nula. ¿Cuántas filas borra DELETE FROM matricula WHERE nota < 5 OR nota >= 5?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "10, porque las nulas no cumplen ninguna de las dos condiciones",
     "12",
@@ -26390,7 +26390,7 @@
    "id": "T05-278",
    "tema": 5,
    "num": 278,
-   "enunciado": "Las notas no nulas de Psicología (PSI101 y PSI102) son 9,5; 9,0; 5,0 y 6,5. ¿Qué media da la consulta por titulación?",
+   "enunciado": "Las notas no nulas de Psicología (PSI101 y PSI102) son 9,5; 9,0; 5,0 y 6,5. ¿Qué media da la consulta por titulación?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "7,83",
     "6,5",
@@ -26446,7 +26446,7 @@
    "id": "T05-282",
    "tema": 5,
    "num": 282,
-   "enunciado": "Hay dos asignaturas de Psicología (PSI101, PSI102). Núria y Òscar están en las dos; Laura, solo en PSI101. ¿Qué devuelve la consulta de doble NOT EXISTS que busca a quienes están en todas?",
+   "enunciado": "Hay dos asignaturas de Psicología (PSI101, PSI102). Núria y Òscar están en las dos; Laura, solo en PSI101. ¿Qué devuelve la consulta de doble NOT EXISTS que busca a quienes están en todas?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "Laura, Núria y Òscar",
     "Solo Laura",
@@ -26460,7 +26460,7 @@
    "id": "T05-283",
    "tema": 5,
    "num": 283,
-   "enunciado": "La media general de las notas es 6,65 y la media de las medias por asignatura, 6,51. ¿Por qué difieren?",
+   "enunciado": "La media general de las notas es 6,65 y la media de las medias por asignatura, 6,51. ¿Por qué difieren?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "Por un error de redondeo.",
     "Porque la media de medias da el mismo peso a cada asignatura, aunque tengan distinto número de notas.",
@@ -26502,7 +26502,7 @@
    "id": "T05-286",
    "tema": 5,
    "num": 286,
-   "enunciado": "MAT102 tiene 2 matrículas, 1 presentada y 1 aprobada. ¿Qué tasas de rendimiento (aprobados/matriculados) y de éxito (aprobados/presentados) da la agregación condicional?",
+   "enunciado": "MAT102 tiene 2 matrículas, 1 presentada y 1 aprobada. ¿Qué tasas de rendimiento (aprobados/matriculados) y de éxito (aprobados/presentados) da la agregación condicional?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "100 % y 50 %",
     "50 % y 50 %",
@@ -26516,7 +26516,7 @@
    "id": "T05-287",
    "tema": 5,
    "num": 287,
-   "enunciado": "En la CTE recursiva que recorre la jerarquía de profesores, ¿cuántos aparecen en el nivel 2 (los que tienen jefe)?",
+   "enunciado": "En la CTE recursiva que recorre la jerarquía de profesores, ¿cuántos aparecen en el nivel 2 (los que tienen jefe)?<table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>",
    "opciones": [
     "3",
     "1",
@@ -26544,7 +26544,7 @@
    "id": "T05-289",
    "tema": 5,
    "num": 289,
-   "enunciado": "Las respuestas de la encuesta 2, por id_resp, valen 2, 3 y 4. ¿Qué devuelve LAG(valor) OVER (ORDER BY id_resp) en la primera fila?",
+   "enunciado": "Las respuestas de la encuesta 2, por id_resp, valen 2, 3 y 4. ¿Qué devuelve LAG(valor) OVER (ORDER BY id_resp) en la primera fila?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "2",
     "3",
@@ -26558,7 +26558,7 @@
    "id": "T05-290",
    "tema": 5,
    "num": 290,
-   "enunciado": "Las respuestas al ítem 1, de mayor a menor, son 5, 5, 5, 4, 3, 3 y 2. ¿Qué valor asigna RANK() a las respuestas de valor 3?",
+   "enunciado": "Las respuestas al ítem 1, de mayor a menor, son 5, 5, 5, 4, 3, 3 y 2. ¿Qué valor asigna RANK() a las respuestas de valor 3?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "3",
     "5",
@@ -26600,7 +26600,7 @@
    "id": "T05-293",
    "tema": 5,
    "num": 293,
-   "enunciado": "Se ejecuta UPDATE matricula SET nota = nota + 0.5 WHERE cod = 'MAT102'. ¿Qué ocurre con la nota nula de 1002 en MAT102?",
+   "enunciado": "Se ejecuta UPDATE matricula SET nota = nota + 0.5 WHERE cod = 'MAT102'. ¿Qué ocurre con la nota nula de 1002 en MAT102?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "Pasa a 0,5.",
     "La sentencia falla.",
@@ -26628,7 +26628,7 @@
    "id": "T05-295",
    "tema": 5,
    "num": 295,
-   "enunciado": "La tabla respuesta tiene 13 filas, dos con valor nulo. ¿Cuántas quedan tras DELETE FROM respuesta WHERE valor IS NULL?",
+   "enunciado": "La tabla respuesta tiene 13 filas, dos con valor nulo. ¿Cuántas quedan tras DELETE FROM respuesta WHERE valor IS NULL?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "13",
     "2",
@@ -27230,7 +27230,7 @@
    "id": "T05-338",
    "tema": 5,
    "num": 338,
-   "enunciado": "La tabla matricula tiene el disparador del tema, AFTER UPDATE OF nota … FOR EACH ROW, que inserta en auditoria (nia, cod, antes, despues) los valores OLD y NEW. Se ejecuta UPDATE matricula SET nota = 5 WHERE cod = 'DER101', que afecta a 1005 (7,5) y a 1006 (3,5). ¿Qué filas se añaden a auditoria?",
+   "enunciado": "La tabla matricula tiene el disparador del tema, AFTER UPDATE OF nota … FOR EACH ROW, que inserta en auditoria (nia, cod, antes, despues) los valores OLD y NEW. Se ejecuta UPDATE matricula SET nota = 5 WHERE cod = 'DER101', que afecta a 1005 (7,5) y a 1006 (3,5). ¿Qué filas se añaden a auditoria?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "Una sola fila, porque es una sola sentencia.",
     "Ninguna, porque el disparador solo actúa sobre inserciones.",
@@ -27272,7 +27272,7 @@
    "id": "T05-341",
    "tema": 5,
    "num": 341,
-   "enunciado": "Se ejecuta: BEGIN; UPDATE matricula SET nota = 6 WHERE nia = 1002 AND cod = 'MAT102'; SAVEPOINT sp1; DELETE FROM matricula WHERE cod = 'PSI101'; ROLLBACK; COMMIT;. Antes, la nota de 1002 en MAT102 era nula y PSI101 tenía 3 matrículas. ¿Qué queda?",
+   "enunciado": "Se ejecuta: BEGIN; UPDATE matricula SET nota = 6 WHERE nia = 1002 AND cod = 'MAT102'; SAVEPOINT sp1; DELETE FROM matricula WHERE cod = 'PSI101'; ROLLBACK; COMMIT;. Antes, la nota de 1002 en MAT102 era nula y PSI101 tenía 3 matrículas. ¿Qué queda?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "Nota 6 y 3 matrículas de PSI101.",
     "Nota nula y 3 matrículas de PSI101.",
@@ -27426,7 +27426,7 @@
    "id": "T05-352",
    "tema": 5,
    "num": 352,
-   "enunciado": "La tabla cruzada de Access TRANSFORM Avg(r.valor) … PIVOT r.item se reescribe en SQL estándar con AVG(CASE WHEN r.item = 1 THEN r.valor END) AS item_1 y AVG(CASE WHEN r.item = 2 THEN r.valor END) AS item_2, agrupando por asignatura. Las respuestas de MAT101 son: ítem 1, 4 y 5; ítem 2, 3 y nulo. ¿Qué fila sale para MAT101?",
+   "enunciado": "La tabla cruzada de Access TRANSFORM Avg(r.valor) … PIVOT r.item se reescribe en SQL estándar con AVG(CASE WHEN r.item = 1 THEN r.valor END) AS item_1 y AVG(CASE WHEN r.item = 2 THEN r.valor END) AS item_2, agrupando por asignatura. Las respuestas de MAT101 son: ítem 1, 4 y 5; ítem 2, 3 y nulo. ¿Qué fila sale para MAT101?<table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table><table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "item_1 = 4,5 e item_2 = 1,5.",
     "item_1 = 2,25 e item_2 = 1,5.",
@@ -27538,7 +27538,7 @@
    "id": "T05-360",
    "tema": 5,
    "num": 360,
-   "enunciado": "Las respuestas al ítem 2 son 3, NULL, 4, 4, NULL y 2. ¿Qué devuelve SELECT AVG(valor) FROM respuesta WHERE item = 2?",
+   "enunciado": "Las respuestas al ítem 2 son 3, NULL, 4, 4, NULL y 2. ¿Qué devuelve SELECT AVG(valor) FROM respuesta WHERE item = 2?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "2,17.",
     "3,5.",
@@ -27636,7 +27636,7 @@
    "id": "T05-367",
    "tema": 5,
    "num": 367,
-   "enunciado": "Las respuestas de la encuesta 3 son 5, 5, 4 y NULL. ¿Qué devuelve SUM(valor) OVER (PARTITION BY id_enc) en sus filas?",
+   "enunciado": "Las respuestas de la encuesta 3 son 5, 5, 4 y NULL. ¿Qué devuelve SUM(valor) OVER (PARTITION BY id_enc) en sus filas?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "14 en cada una de las cuatro filas.",
     "Una sola fila con 14.",
@@ -27650,7 +27650,7 @@
    "id": "T05-368",
    "tema": 5,
    "num": 368,
-   "enunciado": "Se aplica NTILE(2) OVER (ORDER BY nia) a los 7 estudiantes. ¿Cómo quedan los grupos?",
+   "enunciado": "Se aplica NTILE(2) OVER (ORDER BY nia) a los 7 estudiantes. ¿Cómo quedan los grupos?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>",
    "opciones": [
     "Dos grupos de 3,5 filas.",
     "Siete grupos de una fila.",
@@ -27664,7 +27664,7 @@
    "id": "T05-369",
    "tema": 5,
    "num": 369,
-   "enunciado": "Las respuestas de la encuesta 1, por id_resp, valen 4, 5, 3 y NULL. ¿Qué devuelve SUM(valor) OVER (ORDER BY id_resp)?",
+   "enunciado": "Las respuestas de la encuesta 1, por id_resp, valen 4, 5, 3 y NULL. ¿Qué devuelve SUM(valor) OVER (ORDER BY id_resp)?<table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "4, 9, 12 y NULL.",
     "12 en las cuatro filas.",
@@ -27720,7 +27720,7 @@
    "id": "T05-373",
    "tema": 5,
    "num": 373,
-   "enunciado": "En la base de ejemplo, PSI101 la cursan 1001, 1003 y 1004, y PSI102, 1003 y 1004. ¿Cuántas filas devuelve la intersección de los nia de ambas asignaturas?",
+   "enunciado": "En la base de ejemplo, PSI101 la cursan 1001, 1003 y 1004, y PSI102, 1003 y 1004. ¿Cuántas filas devuelve la intersección de los nia de ambas asignaturas?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "5.",
     "3.",
@@ -27734,7 +27734,7 @@
    "id": "T05-374",
    "tema": 5,
    "num": 374,
-   "enunciado": "Las 5 encuestas tienen en total 13 respuestas, y la encuesta 5 no tiene ninguna. ¿Cuántas filas devuelve SELECT * FROM encuesta e LEFT JOIN respuesta r ON r.id_enc = e.id_enc?",
+   "enunciado": "Las 5 encuestas tienen en total 13 respuestas, y la encuesta 5 no tiene ninguna. ¿Cuántas filas devuelve SELECT * FROM encuesta e LEFT JOIN respuesta r ON r.id_enc = e.id_enc?<table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table><table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "13.",
     "14.",
@@ -27748,7 +27748,7 @@
    "id": "T05-375",
    "tema": 5,
    "num": 375,
-   "enunciado": "Las encuestas cerradas (1, 2 y 3) tienen respuestas válidas que suman 35, con 9 valores no nulos y 2 nulos. ¿Qué devuelve SELECT AVG(r.valor) FROM encuesta e JOIN respuesta r ON r.id_enc = e.id_enc WHERE e.estado = 'cerrada'?",
+   "enunciado": "Las encuestas cerradas (1, 2 y 3) tienen respuestas válidas que suman 35, con 9 valores no nulos y 2 nulos. ¿Qué devuelve SELECT AVG(r.valor) FROM encuesta e JOIN respuesta r ON r.id_enc = e.id_enc WHERE e.estado = 'cerrada'?<table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table><table><caption>respuesta</caption><thead><tr><th>id_resp</th><th>id_enc</th><th>item</th><th>valor</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>4</td></tr><tr><td>2</td><td>1</td><td>1</td><td>5</td></tr><tr><td>3</td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>1</td><td>2</td><td>NULL</td></tr><tr><td>5</td><td>2</td><td>1</td><td>2</td></tr><tr><td>6</td><td>2</td><td>1</td><td>3</td></tr><tr><td>7</td><td>2</td><td>2</td><td>4</td></tr><tr><td>8</td><td>3</td><td>1</td><td>5</td></tr><tr><td>9</td><td>3</td><td>1</td><td>5</td></tr><tr><td>10</td><td>3</td><td>2</td><td>4</td></tr><tr><td>11</td><td>3</td><td>2</td><td>NULL</td></tr><tr><td>12</td><td>4</td><td>1</td><td>3</td></tr><tr><td>13</td><td>4</td><td>2</td><td>2</td></tr></tbody></table>",
    "opciones": [
     "Aproximadamente 3,89.",
     "Aproximadamente 3,18.",
@@ -27804,7 +27804,7 @@
    "id": "T05-379",
    "tema": 5,
    "num": 379,
-   "enunciado": "Se ejecuta UPDATE asignatura SET id_prof = (SELECT id_prof FROM profesor WHERE nombre = 'Jordi Vidal') WHERE cod = 'DER102'. Antes, Jordi Vidal (profesor 6) era el único profesor sin asignaturas y DER102 no tenía profesor. ¿Cuántos profesores quedan sin asignaturas?",
+   "enunciado": "Se ejecuta UPDATE asignatura SET id_prof = (SELECT id_prof FROM profesor WHERE nombre = 'Jordi Vidal') WHERE cod = 'DER102'. Antes, Jordi Vidal (profesor 6) era el único profesor sin asignaturas y DER102 no tenía profesor. ¿Cuántos profesores quedan sin asignaturas?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table><table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>",
    "opciones": [
     "1.",
     "0.",
@@ -27832,7 +27832,7 @@
    "id": "T05-381",
    "tema": 5,
    "num": 381,
-   "enunciado": "Las notas de MAT101 son 8,5 y 4,0, sin nulos. ¿Cuántas matrículas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT101')?",
+   "enunciado": "Las notas de MAT101 son 8,5 y 4,0, sin nulos. ¿Cuántas matrículas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT101')?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "3: incluye el 8,5.",
     "8: las mayores que 4,0.",
@@ -27846,7 +27846,7 @@
    "id": "T05-382",
    "tema": 5,
    "num": 382,
-   "enunciado": "Las notas de MAT102 son 7,0 y NULL. ¿Cuántas filas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT102')?",
+   "enunciado": "Las notas de MAT102 son 7,0 y NULL. ¿Cuántas filas cumplen nota > ALL (SELECT nota FROM matricula WHERE cod = 'MAT102')?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "4: las mayores que 7,0.",
     "10: todas las notas no nulas.",
@@ -27874,7 +27874,7 @@
    "id": "T05-384",
    "tema": 5,
    "num": 384,
-   "enunciado": "Las notas de PSI101 son 9,5, 9,0 y 5,0. ¿Qué devuelve SELECT ROUND(AVG(nota), 1) FROM matricula WHERE cod = 'PSI101'?",
+   "enunciado": "Las notas de PSI101 son 9,5, 9,0 y 5,0. ¿Qué devuelve SELECT ROUND(AVG(nota), 1) FROM matricula WHERE cod = 'PSI101'?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "7,83.",
     "23,5.",
@@ -27888,7 +27888,7 @@
    "id": "T05-385",
    "tema": 5,
    "num": 385,
-   "enunciado": "Se calcula ROW_NUMBER() OVER (PARTITION BY id_tit ORDER BY f_nac) sobre los estudiantes. En la titulación 3 están Paula Martí (2004-09-30) y Quim Ferrer (2001-05-12). ¿Quién recibe el número 1?",
+   "enunciado": "Se calcula ROW_NUMBER() OVER (PARTITION BY id_tit ORDER BY f_nac) sobre los estudiantes. En la titulación 3 están Paula Martí (2004-09-30) y Quim Ferrer (2001-05-12). ¿Quién recibe el número 1?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>",
    "opciones": [
     "Quim Ferrer, porque es la fecha más antigua de su partición.",
     "Paula Martí, porque aparece antes en la tabla.",
@@ -27930,7 +27930,7 @@
    "id": "T05-388",
    "tema": 5,
    "num": 388,
-   "enunciado": "¿Cuántas filas devuelve la autocombinación FROM profesor p JOIN profesor q ON p.departamento = q.departamento AND p.id_prof < q.id_prof? (Estadística: profesores 1, 2 y 6; Psicología: 3 y 5; Derecho Civil: 4.)",
+   "enunciado": "¿Cuántas filas devuelve la autocombinación FROM profesor p JOIN profesor q ON p.departamento = q.departamento AND p.id_prof < q.id_prof? (Estadística: profesores 1, 2 y 6; Psicología: 3 y 5; Derecho Civil: 4.)<table><caption>profesor</caption><thead><tr><th>id_prof</th><th>nombre</th><th>departamento</th><th>categoria</th><th>id_jefe</th></tr></thead><tbody><tr><td>1</td><td>Ana Ferrer</td><td>Estadística</td><td>CU</td><td>NULL</td></tr><tr><td>2</td><td>Lluís Soler</td><td>Estadística</td><td>TU</td><td>1</td></tr><tr><td>3</td><td>Marta Gil</td><td>Psicología</td><td>TU</td><td>NULL</td></tr><tr><td>4</td><td>Pau Ribes</td><td>Derecho Civil</td><td>TU</td><td>NULL</td></tr><tr><td>5</td><td>Carla Mora</td><td>Psicología</td><td>AYD</td><td>3</td></tr><tr><td>6</td><td>Jordi Vidal</td><td>Estadística</td><td>ASO</td><td>1</td></tr></tbody></table>",
    "opciones": [
     "8.",
     "9.",
@@ -27944,7 +27944,7 @@
    "id": "T05-389",
    "tema": 5,
    "num": 389,
-   "enunciado": "Se define WITH media_asig AS (SELECT cod, AVG(nota) AS media FROM matricula GROUP BY cod) y se cuentan las filas con media < (SELECT AVG(media) FROM media_asig). Las medias son 5,5; 6,0; 6,25; 7,0; 7,83 y 6,5, y su media es 6,51. ¿Cuántas cumplen la condición?",
+   "enunciado": "Se define WITH media_asig AS (SELECT cod, AVG(nota) AS media FROM matricula GROUP BY cod) y se cuentan las filas con media < (SELECT AVG(media) FROM media_asig). Las medias son 5,5; 6,0; 6,25; 7,0; 7,83 y 6,5, y su media es 6,51. ¿Cuántas cumplen la condición?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "6.",
     "2.",
@@ -27986,7 +27986,7 @@
    "id": "T05-392",
    "tema": 5,
    "num": 392,
-   "enunciado": "Se ejecuta ALTER TABLE encuesta ADD COLUMN canal VARCHAR(10) DEFAULT 'web' sobre la tabla, que ya tiene 5 filas. ¿Qué valor toma canal en esas filas?",
+   "enunciado": "Se ejecuta ALTER TABLE encuesta ADD COLUMN canal VARCHAR(10) DEFAULT 'web' sobre la tabla, que ya tiene 5 filas. ¿Qué valor toma canal en esas filas?<table><caption>encuesta</caption><thead><tr><th>id_enc</th><th>cod</th><th>curso_acad</th><th>estado</th></tr></thead><tbody><tr><td>1</td><td>MAT101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>2</td><td>MAT102</td><td>2025-26</td><td>cerrada</td></tr><tr><td>3</td><td>PSI101</td><td>2025-26</td><td>cerrada</td></tr><tr><td>4</td><td>DER101</td><td>2025-26</td><td>abierta</td></tr><tr><td>5</td><td>MCD101</td><td>2025-26</td><td>borrador</td></tr></tbody></table>",
    "opciones": [
     "NULL en todas.",
     "La sentencia falla, porque la tabla tiene filas.",
@@ -28014,7 +28014,7 @@
    "id": "T05-394",
    "tema": 5,
    "num": 394,
-   "enunciado": "El tema calcula ROUND(nota - AVG(nota) OVER (PARTITION BY cod), 2) en PSI101, cuya media es 7,83. ¿Qué valor obtiene la matrícula de 1004, con un 5,0?",
+   "enunciado": "El tema calcula ROUND(nota - AVG(nota) OVER (PARTITION BY cod), 2) en PSI101, cuya media es 7,83. ¿Qué valor obtiene la matrícula de 1004, con un 5,0?<table><caption>matricula</caption><thead><tr><th>nia</th><th>cod</th><th>nota</th></tr></thead><tbody><tr><td>1001</td><td>MAT101</td><td>8.5</td></tr><tr><td>1001</td><td>MAT102</td><td>7.0</td></tr><tr><td>1001</td><td>PSI101</td><td>9.5</td></tr><tr><td>1002</td><td>MAT101</td><td>4.0</td></tr><tr><td>1002</td><td>MAT102</td><td>NULL</td></tr><tr><td>1003</td><td>PSI101</td><td>9.0</td></tr><tr><td>1003</td><td>PSI102</td><td>6.5</td></tr><tr><td>1004</td><td>PSI101</td><td>5.0</td></tr><tr><td>1004</td><td>PSI102</td><td>NULL</td></tr><tr><td>1005</td><td>DER101</td><td>7.5</td></tr><tr><td>1005</td><td>DER102</td><td>6.0</td></tr><tr><td>1006</td><td>DER101</td><td>3.5</td></tr></tbody></table>",
    "opciones": [
     "2,83.",
     "7,83.",

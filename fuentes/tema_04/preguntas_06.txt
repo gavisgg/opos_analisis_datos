@@ -259,7 +259,7 @@ EXP: <b>Teoría.</b> Operadores <i>primitivos</i> del álgebra relacional (cinco
 <ul><li><b>A:</b> la proyección es primitiva.</li><li><b>B:</b> la diferencia es primitiva.</li><li><b>C:</b> el producto es primitivo.</li></ul>
 
 ### 146
-Q: R tiene 10 filas y los valores de la columna «tit» son GEST (6 veces), GMAT (3) y GFIS (1). ¿Cuántas filas tiene la proyección de R sobre «tit»?
+Q: R tiene 10 filas y los valores de la columna «tit» son GEST (6 veces), GMAT (3) y GFIS (1). ¿Cuántas filas tiene la proyección de R sobre «tit»?<table><caption>R (columna tit)</caption><thead><tr><th>tit</th></tr></thead><tbody><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GEST</td></tr><tr><td>GMAT</td></tr><tr><td>GMAT</td></tr><tr><td>GMAT</td></tr><tr><td>GFIS</td></tr></tbody></table>
 A) 10.
 B) 3.
 C) 1.
@@ -272,7 +272,7 @@ EXP: <b>Teoría.</b> La <i>proyección</i> π elige columnas y, como el resultad
 <ul><li><b>A:</b> sería SELECT sin DISTINCT.</li><li><b>C:</b> es la frecuencia de GFIS.</li><li><b>D:</b> es la frecuencia de GEST.</li></ul>
 
 ### 147
-Q: E tiene 4 estudiantes y M 6 matrículas, todas de los estudiantes 1, 2 y 3. ¿Qué cardinalidad tiene la combinación externa izquierda de E con M por «id_est»?
+Q: E tiene 4 estudiantes y M 6 matrículas, todas de los estudiantes 1, 2 y 3. ¿Qué cardinalidad tiene la combinación externa izquierda de E con M por «id_est»?<table><caption>ESTUDIANTE (E)</caption><thead><tr><th>id_est</th><th>nombre</th><th>tit</th></tr></thead><tbody><tr><td>1</td><td>Ana</td><td>GEST</td></tr><tr><td>2</td><td>Bruno</td><td>GMAT</td></tr><tr><td>3</td><td>Carla</td><td>GEST</td></tr><tr><td>4</td><td>Dídac</td><td>GFIS</td></tr></tbody></table><table><caption>MATRICULA (M)</caption><thead><tr><th>id_est</th><th>cod_asig</th><th>nota</th></tr></thead><tbody><tr><td>1</td><td>A1</td><td>7</td></tr><tr><td>1</td><td>A2</td><td>9</td></tr><tr><td>2</td><td>A1</td><td>5</td></tr><tr><td>3</td><td>A1</td><td>8</td></tr><tr><td>3</td><td>A2</td><td>6</td></tr><tr><td>3</td><td>A3</td><td>4</td></tr></tbody></table>
 A) 6.
 B) 4.
 C) 7.

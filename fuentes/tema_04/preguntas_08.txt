@@ -90,7 +90,7 @@ EXP: <b>Teoría.</b> Access tiene dos asistentes de consulta para controlar la c
 <ul><li><b>B:</b> localiza valores repetidos.</li><li><b>C:</b> crea tablas de doble entrada.</li><li><b>D:</b> prepara etiquetas para correo.</li></ul>
 
 ### 183
-Q: En la fila Criterios de «asignatura» se escribe "Estadística" y en la de «curso», "2025-26"; en la fila «o» se escribe solo "Álgebra" bajo «asignatura». ¿Qué devuelve la consulta?
+Q: En la fila Criterios de «asignatura» se escribe "Estadística" y en la de «curso», "2025-26"; en la fila «o» se escribe solo "Álgebra" bajo «asignatura». ¿Qué devuelve la consulta?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>
 A) Estadística y Álgebra, ambas solo de 2025-26.
 B) Solo Estadística de 2025-26.
 C) Estadística de 2025-26 y Álgebra de cualquier curso.
@@ -168,7 +168,7 @@ EXP: <b>Teoría.</b> Funciones de fecha. <i>DifFecha("d"; f1; f2)</i> da los int
 <ul><li><b>A:</b> suma un intervalo.</li><li><b>C:</b> da la fecha y la hora actuales.</li><li><b>D:</b> cuenta caracteres.</li></ul>
 
 ### 189
-Q: En una tabla de 8 registros con un nulo en «satisfaccion», ¿qué devuelven Cuenta(*) y Cuenta([satisfaccion])?
+Q: En una tabla de 8 registros con un nulo en «satisfaccion», ¿qué devuelven Cuenta(*) y Cuenta([satisfaccion])?<table><caption>T_RESP</caption><thead><tr><th>id</th><th>asignatura</th><th>curso</th><th>satisfaccion</th></tr></thead><tbody><tr><td>1</td><td>Estadística</td><td>2024-25</td><td>4</td></tr><tr><td>2</td><td>Estadística</td><td>2024-25</td><td>3</td></tr><tr><td>3</td><td>Estadística</td><td>2025-26</td><td>5</td></tr><tr><td>4</td><td>Estadística</td><td>2025-26</td><td>4</td></tr><tr><td>5</td><td>Álgebra</td><td>2024-25</td><td>2</td></tr><tr><td>6</td><td>Álgebra</td><td>2025-26</td><td>3</td></tr><tr><td>7</td><td>Álgebra</td><td>2025-26</td><td><i>nulo</i></td></tr><tr><td>8</td><td>Cálculo</td><td>2025-26</td><td>5</td></tr></tbody></table>
 A) 8 y 8.
 B) 7 y 7.
 C) 7 y 8.

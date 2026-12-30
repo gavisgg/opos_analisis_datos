@@ -25,7 +25,7 @@ EXP: <b>Teoría.</b> Como los nulos no cuentan ni en la suma ni en el recuento, 
 <ul><li><b>A:</b> COUNT(*) mete los nulos en el denominador.</li><li><b>C:</b> es el punto medio del rango.</li><li><b>D:</b> cuenta los nulos como ceros.</li></ul>
 
 ### 153
-Q: ¿Qué ocurre con <code>SELECT MAX(nombre) FROM estudiante</code>?
+Q: ¿Qué ocurre con <code>SELECT MAX(nombre) FROM estudiante</code>?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table>
 A) Da error: MAX solo admite números.
 B) Devuelve el nombre más largo.
 C) Devuelve el último nombre en orden alfabético.
@@ -38,7 +38,7 @@ EXP: <b>Teoría.</b> SUM y AVG solo admiten números. <i>MIN, MAX y COUNT</i> ad
 <ul><li><b>A:</b> MAX admite cadenas.</li><li><b>B:</b> no compara longitudes.</li><li><b>D:</b> devuelve un único valor.</li></ul>
 
 ### 154
-Q: Las matrículas de una asignatura tienen notas 8, 6, NULL y 4. ¿Qué devuelve <code>SUM(nota) / COUNT(*)</code>?
+Q: Las matrículas de una asignatura tienen notas 8, 6, NULL y 4. ¿Qué devuelve <code>SUM(nota) / COUNT(*)</code>?<table><caption>matricula (una asignatura)</caption><thead><tr><th>nota</th></tr></thead><tbody><tr><td>8</td></tr><tr><td>6</td></tr><tr><td>NULL</td></tr><tr><td>4</td></tr></tbody></table>
 A) 6.
 B) NULL.
 C) 9.
@@ -103,7 +103,7 @@ EXP: <b>Teoría.</b> Una condición sobre una columna normal, sin agregación, d
 <ul><li><b>A:</b> sería válido, pero menos eficiente.</li><li><b>B:</b> ORDER BY no filtra.</li><li><b>C:</b> el SELECT no filtra.</li></ul>
 
 ### 159
-Q: Las asignaturas A, B y C tienen 3, 1 y 2 aprobados, y 3, 4 y 2 matrículas. ¿Qué devuelve la consulta agrupada por asignatura con <code>WHERE nota >= 5</code> y <code>HAVING COUNT(*) >= 2</code>?
+Q: Las asignaturas A, B y C tienen 3, 1 y 2 aprobados, y 3, 4 y 2 matrículas. ¿Qué devuelve la consulta agrupada por asignatura con <code>WHERE nota >= 5</code> y <code>HAVING COUNT(*) >= 2</code>?<table><caption>matricula</caption><thead><tr><th>asignatura</th><th>nota</th></tr></thead><tbody><tr><td>A</td><td>7</td></tr><tr><td>A</td><td>8</td></tr><tr><td>A</td><td>6</td></tr><tr><td>B</td><td>5</td></tr><tr><td>B</td><td>3</td></tr><tr><td>B</td><td>2</td></tr><tr><td>B</td><td>4</td></tr><tr><td>C</td><td>9</td></tr><tr><td>C</td><td>6</td></tr></tbody></table>
 A) A y C.
 B) A, B y C.
 C) Solo B.
@@ -303,7 +303,7 @@ EXP: <b>Teoría.</b> Los operadores de conjuntos <i>apilan filas</i>, mientras q
 <ul><li><b>A:</b> no va en la primera consulta.</li><li><b>B:</b> no va en cada una.</li><li><b>D:</b> sí se puede ordenar.</li></ul>
 
 ### 174
-Q: X devuelve {1001, 1002} e Y, {1001, 1003, 1004}. ¿Qué devuelve <code>X INTERSECT Y</code>?
+Q: X devuelve {1001, 1002} e Y, {1001, 1003, 1004}. ¿Qué devuelve <code>X INTERSECT Y</code>?<table><caption>X</caption><thead><tr><th>nia</th></tr></thead><tbody><tr><td>1001</td></tr><tr><td>1002</td></tr></tbody></table><table><caption>Y</caption><thead><tr><th>nia</th></tr></thead><tbody><tr><td>1001</td></tr><tr><td>1003</td></tr><tr><td>1004</td></tr></tbody></table>
 A) {1002}.
 B) {1001, 1002, 1003, 1004}.
 C) {1003, 1004}.
