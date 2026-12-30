@@ -249,7 +249,14 @@ EXP: <b>Teoría.</b> Para obtener la <i>suma de las cifras</i> de un número, se
 <ul><li><b>B:</b> es el número inicial.</li><li><b>C:</b> es la suma después de la primera vuelta.</li><li><b>D:</b> es n después de la primera vuelta.</li></ul>
 
 ### 267
-Q: En el bucle anterior (n = 472, tres vueltas), ¿cuántas veces se evalúa la condición n > 0?
+Q: En este fragmento (con n = 472 el bucle da tres vueltas), ¿cuántas veces se evalúa la condición n > 0?
+<pre><code>n ← 472
+suma ← 0
+Mientras n > 0 hacer
+    suma ← suma + (n mod 10)
+    n ← n div 10
+FinMientras
+Escribir suma</code></pre>
 A) 3
 B) 2
 C) 4

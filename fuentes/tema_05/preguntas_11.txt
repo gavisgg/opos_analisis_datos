@@ -1,5 +1,5 @@
 ### 251
-Q: ¿Cuántas asignaturas de la base de ejemplo cumplen cod LIKE '___1_2'?
+Q: ¿Cuántas asignaturas de la base de ejemplo cumplen cod LIKE '___1_2'?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table>
 A) 1
 B) 2
 C) 3
@@ -248,7 +248,7 @@ EXP: <b>Teoría.</b> El WHERE solo deja pasar las filas cuya condición es <i>ve
 <ul><li><b>A:</b> conserva los nulos.</li><li><b>B:</b> no aplica el filtro.</li><li><b>D:</b> es el número de grupos posteriores.</li></ul>
 
 ### 270
-Q: ¿Cuántas filas devuelve FROM estudiante NATURAL JOIN titulacion en la base de ejemplo?
+Q: ¿Cuántas filas devuelve FROM estudiante NATURAL JOIN titulacion en la base de ejemplo?<table><caption>estudiante</caption><thead><tr><th>nia</th><th>nombre</th><th>f_nac</th><th>email</th><th>id_tit</th></tr></thead><tbody><tr><td>1001</td><td>Laura Pons</td><td>2004-03-15</td><td>laura.pons@alumni.uv.es</td><td>1</td></tr><tr><td>1002</td><td>Marc Soler</td><td>2003-11-02</td><td>marc.soler@alumni.uv.es</td><td>1</td></tr><tr><td>1003</td><td>Núria Vives</td><td>2005-01-20</td><td>NULL</td><td>2</td></tr><tr><td>1004</td><td>Òscar Blasco</td><td>2002-07-09</td><td>oscar.blasco@alumni.uv.es</td><td>2</td></tr><tr><td>1005</td><td>Paula Martí</td><td>2004-09-30</td><td>paula.marti@alumni.uv.es</td><td>3</td></tr><tr><td>1006</td><td>Quim Ferrer</td><td>2001-05-12</td><td>NULL</td><td>3</td></tr><tr><td>1007</td><td>Rosa Navarro</td><td>2003-02-28</td><td>rosa.navarro@alumni.uv.es</td><td>NULL</td></tr></tbody></table><table><caption>titulacion</caption><thead><tr><th>id_tit</th><th>nombre</th><th>rama</th><th>creditos</th></tr></thead><tbody><tr><td>1</td><td>Grado en Matemáticas</td><td>Ciencias</td><td>240</td></tr><tr><td>2</td><td>Grado en Psicología</td><td>Salud</td><td>240</td></tr><tr><td>3</td><td>Grado en Derecho</td><td>Sociales</td><td>240</td></tr><tr><td>4</td><td>Máster en Ciencia de Datos</td><td>Ingeniería</td><td>60</td></tr></tbody></table>
 A) 0, porque iguala id_tit y también nombre, y ninguna persona se llama como una titulación
 B) 6
 C) 7

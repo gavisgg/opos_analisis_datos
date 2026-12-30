@@ -231,6 +231,8 @@ input[type=number] { font: inherit; font-size: 1.1rem; font-variant-numeric: tab
 .preg table, .explicacion table { border-collapse: collapse; margin: .6rem 0; font-size: .9rem; display: block; overflow-x: auto; max-width: 100%; }
 .preg th, .preg td { border: 1px solid var(--linea); padding: .3rem .6rem; text-align: left; }
 .preg th { background: var(--neutro-suave); }
+.preg caption { caption-side: top; text-align: left; padding: .1rem 0 .25rem; font: 600 .85rem ui-monospace, Consolas, monospace; color: var(--marca); }
+.enun table + table { margin-top: .9rem; }
 .preg svg { max-width: 100%; height: auto; background: #fff; border-radius: 8px; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 

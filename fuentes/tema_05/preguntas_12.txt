@@ -1,5 +1,5 @@
 ### 276
-Q: ¿Qué asignaturas de la base de ejemplo no tienen ninguna encuesta (las encuestas son de MAT101, MAT102, PSI101, DER101 y MCD101)?
+Q: ¿Qué asignaturas de la base de ejemplo no tienen ninguna encuesta (las encuestas son de MAT101, MAT102, PSI101, DER101 y MCD101)?<table><caption>asignatura</caption><thead><tr><th>cod</th><th>nombre</th><th>creditos</th><th>curso</th><th>id_tit</th><th>id_prof</th></tr></thead><tbody><tr><td>MAT101</td><td>Álgebra Lineal</td><td>6.0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>MAT102</td><td>Estadística I</td><td>6.0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>PSI101</td><td>Psicometría</td><td>6.0</td><td>2</td><td>2</td><td>3</td></tr><tr><td>PSI102</td><td>Psicología Social</td><td>4.5</td><td>1</td><td>2</td><td>5</td></tr><tr><td>DER101</td><td>Derecho Civil I</td><td>9.0</td><td>1</td><td>3</td><td>4</td></tr><tr><td>DER102</td><td>Derecho Romano</td><td>6.0</td><td>1</td><td>3</td><td>NULL</td></tr><tr><td>MCD101</td><td>Minería de Datos</td><td>6.0</td><td>1</td><td>4</td><td>1</td></tr></tbody></table>
 A) DER102 y PSI102
 B) MCD101
 C) Solo DER102
