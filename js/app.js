@@ -9,7 +9,7 @@
   const LETRAS = 'ABCD';
   const D = 4;                                   // nº de alternativas (Annex II)
   const CLAVES = { hist: 'opoUV.historial', tema: 'opoUV.tema', cfg: 'opoUV.config', ses: 'opoUV.sesion', fallos: 'opoUV.fallos' };
-  const DEF = { simN: 50, simMin: 75, simVer: true, pracN: 20, pracSeg: 90, pracLimite: true, pracTemas: [] };
+  const DEF = { simN: 75, simMin: 75, simVer: true, pracN: 20, pracSeg: 60, pracLimite: true, pracTemas: [], cfgV: 2 };
 
   const leer = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } };
   const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* almacenamiento lleno o bloqueado */ } };
@@ -31,6 +31,8 @@
   // ------------------------------------------------------------------ Datos
   let BANCO = null, PORID = new Map();
   let cfg = Object.assign({}, DEF, leer(CLAVES.cfg, {}));
+  // Configuración guardada con los valores por defecto antiguos (50 preguntas, 90 s): pasa al formato oficial 75 preguntas / 75 min
+  if ((cfg.cfgV || 1) < DEF.cfgV) { cfg.simN = DEF.simN; cfg.simMin = DEF.simMin; cfg.pracSeg = DEF.pracSeg; cfg.cfgV = DEF.cfgV; guardar(CLAVES.cfg, cfg); }
   let ses = null;          // sesión de examen en curso
   let tick = null;         // intervalo del cronómetro
   let ultimoResultado = null;
@@ -109,7 +111,7 @@
             <li><b>A</b> aciertos, <b>E</b> errores, <b>n</b> preguntas, <b>d = 4</b> alternativas.</li>
             <li>Cada error descuenta <b>1/3</b> de acierto; las preguntas en blanco no puntúan.</li>
             <li>Nota de 0 a 10 con tres decimales. <b>Apto con 5,000 o más.</b></li>
-            <li>El número de preguntas y la duración oficiales se publicarán en nota informativa (base 5.2): por eso aquí son configurables.</li>
+            <li>El examen tiene <b>75 preguntas en 75 minutos</b>: es la configuración por defecto del simulacro (modificable).</li>
           </ul>
         </div>
       </section>`;
@@ -151,7 +153,7 @@
     const total = BANCO.preguntas.length;
     app.innerHTML = `
       <h1>Simulacro de examen completo</h1>
-      <p class="entrada">Preguntas elegidas al azar y repartidas de forma equilibrada entre los 11 temas, con el tiempo total del examen. Por defecto, 50 preguntas en 75 minutos (1 min 30 s por pregunta); cámbialo cuando la UV publique los datos definitivos.</p>
+      <p class="entrada">Preguntas elegidas al azar y repartidas de forma equilibrada entre los 11 temas, con el tiempo total del examen. Por defecto, el formato del examen: 75 preguntas en 75 minutos (1 minuto por pregunta). Puedes cambiarlo si quieres practicar otra duración.</p>
       <form class="panel form" id="f-sim" novalidate>
         <div class="campos">
           <label>Número de preguntas (n)<input type="number" name="n" min="5" max="${total}" step="1" value="${Math.min(cfg.simN, total)}" required inputmode="numeric"></label>

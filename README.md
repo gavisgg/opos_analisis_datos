@@ -24,8 +24,8 @@ El fichero `.nojekyll` hace que Pages sirva los archivos tal cual. `herramientas
 ## Puntuación (Annex II)
 
 `N = ((A − E/3) / n) × 10` — 4 alternativas, cada error descuenta 1/3, los blancos no puntúan; nota con tres
-decimales y aprobado con 5,000. El número de preguntas y la duración son configurables en la app (por defecto 50
-preguntas en 75 minutos) hasta que la UV publique la nota informativa de la base 5.2.
+decimales y aprobado con 5,000. El examen tiene 75 preguntas en 75 minutos: es la configuración por defecto
+del simulacro (1 minuto por pregunta, también en la práctica por temas), modificable en la app.
 
 ## Regenerar los PDF y el banco de preguntas
 
